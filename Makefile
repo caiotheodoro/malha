@@ -14,6 +14,7 @@
         release-order release-order-check release-close release-closure-check \
         closure-fixedpoint-plan closure-fixedpoint-run closure-fixedpoint-check closure-fixedpoint-stanza closure-stopped-calls-posthoc-check \
         closure-step-semantics closure-step-semantics-check \
+        closure-endgame-plan closure-endgame-build closure-endgame-check \
         ci-receipt ci-receipt-check ci-observe \
         ci-receipt-check-all ci-fetch ci-archive-check ci-archive-status slot-transition-check slot-transition-gate \
         ci-final-head ci-final-head-check ci-final-head-dry-run \
@@ -676,6 +677,15 @@ closure-step-semantics:  ## D226, POST HOC: write the machine-readable migration
 
 closure-step-semantics-check:  ## D226, POST HOC: fail unless the committed step-failure semantics artifacts are recomputed from the ledger and evidence; a bare step_failed row or exit code is never completed-red evidence
 	@uv run python scripts/closure_step_semantics.py check --wave w15
+
+closure-endgame-plan:  ## D244: print the safe closure-endgame ordering from the red open wave state, recomputed from git; runs no close and writes nothing
+	@uv run python results/ci/closure_endgame.py plan --wave w17
+
+closure-endgame-build:  ## D244: write results/ci/closure_endgame/w17/ (the ordering artifact and operator commands); refuses while the red-open start state or rehearsal is not as expected
+	uv run python results/ci/closure_endgame.py write --wave w17
+
+closure-endgame-check:  ## D244: fail unless the committed endgame ordering artifacts are what the script writes now, the red-run pin is present, and every rehearsal control is as expected; no network, no close (also in the test suite)
+	@uv run python results/ci/closure_endgame.py check --wave w17
 
 HF_OTHER_PYTHON ?=
 hf-cross-gzip:  ## D089: build the folder once per gzip implementation on this machine and record what moved; uploads nothing

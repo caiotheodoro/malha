@@ -115,6 +115,14 @@ PINNED = {
     "w13": {"branch": "hillclimb/w13-integrated-malha",
             "commit": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
             "run_id": 47219036052},
+    # the first pushed head of the still-open wave-17 closing order and the hosted run
+    # that completed red there (wave-17 verifier, blocking finding 1). This is not the
+    # final head of a closed wave; storing it discloses the red attempt before the
+    # repaired endgame is allowed to close. The pin is typed here; the observation and
+    # artifact bytes are the evidence once `fetch` stores them, once and never replaced.
+    "w17": {"branch": "hillclimb/w17-integrated-malha",
+            "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+            "run_id": 47609288235},
 }
 
 ATTEMPT_KEYS = ("id", "run_attempt", "event", "path", "status", "conclusion", "head_branch",

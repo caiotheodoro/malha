@@ -18596,3 +18596,54 @@ restores the collision it repaired. Reverting the worker-only reconciliation
 restores promotions the strict byte-applicability rule refuses; it does not
 create the missing closed-wave experiments. Any reversal changes files outside
 `results/ci/` and so restarts the D107 order.
+
+## D244 (2026-12-06, POST HOC): the wave-17 closure endgame is designed and rehearsed from the red open state; no close is executed here
+
+Wave 17 remained open at `f1caac4fde598019c4f8f1ccfe5b17b289c3f495`: the committed
+ledger ended at a `pushed_head_entry`, no closing record or outcome existed, hosted run
+47609288235 was red, and the slot still held archived wave-16 receipt bytes. This lane
+implements `results/ci/closure_endgame.py`, its committed rendering under
+`results/ci/closure_endgame/w17/`, focused tests, Makefile targets and lane-tier rows for a
+safe endgame ordering. It is an ordering design and a state-machine rehearsal, not a
+receipt, a validation run or a close.
+
+- **Red-run disclosure first.** The wave-17 red pushed head and hosted run 47609288235
+  are pinned in `results/ci/run_attempts.py`. The pin is typed only; no API observation
+  or artifact bytes are stored by this lane. Integration must fetch every attempt once,
+  commit the stored evidence, and run `run-attempts-check` before verification. A stored
+  observation is append-only and never replaced.
+- **Receipt replacement is ordered after the entry.** The endgame order finishes source
+  repairs, opens the next fixed-point walk without `--push`, pushes rebuilt contents once,
+  derives and pushes a new pushed-head entry once, and only then replaces the local slot
+  receipt and hosted receipts. Archived wave-16 bytes are never counted as wave-17 evidence;
+  failed receipt bytes remain evidence under the walk and are neither committed as the slot
+  receipt nor hidden.
+- **Atomicity and release closure.** The slot, ledger `receipts_closed` row, outcome and
+  closing record are committed together before `release-close`; the release closure then
+  names bytes that already exist together. A non-green verdict is left uncommitted.
+- **Exact-head validation controls the tail push.** The tail is not pushed merely because
+  the fixed point reaches `tail_pushed`. `make final-head-tests-run` must be run once on
+  the exact clean candidate head, its row exported and green, and only then is the tail
+  pushed once. A red or absent row bars the push. The hosted exact-head observation is
+  separately required before verification, and a red hosted row is disclosed rather than
+  overwritten by local evidence.
+- **Refusal rehearsal.** The rehearsal exercises the valid order and negative controls for
+  verification before disclosure, disclosure replacement, ledger or receipt rewriting,
+  discarded failed evidence, force-push, continuation of an old walk after a source edit,
+  archived slot bytes, receipt replacement before the entry push, counting a red hosted
+  receipt, release closure before the atomic receipt commit, tail push before or after a
+  red/unexported exact-head row, and verification after a red hosted exact-head observation.
+  Every control is expected to refuse. The rehearsal is not evidence that the real close is green.
+- **Lane-tier consequence.** Typing the wave-17 pin changes `results/ci/run_attempts.py`,
+  so the prior wave-16 closed-head experiment for `run-attempts-check` is of other bytes.
+  The target returns to worker-only awaiting a closed-wave experiment of the current bytes;
+  no evidence is deleted and no gate is weakened. The new `closure-endgame-check` is in the
+  suite because its test byte-checks the artifact and exercises the rehearsal.
+- **Boundary.** Integration executes the real close. This lane runs no hosted fetch, no
+  broad validation, no receipt command, no ledger append, no push, no closing-record write,
+  no outcome write and no release close. Frozen files and sealed inputs are untouched.
+
+Reversal clause: revert the commits of this lane. That removes the endgame design, rehearsal,
+artifact, targets, lane rows and wave-17 red-run pin. It does not make wave 17 closed, does not
+make the red run green, and does not restore the stale wave-16 `run-attempts-check` experiment
+as evidence about the bytes it did not run.

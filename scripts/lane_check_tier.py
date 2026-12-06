@@ -198,9 +198,10 @@ TABLE = [
         "reads refs under refs/malha/ of the clone, which a fresh clone does not hold; FETCH=1 "
         "fetches them from origin without moving a branch"),
     # D204: every attempt of a stored hosted run
-    row("run-attempts-check", "D204", CHECK, CLOSED,
-        "its records are under results/ci/run_attempts/, so no receipt covers it; the wave-16 experiment "
-        "saw it hold at the receipt commit and at the closed head"),
+    row("run-attempts-check", "D204", CHECK, WORKER,
+        "its records are under results/ci/run_attempts/, so no receipt covers it. D244 changes the entry "
+        "program by pinning the red wave-17 attempt, so the wave-16 closed-head experiment is of other bytes; "
+        "a closed-wave experiment of the current bytes is owed", wanted=CLOSED),
     row("run-attempts", "D204", TOOL, WORKER, "needs GITHUB_TOKEN and the network; writes the stored attempts"),
     row("run-attempts-dry-run", "D204", TOOL, WORKER, "needs GITHUB_TOKEN and the network; writes nothing"),
     # D205: the census of the revenue-field report in two tiers
@@ -381,6 +382,16 @@ TABLE = [
         "offline, under a minute: rebuilds the committed artifact and summary in memory and compares bytes; "
         "its probe opens nothing under results/ci/"),
     row("h5-statistical", "D242", BUILDER, WORKER, "writes the statistical-deepening artifact and summary"),
+    # D244: the safe endgame order from the red open wave-17 state
+    row("closure-endgame-check", "D244", CHECK, SUITE,
+        "the suite byte-checks the committed ordering artifact and exercises the rehearsal; it reads the "
+        "closure ledger, slot and run-attempt pin under results/ci/, so it is not a receipt-tier member, "
+        "and the target would repeat the suite test",
+        test="tests/test_closure_endgame.py::test_the_committed_endgame_artifacts_are_what_the_script_writes"),
+    row("closure-endgame-build", "D244", BUILDER, WORKER,
+        "writes the ordering artifact, its rendering and the operator commands"),
+    row("closure-endgame-plan", "D244", TOOL, WORKER,
+        "prints the ordering for the operator; judges nothing and writes nothing"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
                "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",
@@ -437,6 +448,7 @@ WORKER_JUSTIFICATIONS = {
     "slot-handover-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
     "final-head-carry-out": {"kind": TOOL_NEEDS_ARGUMENT},
     "final-head-carry-in": {"kind": TOOL_CLONE_STATE},
+    "run-attempts-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "run-attempts": {"kind": TOOL_HOST_OR_NETWORK},
     "run-attempts-dry-run": {"kind": TOOL_HOST_OR_NETWORK},
     "h5-first-read-wording": {"kind": BUILDER_WRITES},
@@ -474,6 +486,8 @@ WORKER_JUSTIFICATIONS = {
     "final-head-export-tracking": {"kind": BUILDER_WRITES},
     "owner-decision-dossier": {"kind": BUILDER_WRITES},
     "h5-statistical": {"kind": BUILDER_WRITES},
+    "closure-endgame-build": {"kind": BUILDER_WRITES},
+    "closure-endgame-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
 }
 
 

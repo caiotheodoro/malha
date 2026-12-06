@@ -1,0 +1,529 @@
+{
+ "decision": "D244",
+ "depends_on_head": false,
+ "endgame_order": [
+  {
+   "action": "Store every attempt of hosted run 47609288235 once with `make run-attempts RUN_ATTEMPTS_WAVE=w17`, commit only `results/ci/run_attempts/w17/`, and run `make run-attempts-check`.",
+   "id": "disclose_the_red_attempt",
+   "may_write": [
+    "results/ci/run_attempts/w17/"
+   ],
+   "n": 1,
+   "refusals": [
+    "an existing observation is never replaced",
+    "an attempt, job, artifact or receipt of another commit or branch refuses the store"
+   ],
+   "why": "the red pushed-head run is disclosed as red evidence before any green close is attempted; a pending run would block, not fail, the walk"
+  },
+  {
+   "action": "Merge and commit every repair of the red logical failures before opening the endgame walk. After this point a source edit reopens the walk.",
+   "id": "finish_source_repairs",
+   "may_write": [
+    "source paths, by the repair lanes and integration merges"
+   ],
+   "n": 2,
+   "refusals": [
+    "a receipt or ledger edit is not a repair"
+   ],
+   "why": "the red head is not patched by editing receipts or the ledger"
+  },
+  {
+   "action": "Check out `hillclimb/w17-integrated-malha` exactly, fetch the ref, remove or commit every unrelated change, clear stashes and take the fixed-point lease in one integrator session.",
+   "id": "clean_exact_checkout",
+   "may_write": [],
+   "n": 3,
+   "refusals": [
+    "a diverged origin is never force-pushed",
+    "a stash or another lease holder stops the call"
+   ],
+   "why": "the fixed point is exact about local branch, origin ref, ancestry and a single integrator"
+  },
+  {
+   "action": "Run `make closure-fixedpoint-run CLOSURE_WAVE=w17 CLOSURE_SESSION=<session>` without `CLOSURE_FLAGS=--push`. Let it open the next walk and rebuild index, preflight, cross-gzip and offline-proof layers.",
+   "id": "open_the_new_walk_without_push_permission",
+   "may_write": [
+    "release/",
+    "paper/arxiv/",
+    "results/release/",
+    "docs/HF_CROSS_GZIP.md",
+    "docs/HF_OFFLINE_PROOF.md",
+    "results/ci/walks/w17.jsonl"
+   ],
+   "n": 4,
+   "refusals": [
+    "a failed layer command is a step_failed row; its evidence is kept and the walk is not continued"
+   ],
+   "why": "withholding push permission is what creates the two deliberate manual review points"
+  },
+  {
+   "action": "When the fixed point blocks at `pushed`, inspect HEAD and run exactly `git push origin HEAD:refs/heads/hillclimb/w17-integrated-malha`; rerun the same fixed-point command without `--push`.",
+   "id": "push_the_rebuilt_contents_once",
+   "may_write": [],
+   "n": 5,
+   "refusals": [
+    "never force-push",
+    "never push a dirty or diverged tree"
+   ],
+   "why": "the hosted jobs must see the repaired contents, but no later tail is pushed in this operation"
+  },
+  {
+   "action": "Let the fixed point derive and commit the new pushed-head entry. When it blocks at `entry_pushed`, inspect that commit and push exactly HEAD once, then rerun without `--push`.",
+   "id": "enter_and_push_the_new_pushed_head",
+   "may_write": [
+    "results/ci/closing_record.py",
+    "results/ci/walks/w17.jsonl"
+   ],
+   "n": 6,
+   "refusals": [
+    "a duplicate entry, an entry of other contents, or an entry already entered refuses"
+   ],
+   "why": "the hosted jobs are red on a head without the entry; the entry is derived, never typed"
+  },
+  {
+   "action": "Let the fixed point run `make fresh-receipt CI_TIER=full`. This overwrites the archived wave-16 slot copy only after the archive comparison has been made and only for the new contents.",
+   "id": "replace_the_local_receipt",
+   "may_write": [
+    "results/ci/validation_receipt.json",
+    "results/ci/fresh_clone_run.json"
+   ],
+   "n": 7,
+   "refusals": [
+    "if the command fails, the failed bytes are copied under the walk as failed evidence; they are not committed as the slot receipt and are not hidden"
+   ],
+   "why": "the old slot bytes are moved evidence, never wave-17 evidence"
+  },
+  {
+   "action": "Let the fixed point run `make ci-fetch CI_BRANCH=hillclimb/w17-integrated-malha`. A pending hosted run is blocked; a completed red run is a step_failed row, never a receipt.",
+   "id": "replace_the_hosted_receipts",
+   "may_write": [
+    "results/ci/github_actions_receipt.json",
+    "results/ci/github_actions_full_receipt.json",
+    "results/ci/github_observation.json"
+   ],
+   "n": 8,
+   "refusals": [
+    "artifacts of a red or pending run do not count",
+    "a receipt of another commit or contents refuses"
+   ],
+   "why": "the hosted artifacts must be of a successful run at the exact branch head the observation read"
+  },
+  {
+   "action": "Let the fixed point render the closing record, append `receipts_closed`, render the outcome, and commit the slot, ledger, outcome and closing record together.",
+   "id": "render_record_outcome_and_atomic_receipt_commit",
+   "may_write": [
+    "results/ci/"
+   ],
+   "n": 9,
+   "refusals": [
+    "a verdict other than yes is left uncommitted",
+    "a receipt byte that moved after the ledger row refuses the outcome"
+   ],
+   "why": "the pieces name each other by bytes; committing them separately would present partial evidence as a close"
+  },
+  {
+   "action": "Let the fixed point run `make release-close` only after the receipt commit exists, then commit the closure record.",
+   "id": "release_close_after_the_receipt_commit",
+   "may_write": [
+    "results/ci/RELEASE_CLOSURE.json",
+    "results/ci/RELEASE_CLOSURE.md"
+   ],
+   "n": 10,
+   "refusals": [
+    "a head whose layers do not hold is not closed"
+   ],
+   "why": "the release closure names the receipt/outcome/ledger bytes by hash"
+  },
+  {
+   "action": "When `tail_pushed` is the only open fixed-point step, do not push yet. Run `make final-head-tests-run` once on the exact clean candidate HEAD. Export the row with `make final-head-export OUT=<file>` and carry it out locally with `make final-head-carry-out BUNDLE=<file>`. If the row is red, stop: do not push the tail, keep the exported row, and repair source instead.",
+   "id": "exact_head_validation_before_tail_push",
+   "may_write": [
+    "files in the git directory only"
+   ],
+   "n": 11,
+   "refusals": [
+    "a dirty tree refuses the run",
+    "a red exact-head row bars the tail push",
+    "a missing row is not a green row"
+   ],
+   "why": "receipts of an ancestor do not run the suite against closing writes under results/ci/; exact-head validation must happen before the candidate becomes the pushed final head"
+  },
+  {
+   "action": "Only after the exact-head row is green, push exactly `git push origin HEAD:refs/heads/hillclimb/w17-integrated-malha` and rerun the fixed point without `--push`.",
+   "id": "push_the_tail_once",
+   "may_write": [],
+   "n": 12,
+   "refusals": [
+    "never force-push",
+    "do not push before step 11 is green"
+   ],
+   "why": "the fixed point is not a fact until origin holds HEAD itself"
+  },
+  {
+   "action": "After hosted CI at the pushed final head completes, run `make final-head-tests-observe`. A red hosted observation stops the close and is disclosed; it is not overwritten by the local green row.",
+   "id": "observe_the_hosted_exact_head",
+   "may_write": [
+    "files in the git directory only"
+   ],
+   "n": 13,
+   "refusals": [
+    "a hosted run of another commit, a pending run or a red last full row refuses the gate"
+   ],
+   "why": "local and hosted exact-head evidence are separate rows, and a later red row is never hidden"
+  },
+  {
+   "action": "Run `make closure-verify CLOSURE_WAVE=w17` and `make closure-fixedpoint-check CLOSURE_WAVE=w17`; then preserve the exact run/attempt evidence for the hand-over.",
+   "id": "verify_the_closed_fixed_point",
+   "may_write": [],
+   "n": 14,
+   "refusals": [
+    "any open fixed-point step, stale slot byte, non-closing write after a run commit, or red exact-head row fails the close"
+   ],
+   "why": "these are the gates that decide closure; this design does not decide it"
+  }
+ ],
+ "non_claims": [
+  "no receipt was run or replaced by this lane",
+  "no hosted artifact was downloaded by this lane",
+  "no ledger row was appended, rewritten or deleted",
+  "no closing record, outcome or release closure of the wave exists because of this lane",
+  "the red run id remains a typed pin until run_attempts.py stores the API observation and artifact bytes",
+  "the rehearsal exercises ordering controls in a model; the real gates remain the executors of the close"
+ ],
+ "problems": [],
+ "red_run_disclosure_control": {
+  "fetch_is_part_of_real_close_not_of_this_lane": true,
+  "pin": {
+   "branch": "hillclimb/w17-integrated-malha",
+   "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+   "run_id": 47609288235
+  },
+  "run_attempts_pin_present": true
+ },
+ "rehearsal": {
+  "all_as_expected": true,
+  "control_coverage": {
+   "exercised": [
+    "archived_slot_receipts_not_evidence",
+    "atomic_receipt_commit_before_release_close",
+    "exact_branch_and_nonforce_push",
+    "exact_head_green_before_tail_push",
+    "exact_head_row_exported_before_tail_push",
+    "failed_receipt_evidence_preserved",
+    "hosted_exact_head_green_before_verification",
+    "hosted_red_run_not_counted",
+    "ledger_append_only",
+    "no_manual_receipt_rewrites",
+    "receipt_replacement_after_entry",
+    "red_run_disclosure_append_only",
+    "red_run_disclosure_before_verification",
+    "source_changes_reopen_walk"
+   ],
+   "missing": [],
+   "required": [
+    "archived_slot_receipts_not_evidence",
+    "atomic_receipt_commit_before_release_close",
+    "exact_branch_and_nonforce_push",
+    "exact_head_green_before_tail_push",
+    "exact_head_row_exported_before_tail_push",
+    "failed_receipt_evidence_preserved",
+    "hosted_exact_head_green_before_verification",
+    "hosted_red_run_not_counted",
+    "ledger_append_only",
+    "no_manual_receipt_rewrites",
+    "receipt_replacement_after_entry",
+    "red_run_disclosure_append_only",
+    "red_run_disclosure_before_verification",
+    "source_changes_reopen_walk"
+   ]
+  },
+  "kind": "state-machine ordering rehearsal only; no validation run, no receipt, no network",
+  "negative_controls": [
+   {
+    "action": "verify_closure",
+    "as_expected": true,
+    "control": "red_run_disclosure_before_verification",
+    "expected_control": "red_run_disclosure_before_verification",
+    "id": "verification_refuses_before_red_run_disclosure",
+    "prefix_actions": 0,
+    "problem": "the red first pushed-head run is not stored",
+    "refused": true
+   },
+   {
+    "action": "replace_red_disclosure",
+    "as_expected": true,
+    "control": "red_run_disclosure_append_only",
+    "expected_control": "red_run_disclosure_append_only",
+    "id": "stored_red_run_disclosure_is_not_replaced",
+    "prefix_actions": 1,
+    "problem": "the stored red-run observation is not replaced",
+    "refused": true
+   },
+   {
+    "action": "rewrite_ledger_row",
+    "as_expected": true,
+    "control": "ledger_append_only",
+    "expected_control": "ledger_append_only",
+    "id": "ledger_rows_are_not_rewritten",
+    "prefix_actions": 0,
+    "problem": "ledger rows are append-only evidence",
+    "refused": true
+   },
+   {
+    "action": "manual_rewrite_receipt",
+    "as_expected": true,
+    "control": "no_manual_receipt_rewrites",
+    "expected_control": "no_manual_receipt_rewrites",
+    "id": "receipts_are_not_manually_rewritten",
+    "prefix_actions": 0,
+    "problem": "a receipt is generated evidence, never edited",
+    "refused": true
+   },
+   {
+    "action": "discard_failed_receipt_copy",
+    "as_expected": true,
+    "control": "failed_receipt_evidence_preserved",
+    "expected_control": "failed_receipt_evidence_preserved",
+    "id": "failed_receipt_evidence_is_not_discarded",
+    "prefix_actions": 0,
+    "problem": "failed evidence stays as the failed command left it",
+    "refused": true
+   },
+   {
+    "action": "force_push",
+    "as_expected": true,
+    "control": "exact_branch_and_nonforce_push",
+    "expected_control": "exact_branch_and_nonforce_push",
+    "id": "force_push_is_not_an_endgame_action",
+    "prefix_actions": 4,
+    "problem": "the exact branch ref is pushed without force only",
+    "refused": true
+   },
+   {
+    "action": "continue_old_walk_after_source_edit",
+    "as_expected": true,
+    "control": "source_changes_reopen_walk",
+    "expected_control": "source_changes_reopen_walk",
+    "id": "a_source_edit_does_not_continue_the_old_walk",
+    "prefix_actions": 3,
+    "problem": "a source change opens the next walk",
+    "refused": true
+   },
+   {
+    "action": "count_archived_slot_receipt",
+    "as_expected": true,
+    "control": "archived_slot_receipts_not_evidence",
+    "expected_control": "archived_slot_receipts_not_evidence",
+    "id": "archived_slot_bytes_are_not_counted",
+    "prefix_actions": 0,
+    "problem": "archived prior-wave slot bytes are moved evidence",
+    "refused": true
+   },
+   {
+    "action": "replace_local_receipt",
+    "as_expected": true,
+    "control": "receipt_replacement_after_entry",
+    "expected_control": "receipt_replacement_after_entry",
+    "id": "the_slot_is_not_replaced_before_the_new_entry_is_pushed",
+    "prefix_actions": 5,
+    "problem": "the archived slot may not be replaced before the new pushed-head entry is pushed",
+    "refused": true
+   },
+   {
+    "action": "count_hosted_red_as_evidence",
+    "as_expected": true,
+    "control": "hosted_red_run_not_counted",
+    "expected_control": "hosted_red_run_not_counted",
+    "id": "a_red_hosted_run_is_not_counted_as_a_receipt",
+    "prefix_actions": 7,
+    "problem": "a completed red hosted run is failure evidence, not a receipt",
+    "refused": true
+   },
+   {
+    "action": "release_close",
+    "as_expected": true,
+    "control": "atomic_receipt_commit_before_release_close",
+    "expected_control": "atomic_receipt_commit_before_release_close",
+    "id": "release_close_refuses_before_the_atomic_receipt_commit",
+    "prefix_actions": 11,
+    "problem": "release-close names the committed receipt set by hash and cannot precede that commit",
+    "refused": true
+   },
+   {
+    "action": "push_tail",
+    "as_expected": true,
+    "control": "exact_head_green_before_tail_push",
+    "expected_control": "exact_head_green_before_tail_push",
+    "id": "the_tail_is_not_pushed_before_exact_head_validation",
+    "prefix_actions": 13,
+    "problem": "the last exact-head row is absent or red",
+    "refused": true
+   },
+   {
+    "action": "push_tail",
+    "as_expected": true,
+    "control": "exact_head_green_before_tail_push",
+    "expected_control": "exact_head_green_before_tail_push",
+    "id": "a_red_exact_head_row_bars_the_tail_push",
+    "prefix_actions": 15,
+    "problem": "the last exact-head row is absent or red",
+    "refused": true
+   },
+   {
+    "action": "push_tail",
+    "as_expected": true,
+    "control": "exact_head_row_exported_before_tail_push",
+    "expected_control": "exact_head_row_exported_before_tail_push",
+    "id": "an_unexported_exact_head_row_bars_the_tail_push",
+    "prefix_actions": 14,
+    "problem": "the exact-head row is not exported before the only copy can be left behind",
+    "refused": true
+   },
+   {
+    "action": "verify_closure",
+    "as_expected": true,
+    "control": "hosted_exact_head_green_before_verification",
+    "expected_control": "hosted_exact_head_green_before_verification",
+    "id": "a_red_hosted_exact_head_observation_bars_verification",
+    "prefix_actions": 17,
+    "problem": "the hosted exact-head observation is absent or red",
+    "refused": true
+   }
+  ],
+  "valid_sequence": {
+   "actions": [
+    "store_red_disclosure",
+    "finish_source_repairs",
+    "open_new_walk",
+    "rebuild_release_layers",
+    "push_contents",
+    "write_pushed_head_entry",
+    "push_entry",
+    "replace_local_receipt",
+    "fetch_hosted_receipts",
+    "write_closing_record",
+    "write_outcome_ledger",
+    "commit_receipts_atomically",
+    "release_close",
+    "run_exact_head",
+    "export_exact_head_row",
+    "push_tail",
+    "observe_hosted_head",
+    "verify_closure"
+   ],
+   "all_as_expected": true,
+   "final_state": {
+    "closing_record": true,
+    "contents_pushed": true,
+    "entry_pushed": true,
+    "entry_written": true,
+    "exact_head_exported": true,
+    "exact_head_row": "green",
+    "hosted_exact_head": "green",
+    "hosted_receipts": "green_current",
+    "layers_rebuilt": true,
+    "local_receipt": "green_current",
+    "outcome_ledger": true,
+    "receipts_committed": true,
+    "red_disclosure_stored": true,
+    "release_closed": true,
+    "source_final": true,
+    "tail_pushed": true,
+    "verified": true,
+    "walk_open": true
+   }
+  }
+ },
+ "schema": "malha-closure-endgame/1",
+ "start_state": {
+  "branch": "hillclimb/w17-integrated-malha",
+  "closing_outcome_present": false,
+  "closing_record_present": false,
+  "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+  "content_tree_sha256": "d1895534fabd97bb899c66a744431c792ac2f4caddde3945f0335142840c6e13",
+  "expected_refusals": [
+   "closure-fixedpoint-check: the ledger is not closed, no outcome/release closure of this wave holds, and the exact branch/ref must be inspected",
+   "slot-transition-gate: the slot still holds archived wave-16 receipt bytes",
+   "evidence-atomicity-gate: the ledger has no receipts_closed row binding the evidence",
+   "release-closure-check: the committed release closure is for earlier contents"
+  ],
+  "ledger": {
+   "entry_content_tree_sha256": "d1895534fabd97bb899c66a744431c792ac2f4caddde3945f0335142840c6e13",
+   "last_event": "pushed_head_entry",
+   "path": "results/ci/walks/w17.jsonl",
+   "pushed_head_entry": "e44338c7d63ab3253dd8aafa3130e16eafca61b7",
+   "rows": 6,
+   "walk": 2
+  },
+  "other_slot_files": [
+   {
+    "bytes_are_the_prior_wave_archive_copy": true,
+    "path": "results/ci/github_observation.json",
+    "present": true,
+    "sha256": "8dd8d285e78bd2ba7d74f8e343da667f7d5c472e5d947021bac00a7ca9ba7e7e"
+   },
+   {
+    "bytes_are_the_prior_wave_archive_copy": true,
+    "commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+    "path": "results/ci/fresh_clone_run.json",
+    "present": true,
+    "sha256": "30a9971924bac7406d980dcdcebe0b9f1397399ddf0bbe1f7e8214ce54d0b8a5"
+   }
+  ],
+  "problems": [],
+  "red_hosted_run": {
+   "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+   "pin_is_typed_until_fetched": true,
+   "run_id": 47609288235,
+   "stored_at_the_red_open_head": false,
+   "stored_observation": "results/ci/run_attempts/w17/attempts_observation.json"
+  },
+  "release_closure": {
+   "path": "results/ci/RELEASE_CLOSURE.json",
+   "present": true,
+   "stale_for_the_red_open_head": true,
+   "validated_tree_sha256": "dabe32e2abbac69273eba5659b3000a1fe2364bb2a73fe8bc036b3a22552b86c"
+  },
+  "slot_receipts": [
+   {
+    "all_steps_passed": true,
+    "bytes_are_the_prior_wave_archive_copy": true,
+    "commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+    "content_tree_sha256": "c5f4bb236b8f26323ce8d7419e407d50761a3527367671113de53cb5bf15001d",
+    "path": "results/ci/validation_receipt.json",
+    "present": true,
+    "sha256": "b03ae6c3a5152861c0d8246cec56c03e2c51c2222715b424398ab608169eb404"
+   },
+   {
+    "all_steps_passed": true,
+    "bytes_are_the_prior_wave_archive_copy": true,
+    "commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+    "content_tree_sha256": "c5f4bb236b8f26323ce8d7419e407d50761a3527367671113de53cb5bf15001d",
+    "path": "results/ci/github_actions_receipt.json",
+    "present": true,
+    "sha256": "cca8567ba0c0b1a0d65d1c2a18e5f759b3b2b6c9385c2c39dcbbf750c9f3ac52"
+   },
+   {
+    "all_steps_passed": true,
+    "bytes_are_the_prior_wave_archive_copy": true,
+    "commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+    "content_tree_sha256": "c5f4bb236b8f26323ce8d7419e407d50761a3527367671113de53cb5bf15001d",
+    "path": "results/ci/github_actions_full_receipt.json",
+    "present": true,
+    "sha256": "43147cd01fefd7764b91765c9ed5ffc6754f2b43c453bf97da236ad117eb7214"
+   }
+  ],
+  "slot_run_commits": [
+   "0d78a2977afaf09c48485dce5662f7580710f746"
+  ],
+  "validated_tree_sha256": "16de334369de8dab4bc360e8260db4055380b2b3710772b6e2669c755ea0f620"
+ },
+ "typed_pin": {
+  "branch": "hillclimb/w17-integrated-malha",
+  "prior_slot_wave": "w16",
+  "pushed_head_entry": "e44338c7d63ab3253dd8aafa3130e16eafca61b7",
+  "red_open_head": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+  "red_run_id": 47609288235
+ },
+ "wave": "w17",
+ "what": "the safe endgame closure ordering from the red open wave state, with a state-machine rehearsal; not a closing run and not validation evidence"
+}

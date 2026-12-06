@@ -21181,3 +21181,83 @@ lane-tier probe/coverage renderings. Reversal removes the new exact wave-20
 sample evidence and its gate but does not alter frozen files, sealed inputs,
 any hosted run, any image registry, any owner decision or any registered
 result.
+## D286 — wave-21 lane `closedwave-currentbyte-experiment-activation` — POST HOC: the closed-wave runner blocker becomes machine-readable activation evidence; no lawful exact pair is visible for current bytes and nothing executes (2026-12-06)
+
+Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
+under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. No agent episode was run or
+rescored, no provider was called, no owner decision file was written, nothing
+was tagged, uploaded, submitted or opened as a pull request, and no registered
+point, interval, decision or status changes. This entry neither closes a wave
+nor manufactures a closed-wave experiment from the open wave-17 ledger.
+
+- **Assessment first.** The live wave-17 ledger still does not make a
+  closed-wave receipt-commit/closed-head pair visible. The assessment also
+  revalidates the closed pairs named by committed lane-check experiment
+  records; those pairs validate as closed pairs but are not runnable evidence
+  of the current entry-program bytes. The byte-pinned ledger facts,
+  terminal-row shape, historical pair states, target states and runner refusal
+  are generated into `results/lane_check_tier/W17_CLOSEDWAVE_ACTIVATION.json`
+  and rendered in `results/lane_check_tier/W17_CLOSEDWAVE_ACTIVATION.md`; this
+  entry cites those artifacts rather than transcribing their fields. Because
+  no lawful exact pair is visible for the current entry-program bytes, the
+  D202/D274 two-commit experiment was not started, no experiment record was
+  written, and no target was promoted.
+- **What was added.** `scripts/lane_closedwave_activation.py` evaluates the
+  D274 runner plan, reads the current wave ledger, reassesses the closed pairs
+  named by committed experiment records, and writes or checks the activation
+  assessment. Its `scan` mode is read-only. Its `build` mode is
+  pinned to wave 17; it is not a wave closure tool. `check` recomputes the
+  committed JSON and Markdown byte-for-byte and refuses semantically false
+  claims such as an executed experiment, a written experiment record, a
+  promotion action, malformed ledger rows, or a closed ledger contradicting
+  the no-visible-pair blocker.
+- **Machine-visible blocker.** The JSON exposes `primary_blocker`,
+  `blocking_codes`, `lawful_exact_pair_visible_for_current_bytes`,
+  `lawful_execution_permitted`, `experiment_must_not_start`, the exact-pair
+  rule, ledger and terminal-row hashes, candidate-pair visibility, the
+  historical-pair search scope and states, target states, and the runner
+  observation. The present blocker is therefore a machine-readable state
+  rather than prose hidden inside an exit message. A future automation can
+  distinguish a missing pair, an invalid pair, pair bytes that differ inside
+  the pair, the absence of a ready current-byte target, a false promotion,
+  validated historical pairs of other bytes, and a runnable plan.
+- **Refusal rehearsal boundary.** When neither the live plan nor a reassessed
+  historical pair is runnable, the assessor invokes the D274 runner without
+  `--write` only to capture the refusal shape. That invocation is not an
+  experiment. A focused test replaces the D202 experiment function with a
+  failing sentinel and proves the refusal path cannot start it. If a future
+  live or historical plan is runnable, this assessor still does not execute
+  the experiment; it reports readiness and leaves execution to the explicit
+  runner command.
+- **No lane-tier wiring.** No Makefile target or lane-tier row is added in
+  this worker lane. The direct command is
+  `uv run python scripts/lane_closedwave_activation.py check`; lane-tier
+  wiring, if wanted, is an integration decision because the lane-tier gate
+  holds every added target. The assessment artifact is additive under
+  `results/lane_check_tier/` and does not edit the existing table, coverage,
+  probe, readiness, debt or experiment records.
+- **Focused evidence.** Ruff passes on the new script and test. The focused
+  pytest file for this lane passes, and
+  `uv run python scripts/lane_closedwave_activation.py check` passes with the
+  committed artifacts. No full suite, broad validation, lane-check tier run,
+  real closed-wave experiment, multi-clone reproduction, world build, provider
+  call or hosted action was run in this worker phase.
+- **Limits.** The artifact is a current-tree activation assessment, not a
+  pinned historical proof and not validation of the wave. Its historical pair
+  search covers pairs named by committed lane-check experiment records; it is
+  not a census of every possible commit pair, and the artifact carries that
+  boundary in machine-readable form. If the ledger or lane-table state moves,
+  the owning script must regenerate it. Pair validity remains evidence-shape
+  validation rather than receipt re-execution. Imported modules remain outside
+  the entry-program byte comparison, as in D202. This lane does not repair the
+  open wave-17 closure, the stale revenue-field cascade, release ordering,
+  container reproduction debt, the absent wave-16 local row or any owner
+  decision.
+
+Reversal clause: delete this entry, `scripts/lane_closedwave_activation.py`,
+`tests/test_lane_closedwave_activation.py`, and
+`results/lane_check_tier/W17_CLOSEDWAVE_ACTIVATION.json` and `.md`. Reversal
+removes the machine-readable activation blocker but no experiment evidence,
+because this lane wrote none; it does not edit frozen files, hide red evidence,
+close a wave, promote a check or make an owner decision.

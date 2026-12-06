@@ -33,13 +33,13 @@ script from a generated file of that commit.
 | | |
 |---|---|
 | source repository | https://github.com/caiotheodoro/malha |
-| source commit | `e8f67a4a3f887d4e1b8cb8e669dbe18b22512b26` |
-| source tree | `27c76a22f76891b9bea25b2147d645c93c946245` |
-| committer time (UTC epoch) | 1796582673 |
+| source commit | `1e4f0ff645c139d21f9e92ec204fe1779c7c0635` |
+| source tree | `f7014021c8ed13e998281ed6cada265b3e85c269` |
+| committer time (UTC epoch) | 1796583777 |
 | loose files under `v2.2/` | 426 (26,389,083 bytes) |
-| bundles under `v2.2/release/bundles/` | 6 (21,458,352 bytes; 7724 files + 2 symlinks of the commit) |
-| files in this folder | 442 (67,817,636 bytes) |
-| commit-invariant digest | `ffdb26fd942c6c41e377d04defaba6a78295d096773120d07eef586b46ca5f19` |
+| bundles under `v2.2/release/bundles/` | 6 (21,458,362 bytes; 7724 files + 2 symlinks of the commit) |
+| files in this folder | 442 (67,817,446 bytes) |
+| commit-invariant digest | `7dea38b9f6a22913db61ecbf3abfad1bf8e8b4000ef57b6f684a41fa328707f1` |
 
 ## Versions in this repository
 
@@ -139,12 +139,12 @@ bundles keep them as symlinks.
 
 | archive | files | bytes | sha256 | contents |
 |---|---|---|---|---|
-| `v2.2/release/bundles/malha-v2.2-results-v22.tar.gz` | 5274 | 5,625,214 | `69a7c3a7ab61a01da6f38ab15758ae770a7c1cf1eb3de39964b7ea546822a0e8` | v2.2 exploratory measurement: episodes, shards, manifests, analysis, VLM transcripts |
-| `v2.2/release/bundles/malha-v2.2-results-v2.tar.gz` | 1231 | 1,457,631 | `37c45058dd4b59f49cd5f2938ee8d0e421adf2ebd65d8d1fac9a39ff4d74a4ab` | v2 / v2.1 measurement: episodes, analysis, expert traces, generated tables |
-| `v2.2/release/bundles/malha-v2.2-results-v1.tar.gz` | 548 | 2,919,111 | `1985ea9e239095362ae2ed271254f58534f77eb2995b4d012d0dee641173fe88` | v1 rollout and probe reports (legacy, exploratory) |
-| `v2.2/release/bundles/malha-v2.2-paper.tar.gz` | 73 | 2,339,631 | `e109ec60bbfe6cc238c8d920bc70b8fbf6c29c4c0bd4649b912ae74c211c6cf1` | LaTeX source of the paper with generated tables and figures |
-| `v2.2/release/bundles/malha-v2.2-training.tar.gz` | 11 | 11,921 | `9200605bbe4bc1ab6c65f6006b65223e7a569fae6731f39fcb31b67a2b505a62` | SFT/GRPO training scripts and diagnostic reports (no weights) |
-| `v2.2/release/bundles/malha-v2.2-source.tar.gz` | 587 | 9,104,844 | `88dc887b4d8625bb5a8a8b2e198d1dd1557288fe0729f949b22b6cb614f8b6a6` | code, tests, scripts, specs, frozen contract and pre-registrations, docs, decision log |
+| `v2.2/release/bundles/malha-v2.2-results-v22.tar.gz` | 5274 | 5,625,260 | `11efd9cf7e6c02bf0223a00c370c453934e7b8cd714424591917c0c2bc236756` | v2.2 exploratory measurement: episodes, shards, manifests, analysis, VLM transcripts |
+| `v2.2/release/bundles/malha-v2.2-results-v2.tar.gz` | 1231 | 1,457,624 | `d91214fc0e86803728fcb9092f7e4330cd3454ead9ee44fa82dba29eaf67446d` | v2 / v2.1 measurement: episodes, analysis, expert traces, generated tables |
+| `v2.2/release/bundles/malha-v2.2-results-v1.tar.gz` | 548 | 2,919,008 | `24f42a7c8f2a582e720ce6f56a9f8906f005bfe71bc0b30fa919113611458171` | v1 rollout and probe reports (legacy, exploratory) |
+| `v2.2/release/bundles/malha-v2.2-paper.tar.gz` | 73 | 2,339,606 | `f098c3ee8e218140678056bff6daed26ab0b6aaba8f85a47afeca7c2e87bf726` | LaTeX source of the paper with generated tables and figures |
+| `v2.2/release/bundles/malha-v2.2-training.tar.gz` | 11 | 11,920 | `b379511bcdc78bfde52fd5ab31ba0d0b569d7b940631287deb6afa13301039d4` | SFT/GRPO training scripts and diagnostic reports (no weights) |
+| `v2.2/release/bundles/malha-v2.2-source.tar.gz` | 587 | 9,104,944 | `f19e24a85f440c823bbcbfdba418b9c2142cf6d3e69abc8b0e7026db5ee33843` | code, tests, scripts, specs, frozen contract and pre-registrations, docs, decision log |
 
 Not in this folder, because they are not tracked in git: the generated world
 pools, agent trajectories, Tesseract caches and model weights. The clean worlds
@@ -162,7 +162,7 @@ From a checkout of the repository at the source commit:
 
 ```bash
 uv run python scripts/build_hf_artifacts.py verify --dir <this directory>
-uv run python scripts/build_hf_artifacts.py build --ref e8f67a4a3f887d4e1b8cb8e669dbe18b22512b26 --out /tmp/hf-rebuild
+uv run python scripts/build_hf_artifacts.py build --ref 1e4f0ff645c139d21f9e92ec204fe1779c7c0635 --out /tmp/hf-rebuild
 diff /tmp/hf-rebuild/MANIFEST.json <this directory>/MANIFEST.json
 ```
 

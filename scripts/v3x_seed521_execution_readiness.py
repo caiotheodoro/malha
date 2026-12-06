@@ -586,6 +586,7 @@ def build() -> dict[str, Any]:
     owner_exists = (ROOT / OWNER_DECISION).exists()
     draft_gate_exists = (ROOT / DRAFT_GATE).exists()
     inputs = {k: _sha(ROOT / v) for k, v in INPUTS.items() if (ROOT / v).exists()}
+    inputs_by_path = {v: _sha(ROOT / v) for v in INPUTS.values() if (ROOT / v).exists()}
     missing_inputs = sorted(v for v in INPUTS.values() if not (ROOT / v).exists())
     report = {
         "_schema": SCHEMA,
@@ -595,6 +596,7 @@ def build() -> dict[str, Any]:
         "_note": ("post hoc, exploratory; generated from committed artifacts; not an owner decision, "
                   "not a recommendation, not a patch application and not an agent counterfactual"),
         "inputs_sha256": inputs,
+        "inputs_sha256_by_path": dict(sorted(inputs_by_path.items())),
         "missing_inputs": missing_inputs,
         "owner_decision": {
             "path": OWNER_DECISION,
@@ -798,6 +800,17 @@ def check() -> list[str]:
             bad.append(f"input missing: {rel}")
         elif fresh["inputs_sha256"].get(name) != _sha(p):
             bad.append(f"input hash stale: {rel}")
+        elif fresh["inputs_sha256_by_path"].get(rel) != _sha(p):
+            bad.append(f"input path hash stale: {rel}")
+    logical_as_paths = {
+        INPUTS[name]: fresh["inputs_sha256"][name]
+        for name in INPUTS if name in fresh["inputs_sha256"]
+    }
+    present_logical_as_paths = {
+        rel: digest for rel, digest in logical_as_paths.items() if (ROOT / rel).exists()
+    }
+    if fresh["inputs_sha256_by_path"] != dict(sorted(present_logical_as_paths.items())):
+        bad.append("logical and path-keyed input hash tables disagree")
     for ptr in _walk_ptrs(fresh):
         try:
             got = _get(_json(ptr["file"]), ptr["path"])

@@ -299,12 +299,13 @@ TABLE = [
         "check repair commit handles in the suite (`make revenue-field-execution`, seconds)",
         test="tests/test_revenue_field_execution_deepening.py::test_the_committed_files_are_what_the_script_writes_now"),
     row("revenue-field-execution", "D220", BUILDER, WORKER, "writes the report and its document"),
-    # D229: the cascade freshness detector and ordering rehearsal
+    # D229: the cascade freshness detector and ordering rehearsal; D244 adds the seed-521 chain
     row("revenue-field-cascade-check", "D229", CHECK, WORKER,
-        "merge-maintenance across artifacts whose strong rebuilds are worker-only; its cheap freshness "
-        "checks scan the closing slot without counting it, so no receipt covers it. The wave-16 experiment "
-        "is of pre-hardening entry-program bytes and is superseded under the byte-applicability rule; a "
-        "closed-wave experiment of the hardened bytes is still owed",
+        "merge-maintenance across revenue artifacts and the seed-521 consequence chain whose strong "
+        "rebuilds are worker-only; its cheap freshness checks scan the closing slot without counting it, "
+        "so no receipt covers it. The wave-16 experiment is of pre-hardening entry-program bytes and is "
+        "superseded under the byte-applicability rule; a closed-wave experiment of the hardened bytes is "
+        "still owed",
         wanted=CLOSED),
     row("revenue-field-cascade", "D229", BUILDER, WORKER, "writes the cascade report"),
     # D221: the audit of the wave-14 head

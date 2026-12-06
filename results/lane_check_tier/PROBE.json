@@ -6,12 +6,22 @@
     "The exit code is recorded as it was on this machine; for a row outside a tier it is not this record's subject.",
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
-  "paths_changed_outside_this_lane_s_files": [],
+  "paths_changed_outside_this_lane_s_files": [
+    "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
+    "docs/V3X_SEED521_EXECUTION_READINESS.md",
+    "results/revenue_field_cascade/cascade.json",
+    "results/v3x_seed521/decision_consequence/REPORT.json",
+    "results/v3x_seed521/execution_readiness/REPORT.json",
+    "scripts/revenue_field_execution_deepening.py",
+    "scripts/v3x_seed521_execution_readiness.py",
+    "tests/test_revenue_field_execution_deepening.py",
+    "tests/test_v3x_seed521_execution_readiness.py"
+  ],
   "rows_probed_at": {
-    "owner-decision-dossier-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
-    "revenue-field-cascade-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
+    "owner-decision-dossier-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
+    "revenue-field-cascade-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "revenue-field-deepening-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
-    "seed521-execution-readiness-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
+    "seed521-execution-readiness-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "seed521-owner-readiness-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a"
   },
   "schema": "malha-lane-check-tier-probe/1",
@@ -1024,7 +1034,7 @@
         "closing_record": 18,
         "generated_directory": 36,
         "generated_top_level": 6,
-        "ledger": 19,
+        "ledger": 20,
         "program": 13,
         "slot": 5
       },
@@ -1255,11 +1265,12 @@
         "results/ci/walks/w16.jsonl",
         "results/ci/walks/w16/walk-3/failed-local_receipt/4bf282db5c4c-validation_receipt.json",
         "results/ci/walks/w16/walk-3/failed-local_receipt/5b72be6fa42f-fresh_clone_run.json",
+        "results/ci/walks/w17.jsonl",
         "results/ci/walks/w9.jsonl"
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "scripts/revenue_field_execution_deepening.py": "383ac359a407e223a0494343c096e33b84243fa7"
+        "scripts/revenue_field_execution_deepening.py": "7991524f8db0855bf0b9a10d9144c52f208debdc"
       },
       "target": "revenue-field-cascade-check"
     },
@@ -1378,7 +1389,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/v3x_seed521_execution_readiness.py": "d7bedc56fe4e150cdcd2c02c13491e7d2631c8d0"
+        "scripts/v3x_seed521_execution_readiness.py": "ca304253fa3fa85debe0b5d9fcf2434580fc107e"
       },
       "target": "seed521-execution-readiness-check"
     },
@@ -1456,7 +1467,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/owner_decision_execution_dossier.py": "1ad36ce1c515c5070f9aa6648f39e0c7ee034cad"
+        "scripts/owner_decision_execution_dossier.py": "502a5c992c5e79a0157155ef33267a2ee3ed215f"
       },
       "target": "owner-decision-dossier-check"
     },

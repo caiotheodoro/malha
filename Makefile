@@ -4,6 +4,7 @@
         repro-pool-container-plan repro-pool-container-full-plan repro-pool-container-preflight repro-pool-container-build \
         repro-pool-container-receipt repro-pool-container-full-receipt repro-pool-container-check repro-pool-container-controls \
         repro-pool-evidence-check repro-pool-container-readiness repro-pool-container-readiness-check \
+        repro-pool-execution-packet repro-pool-execution-packet-check \
         provenance-gate frozen-gate append-only-gate decision-metadata decision-metadata-check \
         decision-metadata-gate decision-merge-order export-check release release-check release-index \
         realism-audit realism-check arxiv-package arxiv-check \
@@ -179,6 +180,12 @@ repro-pool-container-readiness:  ## D252: write the wave-17-head container evide
 
 repro-pool-container-readiness-check:  ## D252: the wave-17-head readiness artifacts are the deterministic rendering; procedure is never read as execution evidence
 	uv run python scripts/repro_pool_container_readiness.py check
+
+repro-pool-execution-packet:  ## D258: write the exact wave-18-head sample/full manual-hosted container execution packets; runs no docker, no API and no world regeneration
+	uv run python scripts/repro_pool_execution_packet.py write
+
+repro-pool-execution-packet-check:  ## D258: the exact-head execution packets are the deterministic rendering and stay typed prepared_not_executed; runs no docker, no API and no world regeneration
+	uv run python scripts/repro_pool_execution_packet.py check
 
 realism-audit:  ## D068: rebuild the generator texture audit and the v3 overlay diagnostics (minutes; no API)
 	uv run python scripts/audit_generator_realism.py

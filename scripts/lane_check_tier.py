@@ -194,6 +194,13 @@ TABLE = [
         "and static workflow wiring; runs no docker, no Tesseract, no hosted API and no world regeneration; seconds"),
     row("repro-pool-container-readiness", "D252", BUILDER, WORKER,
         "writes the readiness JSON and Markdown"),
+    # D258: executable exact-head container/manual-hosted execution packets, still unexecuted
+    row("repro-pool-execution-packet-check", "D258", CHECK, RECEIPT,
+        "recomputes the exact wave-18-head sample/full execution packets, parses their shell files "
+        "and holds them to prepared_not_executed; runs no docker, no GitHub API, no Tesseract and "
+        "no world regeneration; seconds"),
+    row("repro-pool-execution-packet", "D258", BUILDER, WORKER,
+        "writes the execution packet JSON, Markdown and shell files"),
     # D203: the hand-over of the slot
     row("slot-handover-rehearsal-check", "D203", CHECK, WORKER,
         "reads and rehearses on results/ci/, so no receipt covers it. The wave-16 experiment is of "
@@ -487,6 +494,7 @@ WORKER_JUSTIFICATIONS = {
     "repro-pool-container-full-receipt": {"kind": TOOL_HOST_OR_NETWORK},
     "slot-transition-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "repro-pool-container-readiness": {"kind": BUILDER_WRITES},
+    "repro-pool-execution-packet": {"kind": BUILDER_WRITES},
     "slot-handover-rehearsal-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "slot-handover-rehearsal": {"kind": BUILDER_WRITES},
     "slot-handover-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},

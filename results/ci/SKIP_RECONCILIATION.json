@@ -71,14 +71,14 @@
  "decision": "D127",
  "declared": {
   "causes": 9,
-  "sites": 40,
+  "sites": 41,
   "sites_by_cause": {
    "artifact_names_no_case": 1,
    "artifact_not_committed": 4,
    "closure_object_not_fetched": 3,
    "fresh_clone_record_absent": 1,
    "git_absent": 7,
-   "history_absent": 19,
+   "history_absent": 20,
    "pdftotext_absent": 2,
    "tag_absent": 2,
    "tesseract_absent": 1

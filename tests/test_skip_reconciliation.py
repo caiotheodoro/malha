@@ -76,6 +76,81 @@ def test_a_bare_skip_mark_is_a_site_too(tmp_path):
                                                                         ("test_e", "mark.xfail")}
 
 
+@pytest.mark.parametrize(("source", "kind", "reason"), [
+    ("import pytest as pt\ndef test_x():\n    pt.skip('hidden module alias')\n",
+     "skip", "hidden module alias"),
+    ("from pytest import skip\ndef test_x():\n    skip('hidden direct import')\n",
+     "skip", "hidden direct import"),
+    ("import pytest\nskip_it = pytest.skip\ndef test_x():\n    skip_it('hidden assignment alias')\n",
+     "skip", "hidden assignment alias"),
+    ("import pytest\ndef test_x():\n    getattr(pytest, 'skip')('hidden literal getattr')\n",
+     "skip", "hidden literal getattr"),
+    ("import pytest as pt\n" + "@" + "pt.mark.skip\ndef test_x(): pass\n",
+     "mark.skip", "*"),
+    ("import unittest as ut\n" + "@" + "ut.skipIf(True, 'hidden unittest alias')\ndef test_x(): pass\n",
+     "unittest.skipIf", "hidden unittest alias"),
+])
+def test_a_hidden_undeclared_skip_mutation_is_seen_and_refused(tmp_path, monkeypatch, source, kind, reason):
+    """The declaration scan is static, but the ordinary ways of renaming pytest's skip
+    machinery must not make an undeclared skip invisible to it."""
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "tests" / "test_hidden.py").write_text(source)
+    monkeypatch.setattr(S, "SITES", ())
+    found = S.scan_sites(tmp_path)
+    assert len(found) == 1
+    assert (found[0]["kind"], found[0]["reason"], found[0]["scope"]) == (kind, reason, "test_x")
+    bad = S.site_problems(tmp_path)
+    assert len(bad) == 1 and "test_hidden.py" in bad[0] and "not in SITES" in bad[0]
+
+
+def test_a_hidden_duplicate_of_a_declared_skip_is_not_absorbed(tmp_path, monkeypatch):
+    """A second call with the same scope and reason is not the declared site: collapsing the
+    scan to a set would hide exactly that mutation."""
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "tests" / "test_hidden.py").write_text(
+        "import pytest\n"
+        "def test_x():\n"
+        "    if len([]) == 0:\n"
+        "        pytest.skip('same declared words')\n"
+        "    if len(()) == 0:\n"
+        "        pytest.skip('same declared words')\n")
+    monkeypatch.setattr(S, "SITES", (
+        ("tests/test_hidden.py", "test_x", "same declared words", "history_absent"),))
+    found = S.scan_sites(tmp_path)
+    assert len(found) == 2
+    bad = S.site_problems(tmp_path)
+    assert len(bad) == 1 and "hidden duplicate" in bad[0] and "test_hidden.py" in bad[0]
+
+
+def test_simple_alias_chains_and_module_marks_keep_their_skip_semantics(tmp_path):
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "tests" / "test_alias.py").write_text(
+        "import pytest as pt\n"
+        "import unittest as ut\n"
+        "from pytest import importorskip as ios\n"
+        "from pytest import mark\n"
+        "pytestmark = [pt.mark.skipif(True, reason='renamed module mark')]\n"
+        "skipper = pt.skip\n"
+        "getter = getattr(pt, 'skip')\n"
+        "def test_direct():\n"
+        "    skipper('renamed call')\n"
+        "def test_getattr():\n"
+        "    getter('renamed getattr')\n"
+        "def test_imported():\n"
+        "    ios('not_a_module', reason='renamed importorskip')\n"
+        "@" "mark.skip(reason='renamed mark')\n"
+        "def test_mark(): pass\n"
+        "@" "ut.skipIf(True, 'renamed unittest')\n"
+        "def test_ut(): pass\n")
+    got = {(s["scope"], s["kind"], s["reason"]) for s in S.scan_sites(tmp_path)}
+    assert got == {("pytestmark", "skipif", "renamed module mark"),
+                   ("test_direct", "skip", "renamed call"),
+                   ("test_getattr", "skip", "renamed getattr"),
+                   ("test_imported", "importorskip", "renamed importorskip"),
+                   ("test_mark", "mark.skip", "renamed mark"),
+                   ("test_ut", "unittest.skipIf", "renamed unittest")}
+
+
 def test_a_receipt_skip_is_filed_by_its_file_and_reason_or_not_at_all():
     c = S.classify(RECORD_TEST, RECORD_REASON)
     assert (c["cause"], c["axis"]) == ("fresh_clone_record_absent", "ci_layer")

@@ -18784,3 +18784,45 @@ scratch rehearsal case, the regression tests and this entry go with it. No
 frozen file, sealed input, owner decision, agent episode or registered result
 is altered by this entry, so there is nothing of those kinds to restore; the
 wave-17 stale-artifact state is not represented as current evidence.
+
+## D244 — wave-16 audit skip declaration repaired, and hidden-skip mutations are refused (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, no network was read, and no registered point, interval, decision or
+status changes. Nothing was tagged, uploaded, submitted or opened as a pull
+request.
+
+- **The missing declaration is added, with no new cause.** D236's
+  `tests/test_w16_adversarial_audit.py` module mark is declared in
+  `scripts/skip_reconciliation.py` under the existing `history_absent`
+  cause, the same cause as the corresponding wave-13, wave-14 and wave-15
+  audit marks. The cause taxonomy, axes, receipt reconciliation, execution
+  cover and slot rules are unchanged.
+- **The scan's semantics are stricter, not weaker.** Ordinary renames of the
+  pytest or unittest skip machinery — module aliases, direct imports, simple
+  assignment aliases and literal `getattr` indirection — are canonicalised
+  before a call or bare mark is classified. The scan remains static and
+  deliberately conservative; its comment states that dynamic Python can hide
+  behind machinery it does not model. A repeated call with the same file,
+  scope and reason is no longer absorbed as though it were the one declared
+  site: such a hidden duplicate is a gate failure unless the scopes are split
+  or the reasons are distinct.
+- **The mutations are tests, not merely prose.** `tests/test_skip_reconciliation.py`
+  feeds synthetic hidden-skip mutations through the scanner and requires each
+  to be both seen and refused as undeclared; it also requires a duplicate of
+  a declared site not to disappear through set collapse, and holds the module
+  mark and alias-chain semantics together. No existing skip cause, reason or
+  receipt verdict is reclassified.
+- **Generated rendering.** `results/ci/SKIP_RECONCILIATION.json` and
+  `results/ci/SKIP_RECONCILIATION.md` were rebuilt by their script after the
+  declaration changed. They remain about the archived receipts, not about
+  this HEAD as validation evidence. This entry types no count.
+
+Reversal clause: remove the wave-16 row from `SITES`, the alias/canonicalisation
+and duplicate-detection repair in `scripts/skip_reconciliation.py`, the added
+mutation tests in `tests/test_skip_reconciliation.py`, rebuild the two skip
+reconciliation files, and delete this entry. Reversal restores the verifier's
+undeclared-site failure and the hidden-mutation blind spots; it does not weaken
+any other skip gate, change a receipt, or alter frozen or scientific inputs.

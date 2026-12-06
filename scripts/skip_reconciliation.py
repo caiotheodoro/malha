@@ -47,6 +47,7 @@ import re
 import shutil
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -213,6 +214,8 @@ SITES = (
      "history_absent"),
     ("tests/test_w15_adversarial_audit.py", "pytestmark", "the audited head is not in this clone",
      "history_absent"),
+    ("tests/test_w16_adversarial_audit.py", "pytestmark", "the audited head is not in this clone",
+     "history_absent"),
     ("tests/test_v3x_migration_check.py", "test_pinned_tests_file_is_for_the_committed_patches",
      "migration/gen3_draft/PINNED_TESTS.json not built", "artifact_not_committed"),
     ("tests/test_v3x_seed521_postanchor.py", "art",
@@ -274,16 +277,79 @@ SKIP_CALLS = {"pytest.skip": "skip", "pytest.importorskip": "importorskip", "pyt
               "unittest.skip": "unittest.skip", "unittest.skipIf": "unittest.skipIf",
               "unittest.skipUnless": "unittest.skipUnless"}
 
+# Names that can hold the skip machinery itself. The scan is deliberately conservative
+# about simple aliases: a name bound to one of these anywhere in a test file is read as
+# that object throughout the file. Dynamic Python can always hide behind more machinery
+# than a static scan can model; the ordinary rename forms are not allowed to disappear.
+ALIAS_OBJECTS = set(SKIP_CALLS) | {"pytest", "pytest.mark", "unittest"}
+PYTEST_EXPORTS = {"skip": "pytest.skip", "importorskip": "pytest.importorskip",
+                  "xfail": "pytest.xfail", "mark": "pytest.mark"}
+UNITTEST_EXPORTS = {"skip": "unittest.skip", "skipIf": "unittest.skipIf",
+                    "skipUnless": "unittest.skipUnless"}
+
+
+def _canonical_dotted(node: ast.expr, aliases: dict[str, str]) -> str:
+    """The fully qualified object a simple dotted name or literal `getattr` can mean."""
+    if isinstance(node, ast.Call):
+        if isinstance(node.func, ast.Name) and node.func.id == "getattr" and len(node.args) >= 2 \
+                and isinstance(node.args[1], ast.Constant) and isinstance(node.args[1].value, str):
+            base = _canonical_dotted(node.args[0], aliases)
+            return f"{base}.{node.args[1].value}" if base else ""
+        return ""
+    raw = _dotted(node)
+    if not raw:
+        return ""
+    first, *rest = raw.split(".")
+    if first in aliases:
+        return ".".join([aliases[first], *rest])
+    return raw
+
+
+def _alias_map(tree: ast.Module) -> dict[str, str]:
+    """Imports and simple assignments that rename pytest/unittest or their skip members."""
+    aliases = {"pytest": "pytest", "unittest": "unittest"}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for a in node.names:
+                if a.name in ("pytest", "unittest"):
+                    aliases[a.asname or a.name] = a.name
+        elif isinstance(node, ast.ImportFrom) and node.level == 0:
+            exports = {"pytest": PYTEST_EXPORTS, "unittest": UNITTEST_EXPORTS}.get(node.module, {})
+            for a in node.names:
+                if a.name == "*":
+                    aliases.update({name: canon for name, canon in exports.items()})
+                elif a.name in exports:
+                    aliases[a.asname or a.name] = exports[a.name]
+    for _ in range(8):      # alias chains: pt = pytest; skip_it = pt.skip
+        changed = False
+        for node in ast.walk(tree):
+            target, value = None, None
+            if isinstance(node, ast.Assign) and len(node.targets) == 1 \
+                    and isinstance(node.targets[0], ast.Name):
+                target, value = node.targets[0].id, node.value
+            elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.value:
+                target, value = node.target.id, node.value
+            if target:
+                canon = _canonical_dotted(value, aliases)
+                if canon in ALIAS_OBJECTS and aliases.get(target) != canon:
+                    aliases[target] = canon
+                    changed = True
+        if not changed:
+            break
+    return aliases
+
 
 def scan_file(path: Path, rel: str) -> list[dict]:
     """Every call under one test file that can make pytest report a test as not run."""
     tree = ast.parse(path.read_text(), filename=rel)
+    aliases = _alias_map(tree)
     out: list[dict] = []
 
     def visit(node: ast.AST, scope: str | None) -> None:
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             for d in node.decorator_list:
-                kind = SKIP_CALLS.get(_dotted(d)) if isinstance(d, ast.Attribute) else None
+                kind = SKIP_CALLS.get(_canonical_dotted(d, aliases)) \
+                    if isinstance(d, (ast.Attribute, ast.Name)) else None
                 if kind:      # a bare `@pytest.mark.skip`: an attribute, not a call
                     out.append({"file": rel, "scope": node.name, "kind": kind, "reason": "*",
                                 "line": d.lineno})
@@ -297,7 +363,7 @@ def scan_file(path: Path, rel: str) -> list[dict]:
             visit(node.value, scope_here)
             return
         if isinstance(node, ast.Call):
-            kind = SKIP_CALLS.get(_dotted(node.func))
+            kind = SKIP_CALLS.get(_canonical_dotted(node.func, aliases))
             if kind:
                 kw = {k.arg: k.value for k in node.keywords}
                 arg = kw.get("reason") or kw.get("msg")
@@ -334,7 +400,16 @@ def site_problems(root: Path = ROOT) -> list[str]:
     if len(declared) != len(SITES):
         out.append("SITES lists one site twice")
     found = scan_sites(root)
-    seen = {(s["file"], s["scope"], s["reason"]) for s in found}
+    counts = Counter((s["file"], s["scope"], s["reason"]) for s in found)
+    for key, n in sorted(counts.items()):
+        if n > 1:
+            f, scope, reason = key
+            lines = ", ".join(str(s["line"]) for s in found
+                              if (s["file"], s["scope"], s["reason"]) == key)
+            out.append(f"{f}: `{scope}` has {n} skip sites with the reason \"{reason}\" "
+                       f"(lines {lines}); one declared site cannot cover a hidden duplicate: "
+                       "split the scopes or make the reasons distinct")
+    seen = set(counts)
     for s in found:
         if (s["file"], s["scope"], s["reason"]) not in declared:
             out.append(f"{s['file']}:{s['line']}: `{s['kind']}` in `{s['scope']}` with the reason "

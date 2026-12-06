@@ -1,0 +1,265 @@
+{
+ "decision": "D233",
+ "evidential_status": "synthetic artifact-appearance and rollback drills; no human or model judgment",
+ "generated_by": "scripts/fp_adjudication_owner_cascade.py",
+ "holds_a_code_or_an_item": false,
+ "issued_pin_sha256": "5a30dfb0154ec62345ac5a42dccb7ce38b52958147d234c8fa90b3630dea7cc4",
+ "kind": "fp_adjudication_owner_cascade_drills",
+ "negative_control": "one late application uses the unguarded older importer in scratch only",
+ "ok": true,
+ "owner_fixture_was_valid": false,
+ "protocol_sha256": "52ea97fa4f2fb5335d71f76846adebb3bb55d18785554b2325b50aded1d76815",
+ "rows": [
+  {
+   "controls": {},
+   "id": "C01",
+   "ok": true,
+   "transition": {
+    "appeared": [
+     "owner_decision_present"
+    ],
+    "disappeared": [],
+    "hash_appeared": [
+     "owner_decision"
+    ],
+    "hash_changed": []
+   },
+   "what": "the appearance of an owner-decision-shaped file is a cascade trigger even before validity is decided"
+  },
+  {
+   "controls": {},
+   "id": "C02",
+   "ok": true,
+   "transition": {
+    "appeared": [
+     "first_rater_fileset"
+    ],
+    "disappeared": [],
+    "hash_appeared": [],
+    "hash_changed": []
+   },
+   "what": "the first complete rater fileset appears and invalidates the readiness artifacts"
+  },
+  {
+   "controls": {},
+   "id": "C03",
+   "ok": true,
+   "transition": {
+    "appeared": [
+     "second_rater_fileset"
+    ],
+    "disappeared": [],
+    "hash_appeared": [],
+    "hash_changed": []
+   },
+   "what": "the second complete rater fileset appears"
+  },
+  {
+   "controls": {
+    "lock_file_hashes_match": true
+   },
+   "id": "C04",
+   "ok": true,
+   "transition": {
+    "appeared": [
+     "reconciliation_lock"
+    ],
+    "disappeared": [],
+    "hash_appeared": [
+     "lock"
+    ],
+    "hash_changed": []
+   },
+   "what": "the lock appears and its file hashes independently match the locked files"
+  },
+  {
+   "controls": {},
+   "id": "C05",
+   "ok": true,
+   "transition": {
+    "appeared": [
+     "reconciliation_worksheet"
+    ],
+    "disappeared": [],
+    "hash_appeared": [
+     "worksheet"
+    ],
+    "hash_changed": []
+   },
+   "what": "the worksheet appears"
+  },
+  {
+   "controls": {
+    "adjudication_trail_chain_ok": true,
+    "key_names_current_lock_sheet_and_issued_hashes": true
+   },
+   "id": "C06",
+   "ok": true,
+   "transition": {
+    "appeared": [
+     "adjudication_issue_set"
+    ],
+    "disappeared": [],
+    "hash_appeared": [
+     "key",
+     "sheet"
+    ],
+    "hash_changed": []
+   },
+   "what": "the adjudication sheet, key and trail appear as one issue set and agree across artifacts"
+  },
+  {
+   "controls": {},
+   "id": "C07",
+   "ok": true,
+   "transition": {
+    "appeared": [
+     "adjudication_returned_csv_supplied"
+    ],
+    "disappeared": [],
+    "hash_appeared": [
+     "external_csv"
+    ],
+    "hash_changed": []
+   },
+   "what": "a returned CSV supplied to the operator is itself an appearance trigger before import"
+  },
+  {
+   "id": "C08",
+   "ok": true,
+   "transition": {
+    "appeared": [],
+    "disappeared": [],
+    "hash_appeared": [],
+    "hash_changed": []
+   },
+   "what": "the guarded import dry run writes nothing and therefore triggers no new cascade"
+  },
+  {
+   "controls": {
+    "worksheet_differs_after_import": true
+   },
+   "id": "C09",
+   "ok": true,
+   "transition": {
+    "appeared": [
+     "adjudication_filled_in_place"
+    ],
+    "disappeared": [],
+    "hash_appeared": [
+     "filled"
+    ],
+    "hash_changed": [
+     "worksheet"
+    ]
+   },
+   "what": "the writing guarded import makes the file-in-place trigger appear and changes only expected artifact hashes"
+  },
+  {
+   "id": "C10",
+   "ok": true,
+   "transition": {
+    "appeared": [],
+    "disappeared": [],
+    "hash_appeared": [],
+    "hash_changed": []
+   },
+   "what": "the ordinary-rollback dry run writes nothing"
+  },
+  {
+   "controls": {
+    "worksheet_is_as_issued_after_rollback": true
+   },
+   "id": "C11",
+   "ok": true,
+   "transition": {
+    "appeared": [
+     "ordinary_revert_record"
+    ],
+    "disappeared": [],
+    "hash_appeared": [],
+    "hash_changed": [
+     "worksheet"
+    ]
+   },
+   "what": "the ordinary reversal appears as a rollback trigger and the worksheet is again the issued worksheet"
+  },
+  {
+   "controls": {},
+   "id": "C12",
+   "ok": true,
+   "transition": {
+    "appeared": [
+     "withdrawal_record"
+    ],
+    "disappeared": [],
+    "hash_appeared": [],
+    "hash_changed": []
+   },
+   "what": "the withdrawal record appears without touching the worksheet"
+  },
+  {
+   "id": "C13",
+   "ok": true,
+   "transition": {
+    "appeared": [],
+    "disappeared": [],
+    "hash_appeared": [],
+    "hash_changed": []
+   },
+   "what": "the guarded import refuses a late file and the refusal writes nothing"
+  },
+  {
+   "controls": {
+    "worksheet_differs_after_import": true
+   },
+   "id": "C14",
+   "ok": true,
+   "transition": {
+    "appeared": [
+     "adjudication_filled_in_place"
+    ],
+    "disappeared": [],
+    "hash_appeared": [
+     "filled"
+    ],
+    "hash_changed": [
+     "worksheet"
+    ]
+   },
+   "what": "the negative-control unguarded late application is visible as the file-in-place trigger and worksheet movement"
+  },
+  {
+   "id": "C15",
+   "ok": true,
+   "transition": {
+    "appeared": [],
+    "disappeared": [],
+    "hash_appeared": [],
+    "hash_changed": []
+   },
+   "what": "the late-file take-back dry run writes nothing"
+  },
+  {
+   "controls": {
+    "worksheet_is_as_issued_after_rollback": true
+   },
+   "id": "C16",
+   "ok": true,
+   "transition": {
+    "appeared": [
+     "late_takeback_record"
+    ],
+    "disappeared": [],
+    "hash_appeared": [],
+    "hash_changed": [
+     "worksheet"
+    ]
+   },
+   "what": "the late take-back record appears and the worksheet returns to the withdrawal bytes"
+  }
+ ],
+ "schema": "malha-v22-fp-adjudication-owner-cascade-1",
+ "source_rehearsal_protocol_sha256": "52ea97fa4f2fb5335d71f76846adebb3bb55d18785554b2325b50aded1d76815",
+ "status": "post_hoc"
+}

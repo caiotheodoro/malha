@@ -18216,3 +18216,75 @@ script, generated report and document, tests, Makefile targets, lane-check row
 and regenerated lane-tier artifacts go with it. No frozen file, sealed input,
 owner package, owner decision or registered result is altered by this entry,
 so there is nothing of those kinds to restore.
+
+## D240 (wave-17 lane `fp-adjudication-owner-cascade-deepening`) — POST HOC: the false-positive adjudication readiness cascade is explicit when owner, rater or adjudicator artifacts appear: generated dependents are named, cross-artifact consistency controls are machine-checked, ordinary and late rollback cascades are rehearsed on placeholders, and the operator agenda carries the refresh after every appearance; no person or model judged anything and nothing is decided (2026-12-06)
+
+Post-freeze entry, exploratory. No frozen file is edited: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`,
+no episode row, no sealed result input and no earlier entry of this file. No
+file of D116, D163, D172, D181, D196, D208, D219 or D228 is edited, and nothing
+under `results/v22/` changes. No episode was run or rescored, no provider was
+called, and no reported number changes. No person and no model judged anything.
+The owner-decision-shaped file of the drill is an invalid fixture in a
+temporary directory by design; it is not an owner decision. Every rater and
+adjudicator answer in the drills is a dry-run placeholder of the earlier
+entries and is not copied here. Numbers are not repeated here;
+`results/v22_fp_adjudication_owner_cascade/` holds them. The number is the
+lane's; the integration may renumber it.
+
+- **What was open.** D228 automated the refresh and printed the corrected next
+  step, but the dependency was still mostly in prose: which owner, rater,
+  reconciliation and adjudicator artifact made which generated artifact stale,
+  which cross-artifact facts had to agree before continuing, and exactly where
+  the refresh belonged in the operator's agenda. Its rollback drills proved the
+  rollback commands; they did not observe the artifact-appearance cascade
+  itself, including the negative space in which a dry run or guarded refusal
+  writes nothing and therefore fires no cascade.
+- **What is added.** `scripts/fp_adjudication_owner_cascade.py` writes
+  `results/v22_fp_adjudication_owner_cascade/`. `DEPENDENCY_CASCADE` names the
+  observable owner/rater/reconciliation/adjudicator triggers, the generated
+  readiness artifacts each appearance invalidates, the post-appearance controls
+  and the single refresh command. `CASCADE_DRILLS` walks a scratch review as
+  synthetic artifacts appear: owner-shaped fixture, rater filesets, lock,
+  worksheet, adjudication issue set, externally supplied returned file,
+  import, ordinary reversal, withdrawal, negative-control late application and
+  take-back. `CROSS_ARTIFACT_CONTROLS` compares the live D219/D228 records,
+  protocol and issued-pin hashes, rollback command discipline, trigger/scanner
+  agreement and agenda/stage agreement. `OPERATOR_AGENDA` is the exact ordered
+  agenda from the current stage, with branch-specific rollback commands and a
+  refresh after every artifact appearance.
+- **What changes for a caller.** New make targets are
+  `fp-adjudication-owner-cascade`, `-check`, `-verify`, `-refresh`, `-agenda`
+  and `-drills`. The verify target is read-only and is a receipt-tier row of
+  D202; the agenda is an owner gate and is shut while the owner's decision is
+  absent. The byte-for-byte check remains worker-only because it repeats the
+  synthetic drills. The refresh first invokes D228's own refresh and then
+  rewrites only this entry's state-dependent generated artifacts; it never
+  writes a review file.
+- **What is not repaired, and why.** The owner still has not decided design,
+  rater ids, adjudicator id or the unresolved-disagreement policy. This entry
+  cannot supply a person, prove who created a file, or validate the semantic
+  content of a return before the protocol's own checkers run. A scan records
+  presence and hashes only. An externally supplied returned CSV is a cascade
+  trigger when the operator names it; the automation cannot know that an email
+  or file exists elsewhere. The unguarded older importer appears only as a
+  negative control in scratch, never as an operator instruction.
+- **Limits of this entry.** The cascade is state-dependent and intentionally
+  fails verification when owner or review files change until the refresh runs.
+  The drills are evidence about tool behavior on dry-run placeholders, not
+  evidence about what a human review will find. Cross-artifact controls can
+  detect disagreement among machine records, not whether the underlying human
+  act was performed correctly. The exact agenda does not remove the operator's
+  duty to stop when a stage gate refuses.
+
+Reversal clause: delete `scripts/fp_adjudication_owner_cascade.py`,
+`tests/test_v22_fp_adjudication_owner_cascade.py`,
+`results/v22_fp_adjudication_owner_cascade/`,
+`docs/W17_FP_ADJUDICATION_OWNER_CASCADE_REPORT.md`, the
+`fp-adjudication-owner-cascade*` Makefile targets, and the D233 rows of
+`scripts/lane_check_tier.py`; rerun `make lane-check-tier-build` and restore
+`docs/LANE_CHECK_TIER.md`, `results/lane_check_tier/PROBE.json`,
+`results/lane_check_tier/COVERAGE.json` and
+`results/lane_check_tier/TARGETS_AT_BASE.json` to what that writes. Nothing
+else reads them. No review file written by a person is part of this entry; if
+one exists later it is outside this reversal.

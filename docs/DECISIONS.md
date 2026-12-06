@@ -19371,3 +19371,63 @@ Reversal clause: revert this entry and the two test corrections. The reversal
 restores tests that deny the committed red-evidence store and omit the
 slot-transition byte debt; it does not remove evidence, promote a check or close
 the wave.
+
+## D258 (wave-19 lane `paper-preflight-pdf-evidence-fixedpoint`) — POST HOC: the paper preflight and PDF evidence chain is regenerated at its fixed point, and the committed PDF pair has one canonical atomic scratch build (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, no owner decision file was written, and nothing was tagged, uploaded,
+submitted, deposited or opened as a pull request. No registered point, interval,
+decision, status or scientific claim changes.
+
+- **Failure pinned.** At the wave-18 integrated head the generated output of
+  `make paper-preflight-check` was 53 pass, 2 fail and 11 observations, while the
+  committed report and rendering still claimed 55 pass and 0 fail. The two current
+  failures were that `paper/arxiv/MANIFEST.json` was stale for the regenerated
+  provenance macro and that the committed PDF no longer had the text of a build of
+  the current source. That was generated-evidence staleness, not a scientific
+  result and not a TeX error.
+- **Canonical PDF build.** `scripts/paper_preflight.py --write-pdf` (also `make
+  paper-pdf`) now builds `paper/malha.tex` in a scratch directory by exactly the
+  pdfLaTeX/bibtex recipe that the preflight itself uses, checks that the output is
+  a complete PDF, and atomically installs one byte-exact build as both
+  `paper/malha.pdf` and `paper/malha_v22_draft.pdf`. Each target replacement is
+  atomic; no cross-file transaction is claimed. The mode writes no preflight
+  report and does not compile the draft wrapper; the byte-copy convention remains
+  visible as a preflight observation. Focused tests cover byte equality, cleanup of the
+  temporary name, and refusal of non-PDF bytes without overwriting the old file.
+  The generated rendering no longer says that every regeneration was accompanied by
+  a human page read: it now attributes those reads to the D085/D096 final-read
+  entries and says regeneration does not re-attest them; a focused regression test
+  holds that wording.
+- **Regeneration order.** Because this entry advances the decision-range macro,
+  the order is: append this entry; run `scripts/provenance_consistency.py build`;
+  rebuild the committed PDF pair; commit the source/input layer; run
+  `scripts/verify_arxiv_package.py`; then run `scripts/paper_preflight.py`. The
+  independent arXiv verifier deliberately compares package sources with `HEAD`, so
+  the manifest cannot honestly be regenerated before the source/input commit. No
+  hash in a manifest, report or rendering is edited by hand.
+- **What is repaired here.** The committed PDF pair, the arXiv manifest needed by
+  the preflight, `paper/arxiv/PREFLIGHT.json` and `docs/PAPER_PREFLIGHT.md` are
+  regenerated as downstream evidence. The preflight report itself, not this entry,
+  is the current statement of its pass/fail counts, hashes, engine versions and
+  release-index observations.
+- **What is not repaired or claimed.** The release indexes still describe the
+  commits they were built from; the preflight names paper files changed since
+  those commits as an observation. This lane does not rebuild the Hugging Face
+  offline proof, does not implement the broader arXiv-manifest dependency design,
+  does not store or disclose the wave-18 hosted red run beyond the already
+  committed evidence, does not close wave 17 or wave 18, and does not claim any
+  hosted validation. The D250 builder-cascade and release-index fixed points remain
+  outside this lane.
+- **Negative boundary.** The preflight remains a document/package check. It reads
+  no result number, does not adjudicate any owner item, and does not turn a passing
+  PDF comparison into evidence that any scientific measurement is correct.
+
+Reversal clause: revert this entry, the `--write-pdf` implementation and its
+`paper-pdf` target and focused tests, and regenerate or remove the downstream
+paper evidence under the reversal rules of the entries that created those files.
+Reversal restores the previously detectable stale-PDF state; it does not weaken
+the arXiv verifier, edit a frozen file, remove red-run evidence, close a wave or
+change a scientific result.

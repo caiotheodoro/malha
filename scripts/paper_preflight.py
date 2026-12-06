@@ -28,6 +28,7 @@ check by eye, from the files themselves:
     uv run python scripts/paper_preflight.py            # build, check, write the report
     uv run python scripts/paper_preflight.py --check    # build, check, fail if the report differs
     uv run python scripts/paper_preflight.py --static   # no TeX: the static checks only
+    uv run python scripts/paper_preflight.py --write-pdf      # rebuild the two committed PDFs
     uv run python scripts/paper_preflight.py --write-zenodo   # .zenodo.json references from refs.bib
 
 The report is paper/arxiv/PREFLIGHT.json; docs/PAPER_PREFLIGHT.md is written from it.
@@ -37,6 +38,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -48,6 +50,7 @@ REPO = Path(__file__).resolve().parent.parent
 PAPER = REPO / "paper"
 TEX = PAPER / "malha.tex"
 PDF = PAPER / "malha.pdf"
+DRAFT_PDF = PAPER / "malha_v22_draft.pdf"
 MANIFEST = PAPER / "arxiv" / "MANIFEST.json"
 REPORT = PAPER / "arxiv" / "PREFLIGHT.json"
 ABSTRACT_FIELD = PAPER / "arxiv" / "ABSTRACT_FIELD.txt"
@@ -552,6 +555,45 @@ def build(tmp: Path) -> Path:
     return d
 
 
+def write_bytes_atomic(path: Path, data: bytes) -> None:
+    """Write bytes beside `path` and rename them over it, so an interrupted write
+    cannot leave a truncated committed PDF."""
+    fd, tmp = tempfile.mkstemp(prefix=path.name + ".", suffix=".part", dir=path.parent)
+    try:
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(data)
+        os.chmod(tmp, 0o644)
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+
+
+def install_built_pdf(built: Path, targets: tuple[Path, ...] = (PDF, DRAFT_PDF)) -> dict:
+    """Install one verified pdfLaTeX output as the committed pair.
+
+    The draft PDF is tracked as a byte copy of `paper/malha.pdf` by project
+    convention (the preflight reports that convention as an observation); the
+    wrapper is not compiled here.  Each target replacement is atomic; no
+    cross-file transaction exists or is claimed.  The copy is byte-exact and
+    refuses bytes that do not look like a PDF.
+    """
+    data = built.read_bytes()
+    if not data.startswith(b"%PDF-") or b"%%EOF" not in data[-1024:]:
+        raise SystemExit(f"{built} does not look like a complete PDF; nothing was written")
+    for target in targets:
+        write_bytes_atomic(target, data)
+    return {"sha256": sha256(data), "bytes": len(data),
+            "targets": [str(p.relative_to(REPO)) for p in targets]}
+
+
+def write_committed_pdfs() -> dict:
+    """Build the paper in scratch by the same recipe the preflight checks, then install it."""
+    with tempfile.TemporaryDirectory(prefix="malha-pdf-build-") as tmp:
+        d = build(Path(tmp))
+        return install_built_pdf(d / "malha.pdf")
+
+
 def pdf_pages_text(pdf: Path) -> list[str]:
     r = run(["pdftotext", str(pdf), "-"], pdf.parent)
     if r.returncode != 0:
@@ -758,8 +800,9 @@ def render_doc(report: dict) -> str:
         "  macros from the committed results; this script only checks that the paper reads",
         "  those files.",
         "- Whether the authors choose the copy-ready abstract text for the submission form.",
-        "- Reading order, wording, and whether a figure is legible: the pages were also read",
-        "  by eye for this report, which a program cannot attest.",
+        "- Reading order, wording, and whether a figure is legible: a program cannot attest",
+        "  these. The human page reads belong to the D085/D096 final-read entries; regenerating",
+        "  this report does not re-attest them.",
         "- The arXiv category, the choice of abstract for the abstract field, and the",
         "  licence selected on the submission form: these are the authors' to make.",
         "",
@@ -777,11 +820,18 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true", help="fail if the committed report differs")
     ap.add_argument("--static", action="store_true", help="no TeX: static checks only, writes nothing")
+    ap.add_argument("--write-pdf", action="store_true",
+                    help="build malha.tex in scratch and atomically replace paper/malha.pdf and paper/malha_v22_draft.pdf")
     ap.add_argument("--write-zenodo", action="store_true",
                     help="rewrite the references and arXiv identifiers of .zenodo.json from refs.bib")
     ap.add_argument("--write-abstract-field", action="store_true",
                     help="rewrite paper/arxiv/ABSTRACT_FIELD.txt from the existing CITATION.cff abstract")
     a = ap.parse_args(argv)
+    if a.write_pdf:
+        fact = write_committed_pdfs()
+        print("wrote " + " and ".join(fact["targets"]) +
+              f" from one scratch pdfLaTeX build: sha256 {fact['sha256']}, {fact['bytes']} bytes")
+        return 0
     if a.write_abstract_field:
         write_abstract_field()
         print(f"wrote {ABSTRACT_FIELD.relative_to(REPO)} from the existing CITATION.cff abstract")

@@ -76,7 +76,7 @@
         revenue-field-deepening revenue-field-deepening-check revenue-field-deepening-census-check revenue-field-no-adoption revenue-field-adoption-gate \
         revenue-field-execution revenue-field-execution-check \
         revenue-field-cascade revenue-field-cascade-check \
-        paper-preflight paper-preflight-check \
+        paper-pdf paper-preflight paper-preflight-check \
         writers-audit writers-check \
         h5-depth h5-depth-check h5-depth-chain-check \
         h5-counterfactual h5-counterfactual-check \
@@ -584,6 +584,9 @@ arxiv-package:  ## build the arXiv source package twice, compile it standalone, 
 
 arxiv-check:  ## same verification, then fail unless the package equals the committed manifest
 	uv run python scripts/verify_arxiv_package.py --check
+
+paper-pdf:  ## D258: build the paper in scratch and atomically replace the two committed PDFs; writes no report
+	uv run python scripts/paper_preflight.py --write-pdf
 
 paper-preflight:  ## D085: build the paper, check metadata, macros, navigation, package and layout; write paper/arxiv/PREFLIGHT.json
 	uv run python scripts/paper_preflight.py

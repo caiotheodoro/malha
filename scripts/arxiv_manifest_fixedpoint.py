@@ -316,13 +316,16 @@ def dependency_order() -> list[dict]:
 
 def current_state() -> dict:
     rc, out = static_in(ROOT / "paper")
-    paths = {rel: (ROOT / rel) for rel in (
-        "paper/tables/provenance_macros.tex", "paper/malha.pdf", "paper/arxiv/MANIFEST.json")}
     return {
         "static_check_exit": rc,
         "static_check_output": out.strip(),
         "static_fixed_point_holds": rc == 0,
-        "sha256": {rel: sha256(path.read_bytes()) for rel, path in paths.items()},
+        "reads": [
+            "paper/tables/provenance_macros.tex",
+            "paper/malha.pdf",
+            "paper/arxiv/MANIFEST.json",
+        ],
+        "volatile_byte_pins": [],
     }
 
 

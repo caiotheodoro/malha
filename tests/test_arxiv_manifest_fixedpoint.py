@@ -65,5 +65,11 @@ def order_text(m) -> str:
     return "\n".join(r["must_be"] for r in m.dependency_order())
 
 
+def test_report_records_no_volatile_downstream_byte_pins():
+    report = _load().build_report()
+    assert report["current_state"]["volatile_byte_pins"] == []
+    assert "sha256" not in report["current_state"]
+
+
 def test_committed_fixedpoint_report_is_current_and_passes():
     assert _load().check_report() == []

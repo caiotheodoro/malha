@@ -1,4 +1,5 @@
 {
+ "authoritative_operator_commands": "results/ci/closure_endgame/w17/OPERATOR_COMMANDS.md",
  "base_commit": "12434422b230c4c2fd244ee0775c91ddc9e9e42e",
  "boundary": {
   "candidate_is_the_only_fixedpoint_candidate": true,
@@ -317,6 +318,16 @@
   "make closure-fixedpoint-run CLOSURE_WAVE=w17 CLOSURE_SESSION=<integration-session>"
  ],
  "red_open_head": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+ "remaining_fixedpoint_order": [
+  "at the entry_pushed block, push only the derived pushed-head-entry commit once",
+  "let the fixed point replace the local full-tier fresh-clone receipt",
+  "let the fixed point fetch the green hosted receipts of the exact contents",
+  "render the closing record, append receipts_closed, render the outcome and commit atomically",
+  "run release-close only after that atomic receipt commit",
+  "before tail_pushed, run and export a green exact-head full-suite row",
+  "push the tail once, observe hosted CI at that exact final head",
+  "only then run closure-verify and closure-fixedpoint-check for w17"
+ ],
  "schema": "malha-w17-execution-prefix-handoff/1",
  "wave": "w17",
  "wave_branch": "hillclimb/w17-integrated-malha",

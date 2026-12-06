@@ -20095,10 +20095,12 @@ or scientific status changes.
 
 Reversal clause: revert this entry, `scripts/w17_execution_prefix_handoff.py`,
 `tests/test_w17_execution_prefix_handoff.py`,
-`results/closure_posthoc/w17_execution_prefix_fixedpoint.log`,
-`results/closure_posthoc/w17_execution_prefix_handoff.json` and `.md`, and the
-fixed-point-produced ledger commit `175184548f24ce2d6c20fd2497a0d37478bc0ae4` when
-it is still only the handoff prefix. Reversal removes the executed walk-opening
-row and handoff evidence; it does not make wave 17 green or closed, does not
-restore any deleted red evidence because none was deleted, and does not perform
-an owner action.
+`results/closure_posthoc/w17_execution_prefix_fixedpoint.log`, and
+`results/closure_posthoc/w17_execution_prefix_handoff.json` and `.md`. Do not
+rewrite or delete the fixed-point-produced ledger commit
+`175184548f24ce2d6c20fd2497a0d37478bc0ae4` or any ledger row: if integration has
+not taken the candidate up, reversal is simply not to use it, and once any closure
+state descends from it the row is append-only operational history. Reversal removes
+the handoff machinery and portable execution-log rendering; it does not make wave
+17 green or closed, does not restore any deleted red evidence because none was
+deleted, and does not perform an owner action.

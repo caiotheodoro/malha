@@ -249,6 +249,17 @@ def collect() -> tuple[dict, list[str]]:
             "git push origin HEAD:refs/heads/hillclimb/w17-integrated-malha",
             "make closure-fixedpoint-run CLOSURE_WAVE=w17 CLOSURE_SESSION=<integration-session>",
         ],
+        "remaining_fixedpoint_order": [
+            "at the entry_pushed block, push only the derived pushed-head-entry commit once",
+            "let the fixed point replace the local full-tier fresh-clone receipt",
+            "let the fixed point fetch the green hosted receipts of the exact contents",
+            "render the closing record, append receipts_closed, render the outcome and commit atomically",
+            "run release-close only after that atomic receipt commit",
+            "before tail_pushed, run and export a green exact-head full-suite row",
+            "push the tail once, observe hosted CI at that exact final head",
+            "only then run closure-verify and closure-fixedpoint-check for w17",
+        ],
+        "authoritative_operator_commands": "results/ci/closure_endgame/w17/OPERATOR_COMMANDS.md",
     }
 
     if parent != BASE:
@@ -297,6 +308,7 @@ def render_md(data: dict, problems: list[str]) -> str:
         for x in f["red_evidence_files"]
     )
     recipe = "\n".join(data["integration_recipe"])
+    remaining = "\n".join(f"- {x}" for x in data["remaining_fixedpoint_order"])
     problem_text = "none" if not problems else "; ".join(problems)
     return f"""# Wave-17 closure execution-prefix handoff ({DECISION})
 
@@ -357,9 +369,12 @@ Artifact consistency problems at generation: **{problem_text}**.
 {recipe}
 ```
 
-After that first manual push, the same fixed point—not this handoff—derives the
-replacement pushed-head entry, receipt replacement, atomic receipt commit, release
-closure, exact-head validation/export, tail push, hosted observation and verification.
+After that first manual push, the same fixed point—not this handoff—owns the remaining
+order. The authoritative executable command list remains
+`{data['authoritative_operator_commands']}`. In milestone form, integration still owes:
+
+{remaining}
+
 The exact-head suite and hosted observation are deliberately later integration steps;
 this worker neither ran them nor counts any existing red artifact as green evidence.
 

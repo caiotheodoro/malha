@@ -755,20 +755,38 @@ def relation_problems(wave: str | None, ci_dir: Path = HERE, stores: dict | None
                                 f"attempts stored end at "
                                 f"{(mine.get('run') or {}).get('run_attempt')}")
             tiers = {t["tier"]: t for t in mine.get("tiers", [])}
+            artifacts = mine.get("artifacts", [])
             for rec in obs.get("receipts", []):
                 tier = next((t for t, p in ci.ACTIONS_RECEIPTS.items()
                              if Path(p).name == Path(str(rec.get("path"))).name), None)
                 t = tiers.get(tier) or {}
-                if t.get("counted_artifact") is None:
+                if t.get("counted_artifact") is not None:
+                    if rec.get("artifact_zip_digest") != t.get("artifact_zip_digest") \
+                            or rec.get("sha256") != t.get("receipt_sha256"):
+                        problems.append(
+                            f"{name} stores for tier {tier} an artifact with digest "
+                            f"{rec.get('artifact_zip_digest')}; the artifact counted here is "
+                            f"{t.get('counted_artifact')} with digest {t.get('artifact_zip_digest')}: "
+                            "the store took another artifact of the run")
+                    continue
+                # D256: final_head_tests.py stores the receipts of a red run as red evidence.
+                # They are deliberately not counted validation receipts here, but they still have
+                # to be byte-identical to an uncounted artifact receipt of the same stored run.
+                tier_ids = set(t.get("artifacts_of_the_tier", []))
+                matching = [x for x in artifacts if x.get("id") in tier_ids
+                            and x.get("digest") == rec.get("artifact_zip_digest")
+                            and (x.get("receipt") or {}).get("sha256") == rec.get("sha256")]
+                red_evidence = (s["store"] == "final_head_tests"
+                                and (mine.get("run") or {}).get("conclusion") != "success")
+                if red_evidence and matching and all(not x.get("counted") for x in matching):
+                    continue
+                if red_evidence:
+                    problems.append(f"{name} stores red evidence of tier {tier} whose artifact "
+                                    "and receipt bytes are not an uncounted artifact of the "
+                                    "stored run")
+                else:
                     problems.append(f"{name} stores a receipt of tier {tier} and no artifact of "
                                     "that tier is counted here")
-                elif rec.get("artifact_zip_digest") != t.get("artifact_zip_digest") \
-                        or rec.get("sha256") != t.get("receipt_sha256"):
-                    problems.append(
-                        f"{name} stores for tier {tier} an artifact with digest "
-                        f"{rec.get('artifact_zip_digest')}; the artifact counted here is "
-                        f"{t.get('counted_artifact')} with digest {t.get('artifact_zip_digest')}: "
-                        "the store took another artifact of the run")
             lines.append(f"{w}: {s['store']} stores the same run; attempt and receipts compared")
     for w in sorted(records, key=fh.wave_number):
         if (wave is None or w == wave) and w not in stores:

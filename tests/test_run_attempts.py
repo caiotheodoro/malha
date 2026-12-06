@@ -507,6 +507,32 @@ def test_the_stores_of_this_tree_hold_no_run_whose_attempts_are_in_no_file():
             assert run["run_attempt"] == 1
 
 
+def test_a_d168_red_store_of_the_uncounted_failed_run_artifacts_agrees():
+    """The wave-17 red store is failure evidence, not a counted validation receipt."""
+    w = "w17"
+    pin = ra.PINNED[w]
+    obs = json.loads((CI / "final_head_tests" / w / fh.FINAL_OBS).read_text())
+    stores = {w: [{"store": "final_head_tests", "commit": pin["commit"],
+                   "run_id": pin["run_id"], "observation": obs}]}
+    lines, problems = ra.relation_problems(w, stores=stores, records={w: ra.record(w)})
+    assert problems == [] and any("final_head_tests stores the same run" in x for x in lines)
+
+
+def test_a_d168_red_store_is_still_held_to_the_uncounted_artifact_bytes():
+    w = "w17"
+    pin = ra.PINNED[w]
+    obs = json.loads((CI / "final_head_tests" / w / fh.FINAL_OBS).read_text())
+    obs = copy.deepcopy(obs)
+    obs["receipts"][0]["sha256"] = "0" * 64
+    stores = {w: [{"store": "final_head_tests", "commit": pin["commit"],
+                   "run_id": pin["run_id"], "observation": obs}]}
+    _, problems = ra.relation_problems(w, stores=stores, records={w: ra.record(w)})
+    assert has(problems, "red evidence of tier")
+    stores[w][0]["store"] = "final_head"
+    _, problems = ra.relation_problems(w, stores=stores, records={w: ra.record(w)})
+    assert has(problems, "no artifact of")
+
+
 def test_the_make_targets_run_this_script():
     make = (ROOT / "Makefile").read_text()
     phony = make.split(".PHONY:", 1)[1].split("\n\n", 1)[0].split()

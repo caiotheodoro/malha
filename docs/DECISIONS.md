@@ -19310,3 +19310,37 @@ reverse order, restoring the wave-17 integrated head. Reverting only the
 renumbering restores the colliding D244/D245 headings and the gate failure they
 caused; it does not alter any lane's evidence. The rejected overlapping branch
 remains fetched and inspectable either way.
+
+## D256 — wave-18 integration repair: stored red-run receipts are related to run attempts as red evidence, never as counted validation receipts (2026-12-06)
+
+Post-freeze integration repair. No frozen file is edited: nothing under `src/`,
+no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No hosted evidence is rewritten or discarded, no ledger row
+is edited, no receipt is counted as green, no owner decision is made and no
+scientific result changes.
+
+- **Defect found by integration.** Once every attempt of red run 47609288235 was
+  stored under `results/ci/run_attempts/w17/`, `run-attempts-check` compared the
+  D168 red-evidence store with the rule written for D145 green evidence: a stored
+  receipt had to be the counted artifact of its tier. In a failed run no artifact
+  counts as a validation receipt, so the check correctly refused the naive reading
+  but gave no honest way for the already stored red failure evidence to coexist
+  with the attempt record.
+- **Repair.** `results/ci/run_attempts.py` now distinguishes the two stores. For
+  `final_head_tests` evidence of a run whose conclusion is not success, a stored
+  receipt must be byte-identical, both zip digest and receipt SHA-256, to an
+  artifact of the same tier that the attempt record explicitly does **not** count.
+  A green-store receipt still has to be the counted artifact, and a mutated red
+  receipt remains a failure. This is stricter provenance typing, not a relaxation:
+  no failed artifact becomes validation evidence.
+- **Controls.** The wave-17 stored observation itself is the positive regression:
+  the red store agrees with the uncounted failed-run artifacts. A one-character
+  receipt mutation and a relabelling of the red store as the green store are
+  negative controls. `run-attempts-check` remains worker-only pending the same
+  closed-wave experiment debt; this entry does not promote it.
+
+Reversal clause: revert this entry, the relation repair in
+`results/ci/run_attempts.py` and its tests. The reversal restores the false conflict
+between the red-evidence store and the attempt record, not any validation evidence;
+the stored run artifacts remain in the tree until the closure lane's own reversal
+rules are applied.

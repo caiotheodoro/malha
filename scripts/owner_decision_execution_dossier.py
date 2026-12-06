@@ -277,6 +277,8 @@ def volatile_artifact_phase(rel: str) -> str | None:
     exact = {
         HF_OFFLINE: "offline_proof",
         "docs/HF_OFFLINE_PROOF.md": "offline_proof",
+        "results/release/hf_builder_cascade.json": "offline_proof",
+        "docs/HF_BUILDER_CASCADE.md": "offline_proof",
         HF_CROSS_GZIP: "cross_gzip",
         "docs/HF_CROSS_GZIP.md": "cross_gzip",
         ARXIV_PREFLIGHT: "preflight",

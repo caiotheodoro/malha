@@ -49,7 +49,7 @@ OUT_DIR = ROOT / "results" / "arxiv_manifest_fixedpoint"
 REPORT = OUT_DIR / "REPORT.json"
 DOC = OUT_DIR / "REPORT.md"
 SCHEMA = "malha-arxiv-manifest-fixedpoint/1"
-DECISION = "D258"
+DECISION = "D267"
 LANE = "arxiv-manifest-provenance-fixedpoint"
 
 PROVENANCE_OUTPUTS = (

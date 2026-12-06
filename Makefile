@@ -181,10 +181,10 @@ repro-pool-container-readiness:  ## D252: write the wave-17-head container evide
 repro-pool-container-readiness-check:  ## D252: the wave-17-head readiness artifacts are the deterministic rendering; procedure is never read as execution evidence
 	uv run python scripts/repro_pool_container_readiness.py check
 
-repro-pool-execution-packet:  ## D258: write the exact wave-18-head sample/full manual-hosted container execution packets; runs no docker, no API and no world regeneration
+repro-pool-execution-packet:  ## D264: write the exact wave-18-head sample/full manual-hosted container execution packets; runs no docker, no API and no world regeneration
 	uv run python scripts/repro_pool_execution_packet.py write
 
-repro-pool-execution-packet-check:  ## D258: the exact-head execution packets are the deterministic rendering and stay typed prepared_not_executed; runs no docker, no API and no world regeneration
+repro-pool-execution-packet-check:  ## D264: the exact-head execution packets are the deterministic rendering and stay typed prepared_not_executed; runs no docker, no API and no world regeneration
 	uv run python scripts/repro_pool_execution_packet.py check
 
 realism-audit:  ## D068: rebuild the generator texture audit and the v3 overlay diagnostics (minutes; no API)
@@ -798,10 +798,10 @@ w17-adversarial-audit:  ## D254: rebuild the audit of the wave-17 integrated hea
 w17-adversarial-audit-check:  ## D254: write nothing; fails when the stored wave-17 final-head evidence is not exact-head red logical-test evidence, when an ENOSPC explanation is invented, when the owner-dossier dependency defect is hidden, when the small seed/skip/whitespace repairs regress, or when the record is not its rendering (also in the test suite)
 	@uv run python scripts/w17_adversarial_audit.py check
 
-w18-adversarial-audit:  ## D258: rebuild the audit of the wave-18 integrated head from git, the stored red final-head evidence, run-attempt evidence and committed artifacts (the exact five failures, red-run causality, stale release/paper/proof artifacts, closure and owner boundaries, frozen compliance and integration ordering omissions); writes results/audit/w18_adversarial/AUDIT.json and AUDIT.md, no network
+w18-adversarial-audit:  ## D261: rebuild the audit of the wave-18 integrated head from git, the stored red final-head evidence, run-attempt evidence and committed artifacts (the exact five failures, red-run causality, stale release/paper/proof artifacts, closure and owner boundaries, frozen compliance and integration ordering omissions); writes results/audit/w18_adversarial/AUDIT.json and AUDIT.md, no network
 	@uv run python scripts/w18_adversarial_audit.py build --write
 
-w18-adversarial-audit-check:  ## D258: write nothing; fails when the stored wave-18 red evidence is not exact-head logical-test evidence, when an environmental explanation is invented, when stale generated artifacts or integration ordering omissions are hidden, when wave-17 closure or owner debt is claimed closed, when a frozen/sealed input moved, or when the record is not its rendering (also in the test suite)
+w18-adversarial-audit-check:  ## D261: write nothing; fails when the stored wave-18 red evidence is not exact-head logical-test evidence, when an environmental explanation is invented, when stale generated artifacts or integration ordering omissions are hidden, when wave-17 closure or owner debt is claimed closed, when a frozen/sealed input moved, or when the record is not its rendering (also in the test suite)
 	@uv run python scripts/w18_adversarial_audit.py check
 
 release-records-status:  ## D171: print the ledger rows and the owner's choices; writes nothing
@@ -837,13 +837,13 @@ lane-check-tier-check:  ## D202/D223/D233: the static gate: every target added s
 lane-closedwave-debt-check:  ## D253: recompute the pinned wave-17 closed-wave non-applicability record from immutable git objects and byte-compare both committed files; runs no lane check and promotes nothing (also in the test suite)
 	@uv run python scripts/lane_closedwave_debt.py check
 
-lane-closedwave-readiness:  ## D258: write the pinned closed-wave lane-check completion readiness JSON and Markdown; runs no experiment and promotes nothing
+lane-closedwave-readiness:  ## D263: write the pinned closed-wave lane-check completion readiness JSON and Markdown; runs no experiment and promotes nothing
 	@uv run python scripts/lane_closedwave_readiness.py build
 
-lane-closedwave-readiness-check:  ## D258: recompute the pinned readiness artifact and byte-compare both committed files; runs no experiment, scans no live close and promotes nothing (also in the test suite)
+lane-closedwave-readiness-check:  ## D263: recompute the pinned readiness artifact and byte-compare both committed files; runs no experiment, scans no live close and promotes nothing (also in the test suite)
 	@uv run python scripts/lane_closedwave_readiness.py check
 
-lane-closedwave-readiness-scan:  ## D258: print a read-only live scan of the wave-17 closed-wave lane-check debt; writes nothing and never edits the lane-tier table or promotes a check
+lane-closedwave-readiness-scan:  ## D263: print a read-only live scan of the wave-17 closed-wave lane-check debt; writes nothing and never edits the lane-tier table or promotes a check
 	@uv run python scripts/lane_closedwave_readiness.py scan --wave w17
 
 slot-transition-check:  ## D190: results/ci/slot_transition/ is what git gives: for each archived wave the commit that added its archive, that each file is the blob of the slot commit there, that the slot was unchanged in its parent and that no record of a later wave was in that tree; waves from wave 11 on must hold, earlier ones are recorded as they are; wave 12 is recomputed as closed by wave 11's order; never about HEAD (also in the test suite)
@@ -1190,10 +1190,10 @@ fp-adjudication-owner-cascade-agenda:  ## D240: print the exact operator agenda:
 fp-adjudication-owner-cascade-drills:  ## D240: rerun the artifact-appearance and rollback cascade drills on temporary placeholder files; writes nothing in the repository
 	uv run python scripts/fp_adjudication_owner_cascade.py drills
 
-owner-decision-dossier:  ## D241/D244/D258: write the consolidated owner-decision execution dossier across prereg-v3, Hugging Face, arXiv, human FP adjudication, revenue field, seed-521 and the guarded close, plus the scratch fixed-point and adversarial dependency rehearsal; makes no decision
+owner-decision-dossier:  ## D241/D244/D262: write the consolidated owner-decision execution dossier across prereg-v3, Hugging Face, arXiv, human FP adjudication, revenue field, seed-521 and the guarded close, plus the scratch fixed-point and adversarial dependency rehearsal; makes no decision
 	uv run python scripts/owner_decision_execution_dossier.py
 
-owner-decision-dossier-check:  ## D241/D244/D258: regenerate in memory and byte-check the dossier, rendering and fixed-point rehearsal; verify explicit stable-input pins, unpinned closure-phase and future-follower dependencies, adversarial transcription refusals, consequences, rollback, commands, open states and no owner decision
+owner-decision-dossier-check:  ## D241/D244/D262: regenerate in memory and byte-check the dossier, rendering and fixed-point rehearsal; verify explicit stable-input pins, unpinned closure-phase and future-follower dependencies, adversarial transcription refusals, consequences, rollback, commands, open states and no owner decision
 	uv run python scripts/owner_decision_execution_dossier.py --check
 
 fp-status:   ## D082: progress of the hand audit per filed sheet (counts only, no code)

@@ -1,4 +1,4 @@
-"""Dependency-aware regeneration of the builder-pinned Hugging Face proofs (D258).
+"""Dependency-aware regeneration of the builder-pinned Hugging Face proofs (D268).
 
 The D089 cross-gzip receipt and the D114 offline-proof receipt byte-pin the builder
 scripts they were measured with. A repair to one of those scripts does not merely make
@@ -39,7 +39,7 @@ import hf_offline_proof as op
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "malha-hf-builder-cascade/1"
 SCAN_SCHEMA = "malha-hf-builder-cascade-scan/1"
-DECISION = "D258"
+DECISION = "D268"
 RECEIPT = "results/release/hf_builder_cascade.json"
 NOTE = "docs/HF_BUILDER_CASCADE.md"
 MAX_PASSES = 3
@@ -268,7 +268,7 @@ def render(r: dict) -> str:
     lines = [
         "# Hugging Face builder regeneration cascade (generated)", "",
         f"Written by `scripts/hf_builder_cascade.py run` from `{RECEIPT}`; do not edit by hand.",
-        "Post hoc engineering evidence (D258). It concerns release-proof regeneration only: no",
+        "Post hoc engineering evidence (D268). It concerns release-proof regeneration only: no",
         "episode, score or registered quantity is involved. Nothing was uploaded or submitted.", "",
         "## Fixed point", "",
         (f"Fixed point reached: **{'yes' if r['fixed_point'] else 'NO'}**. "

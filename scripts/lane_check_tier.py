@@ -194,12 +194,12 @@ TABLE = [
         "and static workflow wiring; runs no docker, no Tesseract, no hosted API and no world regeneration; seconds"),
     row("repro-pool-container-readiness", "D252", BUILDER, WORKER,
         "writes the readiness JSON and Markdown"),
-    # D258: executable exact-head container/manual-hosted execution packets, still unexecuted
-    row("repro-pool-execution-packet-check", "D258", CHECK, RECEIPT,
+    # D264: executable exact-head container/manual-hosted execution packets, still unexecuted
+    row("repro-pool-execution-packet-check", "D264", CHECK, RECEIPT,
         "recomputes the exact wave-18-head sample/full execution packets, parses their shell files "
         "and holds them to prepared_not_executed; runs no docker, no GitHub API, no Tesseract and "
         "no world regeneration; seconds"),
-    row("repro-pool-execution-packet", "D258", BUILDER, WORKER,
+    row("repro-pool-execution-packet", "D264", BUILDER, WORKER,
         "writes the execution packet JSON, Markdown and shell files"),
     # D203: the hand-over of the slot
     row("slot-handover-rehearsal-check", "D203", CHECK, WORKER,
@@ -391,13 +391,13 @@ TABLE = [
         "suite test",
         test="tests/test_w17_adversarial_audit.py::test_the_committed_record_is_current_and_is_its_rendering"),
     row("w17-adversarial-audit", "D254", BUILDER, WORKER, "writes the audit record"),
-    # D258: the audit of the wave-18 head
-    row("w18-adversarial-audit-check", "D258", CHECK, SUITE,
+    # D261: the audit of the wave-18 head
+    row("w18-adversarial-audit-check", "D261", CHECK, SUITE,
         "the suite runs the same read-only check on the committed audit; it reads stored red final-head "
         "and run-attempt evidence under results/ci/, so it is not a receipt-tier member, and the target "
         "would repeat the suite test",
         test="tests/test_w18_adversarial_audit.py::test_the_committed_record_is_current_and_is_its_rendering"),
-    row("w18-adversarial-audit", "D258", BUILDER, WORKER, "writes the audit record"),
+    row("w18-adversarial-audit", "D261", BUILDER, WORKER, "writes the audit record"),
     # D238: exact-final-head local-row export tracking
     row("final-head-export-tracking-check", "D238", CHECK, SUITE,
         "the suite runs the same read-only check on the committed tracking record; it reads the "
@@ -428,18 +428,18 @@ TABLE = [
         "writes the ordering artifact, its rendering and the operator commands"),
     row("closure-endgame-plan", "D249", TOOL, WORKER,
         "prints the ordering for the operator; judges nothing and writes nothing"),
-    # D258: closed-wave lane-check completion readiness without promotion
-    row("lane-closedwave-debt-check", "D258", CHECK, SUITE,
+    # D263: closed-wave lane-check completion readiness without promotion
+    row("lane-closedwave-debt-check", "D263", CHECK, SUITE,
         "the suite byte-checks the pinned wave-17 non-applicability record; the record is built from "
         "immutable git objects rather than the moving results/ci/ slot, and the target would repeat the suite test",
         test="tests/test_lane_closedwave_debt.py::test_the_committed_non_applicability_record_is_what_the_script_writes_from_the_pin"),
-    row("lane-closedwave-readiness-check", "D258", CHECK, SUITE,
+    row("lane-closedwave-readiness-check", "D263", CHECK, SUITE,
         "the suite byte-checks the pinned readiness artifact and its false-promotion refusals; the artifact is "
         "built from immutable git objects rather than the moving results/ci/ slot, and the target would repeat the suite test",
         test="tests/test_lane_closedwave_readiness.py::test_the_committed_readiness_record_is_what_the_script_writes_from_the_pin"),
-    row("lane-closedwave-readiness", "D258", BUILDER, WORKER,
+    row("lane-closedwave-readiness", "D263", BUILDER, WORKER,
         "writes the pinned readiness JSON and Markdown"),
-    row("lane-closedwave-readiness-scan", "D258", TOOL, WORKER,
+    row("lane-closedwave-readiness-scan", "D263", TOOL, WORKER,
         "prints a read-only live scan for the operator; writes nothing and never promotes a check"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",

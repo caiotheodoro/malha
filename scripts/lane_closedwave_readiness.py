@@ -1,4 +1,4 @@
-"""Closed-wave lane-check completion readiness, without promotion (D258).
+"""Closed-wave lane-check completion readiness, without promotion (D263).
 
     uv run python scripts/lane_closedwave_readiness.py build   # pinned readiness artifact
     uv run python scripts/lane_closedwave_readiness.py check   # byte-check that artifact
@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D258"
+DECISION = "D263"
 LANE = "lane-tier-closedwave-debt-completion"
 WAVE = "w17"
 PIN = "911a404e1a251889a5eb555436d31235933eef99"

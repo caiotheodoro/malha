@@ -1,4 +1,4 @@
-"""The wave-18 integrated head read hostilely against its verifier's report (D258, post hoc).
+"""The wave-18 integrated head read hostilely against its verifier's report (D261, post hoc).
 
     uv run python scripts/w18_adversarial_audit.py build --write   # record + rendering
     uv run python scripts/w18_adversarial_audit.py check           # write nothing
@@ -39,7 +39,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D258"
+DECISION = "D261"
 LANE = "adversarial-w18-closure-verifier-audit"
 AUDITED_HEAD = "911a404e1a251889a5eb555436d31235933eef99"
 AUDITED_BRANCH = "hillclimb/w18-integrated-malha"

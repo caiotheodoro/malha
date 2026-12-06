@@ -19449,7 +19449,7 @@ Reversal clause: revert this entry and the final entry of
 or revert the regeneration commits with it. Reversal restores the stale-base
 refusal on clones holding the wave-18 integrated ref; it does not change a
 frozen file, remove red evidence, close a wave or make any hosted run green.
-## D258 — wave-19 lane `exacthead-validation-closure-endgame` — POST HOC: the red wave-18 exact head is ledgered as failure evidence and the repair-to-closure ordering is machine-rehearsed; no close is executed here (2026-12-06)
+## D260 — wave-19 lane `exacthead-validation-closure-endgame` — POST HOC: the red wave-18 exact head is ledgered as failure evidence and the repair-to-closure ordering is machine-rehearsed; no close is executed here (2026-12-06)
 
 Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -19501,7 +19501,7 @@ the lane-tier probe/coverage refresh of this lane, and the focused tests of this
 store and ordering rehearsal; it does not make the wave-18 hosted run green,
 repair the generated-artifact cascade, close wave 17 or alter the separately
 stored wave-17 red evidence.
-## D258 — wave-19 lane `adversarial-w18-closure-verifier-audit`: the completed red wave-18 hosted run is pinned, stored and audited hostilely, and the release/paper/proof dependency cascade is regenerated without closing wave 17 or taking an owner action (2026-12-06)
+## D261 — wave-19 lane `adversarial-w18-closure-verifier-audit`: the completed red wave-18 hosted run is pinned, stored and audited hostilely, and the release/paper/proof dependency cascade is regenerated without closing wave 17 or taking an owner action (2026-12-06)
 
 Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
 under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
@@ -19568,7 +19568,7 @@ release-index, preflight, cross-gzip and offline-proof artifacts of this lane,
 and this entry. Reversal restores the stale generated artifacts and leaves the
 red wave-18 hosted run disclosed only outside the tree; it does not make that
 run green, close wave 17, create an owner decision or alter a frozen file.
-## D258 (wave-19 lane `owner-dossier-order-hardening-residual`) — POST HOC: owner-dossier byte pinning becomes explicitly classified, future volatile followers are unpinned by default, and adversarial fixed-point mutations are gated; no owner decision (2026-12-06)
+## D262 (wave-19 lane `owner-dossier-order-hardening-residual`) — POST HOC: owner-dossier byte pinning becomes explicitly classified, future volatile followers are unpinned by default, and adversarial fixed-point mutations are gated; no owner decision (2026-12-06)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -19619,14 +19619,14 @@ pull request. This is evidence-ordering hardening only.
   wave 18, does not store or disclose wave-18 hosted red evidence, and does not
   close wave 17; those remain integration work.
 
-Reversal clause: revert this entry, the D258 sections of
-`scripts/owner_decision_execution_dossier.py`, the D258 Makefile wording, the
+Reversal clause: revert this entry, the D262 sections of
+`scripts/owner_decision_execution_dossier.py`, the D262 Makefile wording, the
 focused test additions and the regenerated dossier/fixed-point artifacts,
 restoring the D244 design. That reversal also restores implicit byte pinning of
 unclassified future artifacts, the compiled-PDF byte pin and the missing
 adversarial transcription controls; it does not make any owner decision, alter
 frozen files, repair the wave-18 release cascade, or close a wave.
-## D258 — wave-19 lane `lane-tier-closedwave-debt-completion`: closed-wave lane-check debt has non-promoting completion/readiness machinery, the missing debt-check target exists, and covered strong checks are not miscounted as closed-wave debt (2026-12-06)
+## D263 — wave-19 lane `lane-tier-closedwave-debt-completion`: closed-wave lane-check debt has non-promoting completion/readiness machinery, the missing debt-check target exists, and covered strong checks are not miscounted as closed-wave debt (2026-12-06)
 
 Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
 under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
@@ -19701,7 +19701,7 @@ having no named Makefile check target, and the four closing-layer checks
 remain exactly as D257 left them, worker-only and unpromoted. No frozen file,
 sealed input, registered result, owner decision, ledger row, receipt or
 scientific claim depends on this entry.
-## D258 (wave-19 lane `fullpool-hosted-container-execution-readiness`) — POST HOC: exact wave-18-head sample/full manual-hosted container execution packets are executable and offline intake binding is validated, but everything remains `prepared_not_executed`; no hosted, full-pool or third-party reproduction is claimed (2026-12-06)
+## D264 (wave-19 lane `fullpool-hosted-container-execution-readiness`) — POST HOC: exact wave-18-head sample/full manual-hosted container execution packets are executable and offline intake binding is validated, but everything remains `prepared_not_executed`; no hosted, full-pool or third-party reproduction is claimed (2026-12-06)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -19775,7 +19775,7 @@ then again D252's: manual hosted/full-pool container procedure wiring without
 an executable exact-head packet or offline intake binder. Reverting this entry
 does not alter frozen files, pool inputs, any receipt, any image, any remote
 ref or any registered result.
-## D258 — fresh-validation interruption resilience: durable journals, serialization, source-mutation provenance and harvest scanning (2026-12-06)
+## D265 — fresh-validation interruption resilience: durable journals, serialization, source-mutation provenance and harvest scanning (2026-12-06)
 
 Post-freeze lane entry for `fresh-validation-interruption-resilience`. No frozen
 file is edited: nothing under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`,
@@ -19829,7 +19829,7 @@ Reversal clause: revert this entry, the changes in `scripts/ci_validate.py`,
 Reversal removes the durable journals, writer exclusion, source-mutation
 install refusal and harvest scanner; it does not create or destroy any
 validation receipt, close a wave or alter a scientific result.
-## D258 (wave-19 lane `paper-preflight-pdf-evidence-fixedpoint`) — POST HOC: the paper preflight and PDF evidence chain is regenerated at its fixed point, and the committed PDF pair has one canonical atomic scratch build (2026-12-06)
+## D266 (wave-19 lane `paper-preflight-pdf-evidence-fixedpoint`) — POST HOC: the paper preflight and PDF evidence chain is regenerated at its fixed point, and the committed PDF pair has one canonical atomic scratch build (2026-12-06)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -19888,7 +19888,7 @@ paper evidence under the reversal rules of the entries that created those files.
 Reversal restores the previously detectable stale-PDF state; it does not weaken
 the arXiv verifier, edit a frozen file, remove red-run evidence, close a wave or
 change a scientific result.
-## D258 (wave-19 lane `arxiv-manifest-provenance-fixedpoint`) — POST HOC: the provenance-to-arXiv-manifest dependency order is executable, with scratch mutation controls for the two stale modes the wave-18 verifier named; no submission or upload (2026-12-06)
+## D267 (wave-19 lane `arxiv-manifest-provenance-fixedpoint`) — POST HOC: the provenance-to-arXiv-manifest dependency order is executable, with scratch mutation controls for the two stale modes the wave-18 verifier named; no submission or upload (2026-12-06)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -19938,7 +19938,7 @@ Reversal clause: revert this entry, `scripts/arxiv_manifest_fixedpoint.py`,
 bytes produced by this lane. Reversal restores the wave-18 stale-manifest
 state and removes the mutation controls; it does not alter a frozen file,
 sealed input, scientific result, owner decision, upload, tag or submission.
-## D258 — wave-19 lane `hf-offline-proof-builder-cascade` — POST HOC: builder-pinned Hugging Face proof artifacts regenerate in dependency order to a scanned fixed point, with no manual hash edit; release/paper/CI closure remains open (2026-12-06)
+## D268 — wave-19 lane `hf-offline-proof-builder-cascade` — POST HOC: builder-pinned Hugging Face proof artifacts regenerate in dependency order to a scanned fixed point, with no manual hash edit; release/paper/CI closure remains open (2026-12-06)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -19990,3 +19990,65 @@ does not edit frozen files, hide red evidence, upload anything, make an owner
 decision or close the wave. If a later D107-wide regeneration engine subsumes
 this graph, this entry may be replaced by a dated entry naming that engine and
 its stronger fixed-point proof.
+## D269 — wave-19 integration: ten lane checkpoints are carried together, colliding post-hoc entries are renumbered in merge order, one frozen-base bookkeeping append is retained, and the generated-evidence cascade must be regenerated rather than hand-edited (2026-12-06)
+
+Post-freeze integration entry. No frozen file is edited: nothing under `src/`,
+no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, no owner decision file was written, and nothing was tagged, uploaded,
+submitted or opened as a pull request. No registered point, interval, decision
+or scientific status changes.
+
+- **Accepted checkpoints.** The integration carries ten worker checkpoints:
+  `hosted-red-five-logical-repair`, `exacthead-validation-closure-endgame`,
+  `adversarial-w18-closure-verifier-audit`,
+  `owner-dossier-order-hardening-residual`,
+  `lane-tier-closedwave-debt-completion`,
+  `fullpool-hosted-container-execution-readiness`,
+  `fresh-validation-interruption-resilience`,
+  `paper-preflight-pdf-evidence-fixedpoint`,
+  `arxiv-manifest-provenance-fixedpoint`, and
+  `hf-offline-proof-builder-cascade`. The first three overlap in red-evidence
+  storage and release/paper regeneration but are not identical: one supplies
+  the frozen-base-aware repaired evidence chain, one the repair-to-closure
+  ordering rehearsal, and one the hostile audit. The remaining lanes supply
+  disjoint owner-dossier hardening, closed-wave readiness, container execution
+  preparation, interruption resilience, paper/PDF rebuild machinery, arXiv
+  fixed-point machinery and Hugging Face builder-cascade machinery.
+- **Collision repair.** Every lane used the next visible post-hoc number
+  D258, and several also used D259 for the same frozen-base bookkeeping
+  append. Only the unmerged post-hoc headings and their lane-local references
+  are renumbered, in the merge order above except that the canonical red
+  repair remains D258 and the single retained frozen-base bookkeeping entry
+  remains D259: D260 exact-head closure ordering, D261 hostile wave-18 audit,
+  D262 owner-dossier hardening, D263 closed-wave readiness, D264 execution
+  packets, D265 fresh-validation resilience, D266 paper-preflight fixed point,
+  D267 arXiv-manifest fixed point and D268 Hugging Face builder cascade. The
+  duplicate frozen-base entries are not repeated; the one identical append in
+  `results/provenance/frozen_bases.json` is retained once. No heading of a
+  frozen integrated base is edited.
+- **Generated artifacts.** Merge conflicts in generated evidence were not
+  resolved by inventing bytes or copying hashes. Where both sides carried the
+  same red evidence, the frozen-base-aware copy was retained; where a lane's
+  generated downstream artifact conflicted with the combined source state, the
+  conflict resolution is explicitly temporary and the owning program must be
+  rerun. The final integration commit is acceptable only if the provenance,
+  paper/arXiv, release-index, preflight, cross-gzip, offline-proof, owner
+  dossier, lane-tier, readiness, execution-packet, closure-ordering and audit
+  checks read their own regenerated artifacts as current. Disk cleanup or a
+  green-looking file copied from another lane is not a repair.
+- **Boundary.** This integration does not close wave 17 or wave 18, does not
+  count red hosted artifacts as validation, does not treat prepared container
+  packets as execution evidence, does not promote worker-only lane checks, and
+  does not resolve any owner decision. The exact red wave-18 hosted run
+  47623270817 at `911a404e1a251889a5eb555436d31235933eef99` remains stored as
+  failure evidence. The hosted evidence names five logical generated-artifact
+  failures for wave 18; this entry neither inflates that count nor hides the
+  separately stored wave-17 red rows. Hosted observation of the repaired
+  integration head remains a later evidence step after push.
+
+Reversal clause: revert this entry and the integration-only renumbering edits,
+then unmerge the ten worker branches named above. Reversal restores the
+uncoordinated lane states and the wave-18 generated-artifact red state; it does
+not delete the stored red evidence as evidence, does not validate either open
+wave, and does not perform an owner action.

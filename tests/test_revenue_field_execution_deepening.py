@@ -175,10 +175,73 @@ def test_the_cascade_scratch_rehearsal_covers_the_merge_suffixes_and_refusals():
     assert cases["deepening_input_changed_after_merge"]["rebuild_order"] == ["deepening", "execution"]
     assert cases["execution_input_changed_after_merge"]["rebuild_order"] == ["execution"]
     assert cases["deepening_census_changed_after_merge"]["rebuild_order"] == ["deepening", "execution"]
+    assert cases["simultaneous_merge_inputs_take_the_union_in_order"]["passed"] is True
+    assert cases["merge_conflicted_input_is_localised_and_order_survives"]["passed"] is True
+    assert cases["merge_conflicted_reports_use_the_conservative_suffix"]["passed"] is True
+    assert cases["malformed_pin_shape_is_refused"]["passed"] is True
+    assert cases["schema_substitution_is_refused"]["passed"] is True
     assert cases["direct_self_reference_is_a_control_failure"]["passed"] is True
     assert cases["direct_self_reference_is_a_control_failure"]["rebuild_order"] == []
     assert cases["dependency_cycle_is_a_control_failure"]["passed"] is True
     assert cases["dependency_cycle_is_a_control_failure"]["rebuild_order"] == []
+
+
+def test_the_hardened_cascade_schema_and_adversarial_controls_hold_on_this_tree():
+    rep = _cascade()
+    assert rep["_schema"] == "malha-revenue-field-cascade-2"
+    assert rep["hardening"]["decision"] == "D233"
+    assert rep["hardening"]["no_adoption"] is True
+    assert rep["conservative_inference_fallback"] == []
+    for stage in rep["stages"].values():
+        assert stage["schema_valid"] is True
+        assert stage["schema_findings"] == []
+        assert stage["pin_shape_findings"] == []
+        assert stage["input_file_type_findings"] == []
+        assert stage["output_file_type_findings"] == []
+        assert stage["report_merge_conflict_marker_lines"] == []
+        assert stage["merge_conflict_marker_inputs"] == []
+        assert stage["merge_conflict_marker_outputs"] == []
+        assert stage["dependency_inference_compromised"] is False
+
+
+def test_owner_choice_consequences_are_measured_in_scratch_and_adopt_nothing():
+    rep = _cascade()
+    consequences = rep["owner_choice_consequences"]
+    assert consequences["no_option_recommended"] is True
+    assert consequences["no_patch_applied_to_this_tree"] is True
+    assert consequences["options_compared"] == ["K", "B", "W", "C"]
+    per = consequences["per_option"]
+    assert sorted(per) == ["B", "C", "K", "W"]
+    assert per["K"]["patches_in_order"] == []
+    assert per["K"]["cascade_rebuild_order"] == []
+    assert per["K"]["owner_decision_entry_and_file_required"] is False
+    full = ["lineage", "rehearsal", "deepening", "execution"]
+    for opt in ("B", "W", "C"):
+        row = per[opt]
+        assert row["owner_decision_entry_and_file_required"] is True
+        assert row["frozen_edit_authorization_required"] is True
+        assert row["frozen_gate_authorization_required"] is True
+        assert row["forward_patch_application_in_scratch"]["every_forward_applied"] is True
+        assert row["reverse_patch_application_in_reverse_order"] is True
+        assert row["workspace_bytes_after_rollback_equal_before"] is True
+        assert row["cascade_rebuild_order"] == full
+        assert sorted(row["cascade_directly_stale_stages"]) == ["deepening", "lineage", "rehearsal"]
+        assert row["new_python_files_that_move_the_deepening_census"] == [
+            "src/malha/eval/revenue.py", "tests/test_revenue_entry_points.py"]
+        assert row["no_adoption_package_must_be_replaced"] is True
+        assert row["adopted_here"] is False
+        assert row["owner_decision_written_here"] is False
+        assert row["h5_wording_interaction"] == "none"
+
+
+def test_pin_path_and_digest_shape_controls_are_not_vacuous():
+    assert E._pin_path_problem("a/b.json") is None
+    for bad in ("./a/b.json", "a//b.json", "a/../b.json", "/a/b.json", "a\\b.json"):
+        assert E._pin_path_problem(bad), bad
+    assert E._pin_digest_problem("0" * 64, "sha256") is None
+    assert E._pin_digest_problem("0" * 40, "git_blob") is None
+    assert E._pin_digest_problem("0" * 64, "git_blob") == "wrong_length"
+    assert E._pin_digest_problem("A" * 64, "sha256") == "not_lowercase_hex"
 
 
 def test_cascade_diagnostics_redact_even_embedded_pin_like_hex():

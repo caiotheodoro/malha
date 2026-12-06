@@ -11,10 +11,11 @@ run changed between the receipt's commit and that reference. It is generated fro
 tracked receipts and git objects, carries no timestamp, and is checked byte-for-byte by
 recomputing it.
 
-The matrix is deliberately narrow. It is about tracked local container receipts. A sample
+The matrix is deliberately narrow. It is about tracked container receipts. A sample
 row is never full-pool reproduction; a same-input row is not exact-reference execution;
-and no row here is hosted or third-party evidence. Absence fields mean absence from the
-tracked container receipts in this tree, not proof that no other evidence exists anywhere.
+a GitHub-hosted row is self-reported hosted evidence only, and no container row here is
+third-party evidence by itself. Absence fields mean absence from the tracked container
+receipts in this tree, not proof that no other evidence exists anywhere.
 """
 from __future__ import annotations
 
@@ -82,23 +83,25 @@ def _scope_and_effect(r: dict) -> tuple[str, str]:
     return requested, effective
 
 
-def _evidence_class(outcome: str, scope: str, relation: str) -> str:
+def _evidence_class(outcome: str, scope: str, relation: str, runner_kind: str = "local") -> str:
     if outcome == "mismatch":
         return "mismatch_not_reproduction"
     if outcome not in ("reproduced_sample", "reproduced_full"):
         return "no_reproduction"
     kind = "full" if outcome == "reproduced_full" and scope == "full" else "sample"
+    runner = "hosted" if runner_kind == "github-actions" else "local"
     if relation == "exact_reference_commit":
-        return f"exact_reference_{kind}_local_container"
+        return f"exact_reference_{kind}_{runner}_container"
     if relation == "same_inputs_as_reference":
-        return f"current_input_{kind}_local_container"
-    return f"historical_{kind}_local_container"
+        return f"current_input_{kind}_{runner}_container"
+    return f"historical_{kind}_{runner}_container"
 
 
 def _never_evidence_for(r: dict, effective_scope: str) -> list[str]:
     never = [LATER, OTHER_MACHINE]
     if (r.get("runner") or {}).get("kind") == "local":
-        never += [HOSTED, THIRD_PARTY]
+        never.append(HOSTED)
+    never.append(THIRD_PARTY)
     if not (r.get("outcome") == "reproduced_full" and effective_scope == "full"):
         never.insert(0, FULL)
     return never
@@ -126,10 +129,12 @@ def receipt_row(path: Path, reference: str) -> dict:
     image = r.get("image") or {}
     full = outcome == "reproduced_full" and effective == "full"
     reproduced = outcome in ("reproduced_sample", "reproduced_full")
-    klass = _evidence_class(outcome, effective, relation)
+    runner_kind = (r.get("runner") or {}).get("kind")
+    klass = _evidence_class(outcome, effective, relation, runner_kind)
     may = [] if not reproduced else [klass]
     if reproduced and relation == "exact_reference_commit":
-        may.append(f"current_input_{'full' if full else 'sample'}_local_container")
+        runner = "hosted" if runner_kind == "github-actions" else "local"
+        may.append(f"current_input_{'full' if full else 'sample'}_{runner}_container")
     return {
         "file": str(path.relative_to(ROOT)),
         "receipt_sha256": _sha256(data),
@@ -139,7 +144,7 @@ def receipt_row(path: Path, reference: str) -> dict:
         "outcome": outcome,
         "requested_scope": requested,
         "effective_scope": effective,
-        "runner_kind": (r.get("runner") or {}).get("kind"),
+        "runner_kind": runner_kind,
         "worlds_regenerated": pc.get("worlds_regenerated", 0),
         "worlds_matching": pc.get("worlds_matching", 0),
         "exact_inspected_image_reference": bool(
@@ -182,10 +187,15 @@ def build_matrix(reference_commit: str, reference_label: str = "the reference co
     current_full = any(
         r["outcome"] == "reproduced_full" and r["inputs_current_at_reference"] for r in rows)
     any_full = any(r["outcome"] == "reproduced_full" for r in rows)
+    hosted_repro = any(
+        r["outcome"] in ("reproduced_sample", "reproduced_full")
+        and r["runner_kind"] == "github-actions" for r in rows)
     absent = []
     if not exact_full:
         absent.append("full_pool_container_reproduction")
-    absent += ["hosted_execution", "third_party_execution"]
+    if not hosted_repro:
+        absent.append("hosted_execution")
+    absent.append("third_party_execution")
     return {
         "schema": SCHEMA,
         "what": "tracked container receipts classified against one reference commit; scope, "
@@ -202,7 +212,7 @@ def build_matrix(reference_commit: str, reference_label: str = "the reference co
             "exact_reference_full_pool_local_container_reproduction": exact_full,
             "current_input_full_pool_local_container_reproduction_at_reference": current_full,
             "any_tracked_full_pool_container_reproduction": any_full,
-            "hosted_container_reproduction_in_tracked_container_receipts": False,
+            "hosted_container_reproduction_in_tracked_container_receipts": hosted_repro,
             "third_party_container_reproduction_in_tracked_container_receipts": False,
             "sample_rows_counted_as_full_pool": sum(
                 1 for r in rows
@@ -239,10 +249,10 @@ def semantic_problems(m: dict) -> list[str]:
             bad.append(f"{row.get('file')}: a sample row is counted as full-pool evidence")
         if outcome == "reproduced_sample" and FULL not in row.get("never_evidence_for", []):
             bad.append(f"{row.get('file')}: a sample row does not exclude full-pool evidence")
-        if row.get("runner_kind") == "local":
-            for x in (HOSTED, THIRD_PARTY):
-                if x not in row.get("never_evidence_for", []):
-                    bad.append(f"{row.get('file')}: a local row does not exclude {x}")
+        if THIRD_PARTY not in row.get("never_evidence_for", []):
+            bad.append(f"{row.get('file')}: a container row does not exclude third-party execution")
+        if row.get("runner_kind") == "local" and HOSTED not in row.get("never_evidence_for", []):
+            bad.append(f"{row.get('file')}: a local row does not exclude hosted execution")
         if row.get("exact_reference_commit"):
             if row.get("reference_relation") != "exact_reference_commit":
                 bad.append(f"{row.get('file')}: exactness and its relation disagree")
@@ -250,8 +260,20 @@ def semantic_problems(m: dict) -> list[str]:
                 bad.append(f"{row.get('file')}: an exact reference row is not input-current")
         elif "exact_reference" in str(row.get("evidence_class")):
             bad.append(f"{row.get('file')}: non-exact evidence uses an exact-reference class")
+        if outcome in ("reproduced_sample", "reproduced_full"):
+            if row.get("runner_kind") == "github-actions" and \
+                    "_hosted_container" not in str(row.get("evidence_class")):
+                bad.append(f"{row.get('file')}: a hosted reproduction does not use a hosted class")
+            if row.get("runner_kind") == "local" and \
+                    "_local_container" not in str(row.get("evidence_class")):
+                bad.append(f"{row.get('file')}: a local reproduction does not use a local class")
     if claims.get("sample_rows_counted_as_full_pool") != 0:
         bad.append("at least one sample row is counted as full-pool evidence")
+    hosted_repro = any(
+        r.get("outcome") in ("reproduced_sample", "reproduced_full")
+        and r.get("runner_kind") == "github-actions" for r in rows)
+    if claims.get("hosted_container_reproduction_in_tracked_container_receipts") != hosted_repro:
+        bad.append("the hosted-reproduction aggregate does not follow from the rows")
     exact_full = any(
         r.get("exact_reference_commit") and r.get("outcome") == "reproduced_full"
         and r.get("effective_scope") == "full" for r in rows)
@@ -307,20 +329,29 @@ def cmd_write(a) -> int:
 
 
 def cmd_check(a) -> int:
-    path = Path(a.matrix)
-    bad = check_matrix(path)
-    for b in bad:
-        print(f"repro_pool_evidence check: {b}", file=sys.stderr)
-    if bad:
+    if a.matrix:
+        paths = [Path(a.matrix)]
+    else:
+        paths = sorted((ROOT / "results" / "repro" / "pool_env").glob("container_evidence_matrix*.json"))
+    if not paths:
+        print("repro_pool_evidence check: no tracked evidence matrix", file=sys.stderr)
         return 1
-    m = json.loads(path.read_text())
-    c = m["claims"]
-    print(f"repro_pool_evidence check: ok: {path.name}; reference "
-          f"{m['reference']['commit'][:12]}; exact-reference sample "
-          f"{c['exact_reference_sample_local_container_reproduction']}, exact-reference "
-          f"full-pool {c['exact_reference_full_pool_local_container_reproduction']}; "
-          "no sample row counts as full-pool reproduction")
-    return 0
+    failed = False
+    for path in paths:
+        bad = check_matrix(path)
+        for b in bad:
+            print(f"repro_pool_evidence check: {path.name}: {b}", file=sys.stderr)
+        if bad:
+            failed = True
+            continue
+        m = json.loads(path.read_text())
+        c = m["claims"]
+        print(f"repro_pool_evidence check: ok: {path.name}; reference "
+              f"{m['reference']['commit'][:12]}; exact-reference sample "
+              f"{c['exact_reference_sample_local_container_reproduction']}, exact-reference "
+              f"full-pool {c['exact_reference_full_pool_local_container_reproduction']}; "
+              "no sample row counts as full-pool reproduction")
+    return 1 if failed else 0
 
 
 def main() -> int:
@@ -333,7 +364,7 @@ def main() -> int:
     w.add_argument("--out", default=str(MATRIX))
     w.set_defaults(fn=cmd_write)
     c = sub.add_parser("check")
-    c.add_argument("--matrix", default=str(MATRIX))
+    c.add_argument("--matrix", help="one matrix; default checks every tracked container_evidence_matrix*.json")
     c.set_defaults(fn=cmd_check)
     a = ap.parse_args()
     return a.fn(a)

@@ -126,10 +126,11 @@ def test_a_reproduction_in_the_container_reads_as_a_local_sample(tmp_path):
     r = _reproduced(tmp_path)
     assert r["outcome"] == "reproduced_sample" and not C.receipt_problems(r)
     assert r["runner"] == {"kind": "local", "container": "docker", "github": None}
-    assert "not a hosted runner" in r["reading"] and "not all of" in r["reading"]
+    assert "runner block says whether" in r["reading"] and "not all of" in r["reading"]
+    assert "not third-party confirmation" in r["reading"]
     assert r["run"]["network"] == "none" and r["image"]["base_pinned_by_digest"] is True
-    assert r["harness_version"] == 2 and r["pool_scope"] == "sample"
-    assert r["claim"] == C.claim_for("reproduced_sample")
+    assert r["harness_version"] == 3 and r["pool_scope"] == "sample"
+    assert r["claim"] == C.claim_for("reproduced_sample", "local")
     assert r["claim"]["full_pool_reproduction"] is False
     assert r["run"]["image_reference"] == r["image"]["id"]
     assert r["run"]["image_reference"] in r["run"]["argv"]
@@ -148,6 +149,56 @@ def test_a_full_reproduction_is_possible_only_under_the_full_program(tmp_path):
     assert r["run"]["inner_program_sha256"] == C._sha256(C.INNER_FULL.encode())
     as_sample = C.build_receipt(state, p, _left(state, inner), cpus=2, workers=2, scope="sample")
     assert C.receipt_problems(as_sample)
+
+
+def test_a_v3_receipt_can_carry_self_reported_github_hosted_runner_metadata(tmp_path):
+    state, p = _ready(tmp_path)
+    inner = _inner(tmp_path, state)
+    github = {"GITHUB_RUN_ID": "12345", "GITHUB_RUN_ATTEMPT": "1",
+              "GITHUB_WORKFLOW": "repro-pool-container", "GITHUB_JOB": "container-pool-reproduction",
+              "GITHUB_SHA": state["commit"], "GITHUB_REF": "refs/heads/x",
+              "GITHUB_REPOSITORY": "o/r", "RUNNER_OS": "Linux", "ImageOS": "ubuntu24"}
+    runner = {"kind": "github-actions", "github": github}
+    r = C.build_receipt(state, p, _left(state, inner), cpus=2, workers=2, runner=runner)
+    assert r["harness_version"] == 3 and r["outcome"] == "reproduced_sample"
+    assert not C.receipt_problems(r)
+    assert r["runner"]["kind"] == "github-actions"
+    assert r["claim"]["hosted_run"] is True
+    assert r["claim"]["full_pool_reproduction"] is False
+    assert "not third-party confirmation" in r["reading"]
+    assert r["inner_receipt"]["runner"]["kind"] == "local"  # no GitHub variable crosses into the container
+
+    missing = copy.deepcopy(r)
+    missing["runner"]["github"].pop("GITHUB_RUN_ID")
+    assert C.receipt_problems(missing)
+    wrong_claim = copy.deepcopy(r)
+    wrong_claim["claim"]["hosted_run"] = False
+    assert C.receipt_problems(wrong_claim)
+    forged_local = copy.deepcopy(r)
+    forged_local["runner"] = {"kind": "local", "container": "docker", "github": github}
+    assert C.receipt_problems(forged_local)
+    unknown = copy.deepcopy(r)
+    unknown["runner"]["kind"] = "self-hosted-mystery"
+    assert C.receipt_problems(unknown)
+    not_object = copy.deepcopy(r)
+    not_object["runner"] = "github-actions"
+    assert C.receipt_problems(not_object)
+
+
+def test_v1_and_v2_receipts_cannot_be_relabelled_as_hosted(tmp_path):
+    r = _reproduced(tmp_path)
+    for version in (1, 2):
+        old = copy.deepcopy(r)
+        old["harness_version"] = version
+        old["reading"] = C.OUTCOMES_V1_2[old["outcome"]]
+        if version == 1:
+            old.pop("claim", None)
+        else:
+            old["claim"] = C.claim_for(old["outcome"])
+        old["runner"] = {"kind": "github-actions", "container": "docker",
+                         "github": {"GITHUB_RUN_ID": "1", "GITHUB_WORKFLOW": "x",
+                                    "GITHUB_SHA": old["git_commit"]}}
+        assert C.receipt_problems(old), version
 
 
 def test_refusals_are_receipts_and_none_is_a_reproduction(tmp_path):
@@ -457,9 +508,11 @@ def test_runbook_makefile_and_container_file_agree_with_the_script():
     assert re.search(r"apt-get install[^\n]*\n\s+libfribidi0", docker)  # Raqm needs it
     assert not re.search(r"apt-get install(?:[^\n]*\\\n)*[^\n]*tesseract", docker)
     assert "repro-pool-full-receipt" in mk and "repro-pool-evidence-check" in mk
+    assert "repro-pool-container-readiness-check" in mk
     assert "container_receipt_w15.json" in book and "container_receipt_w16.json" in book
     assert "container_receipt_w17.json" in book
-    assert "container_evidence_matrix_w16.json" in book
+    assert "container_evidence_matrix_w16.json" in book and "container_evidence_matrix_w17.json" in book
+    assert "container_evidence_readiness_w17.json" in book and "workflow_dispatch" in book
     assert "exact inspected image" in book and "never evidence of the whole pool" in book
     assert "no full-pool container reproduction is claimed" in book
     assert "tracked_container_evidence_absent_at_reference" in book

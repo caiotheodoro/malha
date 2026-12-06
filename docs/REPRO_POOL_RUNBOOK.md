@@ -1,7 +1,7 @@
 # The pool check and its Tesseract: what a machine can say, and how to make it say more
 
 Post hoc (`docs/DECISIONS.md` D193; the exact-image and scope work is D216,
-the exact wave-16-head refresh and evidence matrix D237).
+the exact wave-16-head refresh and evidence matrix D237, the hosted-runner readiness work D244).
 This note changes no registered file, result or reading. It is about one
 command, `make repro-pool` (tier 3 of `docs/REPRODUCTION.md`), and the one
 thing outside the repository that it depends on.
@@ -94,6 +94,8 @@ hosted run. It runs no Tesseract and contacts nothing.
 | `results/repro/pool_env/container_receipt_w16.json` | local, in a docker container without network (D224) | the sample at the wave-15 integrated head; current-input evidence there, not exact evidence of the wave-16 final head |
 | `results/repro/pool_env/container_receipt_w17.json` | local, in a docker container without network (D237) | the sample at the exact wave-16 integrated final head; never the whole pool |
 | `results/repro/pool_env/container_evidence_matrix_w16.json` | generated from the tracked container receipts and git objects (D237) | machine-readable separation of exact-reference, same-input and historical rows; no sample row is full-pool evidence |
+| `results/repro/pool_env/container_evidence_matrix_w17.json` | generated from the same rules against the wave-17 integrated head (D244) | the wave-16-head sample receipt is current-input evidence there, not exact-reference execution; full-pool/hosted/third-party evidence remain absent |
+| `results/repro/pool_env/container_evidence_readiness_w17.json` / `.md` | generated readiness report (D244) | procedure wiring is separated from evidence: full-pool and manual hosted routes are ready-but-not-run; no third-party submission exists |
 
 The fourth row is the receipt of the machine this note was first written on. Its
 outcome is `refused_environment`: the binary on `PATH` there is outside 5.x,
@@ -210,19 +212,63 @@ inspected image id. That closes exact-final-head local sample container
 evidence for that commit only; it is still not full-pool reproduction,
 not hosted evidence and not third-party evidence.
 
+Harness v3 (D244) changes what a **new** receipt can say about the machine
+without rewriting the historical v1/v2 receipts. The outer harness reads the
+same GitHub runner variables as `scripts/repro_pool_env.py`; a v3 receipt may
+therefore carry `runner.kind: github-actions` with the run id, attempt,
+workflow, job, sha and runner image it was handed. The in-container pool
+receipt ordinarily remains `local`, because those variables are not passed
+through the container. The GitHub block is self-reported environment metadata:
+it is confirmation only when the corresponding Actions run is independently
+observed, and even then it is not third-party execution. The v3 claim boundary
+makes `hosted_run` follow the runner field, while a sample still never becomes
+full-pool evidence and no receipt extends to another commit or machine. V1/v2
+receipts remain read under their historical local-only rules; relabelling one
+as hosted is rejected.
+
 `results/repro/pool_env/container_evidence_matrix_w16.json` is the generated
 machine-readable matrix for the wave-16 reference head. It classifies every
 tracked container receipt as exact-reference, same-input or historical and
 separately records sample/full scope, local runner status, the input paths
-that changed, the full-pool bit and explicit absences. `make
-repro-pool-evidence-check` recomputes the matrix from the tracked receipts
-and git objects and rejects edited or stale bytes. The full-pool container
-run was not executed in either worker phase: regenerating every selected
-world is beyond the worker-phase resource envelope, so no full-pool container
-reproduction is claimed. That absence is not repaired by any sample receipt;
-it remains visible in each receipt's `claim`, in the matrix's
-`tracked_container_evidence_absent_at_reference`, and in
+that changed, the full-pool bit and explicit absences.
+`results/repro/pool_env/container_evidence_matrix_w17.json` applies the same
+rules to the wave-17 integrated head. There the wave-16 and wave-17 sample
+receipts are same-input rows, not exact-reference execution: no input path of
+the pool run differs, but no container was built or run at the wave-17 head
+itself. `make repro-pool-evidence-check` recomputes every tracked matrix from
+the tracked receipts and git objects and rejects edited or stale bytes. The
+full-pool container run was not executed in either worker phase: regenerating
+every selected world is beyond the worker-phase resource envelope, so no full-pool container reproduction is claimed. That absence is not repaired by
+any sample receipt; it remains visible in each receipt's `claim`, in the
+matrix's `tracked_container_evidence_absent_at_reference`, and in
 `make repro-pool-status --json`.
+
+`results/repro/pool_env/container_evidence_readiness_w17.json` and its Markdown
+rendering are the D244 readiness report at the wave-17 integration head. They
+separate evidence from procedure. The local full-pool procedure is implemented
+and priced as every committed pool world, but is `procedure_ready_not_executed`;
+the manual hosted workflow is `procedure_ready_not_run`; the wave-17 reference
+tree itself is not hosted-container-ready because its harness predates v3
+runner metadata; and third-party execution is absent because no independent
+operator submission or attestation exists. `make
+repro-pool-container-readiness-check` recomputes both files byte-for-byte and
+rejects sample promotion, hosted overclaiming or a third-party claim.
+
+**Manual hosted container route (procedure, not yet evidence).**
+`.github/workflows/repro-pool-container.yml` is deliberately
+`workflow_dispatch`-only. It requires an exact 40-hex commit, checks out that
+commit with full history, refuses a commit whose harness predates v3 hosted
+runner metadata, builds the image through the harness, runs the requested
+sample or full scope, checks the receipt shape, enforces the requested outcome
+and uploads the receipt as an artifact. The full scope additionally requires
+the literal confirmation `REGENERATE-EVERY-SELECTED-WORLD`. The workflow does
+not push an image, commit a receipt, open a pull request or publish anything.
+Because the workflow was not run for this artifact, it is readiness wiring
+only. A later green manual run is not automatically tracked evidence either:
+its uploaded receipt must be preserved and read by
+`scripts/repro_pool_container.py check --receipt` before it is cited, and even
+then it is self-reported GitHub-hosted evidence rather than third-party
+confirmation.
 
 What is pinned in the image: the base by digest, uv by version, micromamba by
 SHA-256, the Tesseract packages by the lock, the Python packages by `uv.lock`.
@@ -278,7 +324,10 @@ No image is built and no container started. `tests/test_repro_pool_container.py`
 holds those cases and the tamperings of a container reproduction (network left
 on, another commit inside, changed or extra files inside, Pillow without Raqm,
 a Tesseract from `PATH`, a hosted label, a sample presented as the whole pool,
-and a rewritten claim boundary).
+and a rewritten claim boundary). The D244 controls and tests additionally accept a
+self-consistent v3 GitHub-hosted runner block while rejecting missing run ids,
+a mismatched hosted claim, a hosted relabelling of v1/v2 receipts and a local
+runner carrying GitHub metadata.
 
 ## What this does not settle
 
@@ -289,17 +338,22 @@ and a rewritten claim boundary).
 - The hosted workflow does not call `repro-pool-receipt`. Hosted evidence of
   the pool sample is still the `repro_pool_sample` step of the
   `scripts/ci_validate.py` receipt.
-- Each container receipt is one local run on one machine, at the commit it
-  names. A sample receipt is not every world, and no container receipt is a
-  statement about a later commit; `make repro-pool-container-check` prints
-  which inputs changed since and refuses to call current-input evidence exact
-  final-head evidence. The wave-17 matrix makes the same distinction
-  machine-readable against the wave-16 reference: exact-reference sample
-  evidence exists there, while full-pool, hosted and third-party container
-  evidence remain absent from the tracked container receipts. The image is on
-  one machine and in no registry. The full-pool container path is implemented
-  and dry-run printable, but unless a tracked receipt has outcome
-  `reproduced_full`, no full-pool container reproduction is claimed.
+- Each container receipt is one run on one machine, at the commit it names;
+  the tracked receipts so far are local, while a future v3 receipt may be
+  self-reported GitHub-hosted. A sample receipt is not every world, and no
+  container receipt is a statement about a later commit;
+  `make repro-pool-container-check` prints which inputs changed since and
+  refuses to call current-input evidence exact final-head evidence. The w16
+  matrix makes the distinction machine-readable against the wave-16 reference:
+  exact-reference sample evidence exists there, while full-pool, hosted and
+  third-party container evidence remain absent. The w17 matrix applies the
+  same rules at the wave-17 integration head, where the sample evidence is
+  current-input but not exact-reference. The image is on one machine and in
+  no registry. The full-pool container path is implemented and dry-run
+  printable, but unless a tracked receipt has outcome `reproduced_full`, no full-pool container reproduction is claimed. The D244 readiness artifact
+  keeps the same absences visible at the wave-17 integration head while
+  recording that the manual hosted and full-pool procedures are wired but
+  unexecuted.
 - The D193 probe does not read Pillow's text layout, so a machine without
   FriBiDi is not refused by `make repro-pool`; it gets a mismatch on every
   world. Only the container harness reads it.

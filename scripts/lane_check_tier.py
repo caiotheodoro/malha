@@ -185,6 +185,12 @@ TABLE = [
     row("repro-pool-evidence-check", "D237", CHECK, RECEIPT,
         "recomputes the committed matrix from tracked receipts and git objects; runs no docker, "
         "no Tesseract and no world regeneration; seconds"),
+    # D244: hosted/full-pool container-evidence readiness without execution
+    row("repro-pool-container-readiness-check", "D244", CHECK, RECEIPT,
+        "recomputes the wave-17-head readiness JSON and Markdown from tracked receipts, git objects "
+        "and static workflow wiring; runs no docker, no Tesseract, no hosted API and no world regeneration; seconds"),
+    row("repro-pool-container-readiness", "D244", BUILDER, WORKER,
+        "writes the readiness JSON and Markdown"),
     # D203: the hand-over of the slot
     row("slot-handover-rehearsal-check", "D203", CHECK, WORKER,
         "reads and rehearses on results/ci/, so no receipt covers it. The wave-16 experiment is of "
@@ -432,6 +438,7 @@ WORKER_JUSTIFICATIONS = {
     "repro-pool-full-receipt": {"kind": TOOL_HOST_OR_NETWORK},
     "repro-pool-container-full-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
     "repro-pool-container-full-receipt": {"kind": TOOL_HOST_OR_NETWORK},
+    "repro-pool-container-readiness": {"kind": BUILDER_WRITES},
     "slot-handover-rehearsal-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "slot-handover-rehearsal": {"kind": BUILDER_WRITES},
     "slot-handover-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},

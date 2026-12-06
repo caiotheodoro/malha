@@ -1,5 +1,5 @@
 {
-  "commit": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
+  "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -7,18 +7,24 @@
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
   "paths_changed_outside_this_lane_s_files": [
-    "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
-    "docs/V3X_SEED521_EXECUTION_READINESS.md",
-    "docs/V3X_SEED521_OWNER_READINESS.md",
-    "docs/W17_INTEGRATION_REPORT.md",
-    "results/owner_decision_execution_dossier/DOSSIER.json",
-    "results/revenue_field_deepening/deepening.json",
-    "results/revenue_field_execution/execution.json",
-    "results/v3x_seed521/execution_readiness/REPORT.json",
-    "results/v3x_seed521/owner_readiness/REPORT.json"
+    ".github/workflows/repro-pool-container.yml",
+    "docs/REPRO_POOL_RUNBOOK.md",
+    "results/repro/pool_env/container_evidence_matrix_w17.json",
+    "results/repro/pool_env/container_evidence_readiness_w17.json",
+    "results/repro/pool_env/container_evidence_readiness_w17.md",
+    "scripts/repro_pool_container.py",
+    "scripts/repro_pool_container_readiness.py",
+    "scripts/repro_pool_evidence.py",
+    "tests/test_repro_pool_container.py",
+    "tests/test_repro_pool_container_readiness.py",
+    "tests/test_repro_pool_evidence.py"
   ],
   "rows_probed_at": {
     "owner-decision-dossier-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
+    "repro-pool-container-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+    "repro-pool-container-controls": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+    "repro-pool-container-readiness-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+    "repro-pool-evidence-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "revenue-field-cascade-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
     "revenue-field-deepening-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
     "seed521-execution-readiness-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
@@ -421,7 +427,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/repro_pool_container.py": "8328f25b2e9764ff8bf15116e11e09bbf34dff93"
+        "scripts/repro_pool_container.py": "96320982108b1059e0fdf0347ca4789c482f3651"
       },
       "target": "repro-pool-container-check"
     },
@@ -434,7 +440,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/repro_pool_container.py": "8328f25b2e9764ff8bf15116e11e09bbf34dff93"
+        "scripts/repro_pool_container.py": "96320982108b1059e0fdf0347ca4789c482f3651"
       },
       "target": "repro-pool-container-controls"
     },
@@ -447,7 +453,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/repro_pool_evidence.py": "2ee3844d2629e2b2f0e9662a3edf39b3246b3e9e"
+        "scripts/repro_pool_evidence.py": "030b7edadf44bb6afc86e790afa6b9e874cc4720"
       },
       "target": "repro-pool-evidence-check"
     },
@@ -1482,6 +1488,19 @@
         "scripts/posthoc_h5_statistical.py": "bd1e6b8aa7b0e84a6272fa9df3b4e906ccc13e24"
       },
       "target": "h5-statistical-check"
+    },
+    {
+      "commands": [
+        "scripts/repro_pool_container_readiness.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/repro_pool_container_readiness.py": "ff0638537a93a96ac2f23d62aee09ca9f4e104ff"
+      },
+      "target": "repro-pool-container-readiness-check"
     }
   ],
   "what": "each check target's recipe run as `python <program> <args>` under an audit hook that lists the files under results/ci/ opened by that process and by every Python process it started (the hook of D167, scripts/slot_guard.py); not a validation run"

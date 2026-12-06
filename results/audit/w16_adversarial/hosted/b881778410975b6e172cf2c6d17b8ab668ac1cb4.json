@@ -1,7 +1,7 @@
 {
  "schema": "malha-w16-final-hosted-observation/1",
  "what": "one workflow run as the GitHub REST API returned it: every attempt, the jobs of each attempt, the jobs the default listing gives, every artifact with the names in its zip, validation-receipt digests, and counts of the JUnit cases inside it; plus the tag refs, open pull requests and final-head transport advertisement visible in the same observation. No zip is stored",
- "decision": "D233",
+ "decision": "D236",
  "repository": "caiotheodoro/malha",
  "branch": "hillclimb/w16-integrated-malha",
  "commit": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",

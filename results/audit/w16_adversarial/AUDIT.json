@@ -92,7 +92,7 @@
   "worlds_matching": 12,
   "worlds_regenerated": 12
  },
- "decision": "D233",
+ "decision": "D236",
  "final_head_row_continuity": {
   "not_a_claim": "that no clone ever held such a row; only that the row is not tracked or transported here",
   "reading": "at the audited head and in this later remote reading, no final-head export of the wave-16 head is tracked or advertised; the verifier's clone-local row is therefore not independently re-readable as a local row. This audit does not invent or reconstruct it",
@@ -603,7 +603,7 @@
    }
   ],
   "observation": "results/audit/w16_adversarial/hosted/b881778410975b6e172cf2c6d17b8ab668ac1cb4.json",
-  "observation_sha256": "0159217d115355a3b024c14936394e9b3c655fe97084ebb5ec04938e4821c9d7",
+  "observation_sha256": "b0de7a0006a3487747cc44ad1717b3c359d77e3eefcb7ae4c9cec5d91fcdcc96",
   "observed_at_utc": "2026-12-06T02:11:03Z",
   "remote_read_in_the_same_observation": {
    "final_head_transport": {

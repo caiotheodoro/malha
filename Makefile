@@ -735,10 +735,10 @@ w15-adversarial-audit:  ## D231: rebuild the audit of the wave-15 integrated hea
 w15-adversarial-audit-check:  ## D231: write nothing; fails when the committed export blob is absent, altered or inconsistent, when the final hosted observation is not green exact-head evidence with matching artifact digests, or when the record is not its rendering (also in the test suite)
 	@uv run python scripts/w15_adversarial_audit.py check
 
-w16-adversarial-audit:  ## D233: rebuild the audit of the wave-16 integrated head from git, committed artifacts and the committed final-run API observation (exact-head evidence, receipt identity, fixed-point scope, transport pins, lane-check coverage, container limits, metadata wording and owner-package gaps); writes results/audit/w16_adversarial/AUDIT.json and AUDIT.md, no network
+w16-adversarial-audit:  ## D236: rebuild the audit of the wave-16 integrated head from git, committed artifacts and the committed final-run API observation (exact-head evidence, receipt identity, fixed-point scope, transport pins, lane-check coverage, container limits, metadata wording and owner-package gaps); writes results/audit/w16_adversarial/AUDIT.json and AUDIT.md, no network
 	@uv run python scripts/w16_adversarial_audit.py build --write
 
-w16-adversarial-audit-check:  ## D233: write nothing; fails when the final hosted observation is not green exact-head evidence with matching artifact digests, when transport pins moved in the committed reading, when release metadata again carries directional unresolved-H5 wording, or when the record is not its rendering (also in the test suite)
+w16-adversarial-audit-check:  ## D236: write nothing; fails when the final hosted observation is not green exact-head evidence with matching artifact digests, when transport pins moved in the committed reading, when release metadata again carries directional unresolved-H5 wording, or when the record is not its rendering (also in the test suite)
 	@uv run python scripts/w16_adversarial_audit.py check
 
 release-records-status:  ## D171: print the ledger rows and the owner's choices; writes nothing

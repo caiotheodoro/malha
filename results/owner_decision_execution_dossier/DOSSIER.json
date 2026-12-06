@@ -691,7 +691,7 @@
     "viewer_verdict": "required"
    },
    "current_state": {
-    "blockers_present": true,
+    "blockers_present": false,
     "commands_carried_as": "references into the current upload plan, not copied command strings",
     "credential_present_when_planned": false,
     "evidence_boundary": "the plan and remote listing are committed observations of a closure phase; refresh and re-read them at the release head before execution",
@@ -699,7 +699,7 @@
     "offline_proof_uploaded": false,
     "planned_step_count": 5,
     "remote_observation_carried": false,
-    "remote_state": "blocked",
+    "remote_state": "not_started",
     "source_commit_carried": false,
     "target": {
      "new_tag": "v2.2-exploratory",

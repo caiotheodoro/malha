@@ -104,6 +104,45 @@ def test_the_printed_tally_does_not_count_an_observation_as_a_check_that_holds()
     assert m.tally(rows) == "1 pass, 1 fail, 2 observations that gate nothing"
 
 
+def test_install_built_pdf_copies_one_build_byte_exactly_to_both_targets(tmp_path, monkeypatch):
+    m = _load()
+    monkeypatch.setattr(m, "REPO", tmp_path)
+    data = b"%PDF-1.5\nbody\n%%EOF\n"
+    built = tmp_path / "build" / "malha.pdf"
+    built.parent.mkdir()
+    built.write_bytes(data)
+    targets = (tmp_path / "paper" / "malha.pdf", tmp_path / "paper" / "malha_v22_draft.pdf")
+    targets[0].parent.mkdir()
+    fact = m.install_built_pdf(built, targets)
+    assert [p.read_bytes() for p in targets] == [data, data]
+    assert fact == {"sha256": m.sha256(data), "bytes": len(data),
+                    "targets": ["paper/malha.pdf", "paper/malha_v22_draft.pdf"]}
+    assert not list((tmp_path / "paper").glob("*.part"))
+
+
+def test_install_built_pdf_refuses_bytes_that_are_not_a_complete_pdf(tmp_path):
+    m = _load()
+    built = tmp_path / "malha.pdf"
+    target = tmp_path / "paper" / "malha.pdf"
+    target.parent.mkdir()
+    target.write_bytes(b"old")
+    built.write_bytes(b"not a pdf")
+    try:
+        m.install_built_pdf(built, (target,))
+    except SystemExit as e:
+        assert "nothing was written" in str(e)
+    else:
+        raise AssertionError("non-PDF bytes were installed")
+    assert target.read_bytes() == b"old"
+
+
+def test_generated_rendering_does_not_claim_a_fresh_human_page_read():
+    m = _load()
+    doc = " ".join(m.render_doc(json.loads(m.REPORT.read_text())).split())
+    assert "regenerating this report does not re-attest them" in doc
+    assert "by eye for this report" not in doc
+
+
 def test_copy_ready_arxiv_abstract_field_is_exact_and_measured():
     m = _load()
     text = m.ABSTRACT_FIELD.read_text()

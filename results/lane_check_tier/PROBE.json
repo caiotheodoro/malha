@@ -1,5 +1,5 @@
 {
-  "commit": "053847edd3635769b7013cfd809246a384a60b06",
+  "commit": "911a404e1a251889a5eb555436d31235933eef99",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -7,12 +7,17 @@
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
   "paths_changed_outside_this_lane_s_files": [
-    "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
-    "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
-    "results/revenue_field_cascade/cascade.json",
-    "results/revenue_field_deepening/deepening.json",
-    "results/revenue_field_execution/execution.json",
-    "results/revenue_field_rehearsal/rehearsal.json"
+    "paper/malha.pdf",
+    "paper/malha_v22_draft.pdf",
+    "paper/tables/provenance_macros.tex",
+    "results/audit/w18_adversarial/",
+    "results/ci/final_head_tests.py",
+    "results/ci/final_head_tests/w18/",
+    "results/ci/run_attempts.py",
+    "results/ci/run_attempts/w18/",
+    "results/provenance/tag_statement.json",
+    "scripts/w18_adversarial_audit.py",
+    "tests/test_w18_adversarial_audit.py"
   ],
   "rows_probed_at": {
     "closure-endgame-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
@@ -23,11 +28,12 @@
     "repro-pool-evidence-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "revenue-field-cascade-check": "053847edd3635769b7013cfd809246a384a60b06",
     "revenue-field-deepening-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
-    "run-attempts-check": "053847edd3635769b7013cfd809246a384a60b06",
+    "run-attempts-check": "911a404e1a251889a5eb555436d31235933eef99",
     "seed521-execution-readiness-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "seed521-owner-readiness-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
     "slot-transition-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
-    "w17-adversarial-audit-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495"
+    "w17-adversarial-audit-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+    "w18-adversarial-audit-check": "911a404e1a251889a5eb555436d31235933eef99"
   },
   "schema": "malha-lane-check-tier-probe/1",
   "targets": [
@@ -487,7 +493,7 @@
       "exit_code": 0,
       "opened_by_kind": {
         "archive": 7,
-        "generated_directory": 14,
+        "generated_directory": 20,
         "program": 1
       },
       "opened_under_results_ci": [
@@ -502,6 +508,7 @@
         "results/ci/final_head/w9/final_push_observation.json",
         "results/ci/final_head_tests/w10/final_push_observation.json",
         "results/ci/final_head_tests/w17/final_push_observation.json",
+        "results/ci/final_head_tests/w18/final_push_observation.json",
         "results/ci/run_attempts.py",
         "results/ci/run_attempts/w13/RUN_ATTEMPTS.json",
         "results/ci/run_attempts/w13/RUN_ATTEMPTS.md",
@@ -512,11 +519,16 @@
         "results/ci/run_attempts/w17/RUN_ATTEMPTS.md",
         "results/ci/run_attempts/w17/attempts_observation.json",
         "results/ci/run_attempts/w17/receipts/15971469937.json",
-        "results/ci/run_attempts/w17/receipts/15971951840.json"
+        "results/ci/run_attempts/w17/receipts/15971951840.json",
+        "results/ci/run_attempts/w18/RUN_ATTEMPTS.json",
+        "results/ci/run_attempts/w18/RUN_ATTEMPTS.md",
+        "results/ci/run_attempts/w18/attempts_observation.json",
+        "results/ci/run_attempts/w18/receipts/15977409451.json",
+        "results/ci/run_attempts/w18/receipts/15977636745.json"
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "results/ci/run_attempts.py": "a607aa2d92f7463c3a8a37d0eac9cb6803ef3f5a"
+        "results/ci/run_attempts.py": "2e23971640453cbb2c7eaeca5d82c3f7695c006a"
       },
       "target": "run-attempts-check"
     },
@@ -1568,6 +1580,29 @@
         "scripts/w17_adversarial_audit.py": "b221438fd6cb23f90412b414b4080ae970a2893b"
       },
       "target": "w17-adversarial-audit-check"
+    },
+    {
+      "commands": [
+        "scripts/w18_adversarial_audit.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {
+        "generated_directory": 4,
+        "program": 2
+      },
+      "opened_under_results_ci": [
+        "results/ci/final_head_tests.py",
+        "results/ci/final_head_tests/w18/FINAL_HEAD_TESTS.json",
+        "results/ci/final_head_tests/w18/final_push/github_actions_full_receipt.json",
+        "results/ci/final_head_tests/w18/final_push/github_actions_receipt.json",
+        "results/ci/run_attempts.py",
+        "results/ci/run_attempts/w18/RUN_ATTEMPTS.json"
+      ],
+      "opens_results_ci": true,
+      "program_blobs": {
+        "scripts/w18_adversarial_audit.py": "a10beddc7c5126192d65d7650fbffd88df48d3cf"
+      },
+      "target": "w18-adversarial-audit-check"
     }
   ],
   "what": "each check target's recipe run as `python <program> <args>` under an audit hook that lists the files under results/ci/ opened by that process and by every Python process it started (the hook of D167, scripts/slot_guard.py); not a validation run"

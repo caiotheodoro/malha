@@ -19371,3 +19371,71 @@ Reversal clause: revert this entry and the two test corrections. The reversal
 restores tests that deny the committed red-evidence store and omit the
 slot-transition byte debt; it does not remove evidence, promote a check or close
 the wave.
+
+## D258 — wave-19 lane `adversarial-w18-closure-verifier-audit`: the completed red wave-18 hosted run is pinned, stored and audited hostilely, and the release/paper/proof dependency cascade is regenerated without closing wave 17 or taking an owner action (2026-12-06)
+
+Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
+under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. No agent episode was run or
+rescored, no provider was called, no owner decision file was written, no
+registered point, interval, decision or status changes, and nothing was
+tagged, uploaded, submitted or opened as a pull request.
+
+- **Red evidence pinned.** The wave-18 integrated head
+  `911a404e1a251889a5eb555436d31235933eef99` is red: hosted run 47623270817 of
+  `hillclimb/w18-integrated-malha` completed `failure` in both jobs after the
+  wave-18 integration report had been written. The existing final-head-tests
+  and run-attempt mechanisms now pin that run for wave 18 and store the API
+  observation, both uploaded receipts, the attempt record and their generated
+  readings under `results/ci/final_head_tests/w18/` and
+  `results/ci/run_attempts/w18/`. The failed attempt is red evidence only; no
+  artifact of it is counted as validation.
+- **Exact failure causality.** The stored receipts are the evidence for the
+  failure set and counts: both tiers fail the same five logical tests, one
+  arXiv-manifest test, two Hugging Face offline-proof tests and two paper
+  preflight tests. The stored failure messages contain no ENOSPC or no-space
+  text, the one attempt is not a counted validation run, and neither job ran
+  to its workflow time limit. This does not prove the hosted environment was
+  ideal; it refuses disk exhaustion or cancellation as the explanation of the
+  exact-head red.
+- **Hostile audit.** `scripts/w18_adversarial_audit.py` writes
+  `results/audit/w18_adversarial/AUDIT.json` and `AUDIT.md` from immutable git
+  objects at the audited head and from the stored red evidence. It compares
+  the arXiv manifest's generated-macro pruning input with the refreshed
+  provenance macro, the committed preflight's D243/55-pass/0-fail state with
+  the macro's own D257 state and with the paper files git says changed, and
+  the offline proof's pinned builder hashes with the audited-head blobs. It
+  also reads the wave-17 ledger, closure-endgame artifact, owner dossier,
+  frozen path diff and decision-log numstat. Its read-only gate is
+  `make w18-adversarial-audit-check`; the focused test file is
+  `tests/test_w18_adversarial_audit.py`.
+- **Smallest corrections.** The provenance statement and macros are refreshed
+  after this entry by `scripts/provenance_consistency.py`; the paper PDFs are
+  rebuilt from the paper source; the arXiv manifest is rebuilt by
+  `scripts/verify_arxiv_package.py`; both release indexes are rebuilt by the
+  existing release builders; then `paper/arxiv/PREFLIGHT.json` and
+  `docs/PAPER_PREFLIGHT.md`, the cross-gzip receipt and note, and the Hugging
+  Face offline proof and note are regenerated in dependency order by their
+  existing programs. No checker is weakened and no failure is edited away.
+- **Boundary.** These corrections repair generated evidence at this lane's
+  head; they are not a broad validation run, not hosted green evidence, and
+  not closure of wave 17. The wave-17 closure walk remains open on its own
+  branch, container reproduction debt remains as previously recorded, lane
+  aggregation remains incomplete where its generated coverage says so, and
+  every owner item remains undecided.
+- **Lane wiring.** `w18-adversarial-audit-check` is placed in the suite rather
+  than a receipt tier because the audit reads committed evidence under
+  `results/ci/`; the builder remains worker-only. The lane-tier probe and
+  generated coverage are refreshed for that wiring. This is evidence wiring,
+  not a scientific result.
+
+Reversal clause: delete `scripts/w18_adversarial_audit.py`,
+`tests/test_w18_adversarial_audit.py`, `results/audit/w18_adversarial/`, the
+wave-18 pins in `results/ci/final_head_tests.py` and
+`results/ci/run_attempts.py`, `results/ci/final_head_tests/w18/`,
+`results/ci/run_attempts/w18/`, the two Makefile targets, the lane-tier rows
+and their probe/coverage rendering, the regenerated provenance, paper, arXiv,
+release-index, preflight, cross-gzip and offline-proof artifacts of this lane,
+and this entry. Reversal restores the stale generated artifacts and leaves the
+red wave-18 hosted run disclosed only outside the tree; it does not make that
+run green, close wave 17, create an owner decision or alter a frozen file.

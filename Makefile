@@ -35,6 +35,7 @@
         w15-adversarial-audit w15-adversarial-audit-check \
         w16-adversarial-audit w16-adversarial-audit-check \
         w17-adversarial-audit w17-adversarial-audit-check \
+        w18-adversarial-audit w18-adversarial-audit-check \
         skip-reconcile skip-reconcile-check skip-explain \
         skip-profile-replay skip-profile-check skip-profile-reach skip-profile-render \
         slot-tier slot-guard-check slot-guard-reach \
@@ -785,6 +786,12 @@ w17-adversarial-audit:  ## D254: rebuild the audit of the wave-17 integrated hea
 
 w17-adversarial-audit-check:  ## D254: write nothing; fails when the stored wave-17 final-head evidence is not exact-head red logical-test evidence, when an ENOSPC explanation is invented, when the owner-dossier dependency defect is hidden, when the small seed/skip/whitespace repairs regress, or when the record is not its rendering (also in the test suite)
 	@uv run python scripts/w17_adversarial_audit.py check
+
+w18-adversarial-audit:  ## D258: rebuild the audit of the wave-18 integrated head from git, the stored red final-head evidence, run-attempt evidence and committed artifacts (the exact five failures, red-run causality, stale release/paper/proof artifacts, closure and owner boundaries, frozen compliance and integration ordering omissions); writes results/audit/w18_adversarial/AUDIT.json and AUDIT.md, no network
+	@uv run python scripts/w18_adversarial_audit.py build --write
+
+w18-adversarial-audit-check:  ## D258: write nothing; fails when the stored wave-18 red evidence is not exact-head logical-test evidence, when an environmental explanation is invented, when stale generated artifacts or integration ordering omissions are hidden, when wave-17 closure or owner debt is claimed closed, when a frozen/sealed input moved, or when the record is not its rendering (also in the test suite)
+	@uv run python scripts/w18_adversarial_audit.py check
 
 release-records-status:  ## D171: print the ledger rows and the owner's choices; writes nothing
 	@uv run python scripts/release_record_ledger.py status

@@ -136,8 +136,26 @@ def test_metadata_wording_was_bad_at_the_audited_head_and_is_corrected_in_this_t
     assert w["files_holding_a_directional_phrase_at_the_audited_head"] == [
         ".zenodo.json", "CITATION.cff", "paper/arxiv/ABSTRACT_FIELD.txt"]
     assert w["metadata_or_submission_field_holds_the_phrase_in_this_tree"] is False
-    assert "not resolved in either direction" in (ROOT / "CITATION.cff").read_text()
+    citation = au.flat((ROOT / "CITATION.cff").read_text())
+    assert "not resolved in either direction" in citation
     assert "not cheaper" not in (ROOT / "paper/arxiv/ABSTRACT_FIELD.txt").read_text()
+
+
+@pytest.mark.parametrize("direction", au.DIRECTIONAL_UNRESOLVED)
+def test_citation_wording_regression_control_refuses_a_directional_return(direction):
+    """The whitespace-insensitive reading is not vacuous: either directional wording is counted."""
+    citation = au.flat((ROOT / "CITATION.cff").read_text())
+    assert "not resolved in either direction" in citation
+    mutated = citation.replace("not resolved in either direction", direction, 1)
+    assert mutated != citation
+    folded_mutation = mutated.replace(direction, direction.replace(" ", "\n  ", 1), 1)
+    assert direction not in folded_mutation
+
+    def read_text(rel: str) -> str:
+        return folded_mutation if rel == "CITATION.cff" else (ROOT / rel).read_text()
+
+    files = au.scan_wording(read_text)
+    assert files["CITATION.cff"][direction] == 1
 
 
 def test_owner_packages_prepare_but_do_not_make_the_owner_decisions():

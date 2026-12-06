@@ -18675,3 +18675,32 @@ make any owner decision, close a wave, or alter frozen files. If a later
 closure redesign excludes the dossier from source content or introduces a
 separate post-closure dossier phase with its own hash contract, this semantic
 design can be replaced by that measured ordering in a new dated entry.
+
+## D245 (wave-18 lane `owner-dossier-fixedpoint-dependency-redesign`) — POST HOC: frozen-base bookkeeping advance for wave-18 lanes (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, and no registered point, interval, decision or status changes. Nothing
+was tagged, uploaded, submitted or opened as a pull request. No owner decision
+file is written.
+
+- **Frozen-base bookkeeping.** `results/provenance/frozen_bases.json` appends
+  the wave-17 integrated head `f1caac4fde598019c4f8f1ccfe5b17b289c3f495` as
+  the previous integrated head for lanes that descend from it, exactly as
+  earlier waves did (the wave-16 append of the wave-15 head, and the wave-11
+  through wave-13 lane appends the gate itself names). Without the append the
+  frozen gate names the wave-17 head stale at every descendant of it, so no
+  wave-18 lane can pass the gate. The append is provenance bookkeeping only:
+  it neither closes nor validates wave 17 — the wave-17 closure remains open
+  exactly as the wave-17 verifier report states — edits no frozen file or
+  sealed input, and is checked by the frozen gate's append-only comparisons.
+  The verified empty frozen diff of the wave-17 range is what makes the
+  append sound; the gate re-checks that comparison against every listed base
+  on every run.
+
+Reversal clause: remove the appended wave-17 entry from
+`results/provenance/frozen_bases.json` and this entry. That reversal restores
+the stale-record refusal of the frozen gate at every wave-18 descendant; it
+does not close or open any wave, edit a frozen path, or alter the dossier
+dependency repair of D244.

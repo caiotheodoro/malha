@@ -80,6 +80,7 @@
         h5-counterfactual h5-counterfactual-check \
         h5-guard-sensitivity h5-guard-sensitivity-check \
         h5-interaction h5-interaction-check \
+        h5-statistical h5-statistical-check \
         training-claim training-claim-check \
         claim-readability claim-readability-check \
         missing-cells-controller missing-cells-controller-check \
@@ -235,6 +236,12 @@ h5-interaction:  ## lane h5-semantic-decomposition-deepening: POST HOC, the H5 m
 
 h5-interaction-check:  ## same build, write nothing, fail unless the committed outputs are the ones it writes
 	uv run python scripts/posthoc_h5_interaction.py --check
+
+h5-statistical:  ## lane h5-semantic-statistical-deepening-retry: POST HOC, the H5 decomposition under interval-method, interval-level, bootstrap-seed and leave-one-world-out sensitivity; cost-weighted recall against false-positive rework; a named post hoc multiplicity family; and generated wording controls under mutation; committed rows only, no world, no API (under a minute, one core); writes results/v22_h5_statistical/
+	uv run python scripts/posthoc_h5_statistical.py
+
+h5-statistical-check:  ## same build, write nothing, fail unless the committed outputs are the ones it writes
+	uv run python scripts/posthoc_h5_statistical.py --check
 
 training-claim:  ## D160 (wave-10 lane training-count-claim-gate): POST HOC, the training paragraph's episode count built from the committed rows of results/v2/episodes_8b.jsonl; no episode run or rescored; writes results/v2_training_claim/training_claim.json
 	uv run python scripts/training_claim_gate.py

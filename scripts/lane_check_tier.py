@@ -372,6 +372,11 @@ TABLE = [
         "hashes outside results/ci/ and refuses a hidden decision or weakened guarded close"),
     row("owner-decision-dossier", "D241", BUILDER, WORKER,
         "writes the consolidated dossier and its rendering"),
+    # D242: statistical deepening of the H5 decomposition
+    row("h5-statistical-check", "D242", CHECK, RECEIPT,
+        "offline, under a minute: rebuilds the committed artifact and summary in memory and compares bytes; "
+        "its probe opens nothing under results/ci/"),
+    row("h5-statistical", "D242", BUILDER, WORKER, "writes the statistical-deepening artifact and summary"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
                "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",
@@ -462,6 +467,7 @@ WORKER_JUSTIFICATIONS = {
     "w16-adversarial-audit": {"kind": BUILDER_WRITES},
     "final-head-export-tracking": {"kind": BUILDER_WRITES},
     "owner-decision-dossier": {"kind": BUILDER_WRITES},
+    "h5-statistical": {"kind": BUILDER_WRITES},
 }
 
 
@@ -676,10 +682,12 @@ def probe(root: Path = ROOT, table: list[dict] = TABLE, python: str = sys.execut
 
 
 def _own_path(rel: str) -> bool:
-    return rel.startswith(OUT_DIR + "/") or rel in (DOC, "scripts/lane_check_tier.py", "tests/test_lane_check_tier.py",
-                                                    "Makefile", CI_VALIDATE, RUNBOOK, "docs/DECISIONS.md",
-                                                    "docs/CI-COVERAGE.md", "docs/RELEASE_ORDERING.md",
-                                                    "docs/REPRODUCTION.md")
+    return (rel.startswith((OUT_DIR + "/", "results/v22_h5_statistical/"))
+            or rel in (DOC, "scripts/lane_check_tier.py", "tests/test_lane_check_tier.py",
+                       "Makefile", CI_VALIDATE, RUNBOOK, "docs/DECISIONS.md",
+                       "docs/CI-COVERAGE.md", "docs/RELEASE_ORDERING.md",
+                       "docs/REPRODUCTION.md", "docs/HANDOFF.md",
+                       "scripts/posthoc_h5_statistical.py", "tests/test_posthoc_h5_statistical.py"))
 
 
 # ------------------------------------------------------------------ the experiment

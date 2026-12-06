@@ -54,6 +54,14 @@
 >   lists the sentences about H5 with the status the fields give each; read it before
 >   writing that the margin rests on the parser alone or that the agent has a semantic
 >   advantage over a rule. The semantic level is an assumption, not an arm.
+>   The statistical robustness and wording frame of that decomposition are deepened in
+>   `results/v22_h5_statistical/SUMMARY.md` (post hoc, lane
+>   `h5-semantic-statistical-deepening-retry`, `make h5-statistical-check`): the direct
+>   comparison does not resolve which component is larger, the cost-weighted semantic
+>   recovery survives the artifact's named post hoc multiplicity frame, the
+>   false-positive break-even ratio is accounting rather than a causal price, and the
+>   interval, permutation and sign-test columns answer different questions. Read that
+>   summary before turning any component into a one-sentence explanation.
 >   The H1 mean and the H5 reading also depend on a price that is not statutory
 >   (post hoc, D097, `results/v22/posthoc_tax_base/SUMMARY.md`): the substantive
 >   term of the loss takes the document value as the principal where `CONTRACTS.md`

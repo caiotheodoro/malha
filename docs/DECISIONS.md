@@ -18281,7 +18281,7 @@ Reversal clause: delete `scripts/fp_adjudication_owner_cascade.py`,
 `tests/test_v22_fp_adjudication_owner_cascade.py`,
 `results/v22_fp_adjudication_owner_cascade/`,
 `docs/W17_FP_ADJUDICATION_OWNER_CASCADE_REPORT.md`, the
-`fp-adjudication-owner-cascade*` Makefile targets, and the D233 rows of
+`fp-adjudication-owner-cascade*` Makefile targets, and the D240 rows of
 `scripts/lane_check_tier.py`; rerun `make lane-check-tier-build` and restore
 `docs/LANE_CHECK_TIER.md`, `results/lane_check_tier/PROBE.json`,
 `results/lane_check_tier/COVERAGE.json` and

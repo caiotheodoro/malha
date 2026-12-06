@@ -1,4 +1,4 @@
-"""Closed-wave lane-check completion readiness machinery (D258)."""
+"""Closed-wave lane-check completion readiness machinery (D263)."""
 from __future__ import annotations
 
 import importlib.util

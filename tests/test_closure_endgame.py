@@ -144,7 +144,7 @@ def test_the_script_claims_no_close_and_no_receipt_work():
     assert "no ledger row was appended, rewritten or deleted" in text
 
 
-# --------------------------------------------------------- wave-18 repair ordering (D258)
+# --------------------------------------------------------- wave-18 repair ordering (D260)
 
 
 def test_the_committed_w18_repair_endgame_artifacts_are_what_the_script_writes():

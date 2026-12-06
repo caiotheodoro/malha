@@ -1,4 +1,4 @@
-"""Exact-head execution packets for manual hosted container reproduction (D258).
+"""Exact-head execution packets for manual hosted container reproduction (D264).
 
 Offline tests: no docker, no GitHub API, no workflow dispatch, no Tesseract and no
 world regeneration. The only shell scripts executed are the generated dispatch files

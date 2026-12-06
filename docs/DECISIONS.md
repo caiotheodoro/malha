@@ -20053,7 +20053,7 @@ uncoordinated lane states and the wave-18 generated-artifact red state; it does
 not delete the stored red evidence as evidence, does not validate either open
 wave, and does not perform an owner action.
 
-## D270 — wave-20 lane `wave17-closure-fixedpoint-endgame` — POST HOC: the first lawful wave-17 closure-fixed-point prefix is executed and pinned as an integration handoff; the walk stops before the branch push, with red evidence and unreplaced receipts preserved (2026-12-06)
+## D270 — wave-20 lane `wave17-closure-fixedpoint-endgame` — POST HOC: the first lawful wave-17 closure-fixed-point prefix is executed and pinned as an integration handoff, with wave-19 frozen-base bookkeeping; the walk stops before the branch push, with red evidence and unreplaced receipts preserved (2026-12-06)
 
 Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -20062,6 +20062,14 @@ called, no owner decision file was written, and nothing was tagged, uploaded,
 submitted or opened as a pull request. No registered point, interval, decision
 or scientific status changes.
 
+- **Frozen-base bookkeeping.** This lane descends from the wave-19 integrated
+  head `12434422b230c4c2fd244ee0775c91ddc9e9e42e`. Once its first commit
+  descended from that head, the frozen gate correctly reported that the committed
+  base record still ended at wave 18. `scripts/frozen_base.py advance --ref
+  origin/hillclimb/w19-integrated-malha` appended that exact commit by the
+  mechanism the record names. The append is provenance bookkeeping only: it does
+  not close or validate wave 19, does not alter a frozen file or sealed input,
+  and does not move a remote ref.
 - **Executed prefix.** On a local checkout of the exact wave-17 closing branch,
   reconciled without rewriting to the repaired wave-19 integrated head, the
   worker ran the fixed point without `--push`. The run opened the next walk and
@@ -20096,9 +20104,10 @@ or scientific status changes.
 Reversal clause: revert this entry, `scripts/w17_execution_prefix_handoff.py`,
 `tests/test_w17_execution_prefix_handoff.py`,
 `results/closure_posthoc/w17_execution_prefix_fixedpoint.log`, and
-`results/closure_posthoc/w17_execution_prefix_handoff.json` and `.md`. Do not
-rewrite or delete the fixed-point-produced ledger commit
-`175184548f24ce2d6c20fd2497a0d37478bc0ae4` or any ledger row: if integration has
+`results/closure_posthoc/w17_execution_prefix_handoff.json` and `.md`, and the
+final wave-19 entry of `results/provenance/frozen_bases.json` when this lane's
+bookkeeping is reversed. Do not rewrite or delete the fixed-point-produced ledger
+commit `175184548f24ce2d6c20fd2497a0d37478bc0ae4` or any ledger row: if integration has
 not taken the candidate up, reversal is simply not to use it, and once any closure
 state descends from it the row is append-only operational history. Reversal removes
 the handoff machinery and portable execution-log rendering; it does not make wave

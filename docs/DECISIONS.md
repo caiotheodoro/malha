@@ -20092,9 +20092,9 @@ decision, status or scientific claim changes.
   suite, downloads nothing and closes nothing.
 - **Real dry run, not a receipt.** The lane ran
   `results/ci/ci_receipt_closure.py fetch-dry-run --branch hillclimb/w19-integrated-malha`
-  once with network and a token. The strict machinery validated both real hosted
-  artifacts in memory and wrote no slot byte. Only validation metadata is committed
-  as `results/ci/ci_receipt_closure/W19_EXACT_FETCH_DRY_RUN.json`; the receipt
+  as a non-writing rehearsal with network and a token. The strict machinery validated
+  both real hosted artifacts in memory and wrote no slot byte. Only validation metadata
+  is committed as `results/ci/ci_receipt_closure/W19_EXACT_FETCH_DRY_RUN.json`; the receipt
   bytes themselves are not committed there, the file is not a receipt, and it is
   not wave-closure evidence. This demonstrates the machinery against the real
   wave-19 artifacts without weakening the open-wave refusal.

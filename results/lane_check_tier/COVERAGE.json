@@ -1,14 +1,14 @@
 {
-  "aggregate_or_suite_targets": 50,
+  "aggregate_or_suite_targets": 51,
   "base": "62cec51bc672fddd502334ccdcef64a147e90898",
   "decision": "D233",
   "extends": "D202",
   "placements": {
     "closed_head_tier": 9,
     "existing_gate": 1,
-    "receipt_tier": 29,
+    "receipt_tier": 30,
     "suite": 11,
-    "worker_only": 72
+    "worker_only": 76
   },
   "reading": [
     "a builder or tool outside the tiers is not an unaggregated check",
@@ -17,23 +17,23 @@
     "the tiers run leaf recipes in table order and never themselves; the closed-head tier is ordered before the suite gates, and the negative controls cover recursion, ordering, worker-only promotion, experiment sharding and superseded program bytes"
   ],
   "schema": "malha-lane-check-aggregate-coverage/1",
-  "targets": 122,
+  "targets": 127,
   "what": "the aggregate-coverage reading of the lane-check table: which rows run in the receipt or closed-head tier, an existing gate or the suite, and why each worker-only row is outside; derived from scripts/lane_check_tier.py, with no typed count",
   "worker_only": {
     "by_kind": {
       "awaiting_closed_experiment": 4,
-      "builder_writes_artifacts": 33,
-      "covered_strong_check": 3,
+      "builder_writes_artifacts": 34,
+      "covered_strong_check": 4,
       "tool_clone_state": 2,
       "tool_host_or_network": 10,
-      "tool_needs_argument": 6,
+      "tool_needs_argument": 8,
       "tool_operator_convenience": 13,
       "tool_superseded_aggregate": 1
     },
     "by_role": {
-      "builder": 33,
-      "check": 7,
-      "tool": 32
+      "builder": 34,
+      "check": 8,
+      "tool": 34
     },
     "check_rows": [
       {
@@ -76,14 +76,21 @@
         "wanted": null
       },
       {
+        "covered_by": "fp-adjudication-execution-packet-verify",
+        "decision": "D270",
+        "kind": "covered_strong_check",
+        "target": "fp-adjudication-execution-packet-check",
+        "wanted": null
+      },
+      {
         "decision": "D229",
         "kind": "awaiting_closed_experiment",
         "target": "revenue-field-cascade-check",
         "wanted": "closed_head_tier"
       }
     ],
-    "checks": 7,
-    "non_checks": 65,
-    "total": 72
+    "checks": 8,
+    "non_checks": 68,
+    "total": 76
   }
 }

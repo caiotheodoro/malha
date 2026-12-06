@@ -20052,3 +20052,79 @@ then unmerge the ten worker branches named above. Reversal restores the
 uncoordinated lane states and the wave-18 generated-artifact red state; it does
 not delete the stored red evidence as evidence, does not validate either open
 wave, and does not perform an owner action.
+
+## D270 — wave-20 lane `falsepositive-adjudication-protocol-infrastructure` — POST HOC: the human false-positive adjudication has an executable conformance binder for its blinded packets, deterministic sampling, audit forms and consequence map, plus a blank-sheet adjudicator packet writer; no person or model judged anything and nothing is decided (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored, no provider was called,
+no registered point, interval, decision or status changes, and nothing was
+tagged, uploaded, submitted or opened as a pull request. No verdict, origin
+guess, adjudication answer or owner decision file was written. Numbers are not
+repeated here; the generated artifacts named below hold the counts and hashes.
+
+- **What was open.** Earlier entries supplied the sample and sheets (D064),
+  blinded rater packets (D102/D116), adjudication sheet machinery (D172),
+  consequence rehearsals (D181/D196), guarded import and closure (D208), and
+  operator automation/cascades (D219/D228/D240). The pieces were executable
+  separately, but no committed control recomputed the sampling chain end to
+  end beside the form schemas and the human-data boundary. The adjudicator's
+  instructions still sent the adjudicator to a whole first-rater packet; no
+  tool assembled the subset packet in the blind adjudication sheet's order
+  with only the scans those items name.
+- **Execution-infrastructure binder.** `scripts/fp_adjudication_execution_packet.py`
+  writes `results/v22_fp_adjudication_execution_packet/`. Its
+  `EXECUTION_INFRASTRUCTURE` artifact recomputes the D064 stratified draw from
+  the committed population and compares the primary sheet, reliability sheet
+  and key byte for byte; checks the issued pin's population and key hashes;
+  checks blind display sheets for the issued-only columns and wrapper words;
+  compares rater, attestation, owner-decision and adjudication-sheet schemas
+  with the intake programs; and records that the tree currently has no human
+  review files. The artifact reports counts and hashes only, not strata,
+  origins or labels.
+- **Decision consequence map.** `DECISION_CONSEQUENCES` states, as procedural
+  readiness evidence, the operational and scientific consequence of no
+  adjudication being needed, issue, complete return, partial abstention,
+  absence or withdrawal, a late file, a malformed return, and post-closure
+  reveal/estimate. Every row points to the earlier generated evidence artifact
+  and states that it does not supply, predict or impute a label. It decides
+  none of the branches.
+- **Blind adjudicator packet.** The script's `packet` command writes a local,
+  uncommitted packet to a new directory from a blank issued adjudication CSV
+  and a verified first-rater packet. It writes one item page per adjudication
+  row in the sheet's order, with sides labelled only x/y; the blind evidence
+  sheet as shown; exactly the scan images those items name, checked against
+  the evidence-recorded hashes; the blank response form; an adjudicator
+  README; and a byte manifest. It refuses a non-empty output, an unverified
+  source packet, an item outside the committed evidence population, an
+  unknown or blank side code, and any filled response cell. It never reads
+  the adjudication key, never uses the sampling key for packet content, never
+  opens truth files, and never treats a model or program output as human
+  truth. `packet-verify` checks bytes, schema, exact scan set, forbidden key,
+  lock, worksheet, truth and owner-decision files, and the response cells'
+  still being blank; it does not validate a judgment.
+- **Tests and placement.** `tests/test_v22_fp_adjudication_execution_packet.py`
+  byte-checks the generated artifacts, recomputes the sampling chain, keeps
+  the absent-human-label boundary visible, round-trips a positional fixture
+  packet for a no-scan item, and refuses filled sheets, unknown items,
+  missing scans and forbidden files. Fixture codes are placeholders in
+  temporary directories, not judgments. The Makefile has builder, check,
+  read-only verify, packet and packet-verify targets; the lane-check table
+  places the seconds-long read-only verifier in the receipt tier and the
+  byte-check as covered worker-only strong evidence.
+- **Boundary.** This lane does not start or close a review, does not supply
+  the owner, raters or adjudicator, does not regenerate worlds, and does not
+  create a full rater packet. The packet command still requires the existing
+  verified first-rater packet and the regenerated scan images behind it. It
+  does not prove what a person read or wrote; the attestation and closure
+  instruments remain the evidence of that. The absence of human labels is a
+  boundary audit of this tree, not a substitute for the review.
+
+Reversal clause: revert this entry, `scripts/fp_adjudication_execution_packet.py`,
+`tests/test_v22_fp_adjudication_execution_packet.py`, the generated directory
+`results/v22_fp_adjudication_execution_packet/`, the five Makefile targets,
+the D270 rows of `scripts/lane_check_tier.py` and regenerated lane-tier
+renderings, and the lane report. Reversal removes the binder and adjudicator
+packet writer; it does not alter frozen files, hide the continuing absence of
+human adjudication, make an owner decision, or invalidate the earlier review
+and guarded-adjudication machinery.

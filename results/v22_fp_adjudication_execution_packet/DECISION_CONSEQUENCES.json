@@ -1,0 +1,183 @@
+{
+ "decision": "D270",
+ "evidence_artifact_hashes": [
+  {
+   "path": "results/v22/fp_audit/execution/ANALYSIS_PLAN.json",
+   "present": true,
+   "sha256": "5a5ed665a47cc4750d5740fab4d689bd3c28e163cab214c72f00dc4263218c9e",
+   "what": "evidence for no_across_boundary_disagreement"
+  },
+  {
+   "path": "results/v22/fp_audit/adjudication_design/POWER_DESIGN.json",
+   "present": true,
+   "sha256": "326f2599c7d0a644ef819fe5f0470592dd29a5499a6868e87fad4b5871779871",
+   "what": "evidence for no_across_boundary_disagreement"
+  },
+  {
+   "path": "results/v22/fp_audit/adjudication_design/ADJUDICATION_DRY_RUN.json",
+   "present": true,
+   "sha256": "aecf1ddc9cf615c1ee13cf14620a57f76c8a6a6c212e2ac0484a51e6935bf2c3",
+   "what": "evidence for adjudication_issued"
+  },
+  {
+   "path": "results/v22_fp_adjudication_execution_automation/RETURNED_CSV_DRILLS.json",
+   "present": true,
+   "sha256": "08674743c5909fc48b61d122f2e209816393459a03a63a0057c70bba6cfde61c",
+   "what": "evidence for complete_return_ready"
+  },
+  {
+   "path": "results/v22_fp_adjudication_human_package/PACKAGE_REHEARSAL.json",
+   "present": true,
+   "sha256": "2f5b96ecc80be4eee40edaeb53f2124141ff014b7fd0d183dc71de966a9d54fc",
+   "what": "evidence for complete_return_ready"
+  },
+  {
+   "path": "results/v22/fp_audit/adjudication_absence/ABSENCE_CONSEQUENCES.json",
+   "present": true,
+   "sha256": "3a5e736de4332a84340fc655f21c27208a6988f6e1f336ca7ebb42d5aadc50c3",
+   "what": "evidence for partial_abstention"
+  },
+  {
+   "path": "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.json",
+   "present": true,
+   "sha256": "c2e8890ba6f42b941334004977b2be1fedbb53a6b9d4ac923193df24c191cd73",
+   "what": "evidence for partial_abstention"
+  },
+  {
+   "path": "results/v22/fp_audit/adjudication_absence/ABSENCE_REHEARSAL.json",
+   "present": true,
+   "sha256": "7d0724c2afe0add227767cf44042ae49e88199c8bef41811fc83f13850f372f4",
+   "what": "evidence for adjudicator_absent_or_withdrawn"
+  },
+  {
+   "path": "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.json",
+   "present": true,
+   "sha256": "56cbf137322a06122361a742207b24d310dbbe4c80454e9066f136096eb04a15",
+   "what": "evidence for adjudicator_absent_or_withdrawn"
+  },
+  {
+   "path": "results/v22/fp_audit/adjudication_absence/ABSENCE_CONSEQUENCES.json",
+   "present": true,
+   "sha256": "3a5e736de4332a84340fc655f21c27208a6988f6e1f336ca7ebb42d5aadc50c3",
+   "what": "evidence for late_file_after_withdrawal"
+  },
+  {
+   "path": "results/v22_fp_adjudication_owner_cascade/CASCADE_DRILLS.json",
+   "present": true,
+   "sha256": "019141406fbc773ab741bf659de613dde8eafec37c76936d70aecdb183ed0013",
+   "what": "evidence for late_file_after_withdrawal"
+  },
+  {
+   "path": "results/v22_fp_adjudication_execution_automation/RETURNED_CSV_DRILLS.json",
+   "present": true,
+   "sha256": "08674743c5909fc48b61d122f2e209816393459a03a63a0057c70bba6cfde61c",
+   "what": "evidence for malformed_return"
+  },
+  {
+   "path": "results/v22/fp_audit/execution/ANALYSIS_PLAN.json",
+   "present": true,
+   "sha256": "5a5ed665a47cc4750d5740fab4d689bd3c28e163cab214c72f00dc4263218c9e",
+   "what": "evidence for post_closure_reveal_and_estimate"
+  },
+  {
+   "path": "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.json",
+   "present": true,
+   "sha256": "6d1e4ecf874a501c1ffed85719aa4a5d31a8cfd0ad9d6bae93c029215e6308da",
+   "what": "evidence for post_closure_reveal_and_estimate"
+  }
+ ],
+ "evidential_status": "execution-readiness consequence map; no verdict and no scientific re-estimate",
+ "generated_by": "scripts/fp_adjudication_execution_packet.py",
+ "kind": "fp_adjudication_decision_consequence_map",
+ "ok": true,
+ "outcomes": [
+  {
+   "does_not": "supply a label, predict a label, treat a model or program output as human truth, or change a registered result",
+   "evidence_artifacts": [
+    "results/v22/fp_audit/execution/ANALYSIS_PLAN.json",
+    "results/v22/fp_audit/adjudication_design/POWER_DESIGN.json"
+   ],
+   "operational_consequence": "no adjudication sheet is issued; the closure path remains the D116/D163 path",
+   "outcome": "no_across_boundary_disagreement",
+   "scientific_consequence": "no adjudicated verdict enters the estimate; the locked independent verdicts remain the human evidence",
+   "trigger": "the reconciliation worksheet leaves no unresolved item across the defensible boundary"
+  },
+  {
+   "does_not": "supply a label, predict a label, treat a model or program output as human truth, or change a registered result",
+   "evidence_artifacts": [
+    "results/v22/fp_audit/adjudication_design/ADJUDICATION_DRY_RUN.json"
+   ],
+   "operational_consequence": "the blind sheet, coordinator key and trail are issued; the adjudicator packet may be built only from the blind sheet and a verified rater packet",
+   "outcome": "adjudication_issued",
+   "scientific_consequence": "the affected items remain unresolved until a person returns the form or the sheet is withdrawn",
+   "trigger": "the owner's policy requires adjudication and open unresolved items exist"
+  },
+  {
+   "does_not": "supply a label, predict a label, treat a model or program output as human truth, or change a registered result",
+   "evidence_artifacts": [
+    "results/v22_fp_adjudication_execution_automation/RETURNED_CSV_DRILLS.json",
+    "results/v22_fp_adjudication_human_package/PACKAGE_REHEARSAL.json"
+   ],
+   "operational_consequence": "the guarded dry run may run; only if it accepts does the guarded import copy answered cells",
+   "outcome": "complete_return_ready",
+   "scientific_consequence": "the resolutions are human adjudicator input, still post hoc and never model output",
+   "trigger": "the returned CSV is structurally valid and every row has a resolution"
+  },
+  {
+   "does_not": "supply a label, predict a label, treat a model or program output as human truth, or change a registered result",
+   "evidence_artifacts": [
+    "results/v22/fp_audit/adjudication_absence/ABSENCE_CONSEQUENCES.json",
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.json"
+   ],
+   "operational_consequence": "the operator must confirm intentional abstention; blank rows are not silently filled and the missing-data audit names them by position",
+   "outcome": "partial_abstention",
+   "scientific_consequence": "unresolved rows stay open and are priced through the unresolved-item consequence analysis rather than imputed",
+   "trigger": "the returned CSV is structurally valid but one or more response cells are blank"
+  },
+  {
+   "does_not": "supply a label, predict a label, treat a model or program output as human truth, or change a registered result",
+   "evidence_artifacts": [
+    "results/v22/fp_audit/adjudication_absence/ABSENCE_REHEARSAL.json",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.json"
+   ],
+   "operational_consequence": "withdrawal is recorded; a later file is late and cannot enter silently",
+   "outcome": "adjudicator_absent_or_withdrawn",
+   "scientific_consequence": "the review either leaves the unresolved items open under the owner's policy or remains incomplete; neither branch is hidden",
+   "trigger": "the sheet does not come back, or the coordinator withdraws it under the recorded reasons"
+  },
+  {
+   "does_not": "supply a label, predict a label, treat a model or program output as human truth, or change a registered result",
+   "evidence_artifacts": [
+    "results/v22/fp_audit/adjudication_absence/ABSENCE_CONSEQUENCES.json",
+    "results/v22_fp_adjudication_owner_cascade/CASCADE_DRILLS.json"
+   ],
+   "operational_consequence": "the guarded path refuses silent use; before closure it must be taken back with a record, and after closure the audit names the gap",
+   "outcome": "late_file_after_withdrawal",
+   "scientific_consequence": "a closed review over such a gap is disclosed as defective rather than rewritten",
+   "trigger": "a file arrives after the withdrawal record"
+  },
+  {
+   "does_not": "supply a label, predict a label, treat a model or program output as human truth, or change a registered result",
+   "evidence_artifacts": [
+    "results/v22_fp_adjudication_execution_automation/RETURNED_CSV_DRILLS.json"
+   ],
+   "operational_consequence": "the file goes back to the adjudicator for correction; neither the operator nor a program repairs answers",
+   "outcome": "malformed_return",
+   "scientific_consequence": "no verdict enters the review from the malformed file",
+   "trigger": "the returned CSV changes an issued cell, has a bad field count, an unknown code or a verdict without required notes"
+  },
+  {
+   "does_not": "supply a label, predict a label, treat a model or program output as human truth, or change a registered result",
+   "evidence_artifacts": [
+    "results/v22/fp_audit/execution/ANALYSIS_PLAN.json",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.json"
+   ],
+   "operational_consequence": "the coordinator key may be compared with the answers only after the seal; the estimate and readiness artifacts are then refreshed",
+   "outcome": "post_closure_reveal_and_estimate",
+   "scientific_consequence": "the hand-audit estimate leaves not_done only through real filed human sheets covered by closure; all outputs remain post hoc and exploratory",
+   "trigger": "the guarded closure, trail seal and verification all hold"
+  }
+ ],
+ "schema": "malha-v22-fp-adjudication-execution-packet-1",
+ "status": "post_hoc"
+}

@@ -342,6 +342,14 @@ TABLE = [
         "committed record in the suite",
         wanted=CLOSED),
     row("w15-adversarial-audit", "D231", BUILDER, WORKER, "writes the audit record"),
+    # D233: exact-final-head local-row export tracking
+    row("final-head-export-tracking-check", "D233", CHECK, SUITE,
+        "the suite runs the same read-only check on the committed tracking record; it reads the "
+        "append-only export store and transport pins under results/ci/, so it is not a receipt-tier "
+        "member, and the target would repeat the suite test",
+        test="tests/test_final_head_export_tracking.py::test_committed_wave16_tracking_record_is_current_and_the_negative_is_visible"),
+    row("final-head-export-tracking", "D233", BUILDER, WORKER,
+        "writes the tracking record and its Markdown rendering"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
                "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",
@@ -434,6 +442,7 @@ WORKER_JUSTIFICATIONS = {
     "seed521-decision-consequence": {"kind": BUILDER_WRITES},
     "w15-adversarial-audit-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "w15-adversarial-audit": {"kind": BUILDER_WRITES},
+    "final-head-export-tracking": {"kind": BUILDER_WRITES},
 }
 
 

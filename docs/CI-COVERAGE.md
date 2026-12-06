@@ -350,6 +350,28 @@ a commit stored them; the generated note under `results/ci/slot_handover/` names
 What is stored for that head is its hosted run, read again through the API. None of the
 five targets is in an aggregate gate.
 
+### Transport pins and local-row tracking (D227, D233)
+
+A ref under `refs/malha/final-head-local/` is mutable transport even when its
+name is derived from a commit and a bundle hash. `make final-head-transport-observe`
+binds one remote advertisement to immutable object ids and bundle digests without
+moving a branch or ref, `make final-head-transport-pin` stores that observation
+under the hash of its own bytes, and `make final-head-transport-check` holds the
+pin directory append-only while detecting movement or disappearance across pins.
+Malformed, inconsistent and red rows stay rows. The pin proves what was observed;
+it cannot prove that a host never moved a ref and later restored it.
+
+`make final-head-export-tracking-check` reads the append-only bundle store and
+those pins and holds
+`results/ci/final_head_export_tracking/W16_EXPORT_TRACKING.json` and its Markdown
+rendering current. It counts local and hosted rows separately. At D233 the
+wave-16 tracked exact-head bundle was hosted-only: the original local row was
+not present to the lane and was not reconstructed, so the record said the
+verifier finding was open. The generated record, not this paragraph, is the
+current state. `REQUIRE_LOCAL=1` turns that evidence requirement into a
+refusing gate. The ordinary check passes when this negative state is accurately
+and visibly tracked; it does not mean the missing local row exists.
+
 ## Reading a skip count (D127)
 
 Two receipts of one content hash can record different numbers of skipped

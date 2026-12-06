@@ -279,17 +279,15 @@ def volatile_artifact_phase(rel: str) -> str | None:
         "docs/HF_OFFLINE_PROOF.md": "offline_proof",
         "results/release/hf_builder_cascade.json": "offline_proof",
         "docs/HF_BUILDER_CASCADE.md": "offline_proof",
-        # D280 integration wiring: release_ordering.py groups these downstream
-        # renderings/bindings with the offline-proof layer so regenerating them does
-        # not look like source movement. Their own byte checks remain separate.
-        "results/release/publication_evidence_package.json": "offline_proof",
-        "docs/PUBLICATION_EVIDENCE_PACKAGE.md": "offline_proof",
-        "results/owner_decision_execution_dossier/DOSSIER.json": "offline_proof",
-        "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json": "offline_proof",
-        "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.md": "offline_proof",
-        "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json": "offline_proof",
-        "docs/OWNER_DECISION_EXECUTION_DOSSIER.md": "offline_proof",
-        "docs/OWNER_OPERATOR_EVIDENCE_PACKET.md": "offline_proof",
+        # D280 integration wiring: release_ordering.py excludes these downstream
+        # renderings/bindings from source movement without pretending that the D107
+        # offline-proof command writes them. Their own byte checks remain separate.
+        "results/release/publication_evidence_package.json": "release_derived_evidence",
+        "docs/PUBLICATION_EVIDENCE_PACKAGE.md": "release_derived_evidence",
+        "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json": "release_derived_evidence",
+        "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.md": "release_derived_evidence",
+        "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json": "release_derived_evidence",
+        "docs/OWNER_OPERATOR_EVIDENCE_PACKET.md": "release_derived_evidence",
         HF_CROSS_GZIP: "cross_gzip",
         "docs/HF_CROSS_GZIP.md": "cross_gzip",
         ARXIV_PREFLIGHT: "preflight",

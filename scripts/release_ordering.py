@@ -136,8 +136,7 @@ LAYERS = (
      "the source commit, as each index quotes it"),
     ("cross_gzip", (), (cg.RECEIPT, cg.NOTE), "make hf-cross-gzip",
      "the source commit and the hashes of the builder scripts"),
-    ("offline_proof", (), (OFFLINE_PROOF, OFFLINE_PROOF_NOTE, CASCADE_PROOF, CASCADE_PROOF_NOTE,
-                           *PROOF_DOWNSTREAM), "make hf-offline-proof",
+    ("offline_proof", (), (OFFLINE_PROOF, OFFLINE_PROOF_NOTE, CASCADE_PROOF, CASCADE_PROOF_NOTE), "make hf-offline-proof",
      "the source commit and the hashes of the builder scripts"),
     ("ci", (ci.CI_DIR + "/",), (), "make ci-receipt CI_TIER=full && make ci-fetch",
      f"the hash of the tree without {ci.CI_DIR}/"),
@@ -182,6 +181,8 @@ def layer_of(path: str) -> str | None:
     for name, prefixes, exact, _, _ in LAYERS:
         if path in exact or any(path.startswith(p) for p in prefixes):
             return name
+    if path in PROOF_DOWNSTREAM:
+        return "downstream_evidence"
     return None
 
 
@@ -558,7 +559,6 @@ def invariants(repo: Path = ROOT) -> list[str]:
               CLOSURE_NOTE: "ci", cg.RECEIPT: "cross_gzip", cg.NOTE: "cross_gzip",
               OFFLINE_PROOF: "offline_proof", OFFLINE_PROOF_NOTE: "offline_proof",
               CASCADE_PROOF: "offline_proof", CASCADE_PROOF_NOTE: "offline_proof",
-              **{p: "offline_proof" for p in PROOF_DOWNSTREAM},
               **{p: "preflight" for p in hf.INDEX_DERIVED_FILES},
               **{p: "index" for p in PUBLICATION}, **{p: "ci" for p in ci.RECEIPTS},
               ci.OBSERVATION: "ci"}
@@ -567,6 +567,9 @@ def invariants(repo: Path = ROOT) -> list[str]:
                 if path in exact or any(path.startswith(p) for p in prefixes)]
         if hits != [want]:
             bad.append(f"{path} is in layers {hits}, expected exactly [{want!r}]")
+    for path in PROOF_DOWNSTREAM:
+        if layer_of(path) != "downstream_evidence":
+            bad.append(f"{path} is not the downstream-evidence exclusion")
     for p in (*hf.INDEX_DERIVED_FILES, hf.INDEX_ONLY_PREFIX + "x"):
         if not hf.index_derived(p):
             bad.append(f"build_hf_artifacts no longer treats {p} as index-derived")

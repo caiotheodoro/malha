@@ -17697,3 +17697,77 @@ the archive commit makes wave 15 the open wave again (D190's clause).
 Reverting the renumbering repair does not change any lane's content but
 restores the collision it repaired. Any reversal changes files outside
 `results/ci/` and so restarts the D107 order.
+## D233 (wave-17 lane `release-metadata-not-cheaper-wording-repair`) — POST HOC: release metadata and the copy-ready submission abstract no longer give a direction to the unresolved H5 slice without the date-format class, the first-read wording gate now covers those surfaces in both directions, and the dependent paper/package records are rebuilt without submission (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored, no provider was called,
+and no registered point, interval, decision, status or scientific reading
+changes. Nothing was tagged, uploaded, deposited, submitted or opened as a
+pull request.
+
+- **Why.** The wave-16 independent verifier's third non-blocking finding:
+  `results/v22/h5_decomposition.json` has decision `not_resolved` for the
+  post-hoc slice without the date-format class, while `CITATION.cff`,
+  `.zenodo.json` and `paper/arxiv/ABSTRACT_FIELD.txt` still said `not
+  cheaper`. The mean is against the agent, but the interval includes zero;
+  metadata may report those facts, not turn them into a direction.
+- **The wording repair.** The citation abstract and the Zenodo description
+  now say that, with the date-format class set aside, the contrast is not
+  resolved in either direction, marked post hoc and beside the sign of the
+  mean and the inclusion of zero in the interval.
+  `paper/arxiv/ABSTRACT_FIELD.txt` is regenerated mechanically from the
+  existing `CITATION.cff` abstract by `scripts/paper_preflight.py
+  --write-abstract-field`; it is not a new abstract written for this lane.
+- **The gate.** `scripts/h5_first_read_wording.py` is schema
+  `malha-h5-first-read-wording/3`. It derives the exact release-metadata H5
+  clause from the same decision field as the README, `llms.txt`, paper and
+  blog clauses; reads only the abstract/summary fields of `CITATION.cff` and
+  `.zenodo.json` plus the copy-ready abstract field; requires that clause;
+  and, while the field is `not_resolved`, refuses `not cheaper` and `not
+  dearer` on those surfaces. A decision for or against the agent derives a
+  different clause, so the committed unresolved wording would fail rather
+  than silently persist. `tests/test_h5_first_read_wording.py` covers the
+  presence of the clause, both directional substitutions, and movement of
+  the decision field. The generated wording record is rebuilt.
+- **Cascade.** The lane-check table text now names the metadata surfaces,
+  the probe of `h5-first-read-wording-check` is rerun for the changed entry
+  program, and the lane-check coverage artifact and document are rebuilt.
+  Because this entry advances the decision range, the provenance macros are
+  regenerated from the committed tag audit and decision log. The paper PDFs,
+  the arXiv source-package manifest and the paper preflight report and
+  rendering are rebuilt after that; no text of the paper or blog is edited
+  here and no submission package is sent anywhere.
+- **Release-layer boundary.** The committed indexes under `release/`, the
+  cross-gzip and offline-proof records, the CI receipts and the release
+  closure record are D107 layer files about a source commit or about a tree
+  with later layers removed. They are deliberately not rewritten in this
+  worker commit: doing so cannot make this moving worker head closed, and
+  the integration phase owns that order. This entry is a source change and
+  therefore restarts the D107 order for a later integrated head. No existing
+  index is misrepresented as describing this lane's head.
+- **What this does not do.** It does not submit to arXiv, deposit to Zenodo,
+  upload to Hugging Face, push a registration tag, open a pull request,
+  repair the paper's own already-correct wording again, make an owner
+  decision, or resolve the H5 contrast. The sign of the mean is not hidden;
+  it is reported as a fact beside the unresolved interval. The gate cannot
+  catch every paraphrase outside the exact metadata fields and anchored
+  passages it reads.
+
+**Focused evidence on this lane.** The focused H5 wording pytest file
+passes; `make h5-first-read-wording-check` passes; ruff passes on the edited
+Python files; the single-target lane-check probe, `make lane-check-tier-build`
+and `make lane-check-tier-check` pass. The package and preflight cascade is
+run as named above after the provenance/PDF rebuild. No broad validation,
+full suite, receipt tier, closing order, multi-clone rehearsal, world build,
+pool reproduction or heavyweight experiment was run in the worker phase.
+
+Reversal clause: revert the commits of this entry. That restores the
+unsupported directional metadata wording and therefore requires a dated
+entry saying why; removes the metadata coverage from the H5 wording gate;
+restores the schema, tests, generated wording record, lane-table text,
+probe, coverage artifact and document; and rebuilds or reverts the
+provenance macros, PDFs, arXiv manifest and preflight outputs. No input
+artifact, registered result, frozen file, owner decision or release upload
+state is touched by reversal, because this entry created or changed none of
+them. Any reversal outside `results/ci/` restarts the D107 order.

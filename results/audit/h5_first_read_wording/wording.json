@@ -36,7 +36,7 @@
   ]
  },
  "convention": "Delta = EL(a) - EL(b), BRL per world; positive means b (the agent) is cheaper",
- "decision": "D215",
+ "decision": "D233",
  "extends": "D206",
  "fields": {
   "date_tolerant_floor": {
@@ -107,8 +107,8 @@
    "text": "in the 15 without, +43 [-2,005, +2,180]"
   }
  ],
- "finding": "wave-13 verifier, non-blocking 2, left by D206 in the paper and the blog; wave-14 verifier, non-blocking 2",
- "lane": "paper-blog-not-cheaper-wording-repair",
+ "finding": "wave-13 verifier, non-blocking 2, left by D206 in the paper and the blog; wave-14 verifier, non-blocking 2; wave-16 verifier, non-blocking 3",
+ "lane": "release-metadata-not-cheaper-wording-repair",
  "not_cheaper_occurrences_in_the_paper_and_blog": {
   "paper/blog.md": 0,
   "paper/malha.tex": 0
@@ -198,7 +198,33 @@
    }
   }
  },
- "schema": "malha-h5-first-read-wording/2",
+ "release_metadata": {
+  "clause": "with the date-format class set aside, the contrast is not resolved in either direction (post hoc; the mean is against the agent and its interval includes zero)",
+  "files": {
+   ".zenodo.json": {
+    "clause": "with the date-format class set aside, the contrast is not resolved in either direction (post hoc; the mean is against the agent and its interval includes zero)",
+    "field": "without_date_class",
+    "not_cheaper_occurrences": 0,
+    "not_dearer_occurrences": 0,
+    "present": true
+   },
+   "CITATION.cff": {
+    "clause": "with the date-format class set aside, the contrast is not resolved in either direction (post hoc; the mean is against the agent and its interval includes zero)",
+    "field": "without_date_class",
+    "not_cheaper_occurrences": 0,
+    "not_dearer_occurrences": 0,
+    "present": true
+   },
+   "paper/arxiv/ABSTRACT_FIELD.txt": {
+    "clause": "with the date-format class set aside, the contrast is not resolved in either direction (post hoc; the mean is against the agent and its interval includes zero)",
+    "field": "without_date_class",
+    "not_cheaper_occurrences": 0,
+    "not_dearer_occurrences": 0,
+    "present": true
+   }
+  }
+ },
+ "schema": "malha-h5-first-read-wording/3",
  "status": "post_hoc",
  "vocabulary": {
   "not_resolved": "the contrast is not resolved in either direction",

@@ -1,5 +1,5 @@
-"""The H5 wording of README.md, llms.txt, the paper and the blog is derived from the decision fields
-(D206/D215, post hoc).
+"""The H5 wording of README.md, llms.txt, the paper, the blog, release metadata and the
+copy-ready submission abstract is derived from the decision fields (D206/D215/D233, post hoc).
 
 scripts/h5_first_read_wording.py. Committed files only: no world, no episode, no network, no git.
 """
@@ -23,6 +23,7 @@ README = (REPO / hw.README).read_text()
 LLMS = (REPO / hw.LLMS).read_text()
 PAPER = (REPO / hw.PAPER).read_text()
 BLOG = (REPO / hw.BLOG).read_text()
+METADATA_TEXTS = hw.metadata_surface_texts()
 WITHOUT = "without_surface_form_class"
 
 
@@ -48,6 +49,10 @@ def test_the_record_is_current_and_every_rule_holds_here():
     assert not [w for row in rec["paper_blog"]["windows"].values()
                 for w in row["words_of_direction_outside_a_derived_clause"]]
     assert rec["not_cheaper_occurrences_in_the_paper_and_blog"] == {hw.PAPER: 0, hw.BLOG: 0}
+    assert sorted(rec["release_metadata"]["files"]) == sorted(hw.METADATA_FILES)
+    assert all(row["present"] for row in rec["release_metadata"]["files"].values())
+    assert all(row["not_cheaper_occurrences"] == row["not_dearer_occurrences"] == 0
+               for row in rec["release_metadata"]["files"].values())
     assert rec["wording_replaced"]["in_the_readme_now"] is False
 
 
@@ -61,6 +66,34 @@ def test_the_committed_field_is_not_resolved_and_is_worded_so_in_both_files():
     # the sign of the mean is said beside the reading, from the field, and is not the reading
     side = "against" if c["point"] < 0 else "for"
     assert f"the mean is {side} the agent and its interval includes zero" in _clause(hw.README, "without_date_class")
+
+
+def test_release_metadata_and_the_submission_abstract_carry_the_derived_clause():
+    assert sorted(METADATA_TEXTS) == sorted(hw.METADATA_FILES)
+    clause = hw.metadata_clause(SPLIT, FLOOR)
+    assert hw.VOCABULARY["not_resolved"] in clause and "post hoc" in clause
+    assert "the mean is against the agent and its interval includes zero" in clause
+    for rel, text in METADATA_TEXTS.items():
+        assert hw.canon(clause) in hw.canon(text), rel
+    assert hw.metadata_problems(METADATA_TEXTS, SPLIT, FLOOR) == []
+
+
+@pytest.mark.parametrize("rel", list(hw.METADATA_FILES))
+@pytest.mark.parametrize("phrase", ["not cheaper", "not dearer"])
+def test_release_metadata_refuses_directional_wording_in_either_direction(rel, phrase):
+    texts = dict(METADATA_TEXTS)
+    texts[rel] = texts[rel].replace(hw.VOCABULARY["not_resolved"], phrase, 1)
+    assert texts[rel] != METADATA_TEXTS[rel]
+    bad = hw.metadata_problems(texts, SPLIT, FLOOR)
+    assert any(b.startswith(rel) and "does not carry" in b for b in bad), bad
+    assert any(b.startswith(rel) and "where the field is not_resolved" in b for b in bad), bad
+
+
+def test_release_metadata_clause_moves_with_the_decision_field():
+    s = _split("supported_direction", 900.0, [100.0, 1700.0])
+    assert "the agent is cheaper" in hw.metadata_clause(s, FLOOR)
+    bad = hw.metadata_problems(METADATA_TEXTS, s, FLOOR)
+    assert len([b for b in bad if "does not carry" in b]) == len(hw.METADATA_FILES), bad
 
 
 def test_the_paper_and_blog_clauses_are_the_derived_ones_and_carry_the_intervals():
@@ -208,6 +241,7 @@ def test_the_record_holds_the_repaired_paper_and_blog_census():
     rec = json.loads((REPO / hw.RECORD).read_text())
     assert sorted(rec["paper_blog"]["clauses"]) == sorted(hw.paper_blog_clauses(SPLIT, FLOOR))
     assert sorted(rec["paper_blog"]["windows"]) == sorted(hw.PB_WINDOWS)
+    assert sorted(rec["release_metadata"]["files"]) == sorted(hw.METADATA_FILES)
     assert rec["not_cheaper_occurrences_in_the_paper_and_blog"] == {
         rel: hw.canon((REPO / rel).read_text()).count("not cheaper") for rel in hw.PAPER_BLOG}
     assert rec["status"] == "post_hoc" and rec["extends"] == "D206"

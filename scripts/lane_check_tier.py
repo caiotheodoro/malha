@@ -212,7 +212,8 @@ TABLE = [
         test="tests/test_revenue_field_decision_deepening.py::test_the_census_of_the_report_is_this_trees"),
     # D206, D207: the wording of the H5 slice without the date-format class
     row("h5-first-read-wording-check", "D206", CHECK, RECEIPT,
-        "writes nothing; reads README.md, llms.txt, the paper, the blog and the committed H5 artifacts; seconds"),
+        "writes nothing; reads README.md, llms.txt, the paper, the blog, CITATION.cff, .zenodo.json, "
+        "paper/arxiv/ABSTRACT_FIELD.txt and the committed H5 artifacts; seconds"),
     row("h5-first-read-wording", "D206", BUILDER, WORKER, "writes the wording record"),
     row("h5-wording-qualification-check", "D207", CHECK, RECEIPT,
         "writes nothing; reads the paper, the blog, README.md, llms.txt, docs/HANDOFF.md and the committed "

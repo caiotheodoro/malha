@@ -29,8 +29,12 @@ passage anchors. Every count, sign, interval and decision is read. D215 extends 
 rule to the paper and the blog: each unresolved contrast there carries the same derived
 words, with the paper's generated interval macros or the blog's artifact-formatted interval
 beside them, and the anchored H5 windows are refused a stray word of direction in either
-direction. Nothing is decided, adopted, tagged or uploaded, and no registered reading or
-number changes.
+direction. D233 extends the same field-derived rule to the release-metadata abstract in
+`CITATION.cff`, the deposit description in `.zenodo.json`, and the copy-ready arXiv
+abstract field: each carries the exact unresolved-contrast clause or the clause another
+decision derives, and neither `not cheaper` nor `not dearer` is accepted there while the
+field is `not_resolved`. Nothing is decided, adopted, tagged, uploaded or submitted, and
+no registered reading or number changes.
 """
 from __future__ import annotations
 
@@ -41,12 +45,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D215"            # the lane's number; the integration may renumber
+DECISION = "D233"            # the lane's number; the integration may renumber
 EXTENDS = "D206"
-LANE = "paper-blog-not-cheaper-wording-repair"
+LANE = "release-metadata-not-cheaper-wording-repair"
 OUT_DIR = "results/audit/h5_first_read_wording"
 RECORD = f"{OUT_DIR}/wording.json"
-SCHEMA = "malha-h5-first-read-wording/2"
+SCHEMA = "malha-h5-first-read-wording/3"
 H5_SPLIT = "results/v22/h5_decomposition.json"
 DATE_FLOOR = "results/v22/posthoc_date_floor/date_floor_counterfactual.json"
 README = "README.md"
@@ -54,6 +58,10 @@ LLMS = "llms.txt"
 PAPER = "paper/malha.tex"
 BLOG = "paper/blog.md"
 PAPER_BLOG = (PAPER, BLOG)
+CITATION = "CITATION.cff"
+ZENODO = ".zenodo.json"
+ABSTRACT_FIELD = "paper/arxiv/ABSTRACT_FIELD.txt"
+METADATA_FILES = (CITATION, ZENODO, ABSTRACT_FIELD)
 
 # the decision of a floor-minus-agent contrast -> the only words used for it
 VOCABULARY = {
@@ -296,6 +304,67 @@ def paper_blog_problems(paper: str, blog: str, split: dict, floor: dict) -> list
     return bad
 
 
+# --- release metadata and the copy-ready abstract field -------------------------------------------
+
+def cff_abstract(text: str) -> str:
+    """The folded abstract scalar of this repository's simple CITATION.cff."""
+    lines, inside = [], False
+    for line in text.splitlines():
+        if line.startswith("abstract:"):
+            inside = line.partition(":")[2].strip() == ">-"
+            if not inside:
+                return flat(line.partition(":")[2])
+            continue
+        if inside:
+            if line.startswith("  "):
+                lines.append(line.strip())
+            elif line.strip():
+                break
+    return flat(" ".join(lines))
+
+
+def metadata_surface_texts(root: Path = ROOT) -> dict[str, str]:
+    """Only the fields a reader or submission form would read as the abstract/summary."""
+    zenodo = json.loads((root / ZENODO).read_text())
+    return {
+        CITATION: cff_abstract((root / CITATION).read_text()),
+        ZENODO: flat(str(zenodo.get("description", ""))),
+        ABSTRACT_FIELD: flat((root / ABSTRACT_FIELD).read_text()),
+    }
+
+
+def metadata_clause(split: dict, floor: dict) -> str:
+    """The exact H5 sentence release metadata may carry, derived from the decision field."""
+    c = fields(split, floor)["without_date_class"]
+    return f"with the date-format class set aside, {reading(c)} (post hoc{beside(c)})"
+
+
+def scan_metadata(texts: dict[str, str], split: dict, floor: dict) -> tuple[list[str], dict]:
+    try:
+        clause = metadata_clause(split, floor)
+    except ValueError as e:
+        return [f"{H5_SPLIT}: {e}"], {}
+    bad, rows = [], {}
+    for rel in METADATA_FILES:
+        text = canon(texts.get(rel, ""))
+        present = canon(clause) in text
+        rows[rel] = {"clause": clause, "field": "without_date_class", "present": present,
+                     "not_cheaper_occurrences": len(re.findall(r"\bnot cheaper\b", text)),
+                     "not_dearer_occurrences": len(re.findall(r"\bnot dearer\b", text))}
+        if not present:
+            bad.append(f"{rel}: does not carry `{clause}` (`without_surface_form_class` of "
+                       f"{H5_SPLIT}: {split['contrasts']['without_surface_form_class']['decision']})")
+    if split["contrasts"]["without_surface_form_class"]["decision"] == "not_resolved":
+        for rel, row in rows.items():
+            if row["not_cheaper_occurrences"] or row["not_dearer_occurrences"]:
+                bad.append(f"{rel}: says `not cheaper` or `not dearer` where the field is not_resolved")
+    return bad, {"clause": clause, "files": rows}
+
+
+def metadata_problems(texts: dict[str, str], split: dict, floor: dict) -> list[str]:
+    return scan_metadata(texts, split, floor)[0]
+
+
 # --- the passages --------------------------------------------------------------------------------
 
 def readme_passage(readme: str, split: dict) -> str | None:
@@ -375,10 +444,12 @@ def build(root: Path = ROOT) -> dict:
     pb_rows = paper_blog_clauses(split, floor)
     pb_texts = {PAPER: canon(paper), BLOG: canon(blog)}
     _, pb_scan = scan_paper_blog(pb_rows, pb_texts)
+    metadata_texts = metadata_surface_texts(root)
+    _, metadata_scan = scan_metadata(metadata_texts, split, floor)
     return {
         "schema": SCHEMA, "decision": DECISION, "extends": EXTENDS, "lane": LANE, "status": "post_hoc",
         "finding": ("wave-13 verifier, non-blocking 2, left by D206 in the paper and the blog; "
-                    "wave-14 verifier, non-blocking 2"),
+                    "wave-14 verifier, non-blocking 2; wave-16 verifier, non-blocking 3"),
         "convention": split["convention"],
         "fields": fields(split, floor),
         "vocabulary": VOCABULARY,
@@ -390,6 +461,7 @@ def build(root: Path = ROOT) -> dict:
             {"text": t, "field": k, "present": t in (v22_passage(readme) or "")}
             for t, k in figures(split, floor).items()],
         "paper_blog": pb_scan,
+        "release_metadata": metadata_scan,
         "not_cheaper_occurrences_in_the_paper_and_blog": {
             f: len(re.findall(r"\bnot cheaper\b", text)) for f, text in pb_texts.items()},
         "wording_replaced": {"text": REPLACED, "in_the_readme_now": REPLACED in flat(readme),
@@ -417,6 +489,7 @@ def check(root: Path = ROOT) -> list[str]:
     split, floor = load(H5_SPLIT, root), load(DATE_FLOOR, root)
     bad = prose_problems((root / README).read_text(), (root / LLMS).read_text(), split, floor)
     bad += paper_blog_problems((root / PAPER).read_text(), (root / BLOG).read_text(), split, floor)
+    bad += metadata_problems(metadata_surface_texts(root), split, floor)
     p = root / RECORD
     if not p.exists() or p.read_text() != dumps(build(root)):
         bad.append(f"{RECORD} is not what this script writes; run `make h5-first-read-wording`")
@@ -441,9 +514,9 @@ def main(argv=None) -> int:
     for b in bad:
         print(f"h5 first-read wording: {b}")
     if not bad:
-        print(f"h5 first-read wording ({DECISION}): ok: the H5 clauses of {README}, {LLMS}, {PAPER} and {BLOG} "
-              "are the ones the decision fields derive, no word of direction stands outside the anchored "
-              "windows, the record is current")
+        print(f"h5 first-read wording ({DECISION}): ok: the H5 clauses of {README}, {LLMS}, {PAPER}, {BLOG} "
+              f"and {', '.join(METADATA_FILES)} are the ones the decision fields derive, no word of "
+              "direction stands outside the anchored windows, the record is current")
     return 1 if bad else 0
 
 

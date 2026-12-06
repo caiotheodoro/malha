@@ -62,7 +62,7 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 | `run-attempts` | D204 | tool | worker_only |  | not probed | not run | tool_host_or_network | needs GITHUB_TOKEN and the network; writes the stored attempts |
 | `run-attempts-dry-run` | D204 | tool | worker_only |  | not probed | not run | tool_host_or_network | needs GITHUB_TOKEN and the network; writes nothing |
 | `revenue-field-deepening-census-check` | D205 | check | suite: `tests/test_revenue_field_decision_deepening.py::test_the_census_of_the_report_is_this_trees` | 0 | 15 archive, 16 closing_record, 8 generated_directory, 3 generated_top_level, 1 ledger, 11 program | not run |  | the suite runs the same function on the committed tree; it reads prose under results/ci/ (and counts none of it), so it is not a step of a receipt |
-| `h5-first-read-wording-check` | D206 | check | receipt_tier | 0 | nothing | not run |  | writes nothing; reads README.md, llms.txt, the paper, the blog and the committed H5 artifacts; seconds |
+| `h5-first-read-wording-check` | D206 | check | receipt_tier | 0 | nothing | not run |  | writes nothing; reads README.md, llms.txt, the paper, the blog, CITATION.cff, .zenodo.json, paper/arxiv/ABSTRACT_FIELD.txt and the committed H5 artifacts; seconds |
 | `h5-first-read-wording` | D206 | builder | worker_only |  | not probed | not run | builder_writes_artifacts | writes the wording record |
 | `h5-wording-qualification-check` | D207 | check | receipt_tier | 0 | nothing | not run |  | writes nothing; reads the paper, the blog, README.md, llms.txt, docs/HANDOFF.md and the committed H5 artifacts, and the committed PDF where pdftotext is installed; seconds |
 | `h5-wording-qualification` | D207 | builder | worker_only |  | not probed | not run | builder_writes_artifacts | writes the qualification record |
@@ -111,7 +111,7 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 ## The records
 
 - `results/lane_check_tier/COVERAGE.json`: the machine-readable form of the coverage reading above (`12` worker-only checks, `48` worker-only builders/tools).
-- `results/lane_check_tier/PROBE.json`: probed at `e1db796ae304`; 17 of 41 programs opened a file under `results/ci/`.
+- `results/lane_check_tier/PROBE.json`: probed at `b88177841097`; 17 of 41 programs opened a file under `results/ci/`.
 - `results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json`: receipt commit `2f202d1a5328`, closed head `d1f32ae39017`, same contents outside `results/ci/`: yes; flips_to_fail 1, flips_to_hold 1, holds_at_both 12. Flipped to fail: `revenue-field-deepening-check`.
 
 ## What the gate holds (`make lane-check-tier-check`, also in the suite)

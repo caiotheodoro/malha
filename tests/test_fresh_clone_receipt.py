@@ -231,3 +231,144 @@ def test_arxiv_package_default_output_is_inside_the_clone():
     ignored = subprocess.run(["git", "check-ignore", "-q", str(P.DEFAULT_OUT)],
                              cwd=ROOT, check=False).returncode
     assert ignored == 0
+
+
+# -------------------------------------------------- interruption resilience
+def test_source_tree_movement_is_recorded_and_makes_the_outcome_superseded_not_hidden():
+    receipt = _receipt()
+    before = {"head": "a" * 40, "content_tree_sha256": "c" * 64,
+              "dirty_outside_results_ci_count": 0, "dirty_status_sha256": "0" * 64}
+    after = {**before, "dirty_outside_results_ci_count": 1, "dirty_status_sha256": "1" * 64}
+    tree = F.source_tree_record(before, after)
+    rec = _record(receipt, source_tree=tree)
+    assert F.record_problems(rec, receipt) == []
+    assert tree["dirty_status_changed"] and tree["changed_during_run"]
+    ci_only_before = {**before, "dirty_status_all_count": 0, "dirty_status_all_sha256": "0" * 64}
+    ci_only_after = {**ci_only_before, "dirty_status_all_count": 1, "dirty_status_all_sha256": "1" * 64}
+    assert F.source_changes(ci_only_before, ci_only_after)["dirty_status_changed"]
+    assert F.validation_outcome(rec, receipt, tree["changed_during_run"]) == "green_receipt_source_moved"
+    bad = {**tree, "dirty_status_changed": False}
+    rec = _record(receipt, source_tree=bad)
+    assert any("source_tree.dirty_status_changed" in p for p in F.record_problems(rec, receipt))
+    stable = {**tree, "changed_during_run": False}
+    assert F.install_allowed(True, True, stable) is True
+    assert F.install_allowed(True, True, tree) is False
+    assert F.install_allowed(True, False, stable) is False
+    assert F.install_allowed(False, True, stable) is False
+
+
+def test_a_second_fresh_validation_is_refused_before_clone_or_bootstrap(monkeypatch, tmp_path, capsys):
+    monkeypatch.setenv("MALHA_FRESH_VALIDATION_LOCK", str(tmp_path / "shared.lock"))
+    gitdir = tmp_path / "gitdir"
+    gitdir.mkdir()
+    monkeypatch.setattr(F, "git", lambda *args, **kw: str(gitdir))
+    holder = ci.ProcessLock(gitdir / "fresh_clone_receipt.lock", "holder")
+    assert holder.acquire()
+
+    def must_not_run(_a, _ci):
+        raise AssertionError("a second fresh validation entered the locked section")
+
+    monkeypatch.setattr(F, "cmd_run_locked", must_not_run)
+    assert F.cmd_run(argparse.Namespace()) == 3
+    assert "LOCKED" in capsys.readouterr().out
+    holder.release()
+
+
+def test_the_machine_wide_fresh_validation_lock_excludes_independent_clones(monkeypatch, tmp_path, capsys):
+    shared_path = tmp_path / "shared-machine.lock"
+    monkeypatch.setenv("MALHA_FRESH_VALIDATION_LOCK", str(shared_path))
+    holder = ci.ProcessLock(shared_path, "another clone")
+    assert holder.acquire()
+
+    def no_git_read(*_args, **_kw):
+        raise AssertionError("the source repository was read before the shared lock refusal")
+
+    monkeypatch.setattr(F, "git", no_git_read)
+    assert F.cmd_run(argparse.Namespace()) == 3
+    assert "LOCKED" in capsys.readouterr().out
+    holder.release()
+
+
+def test_inner_validation_run_id_is_carried_or_its_absence_is_consistent():
+    receipt = _receipt(validation_run_id="ci-test")
+    rec = _record(receipt)
+    assert rec["receipt_validation_run_id"] == "ci-test"
+    assert F.record_problems(rec, receipt) == []
+    rec["receipt_validation_run_id"] = "ci-other"
+    assert any("validation run ids" in p for p in F.record_problems(rec, receipt))
+    old_receipt = _receipt()
+    assert F.record_problems(_record(old_receipt), old_receipt) == []
+
+
+def _interrupted_run(tmp_path: Path) -> tuple[Path, bytes]:
+    work = tmp_path / "malha-fresh-receipt-dead"
+    clone = work / "malha"
+    logs = clone / "results/generated/ci/logs"
+    logs.mkdir(parents=True)
+    commit = "a" * 40
+    manifest = {"schema": "malha-fresh-validation-run/1", "run_id": "fresh-test", "pid": 999999,
+                "commit": commit, "tier": "full", "started_utc": "s"}
+    (work / F.RUN_MANIFEST).write_text(json.dumps(manifest) + "\n")
+    rows = [
+        {"event": "run_started", "run_id": "fresh-test", "time_utc": "s", "commit": commit},
+        {"event": "step_started", "run_id": "fresh-test", "time_utc": "s1", "step": "ci_validate"},
+        {"event": "step_finished", "run_id": "fresh-test", "time_utc": "s2", "step": "ci_validate",
+         "exit_code": 1},
+    ]
+    (work / F.RUN_EVENTS).write_text("".join(json.dumps(r) + "\n" for r in rows))
+    (work / F.RUN_LOCK).touch()
+    receipt = _receipt(commit=commit, all_steps_passed=False, steps_not_passed=["test"],
+                       validation_run_id="ci-inner")
+    out = clone / "results/generated/ci/validation_receipt.json"
+    out.write_bytes(receipt)
+    inner = [{"event": "validation_started", "run_id": "ci-inner"},
+             {"event": "validation_finished", "run_id": "ci-inner", "all_steps_passed": False}]
+    (logs / "validation_run_ci-inner.jsonl").write_text(
+        "".join(json.dumps(r) + "\n" for r in inner))
+    return work, receipt
+
+
+def test_a_dead_run_is_interrupted_by_lock_and_journal_not_a_partial_pass(tmp_path):
+    work, _receipt_bytes = _interrupted_run(tmp_path)
+    row = F.scan_run(work)
+    assert row["classification"] == "interrupted_no_terminal_event"
+    assert row["last_event"] == "step_finished" and row["last_step"] == "ci_validate"
+    assert row["receipt"]["complete_for_harvest"] is True
+
+    lock = ci.ProcessLock(work / F.RUN_LOCK, "still running")
+    assert lock.acquire()
+    try:
+        assert F.scan_run(work)["classification"] == "active"
+    finally:
+        lock.release()
+    assert F.scan_run(work)["classification"] == "interrupted_no_terminal_event"
+
+
+def test_harvest_copies_only_finished_inner_evidence_and_labels_it_as_not_counted(tmp_path):
+    work, receipt = _interrupted_run(tmp_path)
+    row = F.scan_run(work)
+    dest = tmp_path / "harvest"
+    got = F.harvest_run(row, work, dest)
+    assert got is not None
+    out = dest / "fresh-test"
+    assert (out / "validation_receipt.json").read_bytes() == receipt
+    assert (out / "validation_run_ci-inner.jsonl").is_file()
+    note = json.loads((out / "HARVEST.json").read_text())
+    assert note["receipt_sha256"] == hashlib.sha256(receipt).hexdigest()
+    assert "never a results/ci validation receipt" in note["boundary"]
+
+    active = dict(row, classification="active")
+    assert F.harvest_run(active, work, tmp_path / "active-harvest") is None
+
+
+def test_harvest_scan_reports_interrupted_runs_and_writes_the_same_report_atomically(tmp_path):
+    work, _receipt_bytes = _interrupted_run(tmp_path)
+    report_path = tmp_path / "report.json"
+    a = argparse.Namespace(parent=[str(tmp_path)], harvest_to=str(tmp_path / "harvest"),
+                           out=str(report_path))
+    assert F.cmd_harvest(a) == 0
+    report = json.loads(report_path.read_text())
+    assert report["counts"] == {"interrupted_no_terminal_event": 1}
+    assert report["runs"][0]["directory_name"] == work.name
+    assert report["harvested"][0]["copies"]
+    assert not list(tmp_path.glob(".report.json.*.tmp"))

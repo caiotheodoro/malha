@@ -19,7 +19,13 @@ is missing is recorded as `not_run` with the reason and counts against
 `all_steps_passed`. The script exits non-zero unless every step of the tier
 passed and the tracked tree is unchanged afterwards.
 
-The receipt names the commit it was run on. It is committed in a later
+The receipt names the commit it was run on. One process-lifetime flock in the
+git directory serializes writers in one clone; a second invocation exits 3
+before it can merge steps with or overwrite the first. While the run executes,
+a fsynced JSONL journal beside the step logs records validation start, every
+step start/finish, the receipt hash and validation finish. A journal without
+that terminal row is evidence of interruption, never of a partial pass. The
+receipt itself is written by temporary-file rename. It is committed in a later
 commit, so `check` compares content, not commit ids: the receipt holds a hash
 of the tracked tree without `results/ci/`, and `check` recomputes it at HEAD.
 A receipt for another tree is reported as stale, never as a pass. Three receipts
@@ -40,6 +46,7 @@ and never written. Without a token the observation says so; it does not guess.
 from __future__ import annotations
 
 import argparse
+import fcntl
 import hashlib
 import importlib.util
 import io
@@ -53,6 +60,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+import uuid
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
@@ -70,6 +78,89 @@ WORKFLOW_FILE = ".github/workflows/repro.yml"
 DEFAULT_FROZEN_BASE = None
 TAIL_LINES = 15
 MESSAGE_CHARS = 400
+
+
+def utc_now() -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def write_bytes_atomic(path: Path, data: bytes) -> None:
+    """Write one file so a concurrent reader never sees a partial receipt."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.{uuid.uuid4().hex[:8]}.tmp")
+    try:
+        with tmp.open("wb") as fh:
+            fh.write(data)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+class JsonlJournal:
+    """One durable JSONL row per validation event, flushed before the next step."""
+
+    def __init__(self, path: Path, run_id: str):
+        self.path = path
+        self.run_id = run_id
+        path.parent.mkdir(parents=True, exist_ok=True)
+
+    def event(self, event: str, **payload) -> None:
+        row = {"schema": "malha-validation-journal/1", "run_id": self.run_id,
+               "time_utc": utc_now(), "event": event, **payload}
+        with self.path.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(row, sort_keys=True, separators=(",", ":")) + "\n")
+            fh.flush()
+            os.fsync(fh.fileno())
+
+
+class ProcessLock:
+    """Exclusive process-lifetime flock. Death releases it even when no cleanup runs."""
+
+    def __init__(self, path: Path, what: str):
+        self.path = path
+        self.what = what
+        self._fh = None
+
+    def acquire(self) -> bool:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        fh = self.path.open("a+b")
+        try:
+            fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            fh.close()
+            return False
+        fh.seek(0)
+        fh.truncate()
+        fh.write((json.dumps({"what": self.what, "pid": os.getpid(), "started_utc": utc_now()},
+                             sort_keys=True) + "\n").encode())
+        fh.flush()
+        os.fsync(fh.fileno())
+        self._fh = fh
+        return True
+
+    def release(self) -> None:
+        if self._fh is not None:
+            fcntl.flock(self._fh.fileno(), fcntl.LOCK_UN)
+            self._fh.close()
+            self._fh = None
+
+    def __enter__(self):
+        if not self.acquire():
+            raise BlockingIOError(str(self.path))
+        return self
+
+    def __exit__(self, *_exc):
+        self.release()
+        return False
+
+
+def validation_lock_path(root: Path = ROOT) -> Path:
+    p = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                       cwd=root, capture_output=True, text=True, check=False)
+    base = Path(p.stdout.strip()) if p.returncode == 0 and p.stdout.strip() else root / ".git"
+    return base / "ci_validate.lock"
 
 # name, command, tools the command needs beyond uv/make/git. The first four are
 # exactly the prerequisites of `make validate`, in its order.
@@ -376,11 +467,15 @@ def frozen_base_of(explicit: str | None, have_base: bool) -> dict:
     return out
 
 
-def cmd_run(a: argparse.Namespace) -> int:
+def cmd_run_locked(a: argparse.Namespace) -> int:
     start_dirty = dirty()
     head = git("rev-parse", "HEAD")
     logdir = Path(a.logdir) if a.logdir else ROOT / "results/generated/ci_logs"
     logdir.mkdir(parents=True, exist_ok=True)
+    run_id = f"ci-{os.getpid()}-{uuid.uuid4().hex[:12]}"
+    journal = JsonlJournal(logdir / f"validation_run_{run_id}.jsonl", run_id)
+    journal.event("validation_started", tier=a.tier, commit=head, pid=os.getpid(),
+                  tree_clean_before=not start_dirty)
     env = dict(os.environ)
     if a.tmpdir:
         # every step's temporary files under one directory of this run, so that runs
@@ -406,11 +501,15 @@ def cmd_run(a: argparse.Namespace) -> int:
         if name == "frozen_gate":
             cmd = ["make", "frozen-gate"] + ([f"BASE={explicit}"] if explicit else [])
             if not have_base:
-                steps.append({"step": name, "command": " ".join(cmd), "status": "not_run",
-                              "exit_code": None, "seconds": 0,
-                              "reason": f"base ref {explicit} is not in this clone"})
+                rec = {"step": name, "command": " ".join(cmd), "status": "not_run",
+                       "exit_code": None, "seconds": 0,
+                       "reason": f"base ref {explicit} is not in this clone"}
                 print(f"== {name}: NOT RUN (no {explicit})", flush=True)
+                journal.event("step_finished", step=name, status=rec["status"], exit_code=None,
+                              seconds=0, reason=rec["reason"])
+                steps.append(rec)
                 continue
+        journal.event("step_started", step=name, command=" ".join(cmd))
         rec = run_step(name, cmd, needs, env, logdir)
         if name == "test":
             if junit.is_file():
@@ -420,6 +519,9 @@ def cmd_run(a: argparse.Namespace) -> int:
                 rec["status"] = "failed"
                 rec["reason"] = "pytest wrote no JUnit report"
         steps.append(rec)
+        journal.event("step_finished", step=name, status=rec["status"],
+                      exit_code=rec.get("exit_code"), seconds=rec.get("seconds"),
+                      reason=rec.get("reason"))
     end_dirty = dirty()
     tests = next((s.get("tests") for s in steps if s["step"] == "test"), None)
     receipt = {
@@ -427,6 +529,7 @@ def cmd_run(a: argparse.Namespace) -> int:
         "decision": "D080",
         "tier": a.tier,
         "commit": head,
+        "validation_run_id": run_id,
         "content_tree_sha256": content_tree_sha256("HEAD"),
         "content_tree_excludes": CI_DIR + "/",
         "tree_clean_before": not start_dirty,
@@ -455,10 +558,25 @@ def cmd_run(a: argparse.Namespace) -> int:
         and not start_dirty and not end_dirty,
     }
     out = ROOT / a.out
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(receipt, indent=1) + "\n")
+    body = (json.dumps(receipt, indent=1) + "\n").encode()
+    write_bytes_atomic(out, body)
+    journal.event("receipt_written", output=out.name, sha256=hashlib.sha256(body).hexdigest())
+    journal.event("validation_finished", all_steps_passed=receipt["all_steps_passed"],
+                  steps_not_passed=receipt["steps_not_passed"])
     print(render_summary(receipt))
     return 0 if receipt["all_steps_passed"] else 1
+
+
+def cmd_run(a: argparse.Namespace) -> int:
+    """Serialize validation in one clone, then run it. A killed holder releases the flock."""
+    lock = ProcessLock(validation_lock_path(ROOT), "scripts/ci_validate.py run")
+    if not lock.acquire():
+        print(f"ci_validate: LOCKED ({lock.path} is held by another validation run)")
+        return 3
+    try:
+        return cmd_run_locked(a)
+    finally:
+        lock.release()
 
 
 def render_summary(r: dict) -> str:

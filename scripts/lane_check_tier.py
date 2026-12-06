@@ -326,11 +326,11 @@ TABLE = [
         "and opens nothing under results/ci/"),
     row("seed521-decision-consequence", "D230", BUILDER, WORKER,
         "writes the consequence report and its document"),
-    # D233: owner execution readiness for seed 521
-    row("seed521-execution-readiness-check", "D233", CHECK, RECEIPT,
+    # D239: owner execution readiness for seed 521
+    row("seed521-execution-readiness-check", "D239", CHECK, RECEIPT,
         "read-only, seconds: regenerates the execution-readiness packet in memory, resolves every evidence "
         "pointer, checks the patch inventory and missing-evidence matrix, and opens nothing under results/ci/"),
-    row("seed521-execution-readiness", "D233", BUILDER, WORKER,
+    row("seed521-execution-readiness", "D239", BUILDER, WORKER,
         "writes the execution-readiness report and its document"),
     # D231: the audit of the wave-15 head
     row("w15-adversarial-audit-check", "D231", CHECK, CLOSED,

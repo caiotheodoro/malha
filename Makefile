@@ -428,10 +428,10 @@ seed521-decision-consequence:  ## lane seed521-decision-consequence-science (D23
 seed521-decision-consequence-check:  ## lane seed521-decision-consequence-science (D230): read-only, seconds; the consequence report and rendering are what the script writes, every evidence pointer resolves, the negative result is preserved and nothing is adopted or decided
 	@uv run python scripts/v3x_seed521_decision_consequence.py check
 
-seed521-execution-readiness:  ## lane seed521-owner-implementation-readiness (D233): rebuild results/v3x_seed521/execution_readiness/REPORT.json and docs/V3X_SEED521_EXECUTION_READINESS.md from the committed seed-521 artifacts (seconds, read-only inputs; no world, clone, provider, network, patch or owner decision)
+seed521-execution-readiness:  ## lane seed521-owner-implementation-readiness (D239): rebuild results/v3x_seed521/execution_readiness/REPORT.json and docs/V3X_SEED521_EXECUTION_READINESS.md from the committed seed-521 artifacts (seconds, read-only inputs; no world, clone, provider, network, patch or owner decision)
 	uv run python scripts/v3x_seed521_execution_readiness.py build
 
-seed521-execution-readiness-check:  ## lane seed521-owner-implementation-readiness (D233): read-only, seconds; the execution inventory, guard-neutral repair plan, missing-evidence matrix and consequence pointers are current, the negative result is preserved and nothing is applied or decided
+seed521-execution-readiness-check:  ## lane seed521-owner-implementation-readiness (D239): read-only, seconds; the execution inventory, guard-neutral repair plan, missing-evidence matrix and consequence pointers are current, the negative result is preserved and nothing is applied or decided
 	@uv run python scripts/v3x_seed521_execution_readiness.py check
 
 repro: validate repro-v22 repro-pool  ## everything a fresh clone can check without an API key

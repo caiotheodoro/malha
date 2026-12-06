@@ -1534,7 +1534,7 @@
  },
  "_note": "post hoc, exploratory; generated from committed artifacts; not an owner decision, not a recommendation, not a patch application and not an agent counterfactual",
  "_schema": "malha-seed521-execution-readiness-1",
- "decision": "D233",
+ "decision": "D239",
  "generated_by": "scripts/v3x_seed521_execution_readiness.py",
  "in_this_tree": {
   "generator_gate_file_exists": false,

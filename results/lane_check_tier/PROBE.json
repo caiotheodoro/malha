@@ -1,5 +1,5 @@
 {
-  "commit": "05f06a94dfe457c19782f5bb4128060806708a83",
+  "commit": "2c9fb4c75773ae98445feb3d7c5d56bfb12e74d7",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -28,7 +28,7 @@
     "fp-adjudication-owner-cascade-verify": "05f06a94dfe457c19782f5bb4128060806708a83",
     "h5-first-read-wording-check": "05f06a94dfe457c19782f5bb4128060806708a83",
     "h5-statistical-check": "05f06a94dfe457c19782f5bb4128060806708a83",
-    "owner-decision-dossier-check": "05f06a94dfe457c19782f5bb4128060806708a83",
+    "owner-decision-dossier-check": "2c9fb4c75773ae98445feb3d7c5d56bfb12e74d7",
     "repro-pool-container-check": "05f06a94dfe457c19782f5bb4128060806708a83",
     "repro-pool-container-controls": "05f06a94dfe457c19782f5bb4128060806708a83",
     "repro-pool-evidence-check": "05f06a94dfe457c19782f5bb4128060806708a83",
@@ -1398,7 +1398,7 @@
       "commands": [
         "scripts/owner_decision_execution_dossier.py --check"
       ],
-      "exit_code": 1,
+      "exit_code": 0,
       "opened_by_kind": {},
       "opened_under_results_ci": [],
       "opens_results_ci": false,

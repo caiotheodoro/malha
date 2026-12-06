@@ -1,0 +1,627 @@
+{
+ "cell": {
+  "agent": "agent_v2_fixed+glm-flash",
+  "bootstrap": {
+   "n_resamples": 10000,
+   "seed": 11
+  },
+  "floor": "ocr_rules_book4",
+  "fp_rework_brl": "250",
+  "n_worlds": 30,
+  "noise": "clean",
+  "pool": "v22_subtle",
+  "profile": "primary",
+  "tolerant_floor": "ocr_rules_book4_datetol"
+ },
+ "convention": "Positive loss deltas mean the agent is cheaper, BRL per world. Ratio rows are ratios of paired bootstrap means, not means of per-world ratios and not causal shares.",
+ "generated_by": "scripts/posthoc_h5_semantic_utility.py",
+ "guards": {
+  "report": [
+   {
+    "holds": true,
+    "id": "input_hashes_current"
+   },
+   {
+    "holds": true,
+    "id": "accounting_identity_exact"
+   },
+   {
+    "holds": true,
+    "id": "ratio_intervals_bracket_points"
+   },
+   {
+    "holds": true,
+    "id": "share_frames_not_collapsed"
+   },
+   {
+    "holds": true,
+    "id": "framing_statuses_as_declared"
+   }
+  ],
+  "route": {
+   "what": "a guard that does not hold is a new dated entry and rewording, not silent prose repair"
+  }
+ },
+ "inputs": {
+  "date_floor_counterfactual": {
+   "path": "results/v22/posthoc_date_floor/date_floor_counterfactual.json",
+   "sha256": "2b3471ea889df4252b0e80f508f3f651c039b04d477d3569ff99cbfc8802c196"
+  },
+  "date_floor_rows": {
+   "path": "results/v22/posthoc_date_floor/episodes_date_floor.jsonl",
+   "sha256": "2f37c42bb6792db3caaa3ad66f676ffa46ebe9289a3e406f7af507f2ab730c4b"
+  },
+  "episodes": {
+   "path": "results/v22/episodes_v22.jsonl",
+   "sha256": "a6ab72b9451a13f4ec571d5d52ec239ecfe02e80d4b5e069adad0e1bb02f920a"
+  },
+  "h5_counterfactual": {
+   "path": "results/v22/posthoc_h5_counterfactual/h5_counterfactual.json",
+   "sha256": "12ec7ff4ede1734384590970c63cb8afbb921a0397f5359f3eafd5f909198903"
+  },
+  "h5_decomposition": {
+   "path": "results/v22/h5_decomposition.json",
+   "sha256": "c650e75bbb0ee2c78c2d1e11efd9981dbfbe3c46c621b194b48d65c5a909c3c0"
+  },
+  "h5_depth": {
+   "path": "results/v22/posthoc_h5_depth/h5_depth.json",
+   "sha256": "14993d01a8e9bd02f1ce7ff04ad25fa10f4dda39672e0b5a3cb8a3b7e4f2219c"
+  },
+  "h5_interaction": {
+   "path": "results/v22_h5_interaction/h5_interaction.json",
+   "sha256": "c1a1fdba7c8d877b9f63801cc628586732b6ab4528cd47e0559aab14598e50ef"
+  },
+  "h5_statistical": {
+   "path": "results/v22_h5_statistical/h5_statistical.json",
+   "sha256": "ec21da2e82eeca55f866cb0b2e29770222c3a7420bf1c08741858d115c3b4b20"
+  },
+  "registered_analysis": {
+   "path": "results/v22/registered_analysis.json",
+   "sha256": "7c0936e895fe01ba369e7564c7e6b1e33f5287f14fd87e557f9ae9bafdda004b"
+  }
+ },
+ "lane": "h5-semantic-statistical-deepening",
+ "limits": [
+  "post hoc: every share, stress selection and wording control was chosen after earlier H5 results",
+  "one cell, clean scans, one agent arm, one episode per world",
+  "the semantic reference level is arithmetic under an assumption, not a measured repaired rule",
+  "the ratio rows are ratios of paired bootstrap means and accounting shares, not causal margin shares",
+  "the robustness rows reuse overlapping slices and worlds; counting them would not create independent evidence",
+  "charging false positives and varying the semantic reference level are stress frames, not new arms",
+  "original-wording and reworded-wording pools are different worlds and remain unpaired",
+  "false positives were not audited by hand (D064, D116)"
+ ],
+ "not_a_registered_reading": "H5 as registered is unchanged. This artifact reuses committed episode rows and committed post hoc artifacts only; it runs no episode, reads no world, and calls no model or provider. Every share and robustness reading here was chosen after the registered result and earlier H5 analyses were known.",
+ "ratio_of_means_bootstrap": {
+  "false_positive_term_over_gross_recall": {
+   "ci95": [
+    -0.10723862547279685,
+    -0.02617677209095384
+   ],
+   "denominator": "gross_recall_term",
+   "n_resamples": 10000,
+   "n_resamples_defined": 10000,
+   "n_resamples_denominator_negative": 1,
+   "n_resamples_denominator_positive": 9999,
+   "n_resamples_denominator_zero": 0,
+   "numerator": "false_positive_term",
+   "point": -0.04753589953386931,
+   "ratio_kind": "ratio of paired bootstrap means, not a mean of per-world ratios",
+   "what": "false-positive rework term / gross recall before false-positive rework"
+  },
+  "other_net_over_gross_recall": {
+   "ci95": [
+    -0.8254399886166908,
+    -0.008905832328639753
+   ],
+   "denominator": "gross_recall_term",
+   "n_resamples": 10000,
+   "n_resamples_defined": 10000,
+   "n_resamples_denominator_negative": 1,
+   "n_resamples_denominator_positive": 9999,
+   "n_resamples_denominator_zero": 0,
+   "numerator": "net_recall_other",
+   "point": -0.22872386095956432,
+   "ratio_kind": "ratio of paired bootstrap means, not a mean of per-world ratios",
+   "what": "classes-not-reworded net term / gross recall before false-positive rework"
+  },
+  "registered_margin_over_gross_recall": {
+   "ci95": [
+    0.8927613745272032,
+    0.9738232279090462
+   ],
+   "denominator": "gross_recall_term",
+   "n_resamples": 10000,
+   "n_resamples_defined": 10000,
+   "n_resamples_denominator_negative": 1,
+   "n_resamples_denominator_positive": 9999,
+   "n_resamples_denominator_zero": 0,
+   "numerator": "registered_margin",
+   "point": 0.9524641004661307,
+   "ratio_kind": "ratio of paired bootstrap means, not a mean of per-world ratios",
+   "what": "registered margin / gross recall before false-positive rework"
+  },
+  "semantic_net_over_gross_recall": {
+   "ci95": [
+    0.04844696296514837,
+    0.3280341621125813
+   ],
+   "denominator": "gross_recall_term",
+   "n_resamples": 10000,
+   "n_resamples_defined": 10000,
+   "n_resamples_denominator_negative": 1,
+   "n_resamples_denominator_positive": 9999,
+   "n_resamples_denominator_zero": 0,
+   "numerator": "net_recall_semantic",
+   "point": 0.15877011571378807,
+   "ratio_kind": "ratio of paired bootstrap means, not a mean of per-world ratios",
+   "what": "observed semantic net recovery / gross recall before false-positive rework"
+  },
+  "semantic_reference_share_of_reference_components": {
+   "ci95": [
+    0.3116003339349099,
+    0.6131609183965243
+   ],
+   "denominator": "parser_plus_semantic_reference",
+   "n_resamples": 10000,
+   "n_resamples_defined": 10000,
+   "n_resamples_denominator_negative": 0,
+   "n_resamples_denominator_positive": 10000,
+   "n_resamples_denominator_zero": 0,
+   "numerator": "semantic_lexicon_component",
+   "point": 0.45222691263321213,
+   "ratio_kind": "ratio of paired bootstrap means, not a mean of per-world ratios",
+   "what": "assumed semantic component / (measured parser component + assumed semantic component)"
+  },
+  "semantic_reference_to_parser": {
+   "ci95": [
+    0.4526445163984829,
+    1.5850542190694086
+   ],
+   "denominator": "parser_term",
+   "n_resamples": 10000,
+   "n_resamples_defined": 10000,
+   "n_resamples_denominator_negative": 0,
+   "n_resamples_denominator_positive": 10000,
+   "n_resamples_denominator_zero": 0,
+   "numerator": "semantic_lexicon_component",
+   "point": 0.8255734410157354,
+   "ratio_kind": "ratio of paired bootstrap means, not a mean of per-world ratios",
+   "what": "assumed semantic reference-level component / measured parser component"
+  },
+  "semantic_share_of_surface_plus_semantic_recovery": {
+   "ci95": [
+    0.03893610933712907,
+    0.24837307087466118
+   ],
+   "denominator": "surface_plus_semantic_recall",
+   "n_resamples": 10000,
+   "n_resamples_defined": 10000,
+   "n_resamples_denominator_negative": 0,
+   "n_resamples_denominator_positive": 10000,
+   "n_resamples_denominator_zero": 0,
+   "numerator": "net_recall_semantic",
+   "point": 0.1292154574013054,
+   "ratio_kind": "ratio of paired bootstrap means, not a mean of per-world ratios",
+   "what": "observed semantic net recovery / (surface-form + semantic net recovery)"
+  },
+  "surface_net_over_gross_recall": {
+   "ci95": [
+    0.831178895895053,
+    1.620599746016463
+   ],
+   "denominator": "gross_recall_term",
+   "n_resamples": 10000,
+   "n_resamples_defined": 10000,
+   "n_resamples_denominator_negative": 1,
+   "n_resamples_denominator_positive": 9999,
+   "n_resamples_denominator_zero": 0,
+   "numerator": "net_recall_surface_form",
+   "point": 1.0699537452457761,
+   "ratio_kind": "ratio of paired bootstrap means, not a mean of per-world ratios",
+   "what": "observed surface-form net recovery / gross recall before false-positive rework"
+  },
+  "surface_share_of_surface_plus_semantic_recovery": {
+   "ci95": [
+    0.7522570640811644,
+    0.9611316368281817
+   ],
+   "denominator": "surface_plus_semantic_recall",
+   "n_resamples": 10000,
+   "n_resamples_defined": 10000,
+   "n_resamples_denominator_negative": 0,
+   "n_resamples_denominator_positive": 10000,
+   "n_resamples_denominator_zero": 0,
+   "numerator": "net_recall_surface_form",
+   "point": 0.8707845425986946,
+   "ratio_kind": "ratio of paired bootstrap means, not a mean of per-world ratios",
+   "what": "observed surface-form net recovery / (surface-form + semantic net recovery)"
+  }
+ },
+ "registered_h5": {
+  "ci95": [
+   3481.106333333333,
+   11841.461666666666
+  ],
+  "decision": "supported_direction",
+  "point": 7513.774666666666,
+  "status": "registered (H5)"
+ },
+ "robustness_scorecard": {
+  "outcome_counts": {
+   "fragile_to_reference_level": 1,
+   "not_resolved": 3,
+   "positive": 1,
+   "positive_after_multiplicity_frame": 1,
+   "stable": 3
+  },
+  "rows": [
+   {
+    "id": "semantic_net_positive_after_holm",
+    "outcome": "positive_after_multiplicity_frame",
+    "question": "cost-weighted semantic recovery",
+    "reads": [
+     "multiple_comparison_frame.rows.semantic_net_recall_vs_zero"
+    ]
+   },
+   {
+    "id": "format_component_positive",
+    "outcome": "positive",
+    "question": "measured parser component",
+    "reads": [
+     "estimands.series_stats.parser_term"
+    ]
+   },
+   {
+    "id": "component_ordering",
+    "outcome": "not_resolved",
+    "question": "which reference component is larger",
+    "reads": [
+     "estimands.series_stats.parser_minus_semantic_component"
+    ]
+   },
+   {
+    "id": "semantic_net_interval_recipes",
+    "outcome": "stable",
+    "question": "interval-method sensitivity",
+    "reads": [
+     "interval_sensitivity.methods.net_recall_semantic"
+    ]
+   },
+   {
+    "id": "semantic_net_bootstrap_seeds",
+    "outcome": "stable",
+    "question": "bootstrap-seed sensitivity",
+    "reads": [
+     "interval_sensitivity.bootstrap_seed_sensitivity.net_recall_semantic"
+    ]
+   },
+   {
+    "id": "semantic_net_leave_one_world_out",
+    "outcome": "stable",
+    "question": "one-world deletion",
+    "reads": [
+     "interval_sensitivity.leave_one_world_out.net_recall_semantic"
+    ]
+   },
+   {
+    "id": "semantic_slice_every_false_positive_r250",
+    "outcome": "not_resolved",
+    "question": "every false positive charged at the lower grid price",
+    "reads": [
+     "semantic_slice_stress.with_every_false_positive_charged.r250"
+    ]
+   },
+   {
+    "id": "semantic_slice_every_false_positive_r1500",
+    "outcome": "not_resolved",
+    "question": "every false positive charged at the higher grid price",
+    "reads": [
+     "semantic_slice_stress.with_every_false_positive_charged.r1500"
+    ]
+   },
+   {
+    "id": "semantic_slice_reference_level_sweep",
+    "largest_rho_still_supported_direction": "0",
+    "outcome": "fragile_to_reference_level",
+    "question": "uniform semantic reference-level repair",
+    "reads": [
+     "semantic_repair_sweep.series.semantic_slice"
+    ],
+    "smallest_rho_opposite_direction": "0.4"
+   }
+  ],
+  "semantic_slice_price_grid": [
+   {
+    "ci95": [
+     537.3846666666667,
+     6037.346666666666
+    ],
+    "decision": "supported_direction",
+    "id": "aggressive_r1500",
+    "point": 2990.0046666666667
+   },
+   {
+    "ci95": [
+     912.802,
+     6278.107
+    ],
+    "decision": "supported_direction",
+    "id": "aggressive_r250",
+    "point": 3281.671333333333
+   },
+   {
+    "ci95": [
+     -392.042,
+     538.0
+    ],
+    "decision": "not_resolved",
+    "id": "conservative_r1500",
+    "point": 67.50033333333333
+   },
+   {
+    "ci95": [
+     45.894,
+     743.4026666666666
+    ],
+    "decision": "supported_direction",
+    "id": "conservative_r250",
+    "point": 359.167
+   },
+   {
+    "ci95": [
+     -88.133,
+     2088.7323333333334
+    ],
+    "decision": "not_resolved",
+    "id": "neutral_r1500",
+    "point": 902.5016666666667
+   },
+   {
+    "ci95": [
+     298.27066666666667,
+     2325.9476666666665
+    ],
+    "decision": "supported_direction",
+    "id": "neutral_r250",
+    "point": 1194.1683333333333
+   }
+  ],
+  "what": "a cross-artifact robustness ledger, not independent evidence and not a new independent-evidence count. Rows reuse overlapping slices, stress assumptions and the same worlds. A stable row means the named reading did not move under that sensitivity; it is not confirmation."
+ },
+ "schema": "malha-v22-posthoc-h5-semantic-utility-1",
+ "semantic_format_share": {
+  "direct_difference_reading": "not_resolved",
+  "observed_semantic_share_reading_against_one_half": "below_one_half",
+  "observed_utility_ratios": {
+   "semantic_share_of_surface_plus_semantic_recovery": {
+    "ci95": [
+     0.03893610933712907,
+     0.24837307087466118
+    ],
+    "denominator": "surface_plus_semantic_recall",
+    "n_resamples": 10000,
+    "n_resamples_defined": 10000,
+    "n_resamples_denominator_negative": 0,
+    "n_resamples_denominator_positive": 10000,
+    "n_resamples_denominator_zero": 0,
+    "numerator": "net_recall_semantic",
+    "point": 0.1292154574013054,
+    "ratio_kind": "ratio of paired bootstrap means, not a mean of per-world ratios",
+    "what": "observed semantic net recovery / (surface-form + semantic net recovery)"
+   },
+   "surface_share_of_surface_plus_semantic_recovery": {
+    "ci95": [
+     0.7522570640811644,
+     0.9611316368281817
+    ],
+    "denominator": "surface_plus_semantic_recall",
+    "n_resamples": 10000,
+    "n_resamples_defined": 10000,
+    "n_resamples_denominator_negative": 0,
+    "n_resamples_denominator_positive": 10000,
+    "n_resamples_denominator_zero": 0,
+    "numerator": "net_recall_surface_form",
+    "point": 0.8707845425986946,
+    "ratio_kind": "ratio of paired bootstrap means, not a mean of per-world ratios",
+    "what": "observed surface-form net recovery / (surface-form + semantic net recovery)"
+   }
+  },
+  "reference_component_ratios": {
+   "semantic_reference_share_of_reference_components": {
+    "ci95": [
+     0.3116003339349099,
+     0.6131609183965243
+    ],
+    "denominator": "parser_plus_semantic_reference",
+    "n_resamples": 10000,
+    "n_resamples_defined": 10000,
+    "n_resamples_denominator_negative": 0,
+    "n_resamples_denominator_positive": 10000,
+    "n_resamples_denominator_zero": 0,
+    "numerator": "semantic_lexicon_component",
+    "point": 0.45222691263321213,
+    "ratio_kind": "ratio of paired bootstrap means, not a mean of per-world ratios",
+    "what": "assumed semantic component / (measured parser component + assumed semantic component)"
+   },
+   "semantic_reference_to_parser": {
+    "ci95": [
+     0.4526445163984829,
+     1.5850542190694086
+    ],
+    "denominator": "parser_term",
+    "n_resamples": 10000,
+    "n_resamples_defined": 10000,
+    "n_resamples_denominator_negative": 0,
+    "n_resamples_denominator_positive": 10000,
+    "n_resamples_denominator_zero": 0,
+    "numerator": "semantic_lexicon_component",
+    "point": 0.8255734410157354,
+    "ratio_kind": "ratio of paired bootstrap means, not a mean of per-world ratios",
+    "what": "assumed semantic reference-level component / measured parser component"
+   }
+  },
+  "reference_level_status": "assumed, not an arm",
+  "reference_share_reading_against_one_half": "not_resolved",
+  "what": "two distinct share frames. The reference-component frame compares the assumed semantic reference level with the measured parser component. The observed-utility frame compares exposure-weighted agent-minus-floor semantic and surface-form recovery. Neither is a causal share of the registered margin."
+ },
+ "status": "post_hoc",
+ "utility_bridge": {
+  "accounting_checks": {
+   "gross_minus_kind_terms_max_abs_brl": 0.0,
+   "registered_margin_minus_gross_plus_false_positive_max_abs_brl": 0.0
+  },
+  "points_brl_per_world": {
+   "false_positive_term": -375.0,
+   "gross_recall_term": 7888.774666666666,
+   "net_recall_other": -1804.351,
+   "net_recall_semantic": 1252.5016666666668,
+   "net_recall_surface_form": 8440.624,
+   "registered_margin": 7513.774666666666
+  },
+  "shares": {
+   "false_positive_term_over_gross_recall": {
+    "ci95": [
+     -0.10723862547279685,
+     -0.02617677209095384
+    ],
+    "denominator": "gross_recall_term",
+    "n_resamples": 10000,
+    "n_resamples_defined": 10000,
+    "n_resamples_denominator_negative": 1,
+    "n_resamples_denominator_positive": 9999,
+    "n_resamples_denominator_zero": 0,
+    "numerator": "false_positive_term",
+    "point": -0.04753589953386931,
+    "ratio_kind": "ratio of paired bootstrap means, not a mean of per-world ratios",
+    "what": "false-positive rework term / gross recall before false-positive rework"
+   },
+   "other_net_over_gross_recall": {
+    "ci95": [
+     -0.8254399886166908,
+     -0.008905832328639753
+    ],
+    "denominator": "gross_recall_term",
+    "n_resamples": 10000,
+    "n_resamples_defined": 10000,
+    "n_resamples_denominator_negative": 1,
+    "n_resamples_denominator_positive": 9999,
+    "n_resamples_denominator_zero": 0,
+    "numerator": "net_recall_other",
+    "point": -0.22872386095956432,
+    "ratio_kind": "ratio of paired bootstrap means, not a mean of per-world ratios",
+    "what": "classes-not-reworded net term / gross recall before false-positive rework"
+   },
+   "registered_margin_over_gross_recall": {
+    "ci95": [
+     0.8927613745272032,
+     0.9738232279090462
+    ],
+    "denominator": "gross_recall_term",
+    "n_resamples": 10000,
+    "n_resamples_defined": 10000,
+    "n_resamples_denominator_negative": 1,
+    "n_resamples_denominator_positive": 9999,
+    "n_resamples_denominator_zero": 0,
+    "numerator": "registered_margin",
+    "point": 0.9524641004661307,
+    "ratio_kind": "ratio of paired bootstrap means, not a mean of per-world ratios",
+    "what": "registered margin / gross recall before false-positive rework"
+   },
+   "semantic_net_over_gross_recall": {
+    "ci95": [
+     0.04844696296514837,
+     0.3280341621125813
+    ],
+    "denominator": "gross_recall_term",
+    "n_resamples": 10000,
+    "n_resamples_defined": 10000,
+    "n_resamples_denominator_negative": 1,
+    "n_resamples_denominator_positive": 9999,
+    "n_resamples_denominator_zero": 0,
+    "numerator": "net_recall_semantic",
+    "point": 0.15877011571378807,
+    "ratio_kind": "ratio of paired bootstrap means, not a mean of per-world ratios",
+    "what": "observed semantic net recovery / gross recall before false-positive rework"
+   },
+   "surface_net_over_gross_recall": {
+    "ci95": [
+     0.831178895895053,
+     1.620599746016463
+    ],
+    "denominator": "gross_recall_term",
+    "n_resamples": 10000,
+    "n_resamples_defined": 10000,
+    "n_resamples_denominator_negative": 1,
+    "n_resamples_denominator_positive": 9999,
+    "n_resamples_denominator_zero": 0,
+    "numerator": "net_recall_surface_form",
+    "point": 1.0699537452457761,
+    "ratio_kind": "ratio of paired bootstrap means, not a mean of per-world ratios",
+    "what": "observed surface-form net recovery / gross recall before false-positive rework"
+   }
+  },
+  "what": "the additive cost-weighted bridge in BRL per world: surface-form recovery + semantic recovery + other-class term = gross recall; gross recall + false-positive rework = the registered margin. Shares are of the gross recall denominator and are accounting shares, not causal attribution."
+ },
+ "wording_controls": {
+  "sentences": [
+   {
+    "claim": "The semantic gain is positive after cost weighting.",
+    "id": "semantic_gain_is_cost_weighted_positive",
+    "safe_wording": "Post hoc, the exposure-weighted semantic recovery is positive and remains positive in the artifact's named multiplicity frame; this is not a causal share or a measured repaired rule.",
+    "status": "licensed_post_hoc",
+    "status_meaning": "may be written only as post hoc wording, with the artifact's limits attached"
+   },
+   {
+    "claim": "Semantic utility is the larger share of observed positive recovery.",
+    "id": "semantic_utility_is_the_larger_share_of_observed_positive_recovery",
+    "safe_wording": "Do not write that semantics is the larger share of observed positive recovery: in this accounting frame the semantic share of surface-plus-semantic recovery is below one half. That does not erase the positive semantic term.",
+    "status": "contradicted",
+    "status_meaning": "the committed fields read against the proposition"
+   },
+   {
+    "claim": "One reference component is resolved as larger than the other.",
+    "id": "one_reference_component_is_larger",
+    "safe_wording": "The direct component difference is unresolved, so neither component may be called the larger one.",
+    "status": "not_resolved",
+    "status_meaning": "the fields do not resolve the proposition"
+   },
+   {
+    "claim": "The semantic effect survives every named cost and reference-level stress.",
+    "id": "semantic_effect_survives_every_named_cost_or_reference_stress",
+    "safe_wording": "The semantic slice does not survive every named stress as a positive resolved reading: charging every false positive leaves it unresolved at the recorded grid prices, and the uniform semantic-reference sweep is fragile. This bounds robustness; it does not erase the positive base term.",
+    "status": "contradicted",
+    "status_meaning": "the committed fields read against the proposition"
+   },
+   {
+    "claim": "The share ratios are causal shares of the registered margin.",
+    "id": "ratio_shares_are_causal_margin_shares",
+    "safe_wording": "The ratios are accounting shares on overlapping decomposition terms and reference levels; they are not causal shares of the registered margin.",
+    "status": "forbidden",
+    "status_meaning": "the proposition misstates the status of this analysis and may not be written"
+   },
+   {
+    "claim": "The semantic reference level is an arm that was run.",
+    "id": "semantic_reference_level_is_an_arm",
+    "safe_wording": "No floor repaired for the reworded semantics was run; the semantic reference level is arithmetic under an assumption, not an arm.",
+    "status": "not_measured",
+    "status_meaning": "the measurement needed for the proposition does not exist"
+   },
+   {
+    "claim": "This utility analysis is confirmatory.",
+    "id": "posthoc_utility_analysis_is_confirmatory",
+    "safe_wording": "This analysis is post hoc and exploratory; it does not move the registered H5 reading.",
+    "status": "forbidden",
+    "status_meaning": "the proposition misstates the status of this analysis and may not be written"
+   }
+  ],
+  "status_vocabulary": {
+   "contradicted": "the committed fields read against the proposition",
+   "forbidden": "the proposition misstates the status of this analysis and may not be written",
+   "licensed_post_hoc": "may be written only as post hoc wording, with the artifact's limits attached",
+   "not_measured": "the measurement needed for the proposition does not exist",
+   "not_resolved": "the fields do not resolve the proposition",
+   "unreadable": "a field the status reads is absent or malformed"
+  }
+ }
+}

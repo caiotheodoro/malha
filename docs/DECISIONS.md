@@ -20052,3 +20052,95 @@ then unmerge the ten worker branches named above. Reversal restores the
 uncoordinated lane states and the wave-18 generated-artifact red state; it does
 not delete the stored red evidence as evidence, does not validate either open
 wave, and does not perform an owner action.
+
+## D270 (wave-20 lane `h5-semantic-statistical-deepening`) — POST HOC: the semantic-versus-format share question is separated from observed cost-weighted utility, both are given ratio-of-means intervals on paired bootstrap worlds, and the robustness reading is bounded across the existing stress artifacts; no registered reading moves (2026-12-06)
+
+Post-freeze entry, exploratory, continuing D058, D065, D086, D126, D150,
+D159, the interaction build and D242. No frozen file is edited: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. Nothing under `results/v22/` is
+written. The committed episode rows, the D065 rows and the committed H5
+artifacts are read and hashed, not changed. No episode was run, rerun,
+dropped or rescored, no world was read, and no agent, model, provider or API
+was called. The registered H5 contrast, its interval, its decision, its
+significance frame and every earlier post hoc artifact are unchanged. Every
+reading below is a field of
+`results/v22_h5_semantic_utility/h5_semantic_utility.json`, rendered in
+`results/v22_h5_semantic_utility/SUMMARY.md` by
+`scripts/posthoc_h5_semantic_utility.py`; this entry cites the artifact and
+types no result figure. If integration renumbers the entry, the lane name in
+the heading identifies it.
+
+- **Why.** The worker brief called this the wave-18 H5 semantic/statistical
+  lane. The committed integration history in this tree records the original
+  lane as absent in wave 16 and the D242 retry as merged in wave 17; no
+  inference is made here about an unobserved worker branch. What remained
+  open after D242 was narrower and is visible in its own artifact: the
+  semantic-versus-format paragraph said a ratio answered the share question,
+  but no such share field was built. D242 also measured cost terms without
+  separating a share of two reference components from the observed
+  exposure-weighted utility of the agent against the frozen floor.
+- **What was added.** `scripts/posthoc_h5_semantic_utility.py` rebuilds the
+  D242 derivation from committed rows, verifies continuity with the committed
+  D126, D150, interaction and D242 artifacts, and writes
+  `results/v22_h5_semantic_utility/h5_semantic_utility.json` plus its
+  generated summary. `tests/test_posthoc_h5_semantic_utility.py` reads the
+  committed artifact, recomputes the build in memory, checks the input
+  hashes, accounting identities, share construction, robustness ledger and
+  wording controls, and holds this entry to the build. The check command is
+  `uv run python scripts/posthoc_h5_semantic_utility.py --check`. No Makefile
+  target is added in this worker lane; lane-tier wiring, if wanted, is an
+  integration decision because the lane-tier gate holds every added target.
+- **Share separation.** The artifact keeps two questions apart. The
+  reference-component share compares the assumed semantic reference level
+  with the measured parser component. The observed-utility share compares
+  exposure-weighted agent-minus-floor semantic recovery with surface-form
+  recovery. Both are ratios of means on the same paired bootstrap worlds,
+  not means of per-world ratios. Neither is a causal share of the registered
+  margin, and the semantic reference level remains an assumption, not an arm.
+- **Cost-weighted utility.** The additive bridge is exact world by world:
+  surface-form recovery, semantic recovery and the term for classes not
+  reworded sum to gross recall; gross recall plus false-positive rework is
+  the registered margin. The artifact reports each bridge term in money and
+  as a share of the gross-recall denominator. Negative shares are accounting
+  drag, not separate causal effects.
+- **Robustness boundary.** The cross-artifact ledger does not count
+  overlapping stress rows as independent evidence. It records that the
+  cost-weighted semantic term is stable under the named interval-method,
+  bootstrap-seed and leave-one-world sensitivities and survives the named
+  post hoc multiplicity frame, while the direct ordering of the two reference
+  components remains unresolved. It also records the sharper boundary already
+  present in the stress artifacts: charging every false positive leaves the
+  semantic slice unresolved at the recorded grid prices, and the uniform
+  semantic-reference sweep is fragile. Robustness is therefore mixed, not a
+  blanket semantic-utility result.
+- **Generated wording controls and guards.** The artifact generates safe
+  wording for the claims `semantic_gain_is_cost_weighted_positive`,
+  `semantic_utility_is_the_larger_share_of_observed_positive_recovery`,
+  `one_reference_component_is_larger`,
+  `semantic_effect_survives_every_named_cost_or_reference_stress`,
+  `ratio_shares_are_causal_margin_shares`,
+  `semantic_reference_level_is_an_arm` and
+  `posthoc_utility_analysis_is_confirmatory`. Guards named in the artifact
+  hold input hashes, the exact accounting identity, ratio interval shape,
+  separation of the two share frames and the wording-control vocabulary. A
+  guard failure is a new dated entry and rewording, not silent prose repair.
+- **Not done here.** No registered reading moves. No floor repaired for the
+  reworded semantics is written or run, so superiority over such a floor is
+  not measured. The paper, README, blog, release metadata and frozen prose
+  are not edited; carrying any wording into them is a separate cascade. The
+  script is not a step of `scripts/rebuild_v22.sh` and the outputs are
+  outside `results/v22/`, so the writers report and the D131 chain are
+  unchanged.
+- **Limits.** Those of the artifact: post hoc slices chosen after earlier
+  results; one cell, one agent arm and one episode per world; the semantic
+  level is arithmetic under an assumption; ratios are accounting shares, not
+  causal shares; robustness rows overlap and are not independent; original
+  and reworded pools are different worlds and unpaired; false positives were
+  not audited by hand (D064, D116).
+
+Reversal clause: delete `scripts/posthoc_h5_semantic_utility.py`,
+`results/v22_h5_semantic_utility/`,
+`tests/test_posthoc_h5_semantic_utility.py`, the pointer in
+`docs/HANDOFF.md` if present, and this entry. No registered artifact, frozen
+file or earlier post hoc artifact depends on them.

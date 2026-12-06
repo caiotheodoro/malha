@@ -333,12 +333,20 @@ TABLE = [
         "saw it hold at the receipt commit and at the closed head; tests/test_w15_adversarial_audit.py reads "
         "the committed record in the suite"),
     row("w15-adversarial-audit", "D231", BUILDER, WORKER, "writes the audit record"),
-    # D233: the audit of the wave-16 head
-    row("w16-adversarial-audit-check", "D233", CHECK, RECEIPT,
+    # D236: the audit of the wave-16 head
+    row("w16-adversarial-audit-check", "D236", CHECK, RECEIPT,
         "read-only, seconds: the historical wave-16 files it reads are git blobs of the audited head, not "
         "the moving results/ci/ slot; its probe opens nothing under results/ci/, and the suite reads the "
         "committed record too"),
-    row("w16-adversarial-audit", "D233", BUILDER, WORKER, "writes the audit record"),
+    row("w16-adversarial-audit", "D236", BUILDER, WORKER, "writes the audit record"),
+    # D238: exact-final-head local-row export tracking
+    row("final-head-export-tracking-check", "D238", CHECK, SUITE,
+        "the suite runs the same read-only check on the committed tracking record; it reads the "
+        "append-only export store and transport pins under results/ci/, so it is not a receipt-tier "
+        "member, and the target would repeat the suite test",
+        test="tests/test_final_head_export_tracking.py::test_committed_wave16_tracking_record_is_current_and_the_negative_is_visible"),
+    row("final-head-export-tracking", "D238", BUILDER, WORKER,
+        "writes the tracking record and its Markdown rendering"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
                "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",
@@ -421,6 +429,7 @@ WORKER_JUSTIFICATIONS = {
     "seed521-decision-consequence": {"kind": BUILDER_WRITES},
     "w15-adversarial-audit": {"kind": BUILDER_WRITES},
     "w16-adversarial-audit": {"kind": BUILDER_WRITES},
+    "final-head-export-tracking": {"kind": BUILDER_WRITES},
 }
 
 

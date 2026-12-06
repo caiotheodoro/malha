@@ -26,5 +26,6 @@ An observation pins one remote advertisement to immutable object ids and blob SH
 | file | observed UTC | ref rows | rows with problems kept | red-verdict rows | consistent bundles | archived in tree |
 |---|---|---|---|---|---|---|
 | `6f9c723da3f95358.json` | `2026-12-05T19:52:07Z` | 3 | 0 | 1 | 3 | 3 |
+| `c93dccad6dcfbffc.json` | `2026-12-06T02:03:44Z` | 3 | 0 | 1 | 3 | 3 |
 
 The transport layer is evidence plumbing only. It writes no final-head row, opens no test gate, moves no branch, and changes no frozen file or result input.

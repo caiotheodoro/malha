@@ -1,0 +1,61 @@
+{
+ "limits": [
+  "A local row is a statement by whoever ran the suite; tracking it does not show that the run took place.",
+  "A hosted row can be read again from the run it names, but it is not a local row.",
+  "This record is a current view. The durable evidence is the append-only bundle store and the content-addressed transport observations it names."
+ ],
+ "schema": "malha-final-head-export-tracking/1",
+ "summary": {
+  "closed": 0,
+  "open": 1,
+  "red_rows_kept": 0,
+  "rows_with_problems_kept": 0,
+  "waves": 1
+ },
+ "waves": [
+  {
+   "boundary": "absence of an exported local row is not evidence that no local run occurred",
+   "branch": "hillclimb/w16-integrated-malha",
+   "final_head": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+   "final_head_in_clone": true,
+   "finding": "wave-16 verifier nonblocking finding 4",
+   "open_reason": "no consistent tracked bundle holds a local row of the exact final head; the original clone-local row is not reconstructed",
+   "red_rows_kept": 0,
+   "rows_with_problems_kept": 0,
+   "status": "tracked_export_present_without_local_row",
+   "status_meaning": "a consistent tracked bundle exists, but every row in it is hosted or otherwise non-local",
+   "tracked_store": {
+    "bundles": [
+     {
+      "full_local_rows": 0,
+      "full_rows": 1,
+      "hosted_rows": 1,
+      "junit_cases_exported": false,
+      "local_rows": 0,
+      "path": "results/ci/final_head_local/b881778410975b6e172cf2c6d17b8ab668ac1cb4/50103f83d2c99900.json",
+      "problems": [],
+      "red_rows": 0,
+      "rows": 1,
+      "sha256": "50103f83d2c99900e1aed3f92a27a2a12e46cd4774899c5d33965c4f645eadf7",
+      "verdict": "green",
+      "verification_state": "consistent"
+     }
+    ],
+    "consistent_bundles": 1,
+    "hosted_rows_in_consistent_bundles": 1,
+    "local_rows_in_consistent_bundles": 0
+   },
+   "transport": {
+    "latest_observation": {
+     "observation": "c93dccad6dcfbffc.json",
+     "observed_utc": "2026-12-06T02:03:44Z",
+     "refs_for_final_head": 0
+    },
+    "pinned_rows_for_final_head": []
+   },
+   "verifier_finding_state": "open",
+   "wave": "w16"
+  }
+ ],
+ "what": "the current tracking view of exact-final-head local-row exports: derived from the append-only tracked bundle store and content-addressed transport pins"
+}

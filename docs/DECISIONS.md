@@ -18075,3 +18075,62 @@ container evidence at the wave-15 integrated head, with no exact-wave-16-head
 container receipt and with the full-pool/hosted/third-party container debts
 standing. Reverting this entry does not alter the frozen files, the committed
 pool manifests, any image or any remote ref.
+
+## D238 (wave-17 lane `final-head-local-row-export-tracking`) — POST HOC: the exact wave-16 head gains a tracked hosted-row export and machine-checked local-row export tracking, while the original local row remains absent and the verifier finding remains open rather than being rewritten or hidden (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, and no registered point, interval, decision or status changes. Nothing
+was tagged, uploaded, submitted or opened as a pull request. The only network
+reads were GitHub's hosted-run/API and artifact reads made by
+`final_head_tests.py observe` and ordinary git transport-ref reads made by
+`final_head_transport.py observe`; no transport ref was pushed.
+
+- **What was recovered, and what was not.** The wave-16 verifier reported that
+  the exact-final-head rows of `b881778410975b6e172cf2c6d17b8ab668ac1cb4` were
+  clone-local. The checkout that held the original local row was not present to
+  this lane, and a read-only search of accessible local paths found no row file
+  for that commit. The row was therefore not reconstructed: inventing a row
+  would be evidence fabrication, not recovery. A fresh hosted-run observation of
+  the same exact head was made in this clone, exported by the D192 exporter, and
+  stored byte for byte as
+  `results/ci/final_head_local/b881778410975b6e172cf2c6d17b8ab668ac1cb4/50103f83d2c99900.json`.
+  The bundle is consistent and green as hosted evidence. It contains no local
+  row and no exported JUnit case list, so it does not close the verifier's
+  local-row finding.
+- **Immutable transport accounting.** A fresh observation of the mutable
+  final-head transport namespace is pinned as
+  `results/ci/final_head_transport/observations/c93dccad6dcfbffc.json`. It keeps
+  every advertised row, including the existing red-verdict row, and records that
+  no transport ref for the wave-16 exact head was advertised at that observation
+  time. This is evidence about that advertisement, not proof that a ref never
+  existed or was never moved back. Because worker instructions allowed pushing
+  only the worker branch, no new transport ref was pushed; the tracked store,
+  not a mutable ref, is the durable copy made here.
+- **Tracking implementation.** `results/ci/final_head_export_tracking.py` now
+  derives `results/ci/final_head_export_tracking/W16_EXPORT_TRACKING.json` and
+  its Markdown rendering from the append-only export store and the
+  content-addressed transport pins. Local and hosted rows are counted separately;
+  red rows and rows with problems are counted as kept evidence. The record says
+  `open` while no consistent tracked bundle holds a local row of the exact final
+  head. `make final-head-export-tracking-check` checks staleness and visibility
+  without converting the negative state into a failure; `REQUIRE_LOCAL=1` is the
+  strict evidence gate and refuses while that state persists.
+  `tests/test_final_head_export_tracking.py` holds the distinction, the committed
+  record and the no-row/no-ref boundary. The lane-check table places the check in
+  the suite and its builder in worker-only artifacts, with the generated coverage
+  and probe rows refreshed.
+- **What this does not show.** It does not show that the original local run did
+  or did not occur, and it does not restore the missing local row or its JUnit
+  report. The hosted row can be read again from the run it names; a local row
+  remains only a statement by whoever wrote it. The wave-16 verifier's
+  nonblocking finding 4 is therefore narrowed and machine-tracked, not closed.
+  No red, stopped, malformed or hosted-only evidence is hidden by this entry.
+
+Reversal clause: revert the commits of this entry. The tracking program, its
+record and rendering, the suite test, Makefile targets, lane-check rows, probe
+and coverage renderings, the pinned observation and the hosted-only export
+bundle go with it; the missing original local row is not restored or rewritten
+in either direction. Reverting this entry does not alter the remote transport
+namespace, which this lane did not write.

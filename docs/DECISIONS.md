@@ -21261,3 +21261,90 @@ Reversal clause: delete this entry, `scripts/lane_closedwave_activation.py`,
 removes the machine-readable activation blocker but no experiment evidence,
 because this lane wrote none; it does not edit frozen files, hide red evidence,
 close a wave, promote a check or make an owner decision.
+## D287 — wave-21 lane `owner-external-evidence-consequence-deepening` — POST HOC: the seven owner items gain exact attestation envelopes, option-level evidence/rollback consequences and an owner-readable matrix, while every owner item remains undecided (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, no registered point, interval, decision or scientific status changes,
+and nothing was tagged, uploaded, submitted or opened as a pull request. No
+owner decision file, human attestation, reviewer answer or external evidence
+record was written.
+
+- **Frozen-base bookkeeping.** This lane descends from the wave-20 integrated
+  head `d05f21e5daa9a988e6922c06ee51b2946735e984`. Once its first commit
+  descended from that head, the frozen gate correctly reported that the committed
+  base record still ended at wave 19. `scripts/frozen_base.py advance --ref
+  origin/hillclimb/w20-integrated-malha` appended that exact commit by the
+  mechanism the record names. The append is provenance bookkeeping only: it does
+  not close or validate wave 20, does not alter a frozen file or sealed input,
+  and does not move a remote ref.
+- **Defect.** D275 organized the owner dossier into external-evidence slots and
+  human attestations, but its item-level rows still left three reading hazards.
+  A person had to infer which attestation is triggered by which option, which
+  evidence slot can exist under a no-action option, and which parts of rollback
+  are exact only before a public or closed effect. The false-positive owner
+  file also has separate design and unresolved-boundary fields, which a flat
+  four-option reading can wrongly collapse into mutually exclusive choices.
+- **Deepening.** `scripts/owner_external_evidence_deepening.py` now derives
+  `results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json`
+  and `docs/OWNER_EXTERNAL_EVIDENCE_DEEPENING.md` from the regenerated D275
+  operator packet. For every item/option row it copies the
+  inherited option, consequence and rollback objects verbatim, classifies the
+  external effect, frozen/guarded surface and rollback truth, orders applicable
+  evidence slots by pre-execution/execution/post-execution/before-reliance/
+  rollback-only phase, and maps every human attestation to exact
+  before-execution, before-evidence-reliance or not-triggered status. Slots
+  conditional on publication, submission or pushing are absent from the
+  corresponding no-action row rather than implied as evidence that option could
+  produce.
+- **Exact attestations.** Each human attestation now carries an acceptance
+  envelope: the exact UTF-8 statement, its SHA-256, the minimum future evidence
+  fields, acceptance rules and the present machine status. The hash is an
+  identity check against paraphrase, not a claim that a person signed anything.
+  The trigger mapping is explicit on the controls that matter: frozen-edit
+  authorization is required for revenue options B/W/C but not K, for seed-521
+  generator/correction edits but not K_keep or the withdrawal itself, and for
+  reversing the guarded close but not for keeping it; seed-521 negative-result
+  preservation is required for P_patch, G_adopt_gen3 and W_withdraw as D275
+  states, not for K_keep; token-scope and public-irreversibility attestations
+  are not triggered by `do_not_publish`; preview and public-submission
+  attestations are not triggered by `do_not_submit`; rater independence is owed
+  before relying on returned human evidence, not merely because a decision file
+  exists.
+- **Decision matrix.** The owner-readable Markdown matrix marks every row
+  unselected and unrecommended. It separates the false-positive rater-design
+  axis from the unresolved-across-the-defensible-boundary policy axis without
+  calling them freely combinable, and carries the template interaction exactly: `second_rater_id`, `adjudicator_id`
+  and the boundary field stay null with `single_rater`, while `adjudicate`
+  needs `adjudicator_id`. This is a representation correction, not an owner
+  choice and not a change to the false-positive protocol.
+- **Guards.** `tests/test_owner_external_evidence_deepening.py` byte-compares
+  the JSON and Markdown with fresh builds, reruns the input operator-packet
+  check, the read-only check and committed-record verifier, requires exact
+  coverage of every input option, exact copies of consequence/rollback objects,
+  exact statement hashes, option-level trigger controls, preservation of the
+  separate false-positive axes, filtering
+  of option-conditional evidence slots, public/closure rollback
+  asymmetry, and refusal of selected rows, supplied attestations, captured
+  evidence, missing coverage or tampered exact copies. The script has no
+  network, subprocess, owner-file-writing or credential-capture path. No new
+  make target was added; the normal pytest suite is the gate, avoiding another
+  movement of the already delicate lane-tier/release fixed points in this
+  worker lane.
+- **Boundary.** This is evidence organization only. It does not choose a
+  prereg-v3 push, Hugging Face publication, arXiv submission, false-positive
+  rater design or boundary policy, revenue-field option, seed-521 option or
+  guarded-close policy. It does not make external effects reversible, does not
+  supply a human verdict or attestation, does not authorize frozen edits, does
+  not close wave 17 or release ordering, and does not convert a future owner
+  action into evidence before that action and its hashed/redacted observation
+  exist.
+
+Reversal clause: revert this entry, `scripts/owner_external_evidence_deepening.py`,
+`tests/test_owner_external_evidence_deepening.py`,
+`results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json` and
+`docs/OWNER_EXTERNAL_EVIDENCE_DEEPENING.md`. Reversal restores the wave-20
+operator evidence packet without the wave-21 consequence deepening; it does not
+decide an owner item, hide the open owner-decision debt, alter frozen files,
+weaken a gate or erase any red evidence.

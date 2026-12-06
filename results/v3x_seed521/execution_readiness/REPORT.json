@@ -1,0 +1,1590 @@
+{
+ "C_machine_checked_consequences": {
+  "all_rows_hold": true,
+  "by_option": {
+   "G_adopt_gen3": {
+    "decision_alone_is_guard_neutral": false,
+    "execution_is_guard_neutral": false,
+    "forward_transcript": [
+     "write migration/seed521_owner/OWNER_DECISION.json and the dated entry it names",
+     "uv run python scripts/v3x_seed521_owner_package.py run --option G_adopt_gen3",
+     "make seed521-pinned-tests   # two suite runs",
+     "generate and gate the newly registered seeds only; no spent range"
+    ],
+    "rollback_transcript": [
+     "uv run python scripts/v3x_seed521_owner_package.py run --option G_adopt_gen3 --rollback",
+     "(git checkout HEAD -- src && git clean -fd -- src; git apply -R leaves an empty file behind, step G4)"
+    ],
+    "touches_src_once_carried_out": true
+   },
+   "K_keep": {
+    "decision_alone_is_guard_neutral": false,
+    "execution_is_guard_neutral": false,
+    "forward_transcript": [],
+    "rollback_transcript": [],
+    "touches_src_once_carried_out": false
+   },
+   "P_patch": {
+    "decision_alone_is_guard_neutral": false,
+    "execution_is_guard_neutral": false,
+    "forward_transcript": [
+     "write migration/seed521_owner/OWNER_DECISION.json and the dated entry it names",
+     "uv run python scripts/v3x_seed521_owner_package.py run --option P_patch",
+     "git add scripts/v3x_adoption.py results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json && git commit   # the protocol, before the build",
+     "uv run python scripts/v3x_adoption.py build --workers 2 --out results/v3x_seed521/ADOPTION_CORRECTED.json",
+     "state in the entry that scripts/v3x_adoption_lineage.py check and tests/test_v3x_adoption_lineage.py now refuse by design, and retire or re-point them"
+    ],
+    "rollback_transcript": [
+     "uv run python scripts/v3x_seed521_owner_package.py run --option P_patch --rollback   # before a commit",
+     "git revert <the commit>                         # after one"
+    ],
+    "touches_src_once_carried_out": false
+   },
+   "W_withdraw": {
+    "decision_alone_is_guard_neutral": false,
+    "execution_is_guard_neutral": false,
+    "forward_transcript": [
+     "write the owner file and its entry; no file is removed"
+    ],
+    "rollback_transcript": [
+     "a later dated entry"
+    ],
+    "touches_src_once_carried_out": false
+   }
+  },
+  "rows": [
+   {
+    "consequence": "execution remains in the pre-decision state",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "owner_packet/decision_file/exists",
+      "value": false
+     }
+    ],
+    "id": "C01_no_owner_decision_exists",
+    "value": true
+   },
+   {
+    "consequence": "no execution path in the packet removes the seed-521 negative result",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/remediation/REPORT.json",
+      "path": "overall/negative_result_stands",
+      "value": true
+     },
+     {
+      "file": "results/v3x_seed521/remediation/REPORT.json",
+      "path": "overall/honest_retroactive_fixes",
+      "value": []
+     },
+     {
+      "file": "results/v3x_seed521/blast_radius/REPORT.json",
+      "path": "verdict/negative_result_stands",
+      "value": true
+     },
+     {
+      "file": "results/v3x_seed521/blast_radius/REPORT.json",
+      "path": "verdict/row_transform",
+      "value": "not_a_retroactive_fix"
+     },
+     {
+      "file": "results/v3x_seed521/owner_readiness/REPORT.json",
+      "path": "verdict/negative_result_stands",
+      "value": true
+     },
+     {
+      "file": "results/v3x_seed521/ADOPTION.json",
+      "path": "decision_by_rule/retroactive_use/verdict",
+      "value": "reject"
+     },
+     {
+      "file": "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
+      "path": "decision_by_rule/retroactive_use/verdict",
+      "value": "reject"
+     },
+     {
+      "file": "results/v3x_seed521/ADOPTION.json",
+      "path": "decision_by_rule/src_adoption_now/verdict",
+      "value": "defer"
+     },
+     {
+      "file": "results/v3x_seed521/OWNER_PACKAGE.json",
+      "path": "artifact_of_record/replaced_here",
+      "value": false
+     },
+     {
+      "file": "results/v3x_seed521/OWNER_PACKAGE.json",
+      "path": "adopted_here",
+      "value": []
+     }
+    ],
+    "id": "C02_negative_result_is_preserved",
+    "value": true
+   },
+   {
+    "consequence": "even a valid decision moves checks; execution is therefore not a silent operational step",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "implementation_readiness/implementation_is_guard_neutral",
+      "value": false
+     }
+    ],
+    "id": "C03_implementation_is_not_guard_neutral",
+    "value": true
+   },
+   {
+    "consequence": "the rehearsed rollback restores bytes but not the whole check battery",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "implementation_readiness/rollback_restores_the_work_tree",
+      "value": true
+     },
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "implementation_readiness/rollback_restores_the_battery",
+      "value": false
+     }
+    ],
+    "id": "C04_reversion_restores_tree_not_battery",
+    "value": true
+   },
+   {
+    "consequence": "D198 prices do not transfer exactly to G_adopt_gen3",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "verdict/d198_prices_transfer_exactly_to_g_adopt_gen3",
+      "value": false
+     }
+    ],
+    "id": "C05_generator_draft_is_not_the_priced_engine",
+    "value": true
+   },
+   {
+    "consequence": "the instruction change means no committed episode identifies an agent under the amended engine",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "mechanism/conditions/T4_the_agent_reads_the_same_instruction",
+      "value": false
+     }
+    ],
+    "id": "C06_agent_counterfactual_remains_unmeasured",
+    "value": true
+   },
+   {
+    "consequence": "mechanical row movement does not rewrite what the frozen engine produced",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/blast_radius/REPORT.json",
+      "path": "verdict/row_transform",
+      "value": "not_a_retroactive_fix"
+     }
+    ],
+    "id": "C07_scripted_transform_is_not_retroactive_fix",
+    "value": true
+   },
+   {
+    "consequence": "the missing-evidence matrix has no row the decision file alone creates",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "counterfactuals/option_consequences/G_adopt_gen3/precondition_evidence_gaps_the_file_does_not_create",
+      "value": [
+       {
+        "holds_now": false,
+        "precondition": "P2_registration_naming_disjoint_seeds",
+        "why": "no prereg-v4 exists; prereg-v3 is not pushed (D103)"
+       },
+       {
+        "holds_now": false,
+        "precondition": "P3_noisy_scans_gated",
+        "why": "mild_scan and noisy_scan worlds of the draft generator were never built (D099 \u00a77); not built here either"
+       },
+       {
+        "holds_now": false,
+        "precondition": "P4_an_agent_measured_on_a_draft_world",
+        "why": "no agent arm has read a draft world; the pre-pass an agent receives changes with the engine"
+       }
+      ]
+     }
+    ],
+    "id": "C08_missing_evidence_is_not_created_by_the_owner_file",
+    "value": true
+   },
+   {
+    "consequence": "the repair plan is stated as conditional repairs, not as applied edits or weakened checks",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/owner_readiness/REPORT.json",
+      "path": "readings/R9_no_battery_entry_writes_the_work_tree",
+      "value": false
+     }
+    ],
+    "id": "C09_repair_plan_is_conditional_and_guard_neutral",
+    "value": true
+   },
+   {
+    "consequence": "the guarded execute interface accepted every control and refused every attack in the rehearsal; the older run interface did not",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/OWNER_REHEARSAL.json",
+      "path": "E_run_and_execute/summary/execute/controls",
+      "value": 6
+     },
+     {
+      "file": "results/v3x_seed521/OWNER_REHEARSAL.json",
+      "path": "E_run_and_execute/summary/execute/controls_accepted",
+      "value": 6
+     },
+     {
+      "file": "results/v3x_seed521/OWNER_REHEARSAL.json",
+      "path": "E_run_and_execute/summary/execute/attacks",
+      "value": 14
+     },
+     {
+      "file": "results/v3x_seed521/OWNER_REHEARSAL.json",
+      "path": "E_run_and_execute/summary/execute/attacks_refused",
+      "value": 14
+     },
+     {
+      "file": "results/v3x_seed521/OWNER_REHEARSAL.json",
+      "path": "E_run_and_execute/summary/run/attacks",
+      "value": 14
+     },
+     {
+      "file": "results/v3x_seed521/OWNER_REHEARSAL.json",
+      "path": "E_run_and_execute/summary/run/attacks_refused",
+      "value": 3
+     }
+    ],
+    "id": "C10_execute_not_run_is_the_rehearsed_interface",
+    "value": true
+   }
+  ]
+ },
+ "I_patch_application_reversion_inventory": {
+  "by_option": {
+   "G_adopt_gen3": {
+    "files_changed_by_decision_or_execution": [
+     "? src/malha/forge/gate.py",
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "A src/malha/forge/gate.py",
+     "M docs/DECISIONS.md",
+     "M src/malha/cli.py",
+     "M src/malha/engine/invariants.py",
+     "M src/malha/eval/runner.py",
+     "M src/malha/forge/__init__.py",
+     "M src/malha/forge/defects.py",
+     "M src/malha/forge/generator.py",
+     "M src/malha/forge/ledger.py",
+     "M src/malha/oracle/oracle.py"
+    ],
+    "forward_transcript": [
+     "write migration/seed521_owner/OWNER_DECISION.json and the dated entry it names",
+     "uv run python scripts/v3x_seed521_owner_package.py run --option G_adopt_gen3",
+     "make seed521-pinned-tests   # two suite runs",
+     "generate and gate the newly registered seeds only; no spent range"
+    ],
+    "guarded_owner_interface": {
+     "entry_lines": "uv run python scripts/v3x_seed521_owner_rehearsal.py entry-lines --option G_adopt_gen3",
+     "execute_forward": "uv run python scripts/v3x_seed521_owner_rehearsal.py execute --option G_adopt_gen3",
+     "execute_rollback": "uv run python scripts/v3x_seed521_owner_rehearsal.py execute --option G_adopt_gen3 --rollback",
+     "preflight_forward": "uv run python scripts/v3x_seed521_owner_rehearsal.py preflight --option G_adopt_gen3",
+     "preflight_rollback": "uv run python scripts/v3x_seed521_owner_rehearsal.py preflight --option G_adopt_gen3 --rollback",
+     "rollback_where_no_patch_exists": "a later dated entry",
+     "the_d162_run_command_is_not_the_copyable_execution_interface": true
+    },
+    "patches": [
+     {
+      "applied_by": "the guarded owner execution path only",
+      "exists": true,
+      "matches_owner_package_pin": true,
+      "matches_owner_rehearsal_pin": true,
+      "owner_package_pin_sha256": "8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8",
+      "owner_rehearsal_pin_sha256": "8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8",
+      "path": "migration/gen3_draft/src.patch",
+      "reverse_after_commit": "git revert of the commit that applied it; never a rewrite of history",
+      "reverse_before_commit": "the guarded rollback path of the same option",
+      "sha256": "8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8",
+      "target_files": [
+       "src/malha/engine/invariants.py",
+       "src/malha/forge/__init__.py",
+       "src/malha/forge/defects.py",
+       "src/malha/forge/generator.py",
+       "src/malha/forge/ledger.py",
+       "src/malha/oracle/oracle.py"
+      ]
+     },
+     {
+      "applied_by": "the guarded owner execution path only",
+      "exists": true,
+      "matches_owner_package_pin": true,
+      "matches_owner_rehearsal_pin": true,
+      "owner_package_pin_sha256": "f57c82d175ee3c46d01fbf5555021b0519259c0fdfb5ab8499f6ca77260cbaf7",
+      "owner_rehearsal_pin_sha256": "f57c82d175ee3c46d01fbf5555021b0519259c0fdfb5ab8499f6ca77260cbaf7",
+      "path": "migration/gen3_draft/gate.patch",
+      "reverse_after_commit": "git revert of the commit that applied it; never a rewrite of history",
+      "reverse_before_commit": "the guarded rollback path of the same option",
+      "sha256": "f57c82d175ee3c46d01fbf5555021b0519259c0fdfb5ab8499f6ca77260cbaf7",
+      "target_files": [
+       "src/malha/cli.py",
+       "src/malha/eval/runner.py",
+       "src/malha/forge/gate.py"
+      ]
+     }
+    ],
+    "rehearsed": "M_migration_rehearsal.G_gen3 (apply, guards, two smoke seeds, both rollbacks); not rehearsed: the suite, noisy scans, an agent",
+    "requires": [
+     "the four preconditions the rule counts (below), each attested in the owner file with where it is met",
+     "the suite rerun against the patched tree at the adopting head (migration/gen3_draft/PINNED_TESTS.json is one run at an earlier head)",
+     "a new frozen base: make frozen-gate refuses the edit until the entry authorises it"
+    ],
+    "rollback_restores_the_check_battery": false,
+    "rollback_restores_the_rehearsed_work_tree": true,
+    "rollback_transcript": [
+     "uv run python scripts/v3x_seed521_owner_package.py run --option G_adopt_gen3 --rollback",
+     "(git checkout HEAD -- src && git clean -fd -- src; git apply -R leaves an empty file behind, step G4)"
+    ],
+    "sealed_result_files_that_differ": {
+     "G2_applied": [],
+     "G4_committed": []
+    },
+    "states": {
+     "G1_decided": {
+      "battery_entries_that_differ_from_S0": [
+       "tests/test_v3x_seed521_owner_package.py",
+       "tests/test_v3x_seed521_owner_rehearsal.py"
+      ],
+      "battery_entries_that_write_the_work_tree": {
+       "tests/test_v3x_seed521_owner_package.py": [
+        " M src/malha/cli.py",
+        " M src/malha/engine/invariants.py",
+        " M src/malha/eval/runner.py",
+        " M src/malha/forge/__init__.py",
+        " M src/malha/forge/defects.py",
+        " M src/malha/forge/generator.py",
+        " M src/malha/forge/ledger.py",
+        " M src/malha/oracle/oracle.py",
+        "?? src/malha/forge/gate.py"
+       ]
+      },
+      "d162_state": "decided_G_adopt_gen3_not_yet_applied",
+      "differs_from_the_base_commit": [
+       "A migration/seed521_owner/OWNER_DECISION.json",
+       "M docs/DECISIONS.md"
+      ],
+      "reached_by": "reset; a scratch owner file and its entry, one commit",
+      "work_tree_equals_that_of": [
+       "G3_rolled_back",
+       "G5_reverted"
+      ]
+     },
+     "G2_applied": {
+      "battery_entries_that_differ_from_S0": [
+       "frozen_base gate",
+       "revenue-field-no-adoption",
+       "seed521-blast-radius-check",
+       "seed521-remediation-check",
+       "tests/test_v3x_adoption_lineage.py",
+       "tests/test_v3x_seed521_adoption.py",
+       "tests/test_v3x_seed521_blast_radius.py",
+       "tests/test_v3x_seed521_owner_package.py",
+       "tests/test_v3x_seed521_owner_rehearsal.py"
+      ],
+      "battery_entries_that_write_the_work_tree": {},
+      "d162_state": "decided_G_adopt_gen3",
+      "differs_from_the_base_commit": [
+       "A migration/seed521_owner/OWNER_DECISION.json",
+       "M docs/DECISIONS.md",
+       "M src/malha/cli.py",
+       "M src/malha/engine/invariants.py",
+       "M src/malha/eval/runner.py",
+       "M src/malha/forge/__init__.py",
+       "M src/malha/forge/defects.py",
+       "M src/malha/forge/generator.py",
+       "M src/malha/forge/ledger.py",
+       "M src/malha/oracle/oracle.py",
+       "? src/malha/forge/gate.py"
+      ],
+      "reached_by": "`execute --option G_adopt_gen3`",
+      "work_tree_equals_that_of": [
+       "G4_committed"
+      ]
+     },
+     "G3_rolled_back": {
+      "battery_entries_that_differ_from_S0": [
+       "tests/test_v3x_seed521_owner_package.py",
+       "tests/test_v3x_seed521_owner_rehearsal.py"
+      ],
+      "battery_entries_that_write_the_work_tree": {
+       "tests/test_v3x_seed521_owner_package.py": [
+        " M src/malha/cli.py",
+        " M src/malha/engine/invariants.py",
+        " M src/malha/eval/runner.py",
+        " M src/malha/forge/__init__.py",
+        " M src/malha/forge/defects.py",
+        " M src/malha/forge/generator.py",
+        " M src/malha/forge/ledger.py",
+        " M src/malha/oracle/oracle.py",
+        "?? src/malha/forge/gate.py"
+       ]
+      },
+      "d162_state": "decided_G_adopt_gen3_not_yet_applied",
+      "differs_from_the_base_commit": [
+       "A migration/seed521_owner/OWNER_DECISION.json",
+       "M docs/DECISIONS.md"
+      ],
+      "reached_by": "`execute --option G_adopt_gen3 --rollback`",
+      "work_tree_equals_that_of": [
+       "G1_decided",
+       "G5_reverted"
+      ]
+     },
+     "G4_committed": {
+      "battery_entries_that_differ_from_S0": [
+       "frozen_base gate",
+       "revenue-field-no-adoption",
+       "seed521-blast-radius-check",
+       "seed521-rehearsal-check",
+       "seed521-remediation-check",
+       "tests/test_v3x_adoption_lineage.py",
+       "tests/test_v3x_seed521_adoption.py",
+       "tests/test_v3x_seed521_blast_radius.py",
+       "tests/test_v3x_seed521_owner_package.py",
+       "tests/test_v3x_seed521_owner_rehearsal.py"
+      ],
+      "battery_entries_that_write_the_work_tree": {},
+      "d162_state": "decided_G_adopt_gen3",
+      "differs_from_the_base_commit": [
+       "A migration/seed521_owner/OWNER_DECISION.json",
+       "A src/malha/forge/gate.py",
+       "M docs/DECISIONS.md",
+       "M src/malha/cli.py",
+       "M src/malha/engine/invariants.py",
+       "M src/malha/eval/runner.py",
+       "M src/malha/forge/__init__.py",
+       "M src/malha/forge/defects.py",
+       "M src/malha/forge/generator.py",
+       "M src/malha/forge/ledger.py",
+       "M src/malha/oracle/oracle.py"
+      ],
+      "reached_by": "`execute` again; every file under src/ committed",
+      "work_tree_equals_that_of": [
+       "G2_applied"
+      ]
+     },
+     "G5_reverted": {
+      "battery_entries_that_differ_from_S0": [
+       "frozen_base gate",
+       "tests/test_v3x_seed521_owner_package.py",
+       "tests/test_v3x_seed521_owner_rehearsal.py"
+      ],
+      "battery_entries_that_write_the_work_tree": {
+       "tests/test_v3x_seed521_owner_package.py": [
+        " M src/malha/cli.py",
+        " M src/malha/engine/invariants.py",
+        " M src/malha/eval/runner.py",
+        " M src/malha/forge/__init__.py",
+        " M src/malha/forge/defects.py",
+        " M src/malha/forge/generator.py",
+        " M src/malha/forge/ledger.py",
+        " M src/malha/oracle/oracle.py",
+        "?? src/malha/forge/gate.py"
+       ]
+      },
+      "d162_state": "decided_G_adopt_gen3_not_yet_applied",
+      "differs_from_the_base_commit": [
+       "A migration/seed521_owner/OWNER_DECISION.json",
+       "M docs/DECISIONS.md"
+      ],
+      "reached_by": "`git revert` of that commit",
+      "work_tree_equals_that_of": [
+       "G1_decided",
+       "G3_rolled_back"
+      ]
+     }
+    },
+    "verify_transcript": [
+     "make frozen-gate",
+     "make seed521-owner-check"
+    ],
+    "way_back_states": [
+     "G3_rolled_back",
+     "G5_reverted"
+    ],
+    "what": "the owner option exactly as the implementation-readiness walk rehearsed it"
+   },
+   "K_keep": {
+    "files_changed_by_decision_or_execution": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "M docs/DECISIONS.md"
+    ],
+    "forward_transcript": [],
+    "guarded_owner_interface": {
+     "entry_lines": "uv run python scripts/v3x_seed521_owner_rehearsal.py entry-lines --option K_keep",
+     "execute_forward": "uv run python scripts/v3x_seed521_owner_rehearsal.py execute --option K_keep",
+     "execute_rollback": null,
+     "preflight_forward": "uv run python scripts/v3x_seed521_owner_rehearsal.py preflight --option K_keep",
+     "preflight_rollback": null,
+     "rollback_where_no_patch_exists": "a later dated entry",
+     "the_d162_run_command_is_not_the_copyable_execution_interface": true
+    },
+    "patches": [],
+    "rehearsed": "this is the state every check of this package runs in",
+    "requires": [
+     "nothing; an owner file choosing it closes the question"
+    ],
+    "rollback_restores_the_check_battery": false,
+    "rollback_restores_the_rehearsed_work_tree": true,
+    "rollback_transcript": [],
+    "sealed_result_files_that_differ": {
+     "K2_executed": []
+    },
+    "states": {
+     "K1_decided": {
+      "battery_entries_that_differ_from_S0": [
+       "tests/test_v3x_seed521_owner_package.py",
+       "tests/test_v3x_seed521_owner_rehearsal.py"
+      ],
+      "battery_entries_that_write_the_work_tree": {},
+      "d162_state": "decided_K_keep",
+      "differs_from_the_base_commit": [
+       "A migration/seed521_owner/OWNER_DECISION.json",
+       "M docs/DECISIONS.md"
+      ],
+      "reached_by": "reset; a scratch owner file and its entry, one commit",
+      "work_tree_equals_that_of": [
+       "K2_executed"
+      ]
+     },
+     "K2_executed": {
+      "battery_entries_that_differ_from_S0": [
+       "tests/test_v3x_seed521_owner_package.py",
+       "tests/test_v3x_seed521_owner_rehearsal.py"
+      ],
+      "battery_entries_that_write_the_work_tree": {},
+      "d162_state": "decided_K_keep",
+      "differs_from_the_base_commit": [
+       "A migration/seed521_owner/OWNER_DECISION.json",
+       "M docs/DECISIONS.md"
+      ],
+      "reached_by": "`execute --option K_keep`",
+      "work_tree_equals_that_of": [
+       "K1_decided"
+      ]
+     },
+     "K3_taken_back": {
+      "battery_entries_that_differ_from_S0": [
+       "tests/test_v3x_seed521_owner_rehearsal.py"
+      ],
+      "battery_entries_that_write_the_work_tree": {},
+      "d162_state": "awaiting_owner_decision",
+      "differs_from_the_base_commit": [
+       "M docs/DECISIONS.md"
+      ],
+      "reached_by": "the owner file removed and a later scratch entry that withdraws the decision, one commit",
+      "work_tree_equals_that_of": []
+     }
+    },
+    "verify_transcript": [
+     "make seed521-owner-check",
+     "make seed521-lineage-check"
+    ],
+    "way_back_states": [
+     "K2_executed"
+    ],
+    "what": "the owner option exactly as the implementation-readiness walk rehearsed it"
+   },
+   "P_patch": {
+    "files_changed_by_decision_or_execution": [
+     "? results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json",
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "A results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json",
+     "M docs/DECISIONS.md",
+     "M scripts/v3x_adoption.py"
+    ],
+    "forward_transcript": [
+     "write migration/seed521_owner/OWNER_DECISION.json and the dated entry it names",
+     "uv run python scripts/v3x_seed521_owner_package.py run --option P_patch",
+     "git add scripts/v3x_adoption.py results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json && git commit   # the protocol, before the build",
+     "uv run python scripts/v3x_adoption.py build --workers 2 --out results/v3x_seed521/ADOPTION_CORRECTED.json",
+     "state in the entry that scripts/v3x_adoption_lineage.py check and tests/test_v3x_adoption_lineage.py now refuse by design, and retire or re-point them"
+    ],
+    "guarded_owner_interface": {
+     "entry_lines": "uv run python scripts/v3x_seed521_owner_rehearsal.py entry-lines --option P_patch",
+     "execute_forward": "uv run python scripts/v3x_seed521_owner_rehearsal.py execute --option P_patch",
+     "execute_rollback": "uv run python scripts/v3x_seed521_owner_rehearsal.py execute --option P_patch --rollback",
+     "preflight_forward": "uv run python scripts/v3x_seed521_owner_rehearsal.py preflight --option P_patch",
+     "preflight_rollback": "uv run python scripts/v3x_seed521_owner_rehearsal.py preflight --option P_patch --rollback",
+     "rollback_where_no_patch_exists": "a later dated entry",
+     "the_d162_run_command_is_not_the_copyable_execution_interface": true
+    },
+    "patches": [
+     {
+      "applied_by": "the guarded owner execution path only",
+      "exists": true,
+      "matches_owner_package_pin": true,
+      "matches_owner_rehearsal_pin": true,
+      "owner_package_pin_sha256": "45ce8020030e1d9b0b84934e08be479e5ed7e490ce562c27763b94699ac2e170",
+      "owner_rehearsal_pin_sha256": "45ce8020030e1d9b0b84934e08be479e5ed7e490ce562c27763b94699ac2e170",
+      "path": "migration/adoption_revenue_draft/v3x_adoption.patch",
+      "reverse_after_commit": "git revert of the commit that applied it; never a rewrite of history",
+      "reverse_before_commit": "the guarded rollback path of the same option",
+      "sha256": "45ce8020030e1d9b0b84934e08be479e5ed7e490ce562c27763b94699ac2e170",
+      "target_files": [
+       "scripts/v3x_adoption.py"
+      ]
+     },
+     {
+      "applied_by": "copied to its committed protocol name only inside the P_patch transcript",
+      "exists": true,
+      "matches_owner_package_pin": false,
+      "matches_owner_rehearsal_pin": true,
+      "owner_package_pin_sha256": null,
+      "owner_rehearsal_pin_sha256": "de47124cfb0dbe8b9d5177c590650249ef9df37b31a04eee1cb8b94cecc43049",
+      "path": "migration/seed521_owner/ADOPTION_CORRECTED_PROTOCOL.draft.json",
+      "reverse_after_commit": "git revert of the protocol/script commit; never a rewrite of history",
+      "reverse_before_commit": "remove the uncommitted protocol output with the guarded rollback state",
+      "sha256": "de47124cfb0dbe8b9d5177c590650249ef9df37b31a04eee1cb8b94cecc43049",
+      "target_files": [
+       "results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json"
+      ]
+     }
+    ],
+    "rehearsed": "M_migration_rehearsal.P_patch; the build itself in W_whole_designs.draft_child",
+    "requires": [
+     "a dated entry of the owner naming scripts/v3x_adoption.py as the hashed file that changes (D123, reason 1)",
+     "a new protocol file committed before the rebuild that states the first outcome and the registered-input reading were both known (D123, reason 2)",
+     "the rebuilt artifact under a new name; results/v3x_seed521/ADOPTION.json stays the artifact of record of the first protocol"
+    ],
+    "rollback_restores_the_check_battery": false,
+    "rollback_restores_the_rehearsed_work_tree": true,
+    "rollback_transcript": [
+     "uv run python scripts/v3x_seed521_owner_package.py run --option P_patch --rollback   # before a commit",
+     "git revert <the commit>                         # after one"
+    ],
+    "sealed_result_files_that_differ": {
+     "P2_applied": [],
+     "P4_committed": []
+    },
+    "states": {
+     "P1_decided": {
+      "battery_entries_that_differ_from_S0": [
+       "tests/test_v3x_seed521_owner_package.py",
+       "tests/test_v3x_seed521_owner_rehearsal.py"
+      ],
+      "battery_entries_that_write_the_work_tree": {
+       "tests/test_v3x_seed521_owner_package.py": [
+        " M scripts/v3x_adoption.py"
+       ]
+      },
+      "d162_state": "decided_P_patch_not_yet_applied",
+      "differs_from_the_base_commit": [
+       "A migration/seed521_owner/OWNER_DECISION.json",
+       "M docs/DECISIONS.md"
+      ],
+      "reached_by": "reset; a scratch owner file and its entry, one commit",
+      "work_tree_equals_that_of": [
+       "P3_rolled_back",
+       "P5_reverted"
+      ]
+     },
+     "P2_applied": {
+      "battery_entries_that_differ_from_S0": [
+       "seed521-owner-check",
+       "seed521-rehearsal-check",
+       "tests/test_v3x_adoption_lineage.py",
+       "tests/test_v3x_seed521_adoption.py",
+       "tests/test_v3x_seed521_owner_package.py",
+       "tests/test_v3x_seed521_owner_rehearsal.py"
+      ],
+      "battery_entries_that_write_the_work_tree": {},
+      "d162_state": "decided_P_patch",
+      "differs_from_the_base_commit": [
+       "A migration/seed521_owner/OWNER_DECISION.json",
+       "M docs/DECISIONS.md",
+       "M scripts/v3x_adoption.py",
+       "? results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json"
+      ],
+      "reached_by": "`execute --option P_patch`",
+      "work_tree_equals_that_of": [
+       "P4_committed"
+      ]
+     },
+     "P3_rolled_back": {
+      "battery_entries_that_differ_from_S0": [
+       "tests/test_v3x_seed521_owner_package.py",
+       "tests/test_v3x_seed521_owner_rehearsal.py"
+      ],
+      "battery_entries_that_write_the_work_tree": {
+       "tests/test_v3x_seed521_owner_package.py": [
+        " M scripts/v3x_adoption.py"
+       ]
+      },
+      "d162_state": "decided_P_patch_not_yet_applied",
+      "differs_from_the_base_commit": [
+       "A migration/seed521_owner/OWNER_DECISION.json",
+       "M docs/DECISIONS.md"
+      ],
+      "reached_by": "`execute --option P_patch --rollback`",
+      "work_tree_equals_that_of": [
+       "P1_decided",
+       "P5_reverted"
+      ]
+     },
+     "P4_committed": {
+      "battery_entries_that_differ_from_S0": [
+       "seed521-owner-check",
+       "seed521-rehearsal-check",
+       "tests/test_v3x_adoption_lineage.py",
+       "tests/test_v3x_seed521_adoption.py",
+       "tests/test_v3x_seed521_owner_package.py",
+       "tests/test_v3x_seed521_owner_rehearsal.py"
+      ],
+      "battery_entries_that_write_the_work_tree": {},
+      "d162_state": "decided_P_patch",
+      "differs_from_the_base_commit": [
+       "A migration/seed521_owner/OWNER_DECISION.json",
+       "A results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json",
+       "M docs/DECISIONS.md",
+       "M scripts/v3x_adoption.py"
+      ],
+      "reached_by": "`execute` again; the patched script and the protocol committed together; no build of record (D174 part J ran one)",
+      "work_tree_equals_that_of": [
+       "P2_applied"
+      ]
+     },
+     "P5_reverted": {
+      "battery_entries_that_differ_from_S0": [
+       "tests/test_v3x_seed521_owner_package.py",
+       "tests/test_v3x_seed521_owner_rehearsal.py"
+      ],
+      "battery_entries_that_write_the_work_tree": {
+       "tests/test_v3x_seed521_owner_package.py": [
+        " M scripts/v3x_adoption.py"
+       ]
+      },
+      "d162_state": "decided_P_patch_not_yet_applied",
+      "differs_from_the_base_commit": [
+       "A migration/seed521_owner/OWNER_DECISION.json",
+       "M docs/DECISIONS.md"
+      ],
+      "reached_by": "`git revert` of that commit",
+      "work_tree_equals_that_of": [
+       "P1_decided",
+       "P3_rolled_back"
+      ]
+     }
+    },
+    "verify_transcript": [
+     "compare results/v3x_seed521/ADOPTION_CORRECTED.json with W_whole_designs.draft_child of this file"
+    ],
+    "way_back_states": [
+     "P3_rolled_back",
+     "P5_reverted"
+    ],
+    "what": "the owner option exactly as the implementation-readiness walk rehearsed it"
+   },
+   "W_withdraw": {
+    "files_changed_by_decision_or_execution": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "M docs/DECISIONS.md"
+    ],
+    "forward_transcript": [
+     "write the owner file and its entry; no file is removed"
+    ],
+    "guarded_owner_interface": {
+     "entry_lines": "uv run python scripts/v3x_seed521_owner_rehearsal.py entry-lines --option W_withdraw",
+     "execute_forward": "uv run python scripts/v3x_seed521_owner_rehearsal.py execute --option W_withdraw",
+     "execute_rollback": null,
+     "preflight_forward": "uv run python scripts/v3x_seed521_owner_rehearsal.py preflight --option W_withdraw",
+     "preflight_rollback": null,
+     "rollback_where_no_patch_exists": "a later dated entry",
+     "the_d162_run_command_is_not_the_copyable_execution_interface": true
+    },
+    "patches": [],
+    "rehearsed": "nothing to rehearse: no file changes",
+    "requires": [
+     "by the rule, a design reading rebuilt false; none is (evidence of ADOPTION.json). The owner may still withdraw it, as a choice and not as a verdict of the rule"
+    ],
+    "rollback_restores_the_check_battery": false,
+    "rollback_restores_the_rehearsed_work_tree": true,
+    "rollback_transcript": [
+     "a later dated entry"
+    ],
+    "sealed_result_files_that_differ": {
+     "W2_executed": []
+    },
+    "states": {
+     "W1_decided": {
+      "battery_entries_that_differ_from_S0": [
+       "tests/test_v3x_seed521_owner_package.py",
+       "tests/test_v3x_seed521_owner_rehearsal.py"
+      ],
+      "battery_entries_that_write_the_work_tree": {},
+      "d162_state": "decided_W_withdraw",
+      "differs_from_the_base_commit": [
+       "A migration/seed521_owner/OWNER_DECISION.json",
+       "M docs/DECISIONS.md"
+      ],
+      "reached_by": "reset; a scratch owner file and its entry, one commit",
+      "work_tree_equals_that_of": [
+       "W2_executed"
+      ]
+     },
+     "W2_executed": {
+      "battery_entries_that_differ_from_S0": [
+       "tests/test_v3x_seed521_owner_package.py",
+       "tests/test_v3x_seed521_owner_rehearsal.py"
+      ],
+      "battery_entries_that_write_the_work_tree": {},
+      "d162_state": "decided_W_withdraw",
+      "differs_from_the_base_commit": [
+       "A migration/seed521_owner/OWNER_DECISION.json",
+       "M docs/DECISIONS.md"
+      ],
+      "reached_by": "`execute --option W_withdraw`",
+      "work_tree_equals_that_of": [
+       "W1_decided"
+      ]
+     },
+     "W3_taken_back": {
+      "battery_entries_that_differ_from_S0": [
+       "tests/test_v3x_seed521_owner_rehearsal.py"
+      ],
+      "battery_entries_that_write_the_work_tree": {},
+      "d162_state": "awaiting_owner_decision",
+      "differs_from_the_base_commit": [
+       "M docs/DECISIONS.md"
+      ],
+      "reached_by": "the owner file removed and a later scratch entry, one commit",
+      "work_tree_equals_that_of": []
+     }
+    },
+    "verify_transcript": [
+     "make seed521-owner-check"
+    ],
+    "way_back_states": [
+     "W2_executed"
+    ],
+    "what": "the owner option exactly as the implementation-readiness walk rehearsed it"
+   }
+  },
+  "no_patch_is_applied_by_this_packet": true,
+  "run_execute_boundary": {
+   "execute_attacks": {
+    "file": "results/v3x_seed521/OWNER_REHEARSAL.json",
+    "path": "E_run_and_execute/summary/execute/attacks",
+    "value": 14
+   },
+   "execute_attacks_refused": {
+    "file": "results/v3x_seed521/OWNER_REHEARSAL.json",
+    "path": "E_run_and_execute/summary/execute/attacks_refused",
+    "value": 14
+   },
+   "execute_controls": {
+    "file": "results/v3x_seed521/OWNER_REHEARSAL.json",
+    "path": "E_run_and_execute/summary/execute/controls",
+    "value": 6
+   },
+   "execute_controls_accepted": {
+    "file": "results/v3x_seed521/OWNER_REHEARSAL.json",
+    "path": "E_run_and_execute/summary/execute/controls_accepted",
+    "value": 6
+   },
+   "run_attacks": {
+    "file": "results/v3x_seed521/OWNER_REHEARSAL.json",
+    "path": "E_run_and_execute/summary/run/attacks",
+    "value": 14
+   },
+   "run_attacks_refused": {
+    "file": "results/v3x_seed521/OWNER_REHEARSAL.json",
+    "path": "E_run_and_execute/summary/run/attacks_refused",
+    "value": 3
+   },
+   "what": "the D162 package transcript names `run`; D174 rehearsed `execute` as the guarded interface"
+  },
+  "what": "the exact patches, commands, rehearsal states, changed files and ways back recorded by the committed owner package and implementation-readiness walk"
+ },
+ "M_missing_evidence_matrix": {
+  "no_agent_counterfactual_is_invented": true,
+  "rows": [
+   {
+    "blocks": [
+     "K_keep",
+     "P_patch",
+     "G_adopt_gen3",
+     "W_withdraw"
+    ],
+    "closes_when": "a person writes the owner file with the printed template and commits it with its dated entry",
+    "current_state": "missing",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "owner_packet/decision_file/exists",
+      "value": false
+     }
+    ],
+    "evidence_item": "the owner's written decision file",
+    "id": "ME01_owner_decision_file",
+    "owner_decision_file_alone_creates_it": false
+   },
+   {
+    "blocks": [
+     "K_keep",
+     "P_patch",
+     "G_adopt_gen3",
+     "W_withdraw"
+    ],
+    "closes_when": "the dated entry carries the exact lines printed for the chosen option",
+    "current_state": "missing",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "owner_packet/decision_file/template_command",
+      "value": "uv run python scripts/v3x_seed521_owner_package.py decision-template --option <option>"
+     }
+    ],
+    "evidence_item": "the dated entry binding the option, package, owner file and patch hashes",
+    "id": "ME02_owner_entry_binding",
+    "owner_decision_file_alone_creates_it": false
+   },
+   {
+    "blocks": [
+     "G_adopt_gen3"
+    ],
+    "closes_when": "a registration naming disjoint seeds exists and is attested where the owner file requires",
+    "current_state": "missing",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "counterfactuals/option_consequences/G_adopt_gen3/precondition_evidence_gaps_the_file_does_not_create/0/holds_now",
+      "value": false
+     }
+    ],
+    "evidence_item": "P2_registration_naming_disjoint_seeds",
+    "id": "ME03_P2_registration_naming_disjoint_seeds",
+    "owner_decision_file_alone_creates_it": false,
+    "why_absent_or_not_created": "no prereg-v4 exists; prereg-v3 is not pushed (D103)"
+   },
+   {
+    "blocks": [
+     "G_adopt_gen3"
+    ],
+    "closes_when": "gated mild_scan and noisy_scan worlds of the draft generator exist",
+    "current_state": "missing",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "counterfactuals/option_consequences/G_adopt_gen3/precondition_evidence_gaps_the_file_does_not_create/1/holds_now",
+      "value": false
+     }
+    ],
+    "evidence_item": "P3_noisy_scans_gated",
+    "id": "ME04_P3_noisy_scans_gated",
+    "owner_decision_file_alone_creates_it": false,
+    "why_absent_or_not_created": "mild_scan and noisy_scan worlds of the draft generator were never built (D099 \u00a77); not built here either"
+   },
+   {
+    "blocks": [
+     "G_adopt_gen3"
+    ],
+    "closes_when": "an agent is measured on a draft world rather than inferred from a scripted bracket",
+    "current_state": "missing",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "counterfactuals/option_consequences/G_adopt_gen3/precondition_evidence_gaps_the_file_does_not_create/2/holds_now",
+      "value": false
+     }
+    ],
+    "evidence_item": "P4_an_agent_measured_on_a_draft_world",
+    "id": "ME05_P4_an_agent_measured_on_a_draft_world",
+    "owner_decision_file_alone_creates_it": false,
+    "why_absent_or_not_created": "no agent arm has read a draft world; the pre-pass an agent receives changes with the engine"
+   },
+   {
+    "blocks": [
+     "K_keep"
+    ],
+    "closes_when": "the named evidence or step exists independently of the decision file, if the chosen path relies on it",
+    "current_state": "not_created_by_the_decision_file",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "counterfactuals/option_consequences/K_keep/what_the_decision_file_alone_does_not_create/0",
+      "value": "a new measurement"
+     }
+    ],
+    "evidence_item": "a new measurement",
+    "id": "ME06_K_keep_does_not_create",
+    "owner_decision_file_alone_creates_it": false
+   },
+   {
+    "blocks": [
+     "K_keep"
+    ],
+    "closes_when": "the named evidence or step exists independently of the decision file, if the chosen path relies on it",
+    "current_state": "not_created_by_the_decision_file",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "counterfactuals/option_consequences/K_keep/what_the_decision_file_alone_does_not_create/1",
+      "value": "a reconciliation of the first artifact with the post-anchor reading beyond the package already committed"
+     }
+    ],
+    "evidence_item": "a reconciliation of the first artifact with the post-anchor reading beyond the package already committed",
+    "id": "ME07_K_keep_does_not_create",
+    "owner_decision_file_alone_creates_it": false
+   },
+   {
+    "blocks": [
+     "K_keep"
+    ],
+    "closes_when": "the named evidence or step exists independently of the decision file, if the chosen path relies on it",
+    "current_state": "not_created_by_the_decision_file",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "counterfactuals/option_consequences/K_keep/what_the_decision_file_alone_does_not_create/2",
+      "value": "any satisfaction of the generator-adoption preconditions"
+     }
+    ],
+    "evidence_item": "any satisfaction of the generator-adoption preconditions",
+    "id": "ME08_K_keep_does_not_create",
+    "owner_decision_file_alone_creates_it": false
+   },
+   {
+    "blocks": [
+     "P_patch"
+    ],
+    "closes_when": "the named evidence or step exists independently of the decision file, if the chosen path relies on it",
+    "current_state": "not_created_by_the_decision_file",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "counterfactuals/option_consequences/P_patch/what_the_decision_file_alone_does_not_create/0",
+      "value": "the patch application"
+     }
+    ],
+    "evidence_item": "the patch application",
+    "id": "ME09_P_patch_does_not_create",
+    "owner_decision_file_alone_creates_it": false
+   },
+   {
+    "blocks": [
+     "P_patch"
+    ],
+    "closes_when": "the named evidence or step exists independently of the decision file, if the chosen path relies on it",
+    "current_state": "not_created_by_the_decision_file",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "counterfactuals/option_consequences/P_patch/what_the_decision_file_alone_does_not_create/1",
+      "value": "the protocol commit required before the build"
+     }
+    ],
+    "evidence_item": "the protocol commit required before the build",
+    "id": "ME10_P_patch_does_not_create",
+    "owner_decision_file_alone_creates_it": false
+   },
+   {
+    "blocks": [
+     "P_patch"
+    ],
+    "closes_when": "the named evidence or step exists independently of the decision file, if the chosen path relies on it",
+    "current_state": "not_created_by_the_decision_file",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "counterfactuals/option_consequences/P_patch/what_the_decision_file_alone_does_not_create/2",
+      "value": "the corrected artifact build"
+     }
+    ],
+    "evidence_item": "the corrected artifact build",
+    "id": "ME11_P_patch_does_not_create",
+    "owner_decision_file_alone_creates_it": false
+   },
+   {
+    "blocks": [
+     "P_patch"
+    ],
+    "closes_when": "the named evidence or step exists independently of the decision file, if the chosen path relies on it",
+    "current_state": "not_created_by_the_decision_file",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "counterfactuals/option_consequences/P_patch/what_the_decision_file_alone_does_not_create/3",
+      "value": "the retirement or re-pointing of guards the patch trips by design"
+     }
+    ],
+    "evidence_item": "the retirement or re-pointing of guards the patch trips by design",
+    "id": "ME12_P_patch_does_not_create",
+    "owner_decision_file_alone_creates_it": false
+   },
+   {
+    "blocks": [
+     "G_adopt_gen3"
+    ],
+    "closes_when": "the named evidence or step exists independently of the decision file, if the chosen path relies on it",
+    "current_state": "not_created_by_the_decision_file",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "counterfactuals/option_consequences/G_adopt_gen3/what_the_decision_file_alone_does_not_create/0",
+      "value": "a registration naming disjoint seeds"
+     }
+    ],
+    "evidence_item": "a registration naming disjoint seeds",
+    "id": "ME13_G_adopt_gen3_does_not_create",
+    "owner_decision_file_alone_creates_it": false
+   },
+   {
+    "blocks": [
+     "G_adopt_gen3"
+    ],
+    "closes_when": "the named evidence or step exists independently of the decision file, if the chosen path relies on it",
+    "current_state": "not_created_by_the_decision_file",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "counterfactuals/option_consequences/G_adopt_gen3/what_the_decision_file_alone_does_not_create/1",
+      "value": "gated mild_scan or noisy_scan worlds of the draft generator"
+     }
+    ],
+    "evidence_item": "gated mild_scan or noisy_scan worlds of the draft generator",
+    "id": "ME14_G_adopt_gen3_does_not_create",
+    "owner_decision_file_alone_creates_it": false
+   },
+   {
+    "blocks": [
+     "G_adopt_gen3"
+    ],
+    "closes_when": "the named evidence or step exists independently of the decision file, if the chosen path relies on it",
+    "current_state": "not_created_by_the_decision_file",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "counterfactuals/option_consequences/G_adopt_gen3/what_the_decision_file_alone_does_not_create/2",
+      "value": "an agent measured on a draft world"
+     }
+    ],
+    "evidence_item": "an agent measured on a draft world",
+    "id": "ME15_G_adopt_gen3_does_not_create",
+    "owner_decision_file_alone_creates_it": false
+   },
+   {
+    "blocks": [
+     "G_adopt_gen3"
+    ],
+    "closes_when": "the named evidence or step exists independently of the decision file, if the chosen path relies on it",
+    "current_state": "not_created_by_the_decision_file",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "counterfactuals/option_consequences/G_adopt_gen3/what_the_decision_file_alone_does_not_create/3",
+      "value": "a suite run against the patched tree at the adopting head"
+     }
+    ],
+    "evidence_item": "a suite run against the patched tree at the adopting head",
+    "id": "ME16_G_adopt_gen3_does_not_create",
+    "owner_decision_file_alone_creates_it": false
+   },
+   {
+    "blocks": [
+     "W_withdraw"
+    ],
+    "closes_when": "the named evidence or step exists independently of the decision file, if the chosen path relies on it",
+    "current_state": "not_created_by_the_decision_file",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "counterfactuals/option_consequences/W_withdraw/what_the_decision_file_alone_does_not_create/0",
+      "value": "a false design reading"
+     }
+    ],
+    "evidence_item": "a false design reading",
+    "id": "ME17_W_withdraw_does_not_create",
+    "owner_decision_file_alone_creates_it": false
+   },
+   {
+    "blocks": [
+     "W_withdraw"
+    ],
+    "closes_when": "the named evidence or step exists independently of the decision file, if the chosen path relies on it",
+    "current_state": "not_created_by_the_decision_file",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "counterfactuals/option_consequences/W_withdraw/what_the_decision_file_alone_does_not_create/1",
+      "value": "a removal of the drafts or evidence from history"
+     }
+    ],
+    "evidence_item": "a removal of the drafts or evidence from history",
+    "id": "ME18_W_withdraw_does_not_create",
+    "owner_decision_file_alone_creates_it": false
+   },
+   {
+    "blocks": [
+     "W_withdraw"
+    ],
+    "closes_when": "the named evidence or step exists independently of the decision file, if the chosen path relies on it",
+    "current_state": "not_created_by_the_decision_file",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/decision_consequence/REPORT.json",
+      "path": "counterfactuals/option_consequences/W_withdraw/what_the_decision_file_alone_does_not_create/2",
+      "value": "a measurement supporting withdrawal"
+     }
+    ],
+    "evidence_item": "a measurement supporting withdrawal",
+    "id": "ME19_W_withdraw_does_not_create",
+    "owner_decision_file_alone_creates_it": false
+   },
+   {
+    "blocks": [
+     "K_keep",
+     "P_patch",
+     "G_adopt_gen3",
+     "W_withdraw"
+    ],
+    "closes_when": "the limitation is measured, repaired, or explicitly carried forward by later work; this packet does not close it",
+    "current_state": "not_measured",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/owner_readiness/REPORT.json",
+      "path": "not_measured/0",
+      "value": "the whole suite in any state: thirteen battery entries, five of them single test files; migration/gen3_draft/PINNED_TESTS.json is still one run at an earlier head"
+     }
+    ],
+    "evidence_item": "the whole suite in any state: thirteen battery entries, five of them single test files; migration/gen3_draft/PINNED_TESTS.json is still one run at an earlier head",
+    "id": "ME20_readiness_not_measured_0",
+    "owner_decision_file_alone_creates_it": false
+   },
+   {
+    "blocks": [
+     "K_keep",
+     "P_patch",
+     "G_adopt_gen3",
+     "W_withdraw"
+    ],
+    "closes_when": "the limitation is measured, repaired, or explicitly carried forward by later work; this packet does not close it",
+    "current_state": "not_measured",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/owner_readiness/REPORT.json",
+      "path": "not_measured/1",
+      "value": "the checks that rebuild (seed521-lineage-check, revenue-field-lineage-check and the build-checks): their pins are listed in P, their exits are not read"
+     }
+    ],
+    "evidence_item": "the checks that rebuild (seed521-lineage-check, revenue-field-lineage-check and the build-checks): their pins are listed in P, their exits are not read",
+    "id": "ME21_readiness_not_measured_1",
+    "owner_decision_file_alone_creates_it": false
+   },
+   {
+    "blocks": [
+     "G_adopt_gen3"
+    ],
+    "closes_when": "the limitation is measured, repaired, or explicitly carried forward by later work; this packet does not close it",
+    "current_state": "not_measured",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/owner_readiness/REPORT.json",
+      "path": "not_measured/2",
+      "value": "the drafted engine on any world but the two D198 priced; mild_scan and noisy_scan; any agent; a price of the second finding on committed rows"
+     }
+    ],
+    "evidence_item": "the drafted engine on any world but the two D198 priced; mild_scan and noisy_scan; any agent; a price of the second finding on committed rows",
+    "id": "ME22_readiness_not_measured_2",
+    "owner_decision_file_alone_creates_it": false
+   },
+   {
+    "blocks": [
+     "P_patch"
+    ],
+    "closes_when": "the limitation is measured, repaired, or explicitly carried forward by later work; this packet does not close it",
+    "current_state": "not_measured",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/owner_readiness/REPORT.json",
+      "path": "not_measured/3",
+      "value": "a build of record under P_patch (D174 part J ran one in its clone)"
+     }
+    ],
+    "evidence_item": "a build of record under P_patch (D174 part J ran one in its clone)",
+    "id": "ME23_readiness_not_measured_3",
+    "owner_decision_file_alone_creates_it": false
+   },
+   {
+    "blocks": [
+     "K_keep",
+     "P_patch",
+     "G_adopt_gen3",
+     "W_withdraw"
+    ],
+    "closes_when": "the limitation is measured, repaired, or explicitly carried forward by later work; this packet does not close it",
+    "current_state": "not_measured",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/owner_readiness/REPORT.json",
+      "path": "not_measured/4",
+      "value": "that a real owner entry passes the gates: the scratch entries carry the lines `entry-lines` prints, the UTC day of the build and a reversal clause"
+     }
+    ],
+    "evidence_item": "that a real owner entry passes the gates: the scratch entries carry the lines `entry-lines` prints, the UTC day of the build and a reversal clause",
+    "id": "ME24_readiness_not_measured_4",
+    "owner_decision_file_alone_creates_it": false
+   },
+   {
+    "blocks": [
+     "K_keep",
+     "P_patch",
+     "G_adopt_gen3",
+     "W_withdraw"
+    ],
+    "closes_when": "the limitation is measured, repaired, or explicitly carried forward by later work; this packet does not close it",
+    "current_state": "not_measured",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/owner_readiness/REPORT.json",
+      "path": "not_measured/5",
+      "value": "`execute` in this tree: there is no owner decision"
+     }
+    ],
+    "evidence_item": "`execute` in this tree: there is no owner decision",
+    "id": "ME25_readiness_not_measured_5",
+    "owner_decision_file_alone_creates_it": false
+   },
+   {
+    "blocks": [
+     "K_keep",
+     "P_patch",
+     "G_adopt_gen3",
+     "W_withdraw"
+    ],
+    "closes_when": "the limitation is measured, repaired, or explicitly carried forward by later work; this packet does not close it",
+    "current_state": "not_measured",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/owner_readiness/REPORT.json",
+      "path": "not_measured/6",
+      "value": "a repair of what the readings found (the test that applies a draft once an owner file names it, the gate that reads a reverted commit as a touch, the test a taken-back decision leaves failing): no test, check or gate is edited by this lane"
+     }
+    ],
+    "evidence_item": "a repair of what the readings found (the test that applies a draft once an owner file names it, the gate that reads a reverted commit as a touch, the test a taken-back decision leaves failing): no test, check or gate is edited by this lane",
+    "id": "ME26_readiness_not_measured_6",
+    "owner_decision_file_alone_creates_it": false
+   },
+   {
+    "blocks": [
+     "K_keep",
+     "P_patch",
+     "G_adopt_gen3",
+     "W_withdraw"
+    ],
+    "closes_when": "the limitation is measured, repaired, or explicitly carried forward by later work; this packet does not close it",
+    "current_state": "not_measured",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/owner_readiness/REPORT.json",
+      "path": "not_measured/7",
+      "value": "the pins outside this repository's tracked files and under results/ci/; a check that recomputes a hash without storing it is not found by a search for the hash"
+     }
+    ],
+    "evidence_item": "the pins outside this repository's tracked files and under results/ci/; a check that recomputes a hash without storing it is not found by a search for the hash",
+    "id": "ME27_readiness_not_measured_7",
+    "owner_decision_file_alone_creates_it": false
+   }
+  ],
+  "rows_where_owner_file_alone_creates_it": [],
+  "what": "missing or not-measured evidence, including evidence a valid owner decision file cannot create; a row marked not_measured is not filled in by inference"
+ },
+ "R_guard_neutral_repair_plan": {
+  "all_repairs_guard_neutral_as_stated": true,
+  "none_is_applied_here": true,
+  "repairs": [
+   {
+    "guard_neutral_invariants": {
+     "changes_frozen_src_or_sealed_inputs": false,
+     "deletes_assertions": false,
+     "requires_a_real_owner_entry_first": true,
+     "rewrites_decision_history": false,
+     "weakens_preflight_or_execute_refusals": false
+    },
+    "id": "GR1_owner_state_sensitive_checks",
+    "observed_in": [
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "planned_repair": [
+     "introduce one explicit owner-state reader distinguishing absent, live, withdrawn and superseded decisions",
+     "update the owner-package and owner-rehearsal tests to assert consistency with that state rather than the unconditional pre-decision state",
+     "keep every attack case and every byte-pin refusal; add cases for withdrawn and superseded decisions instead of deleting the pre-decision control"
+    ],
+    "problem": "the committed tests encode the pre-decision state literally; a valid decision, a withdrawal and even a reverted rehearsal state are read as test failures",
+    "status": "planned_not_implemented",
+    "trigger": "a real owner file or a later entry exists"
+   },
+   {
+    "guard_neutral_invariants": {
+     "changes_frozen_src_or_sealed_inputs": false,
+     "deletes_assertions": false,
+     "requires_a_real_owner_entry_first": true,
+     "rewrites_decision_history": false,
+     "weakens_preflight_or_execute_refusals": false
+    },
+    "id": "GR2_p_patch_protocol_and_lineage_repointing",
+    "observed_in": [
+     "seed521-owner-check",
+     "seed521-rehearsal-check",
+     "tests/test_v3x_adoption_lineage.py",
+     "tests/test_v3x_seed521_adoption.py",
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "planned_repair": [
+     "commit the corrected protocol before any corrected build, exactly as the P_patch transcript states",
+     "build the corrected artifact under its new name while preserving ADOPTION.json byte-for-byte as the artifact of record",
+     "write post-patch lineage, package and rehearsal artifacts under new names that pin both the old immutable artifact and the corrected artifact",
+     "re-point checks only to that versioned pair; retirement of a pre-patch check requires a replacement check that still refuses silent drift"
+    ],
+    "problem": "the corrected script intentionally invalidates pins of the first adoption protocol, the lineage check and the owner rehearsal; those refusals are correct pre-patch guards, not noise",
+    "status": "planned_not_implemented",
+    "trigger": "P_patch is chosen and its script/protocol commit exists"
+   },
+   {
+    "guard_neutral_invariants": {
+     "changes_frozen_src_or_sealed_inputs": "only through the already pinned owner-authorized patches, never as a repair side effect",
+     "deletes_assertions": false,
+     "requires_a_real_owner_entry_first": true,
+     "rewrites_decision_history": false,
+     "weakens_preflight_or_execute_refusals": false
+    },
+    "id": "GR3_generator_frozen_base_accounting",
+    "observed_in": [
+     "frozen_base gate",
+     "revenue-field-no-adoption"
+    ],
+    "planned_repair": [
+     "the owner entry must authorize the exact patch hashes before application",
+     "carry out the evidence the option requires at the adopting head",
+     "only after the resulting state is chosen and integrated, append a new frozen-base record describing that state; never edit the gate or rewrite an old base",
+     "if the path is reverted, the base append still names the reverted final state rather than pretending no touch occurred"
+    ],
+    "problem": "the frozen gate correctly reports both the authorized edit and later revert commits as touches of frozen paths; byte equality after a revert does not erase the touch",
+    "status": "planned_not_implemented",
+    "trigger": "G_adopt_gen3 is chosen, applied, committed or reverted in real history"
+   },
+   {
+    "guard_neutral_invariants": {
+     "changes_frozen_src_or_sealed_inputs": false,
+     "deletes_assertions": false,
+     "requires_a_real_owner_entry_first": true,
+     "rewrites_decision_history": false,
+     "weakens_preflight_or_execute_refusals": false
+    },
+    "id": "GR4_engine_measurement_staleness_representation",
+    "observed_in": [
+     "seed521-blast-radius-check",
+     "seed521-rehearsal-check",
+     "seed521-remediation-check",
+     "tests/test_v3x_adoption_lineage.py",
+     "tests/test_v3x_seed521_adoption.py",
+     "tests/test_v3x_seed521_blast_radius.py",
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "planned_repair": [
+     "preserve the frozen-engine measurements byte-for-byte",
+     "write post-adoption measurements under new artifact names and protocols rather than overwriting the frozen-engine evidence",
+     "make checks version-aware: the pre-adoption artifact must remain immutable and the post-adoption artifact must separately be current",
+     "do not use the D198 row transform as a substitute for new agent episodes where the instruction changed"
+    ],
+    "problem": "blast-radius, remediation, adoption and lineage artifacts are measurements of the frozen engine; after adoption their checks correctly report stale inputs",
+    "status": "planned_not_implemented",
+    "trigger": "the generator or oracle under src/ changes"
+   },
+   {
+    "guard_neutral_invariants": {
+     "changes_frozen_src_or_sealed_inputs": false,
+     "deletes_assertions": false,
+     "requires_a_real_owner_entry_first": false,
+     "rewrites_decision_history": false,
+     "weakens_preflight_or_execute_refusals": false
+    },
+    "id": "GR5_battery_side_effect_isolation",
+    "observed_in": [
+     "tests/test_v3x_seed521_owner_package.py"
+    ],
+    "planned_repair": [
+     "move patch-application assertions in tests onto temporary copies or restore the original bytes in a finally block",
+     "keep the assertions themselves and add a post-test tree-equality assertion",
+     "rerun the readiness battery only after the owner-state repairs so the measurement is not mistaken for a decision"
+    ],
+    "problem": "some battery entries write the work tree when a decision file names a draft; the walk restores the tree, but the entries themselves are not side-effect free",
+    "status": "planned_not_implemented",
+    "trigger": "independent of option; exposed by R9 in the readiness walk"
+   }
+  ],
+  "what": "a conditional repair plan for the guard and test movements measured in the rehearsal; guard-neutral means no refusal is weakened, no assertion is deleted, no history is rewritten and no frozen input is edited as a side effect"
+ },
+ "_note": "post hoc, exploratory; generated from committed artifacts; not an owner decision, not a recommendation, not a patch application and not an agent counterfactual",
+ "_schema": "malha-seed521-execution-readiness-1",
+ "decision": "D233",
+ "generated_by": "scripts/v3x_seed521_execution_readiness.py",
+ "in_this_tree": {
+  "generator_gate_file_exists": false,
+  "owner_decision_file_exists": false,
+  "p_corrected_protocol_exists": false,
+  "patch_application_or_reversion_run_here": false
+ },
+ "inputs_sha256": {
+  "adoption_artifact_of_record": "9da311ca9c81f8feb1806d301904e670942051ab75cdbdab8885a48846bcea8d",
+  "adoption_postanchor_reading": "415191d7398e560d4e972eea49073e76331609c6fe37d84a410c2cb3d43dc7a8",
+  "blast_radius": "5e27e24bff0e0fa7e4fed517a73a449cf8a6228ccee03fa45758e791e2323fa3",
+  "decision_consequence": "6af94cfcc797afaccb10f8f2630053945c1b3743d4d281fbccfb3e41e5d6ac11",
+  "g_gate_patch": "f57c82d175ee3c46d01fbf5555021b0519259c0fdfb5ab8499f6ca77260cbaf7",
+  "g_pinned_tests": "a675b558014ddb69544fe4f330ffee18d5081c425f0537a441b2fbeaf7ab467b",
+  "g_src_patch": "8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8",
+  "owner_package": "1cc4d76bc66afee88b0bd64bc5a0a9c559fe89aecbf22f00b03206e065af3278",
+  "owner_readiness": "92149af71220db4b1f5ab1f8f9099fa1a1919ca47297c38ba1e5b13e3ce8cfac",
+  "owner_readiness_protocol": "80b1488e6c6fd6c048ab3b90c3df80d353f1017a887fd631335963bf697df2b7",
+  "owner_rehearsal": "71c293493683ffdb93b566f0b087c3dd3e07184e1505377381be5b974e245338",
+  "p_patch": "45ce8020030e1d9b0b84934e08be479e5ed7e490ce562c27763b94699ac2e170",
+  "p_protocol_draft": "de47124cfb0dbe8b9d5177c590650249ef9df37b31a04eee1cb8b94cecc43049",
+  "remediation": "90f803bd722b4ebf94ccae3c7e8e2d73871b79ecd5a5682afa884d04c9baec1d"
+ },
+ "lane": "seed521-owner-implementation-readiness",
+ "missing_inputs": [],
+ "not_done_here": [
+  "no owner option is chosen and no owner file is written",
+  "no patch is applied, committed, reverted or rolled back in this tree",
+  "no guard, gate, test, frozen file or sealed input is edited",
+  "no world is built and no agent is run",
+  "the unmeasured agent counterfactual is left missing, not inferred",
+  "the repair plan is conditional; implementing it after a real owner decision is separate work"
+ ],
+ "owner_decision": {
+  "exists": false,
+  "path": "migration/seed521_owner/OWNER_DECISION.json",
+  "written_by": "a person; this script never writes it"
+ },
+ "verdict": {
+  "all_consequence_rows_hold": true,
+  "all_inventory_patch_pins_match": true,
+  "all_repair_rows_guard_neutral_as_stated": true,
+  "implementation_is_guard_neutral": false,
+  "negative_result_preserved": true,
+  "no_agent_counterfactual_invented": true,
+  "option_chosen_here": null,
+  "owner_decision_exists": false,
+  "packet_ready_for_owner_use": true,
+  "rollback_restores_the_check_battery": false,
+  "rollback_restores_the_rehearsed_work_tree": true,
+  "state": "execution_readiness_packet_current; awaiting_owner_decision; repairs_planned_not_applied; negative_result_preserved"
+ }
+}

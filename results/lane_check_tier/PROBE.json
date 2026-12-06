@@ -1,12 +1,17 @@
 {
-  "commit": "e1db796ae304e8fdecaa0d38294f7631a00d4cbf",
+  "commit": "48f2f8f42e57267bb21cbbc01b9489146a2b24ac",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
     "The exit code is recorded as it was on this machine; for a row outside a tier it is not this record's subject.",
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
-  "paths_changed_outside_this_lane_s_files": [],
+  "paths_changed_outside_this_lane_s_files": [
+    "docs/V3X_SEED521_EXECUTION_READINESS.md",
+    "results/v3x_seed521/execution_readiness/REPORT.json",
+    "scripts/v3x_seed521_execution_readiness.py",
+    "tests/test_v3x_seed521_execution_readiness.py"
+  ],
   "rows_probed_at": {
     "final-head-transport-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
     "final-head-transport-observe": "e55a73fd6e3a1928bcec621730227a9edfe2a857",
@@ -25,6 +30,7 @@
     "fp-adjudication-human-package-check": "dc30ea24245adbfed706515c726e99eccbc36a60",
     "revenue-field-cascade-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
     "seed521-decision-consequence-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
+    "seed521-execution-readiness-check": "48f2f8f42e57267bb21cbbc01b9489146a2b24ac",
     "slot-handover-rehearsal-check": "e1db796ae304e8fdecaa0d38294f7631a00d4cbf",
     "w15-adversarial-audit-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe"
   },
@@ -1246,6 +1252,19 @@
         "scripts/w15_adversarial_audit.py": "02ee633f19f48c24fe4d6b8647d7bb11310b5a13"
       },
       "target": "w15-adversarial-audit-check"
+    },
+    {
+      "commands": [
+        "scripts/v3x_seed521_execution_readiness.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/v3x_seed521_execution_readiness.py": "af73472d7240ba8680a68df6e1719eaeb22623a0"
+      },
+      "target": "seed521-execution-readiness-check"
     }
   ],
   "what": "each check target's recipe run as `python <program> <args>` under an audit hook that lists the files under results/ci/ opened by that process and by every Python process it started (the hook of D167, scripts/slot_guard.py); not a validation run"

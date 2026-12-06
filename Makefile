@@ -635,8 +635,9 @@ GH_INDEX_LABEL ?= v22-exploratory
 hf-fresh:    ## D095, D113: do the committed indexes describe the source of HEAD? Later layers (cross-gzip, CI receipts) are listed, not counted; prints the verdict of `make release-order`, which is the authority, and whether a credential is present
 	@uv run python scripts/release_ordering.py fresh $(HF_FRESH_FLAGS)
 
-release-refresh:  ## rebuild both committed indexes from HEAD and re-plan against the remotes; commit release/ afterwards
+release-refresh:  ## rebuild both committed indexes from HEAD and re-plan against the remotes; commit release/ afterwards; refuses stale lane-tier evidence before choosing the source commit
 	@test -z "$$(git status --porcelain -- . ':!release')" || (echo "commit or stash changes outside release/ first: the indexes are built from HEAD" && exit 1)
+	@uv run python scripts/lane_check_tier.py --check
 	$(MAKE) release-index RELEASE_REF=HEAD RELEASE_LABEL=$(GH_INDEX_LABEL)
 	uv run python scripts/build_release.py verify --dir dist/release --index release/$(GH_INDEX_LABEL)
 	$(MAKE) hf-artifacts HF_REF=HEAD

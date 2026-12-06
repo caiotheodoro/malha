@@ -1283,7 +1283,7 @@
   "scripts/build_hf_artifacts.py": "1e08d613f01d8b52493c8185b71a4d18f87d749928bdea34a97776a7b8d0e4e8",
   "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
   "scripts/hf_offline_proof.py": "8eac1e6025016d5ea171a33165c7e100a84eacc07f5fa7335acd7c15366b38c6",
-  "scripts/release_ordering.py": "bbe6c0e9d604b50009a2d36f622230aaa7d10fd09e8840f7dff53927dfa18281"
+  "scripts/release_ordering.py": "fd61c01198086877d9f2ebb0a8527cbbb7dede7b34f968855de76c2e31e528c0"
  },
  "decision": "D114, D129",
  "observed_on_this_machine": {
@@ -1366,7 +1366,7 @@
     {
      "check": "bundle members have one mtime and no owner",
      "member_mtime": [
-      1796584927
+      1796589991
      ],
      "ok": true
     },
@@ -1383,7 +1383,7 @@
     },
     {
      "check": "the bundles hold the tree of the source commit, blob for blob and mode for mode",
-     "commit": "f479e8d151a2e1bd87574696975f655843bc83fc",
+     "commit": "21d55c026f8d403806ee553ee6de9c3b0419113b",
      "differing": [],
      "excluded_prefix": "release/",
      "extra": [],
@@ -1411,13 +1411,13 @@
      "ok": true
     }
    ],
-   "commit": "f479e8d151a2e1bd87574696975f655843bc83fc",
+   "commit": "21d55c026f8d403806ee553ee6de9c3b0419113b",
    "compared_with_git": true,
    "n_checks": 16,
    "n_failed": 0,
    "ok": true
   },
-  "commit_invariant_sha256": "d872c35912b57ca91a094c774ef0b7ef8ae02c9f9f001a5ea8e84aa698547ad9",
+  "commit_invariant_sha256": "502536da799eb7a66e2fd6c967a648cbcdee0034825e5687650a7c4a9b9256b5",
   "dry_run_replay": {
    "cli_calls": [],
    "exits": [
@@ -1463,7 +1463,7 @@
   "index": "release/hf-v2.2",
   "n_files": 442,
   "rebuild_audit": {
-   "commit": "f479e8d151a2e1bd87574696975f655843bc83fc",
+   "commit": "21d55c026f8d403806ee553ee6de9c3b0419113b",
    "compared_with_git": true,
    "n_checks": 16,
    "n_failed": 0,
@@ -1493,10 +1493,10 @@
    "verdict": "identical"
   },
   "source": {
-   "commit": "f479e8d151a2e1bd87574696975f655843bc83fc",
-   "commit_time": 1796584927,
+   "commit": "21d55c026f8d403806ee553ee6de9c3b0419113b",
+   "commit_time": 1796589991,
    "repository": "https://github.com/caiotheodoro/malha",
-   "tree": "cd774841510e0c061e6990e3210c2d4e650277cd"
+   "tree": "07fccb8942abb741a6b5ce0a0697906a16bbf7da"
   }
  },
  "schema": "malha-hf-offline-proof/1",

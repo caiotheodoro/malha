@@ -11,7 +11,8 @@ with a tree that included the files written after it.
 This script fixes the layers and what each may name, so that every check is a
 comparison of contents and all of them hold at one commit:
 
-    source      every tracked path that is in no layer below
+    source      every tracked path that is in no layer below and is not the
+                exactly named release-derived evidence of PROOF_DOWNSTREAM
     index       release/                       names the source commit S
     preflight   the paper preflight report     quotes S for each index
     cross_gzip  the D089 receipt and its note  was measured from S
@@ -22,7 +23,8 @@ A layer file names S, or a hash of the tree without its own layer and the ones
 after it. It never names the commit that carries it. HEAD is `closed` when
 
   - both indexes name one commit S that HEAD descends from,
-  - HEAD differs from S only in layer paths (equal source digests),
+  - HEAD differs from S only in layer paths and the exactly named release-derived
+    evidence paths (equal source digests),
   - the preflight quotes S, the cross-gzip receipt and the package section of
     the offline proof were measured from S with the builders HEAD has, and
   - the three CI receipts are green, about the contents of HEAD, and not stored or
@@ -32,6 +34,11 @@ Every check reads contents, so the order is enforced by the checks: redoing a
 layer changes what the later ones are about, and they stop holding until they
 are redone. `stale` means a source path changed since S (start again at the
 index); `open` names the first layer that does not hold and its command.
+Release-derived evidence is reported separately: regenerating it after the proof
+layer is not source movement, but because it is outside results/ci/ its bytes are
+inside the content hash the CI receipts and the closure record cover. Lane-tier
+probe products are not in that closed exception; they are source evidence and
+must be current before S is chosen.
 
     uv run python scripts/release_ordering.py status      # verdict for HEAD; exit 0 only when closed
     uv run python scripts/release_ordering.py invariants  # what must hold on any branch (in the test suite)
@@ -127,6 +134,12 @@ PROOF_DOWNSTREAM = (
     "docs/OWNER_DECISION_EXECUTION_DOSSIER.md",
     "docs/OWNER_OPERATOR_EVIDENCE_PACKET.md",
 )
+# These files are release-derived evidence, not a D107 layer and not source. They
+# are regenerated after the proof layer and before the CI receipts; their own byte
+# checks decide currency. Because they are outside results/ci/, the receipts and
+# the closure record still cover their contents: moving them after the receipts
+# reopens the ci layer even though it never makes the index stale.
+DOWNSTREAM_EVIDENCE = "downstream_evidence"
 
 # name, path prefixes, exact paths, the command that writes it, what its files may name
 LAYERS = (
@@ -182,7 +195,7 @@ def layer_of(path: str) -> str | None:
         if path in exact or any(path.startswith(p) for p in prefixes):
             return name
     if path in PROOF_DOWNSTREAM:
-        return "downstream_evidence"
+        return DOWNSTREAM_EVIDENCE
     return None
 
 
@@ -387,6 +400,7 @@ def status(repo: Path = ROOT, checks: dict | None = None) -> dict:
         return out
     changed = git("diff", "--name-only", src, "HEAD", repo=repo).splitlines()
     by = {n: sorted(p for p in changed if layer_of(p) == n) for n in LAYER_NAMES}
+    downstream = sorted(p for p in changed if layer_of(p) == DOWNSTREAM_EVIDENCE)
     outside = sorted(p for p in changed if layer_of(p) is None)
     at_src, at_head = source_digest(src, repo), source_digest("HEAD", repo)
     assert (at_src == at_head) == (not outside)
@@ -395,6 +409,11 @@ def status(repo: Path = ROOT, checks: dict | None = None) -> dict:
         layers.append({"layer": name, "step": step, "holds": not bad, "problems": bad})
     out.update({"source_digest": {"at_source_commit": at_src, "at_head": at_head},
                 "source_paths_changed_since": outside, "layer_paths_changed_since": by,
+                "downstream_evidence_paths_changed_since": downstream,
+                "downstream_evidence_semantics": (
+                    "release-derived evidence: not source movement and not a D107 layer; "
+                    "regenerate it after the proof layer and before the CI receipts, whose "
+                    "content hash covers it"),
                 "layers": layers})
     first_open = next((r for r in layers if not r["holds"]), None)
     if outside:
@@ -415,6 +434,11 @@ def render_status(s: dict) -> str:
         o = s["source_paths_changed_since"]
         lines.append(f"  {len(o)} source path(s) changed since the source commit: "
                      f"{', '.join(o[:5])}{' ...' if len(o) > 5 else ''}")
+    d = s.get("downstream_evidence_paths_changed_since") or []
+    if d:
+        lines.append(f"  {len(d)} release-derived evidence path(s) differ from the source commit "
+                     f"(not source movement; covered by the CI content hash): "
+                     f"{', '.join(d[:5])}{' ...' if len(d) > 5 else ''}")
     for r in s["layers"]:
         n = len((s.get("layer_paths_changed_since") or {}).get(r["layer"], []))
         lines.append(f"  {r['layer']:<13} {'holds' if r['holds'] else 'DOES NOT HOLD'}"
@@ -476,19 +500,25 @@ def fresh(repo: Path = ROOT, checks: dict | None = None, env=None) -> dict:
                 f"{', '.join(source[:5])}{' ...' if len(source) > 5 else ''}")] if source else []
     reasons += [f"{p}; run `make paper-preflight` and commit" for p in preflight]
     counted = sorted(p for n in LAYER_NAMES for p in by[n] if not hf.index_derived(p))
+    downstream = s.get("downstream_evidence_paths_changed_since") or []
+    strict_counted = sorted(counted + downstream)
     strict = {rel: hf.freshness(repo / rel, repo=repo, key=key)["fresh"]
               for rel, key in INDEXES.items()}
-    # the first reading counts source paths and later-layer paths, and nothing else
-    assert all(v == (not source and not counted) for v in strict.values()), (strict, source, counted)
+    # the first reading counts source paths, later-layer paths and release-derived
+    # evidence paths: everything outside the index and the preflight.
+    assert all(v == (not source and not strict_counted) for v in strict.values()), \
+        (strict, source, strict_counted)
     out.update({
         "answer": "stale" if reasons else "current", "reasons": reasons,
         "source_paths_changed_since": source,
         "later_layer_paths_changed_since": {n: by[n] for n in LAYER_NAMES
                                             if any(not hf.index_derived(p) for p in by[n])},
+        "downstream_evidence_paths_changed_since": downstream,
         "strict_d095": {
             "reading": "HEAD is the indexes' commit plus release/ and the preflight, nothing else",
             "fresh": all(strict.values()) and not preflight,
             "later_layer_paths_it_counts": counted,
+            "downstream_evidence_paths_it_counts": downstream,
             "is_a_verdict": False,
             "why": ("the cross-gzip receipt, the offline proof and the CI receipts are "
                     "committed after the index, "
@@ -513,9 +543,15 @@ def render_fresh(f: dict) -> str:
                          + "; whether they hold is the verdict's question")
         st = f["strict_d095"]
         n = len(st["later_layer_paths_it_counts"])
+        nd = len(st.get("downstream_evidence_paths_it_counts") or [])
+        counted = []
+        if n:
+            counted.append(f"{n} later-layer path(s)")
+        if nd:
+            counted.append(f"{nd} release-derived evidence path(s)")
         lines.append(f"  D095's first reading ({st['reading']}): {'yes' if st['fresh'] else 'no'}"
-                     + (f"; it counts those {n} later-layer path(s), is false at every closed "
-                        "head, and is not a verdict" if n else ""))
+                     + (f"; it counts those {' and '.join(counted)}, is false at every closed "
+                        "head, and is not a verdict" if counted else ""))
     a = f["authority"]
     lines.append(f"  verdict for HEAD (the authority, `{a['command']}`): {a['verdict'].upper()}"
                  + (f"; next: {a['next_step']}" if a["next_step"] else ""))
@@ -619,6 +655,8 @@ def determined(repo: Path, s: dict) -> dict:
         files[name] = {p: sha256((repo / p).read_bytes()) for p in sorted(listed) if p not in own}
     after = {n: [p for p in v if p not in own]
              for n, v in s["layer_paths_changed_since"].items()}
+    after[DOWNSTREAM_EVIDENCE] = [p for p in s.get("downstream_evidence_paths_changed_since", [])
+                                  if p not in own]
     return {
         "schema": SCHEMA, "decision": DECISION, "verdict": s["verdict"],
         "source_commit": s["source_commit"], "source_digest": s["source_digest"]["at_head"],
@@ -703,8 +741,12 @@ def render_record(rec: dict) -> str:
                      f"{'yes' if rec['layers_hold'][n] else 'no'} | "
                      f"{len(rec['layer_files_sha256'][n])} | "
                      f"{len(rec['paths_that_differ_from_the_published_commit'][n])} |")
+    downstream = rec["paths_that_differ_from_the_published_commit"].get(DOWNSTREAM_EVIDENCE, [])
     lines += ["", ("The published bundles are the tree of the source commit. The paths counted in "
-              "the last column are not in them, or are in them as they were at that commit."), "",
+              "the last column are not in them, or are in them as they were at that commit."),
+              (f"Release-derived evidence is not a D107 layer and is not source movement; "
+               f"{len(downstream)} such path(s) differ from the source commit here, and the "
+               "validated-tree hash covers their contents."), "",
               "## Publish dry run", ""]
     if not dr["observed"]:
         lines += [f"Not observed: {dr['why']}.", ""]

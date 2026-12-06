@@ -1,5 +1,5 @@
 """The H5 wording of README.md, llms.txt, the paper, the blog, release metadata and the
-copy-ready submission abstract is derived from the decision fields (D206/D215/D233, post hoc).
+copy-ready submission abstract is derived from the decision fields (D206/D215/D235, post hoc).
 
 scripts/h5_first_read_wording.py. Committed files only: no world, no episode, no network, no git.
 """

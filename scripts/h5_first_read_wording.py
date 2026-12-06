@@ -29,7 +29,7 @@ passage anchors. Every count, sign, interval and decision is read. D215 extends 
 rule to the paper and the blog: each unresolved contrast there carries the same derived
 words, with the paper's generated interval macros or the blog's artifact-formatted interval
 beside them, and the anchored H5 windows are refused a stray word of direction in either
-direction. D233 extends the same field-derived rule to the release-metadata abstract in
+direction. D235 extends the same field-derived rule to the release-metadata abstract in
 `CITATION.cff`, the deposit description in `.zenodo.json`, and the copy-ready arXiv
 abstract field: each carries the exact unresolved-contrast clause or the clause another
 decision derives, and neither `not cheaper` nor `not dearer` is accepted there while the
@@ -45,7 +45,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D233"            # the lane's number; the integration may renumber
+DECISION = "D235"            # the lane's number; the integration may renumber
 EXTENDS = "D206"
 LANE = "release-metadata-not-cheaper-wording-repair"
 OUT_DIR = "results/audit/h5_first_read_wording"

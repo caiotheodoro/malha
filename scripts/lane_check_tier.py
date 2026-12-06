@@ -444,6 +444,13 @@ TABLE = [
         "writes the pinned readiness JSON and Markdown"),
     row("lane-closedwave-readiness-scan", "D263", TOOL, WORKER,
         "prints a read-only live scan for the operator; writes nothing and never promotes a check"),
+    # D270: the credential-bound GitHub/HF publication evidence package
+    row("publication-evidence-package-check", "D270", CHECK, RECEIPT,
+        "read-only, seconds: fixed-point-safe integrity validation of the committed "
+        "checksum/provenance/dry-run snapshot, not a freshness proof; opens nothing under results/ci/, "
+        "contacts no remote and reads no credential"),
+    row("publication-evidence-package", "D270", BUILDER, WORKER,
+        "writes the evidence package and runs the loopback GitHub CLI probe with a marked non-credential"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
                "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",
@@ -548,6 +555,7 @@ WORKER_JUSTIFICATIONS = {
     "closure-endgame-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
     "lane-closedwave-readiness": {"kind": BUILDER_WRITES},
     "lane-closedwave-readiness-scan": {"kind": TOOL_OPERATOR_CONVENIENCE},
+    "publication-evidence-package": {"kind": BUILDER_WRITES},
 }
 
 

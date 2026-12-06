@@ -20052,3 +20052,84 @@ then unmerge the ten worker branches named above. Reversal restores the
 uncoordinated lane states and the wave-18 generated-artifact red state; it does
 not delete the stored red evidence as evidence, does not validate either open
 wave, and does not perform an owner action.
+## D270 — wave-20 lane `hf-publication-release-evidence-package` — POST HOC: one credential-bound evidence package binds GitHub/HF checksums, provenance and dry-run limits; nothing is uploaded or decided (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, no owner decision file was written, and nothing was tagged, uploaded,
+submitted or opened as a pull request. No registered point, interval, decision
+or scientific status changes.
+
+- **Gap.** The release and Hugging Face machinery already had strong offline
+  evidence, but the wave-19 verifier noted that the release/HF artifacts name
+  an ancestor source commit rather than the final integration head, and the
+  GitHub release half had no comparably explicit credential-bound operator
+  package. The absence of publication remained correct; the operator evidence
+  around it was easier to misread than the machinery justified.
+- **Package.** `scripts/publication_evidence_package.py` writes
+  `results/release/publication_evidence_package.json` and
+  `docs/PUBLICATION_EVIDENCE_PACKAGE.md`. The package binds the committed
+  GitHub release index and Hugging Face index to their source commit, hashes
+  the committed index files and checksum files, cross-checks the GitHub asset
+  checksums against `RELEASE.json` and `SHA256SUMS`, binds the HF manifest,
+  checksum file, commit-invariant digest and upload-plan digests, and copies
+  the committed HF planned commands as operator-only command evidence. It is
+  scoped to GitHub Releases and the named Hugging Face dataset only; arXiv,
+  Zenodo, pull requests and source-repository branch/tag mutation are explicit
+  exclusions.
+- **Credential boundary.** The package embeds no credential, reads no
+  credential value, prints no credential and makes no owner decision. The
+  GitHub command remains a template until the owner chooses the tag and whether
+  to proceed. HF execution remains the committed plan/runbook, with the same
+  credential-source boundary. Credential-shaped material in the package is a
+  validation failure. An all-null owner authorization template makes the undecided
+  fields machine-visible without writing a decision: target choice, GitHub tag,
+  operator identity and credential-scope attestation remain null. The GitHub half
+  also binds the build/verify commands that materialize the release directory and
+  states that the release command runs there, not at the repository root.
+- **Dry-run strengthening.** The package carries the existing HF dry-run facts:
+  no hub change, no authorization-bearing or body-bearing request, no marked
+  token in output or files, the attack rows holding, and the residual
+  not-caught rows kept visible. It adds a GitHub CLI probe using a temporary
+  zero-length asset tree, a marked non-credential and `GH_HOST=127.0.0.1:9`.
+  The measured probe reaches the release lookup argument validation and then a
+  refused loopback connection. It creates no release, uploads no asset and
+  contacts no external host. Its evidence is argument acceptance and credential
+  containment only, not GitHub acceptance, tag availability or token scope.
+- **Checks.** `make publication-evidence-package-check` is read-only fixed-point-
+  safe integrity validation: it fails if the snapshot is internally inconsistent,
+  the scope expands beyond GitHub/HF, an upload or owner decision is claimed,
+  credential-shaped material appears, the probe loses its loopback/no-external-
+  network boundary, or the Markdown is not the rendering of the JSON. The
+  operator freshness mode, `check --current`, is the mode that fails when an
+  input hash moved or the checksum/provenance binding is stale.
+  `tests/test_publication_evidence_package.py` holds those controls and the
+  negative evidence. The release indexes are byte-pinned because they are the
+  object of the snapshot; closure-phase evidence is read semantically rather
+  than byte-pinned into a source-path artifact, and the package states that it
+  is not a D107 closure layer. The package does not weaken any existing release
+  gate. Because the Makefile is a byte-pinned stable input of the consolidated
+  owner dossier, adding the lane's two targets required regenerating that
+  dossier and its fixed-point rehearsal; their content still makes no owner
+  decision. The new targets also carry explicit rows in
+  `scripts/lane_check_tier.py`: the read-only checker is a receipt-tier member
+  with a focused probe that opened nothing under `results/ci/`; the builder is
+  worker-only because it writes artifacts. That receipt-tier check is deliberately
+  fixed-point-safe integrity validation, not release-input freshness proof; the
+  operator freshness mode is `check --current`. The lane-tier probe, coverage
+  artifact and rendering were regenerated rather than left inconsistent.
+- **Boundary.** This lane does not close the release ordering, does not make
+  the release head closed, does not decide whether to publish, does not publish
+  GitHub or HF artifacts, and does not submit or prepare an arXiv submission.
+  The release source commit remains the commit the committed indexes name;
+  calling that an exact-final-head upload plan remains wrong.
+
+Reversal clause: revert this entry, `scripts/publication_evidence_package.py`,
+`tests/test_publication_evidence_package.py`, the two Makefile targets, the
+generated package under `results/release/publication_evidence_package.json` and
+`docs/PUBLICATION_EVIDENCE_PACKAGE.md`, the dossier byte refresh caused by the
+Makefile pin, and the lane-tier row/probe/coverage updates. Reversal removes
+the consolidated operator evidence and GitHub loopback probe but does not alter
+a frozen file, sealed input, scientific result, existing release gate, owner
+decision, upload, tag or submission.

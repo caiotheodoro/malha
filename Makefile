@@ -12,6 +12,7 @@
         hf-fresh release-refresh hf-publish hf-offline-proof hf-offline-proof-check hf-remote-compare \
         hf-readiness hf-readiness-attacks hf-commands hf-upload-gate \
         hf-viewer-loadability hf-viewer-loadability-check hf-viewer-loadability-gate \
+        publication-evidence-package publication-evidence-package-check \
         release-order release-order-check release-close release-closure-check \
         closure-fixedpoint-plan closure-fixedpoint-run closure-fixedpoint-check closure-fixedpoint-stanza closure-stopped-calls-posthoc-check \
         closure-step-semantics closure-step-semantics-check \
@@ -647,6 +648,12 @@ hf-readiness-attacks:  ## D140, D146: apply each stale-release mutation to a cop
 
 hf-commands:  ## D140: print each planned command with what it writes and the credential it needs; runs none of them
 	@uv run python scripts/hf_readiness.py commands
+
+publication-evidence-package:  ## D270: build the credential-bound GitHub/HF publication evidence package; uploads nothing, contacts no external host, reads no credential
+	uv run python scripts/publication_evidence_package.py build
+
+publication-evidence-package-check:  ## D270: read-only fixed-point-safe integrity check of the committed publication evidence package; freshness is `check --current`
+	@uv run python scripts/publication_evidence_package.py check
 
 HF_GATE_FLAGS ?=
 hf-upload-gate: hf-viewer-loadability-gate  ## after the viewer gate (the card says which `datasets` version its line needs); D140: go / no-go on this machine: files consistent, head closed, built folder audited, credential already present; asks for none; exit 0 ready, 3 ready without a credential, 2 not ready

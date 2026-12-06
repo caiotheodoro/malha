@@ -23,6 +23,7 @@ not byte-pinned. No result figure is typed here.
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import importlib.util
 import json
@@ -38,6 +39,7 @@ SCHEMA = "malha-owner-decision-execution-dossier/1"
 LANE = "owner-decision-consolidated-execution-dossier"
 DECISION = "D241"  # the original dossier lane; the integration may renumber it
 DEPENDENCY_REPAIR_DECISION = "D244"  # post-hoc dependency/ordering repair; no owner decision
+ORDER_HARDENING_DECISION = "D258"  # post-hoc residual hardening of that ordering; no owner decision
 OUT_DIR = ROOT / "results" / "owner_decision_execution_dossier"
 REPORT = OUT_DIR / "DOSSIER.json"
 DOC = ROOT / "docs" / "OWNER_DECISION_EXECUTION_DOSSIER.md"
@@ -147,14 +149,131 @@ VOLATILE_DEPENDENCIES = {
         "phase": "release_derived_evidence",
         "semantic_use": "the card-statement verdict only",
     },
+    "paper/malha.pdf": {
+        "phase": "source_derived_package",
+        "semantic_use": "existence as the committed compiled paper; no page count, bytes or hash are carried",
+    },
 }
+
+# Byte pinning is opt-in, not the default. Every present artifact row that is
+# neither self-generated nor a declared volatile follower must appear here.
+# The list is deliberately explicit: a future downstream artifact cannot become
+# a silent stable pin merely by being added to an item row. It has to be
+# classified as volatile, or reviewed and added here as a stable upstream input.
+PINNED_STABLE_ARTIFACTS = frozenset((
+    ".zenodo.json",
+    "CITATION.cff",
+    "Makefile",
+    "PRE-REGISTRATION-V3.md",
+    "docs/HF_UPLOAD_RUNBOOK.md",
+    "docs/PREREG_V3_EXECUTION_CERTIFICATE.md",
+    "docs/PREREG_V3_EXECUTION_PACK.md",
+    "docs/PREREG_V3_OWNER_EXECUTION_PACKET.md",
+    "docs/PREREG_V3_OWNER_PACKAGE.md",
+    "docs/PREREG_V3_TAG_RUNBOOK.md",
+    "docs/REVENUE_FIELD_DECISION_ANALYSIS.md",
+    "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
+    "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
+    "docs/REVENUE_FIELD_LINEAGE.md",
+    "docs/REVENUE_FIELD_MIGRATION_REHEARSAL.md",
+    "docs/REVENUE_FIELD_OWNER_DECISION.md",
+    "docs/V3X_SEED521_ADOPTION.md",
+    "docs/V3X_SEED521_BLAST_RADIUS.md",
+    "docs/V3X_SEED521_LINEAGE.md",
+    "docs/V3X_SEED521_OWNER_PACKAGE.md",
+    "docs/V3X_SEED521_OWNER_READINESS.md",
+    "docs/V3X_SEED521_OWNER_REHEARSAL.md",
+    "docs/V3X_SEED521_REMEDIATION.md",
+    "docs/W14_FP_ADJUDICATION_GUARD_REPORT.md",
+    "docs/W16_FP_ADJUDICATION_EXECUTION_AUTOMATION_REPORT.md",
+    "migration/adoption_revenue_draft/v3x_adoption.patch",
+    "migration/gen3_draft/PINNED_TESTS.json",
+    "migration/gen3_draft/gate.patch",
+    "migration/gen3_draft/src.patch",
+    "migration/revenue_field_draft/01_mechanism.patch",
+    "migration/revenue_field_draft/02_option_C_defaults.patch",
+    "migration/revenue_field_draft/02_option_W_defaults.patch",
+    "migration/revenue_field_draft/DECISION_PACKAGE.json",
+    "migration/revenue_field_draft/contracts_option_B.patch",
+    "migration/revenue_field_draft/contracts_option_C.patch",
+    "migration/revenue_field_draft/contracts_option_W.patch",
+    "migration/revenue_field_draft/test_revenue_entry_points.py",
+    "migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json",
+    "migration/seed521_owner/ADOPTION_CORRECTED_PROTOCOL.draft.json",
+    "paper/arxiv/ABSTRACT_FIELD.txt",
+    "paper/malha.tex",
+    "paper/refs.bib",
+    "results/provenance/prereg_v3_certificate_observation.json",
+    "results/provenance/prereg_v3_closure.json",
+    "results/provenance/prereg_v3_execution_certificate.json",
+    "results/provenance/prereg_v3_execution_pack.json",
+    "results/provenance/prereg_v3_objects.json",
+    "results/provenance/prereg_v3_owner_execution_packet.json",
+    "results/provenance/prereg_v3_owner_package.json",
+    "results/provenance/prereg_v3_owner_postflight.json",
+    "results/provenance/prereg_v3_owner_preflight.json",
+    "results/provenance/prereg_v3_proof.json",
+    "results/provenance/tag_audit.json",
+    "results/revenue_field_cascade/cascade.json",
+    "results/revenue_field_execution/execution.json",
+    "results/v22/design/confirmatory_601_660.json",
+    "results/v22/design/subtle_701_730.json",
+    "results/v22/episodes_v22.jsonl",
+    "results/v22/fp_audit/execution/OWNER_DECISION.template.json",
+    "results/v22/prereg_v3_provenance.json",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.md",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.json",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.md",
+    "results/v22_fp_adjudication_execution_automation/RETURNED_CSV_DRILLS.json",
+    "results/v22_fp_adjudication_execution_automation/RETURNED_CSV_DRILLS.md",
+    "results/v22_fp_adjudication_execution_automation/ROLLBACK_DRILLS.json",
+    "results/v22_fp_adjudication_execution_automation/ROLLBACK_DRILLS.md",
+    "results/v22_fp_adjudication_guard/GUARD_REHEARSAL.json",
+    "results/v22_fp_adjudication_guard/GUARD_REHEARSAL.md",
+    "results/v22_fp_adjudication_guard/OWNER_GUARD.sh",
+    "results/v22_fp_adjudication_guard/README.md",
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.json",
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.md",
+    "results/v22_fp_adjudication_human_package/OPERATOR_PACKET.json",
+    "results/v22_fp_adjudication_human_package/OPERATOR_PACKET.md",
+    "results/v3x_seed521/ADOPTION.json",
+    "results/v3x_seed521/ADOPTION_LINEAGE.json",
+    "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
+    "results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json",
+    "results/v3x_seed521/ADOPTION_PROTOCOL.json",
+    "results/v3x_seed521/ANCHOR_CAUSE.json",
+    "results/v3x_seed521/OWNER_PACKAGE.json",
+    "results/v3x_seed521/OWNER_REHEARSAL.json",
+    "results/v3x_seed521/blast_radius/REPORT.json",
+    "results/v3x_seed521/owner_readiness/REPORT.json",
+    "results/v3x_seed521/remediation/REPORT.json",
+    "scripts/fp_adjudication_guard.py",
+    "scripts/frozen_base.py",
+    "scripts/v3x_adoption.py",
+    "scripts/v3x_adoption_lineage.py",
+    "scripts/v3x_adoption_postanchor.py",
+    "scripts/v3x_seed521_blast_radius.py",
+    "scripts/v3x_seed521_owner_package.py",
+    "scripts/v3x_seed521_owner_readiness.py",
+    "scripts/v3x_seed521_owner_rehearsal.py",
+    "scripts/v3x_seed521_remediation.py",
+))
 
 # Exact-artifact rows for these paths name the evidence and its refresh phase,
 # never its bytes. Every file of the HF release index is in the index layer;
 # the notes/receipts below are the later D107 layers or release-derived output.
 def volatile_artifact_phase(rel: str) -> str | None:
-    if rel.startswith("release/hf-v2.2/"):
-        return "index"
+    """Classify artifacts regenerated after the source/dossier phase.
+
+    Exact names carry their precise D107 phase where one exists. The broader
+    release, results/release, results/ci and paper/arxiv rules are deliberately
+    conservative future-follower rules: a new downstream artifact in those
+    locations is unpinned even before anyone teaches the dossier its semantics.
+    `paper/arxiv/ABSTRACT_FIELD.txt` remains stable metadata because the dossier
+    reads its wording directly; `paper/malha.pdf` does not, because only its
+    existence matters here while the paper chain may rebuild its bytes.
+    """
     exact = {
         HF_OFFLINE: "offline_proof",
         "docs/HF_OFFLINE_PROOF.md": "offline_proof",
@@ -163,10 +282,21 @@ def volatile_artifact_phase(rel: str) -> str | None:
         ARXIV_PREFLIGHT: "preflight",
         "docs/PAPER_PREFLIGHT.md": "preflight",
         ARXIV_MANIFEST: "source_derived_package",
+        "paper/malha.pdf": "source_derived_package",
         HF_VIEWER: "release_derived_evidence",
         "docs/HF_VIEWER_LOADABILITY.md": "release_derived_evidence",
     }
-    return exact.get(rel)
+    if rel in exact:
+        return exact[rel]
+    if rel.startswith("release/"):
+        return "index"
+    if rel.startswith("results/ci/"):
+        return "ci"
+    if rel.startswith("results/release/"):
+        return "release_derived_evidence"
+    if rel.startswith("paper/arxiv/") and rel != ARXIV_ABSTRACT:
+        return "source_derived_package"
+    return None
 
 
 PHRASE_FILES = ("CITATION.cff", ".zenodo.json", ARXIV_ABSTRACT, "paper/malha.tex", "paper/blog.md", "README.md", "llms.txt")
@@ -235,6 +365,10 @@ def artifact(rel: str, role: str, *, expected: str = "present", self_generated: 
         row["self_generated"] = True
         row["hashing"] = "not pinned inside the dossier it describes; --check regenerates and compares bytes"
         return row
+    if expected.startswith("absent"):
+        row["pinning"] = "not_applicable_absent_until_the_owner_decides"
+        row["hashing"] = "nothing is pinned for a file whose required state is absence"
+        return row
     phase = volatile_artifact_phase(rel)
     if phase is not None:
         row["pinning"] = "not_byte_pinned"
@@ -243,6 +377,14 @@ def artifact(rel: str, role: str, *, expected: str = "present", self_generated: 
             "no byte hash or size is carried: this artifact is regenerated by the release/closure "
             "dependency cascade after source paths are fixed; the dossier carries only semantic fields "
             "and requires the artifact's own current check before execution"
+        )
+        return row
+    if rel not in PINNED_STABLE_ARTIFACTS:
+        row["pinning"] = "unclassified_not_byte_pinned"
+        row["dependency_phase"] = "unclassified"
+        row["hashing"] = (
+            "no byte hash or size is carried: the path is neither an explicitly reviewed stable "
+            "artifact nor a declared volatile follower; validation refuses the row until it is classified"
         )
         return row
     row["pinning"] = "byte_pinned_stable_input_or_upstream_artifact"
@@ -1063,6 +1205,10 @@ def build() -> dict[str, Any]:
             "owner_dossier_phase": "source: build after the stable owner packets and before the D107 index layer",
             "closure_phase_rule": "D107 index/preflight/cross_gzip/offline_proof artifacts are refreshed after source paths are fixed; their own gates, not this dossier's byte pins, are the evidence of currency",
             "volatile_dependencies": VOLATILE_DEPENDENCIES,
+            "order_hardening_decision": ORDER_HARDENING_DECISION,
+            "stable_pinning_rule": "only paths explicitly reviewed in PINNED_STABLE_ARTIFACTS may carry a byte pin",
+            "future_follower_default": "unclassified artifacts are not byte-pinned and validation refuses them until classified",
+            "volatile_transcription_rule": "volatile hash, byte, commit, observation and command values are refused in semantic owner-item fields",
             "fixedpoint_rehearsal": FIXEDPOINT_REL,
         },
         "inputs_sha256": input_hashes(),
@@ -1134,7 +1280,7 @@ def render(rep: dict[str, Any]) -> str:
         "",
         "Stable owner-package commands below are exact because they are copied or derived from the committed stable inputs at build time. Commands that live in closure-phase artifacts are **references**, not transcriptions: the upload plan and package manifests carry source-commit, hash and remote-observation bytes that the D107 order must regenerate after source paths are fixed. They are not executed here. Remote observations remain observations, not live guarantees; every external action must be preceded by the refresh/go-no-go command its own row names at the then-current head.",
         "",
-        f"Dependency repair `{DEPENDENCY_REPAIR_DECISION}`: stable upstream inputs remain byte-pinned, while closure-phase/release-derived artifacts carry no byte hash in this dossier. The scratch fixed-point rehearsal is `{FIXEDPOINT_REL}`; its negative control mutates a stable input and must change the dossier.",
+        f"Dependency repair `{DEPENDENCY_REPAIR_DECISION}` plus order hardening `{ORDER_HARDENING_DECISION}`: stable upstream inputs remain byte-pinned only when explicitly classified, while closure-phase/release-derived artifacts carry no byte hash in this dossier. The scratch fixed-point rehearsal is `{FIXEDPOINT_REL}`; its negative controls mutate a stable input, forge a future-follower pin, transcribe volatile command/hash provenance and flip semantic upload state.",
         "",
         "| owner item | state now | owner decision file | execution boundary | rollback boundary |",
         "|---|---|---|---|---|",
@@ -1195,7 +1341,7 @@ def render(rep: dict[str, Any]) -> str:
         "",
         "## Check",
         "",
-        "`make owner-decision-dossier-check` regenerates the dossier and scratch fixed-point rehearsal in memory, compares all committed generated files byte-for-byte, verifies the seven-item schema, resolves stable artifact hashes, refuses byte pins on closure/release dependencies, checks the known owner-decision files are absent, checks source-specific open states, and refuses hidden weakening of the guarded close. `uv run python scripts/owner_decision_execution_dossier.py verify` is the read-only committed-record check.",
+        "`make owner-decision-dossier-check` regenerates the dossier and scratch fixed-point rehearsal in memory, compares all committed generated files byte-for-byte, verifies the seven-item schema, resolves explicitly classified stable artifact hashes, refuses byte pins on closure/release dependencies and unclassified future followers, scans owner-item semantics for volatile command/hash/provenance transcription, checks the known owner-decision files are absent, checks source-specific open states, and refuses hidden weakening of the guarded close. `uv run python scripts/owner_decision_execution_dossier.py verify` is the read-only committed-record check.",
     ]
     return "\n".join(L) + "\n"
 
@@ -1335,12 +1481,86 @@ def fixedpoint_rehearsal() -> dict[str, Any]:
         mutations = mutate_volatile_files(scratch, volatile_rels)
         after = mod.build()
         after_bytes = mod.canon(after)
+
+        # Adversarial future-follower control. A downstream artifact at a path no
+        # current rule knows is not allowed to become a byte pin by default. The
+        # synthetic row is created only in scratch and only in memory in the
+        # dossier being validated; nothing in the committed tree names it as an
+        # artifact of record.
+        future_rel = "results/future_downstream/follower.json"
+        future_path = scratch / future_rel
+        future_path.parent.mkdir(parents=True, exist_ok=True)
+        future_path.write_text('{"synthetic_future_follower": true}\n')
+        future_row = mod.artifact(future_rel, "synthetic future downstream follower")
+        future_unpinned_by_default = (
+            future_row.get("pinning") == "unclassified_not_byte_pinned"
+            and "sha256" not in future_row
+            and "bytes" not in future_row
+        )
+        forged_future_row = dict(future_row)
+        forged_future_row["pinning"] = "byte_pinned_stable_input_or_upstream_artifact"
+        forged_future_row["sha256"] = mod.sha_path(future_path)
+        forged_future_row["bytes"] = future_path.stat().st_size
+        future_attack = copy.deepcopy(after)
+        future_attack["owner_items"]["huggingface_upload"]["exact_artifacts"].append(forged_future_row)
+        future_errors = mod.validate_report(future_attack)
+        future_refused = future_unpinned_by_default and any(
+            "not classified as a stable pin or volatile follower" in e for e in future_errors
+        )
+
+        # Adversarial transcription controls. Inject real regenerated volatile
+        # values into semantic fields; the dossier must refuse them even though
+        # the artifact rows themselves are well formed.
+        plan_now = json.loads((scratch / mod.HF_PLAN).read_text())
+        planned_command = next((s.get("command") for s in plan_now.get("steps", []) if s.get("command")), None)
+        command_attack = copy.deepcopy(after)
+        command_attack["owner_items"]["huggingface_upload"]["consequences"]["adversarial_copied_command"] = planned_command
+        command_errors = mod.validate_report(command_attack)
+        command_refused = bool(planned_command) and any(
+            "transcribes" in e or "volatile transcription" in e for e in command_errors
+        )
+        manifest_now = json.loads((scratch / mod.ARXIV_MANIFEST).read_text())
+        tarball_hash = (manifest_now.get("package") or {}).get("tarball_sha256")
+        hash_attack = copy.deepcopy(after)
+        hash_attack["owner_items"]["arxiv_submission"]["consequences"]["adversarial_copied_tarball_hash"] = tarball_hash
+        hash_errors = mod.validate_report(hash_attack)
+        hash_refused = bool(tarball_hash) and any(
+            "transcribes" in e or "volatile transcription" in e for e in hash_errors
+        )
+
         stable_control_path = "docs/HF_UPLOAD_RUNBOOK.md"
         with (scratch / stable_control_path).open("a") as fh:
             fh.write("\nstable-input negative control mutation\n")
         stable_after_bytes = mod.canon(mod.build())
+
+        # Semantic evidence is not noise. Flip the not-uploaded state in both
+        # volatile HF artifacts after the stable control; the rebuild must move
+        # or validation must refuse it. This is the counterweight to the byte
+        # fixed point: semantic changes are still evidence changes.
+        semantic_mutated = []
+        for rel in (mod.HF_PLAN, mod.HF_OFFLINE):
+            p = scratch / rel
+            data = json.loads(p.read_text())
+            if data.get("uploaded") is False:
+                data["uploaded"] = True
+                semantic_mutated.append(rel)
+            p.write_text(json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False) + "\n")
+        semantic_after = mod.build()
+        semantic_after_bytes = mod.canon(semantic_after)
+        semantic_errors = mod.validate_report(semantic_after)
+        semantic_moves = semantic_after_bytes != stable_after_bytes or any(
+            "not-uploaded" in e for e in semantic_errors
+        )
     volatile_fixed = before_bytes == after_bytes
     stable_moves = before_bytes != stable_after_bytes
+    mutations["adversarial"] = {
+        "future_follower_path": future_rel,
+        "future_follower_unpinned_by_default": future_unpinned_by_default,
+        "future_follower_forged_pin_refused": future_refused,
+        "volatile_command_injection_refused": command_refused,
+        "volatile_hash_injection_refused": hash_refused,
+        "semantic_uploaded_state_files_mutated": semantic_mutated,
+    }
     rows = [
         {
             "id": "closure_volatile_bytes_regenerated",
@@ -1356,11 +1576,41 @@ def fixedpoint_rehearsal() -> dict[str, Any]:
             "holds": stable_moves,
             "reading": "a stable upstream input remains byte-pinned; the rehearsal did not weaken evidence dependency",
         },
+        {
+            "id": "future_follower_forged_pin_refused",
+            "mutated_files": [future_rel],
+            "expected": "unclassified future follower is unpinned by default and a forged byte pin is refused",
+            "holds": future_refused,
+            "reading": "a future downstream artifact cannot silently become a stable input merely by appearing in an exact-artifact row",
+        },
+        {
+            "id": "volatile_command_transcription_refused",
+            "mutated_files": [],
+            "expected": "copying a regenerated volatile command into semantic dossier fields is refused",
+            "holds": command_refused,
+            "reading": "closure commands remain references into their current artifacts, not transcriptions",
+        },
+        {
+            "id": "volatile_hash_transcription_refused",
+            "mutated_files": [],
+            "expected": "copying regenerated volatile hash provenance into semantic dossier fields is refused",
+            "holds": hash_refused,
+            "reading": "hash, byte, commit and observation provenance cannot re-enter through consequences or prose",
+        },
+        {
+            "id": "semantic_state_mutation_moves_or_fails",
+            "mutated_files": semantic_mutated,
+            "expected": "a true semantic state change moves the dossier or makes validation fail",
+            "holds": semantic_moves,
+            "reading": "the fixed-point rule does not teach the dossier to ignore uploaded/not-uploaded evidence",
+        },
     ]
-    ok = volatile_fixed and stable_moves and not shape_errors
+    adversarial_ok = future_refused and command_refused and hash_refused and semantic_moves
+    ok = volatile_fixed and stable_moves and adversarial_ok and not shape_errors
     return {
         "_schema": FIXEDPOINT_SCHEMA,
         "decision": DEPENDENCY_REPAIR_DECISION,
+        "order_hardening_decision": ORDER_HARDENING_DECISION,
         "status": "pass" if ok else "fail",
         "generated_by": SCRIPT,
         "scratch": {
@@ -1377,17 +1627,23 @@ def fixedpoint_rehearsal() -> dict[str, Any]:
             "before_volatile_mutation_sha256": sha_bytes(before_bytes.encode()),
             "after_volatile_mutation_sha256": sha_bytes(after_bytes.encode()),
             "after_stable_control_sha256": sha_bytes(stable_after_bytes.encode()),
+            "after_semantic_mutation_sha256": sha_bytes(semantic_after_bytes.encode()),
         },
         "verdict": {
             "volatile_closure_regeneration_is_fixed_point": volatile_fixed,
             "stable_input_negative_control_moves_dossier": stable_moves,
+            "future_follower_forged_pin_refused": future_refused,
+            "volatile_command_transcription_refused": command_refused,
+            "volatile_hash_transcription_refused": hash_refused,
+            "semantic_state_mutation_moves_or_fails": semantic_moves,
             "scratch_baseline_validates": not shape_errors,
             "no_owner_decision_written": True,
         },
         "limits": [
             "the rehearsal mutates a dependency-only scratch copy; it does not run the D107 closure order",
-            "semantic fields such as uploaded=false, blocker/credential state, verdicts and wording controls are intentionally not mutated away",
-            "a changed semantic verdict or go/no-go state is still expected to change or fail the dossier",
+            "semantic fields such as uploaded=false, blocker/credential state, verdicts and wording controls are intentionally not mutated away in the positive byte-regeneration row",
+            "the semantic mutation row is separate: a changed uploaded/not-uploaded state must move the dossier or fail validation",
+            "the synthetic future follower is evidence only about the classification rule; it is not a committed artifact and does not predict any particular future file",
         ],
     }
 
@@ -1398,11 +1654,21 @@ def validate_fixedpoint(fp: dict[str, Any]) -> list[str]:
         bad.append("fixed-point rehearsal schema is wrong")
     if fp.get("decision") != DEPENDENCY_REPAIR_DECISION:
         bad.append("fixed-point rehearsal decision is not the dependency repair entry")
+    if fp.get("order_hardening_decision") != ORDER_HARDENING_DECISION:
+        bad.append("fixed-point rehearsal does not name the order-hardening entry")
     rows = {r.get("id"): r for r in fp.get("rows", [])}
     if rows.get("closure_volatile_bytes_regenerated", {}).get("holds") is not True:
         bad.append("volatile closure mutation is not a byte fixed point")
     if rows.get("stable_input_negative_control", {}).get("holds") is not True:
         bad.append("stable-input negative control does not move the dossier")
+    for row_id, message in (
+        ("future_follower_forged_pin_refused", "a forged future-follower byte pin is not refused"),
+        ("volatile_command_transcription_refused", "volatile command transcription is not refused"),
+        ("volatile_hash_transcription_refused", "volatile hash transcription is not refused"),
+        ("semantic_state_mutation_moves_or_fails", "semantic state mutation neither moves nor fails the dossier"),
+    ):
+        if rows.get(row_id, {}).get("holds") is not True:
+            bad.append(message)
     if fp.get("baseline_scratch_validation_errors"):
         bad.append("the scratch baseline does not validate")
     if fp.get("scratch", {}).get("committed_tree_mutated") is not False:
@@ -1416,7 +1682,7 @@ def validate_fixedpoint(fp: dict[str, Any]) -> list[str]:
 
 def render_fixedpoint(fp: dict[str, Any]) -> str:
     lines = [
-        "# Owner dossier fixed-point rehearsal (D244, post hoc)",
+        "# Owner dossier fixed-point rehearsal (D244/D258, post hoc)",
         "",
         f"Generated by `{SCRIPT}`. The rehearsal copies only the dossier's dependency files into a temporary scratch tree, mutates volatile closure/release bytes there, and rebuilds. The committed tree is not mutated. No owner decision is written or made.",
         "",
@@ -1436,6 +1702,94 @@ def render_fixedpoint(fp: dict[str, Any]) -> str:
     ]
     lines += [f"- {x}" for x in fp["limits"]]
     return "\n".join(lines) + "\n"
+
+
+# Keys whose scalar values are volatile provenance rather than semantic evidence.
+# The scanner below is deliberately value-based: it does not forbid the stable
+# artifact pins carried in `exact_artifacts` or `inputs_sha256`, but it refuses
+# those same closure/regeneration values when they reappear in owner-item state,
+# commands, consequences or rollback prose.
+VOLATILE_TRANSCRIPTION_KEYS = {
+    "sha256", "hash", "bytes", "commit", "commit_time", "tree", "observed_at",
+    "source_commit", "manifest_sha256", "sha256sums_sha256", "tarball_sha256",
+    "tarball_bytes", "committed_pdf_sha256", "head_at_info", "head_at_refs",
+}
+
+
+def _collect_volatile_transcription_values(value: Any, out: set[tuple[str, Any]]) -> None:
+    if isinstance(value, dict):
+        for key, child in value.items():
+            keyed = key in VOLATILE_TRANSCRIPTION_KEYS or key.endswith("_sha256")
+            if key == "command" and isinstance(child, str) and len(child) >= 12:
+                out.add(("command", child))
+            elif keyed and isinstance(child, str) and len(child) >= 12:
+                out.add(("string", child))
+            elif keyed and isinstance(child, (int, float)) and not isinstance(child, bool) and child > 999:
+                out.add(("number", child))
+            _collect_volatile_transcription_values(child, out)
+    elif isinstance(value, list):
+        for child in value:
+            _collect_volatile_transcription_values(child, out)
+
+
+def volatile_transcription_values() -> dict[str, list[tuple[str, Any]]]:
+    """High-entropy byte/provenance/command values carried by volatile JSON inputs."""
+    out: dict[str, list[tuple[str, Any]]] = {}
+    for rel in VOLATILE_DEPENDENCIES:
+        if not rel.endswith(".json") or not (ROOT / rel).is_file():
+            continue
+        try:
+            data = load_json(rel)
+        except json.JSONDecodeError:
+            continue
+        values: set[tuple[str, Any]] = set()
+        _collect_volatile_transcription_values(data, values)
+        if values:
+            out[rel] = sorted(values, key=lambda row: (row[0], str(row[1])))
+    return out
+
+
+def _semantic_scalar_values(value: Any, strings: set[str], numbers: set[int | float]) -> None:
+    if isinstance(value, dict):
+        for child in value.values():
+            _semantic_scalar_values(child, strings, numbers)
+    elif isinstance(value, list):
+        for child in value:
+            _semantic_scalar_values(child, strings, numbers)
+    elif isinstance(value, str):
+        strings.add(value)
+    elif isinstance(value, (int, float)) and not isinstance(value, bool):
+        numbers.add(value)
+
+
+def volatile_transcription_leaks(rep: dict[str, Any]) -> list[str]:
+    """Find volatile provenance copied into semantic dossier fields.
+
+    Exact artifact rows are excluded because stable rows are supposed to carry
+    byte pins there. Everything else in an owner item is semantic evidence and
+    must not become a hidden transcription channel for closure-phase hashes,
+    sizes, commit ids, observation times or regenerated command strings.
+    """
+    items = copy.deepcopy(rep.get("owner_items", {}))
+    for item in items.values():
+        if isinstance(item, dict):
+            item.pop("exact_artifacts", None)
+    strings: set[str] = set()
+    numbers: set[int | float] = set()
+    _semantic_scalar_values(items, strings, numbers)
+    leaks = []
+    for rel, values in volatile_transcription_values().items():
+        kinds = set()
+        for kind, value in values:
+            if kind == "command" and value in strings:
+                kinds.add("command")
+            elif kind == "string" and (value in strings or (len(value) >= 32 and any(value in s for s in strings))):
+                kinds.add("hash/commit/observation")
+            elif kind == "number" and value in numbers:
+                kinds.add("byte/count provenance")
+        if kinds:
+            leaks.append(f"volatile transcription from {rel} appears in semantic dossier fields: {sorted(kinds)}")
+    return leaks
 
 
 def validate_report(rep: dict[str, Any], *, committed: bool = False) -> list[str]:
@@ -1468,16 +1822,29 @@ def validate_report(rep: dict[str, Any], *, committed: bool = False) -> list[str
             expected = row.get("expected", "present")
             if expected == "present" and not p.is_file():
                 bad.append(f"{item_id}: artifact {row['path']} is absent")
-            if expected.startswith("absent") and p.exists():
-                bad.append(f"{item_id}: artifact/decision file {row['path']} exists")
+            if expected.startswith("absent"):
+                if p.exists():
+                    bad.append(f"{item_id}: artifact/decision file {row['path']} exists")
+                if row.get("pinning") != "not_applicable_absent_until_the_owner_decides" or "sha256" in row or "bytes" in row:
+                    bad.append(f"{item_id}: absent artifact/decision file {row['path']} is treated as pinnable")
+                continue
             phase = volatile_artifact_phase(row["path"])
             if phase is not None:
                 if row.get("pinning") != "not_byte_pinned" or row.get("dependency_phase") != phase:
                     bad.append(f"{item_id}: volatile artifact {row['path']} is not marked as an unpinned {phase} dependency")
                 if "sha256" in row or "bytes" in row:
                     bad.append(f"{item_id}: volatile artifact {row['path']} carries a byte pin")
-            elif p.is_file() and not row.get("self_generated") and row.get("sha256") != sha_path(p):
-                bad.append(f"{item_id}: artifact {row['path']} sha256 is not current")
+            elif not row.get("self_generated"):
+                if row["path"] not in PINNED_STABLE_ARTIFACTS:
+                    bad.append(
+                        f"{item_id}: artifact {row['path']} is not classified as a stable pin or volatile follower"
+                    )
+                if row.get("pinning") != "byte_pinned_stable_input_or_upstream_artifact":
+                    bad.append(f"{item_id}: stable artifact {row['path']} is not marked as an explicit byte pin")
+                if "sha256" not in row or "bytes" not in row:
+                    bad.append(f"{item_id}: stable artifact {row['path']} is missing its explicit byte pin")
+                elif p.is_file() and row.get("sha256") != sha_path(p):
+                    bad.append(f"{item_id}: artifact {row['path']} sha256 is not current")
             if "packet_manifest_sha256" in row and row.get("sha256") != row["packet_manifest_sha256"]:
                 bad.append(f"{item_id}: artifact {row['path']} does not match its packet manifest pin")
             if "owner_package_pin_sha256" in row and row.get("sha256") != row["owner_package_pin_sha256"]:
@@ -1493,12 +1860,17 @@ def validate_report(rep: dict[str, Any], *, committed: bool = False) -> list[str
             bad.append(f"input {rel} is absent")
         elif digest != sha_path(p):
             bad.append(f"input {rel} is stale or mis-hashed")
-    pinned_volatile = sorted(set(rep.get("inputs_sha256", {})) & set(VOLATILE_DEPENDENCIES))
+    pinned_volatile = sorted(rel for rel in rep.get("inputs_sha256", {}) if volatile_artifact_phase(rel) is not None)
     if pinned_volatile:
         bad.append(f"volatile closure/release dependencies are byte-pinned as inputs: {pinned_volatile}")
+    bad.extend(volatile_transcription_leaks(rep))
     dep = rep.get("dependency_repair", {})
     if dep.get("decision") != DEPENDENCY_REPAIR_DECISION or dep.get("volatile_dependencies") != VOLATILE_DEPENDENCIES:
         bad.append("dependency repair policy is absent or not the declared volatile-input policy")
+    if dep.get("order_hardening_decision") != ORDER_HARDENING_DECISION:
+        bad.append("dependency repair policy does not name the order-hardening entry")
+    if dep.get("future_follower_default") != "unclassified artifacts are not byte-pinned and validation refuses them until classified":
+        bad.append("dependency repair policy does not state the unclassified-follower refusal")
     try:
         plan = load_json(HF_PLAN)
         hf_text = json.dumps(items.get("huggingface_upload", {}), sort_keys=True, ensure_ascii=False)

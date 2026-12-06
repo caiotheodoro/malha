@@ -1160,10 +1160,10 @@ fp-adjudication-owner-cascade-agenda:  ## D240: print the exact operator agenda:
 fp-adjudication-owner-cascade-drills:  ## D240: rerun the artifact-appearance and rollback cascade drills on temporary placeholder files; writes nothing in the repository
 	uv run python scripts/fp_adjudication_owner_cascade.py drills
 
-owner-decision-dossier:  ## D241/D244: write the consolidated owner-decision execution dossier across prereg-v3, Hugging Face, arXiv, human FP adjudication, revenue field, seed-521 and the guarded close, plus the scratch fixed-point rehearsal of its dependency design; makes no decision
+owner-decision-dossier:  ## D241/D244/D258: write the consolidated owner-decision execution dossier across prereg-v3, Hugging Face, arXiv, human FP adjudication, revenue field, seed-521 and the guarded close, plus the scratch fixed-point and adversarial dependency rehearsal; makes no decision
 	uv run python scripts/owner_decision_execution_dossier.py
 
-owner-decision-dossier-check:  ## D241/D244: regenerate in memory and byte-check the dossier, rendering and fixed-point rehearsal; verify stable-input pins, unpinned closure-phase dependencies, consequences, rollback, commands, open states and no owner decision
+owner-decision-dossier-check:  ## D241/D244/D258: regenerate in memory and byte-check the dossier, rendering and fixed-point rehearsal; verify explicit stable-input pins, unpinned closure-phase and future-follower dependencies, adversarial transcription refusals, consequences, rollback, commands, open states and no owner decision
 	uv run python scripts/owner_decision_execution_dossier.py --check
 
 fp-status:   ## D082: progress of the hand audit per filed sheet (counts only, no code)

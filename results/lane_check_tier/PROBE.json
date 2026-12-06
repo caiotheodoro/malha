@@ -1,5 +1,5 @@
 {
-  "commit": "053847edd3635769b7013cfd809246a384a60b06",
+  "commit": "911a404e1a251889a5eb555436d31235933eef99",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -7,16 +7,12 @@
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
   "paths_changed_outside_this_lane_s_files": [
-    "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
-    "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
-    "results/revenue_field_cascade/cascade.json",
-    "results/revenue_field_deepening/deepening.json",
-    "results/revenue_field_execution/execution.json",
-    "results/revenue_field_rehearsal/rehearsal.json"
+    "paper/tables/provenance_macros.tex",
+    "results/provenance/tag_statement.json"
   ],
   "rows_probed_at": {
     "closure-endgame-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
-    "owner-decision-dossier-check": "053847edd3635769b7013cfd809246a384a60b06",
+    "owner-decision-dossier-check": "911a404e1a251889a5eb555436d31235933eef99",
     "repro-pool-container-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "repro-pool-container-controls": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "repro-pool-container-readiness-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
@@ -1492,7 +1488,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/owner_decision_execution_dossier.py": "1ad36ce1c515c5070f9aa6648f39e0c7ee034cad"
+        "scripts/owner_decision_execution_dossier.py": "f5192b005d68fe818b5d51a5788bff88e64c2ceb"
       },
       "target": "owner-decision-dossier-check"
     },

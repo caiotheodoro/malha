@@ -24,7 +24,7 @@
    "output_bytes_committed": false,
    "round": 1,
    "stage": "deepening",
-   "stderr_line_count": 0,
+   "stderr_line_count": 2,
    "stdout_line_count": 1,
    "target": "revenue-field-deepening"
   },
@@ -37,7 +37,7 @@
    "output_bytes_committed": false,
    "round": 1,
    "stage": "execution",
-   "stderr_line_count": 2,
+   "stderr_line_count": 0,
    "stdout_line_count": 1,
    "target": "revenue-field-execution"
   },
@@ -83,9 +83,7 @@
     "seed521_execution_readiness"
    ],
    "directly_stale_stages": [
-    "rehearsal",
-    "deepening",
-    "execution"
+    "rehearsal"
    ],
    "rebuild_order": [
     "rehearsal",
@@ -95,7 +93,10 @@
    "rebuild_order_valid": true,
    "round": 1,
    "scratch_ordering_rehearsal_passed": true,
-   "stale_by_inheritance_only": []
+   "stale_by_inheritance_only": [
+    "deepening",
+    "execution"
+   ]
   },
   {
    "control_problem_count": 0,

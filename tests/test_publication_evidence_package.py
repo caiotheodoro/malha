@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import publication_evidence_package as pep
+import release_ordering as ro
 
 REPORT = json.loads((ROOT / pep.REPORT_REL).read_text())
 DOC = (ROOT / pep.DOC_REL).read_text()
@@ -26,6 +27,7 @@ def test_committed_package_validates_and_is_generated_consistently():
     assert DOC == pep.render(REPORT)
     assert REPORT["generated_artifact"] is True
     assert REPORT["schema"] == pep.SCHEMA
+    assert REPORT["finalized_by_decision"] == "D281"
 
 
 def test_scope_is_github_and_huggingface_only_and_no_owner_action_is_claimed():
@@ -172,6 +174,121 @@ def test_validate_refuses_checksum_or_provenance_substitution():
         "source_commit_is_the_release_input_not_necessarily_the_package_commit"
     ] = False
     assert any("ancestor-source-commit qualification" in e for e in pep.validate_report(bad))
+
+
+def test_not_started_is_the_final_pre_owner_state_not_a_failed_upload():
+    fin = REPORT["upload_plan_finalization"]
+    assert fin["state_label"] == "dry_run_not_started_owner_action_required"
+    assert fin["state_is_finalized_as_evidence"] is True
+    assert fin["not_started_is_not_a_failed_upload"] is True
+    assert fin["credentials_absent_is_a_stop_condition_not_a_defect"] is True
+    assert "machine-local" in fin["credential_absence_scope"]
+    hf = fin["huggingface"]
+    assert hf["mode"] == HF_PLAN["mode"] == "dry-run"
+    assert hf["remote_state"] == HF_PLAN["remote_state"] == "not_started"
+    assert hf["uploaded"] is HF_PLAN["uploaded"] is False
+    assert hf["credentials_present_when_planned"] is False
+    assert hf["credential_sources_when_planned"] == []
+    assert hf["blocker_count"] == len(HF_PLAN["blockers"]) == 0
+    assert any("owner chooses" in x for x in hf["execution_requires"])
+    gh = fin["github"]
+    assert gh["state"] == "template_not_started_owner_tag_and_decision_required"
+    assert gh["release_created"] is gh["asset_uploaded"] is gh["tag_chosen"] is False
+    assert any("owner chooses the release tag" in x for x in gh["execution_requires"])
+    assert any("owner has decided" in x for x in fin["finalized_does_not_mean"])
+
+
+def test_proof_matrix_binds_support_and_non_support_for_each_evidence_kind():
+    rows = {row["id"]: row for row in REPORT["proof_matrix"]}
+    assert set(rows) == {
+        "hf_index_checksum_binding",
+        "hf_offline_package_proof",
+        "hf_cli_loopback_syntax",
+        "hf_remote_observation",
+        "github_asset_checksum_binding",
+        "github_cli_loopback_probe",
+        "d107_release_order_position",
+    }
+    assert all(row["supports"] and row["does_not_support"] for row in rows.values())
+    assert "hub acceptance" in rows["hf_cli_loopback_syntax"]["does_not_support"]
+    assert "token scope" in rows["github_cli_loopback_probe"]["does_not_support"]
+    assert "a closed head" in rows["d107_release_order_position"]["does_not_support"]
+    assert "live remote state" in rows["hf_offline_package_proof"]["does_not_support"]
+
+
+def test_release_order_integration_is_downstream_and_the_dag_keeps_targets_independent():
+    roi = REPORT["release_order_integration"]
+    assert roi["authority"]["verdict_command"] == "make release-order"
+    assert roi["authority"]["closure_check_command"] == "make release-closure-check"
+    assert roi["authority"]["verdict_is_not_copied_into_this_package"] is True
+    pos = roi["package_position"]
+    assert pos["paths"] == {
+        pep.REPORT_REL: "downstream_evidence",
+        pep.DOC_REL: "downstream_evidence",
+    }
+    assert all(ro.layer_of(path) == "downstream_evidence" for path in pos["paths"])
+    assert pos["in_proof_downstream"] is True
+    assert pos["is_not_a_closure_layer"] is True
+    assert [x["layer"] for x in roi["d107_layer_order"]] == list(ro.LAYER_NAMES)
+
+    dag = roi["execution_dag"]
+    assert dag["partial_order_not_a_target_choice"] is True
+    assert dag["independent_target_branches_after_common_gates"] is True
+    assert dag["no_github_huggingface_order_edge"] is True
+    nodes = {node["id"]: node for node in dag["nodes"]}
+    assert nodes["owner_authorization"]["satisfied"] is False
+    assert nodes["owner_authorization"]["not_a_decision_record"] is True
+    for branch in ("github_materialize_verify", "hf_upload_gate"):
+        assert nodes[branch]["depends_on"] == [
+            "owner_authorization",
+            "release_order_closed",
+            "package_freshness",
+        ]
+    assert nodes["github_execute"]["depends_on"] == ["github_materialize_verify"]
+    assert nodes["hf_execute"]["depends_on"] == ["hf_upload_gate"]
+    assert nodes["github_execute"]["writes_remote"] is True
+    assert nodes["hf_execute"]["writes_remote"] is True
+    assert nodes["github_execute"]["not_executed_here"] is True
+    assert nodes["hf_execute"]["not_executed_here"] is True
+    assert not (
+        {"github_execute", "hf_execute"}
+        & (pep.reachable(pep.dag_edges(dag["nodes"]), "github_execute"))
+        & (pep.reachable(pep.dag_edges(dag["nodes"]), "hf_execute"))
+    )
+    materialize = nodes["github_materialize_verify"]["commands"]
+    assert "--ref " + GH_RELEASE["source"]["commit"] in materialize[0]
+    assert materialize[1].endswith("--index release/v22-exploratory")
+
+
+def test_validate_refuses_finalization_or_release_order_weakening():
+    bad = copy.deepcopy(REPORT)
+    bad["upload_plan_finalization"]["huggingface"]["remote_state"] = "complete"
+    assert any("remote_state" in e for e in pep.validate_report(bad))
+
+    bad = copy.deepcopy(REPORT)
+    bad["release_order_integration"]["authority"]["verdict_is_not_copied_into_this_package"] = False
+    assert any("moving release-order verdict" in e for e in pep.validate_report(bad))
+
+    bad = copy.deepcopy(REPORT)
+    nodes = bad["release_order_integration"]["execution_dag"]["nodes"]
+    gh = next(node for node in nodes if node["id"] == "github_execute")
+    gh["depends_on"].append("hf_execute")
+    bad["release_order_integration"]["execution_dag"]["edges"].append(["hf_execute", "github_execute"])
+    assert any("orders one target" in e for e in pep.validate_report(bad))
+
+    bad = copy.deepcopy(REPORT)
+    owner = next(
+        node
+        for node in bad["release_order_integration"]["execution_dag"]["nodes"]
+        if node["id"] == "owner_authorization"
+    )
+    owner["satisfied"] = True
+    assert any("owner authorization DAG node" in e for e in pep.validate_report(bad))
+
+    bad = copy.deepcopy(REPORT)
+    row = next(row for row in bad["proof_matrix"] if row["id"] == "github_cli_loopback_probe")
+    row["does_not_support"] = []
+    assert any("support boundary" in e for e in pep.validate_report(bad))
 
 
 def test_makefile_targets_do_not_publish_and_rendering_keeps_limits_visible():

@@ -1,0 +1,274 @@
+{
+ "components": {
+  "audit_forms": {
+   "adjudication_sheet_columns": [
+    "adj_order",
+    "fp_id",
+    "audit_order",
+    "world_id",
+    "noise",
+    "claimed_class",
+    "citations",
+    "code_x",
+    "notes_x",
+    "code_y",
+    "notes_y",
+    "resolved_verdict",
+    "resolution_notes"
+   ],
+   "artifacts": [
+    {
+     "path": "results/v22/fp_audit/execution/OWNER_DECISION.template.json",
+     "present": true,
+     "sha256": "d155d18c649528d6b92f54f96e6acfdf8d4b040c7a70193ad7f7433832143012",
+     "what": "blank owner-decision form"
+    },
+    {
+     "path": "results/v22/fp_audit/protocol/HANDOUT_first.md",
+     "present": true,
+     "sha256": "4ccb958ff6ca8f4c9287b0429e4f76e24c7df3f61bad81b16ad9d65533c4567b",
+     "what": "first-rater instructions"
+    },
+    {
+     "path": "results/v22/fp_audit/protocol/HANDOUT_second.md",
+     "present": true,
+     "sha256": "864f9df4296c25ab3960af2c96bef594ecb1b7a5b031ed2b1d83a54abb9bcd51",
+     "what": "second-rater instructions"
+    },
+    {
+     "path": "results/v22/fp_audit/protocol/HANDOUT_adjudicator.md",
+     "present": true,
+     "sha256": "b851e82db39d67e078a8953bdfd7ab7562b7cd9409c952ce0d90a5801160f6ce",
+     "what": "adjudicator instructions"
+    },
+    {
+     "path": "results/v22/fp_audit/instrument/checklists.jsonl",
+     "present": true,
+     "sha256": "6c97bd45432c8d0ba4d62ab68a0672a7d8b2f15e7dd261ca3be9e1a81c408067",
+     "what": "per-item audit checklists"
+    }
+   ],
+   "controls": [
+    {
+     "id": "F-RATER-SCHEMA",
+     "ok": true,
+     "what": "both rater response sheets use the intake schema exactly"
+    },
+    {
+     "id": "F-RATER-BLANK",
+     "ok": true,
+     "what": "the committed primary response sheet starts with blank response cells"
+    },
+    {
+     "id": "F-ATTESTATION",
+     "ok": true,
+     "what": "the attestation schema names personhood, key/truth exposure, model assistance and blind-view exposure"
+    },
+    {
+     "id": "F-MODEL-GUARD",
+     "ok": true,
+     "what": "the intake guard refuses model/program-shaped rater ids and admits an ordinary pseudonym fixture"
+    },
+    {
+     "id": "F-ADJ-SCHEMA",
+     "ok": true,
+     "what": "the adjudication sheet schema carries blind sides x/y and terminal response fields"
+    },
+    {
+     "id": "F-OWNER-TEMPLATE",
+     "ok": true,
+     "what": "the owner-decision template is undecided and bound to the current protocol hash"
+    }
+   ]
+  },
+  "blinded_packets": {
+   "artifacts": [
+    {
+     "path": "results/v22/fp_audit/blind_view/BLIND_VIEW_MANIFEST.json",
+     "present": true,
+     "sha256": "cee7e6e3a68514d67a5131577a891cde6518943a9c5e6b986999efc5205a45c3",
+     "what": "blind display-view manifest"
+    },
+    {
+     "path": "results/v22/fp_audit/protocol/PROTOCOL_MANIFEST.json",
+     "present": true,
+     "sha256": "26fb815025b66e560eaff30bc4add4877edd3a101edeef2d76b77fb80f48e791",
+     "what": "pinned role-packet digests"
+    },
+    {
+     "path": "results/v22/fp_audit/protocol/HANDOUT_adjudicator.md",
+     "present": true,
+     "sha256": "b851e82db39d67e078a8953bdfd7ab7562b7cd9409c952ce0d90a5801160f6ce",
+     "what": "adjudicator handout"
+    }
+   ],
+   "controls": [
+    {
+     "id": "B-MANIFEST",
+     "ok": true,
+     "what": "the committed blind-view manifest is current and clean"
+    },
+    {
+     "id": "B-COLUMNS-sheet_primary.csv",
+     "ok": true,
+     "what": "sheet_primary.csv is a display sheet with only the issued claim columns"
+    },
+    {
+     "id": "B-WRAPPER-sheet_primary.csv",
+     "ok": true,
+     "what": "sheet_primary.csv carries no pipeline wrapper word in any claim detail"
+    },
+    {
+     "id": "B-COLUMNS-sheet_reliability.csv",
+     "ok": true,
+     "what": "sheet_reliability.csv is a display sheet with only the issued claim columns"
+    },
+    {
+     "id": "B-WRAPPER-sheet_reliability.csv",
+     "ok": true,
+     "what": "sheet_reliability.csv carries no pipeline wrapper word in any claim detail"
+    },
+    {
+     "id": "B-COLUMNS-sheet_rehearsal.csv",
+     "ok": true,
+     "what": "sheet_rehearsal.csv is a display sheet with only the issued claim columns"
+    },
+    {
+     "id": "B-WRAPPER-sheet_rehearsal.csv",
+     "ok": true,
+     "what": "sheet_rehearsal.csv carries no pipeline wrapper word in any claim detail"
+    },
+    {
+     "id": "B-ROLE-DIGESTS",
+     "ok": true,
+     "what": "the protocol manifest pins one expected packet digest for each rater role"
+    },
+    {
+     "id": "B-ROLE-VERIFY",
+     "ok": true,
+     "what": "the protocol has executable packet writer and verifier entry points"
+    }
+   ],
+   "packet_roles": [
+    "first",
+    "second"
+   ]
+  },
+  "decision_consequence_map": {
+   "artifact": "results/v22_fp_adjudication_execution_packet/DECISION_CONSEQUENCES.json",
+   "control": "generated separately and byte-checked"
+  },
+  "sampling": {
+   "controls": [
+    {
+     "id": "S-sheets/key.csv",
+     "ok": true,
+     "what": "sheets/key.csv is byte-for-byte the deterministic recompute from fp_population.jsonl"
+    },
+    {
+     "id": "S-sheets/sheet_primary.csv",
+     "ok": true,
+     "what": "sheets/sheet_primary.csv is byte-for-byte the deterministic recompute from fp_population.jsonl"
+    },
+    {
+     "id": "S-sheets/sheet_reliability.csv",
+     "ok": true,
+     "what": "sheets/sheet_reliability.csv is byte-for-byte the deterministic recompute from fp_population.jsonl"
+    },
+    {
+     "id": "S-PIN-POP",
+     "ok": true,
+     "what": "the issued pin's population hash is the committed population hash"
+    },
+    {
+     "id": "S-PIN-KEY",
+     "ok": true,
+     "what": "the issued pin's sampling-key hash is the committed key hash"
+    },
+    {
+     "id": "S-FLAGS",
+     "ok": true,
+     "what": "the population's sampled flags count the recomputed sample exactly"
+    },
+    {
+     "id": "S-SUBSET",
+     "ok": true,
+     "what": "every reliability item is a primary-sheet item"
+    },
+    {
+     "id": "S-ORDER",
+     "ok": true,
+     "what": "the primary sheet order is the seeded audit order"
+    }
+   ],
+   "counts": {
+    "key_sha256": "0f4a1b403c3cbff00d8b40d5de5444ca70dad70f58e7142e81d72d564e52c742",
+    "n_population": 483,
+    "n_primary_rows": 218,
+    "n_reliability_rows": 85,
+    "n_sampled": 218,
+    "n_strata": 22,
+    "population_sha256": "617a84f4139dee63330757b49721b607d3008a01b88ec4234e9984bad92b32e8"
+   }
+  }
+ },
+ "decision": "D270",
+ "evidential_status": "readiness and conformance evidence; no verdict, no label, no scientific re-estimate",
+ "generated_by": "scripts/fp_adjudication_execution_packet.py",
+ "human_boundary": {
+  "audit": {
+   "fixture_or_dry_run_files_present": [],
+   "hand_audit_status": "not_done",
+   "model_shaped_rater_files_present": [],
+   "n_verdicts_recorded": 0,
+   "origin_guess_files_present": [],
+   "owner_decision_present": false,
+   "reading": "no human label exists in the repository; this is a boundary audit, not evidence about what any person will find",
+   "reconciliation_or_adjudication_files_present": [],
+   "verdict_files_present": []
+  },
+  "controls": [
+   {
+    "id": "X-NO-FIXTURE-FILES",
+    "ok": true,
+    "what": "no dry-run or fixture id is present as a real review file"
+   },
+   {
+    "id": "X-NO-MODEL-SHAPED-RATER",
+    "ok": true,
+    "what": "no filed verdict CSV has a model/program-shaped rater id"
+   },
+   {
+    "id": "X-EMPTY-STATE-HONEST",
+    "ok": true,
+    "what": "while no rater verdict file exists, the committed hand-audit status says not_done with zero verdicts"
+   }
+  ]
+ },
+ "kind": "fp_adjudication_execution_infrastructure",
+ "ok": true,
+ "packet_builder": {
+  "command": "uv run python scripts/fp_adjudication_execution_packet.py packet --sheet <issued-adjudication.csv> --source-packet <verified-first-packet> --out <new-dir>",
+  "never_reads": [
+   "the adjudication key",
+   "the sampling key for packet content",
+   "truth files",
+   "a verdict as truth",
+   "model output as human truth"
+  ],
+  "requires": [
+   "a blank issued adjudication sheet",
+   "a verified first-rater packet"
+  ],
+  "writes": [
+   "index.html",
+   "item pages in adjudication order",
+   "only scans named by those items",
+   "the blank response form",
+   "an adjudicator README",
+   "PACKET_MANIFEST.json"
+  ]
+ },
+ "schema": "malha-v22-fp-adjudication-execution-packet-1",
+ "status": "post_hoc"
+}

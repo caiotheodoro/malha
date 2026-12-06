@@ -61,6 +61,8 @@
         fp-adjudication-execution-owner-preconditions fp-adjudication-execution-operator-next fp-adjudication-execution-validate-csv fp-adjudication-execution-drills \
         fp-adjudication-owner-cascade fp-adjudication-owner-cascade-check fp-adjudication-owner-cascade-verify fp-adjudication-owner-cascade-refresh \
         fp-adjudication-owner-cascade-agenda fp-adjudication-owner-cascade-drills \
+        fp-adjudication-execution-packet fp-adjudication-execution-packet-check fp-adjudication-execution-packet-verify \
+        fp-adjudication-packet fp-adjudication-packet-verify \
         seed521-design seed521-design-check \
         coverage-design coverage-design-check \
         seed521-overlay seed521-overlay-check seed521-overlay-world \
@@ -1219,6 +1221,21 @@ fp-adjudication-owner-cascade-agenda:  ## D240: print the exact operator agenda:
 
 fp-adjudication-owner-cascade-drills:  ## D240: rerun the artifact-appearance and rollback cascade drills on temporary placeholder files; writes nothing in the repository
 	uv run python scripts/fp_adjudication_owner_cascade.py drills
+
+fp-adjudication-execution-packet:  ## D270: write the execution-infrastructure controls and adjudication consequence map
+	uv run python scripts/fp_adjudication_execution_packet.py
+
+fp-adjudication-execution-packet-check:  ## D270: the same controls; fails unless the committed files are what the script writes
+	uv run python scripts/fp_adjudication_execution_packet.py --check
+
+fp-adjudication-execution-packet-verify:  ## D270: read-only, seconds: committed execution infrastructure artifacts current and controls hold
+	uv run python scripts/fp_adjudication_execution_packet.py verify
+
+fp-adjudication-packet:  ## D270: SHEET=<issued csv> SOURCE_PACKET=<verified first packet> OUT=<new dir>: write a blind adjudicator packet
+	uv run python scripts/fp_adjudication_execution_packet.py packet --sheet "$(SHEET)" --source-packet "$(SOURCE_PACKET)" --out "$(OUT)"
+
+fp-adjudication-packet-verify:  ## D270: PACKET=<dir>: verify a local blind adjudicator packet; writes nothing
+	uv run python scripts/fp_adjudication_execution_packet.py packet-verify --packet "$(PACKET)"
 
 owner-decision-dossier:  ## D241/D244/D262/D270: write the consolidated owner-decision execution dossier across prereg-v3, Hugging Face, arXiv, human FP adjudication, revenue field, seed-521 and the guarded close, plus the scratch fixed-point rehearsal and operator external-evidence packet; makes no decision
 	uv run python scripts/owner_decision_execution_dossier.py

@@ -585,7 +585,7 @@ arxiv-package:  ## build the arXiv source package twice, compile it standalone, 
 arxiv-check:  ## same verification, then fail unless the package equals the committed manifest
 	uv run python scripts/verify_arxiv_package.py --check
 
-paper-pdf:  ## D258: build the paper in scratch and atomically replace the two committed PDFs; writes no report
+paper-pdf:  ## build the paper in scratch and atomically replace the two committed PDFs; writes no report
 	uv run python scripts/paper_preflight.py --write-pdf
 
 paper-preflight:  ## D085: build the paper, check metadata, macros, navigation, package and layout; write paper/arxiv/PREFLIGHT.json

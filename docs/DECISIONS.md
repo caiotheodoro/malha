@@ -19422,3 +19422,29 @@ Reversal clause: revert this entry, `scripts/arxiv_manifest_fixedpoint.py`,
 bytes produced by this lane. Reversal restores the wave-18 stale-manifest
 state and removes the mutation controls; it does not alter a frozen file,
 sealed input, scientific result, owner decision, upload, tag or submission.
+
+## D259 (wave-19 lane `arxiv-manifest-provenance-fixedpoint`) — POST HOC: frozen-base bookkeeping advances to the wave-18 integrated head for lanes descending from it; the append neither closes nor validates wave 18 (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, no owner decision file is written, and nothing was tagged, uploaded,
+submitted or opened as a pull request.
+
+- **Frozen-base bookkeeping.** `results/provenance/frozen_bases.json` appends
+  the wave-18 integrated head `911a404e1a251889a5eb555436d31235933eef99` as the
+  previous integrated head for lanes descending from it, under the same
+  append-only bookkeeping rule used in earlier waves. Without the append the
+  frozen gate names the wave-18 head stale at every descendant of it. The
+  append is provenance bookkeeping only: it neither closes nor validates wave
+  18, does not count its red hosted run as green, edits no frozen file or
+  sealed input, and is checked by the frozen gate's append-only comparisons.
+  The verified empty frozen diff of the wave-18 range is what makes the append
+  sound; the gate re-checks that comparison against every listed base on every
+  run.
+
+Reversal clause: remove the appended wave-18 entry from
+`results/provenance/frozen_bases.json` and this entry. That reversal restores
+the stale-record refusal of the frozen gate at every wave-19 descendant; it
+does not close or open any wave, edit a frozen path, alter red evidence, or
+change the arXiv fixed-point mechanism of D258.

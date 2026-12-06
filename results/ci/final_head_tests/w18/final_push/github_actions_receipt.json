@@ -1,0 +1,282 @@
+{
+ "what": "every validation step run separately at one commit; see scripts/ci_validate.py",
+ "decision": "D080",
+ "tier": "extended",
+ "commit": "911a404e1a251889a5eb555436d31235933eef99",
+ "content_tree_sha256": "e503fe399aa3717d8b0e03e23c7d0734da59e29693f17903a71f1cc65494b8e9",
+ "content_tree_excludes": "results/ci/",
+ "tree_clean_before": true,
+ "tree_clean_after": true,
+ "changed_by_validation": [],
+ "runner": "github-actions",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "cpu_count": 4,
+ "tmpdir": "inherited",
+ "omp_thread_limit": null,
+ "tools": {
+  "uv": "uv 0.13.13 (x86_64-unknown-linux-gnu)",
+  "python": "Python 3.12.3",
+  "tesseract": "tesseract 5.5.5",
+  "pdflatex": null,
+  "tectonic": null
+ },
+ "frozen_base": {
+  "ref": "hillclimb/w17-integrated-malha",
+  "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+  "role": "previous_integrated_head",
+  "source": "results/provenance/frozen_bases.json",
+  "source_sha256": "64c849597a1f31eb18dc39668e0a71609f89e44671d74f3f04951422b4b31a6b",
+  "chain": [
+   {
+    "ref": "v22-exploratory-snapshot",
+    "wave": null,
+    "commit": "a2895a5a8d86ccd5c31f25150dc505c08bf1b916"
+   },
+   {
+    "ref": "hillclimb/w1-integrated-malha",
+    "wave": 1,
+    "commit": "3b2df2f7225ff9fdfdcab2ee9b226ca0f9f42f3d"
+   },
+   {
+    "ref": "hillclimb/w2-integrated-malha",
+    "wave": 2,
+    "commit": "228bb9ba1f6188eb448eed162196e152d4835141"
+   },
+   {
+    "ref": "hillclimb/w3-integrated-malha",
+    "wave": 3,
+    "commit": "556a5f2300a080e75dabcd0ddef6829dfb1ccc2b"
+   },
+   {
+    "ref": "hillclimb/w4-integrated-malha",
+    "wave": 4,
+    "commit": "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110"
+   },
+   {
+    "ref": "hillclimb/w5-integrated-malha",
+    "wave": 5,
+    "commit": "63b2218015b03542151aa6bbfb99f6e7f34398f3"
+   },
+   {
+    "ref": "hillclimb/w6-integrated-malha",
+    "wave": 6,
+    "commit": "771203d0e14e71ac3329ca29db19bd8dd5f75b2d"
+   },
+   {
+    "ref": "hillclimb/w7-integrated-malha",
+    "wave": 7,
+    "commit": "89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a"
+   },
+   {
+    "ref": "hillclimb/w8-integrated-malha",
+    "wave": 8,
+    "commit": "105bd1d23a34f2f1c70e3432e164fea6f81a737d"
+   },
+   {
+    "ref": "hillclimb/w9-integrated-malha",
+    "wave": 9,
+    "commit": "5cb5770d2aeb0003cd34e9c4257e9428d1a2300d"
+   },
+   {
+    "ref": "hillclimb/w10-integrated-malha",
+    "wave": 10,
+    "commit": "4a2db80b694dd805957937721182a8b0f09c7719"
+   },
+   {
+    "ref": "hillclimb/w11-integrated-malha",
+    "wave": 11,
+    "commit": "bdb6ac6ef2b273ad3c5ab32e63bef57b4aecd80c"
+   },
+   {
+    "ref": "hillclimb/w12-integrated-malha",
+    "wave": 12,
+    "commit": "62cec51bc672fddd502334ccdcef64a147e90898"
+   },
+   {
+    "ref": "hillclimb/w13-integrated-malha",
+    "wave": 13,
+    "commit": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8"
+   },
+   {
+    "ref": "hillclimb/w14-integrated-malha",
+    "wave": 14,
+    "commit": "fb33f4917dcae57e57dde80903ae62dcb063365a"
+   },
+   {
+    "ref": "hillclimb/w15-integrated-malha",
+    "wave": 15,
+    "commit": "00df87dc626cf1664900e883d12614b96ff67a0e"
+   },
+   {
+    "ref": "hillclimb/w16-integrated-malha",
+    "wave": 16,
+    "commit": "b881778410975b6e172cf2c6d17b8ab668ac1cb4"
+   },
+   {
+    "ref": "hillclimb/w17-integrated-malha",
+    "wave": 17,
+    "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "step": "lint",
+   "command": "make lint",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "test",
+   "command": "uv run pytest --junitxml=results/generated/ci/logs/junit.xml",
+   "status": "failed",
+   "exit_code": 1,
+   "seconds": 1270,
+   "log_tail": [
+    "  ",
+    "  Left contains 3 more items, first extra item: 'decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md'",
+    "  ",
+    "  Full diff: (-: missing in left side, +: extra in left side)",
+    "  - []",
+    "  + [",
+    "  +     'decision range: the last decision printed in the paper is the last entry '",
+    "  +     'of docs/DECISIONS.md',",
+    "  +     'arXiv manifest matches the tracked sources (verify_arxiv_package.py '",
+    "  +     '--static)',",
+    "  +     'release indexes: files under paper/ that differ from the commit each '",
+    "  +     'index was built from (an index describes its own commit; a non-empty list '",
+    "  +     'means the paper bundle it hashes is not this paper)',",
+    "  + ]",
+    "5 failed, 2815 passed, 2 skipped in 1268.69s (0:21:08)"
+   ],
+   "tests": {
+    "collected": 2822,
+    "passed": 2815,
+    "failed": [
+     "tests.test_arxiv_package::test_committed_manifest_matches_the_paper_sources",
+     "tests.test_hf_offline_proof::test_check_refuses_a_forged_receipt_stale_builders_and_a_dropped_residual",
+     "tests.test_hf_offline_proof::test_committed_receipt_holds_and_its_rows_are_the_ones_this_checkout_gives",
+     "tests.test_paper_preflight::test_committed_report_carries_the_static_checks_as_they_come_out_now",
+     "tests.test_paper_preflight::test_static_preflight_has_no_failure"
+    ],
+    "errors": [],
+    "skipped": [
+     {
+      "test": "tests.test_h5_wording_qualification::test_negative_control_a_pdf_phrase_that_is_not_in_the_pdf_is_reported",
+      "reason": "pdftotext is not on this machine"
+     },
+     {
+      "test": "tests.test_h5_wording_qualification::test_the_committed_pdf_carries_the_qualification",
+      "reason": "pdftotext is not on this machine: the PDF is not read here; make arxiv-check compares the committed PDF with the source"
+     }
+    ],
+    "messages": {
+     "tests.test_arxiv_package::test_committed_manifest_matches_the_paper_sources": "AssertionError: assert 1 == 0\n +  where 1 = <function static_check at 0x7fc2a81aad40>()\n +    where <function static_check at 0x7fc2a81aad40> = <module 'verify_arxiv_package' from '<repo>/scripts/verify_arxiv_package.py'>.static_check\n +      where <module 'verify_arxiv_package' from '<repo>/scripts/verify_arxiv_package.py'> = _load()",
+     "tests.test_hf_offline_proof::test_committed_receipt_holds_and_its_rows_are_the_ones_this_checkout_gives": "assert ['builder scr...fline-proof`'] == []\n  \n  Left contains one more item: \"builder scripts changed since the measurement: ['scripts/release_ordering.py']; rerun `make hf-offline-proof`\"\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'builder scripts changed since the measurement: '\n  +     \"['scripts/release_ordering.py']; rerun `make hf-offline-proof`\",\n",
+     "tests.test_hf_offline_proof::test_check_refuses_a_forged_receipt_stale_builders_and_a_dropped_residual": "AssertionError: assert 'builder scri...ffline-proof`' == ''\n  \n  + builder scripts changed since the measurement: ['scripts/release_ordering.py']; rerun `make hf-offline-proof`",
+     "tests.test_paper_preflight::test_static_preflight_has_no_failure": "AssertionError: assert [{'group': 'p..._package.py'}] == []\n  \n  Left contains one more item: {'group': 'package', 'check': 'arXiv manifest matches the tracked sources (verify_arxiv_package.py --static)', 'status': 'FAIL', 'detail': 'rerun: uv run python scripts/verify_arxiv_package.py'}\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     {\n  +         'group': 'p",
+     "tests.test_paper_preflight::test_committed_report_carries_the_static_checks_as_they_come_out_now": "AssertionError: run `make paper-preflight` and commit its two outputs\nassert ['decision ra... this paper)'] == []\n  \n  Left contains 3 more items, first extra item: 'decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md'\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'decision range: the last decision printed in the pap"
+    }
+   }
+  },
+  {
+   "step": "privacy_gate",
+   "command": "make privacy-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 19
+  },
+  {
+   "step": "provenance_gate",
+   "command": "make provenance-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 18
+  },
+  {
+   "step": "frozen_gate",
+   "command": "make frozen-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 2
+  },
+  {
+   "step": "repro_v22",
+   "command": "make repro-v22",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 352
+  },
+  {
+   "step": "repro_pool_sample",
+   "command": "make repro-pool",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 19
+  },
+  {
+   "step": "export_check",
+   "command": "make export-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 19
+  },
+  {
+   "step": "realism_check",
+   "command": "make realism-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 189
+  },
+  {
+   "step": "missing_cells_plan_check",
+   "command": "uv run python scripts/v22_missing_cells.py plan --check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "missing_cells_backtest_check",
+   "command": "uv run python scripts/v22_missing_cells_backtest.py --check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "ci_final_head_check",
+   "command": "make ci-final-head-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "lane_check_tier",
+   "command": "make lane-check-tier",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 54
+  }
+ ],
+ "failing_tests": [
+  "tests.test_arxiv_package::test_committed_manifest_matches_the_paper_sources",
+  "tests.test_hf_offline_proof::test_check_refuses_a_forged_receipt_stale_builders_and_a_dropped_residual",
+  "tests.test_hf_offline_proof::test_committed_receipt_holds_and_its_rows_are_the_ones_this_checkout_gives",
+  "tests.test_paper_preflight::test_committed_report_carries_the_static_checks_as_they_come_out_now",
+  "tests.test_paper_preflight::test_static_preflight_has_no_failure"
+ ],
+ "skipped_tests": [
+  {
+   "test": "tests.test_h5_wording_qualification::test_negative_control_a_pdf_phrase_that_is_not_in_the_pdf_is_reported",
+   "reason": "pdftotext is not on this machine"
+  },
+  {
+   "test": "tests.test_h5_wording_qualification::test_the_committed_pdf_carries_the_qualification",
+   "reason": "pdftotext is not on this machine: the PDF is not read here; make arxiv-check compares the committed PDF with the source"
+  }
+ ],
+ "steps_not_passed": [
+  "test"
+ ],
+ "all_steps_passed": false
+}

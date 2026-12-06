@@ -123,6 +123,12 @@ PINNED = {
     "w17": {"branch": "hillclimb/w17-integrated-malha",
             "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
             "run_id": 47609288235},
+    # the pushed head of the wave-18 integration and the hosted run that completed red
+    # there (wave-18 verifier, blocking finding 1). As with w17, this pin stores red
+    # evidence once; it neither counts the failed artifacts as validation nor closes a wave.
+    "w18": {"branch": "hillclimb/w18-integrated-malha",
+            "commit": "911a404e1a251889a5eb555436d31235933eef99",
+            "run_id": 47623270817},
 }
 
 ATTEMPT_KEYS = ("id", "run_attempt", "event", "path", "status", "conclusion", "head_branch",

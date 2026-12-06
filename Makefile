@@ -3,6 +3,7 @@
         repro-pool-probe repro-pool-receipt repro-pool-full-receipt repro-pool-env-check repro-pool-controls repro-pool-status \
         repro-pool-container-plan repro-pool-container-full-plan repro-pool-container-preflight repro-pool-container-build \
         repro-pool-container-receipt repro-pool-container-full-receipt repro-pool-container-check repro-pool-container-controls \
+        repro-pool-evidence-check \
         provenance-gate frozen-gate append-only-gate decision-metadata decision-metadata-check \
         decision-metadata-gate decision-merge-order export-check release release-check release-index \
         realism-audit realism-check arxiv-package arxiv-check \
@@ -159,6 +160,9 @@ repro-pool-container-check:  ## D201/D216: every tracked container receipt reads
 
 repro-pool-container-controls:  ## D201/D216: offline negative controls -- fake docker programs, exact-image and scope tamperings; a refused host must start no container
 	uv run python scripts/repro_pool_container.py controls
+
+repro-pool-evidence-check:  ## D233: the container-evidence matrix is the deterministic rendering of the tracked receipts at its reference commit; sample is never promoted to full-pool evidence
+	uv run python scripts/repro_pool_evidence.py check
 
 realism-audit:  ## D068: rebuild the generator texture audit and the v3 overlay diagnostics (minutes; no API)
 	uv run python scripts/audit_generator_realism.py

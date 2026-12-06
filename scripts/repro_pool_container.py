@@ -61,6 +61,15 @@ SCRATCH = ROOT / "results" / "generated" / "repro_pool_container"  # gitignored
 WORKDIR = "/malha"
 EXIT_REFUSED = 3
 LABELS = ("malha.commit", "malha.tree", "malha.dockerfile_sha256", "malha.lock_sha256")
+# The files whose change makes a container receipt earlier-input evidence for a
+# later tree. The harness script itself is not one: it writes and reads the
+# receipt but is not an input of the worlds being regenerated.
+POOL_INPUT_PATHS = (
+    "src", "taxonomy.json", "results/v22/design", "results/v22/pool",
+    "scripts/verify_pool_repro.py", "scripts/generate_v22_pool.py",
+    "scripts/repro_pool_env.py", DOCKERFILE_REL, LOCK_REL, "uv.lock",
+    "scripts/install_tesseract5.sh", "scripts/bootstrap.sh",
+)
 
 # verdict -> (ready, what to do). `preflight` tests them in this order.
 VERDICTS = {
@@ -692,11 +701,7 @@ def repository_problems(r: dict) -> tuple[list[str], list[str]]:
                 bad.append(f"{name}: the report's design is not the committed manifest's")
     head = _git("rev-parse", "HEAD")
     if head and head != commit:
-        changed = _git("diff", "--name-only", commit, head, "--", "src", "taxonomy.json",
-                       "results/v22/design", "results/v22/pool", "scripts/verify_pool_repro.py",
-                       "scripts/generate_v22_pool.py", "scripts/repro_pool_env.py",
-                       DOCKERFILE_REL, LOCK_REL, "uv.lock", "scripts/install_tesseract5.sh",
-                       "scripts/bootstrap.sh")
+        changed = _git("diff", "--name-only", commit, head, "--", *POOL_INPUT_PATHS)
         if changed:
             notes.append("the receipt is of an earlier commit and these inputs of the run "
                          "changed since: " + ", ".join(changed.splitlines()) + "; it is not "

@@ -353,6 +353,7 @@ def test_the_w15_container_receipt_is_exact_image_current_input_sample_evidence(
 
 
 W15_INTEGRATED_HEAD = "00df87dc626cf1664900e883d12614b96ff67a0e"
+W16_INTEGRATED_HEAD = "b881778410975b6e172cf2c6d17b8ab668ac1cb4"
 
 
 def test_the_w16_container_receipt_is_exact_integrated_head_sample_evidence():
@@ -379,6 +380,37 @@ def test_the_w16_container_receipt_is_exact_integrated_head_sample_evidence():
     assert rep["covers_all_selected_slices_in_full"] is False
     row = {x["file"]: x for x in E.status_rows()}[str(path.relative_to(ROOT))]
     assert row["commit"] == W15_INTEGRATED_HEAD
+    assert row["scope"] == "sample" and row["counts_as_full_pool_reproduction"] is False
+
+
+def test_the_w17_container_receipt_is_exact_wave16_final_head_sample_evidence():
+    """The wave-17 refresh names the wave-16 integrated final head itself. It
+    closes exact-head local sample container evidence for that commit without
+    closing full-pool, hosted or third-party evidence."""
+    path = ROOT / "results" / "repro" / "pool_env" / "container_receipt_w17.json"
+    r = json.loads(path.read_text())
+    assert not C.receipt_problems(r)
+    assert r["git_commit"] == W16_INTEGRATED_HEAD
+    assert r["git_tree"] == "695632ea190c5b66e49346ac496e07d21b80e816"
+    assert r["harness_version"] == 2 and r["outcome"] == "reproduced_sample"
+    assert r["pool_scope"] == "sample" and r["claim"] == C.claim_for("reproduced_sample")
+    assert r["claim"]["scope_of_reproduction"] == "sample"
+    assert r["claim"]["full_pool_reproduction"] is False
+    assert r["claim"]["extends_to_later_commits"] is False
+    assert r["claim"]["extends_to_other_machines"] is False
+    assert r["claim"]["hosted_run"] is False
+    assert r["image"]["labels"]["malha.commit"] == W16_INTEGRATED_HEAD
+    assert r["run"]["image_reference"] == r["image"]["id"]
+    assert r["run"]["image_reference"] in r["run"]["argv"]
+    assert r["image"]["tag"] not in r["run"]["argv"]
+    inside = r["run"]["in_container"]
+    assert inside["commit"] == W16_INTEGRATED_HEAD
+    assert inside["tracked_status"] == "" and inside["untracked_before"] == ""
+    assert inside["make_exit"] == 0 and inside["text_layout"]["raqm"] is True
+    rep = r["inner_receipt"]["pool_check"]["report"]
+    assert rep["covers_all_selected_slices_in_full"] is False
+    row = {x["file"]: x for x in E.status_rows()}[str(path.relative_to(ROOT))]
+    assert row["commit"] == W16_INTEGRATED_HEAD
     assert row["scope"] == "sample" and row["counts_as_full_pool_reproduction"] is False
 
 
@@ -424,8 +456,11 @@ def test_runbook_makefile_and_container_file_agree_with_the_script():
     assert re.search(r"astral\.sh/uv/\d+\.\d+\.\d+/install\.sh", docker)  # uv by version
     assert re.search(r"apt-get install[^\n]*\n\s+libfribidi0", docker)  # Raqm needs it
     assert not re.search(r"apt-get install(?:[^\n]*\\\n)*[^\n]*tesseract", docker)
-    assert "repro-pool-full-receipt" in mk
+    assert "repro-pool-full-receipt" in mk and "repro-pool-evidence-check" in mk
     assert "container_receipt_w15.json" in book and "container_receipt_w16.json" in book
+    assert "container_receipt_w17.json" in book
+    assert "container_evidence_matrix_w16.json" in book
     assert "exact inspected image" in book and "never evidence of the whole pool" in book
     assert "no full-pool container reproduction is claimed" in book
+    assert "tracked_container_evidence_absent_at_reference" in book
     assert copy.deepcopy(C.LABELS) == tuple(C.want_labels(C.control_state()))

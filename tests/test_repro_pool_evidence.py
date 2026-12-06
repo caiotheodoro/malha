@@ -1,0 +1,135 @@
+"""The machine-readable container-evidence matrix (wave-17 deepening of D224).
+
+These tests are offline. They read tracked receipts and git objects; they build no image,
+start no container and regenerate no world.
+"""
+from __future__ import annotations
+
+import copy
+import importlib.util
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _load(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+V = _load("repro_pool_evidence_t", ROOT / "scripts" / "repro_pool_evidence.py")
+C = V.C
+W16_HEAD = "b881778410975b6e172cf2c6d17b8ab668ac1cb4"
+W15_INTEGRATED_HEAD = "00df87dc626cf1664900e883d12614b96ff67a0e"
+
+
+def _matrix():
+    return json.loads(V.MATRIX.read_text())
+
+
+def _rows(m):
+    return {r["file"]: r for r in m["rows"]}
+
+
+def test_the_pool_input_path_list_is_the_one_the_container_checker_uses():
+    assert C.POOL_INPUT_PATHS == (
+        "src", "taxonomy.json", "results/v22/design", "results/v22/pool",
+        "scripts/verify_pool_repro.py", "scripts/generate_v22_pool.py",
+        "scripts/repro_pool_env.py", "tools/repro-pool.Dockerfile",
+        "tools/tesseract5-linux-64.lock", "uv.lock", "scripts/install_tesseract5.sh",
+        "scripts/bootstrap.sh",
+    )
+    assert V.MATRIX.name == "container_evidence_matrix_w16.json"
+
+
+def test_the_tracked_matrix_is_current_and_separates_exactness_input_currency_and_scope():
+    assert V.check_matrix(V.MATRIX) == []
+    m = _matrix()
+    assert m["schema"] == V.SCHEMA
+    assert m["reference"]["commit"] == W16_HEAD
+    assert m["reference"]["label"] == "wave-16 integrated final head"
+    rows = _rows(m)
+
+    w17 = rows["results/repro/pool_env/container_receipt_w17.json"]
+    assert w17["git_commit"] == W16_HEAD
+    assert w17["outcome"] == "reproduced_sample"
+    assert w17["reference_relation"] == "exact_reference_commit"
+    assert w17["exact_reference_commit"] is True
+    assert w17["inputs_current_at_reference"] is True
+    assert w17["evidence_class"] == "exact_reference_sample_local_container"
+    assert "current_input_sample_local_container" in w17["may_be_cited_as"]
+    assert w17["counts_as_full_pool_reproduction"] is False
+    assert "full_pool_reproduction" in w17["never_evidence_for"]
+    assert "hosted_execution" in w17["never_evidence_for"]
+    assert "third_party_execution" in w17["never_evidence_for"]
+
+    w16 = rows["results/repro/pool_env/container_receipt_w16.json"]
+    assert w16["git_commit"] == W15_INTEGRATED_HEAD
+    assert w16["reference_relation"] == "same_inputs_as_reference"
+    assert w16["exact_reference_commit"] is False
+    assert w16["inputs_current_at_reference"] is True
+    assert w16["evidence_class"] == "current_input_sample_local_container"
+    assert "exact_reference_sample_local_container" not in w16["may_be_cited_as"]
+
+    for name in ("results/repro/pool_env/container_receipt.json",
+                 "results/repro/pool_env/container_receipt_w15.json"):
+        row = rows[name]
+        assert row["reference_relation"] == "inputs_changed_since_receipt"
+        assert row["inputs_current_at_reference"] is False
+        assert row["input_changes_at_reference"]
+        assert row["evidence_class"] == "historical_sample_local_container"
+
+    claims = m["claims"]
+    assert claims["exact_reference_sample_local_container_reproduction"] is True
+    assert claims["exact_reference_full_pool_local_container_reproduction"] is False
+    assert claims["current_input_full_pool_local_container_reproduction_at_reference"] is False
+    assert claims["any_tracked_full_pool_container_reproduction"] is False
+    assert claims["hosted_container_reproduction_in_tracked_container_receipts"] is False
+    assert claims["third_party_container_reproduction_in_tracked_container_receipts"] is False
+    assert claims["sample_rows_counted_as_full_pool"] == 0
+    assert "full_pool_container_reproduction" in claims["tracked_container_evidence_absent_at_reference"]
+    assert "hosted_execution" in claims["tracked_container_evidence_absent_at_reference"]
+    assert "third_party_execution" in claims["tracked_container_evidence_absent_at_reference"]
+
+
+def test_the_renderer_is_deterministic_and_the_semantic_guards_reject_promotion():
+    m = V.build_matrix(W16_HEAD, "wave-16 integrated final head")
+    assert m == _matrix()
+    assert V.semantic_problems(m) == []
+
+    promoted = copy.deepcopy(m)
+    row = _rows(promoted)["results/repro/pool_env/container_receipt_w17.json"]
+    row["counts_as_full_pool_reproduction"] = True
+    assert V.semantic_problems(promoted)
+
+    exact_full = copy.deepcopy(m)
+    exact_full["claims"]["exact_reference_full_pool_local_container_reproduction"] = True
+    assert V.semantic_problems(exact_full)
+
+    exact_by_name = copy.deepcopy(m)
+    row = _rows(exact_by_name)["results/repro/pool_env/container_receipt_w16.json"]
+    row["evidence_class"] = "exact_reference_sample_local_container"
+    assert V.semantic_problems(exact_by_name)
+
+    hosted = copy.deepcopy(m)
+    row = _rows(hosted)["results/repro/pool_env/container_receipt_w17.json"]
+    row["never_evidence_for"].remove("hosted_execution")
+    assert V.semantic_problems(hosted)
+
+
+def test_a_stale_or_edited_matrix_is_rejected(tmp_path):
+    stale = copy.deepcopy(_matrix())
+    stale["claims"]["exact_reference_sample_local_container_reproduction"] = False
+    path = tmp_path / "matrix.json"
+    path.write_text(json.dumps(stale, indent=1) + "\n")
+    bad = V.check_matrix(path)
+    assert bad
+    assert any("not the deterministic rendering" in b for b in bad)
+
+    absent = copy.deepcopy(_matrix())
+    absent["reference"]["commit"] = "0" * 40
+    path.write_text(json.dumps(absent, indent=1) + "\n")
+    assert V.check_matrix(path)

@@ -19426,3 +19426,29 @@ Reversal clause: revert this entry, the changes in `scripts/ci_validate.py`,
 Reversal removes the durable journals, writer exclusion, source-mutation
 install refusal and harvest scanner; it does not create or destroy any
 validation receipt, close a wave or alter a scientific result.
+
+## D259 (wave-19 lane `fresh-validation-interruption-resilience`) — POST HOC: frozen-base bookkeeping advance for wave-19 lanes (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, and no registered point, interval, decision or status changes. Nothing
+was tagged, uploaded, submitted or opened as a pull request. No owner decision
+file is written.
+
+- **Frozen-base bookkeeping.** `results/provenance/frozen_bases.json` appends
+  the wave-18 integrated head `911a404e1a251889a5eb555436d31235933eef99` as
+  the previous integrated head for lanes that descend from it, exactly as
+  earlier waves did. Without the append the frozen gate names the wave-18
+  head stale at every descendant of it, so no wave-19 lane can pass the gate.
+  The append is provenance bookkeeping only: it neither closes nor validates
+  wave 18 — the wave-18 verifier verdict remains `needs-fix` — edits no frozen
+  file or sealed input, and is checked by the frozen gate's append-only
+  comparisons. The gate re-checks the frozen-file and sealed-input comparison
+  against every listed base on every run.
+
+Reversal clause: remove the appended wave-18 entry from
+`results/provenance/frozen_bases.json` and this entry. That reversal restores
+the stale-record refusal of the frozen gate at every wave-19 descendant; it
+does not close or open any wave, edit a frozen path, validate a receipt, or
+alter the interruption-resilience change of D258.

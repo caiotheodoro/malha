@@ -186,9 +186,11 @@ TABLE = [
         "recomputes the committed matrix from tracked receipts and git objects; runs no docker, "
         "no Tesseract and no world regeneration; seconds"),
     # D203: the hand-over of the slot
-    row("slot-handover-rehearsal-check", "D203", CHECK, CLOSED,
-        "reads and rehearses on results/ci/, so no receipt covers it; the wave-16 experiment saw it hold "
-        "at the receipt commit and at the closed head"),
+    row("slot-handover-rehearsal-check", "D203", CHECK, WORKER,
+        "reads and rehearses on results/ci/, so no receipt covers it. The wave-16 experiment is of "
+        "entry-program bytes before the wave-17 hand-over pin was typed and is superseded under the "
+        "byte-applicability rule; a closed-wave experiment of the current bytes is still owed",
+        wanted=CLOSED),
     row("slot-handover-rehearsal", "D203", BUILDER, WORKER, "writes the rehearsal record"),
     row("slot-handover-plan", "D203", TOOL, WORKER, "prints the steps of the hand-over; judges nothing, writes nothing"),
     row("final-head-carry-out", "D203", TOOL, WORKER, "needs BUNDLE=<file>; writes a ref of the clone"),
@@ -430,6 +432,7 @@ WORKER_JUSTIFICATIONS = {
     "repro-pool-full-receipt": {"kind": TOOL_HOST_OR_NETWORK},
     "repro-pool-container-full-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
     "repro-pool-container-full-receipt": {"kind": TOOL_HOST_OR_NETWORK},
+    "slot-handover-rehearsal-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "slot-handover-rehearsal": {"kind": BUILDER_WRITES},
     "slot-handover-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
     "final-head-carry-out": {"kind": TOOL_NEEDS_ARGUMENT},

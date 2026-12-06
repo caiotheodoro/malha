@@ -65,7 +65,11 @@ reading.
   refuses the promotion. Integration therefore keeps the hardening but leaves
   the check worker-only, awaiting a closed-wave experiment of the hardened
   bytes. This is stricter than either lane alone, not a weakening, and is
-  recorded here rather than hidden.
+  recorded here rather than hidden. The same rule applies to
+  `slot-handover-rehearsal-check`: integration typed the wave-16 hand-over pin
+  into `results/ci/slot_handover.py`, so the wave-16 experiment no longer
+  covers the current entry-program bytes and that check likewise waits for a
+  closed-wave experiment.
 - Lane entries were renumbered D233–D242 in merge order and the numbers were
   carried through Makefile text, lane-tier rows, scripts, tests and generated
   artifacts. Lane artifacts embedding their numbers were rebuilt by their own
@@ -127,4 +131,5 @@ commit.
 - Not repaired: full-pool container reproduction; hosted or third-party
   container reproduction; exact-final-head container evidence; the original
   wave-16 local final-head row; a closed-wave experiment of the hardened
-  revenue-field cascade program; the two lost wave-13 bundles D203 names.
+  revenue-field cascade program; a closed-wave experiment of the current
+  slot-handover program; the two lost wave-13 bundles D203 names.

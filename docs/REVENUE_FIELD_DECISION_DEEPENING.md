@@ -65,7 +65,7 @@ Readers under `src/` or `scripts/` that D136 does not list: none. Readers D136 l
 
 ### 2.2 Prose that names the revenue
 
-Tracked files with suffix `.md`, `.tex`, `.txt`, `.cff` read: 532 (this document and the package directory are not read); with a line that names the revenue: 28.
+Tracked files with suffix `.md`, `.tex`, `.txt`, `.cff` read: 533 (this document and the package directory are not read); with a line that names the revenue: 28.
 
 Prose under `results/ci/` is not in these counts (lane `revenue-field-deepening-census-fix`): the D107 closing order writes its records under this prefix after every lane check has run, and a commit outside it restarts the order; a count of those files could not be current at a closed head. It is still read, by the same expressions and the same renderings (`slot_findings`); a line there that names the revenue, or an amount printed there, fails `check` in both tiers and is listed, and a rebuild does not make it pass. How many such files there are is not stored: it changes with every closing order; `check` prints it for the tree it runs on. Found there by this build: nothing.
 
@@ -82,7 +82,7 @@ Under K no line changes. Under a source option the contract text changes by B: 1
 
 ### 2.3 Amounts printed in prose
 
-Amounts looked for: 51 (interval bound of a legacy contrast that moves: 22, loss of a committed row that moves: 6, mean loss of a cell that moves: 6, point of a legacy contrast that moves: 11, summed loss of a cell that moves: 6), each in the renderings 0 decimals, TeX brace groups; 0 decimals, TeX thin-space groups; 0 decimals, comma groups; 0 decimals, dot groups and decimal comma; 0 decimals, plain; 1 decimals, TeX brace groups; 1 decimals, TeX thin-space groups; 1 decimals, comma groups; 1 decimals, dot groups and decimal comma; 1 decimals, plain; 2 decimals, TeX brace groups; 2 decimals, TeX thin-space groups; 2 decimals, comma groups; 2 decimals, dot groups and decimal comma; 2 decimals, plain. Files searched: 522 (excluded: the documents of the revenue-field lanes, which print both figures by construction, and this lane's own document and package; not counted: prose under `results/ci/`, as in 2.2).
+Amounts looked for: 51 (interval bound of a legacy contrast that moves: 22, loss of a committed row that moves: 6, mean loss of a cell that moves: 6, point of a legacy contrast that moves: 11, summed loss of a cell that moves: 6), each in the renderings 0 decimals, TeX brace groups; 0 decimals, TeX thin-space groups; 0 decimals, comma groups; 0 decimals, dot groups and decimal comma; 0 decimals, plain; 1 decimals, TeX brace groups; 1 decimals, TeX thin-space groups; 1 decimals, comma groups; 1 decimals, dot groups and decimal comma; 1 decimals, plain; 2 decimals, TeX brace groups; 2 decimals, TeX thin-space groups; 2 decimals, comma groups; 2 decimals, dot groups and decimal comma; 2 decimals, plain. Files searched: 523 (excluded: the documents of the revenue-field lanes, which print both figures by construction, and this lane's own document and package; not counted: prose under `results/ci/`, as in 2.2).
 
 Places where one is printed: 70; of them, places where the amount on the other field would print differently at that precision: 48.
 

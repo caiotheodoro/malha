@@ -18536,7 +18536,10 @@ the generated files each lane entry names.
   the tier it awaits. This loses no evidence: the old experiment remains
   committed as evidence about the pre-hardening bytes, and the hardened check
   passes on this tree. A closed-wave experiment of the hardened bytes remains
-  owed.
+  owed. The same strict reading applies to `slot-handover-rehearsal-check`:
+  typing the wave-16 hand-over pin changed `results/ci/slot_handover.py`, so
+  its wave-16 experiment is evidence about earlier bytes and the current
+  program remains worker-only until a closed-wave experiment holds.
 - **Where integration edited beyond a lane.** Lane-tier rows added by the
   lanes were unioned, probes rerun for new or changed programs, and the
   generated coverage, probe and document rebuilt. Lane artifacts embedding
@@ -18590,6 +18593,6 @@ the commits of this entry; each lane entry carries its own clause. Reverting
 the archive commit makes wave 16 the open wave again (D190's clause).
 Reverting the renumbering repair does not change any lane's content but
 restores the collision it repaired. Reverting the worker-only reconciliation
-restores a promotion the strict byte-applicability rule refuses; it does not
-create the missing closed-wave experiment. Any reversal changes files outside
+restores promotions the strict byte-applicability rule refuses; it does not
+create the missing closed-wave experiments. Any reversal changes files outside
 `results/ci/` and so restarts the D107 order.

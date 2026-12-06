@@ -140,23 +140,25 @@ def test_the_coverage_artifact_distinguishes_worker_checks_from_builders_and_too
     # they are cheap enough to run as themselves in the receipt tier, so they do
     assert {"fp-adjudication-guard-check", "fp-adjudication-human-package-check"} <= {
         r["target"] for r in lt.members(lt.RECEIPT)}
-    # wave-17 closure of the verifier's worker-only finding: every results/ci reader that
-    # waited for a closed-wave experiment in wave 16 is now in that tier, and the offline
-    # execution-automation rehearsal runs as itself in the receipt tier. The only checks left
-    # worker-only are the minutes-long seed-521 recomputations covered by read-only members.
-    assert {"slot-handover-rehearsal-check", "run-attempts-check", "w13-adversarial-audit-check",
+    # wave-17 closure of the verifier's worker-only finding: the results/ci readers whose
+    # wave-16 experiments are still of current bytes are now in that tier, and the offline
+    # execution-automation rehearsal runs as itself in the receipt tier. The checks left
+    # worker-only are the minutes-long recomputations covered by read-only members and two
+    # checks whose wave-16 experiments are superseded by integration-edited entry-program bytes.
+    assert {"run-attempts-check", "w13-adversarial-audit-check",
             "w14-adversarial-audit-check", "w15-adversarial-audit-check",
             "final-head-transport-check", "final-head-transport-scope-check",
             "revenue-field-deepening-check"} <= {r["target"] for r in lt.members(lt.CLOSED)}
     assert "fp-adjudication-execution-automation-check" in {r["target"] for r in lt.members(lt.RECEIPT)}
     assert {r["target"] for r in worker["check_rows"]} == {
-        "seed521-blast-radius-build-check", "seed521-owner-readiness-build-check",
-        "fp-adjudication-owner-cascade-check", "revenue-field-cascade-check"}
+        "slot-handover-rehearsal-check", "seed521-blast-radius-build-check",
+        "seed521-owner-readiness-build-check", "fp-adjudication-owner-cascade-check",
+        "revenue-field-cascade-check"}
     assert {r["target"] for r in worker["check_rows"] if r["kind"] == lt.COVERED_STRONG_CHECK} == {
         "seed521-blast-radius-build-check", "seed521-owner-readiness-build-check",
         "fp-adjudication-owner-cascade-check"}
     awaiting = [r for r in worker["check_rows"] if r["kind"] == lt.AWAITING_CLOSED_EXPERIMENT]
-    assert [r["target"] for r in awaiting] == ["revenue-field-cascade-check"]
+    assert [r["target"] for r in awaiting] == ["slot-handover-rehearsal-check", "revenue-field-cascade-check"]
     assert all(r["wanted"] == lt.CLOSED for r in awaiting)
 
 

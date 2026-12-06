@@ -18596,3 +18596,94 @@ restores the collision it repaired. Reverting the worker-only reconciliation
 restores promotions the strict byte-applicability rule refuses; it does not
 create the missing closed-wave experiments. Any reversal changes files outside
 `results/ci/` and so restarts the D107 order.
+
+## D244 — wave-18 lane `stale-receipt-slot-atomicity-hardening` — POST HOC: receipt-slot provenance is machine-classified, cross-wave reuse is refused by the receipt, release, slot and atomicity layers, and the wave-16-in-wave-17 substitution is a negative control; red, stale and moved rows remain visible (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, and no registered point, interval, decision or status changes. Nothing
+was tagged, uploaded, submitted or opened as a pull request. This is evidence
+infrastructure around the open wave-17 closure failure, not a closure of that
+wave.
+
+- **What the wave-17 failure showed.** After wave 16 was archived, its three
+  receipts remained in the top-level slot of wave 17. The gates correctly
+  refused, but the refusal was primarily human-readable provenance text. A
+  machine consumer still had to parse prose to distinguish *stale bytes copied
+  across a wave boundary* from a fresh red run, a merely stale hash, or a
+  missing receipt. `ci-receipt-check-all` and the release-ordering CI layer
+  also did not themselves ask the cross-wave provenance question; they relied
+  on later slot/closure gates to catch what the hash question cannot see.
+- **Provenance is now structured.** `scripts/ci_validate.py` carries the
+  self-contained classifier `moved_receipt_report`. It reports machine-readable
+  codes for byte identity with stored evidence and for a run commit that does
+  not hold the latest archive as the read tree does, together with the storing
+  paths, the storing wave, the latest archive, the run commit and an action.
+  The D190 human-readable refusal strings are preserved through
+  `closing_record.moved_receipt_problems`; no red or stale row is rewritten,
+  deleted or hidden. `results/ci/closing_record.py` still imports only
+  `scripts/ci_validate.py` in the sparse-checkout design.
+- **The receipt gate refuses reuse itself.** `ci_validate.py check` now prints
+  a parseable `RECEIPT_STATUS` JSON row for every receipt it reads, pass or
+  refusal alike, and exits nonzero for moved bytes even when the receipt is
+  otherwise green and current by content hash. Its action text says to leave
+  stale/moved evidence visible and to replace the slot only by running the
+  open wave's receipt commands. `release_ordering.ci_layer` asks the same
+  provenance question so `release-closure-check` cannot close on cross-wave
+  reuse while merely delegating the problem to another gate.
+- **The slot gate is machine-distinguishable and actionable.**
+  `results/ci/slot_transition.py` prints one `RECEIPT_STATUS` row per slot
+  receipt. At the wave-17 boundary state the wave-16 byte copies are typed as
+  `stale_moved_archived_receipt`, with `byte_identical_to_stored_receipt`,
+  `run_before_last_archive` and `stale_content` as separate codes, source
+  paths under `results/ci/w16/`, open wave `w17` and last archive `w16`. The
+  refusal text is retained and an `ACTION` line states the safe repair: do
+  not cite, copy, delete or rewrite the bytes as wave-17 evidence; run the
+  open wave's receipt commands at its pushed-head entry, then rerun the slot
+  and atomicity gates. The closing-record verdict uses the compound label
+  `MOVED+NOT CURRENT/GREEN` where both facts hold, so a machine consumer does
+  not have to choose between the provenance and freshness dimensions.
+- **Evidence atomicity now carries the same rule.**
+  `results/ci/evidence_atomicity.py` adds `slot_receipt_not_moved` to the
+  rules every run-commit-citing piece owes the head. It reads archived blobs
+  from the tree of the commit being judged, not from the mutable checkout, so
+  a historical head is compared with the archive state that head actually
+  carried. The read fact structure and gate output include per-receipt
+  provenance and a machine-readable `GATE_STATUS` line. The generated
+  atomicity record and rendering are rebuilt. Wave 5, already recorded as
+  not atomic, additionally and visibly fails this rule; no previously closed
+  wave is relabelled as clean or red by hand.
+- **Negative controls.** `tests/test_ci_validate.py` substitutes a green
+  byte-identical archived receipt into the slot and requires `MOVED` rather
+  than a pass. `tests/test_slot_transition.py` performs the exact wave-16 to
+  wave-17 substitution and requires the structured status, codes, source
+  wave, action and retained refusal text. `tests/test_evidence_atomicity.py`
+  shows that the substitution can satisfy every ordinary hash/freshness check
+  while atomicity still refuses it. `tests/test_release_ordering.py` requires
+  the release layer itself to refuse bytes once they are stored under a wave
+  directory. Focused single-file runs of those files passed, including the
+  pre-existing controls in them; no broad validation or fresh-clone receipt
+  was run in this worker lane.
+- **Lane-tier consequence.** Changing `results/ci/slot_transition.py`
+  supersedes the closed-wave experiment evidence for `slot-transition-check`
+  under the byte-applicability rule. The row is therefore demoted to
+  worker-only with `closed_head_tier` as the tier it awaits, the probe and
+  generated lane-tier artifacts are rebuilt, and the debt is visible rather
+  than papered over. This is stricter evidence accounting, not a removal of
+  the check: the target and its suite coverage remain.
+- **Limits.** Byte identity and the named commit are provenance evidence, not
+  a cryptographic receipt signature. A hand-forged receipt whose fields are
+  edited to imitate a fresh run is outside what this mechanism alone proves;
+  the runbook, fresh-clone evidence, hosted observation, ledger byte bindings
+  and atomicity graph remain separate layers. The machine rows do not validate
+  a tree, close wave 17, repair the stale owner dossier or seed-521
+  consequence artifacts, or decide any owner item.
+
+Reversal clause: revert the commits of this entry and lane. The classifier,
+machine rows, atomicity rule, release-layer check, negative controls,
+regenerated atomicity/lane-tier artifacts and this entry are removed together;
+the D190 prose refusals and prior closed-wave tier placement return. That
+reversal weakens provenance enforcement and is justified only if a stronger
+signed or otherwise independently bound receipt format replaces it. Any
+reversal changes files outside `results/ci/` and so restarts the D107 order.

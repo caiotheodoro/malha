@@ -27,8 +27,11 @@ can be committed: `validation_receipt.json`, written by `run` on this machine,
 and one per job of the workflow (`github_actions_receipt.json` for the extended
 tier, `github_actions_full_receipt.json` for the full tier with TeX), each the
 file that job uploaded, fetched byte for byte by `observe --fetch-receipt`.
-`check` requires every one present to be green and current; `check --require-all`
-also fails when one of the three is absent.
+`check` requires every one present to be green, current and not byte-identical to a
+stored or archived receipt of another wave (a moved receipt is never a pass, however
+current its content hash is); `check --require-all` also fails when one of the three
+is absent. Each row is printed in a machine-readable `RECEIPT_STATUS` JSON line,
+including red, stale and moved rows.
 
 `observe` reads the Actions runs of this repository through the GitHub REST
 API. The token is read from the environment, sent only in the request header,
@@ -43,6 +46,7 @@ import io
 import json
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -150,6 +154,143 @@ def porcelain_outside_ci(out: str) -> list[str]:
     is two status characters, a space, then the path."""
     return [ln for ln in out.splitlines()
             if ln.strip() and not ln[3:].strip('"').startswith(CI_DIR + "/")]
+
+
+# ------------------------------------------------------------- receipt provenance
+# A receipt's content hash deliberately ignores results/ci/. That is correct for the
+# hash question and insufficient for the slot question: an archived receipt left or
+# copied in the top-level slot can be green and current by hash while still being the
+# run of an earlier wave. These helpers are self-contained so closing_record.py can
+# import this one script in a sparse checkout, and so `check` itself never promotes
+# such a byte copy to a pass.
+
+
+def archive_blobs(repo: Path = ROOT, ci_dir: str = CI_DIR, rev: str | None = None) -> dict[str, str]:
+    """Tracked path under results/ci/<directory>/ -> blob id.
+
+    With `rev` the tree of that commit is read; without it the index of `repo` is read,
+    matching the historical rule of closing_record.py. The top-level files of
+    results/ci/ (the slot, records and programs) are not in the answer. A directory
+    that is not a git repository has no tracked archive here, not an error.
+    """
+    if rev is None:
+        p = subprocess.run(["git", "ls-files", "-s", "-z", "--", ci_dir + "/"], cwd=repo,
+                           capture_output=True, check=False)
+    else:
+        p = subprocess.run(["git", "ls-tree", "-r", "-z", rev, "--", ci_dir + "/"], cwd=repo,
+                           capture_output=True, check=False)
+    if p.returncode != 0:
+        return {}
+    out = {}
+    for row in p.stdout.split(b"\0"):
+        if b"\t" not in row:
+            continue
+        meta, path_b = row.split(b"\t", 1)
+        path = path_b.decode("utf-8", "surrogateescape")
+        parts = meta.split()
+        blob_id = parts[2] if len(parts) >= 3 and parts[1] == b"blob" else parts[1] if len(parts) >= 2 else b""
+        if blob_id and path.count("/") >= 3:
+            out[path] = blob_id.decode()
+    return out
+
+
+def last_archived_files(repo: Path = ROOT, ci_dir: str = CI_DIR,
+                        blobs: dict[str, str] | None = None) -> tuple[str | None, dict[str, str]]:
+    """The results/ci/w<N>/ directory with the largest N that holds a receipt, and its
+    own files (path -> blob id)."""
+    names = {Path(p).name for p in RECEIPTS}
+    blobs = archive_blobs(repo, ci_dir) if blobs is None else blobs
+    waves = {}
+    for path in blobs:
+        parts = path.split("/")
+        if len(parts) == 4 and parts[3] in names and parts[2][:1] == "w" and parts[2][1:].isdigit():
+            waves[int(parts[2][1:])] = parts[2]
+    if not waves:
+        return None, {}
+    wave = waves[max(waves)]
+    prefix = f"{ci_dir}/{wave}/"
+    return wave, {p: b for p, b in blobs.items()
+                  if p.startswith(prefix) and "/" not in p[len(prefix):] and p != prefix + "README.md"}
+
+
+MOVED_ACTION = ("do not cite, copy, delete or rewrite these bytes as evidence of the open wave; "
+                "leave the stale/moved row visible, and replace the slot only by running that "
+                "wave's receipt commands at its current pushed-head entry")
+CURRENT_ACTION = ("no cross-wave reuse is detected; the ordinary content-hash, cleanliness and "
+                  "step-status gates still decide whether this receipt is evidence")
+
+
+def moved_receipt_report(data: bytes, repo: Path = ROOT, ci_dir: str = CI_DIR,
+                         blobs: dict[str, str] | None = None,
+                         open_wave: str | None = None) -> dict:
+    """Structured provenance of bytes found in the top-level receipt slot.
+
+    Two independent facts are reported as machine-readable codes: the blob is byte-identical
+    to stored evidence under results/ci/ (`byte_identical_to_stored_receipt`), or the commit
+    the receipt names did not contain the latest wave archive as this tree does
+    (`run_before_last_archive`). Either fact means the bytes are not a fresh receipt of the
+    open wave, however green their content hash is. The human-readable `problems` preserve
+    the wording the D190 gates print.
+    """
+    blobs = archive_blobs(repo, ci_dir) if blobs is None else blobs
+    wave, files = last_archived_files(repo, ci_dir, blobs)
+    try:
+        parsed_commit = json.loads(data).get("commit")
+    except ValueError:
+        parsed_commit = None
+    report = {"schema": "malha-receipt-provenance/1", "open_wave": open_wave,
+              "last_archive": wave, "run_commit": parsed_commit if isinstance(parsed_commit, str) else None,
+              "stored_sources": [],
+              "stored_waves": [], "codes": [], "problems": [], "moved": False,
+              "status": "open_wave_candidate", "action": CURRENT_ACTION,
+              "run_before_last_archive": False, "missing_last_archive_files": 0,
+              "first_missing_last_archive_file": None}
+    if not blobs:
+        return report
+    mine_p = subprocess.run(["git", "hash-object", "--no-filters", "--stdin"], cwd=repo, input=data,
+                            capture_output=True, check=False)
+    mine = mine_p.stdout.decode().strip() if mine_p.returncode == 0 else ""
+    # Copies of the open wave's own interrupted/failed walks are this wave's evidence, not
+    # cross-wave reuse. Waves after the last archived one are therefore excluded here.
+    last = int(wave[1:]) if wave else -1
+    own = re.compile(re.escape(ci_dir) + r"/walks/w(\d+)/")
+    same = sorted(p for p, b in blobs.items() if b == mine and mine
+                  and not ((m := own.match(p)) and int(m.group(1)) > last))
+    problems = []
+    if same:
+        report["codes"].append("byte_identical_to_stored_receipt")
+        report["stored_sources"] = same
+        report["stored_waves"] = sorted({"w" + m.group(1) for p in same
+                                         if (m := re.search(r"/w(\d+)(?:/|$)", p))},
+                                        key=lambda w: int(w[1:]))
+        problems.append("its bytes are those of " + ", ".join(f"`{p}`" for p in same[:3])
+                        + (" and others" if len(same) > 3 else "")
+                        + ": a stored receipt moved or left in the slot, not a run of the open wave")
+    if wave is not None and isinstance(parsed_commit, str):
+        missing = [p for p, b in sorted(files.items())
+                   if subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"{parsed_commit}:{p}"],
+                                     cwd=repo, capture_output=True, check=False
+                                     ).stdout.decode().strip() != b]
+        if missing:
+            report["codes"].append("run_before_last_archive")
+            report["run_before_last_archive"] = True
+            report["missing_last_archive_files"] = len(missing)
+            report["first_missing_last_archive_file"] = missing[0]
+            problems.append(f"the commit it names, `{parsed_commit[:12]}`, does not hold the archive "
+                            f"of {wave} as this tree does ({len(missing)} of {len(files)} file(s), first "
+                            f"`{missing[0]}`): the run was not made after that wave was archived")
+    report["problems"] = problems
+    report["moved"] = bool(problems)
+    if problems:
+        report["status"] = ("moved_archived_receipt" if same else "pre_archive_receipt")
+        report["action"] = MOVED_ACTION
+    return report
+
+
+def moved_receipt_problems(data: bytes, repo: Path = ROOT, ci_dir: str = CI_DIR,
+                           blobs: dict[str, str] | None = None) -> list[str]:
+    """The D190 refusal strings of `moved_receipt_report`."""
+    return moved_receipt_report(data, repo, ci_dir, blobs)["problems"]
 
 
 def tool_version(*cmd: str) -> str | None:
@@ -368,32 +509,85 @@ def receipt_problems(r: dict, head_content: str) -> list[str]:
     return problems
 
 
+def receipt_status_payload(path: str, r: dict, problems: list[str], provenance: dict) -> dict:
+    """One machine-readable row for a slot receipt: freshness, greenness and provenance.
+
+    The row is printed for passes as well as refusals so a red, stale or moved receipt is
+    reported in the same shape as a current one and never silently disappears.
+    """
+    stale = any(p.startswith("stale:") for p in problems)
+    red = any(not p.startswith("stale:") for p in problems)
+    codes = list(provenance["codes"])
+    if stale:
+        codes.append("stale_content")
+    if red:
+        codes.append("not_green_or_not_clean")
+    if provenance["moved"] and stale:
+        status = "stale_" + provenance["status"]
+    elif provenance["moved"]:
+        status = provenance["status"]
+    elif stale:
+        status = "stale_receipt"
+    elif red:
+        status = "red_or_incomplete_receipt"
+    else:
+        status = "current_green_candidate"
+    if provenance["moved"]:
+        action = provenance["action"]
+    elif stale:
+        action = ("run the validation receipt command at the current head; never edit the "
+                  "content hash or copy an archived receipt to make this row current")
+    elif red:
+        action = ("keep the red row visible, repair the failing step or tree, and run the "
+                  "receipt command again; do not delete or rewrite the row")
+    else:
+        action = provenance["action"]
+    return {"schema": "malha-slot-receipt-status/1", "path": path, "status": status,
+            "codes": codes, "run_commit": r.get("commit"), "tier": r.get("tier"),
+            "stale_content": stale, "red_or_incomplete": red,
+            "provenance_status": provenance["status"], "last_archive": provenance["last_archive"],
+            "stored_sources": provenance["stored_sources"], "stored_waves": provenance["stored_waves"],
+            "run_before_last_archive": provenance["run_before_last_archive"],
+            "missing_last_archive_files": provenance["missing_last_archive_files"],
+            "action": action}
+
+
 def cmd_check(a: argparse.Namespace) -> int:
-    """Every committed receipt must be green and about the contents of HEAD."""
+    """Every committed receipt must be green, current and a run of the open wave."""
     paths = [a.receipt] if a.receipt else [p for p in RECEIPTS if (ROOT / p).is_file()]
     if not paths or not all((ROOT / p).is_file() for p in paths):
         print(f"ci receipt: MISSING ({a.receipt or ' and '.join(RECEIPTS)})")
         return 1
     head_content, is_dirty, rc = content_tree_sha256("HEAD"), bool(dirty()), 0
+    blobs = archive_blobs(ROOT)
     if a.require_all and not a.receipt:
         for p in RECEIPTS:
             if p not in paths:
                 rc = 1
                 print(f"ci receipt: MISSING ({p})")
     for p in paths:
-        r = json.loads((ROOT / p).read_text())
+        data = (ROOT / p).read_bytes()
+        r = json.loads(data)
         problems = receipt_problems(r, head_content)
         if is_dirty:
             problems.append("the working tree has uncommitted changes; a receipt is about HEAD")
+        provenance = moved_receipt_report(data, ROOT, blobs=blobs)
+        row = receipt_status_payload(p, r, problems, provenance)
+        print("ci receipt: RECEIPT_STATUS " + json.dumps(row, sort_keys=True))
         what = f"{p}: {r.get('tier')} tier on {r.get('runner')}, run at {str(r.get('commit'))[:12]}"
-        if problems:
+        if provenance["problems"]:
+            rc = 1
+            print(f"ci receipt: MOVED ({what})")
+            for line in provenance["problems"] + problems:
+                print(f"  - {line}")
+        elif problems:
             rc = 1
             print(f"ci receipt: NOT CURRENT/GREEN ({what})")
             for line in problems:
                 print(f"  - {line}")
         else:
             print(f"ci receipt: ok ({what}; {len(r['steps'])} steps passed; contents equal "
-                  f"HEAD outside {CI_DIR}/)")
+                  f"HEAD outside {CI_DIR}/ and no stored or archived receipt has these bytes)")
     return rc
 
 

@@ -12,7 +12,8 @@
   "observation_binds_hosted": "the observation names each hosted receipt by its bytes, its commit and a successful run at the branch head it read",
   "receipt_hash_is_of_its_commit": "the content hash a receipt states is the hash of the commit it names, and of the head",
   "run_commit_known": "a receipt names a commit this repository holds",
-  "run_commit_on_history": "the commit a receipt was run on is the head or an ancestor of it"
+  "run_commit_on_history": "the commit a receipt was run on is the head or an ancestor of it",
+  "slot_receipt_not_moved": "a receipt in the slot is neither byte-identical to stored evidence nor a run made before the latest archived wave"
  },
  "schema": "malha-evidence-atomicity/1",
  "waves": [
@@ -66,6 +67,18 @@
    ],
    "problems": [
     {
+     "problem": "results/ci/validation_receipt.json: the commit it names, `7f03ebcfab18`, does not hold the archive of w4 as this tree does (3 of 3 file(s), first `results/ci/w4/github_actions_full_receipt.json`): the run was not made after that wave was archived",
+     "rule": "slot_receipt_not_moved"
+    },
+    {
+     "problem": "results/ci/github_actions_receipt.json: the commit it names, `7f03ebcfab18`, does not hold the archive of w4 as this tree does (3 of 3 file(s), first `results/ci/w4/github_actions_full_receipt.json`): the run was not made after that wave was archived",
+     "rule": "slot_receipt_not_moved"
+    },
+    {
+     "problem": "results/ci/github_actions_full_receipt.json: the commit it names, `7f03ebcfab18`, does not hold the archive of w4 as this tree does (3 of 3 file(s), first `results/ci/w4/github_actions_full_receipt.json`): the run was not made after that wave was archived",
+     "rule": "slot_receipt_not_moved"
+    },
+    {
      "problem": "c0b51af49061, after the run commit 7f03ebcfab18, changes results/ci/closing_record.py, results/ci/w4/github_actions_full_receipt.json, results/ci/w4/github_actions_receipt.json, results/ci/w4/github_observation.json: not a closing write of wave w5",
      "rule": "closing_writes_only"
     }
@@ -76,12 +89,66 @@
     "entry_precedes_runs"
    ],
    "rules_not_held": [
-    "closing_writes_only"
+    "closing_writes_only",
+    "slot_receipt_not_moved"
    ],
    "run_commits": {
     "results/ci/github_actions_full_receipt.json": "7f03ebcfab18b065f997f6f8ed59137708de341d",
     "results/ci/github_actions_receipt.json": "7f03ebcfab18b065f997f6f8ed59137708de341d",
     "results/ci/validation_receipt.json": "7f03ebcfab18b065f997f6f8ed59137708de341d"
+   },
+   "slot_receipt_provenance": {
+    "results/ci/github_actions_full_receipt.json": {
+     "action": "do not cite, copy, delete or rewrite these bytes as evidence of the open wave; leave the stale/moved row visible, and replace the slot only by running that wave's receipt commands at its current pushed-head entry",
+     "codes": [
+      "run_before_last_archive"
+     ],
+     "first_missing_last_archive_file": "results/ci/w4/github_actions_full_receipt.json",
+     "last_archive": "w4",
+     "missing_last_archive_files": 3,
+     "moved": true,
+     "open_wave": "w5",
+     "run_before_last_archive": true,
+     "run_commit": "7f03ebcfab18b065f997f6f8ed59137708de341d",
+     "schema": "malha-receipt-provenance/1",
+     "status": "pre_archive_receipt",
+     "stored_sources": [],
+     "stored_waves": []
+    },
+    "results/ci/github_actions_receipt.json": {
+     "action": "do not cite, copy, delete or rewrite these bytes as evidence of the open wave; leave the stale/moved row visible, and replace the slot only by running that wave's receipt commands at its current pushed-head entry",
+     "codes": [
+      "run_before_last_archive"
+     ],
+     "first_missing_last_archive_file": "results/ci/w4/github_actions_full_receipt.json",
+     "last_archive": "w4",
+     "missing_last_archive_files": 3,
+     "moved": true,
+     "open_wave": "w5",
+     "run_before_last_archive": true,
+     "run_commit": "7f03ebcfab18b065f997f6f8ed59137708de341d",
+     "schema": "malha-receipt-provenance/1",
+     "status": "pre_archive_receipt",
+     "stored_sources": [],
+     "stored_waves": []
+    },
+    "results/ci/validation_receipt.json": {
+     "action": "do not cite, copy, delete or rewrite these bytes as evidence of the open wave; leave the stale/moved row visible, and replace the slot only by running that wave's receipt commands at its current pushed-head entry",
+     "codes": [
+      "run_before_last_archive"
+     ],
+     "first_missing_last_archive_file": "results/ci/w4/github_actions_full_receipt.json",
+     "last_archive": "w4",
+     "missing_last_archive_files": 3,
+     "moved": true,
+     "open_wave": "w5",
+     "run_before_last_archive": true,
+     "run_commit": "7f03ebcfab18b065f997f6f8ed59137708de341d",
+     "schema": "malha-receipt-provenance/1",
+     "status": "pre_archive_receipt",
+     "stored_sources": [],
+     "stored_waves": []
+    }
    },
    "verdict": "not_atomic",
    "wave": "w5"
@@ -145,6 +212,53 @@
     "results/ci/github_actions_receipt.json": "029239cb5d842ed4b3ce1172f6a96c2b0b9735e6",
     "results/ci/validation_receipt.json": "029239cb5d842ed4b3ce1172f6a96c2b0b9735e6"
    },
+   "slot_receipt_provenance": {
+    "results/ci/github_actions_full_receipt.json": {
+     "action": "no cross-wave reuse is detected; the ordinary content-hash, cleanliness and step-status gates still decide whether this receipt is evidence",
+     "codes": [],
+     "first_missing_last_archive_file": null,
+     "last_archive": "w7",
+     "missing_last_archive_files": 0,
+     "moved": false,
+     "open_wave": "w8",
+     "run_before_last_archive": false,
+     "run_commit": "029239cb5d842ed4b3ce1172f6a96c2b0b9735e6",
+     "schema": "malha-receipt-provenance/1",
+     "status": "open_wave_candidate",
+     "stored_sources": [],
+     "stored_waves": []
+    },
+    "results/ci/github_actions_receipt.json": {
+     "action": "no cross-wave reuse is detected; the ordinary content-hash, cleanliness and step-status gates still decide whether this receipt is evidence",
+     "codes": [],
+     "first_missing_last_archive_file": null,
+     "last_archive": "w7",
+     "missing_last_archive_files": 0,
+     "moved": false,
+     "open_wave": "w8",
+     "run_before_last_archive": false,
+     "run_commit": "029239cb5d842ed4b3ce1172f6a96c2b0b9735e6",
+     "schema": "malha-receipt-provenance/1",
+     "status": "open_wave_candidate",
+     "stored_sources": [],
+     "stored_waves": []
+    },
+    "results/ci/validation_receipt.json": {
+     "action": "no cross-wave reuse is detected; the ordinary content-hash, cleanliness and step-status gates still decide whether this receipt is evidence",
+     "codes": [],
+     "first_missing_last_archive_file": null,
+     "last_archive": "w7",
+     "missing_last_archive_files": 0,
+     "moved": false,
+     "open_wave": "w8",
+     "run_before_last_archive": false,
+     "run_commit": "029239cb5d842ed4b3ce1172f6a96c2b0b9735e6",
+     "schema": "malha-receipt-provenance/1",
+     "status": "open_wave_candidate",
+     "stored_sources": [],
+     "stored_waves": []
+    }
+   },
    "verdict": "atomic",
    "wave": "w8"
   },
@@ -200,6 +314,53 @@
     "results/ci/github_actions_full_receipt.json": "c928b7f80f1f18e8f579fa797df057c929ec61fd",
     "results/ci/github_actions_receipt.json": "c928b7f80f1f18e8f579fa797df057c929ec61fd",
     "results/ci/validation_receipt.json": "c928b7f80f1f18e8f579fa797df057c929ec61fd"
+   },
+   "slot_receipt_provenance": {
+    "results/ci/github_actions_full_receipt.json": {
+     "action": "no cross-wave reuse is detected; the ordinary content-hash, cleanliness and step-status gates still decide whether this receipt is evidence",
+     "codes": [],
+     "first_missing_last_archive_file": null,
+     "last_archive": "w8",
+     "missing_last_archive_files": 0,
+     "moved": false,
+     "open_wave": "w9",
+     "run_before_last_archive": false,
+     "run_commit": "c928b7f80f1f18e8f579fa797df057c929ec61fd",
+     "schema": "malha-receipt-provenance/1",
+     "status": "open_wave_candidate",
+     "stored_sources": [],
+     "stored_waves": []
+    },
+    "results/ci/github_actions_receipt.json": {
+     "action": "no cross-wave reuse is detected; the ordinary content-hash, cleanliness and step-status gates still decide whether this receipt is evidence",
+     "codes": [],
+     "first_missing_last_archive_file": null,
+     "last_archive": "w8",
+     "missing_last_archive_files": 0,
+     "moved": false,
+     "open_wave": "w9",
+     "run_before_last_archive": false,
+     "run_commit": "c928b7f80f1f18e8f579fa797df057c929ec61fd",
+     "schema": "malha-receipt-provenance/1",
+     "status": "open_wave_candidate",
+     "stored_sources": [],
+     "stored_waves": []
+    },
+    "results/ci/validation_receipt.json": {
+     "action": "no cross-wave reuse is detected; the ordinary content-hash, cleanliness and step-status gates still decide whether this receipt is evidence",
+     "codes": [],
+     "first_missing_last_archive_file": null,
+     "last_archive": "w8",
+     "missing_last_archive_files": 0,
+     "moved": false,
+     "open_wave": "w9",
+     "run_before_last_archive": false,
+     "run_commit": "c928b7f80f1f18e8f579fa797df057c929ec61fd",
+     "schema": "malha-receipt-provenance/1",
+     "status": "open_wave_candidate",
+     "stored_sources": [],
+     "stored_waves": []
+    }
    },
    "verdict": "atomic",
    "wave": "w9"
@@ -257,6 +418,53 @@
     "results/ci/github_actions_receipt.json": "c51f9cbf88afc0f1fb92c7c50c647500baaf8afc",
     "results/ci/validation_receipt.json": "c51f9cbf88afc0f1fb92c7c50c647500baaf8afc"
    },
+   "slot_receipt_provenance": {
+    "results/ci/github_actions_full_receipt.json": {
+     "action": "no cross-wave reuse is detected; the ordinary content-hash, cleanliness and step-status gates still decide whether this receipt is evidence",
+     "codes": [],
+     "first_missing_last_archive_file": null,
+     "last_archive": "w9",
+     "missing_last_archive_files": 0,
+     "moved": false,
+     "open_wave": "w10",
+     "run_before_last_archive": false,
+     "run_commit": "c51f9cbf88afc0f1fb92c7c50c647500baaf8afc",
+     "schema": "malha-receipt-provenance/1",
+     "status": "open_wave_candidate",
+     "stored_sources": [],
+     "stored_waves": []
+    },
+    "results/ci/github_actions_receipt.json": {
+     "action": "no cross-wave reuse is detected; the ordinary content-hash, cleanliness and step-status gates still decide whether this receipt is evidence",
+     "codes": [],
+     "first_missing_last_archive_file": null,
+     "last_archive": "w9",
+     "missing_last_archive_files": 0,
+     "moved": false,
+     "open_wave": "w10",
+     "run_before_last_archive": false,
+     "run_commit": "c51f9cbf88afc0f1fb92c7c50c647500baaf8afc",
+     "schema": "malha-receipt-provenance/1",
+     "status": "open_wave_candidate",
+     "stored_sources": [],
+     "stored_waves": []
+    },
+    "results/ci/validation_receipt.json": {
+     "action": "no cross-wave reuse is detected; the ordinary content-hash, cleanliness and step-status gates still decide whether this receipt is evidence",
+     "codes": [],
+     "first_missing_last_archive_file": null,
+     "last_archive": "w9",
+     "missing_last_archive_files": 0,
+     "moved": false,
+     "open_wave": "w10",
+     "run_before_last_archive": false,
+     "run_commit": "c51f9cbf88afc0f1fb92c7c50c647500baaf8afc",
+     "schema": "malha-receipt-provenance/1",
+     "status": "open_wave_candidate",
+     "stored_sources": [],
+     "stored_waves": []
+    }
+   },
    "verdict": "atomic",
    "wave": "w10"
   },
@@ -312,6 +520,53 @@
     "results/ci/github_actions_full_receipt.json": "12d631593b2feff3a1918ca2d09d915ad5261846",
     "results/ci/github_actions_receipt.json": "12d631593b2feff3a1918ca2d09d915ad5261846",
     "results/ci/validation_receipt.json": "12d631593b2feff3a1918ca2d09d915ad5261846"
+   },
+   "slot_receipt_provenance": {
+    "results/ci/github_actions_full_receipt.json": {
+     "action": "no cross-wave reuse is detected; the ordinary content-hash, cleanliness and step-status gates still decide whether this receipt is evidence",
+     "codes": [],
+     "first_missing_last_archive_file": null,
+     "last_archive": "w10",
+     "missing_last_archive_files": 0,
+     "moved": false,
+     "open_wave": "w11",
+     "run_before_last_archive": false,
+     "run_commit": "12d631593b2feff3a1918ca2d09d915ad5261846",
+     "schema": "malha-receipt-provenance/1",
+     "status": "open_wave_candidate",
+     "stored_sources": [],
+     "stored_waves": []
+    },
+    "results/ci/github_actions_receipt.json": {
+     "action": "no cross-wave reuse is detected; the ordinary content-hash, cleanliness and step-status gates still decide whether this receipt is evidence",
+     "codes": [],
+     "first_missing_last_archive_file": null,
+     "last_archive": "w10",
+     "missing_last_archive_files": 0,
+     "moved": false,
+     "open_wave": "w11",
+     "run_before_last_archive": false,
+     "run_commit": "12d631593b2feff3a1918ca2d09d915ad5261846",
+     "schema": "malha-receipt-provenance/1",
+     "status": "open_wave_candidate",
+     "stored_sources": [],
+     "stored_waves": []
+    },
+    "results/ci/validation_receipt.json": {
+     "action": "no cross-wave reuse is detected; the ordinary content-hash, cleanliness and step-status gates still decide whether this receipt is evidence",
+     "codes": [],
+     "first_missing_last_archive_file": null,
+     "last_archive": "w10",
+     "missing_last_archive_files": 0,
+     "moved": false,
+     "open_wave": "w11",
+     "run_before_last_archive": false,
+     "run_commit": "12d631593b2feff3a1918ca2d09d915ad5261846",
+     "schema": "malha-receipt-provenance/1",
+     "status": "open_wave_candidate",
+     "stored_sources": [],
+     "stored_waves": []
+    }
    },
    "verdict": "atomic",
    "wave": "w11"
@@ -369,6 +624,53 @@
     "results/ci/github_actions_receipt.json": "2f202d1a53289e0239cdbecf6a88aedb70e7ad91",
     "results/ci/validation_receipt.json": "2f202d1a53289e0239cdbecf6a88aedb70e7ad91"
    },
+   "slot_receipt_provenance": {
+    "results/ci/github_actions_full_receipt.json": {
+     "action": "no cross-wave reuse is detected; the ordinary content-hash, cleanliness and step-status gates still decide whether this receipt is evidence",
+     "codes": [],
+     "first_missing_last_archive_file": null,
+     "last_archive": "w11",
+     "missing_last_archive_files": 0,
+     "moved": false,
+     "open_wave": "w13",
+     "run_before_last_archive": false,
+     "run_commit": "2f202d1a53289e0239cdbecf6a88aedb70e7ad91",
+     "schema": "malha-receipt-provenance/1",
+     "status": "open_wave_candidate",
+     "stored_sources": [],
+     "stored_waves": []
+    },
+    "results/ci/github_actions_receipt.json": {
+     "action": "no cross-wave reuse is detected; the ordinary content-hash, cleanliness and step-status gates still decide whether this receipt is evidence",
+     "codes": [],
+     "first_missing_last_archive_file": null,
+     "last_archive": "w11",
+     "missing_last_archive_files": 0,
+     "moved": false,
+     "open_wave": "w13",
+     "run_before_last_archive": false,
+     "run_commit": "2f202d1a53289e0239cdbecf6a88aedb70e7ad91",
+     "schema": "malha-receipt-provenance/1",
+     "status": "open_wave_candidate",
+     "stored_sources": [],
+     "stored_waves": []
+    },
+    "results/ci/validation_receipt.json": {
+     "action": "no cross-wave reuse is detected; the ordinary content-hash, cleanliness and step-status gates still decide whether this receipt is evidence",
+     "codes": [],
+     "first_missing_last_archive_file": null,
+     "last_archive": "w11",
+     "missing_last_archive_files": 0,
+     "moved": false,
+     "open_wave": "w13",
+     "run_before_last_archive": false,
+     "run_commit": "2f202d1a53289e0239cdbecf6a88aedb70e7ad91",
+     "schema": "malha-receipt-provenance/1",
+     "status": "open_wave_candidate",
+     "stored_sources": [],
+     "stored_waves": []
+    }
+   },
    "verdict": "atomic",
    "wave": "w13"
   },
@@ -424,6 +726,53 @@
     "results/ci/github_actions_full_receipt.json": "d4d3ef33229c861fa656a378eaaec3330cb6c675",
     "results/ci/github_actions_receipt.json": "d4d3ef33229c861fa656a378eaaec3330cb6c675",
     "results/ci/validation_receipt.json": "d4d3ef33229c861fa656a378eaaec3330cb6c675"
+   },
+   "slot_receipt_provenance": {
+    "results/ci/github_actions_full_receipt.json": {
+     "action": "no cross-wave reuse is detected; the ordinary content-hash, cleanliness and step-status gates still decide whether this receipt is evidence",
+     "codes": [],
+     "first_missing_last_archive_file": null,
+     "last_archive": "w13",
+     "missing_last_archive_files": 0,
+     "moved": false,
+     "open_wave": "w14",
+     "run_before_last_archive": false,
+     "run_commit": "d4d3ef33229c861fa656a378eaaec3330cb6c675",
+     "schema": "malha-receipt-provenance/1",
+     "status": "open_wave_candidate",
+     "stored_sources": [],
+     "stored_waves": []
+    },
+    "results/ci/github_actions_receipt.json": {
+     "action": "no cross-wave reuse is detected; the ordinary content-hash, cleanliness and step-status gates still decide whether this receipt is evidence",
+     "codes": [],
+     "first_missing_last_archive_file": null,
+     "last_archive": "w13",
+     "missing_last_archive_files": 0,
+     "moved": false,
+     "open_wave": "w14",
+     "run_before_last_archive": false,
+     "run_commit": "d4d3ef33229c861fa656a378eaaec3330cb6c675",
+     "schema": "malha-receipt-provenance/1",
+     "status": "open_wave_candidate",
+     "stored_sources": [],
+     "stored_waves": []
+    },
+    "results/ci/validation_receipt.json": {
+     "action": "no cross-wave reuse is detected; the ordinary content-hash, cleanliness and step-status gates still decide whether this receipt is evidence",
+     "codes": [],
+     "first_missing_last_archive_file": null,
+     "last_archive": "w13",
+     "missing_last_archive_files": 0,
+     "moved": false,
+     "open_wave": "w14",
+     "run_before_last_archive": false,
+     "run_commit": "d4d3ef33229c861fa656a378eaaec3330cb6c675",
+     "schema": "malha-receipt-provenance/1",
+     "status": "open_wave_candidate",
+     "stored_sources": [],
+     "stored_waves": []
+    }
    },
    "verdict": "atomic",
    "wave": "w14"
@@ -481,6 +830,53 @@
     "results/ci/github_actions_receipt.json": "57c2f6fb82a3c56dffca7fe673281702362a4f3f",
     "results/ci/validation_receipt.json": "57c2f6fb82a3c56dffca7fe673281702362a4f3f"
    },
+   "slot_receipt_provenance": {
+    "results/ci/github_actions_full_receipt.json": {
+     "action": "no cross-wave reuse is detected; the ordinary content-hash, cleanliness and step-status gates still decide whether this receipt is evidence",
+     "codes": [],
+     "first_missing_last_archive_file": null,
+     "last_archive": "w14",
+     "missing_last_archive_files": 0,
+     "moved": false,
+     "open_wave": "w15",
+     "run_before_last_archive": false,
+     "run_commit": "57c2f6fb82a3c56dffca7fe673281702362a4f3f",
+     "schema": "malha-receipt-provenance/1",
+     "status": "open_wave_candidate",
+     "stored_sources": [],
+     "stored_waves": []
+    },
+    "results/ci/github_actions_receipt.json": {
+     "action": "no cross-wave reuse is detected; the ordinary content-hash, cleanliness and step-status gates still decide whether this receipt is evidence",
+     "codes": [],
+     "first_missing_last_archive_file": null,
+     "last_archive": "w14",
+     "missing_last_archive_files": 0,
+     "moved": false,
+     "open_wave": "w15",
+     "run_before_last_archive": false,
+     "run_commit": "57c2f6fb82a3c56dffca7fe673281702362a4f3f",
+     "schema": "malha-receipt-provenance/1",
+     "status": "open_wave_candidate",
+     "stored_sources": [],
+     "stored_waves": []
+    },
+    "results/ci/validation_receipt.json": {
+     "action": "no cross-wave reuse is detected; the ordinary content-hash, cleanliness and step-status gates still decide whether this receipt is evidence",
+     "codes": [],
+     "first_missing_last_archive_file": null,
+     "last_archive": "w14",
+     "missing_last_archive_files": 0,
+     "moved": false,
+     "open_wave": "w15",
+     "run_before_last_archive": false,
+     "run_commit": "57c2f6fb82a3c56dffca7fe673281702362a4f3f",
+     "schema": "malha-receipt-provenance/1",
+     "status": "open_wave_candidate",
+     "stored_sources": [],
+     "stored_waves": []
+    }
+   },
    "verdict": "atomic",
    "wave": "w15"
   },
@@ -536,6 +932,53 @@
     "results/ci/github_actions_full_receipt.json": "0d78a2977afaf09c48485dce5662f7580710f746",
     "results/ci/github_actions_receipt.json": "0d78a2977afaf09c48485dce5662f7580710f746",
     "results/ci/validation_receipt.json": "0d78a2977afaf09c48485dce5662f7580710f746"
+   },
+   "slot_receipt_provenance": {
+    "results/ci/github_actions_full_receipt.json": {
+     "action": "no cross-wave reuse is detected; the ordinary content-hash, cleanliness and step-status gates still decide whether this receipt is evidence",
+     "codes": [],
+     "first_missing_last_archive_file": null,
+     "last_archive": "w15",
+     "missing_last_archive_files": 0,
+     "moved": false,
+     "open_wave": "w16",
+     "run_before_last_archive": false,
+     "run_commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+     "schema": "malha-receipt-provenance/1",
+     "status": "open_wave_candidate",
+     "stored_sources": [],
+     "stored_waves": []
+    },
+    "results/ci/github_actions_receipt.json": {
+     "action": "no cross-wave reuse is detected; the ordinary content-hash, cleanliness and step-status gates still decide whether this receipt is evidence",
+     "codes": [],
+     "first_missing_last_archive_file": null,
+     "last_archive": "w15",
+     "missing_last_archive_files": 0,
+     "moved": false,
+     "open_wave": "w16",
+     "run_before_last_archive": false,
+     "run_commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+     "schema": "malha-receipt-provenance/1",
+     "status": "open_wave_candidate",
+     "stored_sources": [],
+     "stored_waves": []
+    },
+    "results/ci/validation_receipt.json": {
+     "action": "no cross-wave reuse is detected; the ordinary content-hash, cleanliness and step-status gates still decide whether this receipt is evidence",
+     "codes": [],
+     "first_missing_last_archive_file": null,
+     "last_archive": "w15",
+     "missing_last_archive_files": 0,
+     "moved": false,
+     "open_wave": "w16",
+     "run_before_last_archive": false,
+     "run_commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+     "schema": "malha-receipt-provenance/1",
+     "status": "open_wave_candidate",
+     "stored_sources": [],
+     "stored_waves": []
+    }
    },
    "verdict": "atomic",
    "wave": "w16"

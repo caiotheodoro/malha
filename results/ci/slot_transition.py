@@ -41,7 +41,10 @@ hold. The record does not depend on HEAD: it names commits. What does depend on 
 is printed by `gate` and committed nowhere, because the closing run of the open wave
 changes it: that every later record in the tree was added by a descendant of the archive
 commit, that no wave closed by an earlier order has files of its own, and that no
-receipt in the slot is a moved one.
+receipt in the slot is a moved one. The gate also prints one parseable
+`RECEIPT_STATUS` JSON row per slot receipt, for a pass and for a missing, red, stale or
+moved row alike, plus an ACTION line when the safe repair is to run the open wave's
+receipt commands rather than copy or delete old bytes.
 
 The script sits under results/ci/ for the reason closing_record.py does. Its tests are
 source (tests/test_slot_transition.py).
@@ -346,13 +349,57 @@ def tree_problems(ci_dir: Path = HERE, repo: Path = ROOT, record: dict | None = 
     return bad
 
 
+def slot_receipt_statuses(ci_dir: Path = HERE, repo: Path = ROOT) -> list[dict]:
+    """Machine-readable state of every top-level receipt in the slot.
+
+    A row exists for a missing, invalid, red, stale, moved and current receipt alike. The
+    status `stale_moved_archived_receipt` is therefore distinguishable from both a fresh
+    red run of the open wave and a merely stale hash: it is the wave-17 failure mode in
+    which green wave-16 bytes were left in the wave-17 slot.
+    """
+    rows = []
+    head_content = ci.content_tree_sha256("HEAD")
+    blobs = ci.archive_blobs(repo)
+    open_wave = cr.open_wave()
+    for p in ci.RECEIPTS:
+        f = ci_dir / Path(p).name
+        if not f.is_file():
+            rows.append({"schema": "malha-slot-receipt-status/1", "path": p,
+                         "status": "missing_receipt", "codes": ["missing_receipt"],
+                         "open_wave": open_wave, "action": "run the open wave's receipt commands"})
+            continue
+        data = f.read_bytes()
+        try:
+            r = json.loads(data)
+            problems = ci.receipt_problems(r, head_content)
+        except ValueError:
+            r = {}
+            problems = ["the receipt is not a JSON object"]
+        provenance = cr.moved_receipt_report(data, repo, blobs=blobs)
+        row = ci.receipt_status_payload(p, r, problems, provenance)
+        row["open_wave"] = open_wave
+        rows.append(row)
+    return rows
+
+
 def gate(out=print) -> int:
     """Exit 0 when the slot holds nothing moved. A receipt the archived wave left in the
     slot is a refusal: it is what the tree holds until the closing run replaces it, and
     the gate is asked at a closed head (`make closure-verify`)."""
     bad = tree_problems()
+    rows = slot_receipt_statuses()
+    for row in rows:
+        out("slot transition gate: RECEIPT_STATUS " + json.dumps(row, sort_keys=True))
     for p in bad:
         out(f"slot transition gate: REFUSED ({p})")
+    if bad:
+        moved = [r for r in rows if r.get("provenance_status") in ("moved_archived_receipt",
+                                                                   "pre_archive_receipt")]
+        if moved:
+            out("slot transition gate: ACTION (leave every stale/moved row visible; do not cite, "
+                "copy, delete or rewrite it as evidence of the open wave. Replace the slot only "
+                "by running the open wave's receipt commands at its current pushed-head entry, "
+                "then rerun make slot-transition-gate and make evidence-atomicity-gate.)")
     if not bad:
         opened = [w for w in cr.WAVES if w not in cr.ARCHIVED]
         out("slot transition gate: ok (no receipt in the slot is a stored or archived one, "

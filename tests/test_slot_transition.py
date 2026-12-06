@@ -110,6 +110,36 @@ def test_negative_control_the_receipts_wave_11_left_in_the_slot_pass_every_hash_
     assert "does not hold the archive of w16" in only
 
 
+def test_negative_control_wave_16_bytes_substituted_in_the_wave_17_slot_are_machine_typed(tmp_path):
+    """The exact wave-17 boundary failure: every copied wave-16 receipt is green evidence of
+    wave 16, but in the open slot it is a stale moved row of wave 17, never a pass."""
+    for n in NAMES:
+        shutil.copy(ROOT / ci.CI_DIR / "w16" / n, tmp_path / n)
+    rows = {r["path"]: r for r in st.slot_receipt_statuses(tmp_path, ROOT)}
+    assert set(rows) == set(ci.RECEIPTS)
+    for row in rows.values():
+        assert row["status"] == "stale_moved_archived_receipt"
+        assert row["open_wave"] == "w17" and row["last_archive"] == "w16"
+        assert row["provenance_status"] == "moved_archived_receipt"
+        assert "byte_identical_to_stored_receipt" in row["codes"]
+        assert "run_before_last_archive" in row["codes"] and "stale_content" in row["codes"]
+        assert row["stored_sources"] and all(f"/w16/{Path(row['path']).name}" in p
+                                            for p in row["stored_sources"])
+        assert "leave the stale/moved row visible" in row["action"]
+    rc, verdict = cr.check_output(tmp_path, "HEAD")
+    assert rc == 1 and verdict.count("MOVED+NOT CURRENT/GREEN") == 3
+    lines: list[str] = []
+    # The committed tree is in exactly this boundary state after the wave-17 archive; the
+    # gate must say so in machine-readable rows without hiding the refusal text.
+    assert st.gate(out=lines.append) == st.REFUSED
+    machine = [json.loads(ln.split("RECEIPT_STATUS ", 1)[1]) for ln in lines
+               if ln.startswith("slot transition gate: RECEIPT_STATUS ")]
+    assert [r["status"] for r in machine] == ["stale_moved_archived_receipt"] * 3
+    assert any(ln.startswith("slot transition gate: ACTION") and "receipt commands" in ln
+               for ln in lines)
+    assert any("not a run of the open wave" in ln for ln in lines)
+
+
 def test_negative_control_a_record_of_the_open_wave_rendered_from_moved_receipts_says_no(tmp_path, monkeypatch):
     content = ci.content_tree_sha256(cr.W11_RECEIPT_COMMIT)
     for n in (*NAMES, Path(ci.OBSERVATION).name, "fresh_clone_run.json"):

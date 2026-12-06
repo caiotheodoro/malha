@@ -25,7 +25,8 @@ after it. It never names the commit that carries it. HEAD is `closed` when
   - HEAD differs from S only in layer paths (equal source digests),
   - the preflight quotes S, the cross-gzip receipt and the package section of
     the offline proof were measured from S with the builders HEAD has, and
-  - the three CI receipts are green and about the contents of HEAD.
+  - the three CI receipts are green, about the contents of HEAD, and not stored or
+    archived bytes moved across a wave boundary.
 
 Every check reads contents, so the order is enforced by the checks: redoing a
 layer changes what the later ones are about, and they stop holding until they
@@ -311,15 +312,19 @@ def offline_proof_layer(repo: Path, src: str) -> list[str]:
 
 
 def ci_layer(repo: Path, src: str) -> list[str]:
-    """Each of the three receipts must be green and about HEAD's contents. A receipt run at
-    a commit that HEAD differs from only in publish-run files is about the validated tree."""
+    """Each receipt must be green, about HEAD's contents and a fresh run of the open wave.
+    A receipt run at a commit that HEAD differs from only in publish-run files is about the
+    validated tree; that relaxation never applies to stored or archived bytes moved in the slot."""
     bad = []
     head_content = content_digest("HEAD", repo)
+    blobs = ci.archive_blobs(repo)
     for rel in ci.RECEIPTS:
         r = read_json(repo, rel)
         if r is None:
             bad.append(f"{rel} is absent")
             continue
+        provenance = ci.moved_receipt_report((repo / rel).read_bytes(), repo, blobs=blobs)
+        bad += [f"{rel}: {p}" for p in provenance["problems"]]
         problems = ci.receipt_problems(r, head_content)
         stale = [p for p in problems if p.startswith("stale")]
         run_at = str(r.get("commit"))

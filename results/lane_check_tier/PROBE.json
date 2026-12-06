@@ -1,5 +1,5 @@
 {
-  "commit": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
+  "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -7,22 +7,24 @@
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
   "paths_changed_outside_this_lane_s_files": [
-    "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
-    "docs/V3X_SEED521_EXECUTION_READINESS.md",
-    "docs/V3X_SEED521_OWNER_READINESS.md",
-    "docs/W17_INTEGRATION_REPORT.md",
-    "results/owner_decision_execution_dossier/DOSSIER.json",
-    "results/revenue_field_deepening/deepening.json",
-    "results/revenue_field_execution/execution.json",
-    "results/v3x_seed521/execution_readiness/REPORT.json",
-    "results/v3x_seed521/owner_readiness/REPORT.json"
+    "results/ci/closing_record.py",
+    "results/ci/evidence_atomicity.py",
+    "results/ci/evidence_atomicity/ATOMICITY.json",
+    "results/ci/evidence_atomicity/README.md",
+    "results/ci/slot_transition.py",
+    "scripts/release_ordering.py",
+    "tests/test_ci_validate.py",
+    "tests/test_evidence_atomicity.py",
+    "tests/test_release_ordering.py",
+    "tests/test_slot_transition.py"
   ],
   "rows_probed_at": {
     "owner-decision-dossier-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
     "revenue-field-cascade-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
     "revenue-field-deepening-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
     "seed521-execution-readiness-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
-    "seed521-owner-readiness-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a"
+    "seed521-owner-readiness-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
+    "slot-transition-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495"
   },
   "schema": "malha-lane-check-tier-probe/1",
   "targets": [
@@ -69,7 +71,7 @@
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "results/ci/slot_transition.py": "affb220d1cf1de007b0e1b9f059c466fd4322dcc"
+        "results/ci/slot_transition.py": "7357edc334f74c94ae444b9370c2000d35d3cb03"
       },
       "target": "slot-transition-check"
     },

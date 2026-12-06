@@ -1,14 +1,14 @@
 {
-  "aggregate_or_suite_targets": 45,
+  "aggregate_or_suite_targets": 44,
   "base": "62cec51bc672fddd502334ccdcef64a147e90898",
   "decision": "D233",
   "extends": "D202",
   "placements": {
-    "closed_head_tier": 11,
+    "closed_head_tier": 10,
     "existing_gate": 1,
     "receipt_tier": 27,
     "suite": 6,
-    "worker_only": 61
+    "worker_only": 62
   },
   "reading": [
     "a builder or tool outside the tiers is not an unaggregated check",
@@ -21,7 +21,7 @@
   "what": "the aggregate-coverage reading of the lane-check table: which rows run in the receipt or closed-head tier, an existing gate or the suite, and why each worker-only row is outside; derived from scripts/lane_check_tier.py, with no typed count",
   "worker_only": {
     "by_kind": {
-      "awaiting_closed_experiment": 2,
+      "awaiting_closed_experiment": 3,
       "builder_writes_artifacts": 26,
       "covered_strong_check": 3,
       "tool_clone_state": 2,
@@ -32,10 +32,16 @@
     },
     "by_role": {
       "builder": 26,
-      "check": 5,
+      "check": 6,
       "tool": 30
     },
     "check_rows": [
+      {
+        "decision": "D190",
+        "kind": "awaiting_closed_experiment",
+        "target": "slot-transition-check",
+        "wanted": "closed_head_tier"
+      },
       {
         "covered_by": "seed521-blast-radius-check",
         "decision": "D198",
@@ -70,8 +76,8 @@
         "wanted": "closed_head_tier"
       }
     ],
-    "checks": 5,
+    "checks": 6,
     "non_checks": 56,
-    "total": 61
+    "total": 62
   }
 }

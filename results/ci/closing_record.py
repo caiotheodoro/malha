@@ -28,7 +28,8 @@ A later wave adds its own entry to WAVES with ref "HEAD" and its own header text
 
 A receipt in the slot of the open wave is also asked where it comes from (D190,
 moved_receipt_problems): the bytes of a stored receipt, or a run of a commit that did not
-yet hold the last archive, is marked MOVED in the verdict block and the verdict is no.
+yet hold the last archive, is marked MOVED in the verdict block and the verdict is no;
+a row that is both moved and red or stale is marked MOVED+NOT CURRENT/GREEN.
 
 The header of the open wave's record says nothing typed about who wrote it or when
 (D132). An earlier header said "written by the wave-N integration, in the commit that
@@ -303,38 +304,35 @@ def stale_slot_lines(src: Path, head_content: str) -> list[str]:
     return lines
 
 
-def _archive_blobs(repo: Path) -> dict[str, str]:
-    """Tracked path under results/ci/<directory>/ -> blob id, from the index of `repo`.
-    The top-level files of results/ci/ (the slot, the records, the programs) are not in it."""
-    p = subprocess.run(["git", "ls-files", "-s", "-z", "--", ci.CI_DIR + "/"], cwd=repo,
-                       capture_output=True, check=False)
-    out = {}
-    for row in p.stdout.split(b"\0"):
-        if b"\t" not in row:
-            continue
-        meta, path = row.split(b"\t", 1)
-        path = path.decode("utf-8", "surrogateescape")
-        if path.count("/") >= 3:
-            out[path] = meta.split()[1].decode()
-    return out
+def _archive_blobs(repo: Path, rev: str | None = None) -> dict[str, str]:
+    """Tracked path under results/ci/<directory>/ -> blob id; see ci_validate.py."""
+    return ci.archive_blobs(repo, rev=rev)
 
 
-def last_archived_files(repo: Path = ROOT) -> tuple[str | None, dict[str, str]]:
-    """The archive directory results/ci/w<N>/ with the largest N that holds a receipt, and
-    its own files (path -> blob id), read from the tree and from no table."""
-    names = {Path(p).name for p in ci.RECEIPTS}
-    blobs = _archive_blobs(repo)
-    waves = {}
-    for path in blobs:
-        parts = path.split("/")
-        if len(parts) == 4 and parts[3] in names and parts[2][:1] == "w" and parts[2][1:].isdigit():
-            waves[int(parts[2][1:])] = parts[2]
-    if not waves:
-        return None, {}
-    wave = waves[max(waves)]
-    prefix = f"{ci.CI_DIR}/{wave}/"
-    return wave, {p: b for p, b in blobs.items()
-                  if p.startswith(prefix) and "/" not in p[len(prefix):] and p != prefix + "README.md"}
+def last_archived_files(repo: Path = ROOT, blobs: dict[str, str] | None = None
+                        ) -> tuple[str | None, dict[str, str]]:
+    """The latest archive directory that holds a receipt, and its own files."""
+    return ci.last_archived_files(repo, blobs=blobs)
+
+
+def open_waves() -> list[str]:
+    """The waves whose closing records are about HEAD, in wave order."""
+    return sorted((w for w in WAVES if w not in ARCHIVED), key=lambda w: int(w[1:]))
+
+
+def open_wave() -> str | None:
+    """The one open wave when the registry has one; the highest one otherwise."""
+    waves = open_waves()
+    return waves[-1] if waves else None
+
+
+def moved_receipt_report(data: bytes, repo: Path = ROOT, blobs: dict[str, str] | None = None) -> dict:
+    """Machine-readable provenance of bytes found in the slot of the open wave.
+
+    The classifier itself lives in scripts/ci_validate.py, the one script this file already
+    imports for a sparse checkout. This wrapper adds the open wave named by this registry.
+    """
+    return ci.moved_receipt_report(data, repo, blobs=blobs, open_wave=open_wave())
 
 
 def moved_receipt_problems(data: bytes, repo: Path = ROOT) -> list[str]:
@@ -352,39 +350,7 @@ def moved_receipt_problems(data: bytes, repo: Path = ROOT) -> list[str]:
         the tree does: the run was made after the archive, on a tree that had it.
 
     Nothing is asked when the tree holds no archive directory."""
-    blobs = _archive_blobs(repo)
-    if not blobs:
-        return []
-    bad = []
-    mine = subprocess.run(["git", "hash-object", "--no-filters", "--stdin"], cwd=repo, input=data,
-                          capture_output=True, check=False).stdout.decode().strip()
-    wave, files = last_archived_files(repo)
-    # a copy the open wave's own walk keeps of a receipt a killed call left (D185,
-    # results/ci/closure_fixedpoint.py) is a copy of this wave's run, not a stored one: the
-    # walks of waves after the last archived one are not asked. Failed evidence there is
-    # not green and is refused for that.
-    last = int(wave[1:]) if wave else -1
-    own = re.compile(re.escape(ci.CI_DIR) + r"/walks/w(\d+)/")
-    same = sorted(p for p, b in blobs.items() if b == mine
-                  and not ((m := own.match(p)) and int(m.group(1)) > last))
-    if same:
-        bad.append("its bytes are those of " + ", ".join(f"`{p}`" for p in same[:3])
-                   + (" and others" if len(same) > 3 else "")
-                   + ": a stored receipt moved or left in the slot, not a run of the open wave")
-    try:
-        commit = json.loads(data).get("commit")
-    except ValueError:
-        commit = None
-    if wave is not None and isinstance(commit, str):
-        missing = [p for p, b in sorted(files.items())
-                   if subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"{commit}:{p}"],
-                                     cwd=repo, capture_output=True, check=False
-                                     ).stdout.decode().strip() != b]
-        if missing:
-            bad.append(f"the commit it names, `{commit[:12]}`, does not hold the archive of {wave} "
-                       f"as this tree does ({len(missing)} of {len(files)} file(s), first "
-                       f"`{missing[0]}`): the run was not made after that wave was archived")
-    return bad
+    return moved_receipt_report(data, repo)["problems"]
 
 
 def tests_of(r: dict) -> dict | None:
@@ -407,8 +373,9 @@ def check_output(src: Path, ref: str) -> tuple[int, str]:
         # its own directory against its own commit and keeps its bytes
         moved = moved_receipt_problems(f.read_bytes()) if ref == "HEAD" else []
         rc = rc or bool(problems or moved)
-        lines.append(f"{'NOT CURRENT/GREEN' if problems else 'MOVED' if moved else 'ok'} {p}"
-                     + "".join(f"\n  - {x}" for x in problems + moved))
+        label = ("MOVED+NOT CURRENT/GREEN" if problems and moved else
+                 "NOT CURRENT/GREEN" if problems else "MOVED" if moved else "ok")
+        lines.append(f"{label} {p}" + "".join(f"\n  - {x}" for x in problems + moved))
     return int(rc), "\n".join(lines)
 
 

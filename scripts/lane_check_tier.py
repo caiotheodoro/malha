@@ -102,8 +102,11 @@ TABLE = [
     # D190: the slot changes hands
     row("slot-transition-gate", "D190", CHECK, EXISTING,
         "already a gate of closure-verify (closure_runbook.VERIFY, tests/test_slot_transition.py)"),
-    row("slot-transition-check", "D190", CHECK, CLOSED,
-        "reads results/ci/slot_transition/ and the slot from git; seconds; no test runs the command on the tree"),
+    row("slot-transition-check", "D190", CHECK, WORKER,
+        "reads results/ci/slot_transition/ and the slot from git; seconds. The wave-16 experiment is of "
+        "entry-program bytes before the wave-18 provenance hardening and is superseded under the "
+        "byte-applicability rule; a closed-wave experiment of the current bytes is still owed",
+        wanted=CLOSED),
     # D192: local final-head rows as a file
     row("final-head-local-check", "D192", CHECK, CLOSED,
         "reads the store under results/ci/final_head_local/, which no receipt hashes; seconds"),
@@ -432,6 +435,7 @@ WORKER_JUSTIFICATIONS = {
     "repro-pool-full-receipt": {"kind": TOOL_HOST_OR_NETWORK},
     "repro-pool-container-full-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
     "repro-pool-container-full-receipt": {"kind": TOOL_HOST_OR_NETWORK},
+    "slot-transition-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "slot-handover-rehearsal-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "slot-handover-rehearsal": {"kind": BUILDER_WRITES},
     "slot-handover-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},

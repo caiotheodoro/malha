@@ -324,19 +324,19 @@ def test_run_step_command_and_receipt_field(monkeypatch, tmp_path):
     rec = B.load()
     a = argparse.Namespace(tier="validate", out=str(tmp_path / "r.json"),
                            logdir=str(tmp_path / "logs"), frozen_base=None, tmpdir=None)
-    ci.cmd_run(a)
+    ci.cmd_run_locked(a)
     fb = json.loads((tmp_path / "r.json").read_text())["frozen_base"]
     assert seen[-1] == ["make", "frozen-gate"]
     assert fb == B.describe(rec) and "also" not in fb
     assert fb["commit"] == rec["bases"][-1]["commit"] and fb["role"] == "previous_integrated_head"
     a.frozen_base = "HEAD"
-    ci.cmd_run(a)
+    ci.cmd_run_locked(a)
     fb = json.loads((tmp_path / "r.json").read_text())["frozen_base"]
     assert seen[-1] == ["make", "frozen-gate", "BASE=HEAD"]
     assert fb["commit"] == rec["bases"][-1]["commit"]                 # still the record's head
     assert fb["also"] == {"ref": "HEAD", "commit": ci.git("rev-parse", "HEAD")}
     a.frozen_base = "no-such-ref"
-    ci.cmd_run(a)
+    ci.cmd_run_locked(a)
     r = json.loads((tmp_path / "r.json").read_text())
     assert r["steps"][0]["status"] == "not_run" and not r["all_steps_passed"]
     assert r["frozen_base"]["also"] == {"ref": "no-such-ref", "commit": None}

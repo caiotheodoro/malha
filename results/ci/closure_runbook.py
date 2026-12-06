@@ -407,7 +407,16 @@ def run_step(repo: Path, p: dict, *, runner=default_runner, push: bool = False,
         raise Refused(f"{record_path(p['wave'])} was rendered and its verdict line is not yes; "
                       "it is left in the working tree and not committed")
     if st["commits"] and changed:
-        ro.git("add", "-A", "--", *st["paths"], repo=repo)
+        # A synthetic repair world need not carry every exact artifact of a layer.
+        # A missing untracked exact path is not a git pathspec; skipping it here is not
+        # a relaxation, because the layer check above decides whether the artifact is
+        # absent or stale. A tracked path is kept even when deleted so deletion is staged.
+        add_paths = []
+        for rel in st["paths"]:
+            if (repo / rel).exists() or ro.git("ls-files", "--", rel, repo=repo):
+                add_paths.append(rel)
+        if add_paths:
+            ro.git("add", "-A", "--", *add_paths, repo=repo)
         said = " && ".join(" ".join(c) for c in st["commands"]) or "no command"
         ro.git("commit", "-q", "-m",
                f"{ro.DECISION} closing order, wave {p['wave']}, step `{st['id']}` ({said}): "

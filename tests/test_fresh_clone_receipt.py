@@ -209,15 +209,15 @@ def test_run_with_tmpdir_gives_every_step_that_directory_and_says_so(monkeypatch
     a = argparse.Namespace(tier="validate", out=str(tmp_path / "r.json"),
                            logdir=str(tmp_path / "logs"), frozen_base="HEAD",
                            tmpdir=str(private))
-    ci.cmd_run(a)
+    ci.cmd_run_locked(a)
     assert (tmp_path / "logs" / "probe.log").read_text().strip() == str(private.resolve())
     monkeypatch.setenv("OMP_THREAD_LIMIT", "1")
-    ci.cmd_run(a)
+    ci.cmd_run_locked(a)
     written = json.loads((tmp_path / "r.json").read_text())
     assert written["tmpdir"].startswith("private") and written["omp_thread_limit"] == "1"
     monkeypatch.delenv("OMP_THREAD_LIMIT")
     a.tmpdir = None
-    ci.cmd_run(a)
+    ci.cmd_run_locked(a)
     written = json.loads((tmp_path / "r.json").read_text())
     assert written["tmpdir"] == "inherited" and written["omp_thread_limit"] is None
 

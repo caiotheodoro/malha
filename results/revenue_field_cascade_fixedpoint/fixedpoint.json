@@ -5,32 +5,6 @@
   {
    "command": [
     "make",
-    "revenue-field-rehearsal"
-   ],
-   "exit_code": 0,
-   "output_bytes_committed": false,
-   "round": 1,
-   "stage": "rehearsal",
-   "stderr_line_count": 0,
-   "stdout_line_count": 2,
-   "target": "revenue-field-rehearsal"
-  },
-  {
-   "command": [
-    "make",
-    "revenue-field-deepening"
-   ],
-   "exit_code": 0,
-   "output_bytes_committed": false,
-   "round": 1,
-   "stage": "deepening",
-   "stderr_line_count": 0,
-   "stdout_line_count": 1,
-   "target": "revenue-field-deepening"
-  },
-  {
-   "command": [
-    "make",
     "revenue-field-execution"
    ],
    "exit_code": 0,
@@ -40,32 +14,6 @@
    "stderr_line_count": 0,
    "stdout_line_count": 1,
    "target": "revenue-field-execution"
-  },
-  {
-   "command": [
-    "make",
-    "seed521-decision-consequence"
-   ],
-   "exit_code": 0,
-   "output_bytes_committed": false,
-   "round": 1,
-   "stage": "seed521_decision_consequence",
-   "stderr_line_count": 0,
-   "stdout_line_count": 2,
-   "target": "seed521-decision-consequence"
-  },
-  {
-   "command": [
-    "make",
-    "seed521-execution-readiness"
-   ],
-   "exit_code": 0,
-   "output_bytes_committed": false,
-   "round": 1,
-   "stage": "seed521_execution_readiness",
-   "stderr_line_count": 0,
-   "stdout_line_count": 2,
-   "target": "seed521-execution-readiness"
   },
   {
    "command": [
@@ -109,18 +57,10 @@
     "seed521_execution_readiness"
    ],
    "directly_stale_stages": [
-    "rehearsal",
-    "deepening",
-    "execution",
-    "seed521_decision_consequence",
-    "seed521_execution_readiness"
+    "execution"
    ],
    "rebuild_order": [
-    "rehearsal",
-    "deepening",
-    "execution",
-    "seed521_decision_consequence",
-    "seed521_execution_readiness"
+    "execution"
    ],
    "rebuild_order_valid": true,
    "round": 1,

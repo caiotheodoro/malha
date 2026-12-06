@@ -42,6 +42,7 @@
         w16-adversarial-audit w16-adversarial-audit-check \
         w17-adversarial-audit w17-adversarial-audit-check \
         w18-adversarial-audit w18-adversarial-audit-check \
+        w19-ready-verifier-audit w19-ready-verifier-audit-check \
         skip-reconcile skip-reconcile-check skip-explain \
         skip-profile-replay skip-profile-check skip-profile-reach skip-profile-render \
         slot-tier slot-guard-check slot-guard-reach \
@@ -836,6 +837,12 @@ w18-adversarial-audit:  ## D261: rebuild the audit of the wave-18 integrated hea
 
 w18-adversarial-audit-check:  ## D261: write nothing; fails when the stored wave-18 red evidence is not exact-head logical-test evidence, when an environmental explanation is invented, when stale generated artifacts or integration ordering omissions are hidden, when wave-17 closure or owner debt is claimed closed, when a frozen/sealed input moved, or when the record is not its rendering (also in the test suite)
 	@uv run python scripts/w18_adversarial_audit.py check
+
+w19-ready-verifier-audit:  ## D270: rebuild the audit of the ready wave-19 integrated head from git, committed artifacts and the committed hosted observations/receipt bytes (readiness scope, exact-head green evidence, portable red intermediate evidence, generated fixed points, closure/container/lane-tier limits, scientific and owner boundaries); writes results/audit/w19_ready_verifier/AUDIT.json and AUDIT.md, no network
+	@uv run python scripts/w19_ready_verifier_audit.py build --write
+
+w19-ready-verifier-audit-check:  ## D270: write nothing; fails when exact-head green hosted evidence or the red intermediate evidence is absent, altered, miscounted or overclaimed, when the release-source ancestor is misread as final-head evidence, when closure/container/lane/owner debt is claimed closed, when a frozen/sealed input moved, or when the record is not its rendering (also in the test suite)
+	@uv run python scripts/w19_ready_verifier_audit.py check
 
 release-records-status:  ## D171: print the ledger rows and the owner's choices; writes nothing
 	@uv run python scripts/release_record_ledger.py status

@@ -422,6 +422,13 @@ TABLE = [
         "would repeat the suite test",
         test="tests/test_w18_adversarial_audit.py::test_the_committed_record_is_current_and_is_its_rendering"),
     row("w18-adversarial-audit", "D261", BUILDER, WORKER, "writes the audit record"),
+    # D270: the audit of the ready wave-19 head
+    row("w19-ready-verifier-audit-check", "D270", CHECK, SUITE,
+        "the suite runs the same read-only check on the committed audit; the target would repeat the "
+        "suite test. The audit reads committed hosted evidence under results/audit/ and immutable git "
+        "blobs of the audited head, including historical results/ci/ blobs, not the moving slot",
+        test="tests/test_w19_ready_verifier_audit.py::test_the_committed_record_is_current_and_is_its_rendering"),
+    row("w19-ready-verifier-audit", "D270", BUILDER, WORKER, "writes the audit record"),
     # D238: exact-final-head local-row export tracking
     row("final-head-export-tracking-check", "D238", CHECK, SUITE,
         "the suite runs the same read-only check on the committed tracking record; it reads the "
@@ -586,6 +593,7 @@ WORKER_JUSTIFICATIONS = {
     "w16-adversarial-audit": {"kind": BUILDER_WRITES},
     "w17-adversarial-audit": {"kind": BUILDER_WRITES},
     "w18-adversarial-audit": {"kind": BUILDER_WRITES},
+    "w19-ready-verifier-audit": {"kind": BUILDER_WRITES},
     "final-head-export-tracking": {"kind": BUILDER_WRITES},
     "owner-decision-dossier": {"kind": BUILDER_WRITES},
     "h5-statistical": {"kind": BUILDER_WRITES},
@@ -811,8 +819,10 @@ def probe(root: Path = ROOT, table: list[dict] = TABLE, python: str = sys.execut
 
 def _own_path(rel: str) -> bool:
     return (rel.startswith((OUT_DIR + "/", "results/v22_h5_statistical/",
-                            "results/owner_decision_execution_dossier/"))
+                            "results/owner_decision_execution_dossier/",
+                            "results/audit/w19_ready_verifier/"))
             or rel in (DOC, "scripts/lane_check_tier.py", "tests/test_lane_check_tier.py",
+                       "scripts/w19_ready_verifier_audit.py", "tests/test_w19_ready_verifier_audit.py",
                        "scripts/lane_closedwave_debt.py", "tests/test_lane_closedwave_debt.py",
                        "scripts/lane_closedwave_readiness.py", "tests/test_lane_closedwave_readiness.py",
                        "scripts/lane_closedwave_experiment.py", "tests/test_lane_closedwave_experiment.py",

@@ -3,20 +3,34 @@
  "baseline_scratch_validation_errors": [],
  "decision": "D244",
  "digests": {
-  "after_stable_control_sha256": "b99f47104107d7bafc7f3128d2a25d1d9939823088b5571590b85eedbf8bd4d5",
-  "after_volatile_mutation_sha256": "f73c87235a60be73873de8e0cd23d483e51a4c3a0a003a331c141cb1ca3fc9dd",
-  "before_volatile_mutation_sha256": "f73c87235a60be73873de8e0cd23d483e51a4c3a0a003a331c141cb1ca3fc9dd"
+  "after_semantic_mutation_sha256": "787164e1417b8015c83b2ff73970f5e6383cc6e173023716f10d67844d6aabdd",
+  "after_stable_control_sha256": "79950f230e1016546b7a3f2c845afe53684dfb733b6d914919affef0404d47c8",
+  "after_volatile_mutation_sha256": "b461869eea9c3f311346d1ee70d4d8f66fa6da9efd6820f6eac11ee320404702",
+  "before_volatile_mutation_sha256": "b461869eea9c3f311346d1ee70d4d8f66fa6da9efd6820f6eac11ee320404702"
  },
  "generated_by": "scripts/owner_decision_execution_dossier.py",
  "limits": [
   "the rehearsal mutates a dependency-only scratch copy; it does not run the D107 closure order",
-  "semantic fields such as uploaded=false, blocker/credential state, verdicts and wording controls are intentionally not mutated away",
-  "a changed semantic verdict or go/no-go state is still expected to change or fail the dossier"
+  "semantic fields such as uploaded=false, blocker/credential state, verdicts and wording controls are intentionally not mutated away in the positive byte-regeneration row",
+  "the semantic mutation row is separate: a changed uploaded/not-uploaded state must move the dossier or fail validation",
+  "the synthetic future follower is evidence only about the classification rule; it is not a committed artifact and does not predict any particular future file"
  ],
  "mutations": {
+  "adversarial": {
+   "future_follower_forged_pin_refused": true,
+   "future_follower_path": "results/future_downstream/follower.json",
+   "future_follower_unpinned_by_default": true,
+   "semantic_uploaded_state_files_mutated": [
+    "release/hf-v2.2/UPLOAD_PLAN.json",
+    "results/release/hf_offline_proof.json"
+   ],
+   "volatile_command_injection_refused": true,
+   "volatile_hash_injection_refused": true
+  },
   "json_files": 10,
-  "text_files": 6
+  "text_files": 7
  },
+ "order_hardening_decision": "D258",
  "rows": [
   {
    "expected": "dossier bytes identical",
@@ -29,6 +43,7 @@
     "docs/PAPER_PREFLIGHT.md",
     "paper/arxiv/MANIFEST.json",
     "paper/arxiv/PREFLIGHT.json",
+    "paper/malha.pdf",
     "release/hf-v2.2/BUILDINFO.json",
     "release/hf-v2.2/MANIFEST.json",
     "release/hf-v2.2/REMOTE_STATE.json",
@@ -50,12 +65,45 @@
     "docs/HF_UPLOAD_RUNBOOK.md"
    ],
    "reading": "a stable upstream input remains byte-pinned; the rehearsal did not weaken evidence dependency"
+  },
+  {
+   "expected": "unclassified future follower is unpinned by default and a forged byte pin is refused",
+   "holds": true,
+   "id": "future_follower_forged_pin_refused",
+   "mutated_files": [
+    "results/future_downstream/follower.json"
+   ],
+   "reading": "a future downstream artifact cannot silently become a stable input merely by appearing in an exact-artifact row"
+  },
+  {
+   "expected": "copying a regenerated volatile command into semantic dossier fields is refused",
+   "holds": true,
+   "id": "volatile_command_transcription_refused",
+   "mutated_files": [],
+   "reading": "closure commands remain references into their current artifacts, not transcriptions"
+  },
+  {
+   "expected": "copying regenerated volatile hash provenance into semantic dossier fields is refused",
+   "holds": true,
+   "id": "volatile_hash_transcription_refused",
+   "mutated_files": [],
+   "reading": "hash, byte, commit and observation provenance cannot re-enter through consequences or prose"
+  },
+  {
+   "expected": "a true semantic state change moves the dossier or makes validation fail",
+   "holds": true,
+   "id": "semantic_state_mutation_moves_or_fails",
+   "mutated_files": [
+    "release/hf-v2.2/UPLOAD_PLAN.json",
+    "results/release/hf_offline_proof.json"
+   ],
+   "reading": "the fixed-point rule does not teach the dossier to ignore uploaded/not-uploaded evidence"
   }
  ],
  "scratch": {
   "committed_tree_mutated": false,
   "copied": {
-   "bytes": 13048036,
+   "bytes": 13068728,
    "files": 122
   },
   "kind": "temporary dependency-only copy",
@@ -63,10 +111,14 @@
  },
  "status": "pass",
  "verdict": {
+  "future_follower_forged_pin_refused": true,
   "no_owner_decision_written": true,
   "scratch_baseline_validates": true,
+  "semantic_state_mutation_moves_or_fails": true,
   "stable_input_negative_control_moves_dossier": true,
-  "volatile_closure_regeneration_is_fixed_point": true
+  "volatile_closure_regeneration_is_fixed_point": true,
+  "volatile_command_transcription_refused": true,
+  "volatile_hash_transcription_refused": true
  },
  "volatile_dependency_policy": {
   "paper/arxiv/MANIFEST.json": {
@@ -76,6 +128,10 @@
   "paper/arxiv/PREFLIGHT.json": {
    "phase": "preflight",
    "semantic_use": "abstract check names/statuses with hashes removed"
+  },
+  "paper/malha.pdf": {
+   "phase": "source_derived_package",
+   "semantic_use": "existence as the committed compiled paper; no page count, bytes or hash are carried"
   },
   "release/hf-v2.2/UPLOAD_PLAN.json": {
    "phase": "index",

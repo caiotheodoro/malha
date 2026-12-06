@@ -6,7 +6,7 @@ This dossier consolidates the execution evidence for the seven owner items left 
 
 Stable owner-package commands below are exact because they are copied or derived from the committed stable inputs at build time. Commands that live in closure-phase artifacts are **references**, not transcriptions: the upload plan and package manifests carry source-commit, hash and remote-observation bytes that the D107 order must regenerate after source paths are fixed. They are not executed here. Remote observations remain observations, not live guarantees; every external action must be preceded by the refresh/go-no-go command its own row names at the then-current head.
 
-Dependency repair `D244`: stable upstream inputs remain byte-pinned, while closure-phase/release-derived artifacts carry no byte hash in this dossier. The scratch fixed-point rehearsal is `results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json`; its negative control mutates a stable input and must change the dossier.
+Dependency repair `D244` plus order hardening `D258`: stable upstream inputs remain byte-pinned only when explicitly classified, while closure-phase/release-derived artifacts carry no byte hash in this dossier. The scratch fixed-point rehearsal is `results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json`; its negative controls mutate a stable input, forge a future-follower pin, transcribe volatile command/hash provenance and flip semantic upload state.
 
 | owner item | state now | owner decision file | execution boundary | rollback boundary |
 |---|---|---|---|---|
@@ -128,4 +128,4 @@ Dependency repair `D244`: stable upstream inputs remain byte-pinned, while closu
 
 ## Check
 
-`make owner-decision-dossier-check` regenerates the dossier and scratch fixed-point rehearsal in memory, compares all committed generated files byte-for-byte, verifies the seven-item schema, resolves stable artifact hashes, refuses byte pins on closure/release dependencies, checks the known owner-decision files are absent, checks source-specific open states, and refuses hidden weakening of the guarded close. `uv run python scripts/owner_decision_execution_dossier.py verify` is the read-only committed-record check.
+`make owner-decision-dossier-check` regenerates the dossier and scratch fixed-point rehearsal in memory, compares all committed generated files byte-for-byte, verifies the seven-item schema, resolves explicitly classified stable artifact hashes, refuses byte pins on closure/release dependencies and unclassified future followers, scans owner-item semantics for volatile command/hash/provenance transcription, checks the known owner-decision files are absent, checks source-specific open states, and refuses hidden weakening of the guarded close. `uv run python scripts/owner_decision_execution_dossier.py verify` is the read-only committed-record check.

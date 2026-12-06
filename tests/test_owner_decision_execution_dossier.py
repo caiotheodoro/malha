@@ -213,3 +213,87 @@ def test_script_is_a_writer_of_only_the_dossier_documents_and_fixedpoint_rehears
     ):
         assert forbidden not in text
     assert "It makes none of the decisions" in od.DOC.read_text()
+
+
+def test_compiled_paper_pdf_is_a_source_derived_volatile_follower_not_a_byte_pin():
+    row = next(
+        r for r in od.build()["owner_items"]["arxiv_submission"]["exact_artifacts"]
+        if r["path"] == "paper/malha.pdf"
+    )
+    assert od.volatile_artifact_phase("paper/malha.pdf") == "source_derived_package"
+    assert row["pinning"] == "not_byte_pinned"
+    assert row["dependency_phase"] == "source_derived_package"
+    assert "sha256" not in row and "bytes" not in row
+
+
+def test_every_byte_pinned_artifact_is_explicitly_classified():
+    for item in od.build()["owner_items"].values():
+        for row in item["exact_artifacts"]:
+            if row.get("pinning") == "byte_pinned_stable_input_or_upstream_artifact":
+                assert row["path"] in od.PINNED_STABLE_ARTIFACTS, row["path"]
+            elif row.get("self_generated") or row.get("expected", "present").startswith("absent"):
+                continue
+            else:
+                assert row["pinning"] == "not_byte_pinned", row
+                assert od.volatile_artifact_phase(row["path"]) == row["dependency_phase"]
+
+
+def test_unclassified_future_follower_is_unpinned_and_a_forged_pin_is_refused():
+    rel = "results/future_downstream/follower.json"
+    row = od.artifact(rel, "synthetic future downstream follower")
+    assert row["pinning"] == "unclassified_not_byte_pinned"
+    assert row["dependency_phase"] == "unclassified"
+    assert "sha256" not in row and "bytes" not in row
+
+    forged = dict(row)
+    forged["pinning"] = "byte_pinned_stable_input_or_upstream_artifact"
+    forged["sha256"] = "0" * 64
+    forged["bytes"] = 1
+    rep = copy.deepcopy(od.build())
+    rep["owner_items"]["huggingface_upload"]["exact_artifacts"].append(forged)
+    errors = od.validate_report(rep)
+    assert any("not classified as a stable pin or volatile follower" in e for e in errors)
+
+
+def test_volatile_command_hash_and_size_injections_are_refused():
+    plan = json.loads((ROOT / od.HF_PLAN).read_text())
+    planned_command = next(s["command"] for s in plan["steps"] if s.get("command"))
+    rep = copy.deepcopy(od.build())
+    rep["owner_items"]["huggingface_upload"]["consequences"]["adversarial_copied_command"] = planned_command
+    assert any("transcribes" in e or "volatile transcription" in e for e in od.validate_report(rep))
+
+    manifest = json.loads((ROOT / od.ARXIV_MANIFEST).read_text())
+    rep = copy.deepcopy(od.build())
+    rep["owner_items"]["arxiv_submission"]["consequences"]["adversarial_copied_tarball_hash"] = manifest["package"]["tarball_sha256"]
+    assert any("transcribes" in e or "volatile transcription" in e for e in od.validate_report(rep))
+
+    rep = copy.deepcopy(od.build())
+    rep["owner_items"]["arxiv_submission"]["consequences"]["adversarial_copied_tarball_bytes"] = manifest["package"]["tarball_bytes"]
+    assert any("transcribes" in e or "volatile transcription" in e for e in od.validate_report(rep))
+
+
+def test_fixedpoint_rehearsal_has_adversarial_future_follower_and_semantic_controls():
+    fp = od.fixedpoint_rehearsal()
+    rows = {r["id"]: r for r in fp["rows"]}
+    for row_id in (
+        "future_follower_forged_pin_refused",
+        "volatile_command_transcription_refused",
+        "volatile_hash_transcription_refused",
+        "semantic_state_mutation_moves_or_fails",
+    ):
+        assert rows[row_id]["holds"] is True, row_id
+    assert fp["digests"]["after_semantic_mutation_sha256"] != fp["digests"]["after_stable_control_sha256"]
+    assert fp["mutations"]["adversarial"]["future_follower_unpinned_by_default"] is True
+    assert fp["verdict"]["future_follower_forged_pin_refused"] is True
+
+
+def test_d107_layer_paths_are_classified_as_volatile_followers():
+    spec = importlib.util.spec_from_file_location("release_ordering_for_owner_dossier_test", ROOT / "scripts" / "release_ordering.py")
+    ro = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = ro
+    spec.loader.exec_module(ro)
+    for layer_name, prefixes, exact, _command, _may_name in ro.LAYERS:
+        for prefix in prefixes:
+            assert od.volatile_artifact_phase(prefix + "future-follower.json") == layer_name
+        for rel in exact:
+            assert od.volatile_artifact_phase(rel) == layer_name, rel

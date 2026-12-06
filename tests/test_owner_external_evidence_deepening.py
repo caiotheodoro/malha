@@ -45,7 +45,7 @@ def test_committed_report_and_markdown_are_exactly_what_the_script_writes():
     assert deep.DOC.read_text() == deep.render(report)
     assert report["_schema"] == deep.SCHEMA
     assert report["lane"] == "owner-external-evidence-consequence-deepening"
-    assert report["decision"] == "D281"
+    assert report["decision"] == "D288"
     assert report["input_packet"]["canonical_sha256"] == deep.sha_text(op.canon(op.build()))
 
 

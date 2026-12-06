@@ -131,8 +131,10 @@ PROOF_DOWNSTREAM = (
     "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json",
     "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.md",
     "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+    "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
     "docs/OWNER_DECISION_EXECUTION_DOSSIER.md",
     "docs/OWNER_OPERATOR_EVIDENCE_PACKET.md",
+    "docs/OWNER_EXTERNAL_EVIDENCE_DEEPENING.md",
 )
 # These files are release-derived evidence, not a D107 layer and not source. They
 # are regenerated after the proof layer and before the CI receipts; their own byte

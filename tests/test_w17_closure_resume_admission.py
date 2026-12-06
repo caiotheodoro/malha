@@ -1,4 +1,4 @@
-"""Focused checks for the wave-17 closure execution-resume admission artifact (D281)."""
+"""Focused checks for the wave-17 closure execution-resume admission artifact (D285)."""
 from __future__ import annotations
 
 import importlib.util

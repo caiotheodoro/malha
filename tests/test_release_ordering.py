@@ -160,7 +160,7 @@ def test_redoing_a_layer_reopens_the_receipts_written_after_it(closed, redo):
 
 
 def test_release_derived_evidence_is_visible_but_is_not_source_movement(closed, tmp_path):
-    """D281: the downstream evidence exclusion must not hide a path, and must not become
+    """D283: the downstream evidence exclusion must not hide a path, and must not become
     a way to keep a closed verdict after content the CI receipts hash has moved."""
     repo, _src = closed
     rel = ro.PROOF_DOWNSTREAM[0]

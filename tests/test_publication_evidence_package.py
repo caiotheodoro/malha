@@ -27,7 +27,7 @@ def test_committed_package_validates_and_is_generated_consistently():
     assert DOC == pep.render(REPORT)
     assert REPORT["generated_artifact"] is True
     assert REPORT["schema"] == pep.SCHEMA
-    assert REPORT["finalized_by_decision"] == "D281"
+    assert REPORT["finalized_by_decision"] == "D290"
 
 
 def test_scope_is_github_and_huggingface_only_and_no_owner_action_is_claimed():

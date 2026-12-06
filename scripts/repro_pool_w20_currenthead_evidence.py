@@ -3,7 +3,7 @@
     uv run python scripts/repro_pool_w20_currenthead_evidence.py write-static-inputs
     uv run python scripts/repro_pool_w20_currenthead_evidence.py check
 
-D281 adds a second exact-head operator execution point: the wave-20 integrated head
+D286 adds a second exact-head operator execution point: the wave-20 integrated head
 `d05f21e5daa9a988e6922c06ee51b2946735e984`. The static inputs are the generated
 execution packet and the container-evidence matrix at that reference. The execution
 evidence itself is the preserved receipt, local binding and operator report written
@@ -25,7 +25,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D281"
+DECISION = "D286"
 LANE = "container-fullpool-currenthead-evidence"
 W20_INTEGRATED_HEAD = "d05f21e5daa9a988e6922c06ee51b2946735e984"
 W20_LABEL = "wave-20 integrated head"

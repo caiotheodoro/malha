@@ -30,7 +30,7 @@ LOG_PATH = OUT_DIR / "w17_execution_prefix_fixedpoint.log"
 
 SCHEMA = "malha-w17-execution-resume-admission/1"
 OBS_SCHEMA = "malha-w17-execution-resume-remote-observation/1"
-DECISION = "D281"
+DECISION = "D285"
 WAVE = "w17"
 WAVE_BRANCH = "hillclimb/w17-integrated-malha"
 W20_WORKER_BRANCH = "hillclimb/w20/malha-wave17-closure-fixedpoint-endgame"

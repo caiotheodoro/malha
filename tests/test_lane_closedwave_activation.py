@@ -1,4 +1,4 @@
-"""Machine-visible activation assessment for the closed-wave experiment runner (D281)."""
+"""Machine-visible activation assessment for the closed-wave experiment runner (D287)."""
 from __future__ import annotations
 
 import importlib.util

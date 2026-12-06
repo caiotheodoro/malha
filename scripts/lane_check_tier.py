@@ -214,12 +214,12 @@ TABLE = [
     row("repro-pool-operator-local-sample", "D273", TOOL, WORKER,
         "executes the exact wave-18-head sample in Docker and installs a receipt; needs the exact "
         "image or one network-using image build, starts a container and regenerates the sample"),
-    # D281: exact wave-20-head operator execution evidence, still sample-only
-    row("repro-pool-w20-currenthead-evidence-check", "D281", CHECK, RECEIPT,
+    # D286: exact wave-20-head operator execution evidence, still sample-only
+    row("repro-pool-w20-currenthead-evidence-check", "D286", CHECK, RECEIPT,
         "recomputes the wave-20 packet and matrix, validates the exact local sample report/binding/receipt "
         "and keeps full-pool/hosted/third-party evidence absent; runs no docker, no GitHub API, "
         "no Tesseract and no world regeneration; seconds"),
-    row("repro-pool-w20-currenthead-evidence-build", "D281", BUILDER, WORKER,
+    row("repro-pool-w20-currenthead-evidence-build", "D286", BUILDER, WORKER,
         "writes only the static execution packet and wave-20 evidence matrix, never the execution report "
         "or receipt"),
     # D203: the hand-over of the slot

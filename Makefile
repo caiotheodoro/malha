@@ -204,10 +204,10 @@ repro-pool-operator-local-sample:  ## D273: execute only the exact wave-18-head 
 repro-pool-operator-execution-check:  ## D273: the committed wave-18 local sample execution report, local binding and receipt agree and never claim full-pool/hosted/third-party evidence; runs no docker, no API and no world regeneration
 	uv run python scripts/repro_pool_operator_execution.py check
 
-repro-pool-w20-currenthead-evidence-build:  ## D281: write the exact wave-20-head execution packet and evidence matrix only; runs no docker, no API and no world regeneration
+repro-pool-w20-currenthead-evidence-build:  ## D286: write the exact wave-20-head execution packet and evidence matrix only; runs no docker, no API and no world regeneration
 	uv run python scripts/repro_pool_w20_currenthead_evidence.py write-static-inputs
 
-repro-pool-w20-currenthead-evidence-check:  ## D281: exact wave-20-head local sample evidence is bound and full-pool/hosted/third-party evidence stays absent; runs no docker, no API and no world regeneration
+repro-pool-w20-currenthead-evidence-check:  ## D286: exact wave-20-head local sample evidence is bound and full-pool/hosted/third-party evidence stays absent; runs no docker, no API and no world regeneration
 	uv run python scripts/repro_pool_w20_currenthead_evidence.py check
 
 realism-audit:  ## D068: rebuild the generator texture audit and the v3 overlay diagnostics (minutes; no API)

@@ -1,4 +1,4 @@
-"""A machine-visible activation assessment for the closed-wave experiment runner (D281).
+"""A machine-visible activation assessment for the closed-wave experiment runner (D287).
 
     uv run python scripts/lane_closedwave_activation.py build   # write the current assessment
     uv run python scripts/lane_closedwave_activation.py check   # byte-check it; write nothing
@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D281"
+DECISION = "D287"
 LANE = "closedwave-currentbyte-experiment-activation"
 WAVE = "w17"
 SCHEMA = "malha-lane-closedwave-activation/1"

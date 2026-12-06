@@ -20,7 +20,7 @@ The operator command templates in the report are evidence, not authorization.
 Execution still requires the owner, a closed release head where the repository's
 release order requires one, and credentials supplied outside this repository.
 The scope is GitHub Releases and the named Hugging Face dataset only. arXiv is
-explicitly outside the package. Since D281 the package also finalizes the
+explicitly outside the package. Since D290 the package also finalizes the
 pre-owner dry-run/not-started state, the proof reach and the GitHub/HF
 release-order execution graph without copying the moving D107 verdict.
 """
@@ -45,7 +45,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = "scripts/publication_evidence_package.py"
 SCHEMA = "malha-publication-evidence-package/1"
 DECISION = "D277"
-FINALIZED_DECISION = "D281"
+FINALIZED_DECISION = "D290"
 REPORT_REL = "results/release/publication_evidence_package.json"
 DOC_REL = "docs/PUBLICATION_EVIDENCE_PACKAGE.md"
 REPORT = ROOT / REPORT_REL

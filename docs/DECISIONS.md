@@ -20930,7 +20930,7 @@ bytes. Reversal restores the stale-base refusal on descendant clones and the
 post-bookkeeping cascade debt; it does not edit a frozen file or sealed input,
 close or validate wave 20, erase the wave-20 integration defect, close release
 ordering, run validation, or perform an owner action.
-## D282 — wave-21 lane `release-ordering-stale-finalhead-repair` — POST HOC: lane-tier generated evidence is pre-source evidence, release-derived evidence is reported explicitly, and the release cascade is reordered without closing the CI layer (2026-12-06)
+## D283 — wave-21 lane `release-ordering-stale-finalhead-repair` — POST HOC: lane-tier generated evidence is pre-source evidence, release-derived evidence is reported explicitly, and the release cascade is reordered without closing the CI layer (2026-12-06)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -20993,7 +20993,7 @@ the runbook wording and the tests of both rules, then regenerate the dependent
 paper/release evidence with the owning programs. Reversal restores the prior
 ordering defect as evidence; it does not close the CI layer, delete red or open
 evidence, upload anything, or validate the resulting head.
-## D283 — wave-21 lane `exact-finalhead-hosted-validation-completion` — POST HOC: the wave-20 final hosted run completed red, its failure evidence is stored as failure evidence, and the stale generated cascade is repaired without moving a frozen or registered result (2026-12-06)
+## D284 — wave-21 lane `exact-finalhead-hosted-validation-completion` — POST HOC: the wave-20 final hosted run completed red, its failure evidence is stored as failure evidence, and the stale generated cascade is repaired without moving a frozen or registered result (2026-12-06)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -21034,7 +21034,7 @@ integration artifacts and removes the portable red evidence from the tree; it
 does not make the wave-20 hosted run green, does not alter a frozen file,
 sealed input, scientific result or owner decision, and does not close exact
 validation of any later head.
-## D284 — wave-21 lane `wave17-closure-execution-resume` — POST HOC: a pinned admission record refuses wave-17 closure resumption before the first candidate push, while red and interrupted evidence remains preserved (2026-12-06)
+## D285 — wave-21 lane `wave17-closure-execution-resume` — POST HOC: a pinned admission record refuses wave-17 closure resumption before the first candidate push, while red and interrupted evidence remains preserved (2026-12-06)
 
 Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -21092,7 +21092,7 @@ Reversal clause: revert this entry, `scripts/w17_closure_resume_admission.py`,
 post hoc admission evidence; it does not rewrite the wave-17 ledger, delete red
 or interrupted evidence, validate or close a wave, replace a receipt, move a
 remote ref or perform an owner action.
-## D285 — wave-21 lane `container-fullpool-currenthead-evidence` — POST HOC: exact wave-20-head local container sample evidence is executed and bound, while full-pool, hosted and third-party container evidence remain absent (2026-12-06)
+## D286 — wave-21 lane `container-fullpool-currenthead-evidence` — POST HOC: exact wave-20-head local container sample evidence is executed and bound, while full-pool, hosted and third-party container evidence remain absent (2026-12-06)
 
 Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -21171,7 +21171,7 @@ status changes.
 Reversal clause: revert this entry, the generic packet-path/output-path
 operator changes, `scripts/repro_pool_w20_currenthead_evidence.py`,
 `tests/test_repro_pool_w20_currenthead_evidence.py`, the two Makefile targets
-and lane-tier rows, the D285 runbook paragraphs and table rows,
+and lane-tier rows, the D286 runbook paragraphs and table rows,
 `results/repro/pool_env/execution_packet_w20/`,
 `results/repro/pool_env/container_receipt_w20_operator_sample.json`,
 `results/repro/pool_env/operator_execution_w20/` and
@@ -21181,7 +21181,7 @@ lane-tier probe/coverage renderings. Reversal removes the new exact wave-20
 sample evidence and its gate but does not alter frozen files, sealed inputs,
 any hosted run, any image registry, any owner decision or any registered
 result.
-## D286 — wave-21 lane `closedwave-currentbyte-experiment-activation` — POST HOC: the closed-wave runner blocker becomes machine-readable activation evidence; no lawful exact pair is visible for current bytes and nothing executes (2026-12-06)
+## D287 — wave-21 lane `closedwave-currentbyte-experiment-activation` — POST HOC: the closed-wave runner blocker becomes machine-readable activation evidence; no lawful exact pair is visible for current bytes and nothing executes (2026-12-06)
 
 Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
 under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
@@ -21261,7 +21261,7 @@ Reversal clause: delete this entry, `scripts/lane_closedwave_activation.py`,
 removes the machine-readable activation blocker but no experiment evidence,
 because this lane wrote none; it does not edit frozen files, hide red evidence,
 close a wave, promote a check or make an owner decision.
-## D287 — wave-21 lane `owner-external-evidence-consequence-deepening` — POST HOC: the seven owner items gain exact attestation envelopes, option-level evidence/rollback consequences and an owner-readable matrix, while every owner item remains undecided (2026-12-06)
+## D288 — wave-21 lane `owner-external-evidence-consequence-deepening` — POST HOC: the seven owner items gain exact attestation envelopes, option-level evidence/rollback consequences and an owner-readable matrix, while every owner item remains undecided (2026-12-06)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -21348,7 +21348,7 @@ Reversal clause: revert this entry, `scripts/owner_external_evidence_deepening.p
 operator evidence packet without the wave-21 consequence deepening; it does not
 decide an owner item, hide the open owner-decision debt, alter frozen files,
 weaken a gate or erase any red evidence.
-## D288 — wave-21 lane `h5-falsepositive-scientific-deepening` — POST HOC: an exhaustive H5 false-positive forgiveness lattice bounds decision leverage, while rework-only adjudication cannot move semantic/format recall accounting (2026-12-06)
+## D289 — wave-21 lane `h5-falsepositive-scientific-deepening` — POST HOC: an exhaustive H5 false-positive forgiveness lattice bounds decision leverage, while rework-only adjudication cannot move semantic/format recall accounting (2026-12-06)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -21414,7 +21414,7 @@ Reversal clause: delete `scripts/posthoc_h5_fp_consequences.py`,
 and this entry. Reversal removes only this post hoc consequence analysis; it
 does not alter a frozen file, sealed input, registered result, human verdict,
 owner decision, upload, tag, submission or pull request.
-## D289 — wave-21 lane `hf-release-upload-readiness-finalization` — POST HOC: the GitHub/HF publication package now finalizes the dry-run/not-started state, the proof reach and the release-order execution graph; nothing is uploaded, tagged or decided (2026-12-06)
+## D290 — wave-21 lane `hf-release-upload-readiness-finalization` — POST HOC: the GitHub/HF publication package now finalizes the dry-run/not-started state, the proof reach and the release-order execution graph; nothing is uploaded, tagged or decided (2026-12-06)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -21487,7 +21487,7 @@ or scientific status changes.
   GitHub probe remains loopback-only evidence. The operator templates remain
   evidence of what an owner could run after deciding, not authorization.
 
-Reversal clause: revert this entry, the D289 changes to
+Reversal clause: revert this entry, the D290 changes to
 `scripts/publication_evidence_package.py` and
 `tests/test_publication_evidence_package.py`, the wave-20 append to
 `results/provenance/frozen_bases.json`, and regenerate or remove the resulting
@@ -21497,3 +21497,68 @@ Reversal removes the finalized not-started state, proof matrix and execution
 graph; it does not alter a frozen file, sealed input, scientific result,
 existing release gate, owner decision, upload, tag, submission or pull
 request.
+
+## D291 — wave-21 integration — POST HOC: nine evidence-engineering checkpoints are integrated, lane entries are renumbered in merge order, the wave-20 final hosted run remains red evidence, and generated downstream evidence must be rebuilt rather than copied as validation (2026-12-06)
+
+Post-freeze integration entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no owner decision,
+human adjudication, attestation, external-evidence slot, tag, upload,
+publication, arXiv submission or pull request was made, and no registered point,
+interval, decision or scientific status changes.
+
+- **Merged checkpoints.** The integration accepts nine worker branches:
+  `revenue-field-generated-cascade-fixedpoint` (D281-D282),
+  `release-ordering-stale-finalhead-repair` (D283),
+  `exact-finalhead-hosted-validation-completion` (D284),
+  `wave17-closure-execution-resume` (D285),
+  `container-fullpool-currenthead-evidence` (D286),
+  `closedwave-currentbyte-experiment-activation` (D287),
+  `owner-external-evidence-consequence-deepening` (D288),
+  `h5-falsepositive-scientific-deepening` (D289), and
+  `hf-release-upload-readiness-finalization` (D290). The failed
+  `adversarial-w20-verifier-integration-audit` worker produced no inspectable
+  branch or checkpoint and is not merged. These are overlapping evidence-system
+  and post-hoc-analysis checkpoints, not nine independent scientific results.
+- **Decision renumbering.** The worker branches reused the next free number D281
+  independently; the revenue lane then used D282 for its own second entry. The
+  integration preserves their texts in merge order as D281-D290 and updates lane-owned constants, renderings and tests to the
+  assigned numbers. No entry of wave 20 or earlier is edited. This entry is
+  D291. The renumbering is bookkeeping; it does not alter what any lane
+  measured, executed, refused or left open.
+- **Wave-20 final head.** Hosted run `47692452632` of wave-20 final head
+  `d05f21e5daa9a988e6922c06ee51b2946735e984` is completed red failure evidence,
+  stored through D284. It is never read as green, interrupted or in-progress
+  evidence. The red evidence does not close wave 20 and does not validate this
+  integration head. The wave-20 verifier's two blocking findings are answered
+  by D281-D284 as generated-evidence repairs, but only the checks at this
+  integration head can say whether the merged tree is current.
+- **Generated-evidence discipline.** Merge-conflicted generated artifacts were
+  treated as stale inputs to be rebuilt by their owning programs, not as proof.
+  The revenue-field cascade must reach its detector fixed point through
+  canonical builders; lane-tier, provenance, paper/arXiv, release-index,
+  cross-gzip/offline-proof, owner-dossier, owner-external-evidence and
+  publication-package artifacts must then be regenerated in dependency order.
+  The owner-external-evidence deepening artifacts are classified with the
+  release-derived owner-evidence files they render: they are neither source nor
+  a D107 layer, their own byte check decides currency, and the CI content hash
+  covers them. No copied artifact, an in-progress hosted run, or an interrupted
+  local suite is validation. A red hosted run remains red evidence; an open
+  release-order CI layer remains open.
+- **Remaining debts.** Wave-17 closure remains blocked before the first lawful
+  candidate push and is not advanced here. The release-order CI layer remains
+  open unless exact current-head local/hosted receipts lawfully close it.
+  Full-pool, hosted and third-party container execution remain absent; D286 is
+  exact wave-20-head local sample evidence only. All owner decisions,
+  attestations, external evidence and false-positive adjudication remain open.
+  The closed-wave current-byte experiment remains correctly unstarted while no
+  lawful exact pair is visible. No closure, upload, publication or owner action
+  is claimed.
+
+Reversal clause: revert this integration merge series and this entry, restoring
+the wave-20 integrated head. Reversal does not delete or rewrite stored red or
+green evidence as evidence, does not close or validate any wave, does not
+execute container/full-pool/third-party reproduction, does not adjudicate a
+false positive, and does not perform an owner, release, tag, upload or
+publication action.

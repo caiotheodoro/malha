@@ -7,7 +7,7 @@
  "note": "This file describes the machine and clone that built the release. It is the only index file that is not a function of the source commit. The tag rows are release_gate.py's audit of the clone's checked-out revision, which may differ from the source commit.",
  "platform": "linux-x86_64",
  "python": "3.12.16",
- "tags_observed_at_head": "3cd5faa0925d9a27d8e84c03ca5c9526f5376714",
+ "tags_observed_at_head": "faae51635644310ab36ee4c68ff0a386677a5f27",
  "tags_observed_in_build_clone": [
   {
    "commit_sha": "8a531f4d346ef300845828744dcf0dfd003b493d",
@@ -16,8 +16,9 @@
    "tag": "prereg-v1"
   },
   {
-   "present_in_this_clone": false,
-   "status": "tag_absent",
+   "commit_sha": "9de307d04462dc33d93711a3ddf264432558d656",
+   "present_in_this_clone": true,
+   "status": "tag_present_outside_history",
    "tag": "prereg-v2"
   },
   {
@@ -26,8 +27,9 @@
    "tag": "prereg-v3"
   },
   {
-   "present_in_this_clone": false,
-   "status": "tag_absent",
+   "commit_sha": "19ee3335f5351bbea76dfa5d6100cc4d298bde2c",
+   "present_in_this_clone": true,
+   "status": "tag_present_outside_history",
    "tag": "v2.1-corrected-artifacts"
   }
  ],

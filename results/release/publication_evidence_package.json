@@ -2,110 +2,110 @@
  "checksum_binding": {
   "algorithm": "sha256",
   "github_release": {
-   "asset_aggregate_sha256": "3ec2f9624b7d395917beaf458f8648b3a27baae6e14fbcc4905f92200fd9f204",
+   "asset_aggregate_sha256": "fae8cd0c5483c1c15c0a599ba44182dbe0d6eb154960b55563cc73995a7e4d12",
    "asset_count": 11,
    "assets": [
     {
-     "bytes": 5620815,
+     "bytes": 5620648,
      "checksum_provenance": "release/v22-exploratory/SHA256SUMS",
      "n_files": 5274,
      "n_symlinks": 2,
      "path": "bundles/malha-v22-exploratory-results-v22.tar.gz",
      "role": "bundle",
-     "sha256": "a845748f5352f5e72e9a4addb40f95907aee15e12ea299abecfface9bb77a7dc",
-     "tar_sha256": "d3b060e6c54a625ac075d4b42d5122b494cf482b95fbdd8bb9f337eddb0765c4"
+     "sha256": "1d9832ba6b2c009bc7dfbbe52298ca5acab7e7ac6ce530a03f01287d1397cbf3",
+     "tar_sha256": "f0610c460619ce36ee7c5580265cae2fe552db46f7d5bebc54b80e1b61832ba6"
     },
     {
-     "bytes": 1457544,
+     "bytes": 1457539,
      "checksum_provenance": "release/v22-exploratory/SHA256SUMS",
      "n_files": 1231,
      "n_symlinks": 0,
      "path": "bundles/malha-v22-exploratory-results-v2.tar.gz",
      "role": "bundle",
-     "sha256": "707a768cdab5b391a2e59dbcdba3b12dea554d632316ec753142927965c462c6",
-     "tar_sha256": "45d41e80b865db9dc5289d651e00a3a5b3f61370705b23b52bbe829f12f16929"
+     "sha256": "d1e4de60a45f3d78ac3ebc6390f832cdfaeb1f8a7b2fce6e97e39d18266deafb",
+     "tar_sha256": "df98ce81e91a3222e9d11c445861910187e0b457afe9725828de2bd6821438a3"
     },
     {
-     "bytes": 2923065,
+     "bytes": 2934611,
      "checksum_provenance": "release/v22-exploratory/SHA256SUMS",
-     "n_files": 548,
+     "n_files": 553,
      "n_symlinks": 0,
      "path": "bundles/malha-v22-exploratory-results-v1.tar.gz",
      "role": "bundle",
-     "sha256": "ec44c23bbce3390c0914464b47196f53ea5fabe2c4c6c17d9bdc37960e16f5c6",
-     "tar_sha256": "4ef79a93774da22f60fd7f81482a020aa9a8eb2f60aed3bca22ff72d1ffdf5b3"
+     "sha256": "48ff789a298351d313d9305391290f9e8e85ecbb2842921daa526ad7933a4299",
+     "tar_sha256": "a7761865e74558e4ac4516baeda2fd07c507952424b45d8c9205a8185f861044"
     },
     {
-     "bytes": 2339650,
+     "bytes": 2339718,
      "checksum_provenance": "release/v22-exploratory/SHA256SUMS",
      "n_files": 73,
      "n_symlinks": 0,
      "path": "bundles/malha-v22-exploratory-paper.tar.gz",
      "role": "bundle",
-     "sha256": "a2995e7f7c8254138290dbca239d0eebd5cdfaf4212360f9af6aba448137123b",
-     "tar_sha256": "9ca966340e553d808886181b3521d5e5ba35ae70eaa034f6ab7d4f290eaf72aa"
+     "sha256": "3bb9bcf61a9ad161c1a3b789457354842ee12d8b7dc8cb621ccc289ce1e56aa4",
+     "tar_sha256": "62430829b19482195e0c55d5eaa5746ba15755ab40f6a4377cd5a3b67c6820b1"
     },
     {
-     "bytes": 11930,
+     "bytes": 11928,
      "checksum_provenance": "release/v22-exploratory/SHA256SUMS",
      "n_files": 11,
      "n_symlinks": 0,
      "path": "bundles/malha-v22-exploratory-training.tar.gz",
      "role": "bundle",
-     "sha256": "c3bb4bd55adea569e8db472d7c89e7cd14e40ba64a017bd9aa0b6ad05f46a5b3",
-     "tar_sha256": "bb1d62a5d6d57ad4d7abc2268d31e1645ee5a062d7a82bd7f184d0e65ef3f3a3"
+     "sha256": "00b9c1ddb0f5b473d0e0a7c65be310654a38dbc36df7d99a56a3c79be7a47a6e",
+     "tar_sha256": "83282de977b9e9043b1b1f5fe55c69faf38999f984eafc46585125971856bdea"
     },
     {
-     "bytes": 9105247,
+     "bytes": 9106361,
      "checksum_provenance": "release/v22-exploratory/SHA256SUMS",
      "n_files": 587,
      "n_symlinks": 0,
      "path": "bundles/malha-v22-exploratory-source.tar.gz",
      "role": "bundle",
-     "sha256": "91f29930cbd6e722e408f7e6271c95b3b4656876825fa942a459473592d39e08",
-     "tar_sha256": "134b832b3b0750cbcb5be4dd716a84fd4cf3a2411129154d1df6750fb99921be"
+     "sha256": "2e24ece90d5e25ef2f1d5c45186c8b07421346c153854eff3600c78339f99b51",
+     "tar_sha256": "e107d6327401202dca4739208384903fa2a82c454b1d2752b500f38f4b92769a"
     },
     {
-     "bytes": 16990304,
+     "bytes": 17003471,
      "checksum_provenance": "release/v22-exploratory/SHA256SUMS",
-     "n_files": 3591,
+     "n_files": 3596,
      "n_symlinks": 1,
      "path": "snapshot/malha-v22-exploratory-slim.tar.gz",
      "role": "snapshot_archive",
-     "sha256": "b6ae04fa24d4572fdd1a4d6267bd3445371a62b835f185c7c8b1dca9ce210a36",
-     "tar_sha256": "e95320bfc84ea896e63606ef4d619049b4ef9c1e9ead4b157d15aff01923e306"
+     "sha256": "7a9de08f8d2bbb5e05ff6c45049941f88020878b5b379c86ab422b60d2c15b0c",
+     "tar_sha256": "0a7b14d2cda078418edf45b8156b8d7c3b32e1e915f15c74bf0a10cc4c9a8220"
     },
     {
-     "bytes": 1762807,
+     "bytes": 1763729,
      "checksum_provenance": "release/v22-exploratory/SHA256SUMS",
      "path": "snapshot/malha-v22-exploratory-slim.manifest.json",
      "role": "snapshot_manifest",
-     "sha256": "cc7dff273b3a9dfcd2d93b0f23999391d770298cc6026f2ec7e43bf0f3a8f3ce"
+     "sha256": "639c143c0f77768faaead517927ae4253a249e1cec2021efb2807d79603c3a76"
     },
     {
-     "bytes": 1209429,
+     "bytes": 1210072,
      "checksum_provenance": "release/v22-exploratory/SHA256SUMS",
      "path": "FILES.sha256",
      "role": "file_checksum_listing",
-     "sha256": "6045c08e3a10bef9712a4247e271c0eaedbbc4f835f59e78a315f82b5b7dcc2a"
+     "sha256": "f30d6eb21e36bb926d1274656470ead69ecee397efa8e66c9b404e6c2614274e"
     },
     {
      "checksum_provenance": "release/v22-exploratory/SHA256SUMS",
      "path": "RELEASE.json",
      "role": "release_manifest",
-     "sha256": "0d0e2bca98a1b6fb7bd453173ff91d2b47459b9e59a98b9266e4fed8dd539035"
+     "sha256": "05f1dd028535db619ebda864bf0ff130a13451f93276b4bfe2c3a5c5c144424d"
     },
     {
      "bytes": 1057,
      "checksum_provenance": "the committed index copy; a checksum file cannot list its own digest inside itself",
      "path": "SHA256SUMS",
      "role": "release_checksums",
-     "sha256": "dadf1b619a2565044ca85c9eb5f39a26ef22c091a475770005603ef9c8e3b30c"
+     "sha256": "b67ac70199c92121ba71daf41ad9bf0bc2e97bb176c1692f1c4c363c07cc65a9"
     }
    ],
-   "files_listing_sha256": "6045c08e3a10bef9712a4247e271c0eaedbbc4f835f59e78a315f82b5b7dcc2a",
-   "index_release_json_sha256": "0d0e2bca98a1b6fb7bd453173ff91d2b47459b9e59a98b9266e4fed8dd539035",
-   "index_sha256sums_sha256": "dadf1b619a2565044ca85c9eb5f39a26ef22c091a475770005603ef9c8e3b30c",
+   "files_listing_sha256": "f30d6eb21e36bb926d1274656470ead69ecee397efa8e66c9b404e6c2614274e",
+   "index_release_json_sha256": "05f1dd028535db619ebda864bf0ff130a13451f93276b4bfe2c3a5c5c144424d",
+   "index_sha256sums_sha256": "b67ac70199c92121ba71daf41ad9bf0bc2e97bb176c1692f1c4c363c07cc65a9",
    "manifest_crosscheck": {
     "bundles_match_sha256sums": true,
     "release_json_matches_sha256sums": true,
@@ -113,11 +113,11 @@
    }
   },
   "huggingface_dataset": {
-   "commit_invariant_sha256": "d872c35912b57ca91a094c774ef0b7ef8ae02c9f9f001a5ea8e84aa698547ad9",
-   "manifest_sha256": "545eec122244d1925d4334bfcc023544daf9d76d0ffd6871a1a3c013e67887ec",
-   "plan_manifest_sha256": "545eec122244d1925d4334bfcc023544daf9d76d0ffd6871a1a3c013e67887ec",
-   "plan_sha256sums_sha256": "1563d54e1acb06883ff6babd06028e46ea0842f7a81dfc84f9b736c5cb017d47",
-   "planned_bytes": 68030332,
+   "commit_invariant_sha256": "7b79fcb470e10823a888dfd00c96420cd0d08c8106fa15ff2ffb3191cb5af4a7",
+   "manifest_sha256": "9e0d5033e8f3db89b2636dfc7189d61c539bdf435d83015026c17f941f4c9108",
+   "plan_manifest_sha256": "9e0d5033e8f3db89b2636dfc7189d61c539bdf435d83015026c17f941f4c9108",
+   "plan_sha256sums_sha256": "f14c77c058eb61e227ba586c851f6bda70e47db502be67fe35bdb568c75cf71c",
+   "planned_bytes": 68060264,
    "planned_file_count": 442,
    "remote_observation_binding": {
     "exists": true,
@@ -131,39 +131,39 @@
      "tree_files": 5114
     },
     "n_files": 5114,
-    "observed_at": "2026-12-06T19:26:22Z",
+    "observed_at": "2026-12-06T21:14:24Z",
     "private": false,
     "sha": "f862c83141bb74d348ee811998b80ab2331444e1",
     "tags": []
    },
-   "root_file_aggregate_sha256": "cdba9ffb8dec959c7ae2c550a983e5b4c2fa8ab711c517ac4416a91c26132607",
+   "root_file_aggregate_sha256": "0a452e0e819a2a4cdda52d34f2ae844b1b6f813b199382a1cfc6576013e0b65d",
    "root_files": [
     {
      "bytes": 10563,
      "checksum_provenance": "committed release/hf-v2.2/README.md",
      "path": "README.md",
-     "sha256": "b3dc4274c49623dfe953b35dfd661c92b25e7cf47e85bbaa1636d9419c380555"
+     "sha256": "c1d3b54ba7182bc771adad9915480e79d90a4170cc0d0dee8ae4d6a654f37d1b"
     },
     {
      "bytes": 777,
      "checksum_provenance": "committed release/hf-v2.2/VERSIONS.json",
      "path": "VERSIONS.json",
-     "sha256": "e1db5cdb1d0f34a38469863b22d853692308396a63b791682cacbef11e013e4d"
+     "sha256": "5ade40f15f8d4c451e8cd992edf2cd3c3f74d3439c2d20e24e9b37387769f03c"
     },
     {
      "bytes": 147053,
      "checksum_provenance": "committed release/hf-v2.2/MANIFEST.json",
      "path": "MANIFEST.json",
-     "sha256": "545eec122244d1925d4334bfcc023544daf9d76d0ffd6871a1a3c013e67887ec"
+     "sha256": "9e0d5033e8f3db89b2636dfc7189d61c539bdf435d83015026c17f941f4c9108"
     },
     {
      "bytes": 53778,
      "checksum_provenance": "committed release/hf-v2.2/SHA256SUMS",
      "path": "SHA256SUMS",
-     "sha256": "1563d54e1acb06883ff6babd06028e46ea0842f7a81dfc84f9b736c5cb017d47"
+     "sha256": "f14c77c058eb61e227ba586c851f6bda70e47db502be67fe35bdb568c75cf71c"
     }
    ],
-   "sha256sums_sha256": "1563d54e1acb06883ff6babd06028e46ea0842f7a81dfc84f9b736c5cb017d47"
+   "sha256sums_sha256": "f14c77c058eb61e227ba586c851f6bda70e47db502be67fe35bdb568c75cf71c"
   }
  },
  "credential_contract": {
@@ -180,7 +180,7 @@
     "GITHUB_TOKEN"
    ],
    "materialize_commands": [
-    "uv run python scripts/build_release.py build --ref f479e8d151a2e1bd87574696975f655843bc83fc --out dist/release",
+    "uv run python scripts/build_release.py build --ref 71622a75835855844b1bbe8c3ce9f841dd1ad93b --out dist/release",
     "uv run python scripts/build_release.py verify --dir dist/release --index release/v22-exploratory"
    ],
    "operator_command_argv_template": [
@@ -191,7 +191,7 @@
     "--repo",
     "caiotheodoro/malha",
     "--target",
-    "f479e8d151a2e1bd87574696975f655843bc83fc",
+    "71622a75835855844b1bbe8c3ce9f841dd1ad93b",
     "--title",
     "malha v22-exploratory",
     "--notes-file",
@@ -208,7 +208,7 @@
     "RELEASE.json",
     "SHA256SUMS"
    ],
-   "operator_command_shell_template": "gh release create '<OWNER-CHOSEN-TAG>' --repo caiotheodoro/malha --target f479e8d151a2e1bd87574696975f655843bc83fc --title 'malha v22-exploratory' --notes-file README.md bundles/malha-v22-exploratory-results-v22.tar.gz bundles/malha-v22-exploratory-results-v2.tar.gz bundles/malha-v22-exploratory-results-v1.tar.gz bundles/malha-v22-exploratory-paper.tar.gz bundles/malha-v22-exploratory-training.tar.gz bundles/malha-v22-exploratory-source.tar.gz snapshot/malha-v22-exploratory-slim.tar.gz snapshot/malha-v22-exploratory-slim.manifest.json FILES.sha256 RELEASE.json SHA256SUMS",
+   "operator_command_shell_template": "gh release create '<OWNER-CHOSEN-TAG>' --repo caiotheodoro/malha --target 71622a75835855844b1bbe8c3ce9f841dd1ad93b --title 'malha v22-exploratory' --notes-file README.md bundles/malha-v22-exploratory-results-v22.tar.gz bundles/malha-v22-exploratory-results-v2.tar.gz bundles/malha-v22-exploratory-results-v1.tar.gz bundles/malha-v22-exploratory-paper.tar.gz bundles/malha-v22-exploratory-training.tar.gz bundles/malha-v22-exploratory-source.tar.gz snapshot/malha-v22-exploratory-slim.tar.gz snapshot/malha-v22-exploratory-slim.manifest.json FILES.sha256 RELEASE.json SHA256SUMS",
    "owner_must_first_choose": [
     "the release tag, replacing <OWNER-CHOSEN-TAG>",
     "whether to proceed at all",
@@ -249,7 +249,7 @@
      "writes_remote": true
     },
     {
-     "command": "uvx --from huggingface_hub==2.5.0 hf upload caiotheodoro/malha-benchmark . . --repo-type dataset --commit-message 'v2.2 exploratory artifacts from malha@f479e8d151a2'",
+     "command": "uvx --from huggingface_hub==2.5.0 hf upload caiotheodoro/malha-benchmark . . --repo-type dataset --commit-message 'v2.2 exploratory artifacts from malha@71622a758358'",
      "credential_needed": "a token with write scope on caiotheodoro/malha-benchmark only, preferably fine-grained",
      "index": 2,
      "owner_execution_only": true,
@@ -257,7 +257,7 @@
      "writes_remote": true
     },
     {
-     "command": "uvx --from huggingface_hub==2.5.0 hf repos tag create caiotheodoro/malha-benchmark v2.2-exploratory --repo-type dataset -m 'malha v2.2 exploratory artifacts, source commit f479e8d151a2e1bd87574696975f655843bc83fc'",
+     "command": "uvx --from huggingface_hub==2.5.0 hf repos tag create caiotheodoro/malha-benchmark v2.2-exploratory --repo-type dataset -m 'malha v2.2 exploratory artifacts, source commit 71622a75835855844b1bbe8c3ce9f841dd1ad93b'",
      "credential_needed": "a token with write scope on caiotheodoro/malha-benchmark only, preferably fine-grained",
      "index": 3,
      "owner_execution_only": true,
@@ -312,18 +312,18 @@
   "why": "the release indexes are the object of this snapshot; closure-phase evidence is validated semantically without carrying its bytes forward into a source-path artifact; byte-pinning those followers would recreate the fixed-point defect"
  },
  "inputs_sha256": {
-  "release/hf-v2.2/BUILDINFO.json": "7c5bc2d8a37564f7fb8e89f8bc6d1916d50963cdd397634ddae4279dd28c2086",
-  "release/hf-v2.2/MANIFEST.json": "545eec122244d1925d4334bfcc023544daf9d76d0ffd6871a1a3c013e67887ec",
-  "release/hf-v2.2/README.md": "b3dc4274c49623dfe953b35dfd661c92b25e7cf47e85bbaa1636d9419c380555",
-  "release/hf-v2.2/REMOTE_STATE.json": "b4de0fcbdc7de3912a08787f9b5e5d4c3f80e78f2d50e8561fcaf3388c1cbb36",
-  "release/hf-v2.2/SHA256SUMS": "1563d54e1acb06883ff6babd06028e46ea0842f7a81dfc84f9b736c5cb017d47",
-  "release/hf-v2.2/UPLOAD_PLAN.json": "4ef73e1a849508f0ded6b26f71a6049e1532731f2219711689f0f85d691c96a7",
-  "release/hf-v2.2/UPLOAD_PLAN.md": "df465df41254916e4932bffc83536f8b4d8a3edad27639135863b73e50e4f4ed",
-  "release/hf-v2.2/VERSIONS.json": "e1db5cdb1d0f34a38469863b22d853692308396a63b791682cacbef11e013e4d",
-  "release/v22-exploratory/BUILDINFO.json": "7c5bc2d8a37564f7fb8e89f8bc6d1916d50963cdd397634ddae4279dd28c2086",
-  "release/v22-exploratory/README.md": "ebb7df3284673fb4d1e1ad9201ee4b5cf17ec3d2681e80449156d891520457e2",
-  "release/v22-exploratory/RELEASE.json": "0d0e2bca98a1b6fb7bd453173ff91d2b47459b9e59a98b9266e4fed8dd539035",
-  "release/v22-exploratory/SHA256SUMS": "dadf1b619a2565044ca85c9eb5f39a26ef22c091a475770005603ef9c8e3b30c",
+  "release/hf-v2.2/BUILDINFO.json": "8379d2d6f719dcb1788d725aedde2e3da009a0a0c4c7b39ef304567157de06e6",
+  "release/hf-v2.2/MANIFEST.json": "9e0d5033e8f3db89b2636dfc7189d61c539bdf435d83015026c17f941f4c9108",
+  "release/hf-v2.2/README.md": "c1d3b54ba7182bc771adad9915480e79d90a4170cc0d0dee8ae4d6a654f37d1b",
+  "release/hf-v2.2/REMOTE_STATE.json": "972ba44e08d42c21ba818b095654b9f96a41faf0c3e9317008291dab7ba9975b",
+  "release/hf-v2.2/SHA256SUMS": "f14c77c058eb61e227ba586c851f6bda70e47db502be67fe35bdb568c75cf71c",
+  "release/hf-v2.2/UPLOAD_PLAN.json": "d22cb3708b499d039c64efd8c8f5c7804c33e215338269e4d1c37c6cca31d7e8",
+  "release/hf-v2.2/UPLOAD_PLAN.md": "713ac23de9a231dc830bbc3617071c8c9b9d8bb85882b8738afa84bd65af3417",
+  "release/hf-v2.2/VERSIONS.json": "5ade40f15f8d4c451e8cd992edf2cd3c3f74d3439c2d20e24e9b37387769f03c",
+  "release/v22-exploratory/BUILDINFO.json": "8379d2d6f719dcb1788d725aedde2e3da009a0a0c4c7b39ef304567157de06e6",
+  "release/v22-exploratory/README.md": "78fc5c8363c2f04e3825621bbd2ddba8802bb6acb4c4f4315a26da591a8b35d3",
+  "release/v22-exploratory/RELEASE.json": "05f1dd028535db619ebda864bf0ff130a13451f93276b4bfe2c3a5c5c144424d",
+  "release/v22-exploratory/SHA256SUMS": "b67ac70199c92121ba71daf41ad9bf0bc2e97bb176c1692f1c4c363c07cc65a9",
   "scripts/publication_evidence_package.py": "59f9b29de3a88e28d8d5f6b640677c8209992f985b5f0da4a3f4a168b6ef263c"
  },
  "limits": [
@@ -347,7 +347,7 @@
      "--repo",
      "caiotheodoro/malha",
      "--target",
-     "f479e8d151a2e1bd87574696975f655843bc83fc",
+     "71622a75835855844b1bbe8c3ce9f841dd1ad93b",
      "--title",
      "malha v22-exploratory",
      "--notes-file",
@@ -543,13 +543,13 @@
   ]
  },
  "source_provenance": {
-  "commit_time_epoch": 1796584927,
+  "commit_time_epoch": 1796591312,
   "finding_10_clarification": "the release/HF artifacts intentionally name an ancestor source commit; this package does not redescribe that as an exact-final-head upload plan",
   "generation_head_descends_from_source_commit": true,
   "hf_manifest_names_same_commit": true,
   "hf_plan_names_same_commit": true,
-  "release_source_commit": "f479e8d151a2e1bd87574696975f655843bc83fc",
-  "release_source_tree": "cd774841510e0c061e6990e3210c2d4e650277cd",
+  "release_source_commit": "71622a75835855844b1bbe8c3ce9f841dd1ad93b",
+  "release_source_tree": "cd9df930caab66d9e05f647b4ef8edbf810cc3f8",
   "source_commit_is_the_release_input_not_necessarily_the_package_commit": true
  }
 }

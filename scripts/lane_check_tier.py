@@ -204,6 +204,16 @@ TABLE = [
         "no world regeneration; seconds"),
     row("repro-pool-execution-packet", "D264", BUILDER, WORKER,
         "writes the execution packet JSON, Markdown and shell files"),
+    # D270: one-command operator execution and binding, with only the sample executed
+    row("repro-pool-operator-execution-check", "D270", CHECK, RECEIPT,
+        "validates the committed exact wave-18-head local sample execution report, binding and "
+        "receipt byte-for-byte relationships and scope boundaries; runs no docker, no GitHub API, "
+        "no Tesseract and no world regeneration; seconds"),
+    row("repro-pool-operator-execution-plan", "D270", TOOL, WORKER,
+        "prints the one-command local and manual-hosted operator paths; judges nothing, writes nothing"),
+    row("repro-pool-operator-local-sample", "D270", TOOL, WORKER,
+        "executes the exact wave-18-head sample in Docker and installs a receipt; needs the exact "
+        "image or one network-using image build, starts a container and regenerates the sample"),
     # D203: the hand-over of the slot
     row("slot-handover-rehearsal-check", "D203", CHECK, WORKER,
         "reads and rehearses on results/ci/, so no receipt covers it. The wave-16 experiment is of "
@@ -498,6 +508,8 @@ WORKER_JUSTIFICATIONS = {
     "slot-transition-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "repro-pool-container-readiness": {"kind": BUILDER_WRITES},
     "repro-pool-execution-packet": {"kind": BUILDER_WRITES},
+    "repro-pool-operator-execution-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
+    "repro-pool-operator-local-sample": {"kind": TOOL_HOST_OR_NETWORK},
     "paper-pdf": {"kind": BUILDER_WRITES},
     "slot-handover-rehearsal-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "slot-handover-rehearsal": {"kind": BUILDER_WRITES},

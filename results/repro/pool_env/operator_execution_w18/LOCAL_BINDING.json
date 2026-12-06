@@ -1,0 +1,31 @@
+{
+ "schema": "malha.repro_pool_local_container_binding/1",
+ "decision": "D270",
+ "what": "offline binding of a local container receipt to one exact execution packet; scope and machine boundaries only, never hosted or third-party typing",
+ "packet": {
+  "file": "EXECUTION_PACKET.json",
+  "sha256": "d5e69a8b47cc09c27ce309e64934d1f884277ad7cefcc14a9598109e23a19200",
+  "commit": "911a404e1a251889a5eb555436d31235933eef99",
+  "scope": "sample"
+ },
+ "receipt": {
+  "file": "container_receipt_w18_operator_sample.json",
+  "sha256": "3d686534cb0ac1156cf7ae87134b77f925be8373959aa53f02cb2e351a7ff229",
+  "outcome": "reproduced_sample",
+  "harness_version": 3
+ },
+ "classification": "self_reported_local_exact_commit_container_receipt_tracked_not_third_party",
+ "self_reported_by_execution_machine": true,
+ "counts_as": {
+  "local_exact_commit_container_reproduction": true,
+  "local_full_pool_container_reproduction": false,
+  "hosted_execution": false,
+  "third_party_execution": false,
+  "tracked_repository_evidence": true
+ },
+ "reading": [
+  "The binding says the receipt matches the packet's exact commit, scope, outcome and harness bytes.",
+  "The runner is local and self-reported by the machine that ran it; it is not GitHub-hosted and never third-party confirmation.",
+  "A sample binding never counts as full-pool reproduction; binding alone neither commits nor promotes a receipt."
+ ]
+}

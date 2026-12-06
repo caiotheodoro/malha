@@ -66,19 +66,20 @@
   "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
   "d4d3ef33229c861fa656a378eaaec3330cb6c675",
   "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110",
+  "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
   "fb33f4917dcae57e57dde80903ae62dcb063365a"
  ],
  "decision": "D127",
  "declared": {
   "causes": 9,
-  "sites": 40,
+  "sites": 42,
   "sites_by_cause": {
    "artifact_names_no_case": 1,
    "artifact_not_committed": 4,
    "closure_object_not_fetched": 3,
    "fresh_clone_record_absent": 1,
    "git_absent": 7,
-   "history_absent": 19,
+   "history_absent": 21,
    "pdftotext_absent": 2,
    "tag_absent": 2,
    "tesseract_absent": 1
@@ -7543,6 +7544,99 @@
   },
   {
    "commits": [
+    "f1caac4fde598019c4f8f1ccfe5b17b289c3f495"
+   ],
+   "content_tree_sha256": "d1895534fabd97bb899c66a744431c792ac2f4caddde3945f0335142840c6e13",
+   "differences": [
+    {
+     "axis": "machine",
+     "cause": "pdftotext_absent",
+     "receipts": [
+      {
+       "evidence": {
+        "agrees": null,
+        "why": "no evidence rule for this cause; the declared cause is the explanation"
+       },
+       "receipt": "results/ci/final_head_tests/w17/final_push/github_actions_full_receipt.json",
+       "skipped": false
+      },
+      {
+       "evidence": {
+        "agrees": null,
+        "why": "no evidence rule for this cause; the declared cause is the explanation"
+       },
+       "receipt": "results/ci/final_head_tests/w17/final_push/github_actions_receipt.json",
+       "skipped": true
+      }
+     ],
+     "test": "tests.test_h5_wording_qualification::test_negative_control_a_pdf_phrase_that_is_not_in_the_pdf_is_reported",
+     "verdict": "explained_by_declared_cause"
+    },
+    {
+     "axis": "machine",
+     "cause": "pdftotext_absent",
+     "receipts": [
+      {
+       "evidence": {
+        "agrees": null,
+        "why": "no evidence rule for this cause; the declared cause is the explanation"
+       },
+       "receipt": "results/ci/final_head_tests/w17/final_push/github_actions_full_receipt.json",
+       "skipped": false
+      },
+      {
+       "evidence": {
+        "agrees": null,
+        "why": "no evidence rule for this cause; the declared cause is the explanation"
+       },
+       "receipt": "results/ci/final_head_tests/w17/final_push/github_actions_receipt.json",
+       "skipped": true
+      }
+     ],
+     "test": "tests.test_h5_wording_qualification::test_the_committed_pdf_carries_the_qualification",
+     "verdict": "explained_by_declared_cause"
+    }
+   ],
+   "every_difference_explained": true,
+   "receipts": [
+    {
+     "clone_profile": "hosted",
+     "collected": 2772,
+     "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+     "file": "results/ci/final_head_tests/w17/final_push/github_actions_full_receipt.json",
+     "n_skipped": 0,
+     "passed": 2763,
+     "runner": "github-actions",
+     "skipped_by_axis": {
+      "ci_layer": 0,
+      "clone": 0,
+      "content": 0,
+      "machine": 0
+     },
+     "tier": "full"
+    },
+    {
+     "clone_profile": "hosted",
+     "collected": 2772,
+     "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+     "file": "results/ci/final_head_tests/w17/final_push/github_actions_receipt.json",
+     "n_skipped": 2,
+     "passed": 2761,
+     "runner": "github-actions",
+     "skipped_by_axis": {
+      "ci_layer": 0,
+      "clone": 0,
+      "content": 0,
+      "machine": 2
+     },
+     "tier": "extended"
+    }
+   ],
+   "skip_counts_differ": true,
+   "skips_the_content_decides_are_equal": true
+  },
+  {
+   "commits": [
     "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110"
    ],
    "content_tree_sha256": "b70988bb17421afc3e5b6f3b70b37e58e21e0dbfa1d895b91771535933db983c",
@@ -9183,6 +9277,77 @@
    "runner": "github-actions",
    "sha256": "774d64ce6e28d3e5a26cc4beba8fffd00135e5a1182556fc099bab66fd775b77",
    "skipped": [],
+   "tests_recorded": true,
+   "tier": "extended"
+  },
+  {
+   "clone": {
+    "checkout_steps": 2,
+    "every_checkout_fetches_all_refs": true,
+    "fetch_depth": [
+     "0",
+     "0"
+    ],
+    "profile": "hosted",
+    "workflow": "f1caac4fde59:.github/workflows/repro.yml",
+    "workflow_read": true
+   },
+   "collected": 2772,
+   "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+   "content_tree_sha256": "d1895534fabd97bb899c66a744431c792ac2f4caddde3945f0335142840c6e13",
+   "file": "results/ci/final_head_tests/w17/final_push/github_actions_full_receipt.json",
+   "frozen_base_commit": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+   "n_skipped": 0,
+   "not_passed": 9,
+   "passed": 2763,
+   "runner": "github-actions",
+   "sha256": "3610051097ffdcdbca713ed8e5eadf495988935eee5521c3968805832d401e44",
+   "skipped": [],
+   "tests_recorded": true,
+   "tier": "full"
+  },
+  {
+   "clone": {
+    "checkout_steps": 2,
+    "every_checkout_fetches_all_refs": true,
+    "fetch_depth": [
+     "0",
+     "0"
+    ],
+    "profile": "hosted",
+    "workflow": "f1caac4fde59:.github/workflows/repro.yml",
+    "workflow_read": true
+   },
+   "collected": 2772,
+   "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+   "content_tree_sha256": "d1895534fabd97bb899c66a744431c792ac2f4caddde3945f0335142840c6e13",
+   "file": "results/ci/final_head_tests/w17/final_push/github_actions_receipt.json",
+   "frozen_base_commit": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+   "n_skipped": 2,
+   "not_passed": 9,
+   "passed": 2761,
+   "runner": "github-actions",
+   "sha256": "54878bb0c9198d23d06b75175246b7a08e5513c309c1bc6fdb0bfc45df2801ca",
+   "skipped": [
+    {
+     "axis": "machine",
+     "cause": "pdftotext_absent",
+     "reason": "pdftotext is not on this machine",
+     "sites": [
+      "test_negative_control_a_pdf_phrase_that_is_not_in_the_pdf_is_reported"
+     ],
+     "test": "tests.test_h5_wording_qualification::test_negative_control_a_pdf_phrase_that_is_not_in_the_pdf_is_reported"
+    },
+    {
+     "axis": "machine",
+     "cause": "pdftotext_absent",
+     "reason": "pdftotext is not on this machine: the PDF is not read here; make arxiv-check compares the committed PDF with the source",
+     "sites": [
+      "test_the_committed_pdf_carries_the_qualification"
+     ],
+     "test": "tests.test_h5_wording_qualification::test_the_committed_pdf_carries_the_qualification"
+    }
+   ],
    "tests_recorded": true,
    "tier": "extended"
   },

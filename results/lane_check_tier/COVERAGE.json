@@ -1,5 +1,5 @@
 {
-  "aggregate_or_suite_targets": 45,
+  "aggregate_or_suite_targets": 46,
   "base": "62cec51bc672fddd502334ccdcef64a147e90898",
   "decision": "D233",
   "extends": "D202",
@@ -7,8 +7,8 @@
     "closed_head_tier": 11,
     "existing_gate": 1,
     "receipt_tier": 27,
-    "suite": 6,
-    "worker_only": 61
+    "suite": 7,
+    "worker_only": 62
   },
   "reading": [
     "a builder or tool outside the tiers is not an unaggregated check",
@@ -17,12 +17,12 @@
     "the tiers run leaf recipes in table order and never themselves; the closed-head tier is ordered before the suite gates, and the negative controls cover recursion, ordering, worker-only promotion, experiment sharding and superseded program bytes"
   ],
   "schema": "malha-lane-check-aggregate-coverage/1",
-  "targets": 106,
+  "targets": 108,
   "what": "the aggregate-coverage reading of the lane-check table: which rows run in the receipt or closed-head tier, an existing gate or the suite, and why each worker-only row is outside; derived from scripts/lane_check_tier.py, with no typed count",
   "worker_only": {
     "by_kind": {
       "awaiting_closed_experiment": 2,
-      "builder_writes_artifacts": 26,
+      "builder_writes_artifacts": 27,
       "covered_strong_check": 3,
       "tool_clone_state": 2,
       "tool_host_or_network": 10,
@@ -31,7 +31,7 @@
       "tool_superseded_aggregate": 1
     },
     "by_role": {
-      "builder": 26,
+      "builder": 27,
       "check": 5,
       "tool": 30
     },
@@ -71,7 +71,7 @@
       }
     ],
     "checks": 5,
-    "non_checks": 56,
-    "total": 61
+    "non_checks": 57,
+    "total": 62
   }
 }

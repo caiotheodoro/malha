@@ -1,5 +1,5 @@
 {
-  "commit": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
+  "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -7,22 +7,30 @@
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
   "paths_changed_outside_this_lane_s_files": [
-    "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
-    "docs/V3X_SEED521_EXECUTION_READINESS.md",
-    "docs/V3X_SEED521_OWNER_READINESS.md",
-    "docs/W17_INTEGRATION_REPORT.md",
-    "results/owner_decision_execution_dossier/DOSSIER.json",
-    "results/revenue_field_deepening/deepening.json",
-    "results/revenue_field_execution/execution.json",
-    "results/v3x_seed521/execution_readiness/REPORT.json",
-    "results/v3x_seed521/owner_readiness/REPORT.json"
+    "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
+    "results/audit/w17_adversarial/AUDIT.json",
+    "results/audit/w17_adversarial/AUDIT.md",
+    "results/ci/SKIP_RECONCILIATION.json",
+    "results/ci/SKIP_RECONCILIATION.md",
+    "results/ci/final_head_tests.py",
+    "results/ci/final_head_tests/w17/FINAL_HEAD_TESTS.json",
+    "results/ci/final_head_tests/w17/FINAL_HEAD_TESTS.md",
+    "results/ci/final_head_tests/w17/final_push/github_actions_full_receipt.json",
+    "results/ci/final_head_tests/w17/final_push/github_actions_receipt.json",
+    "results/ci/final_head_tests/w17/final_push_observation.json",
+    "results/v3x_seed521/decision_consequence/REPORT.json",
+    "scripts/skip_reconciliation.py",
+    "scripts/w17_adversarial_audit.py",
+    "tests/test_w16_adversarial_audit.py",
+    "tests/test_w17_adversarial_audit.py"
   ],
   "rows_probed_at": {
     "owner-decision-dossier-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
     "revenue-field-cascade-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
     "revenue-field-deepening-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
     "seed521-execution-readiness-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
-    "seed521-owner-readiness-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a"
+    "seed521-owner-readiness-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
+    "w17-adversarial-audit-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495"
   },
   "schema": "malha-lane-check-tier-probe/1",
   "targets": [
@@ -1482,6 +1490,25 @@
         "scripts/posthoc_h5_statistical.py": "bd1e6b8aa7b0e84a6272fa9df3b4e906ccc13e24"
       },
       "target": "h5-statistical-check"
+    },
+    {
+      "commands": [
+        "scripts/w17_adversarial_audit.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {
+        "generated_directory": 3
+      },
+      "opened_under_results_ci": [
+        "results/ci/final_head_tests/w17/FINAL_HEAD_TESTS.json",
+        "results/ci/final_head_tests/w17/final_push/github_actions_full_receipt.json",
+        "results/ci/final_head_tests/w17/final_push/github_actions_receipt.json"
+      ],
+      "opens_results_ci": true,
+      "program_blobs": {
+        "scripts/w17_adversarial_audit.py": "b221438fd6cb23f90412b414b4080ae970a2893b"
+      },
+      "target": "w17-adversarial-audit-check"
     }
   ],
   "what": "each check target's recipe run as `python <program> <args>` under an audit hook that lists the files under results/ci/ opened by that process and by every Python process it started (the hook of D167, scripts/slot_guard.py); not a validation run"

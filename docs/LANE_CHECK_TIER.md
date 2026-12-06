@@ -11,8 +11,8 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 
 ## Aggregate coverage reading (D233)
 
-- `45` of `106` rows are in the receipt tier, the closed-head tier, an existing gate or the suite. The rest are not a pile of unaggregated checks: `56` of `61` worker-only rows are builders or tools, and `5` are checks.
-- Worker-only rows by machine-checked justification: `awaiting_closed_experiment` 2, `builder_writes_artifacts` 26, `covered_strong_check` 3, `tool_clone_state` 2, `tool_host_or_network` 10, `tool_needs_argument` 6, `tool_operator_convenience` 11, `tool_superseded_aggregate` 1.
+- `46` of `108` rows are in the receipt tier, the closed-head tier, an existing gate or the suite. The rest are not a pile of unaggregated checks: `57` of `62` worker-only rows are builders or tools, and `5` are checks.
+- Worker-only rows by machine-checked justification: `awaiting_closed_experiment` 2, `builder_writes_artifacts` 27, `covered_strong_check` 3, `tool_clone_state` 2, `tool_host_or_network` 10, `tool_needs_argument` 6, `tool_operator_convenience` 11, `tool_superseded_aggregate` 1.
 - A `covered_strong_check` stays runnable by hand and names the aggregate check covering the same artifact; an `awaiting_closed_experiment` row names the closed-head tier and is refused once an experiment saw it hold at both commits; `receipt_blocked_by_results_ci` is permitted only while the probe still opens the closing layer.
 - Recursion and ordering are controlled rather than asserted: tiers run leaf recipes in table order, never themselves, and never stop at the first failure; the closed-head tier is wired before the suite gates. The controls below cover those rules, worker-only promotion, sharded experiments and superseded entry-program bytes.
 - Worker-only checks: `seed521-blast-radius-build-check` (covered_strong_check, covered by `seed521-blast-radius-check`); `slot-handover-rehearsal-check` (awaiting_closed_experiment, wants `closed_head_tier`); `seed521-owner-readiness-build-check` (covered_strong_check, covered by `seed521-owner-readiness-check`); `fp-adjudication-owner-cascade-check` (covered_strong_check, covered by `fp-adjudication-owner-cascade-verify`); `revenue-field-cascade-check` (awaiting_closed_experiment, wants `closed_head_tier`).
@@ -119,6 +119,8 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 | `w15-adversarial-audit` | D231 | builder | worker_only |  | not probed | not run | builder_writes_artifacts | writes the audit record |
 | `w16-adversarial-audit-check` | D236 | check | receipt_tier | 0 | nothing | not run |  | read-only, seconds: the historical wave-16 files it reads are git blobs of the audited head, not the moving results/ci/ slot; its probe opens nothing under results/ci/, and the suite reads the committed record too |
 | `w16-adversarial-audit` | D236 | builder | worker_only |  | not probed | not run | builder_writes_artifacts | writes the audit record |
+| `w17-adversarial-audit-check` | D244 | check | suite: `tests/test_w17_adversarial_audit.py::test_the_committed_record_is_current_and_is_its_rendering` | 0 | 3 generated_directory | not run |  | the suite runs the same read-only check on the committed audit; it reads stored red final-head evidence under results/ci/, so it is not a receipt-tier member, and the target would repeat the suite test |
+| `w17-adversarial-audit` | D244 | builder | worker_only |  | not probed | not run | builder_writes_artifacts | writes the audit record |
 | `final-head-export-tracking-check` | D238 | check | suite: `tests/test_final_head_export_tracking.py::test_committed_wave16_tracking_record_is_current_and_the_negative_is_visible` | 0 | 15 generated_directory, 1 program | not run |  | the suite runs the same read-only check on the committed tracking record; it reads the append-only export store and transport pins under results/ci/, so it is not a receipt-tier member, and the target would repeat the suite test |
 | `final-head-export-tracking` | D238 | builder | worker_only |  | not probed | not run | builder_writes_artifacts | writes the tracking record and its Markdown rendering |
 | `owner-decision-dossier-check` | D241 | check | receipt_tier | 0 | nothing | not run |  | read-only, seconds: regenerates the dossier in memory, byte-checks both outputs, resolves artifact hashes outside results/ci/ and refuses a hidden decision or weakened guarded close |
@@ -128,8 +130,8 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 
 ## The records
 
-- `results/lane_check_tier/COVERAGE.json`: the machine-readable form of the coverage reading above (`5` worker-only checks, `56` worker-only builders/tools).
-- `results/lane_check_tier/PROBE.json`: probed at `ba0277be00fa`; 19 of 50 programs opened a file under `results/ci/`.
+- `results/lane_check_tier/COVERAGE.json`: the machine-readable form of the coverage reading above (`5` worker-only checks, `57` worker-only builders/tools).
+- `results/lane_check_tier/PROBE.json`: probed at `f1caac4fde59`; 20 of 51 programs opened a file under `results/ci/`.
 - `results/lane_check_tier/experiment_0d78a2977afa_b88177841097.json`: receipt commit `0d78a2977afa`, closed head `b88177841097`, same contents outside `results/ci/`: yes; merged from 3 selected runs; holds_at_both 13. Flipped to fail: none.
 - `results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json`: receipt commit `2f202d1a5328`, closed head `d1f32ae39017`, same contents outside `results/ci/`: yes; flips_to_fail 1, flips_to_hold 1, holds_at_both 12. Flipped to fail: `revenue-field-deepening-check`.
 

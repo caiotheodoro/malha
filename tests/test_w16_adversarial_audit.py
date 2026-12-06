@@ -136,7 +136,7 @@ def test_metadata_wording_was_bad_at_the_audited_head_and_is_corrected_in_this_t
     assert w["files_holding_a_directional_phrase_at_the_audited_head"] == [
         ".zenodo.json", "CITATION.cff", "paper/arxiv/ABSTRACT_FIELD.txt"]
     assert w["metadata_or_submission_field_holds_the_phrase_in_this_tree"] is False
-    assert "not resolved in either direction" in (ROOT / "CITATION.cff").read_text()
+    assert "not resolved in either direction" in au.flat((ROOT / "CITATION.cff").read_text())
     assert "not cheaper" not in (ROOT / "paper/arxiv/ABSTRACT_FIELD.txt").read_text()
 
 

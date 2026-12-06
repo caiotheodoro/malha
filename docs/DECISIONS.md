@@ -20052,3 +20052,67 @@ then unmerge the ten worker branches named above. Reversal restores the
 uncoordinated lane states and the wave-18 generated-artifact red state; it does
 not delete the stored red evidence as evidence, does not validate either open
 wave, and does not perform an owner action.
+## D270 — wave-20 lane `owner-decision-external-evidence-dossier` — POST HOC: the owner dossier gains an operator evidence packet naming exact choices, stable evidence hashes, rollback boundaries, external evidence slots and human attestations, while every owner item remains undecided (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, no registered point, interval, decision or scientific status changes,
+and nothing was tagged, uploaded, submitted or opened as a pull request. No
+owner decision file or human attestation was written.
+
+- **Defect.** The wave-19 verifier correctly preserved owner decisions as an
+  open nonblocking debt. D241 already consolidated execution rows, consequences
+  and rollback evidence, but an operator still had to infer which external
+  observations would prove an action, which human statements must exist before
+  that proof is trusted, and which evidence must be redacted or hashed. That gap
+  invited a later lane to treat execution prose as if it were external evidence.
+- **Packet.** `scripts/owner_operator_evidence_packet.py` now derives
+  `results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json` and
+  `docs/OWNER_OPERATOR_EVIDENCE_PACKET.md` from the regenerated owner dossier.
+  For each of the seven owner items it carries the exact decision space,
+  consequences, execution envelope, stable byte-pinned artifact hashes,
+  volatile refresh rows, required-absent rows, stop conditions and rollback
+  structure already present in the dossier. It adds an explicit operator
+  sequence, human-attestation register and external-evidence slot register. The
+  slots cover pre/post remote observations, owner-file hashes, publication or
+  submission receipts, rater/adjudicator evidence, frozen-edit authorization,
+  cascade receipts and closure/refusal records. Every slot is marked unfilled;
+  every attestation is marked required but unsupplied.
+- **Guards.** The packet check compares both generated outputs byte-for-byte,
+  requires the committed consolidated dossier to be current first, resolves
+  stable artifact hashes against the present tree, refuses byte pins on volatile
+  closure/release followers and unclassified rows, scans packet semantics for
+  volatile command/hash/provenance transcription, requires attestation and
+  evidence-slot coverage for every item, and fails if a known owner decision
+  file exists or any attestation/evidence slot claims to be filled. Focused
+  tests in `tests/test_owner_operator_evidence_packet.py` mutate decision state,
+  attestation state, evidence state, stable hashes and volatile command
+  transcription; each mutation must be refused. The packet script has no
+  network, subprocess, owner-file-writing or credential-capture path.
+- **Placement.** `make owner-decision-dossier` and
+  `make owner-decision-dossier-check` now run the dossier builder/checker and
+  then the packet builder/checker. The lane-check row is refreshed by a
+  single-target probe so the receipt-tier placement rests on the current program
+  bytes; no lane member beyond that target was run. The consolidated dossier's
+  check wording now names its own command as the first command of the combined
+  target rather than implying it is the whole target.
+- **Boundary.** This is evidence organization only. It does not choose a
+  prereg-v3 push, Hugging Face publication, arXiv submission, false-positive
+  rater design, revenue-field option, seed-521 option or guarded-close policy.
+  It does not make external effects reversible, does not supply a human verdict,
+  does not authorize frozen edits, does not close wave 17 or the release
+  ordering, and does not convert a future owner action into evidence before the
+  action and its hashed/redacted observation exist.
+
+Reversal clause: revert this entry, `scripts/owner_operator_evidence_packet.py`,
+`tests/test_owner_operator_evidence_packet.py`, the generated operator packet
+under `results/owner_decision_execution_dossier/` and
+`docs/OWNER_OPERATOR_EVIDENCE_PACKET.md`, the two target wiring lines in
+`Makefile`, the check-wording edit in
+`scripts/owner_decision_execution_dossier.py`, the owner-row description edit in
+`scripts/lane_check_tier.py`, and the regenerated lane-probe/lane-tier bytes
+produced for this lane. Reversal restores the wave-19 consolidated dossier
+without the operator evidence packet; it does not decide an owner item, hide the
+open owner-decision debt, alter frozen files, weaken a gate or erase any red
+evidence.

@@ -130,8 +130,8 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 | `w18-adversarial-audit` | D261 | builder | worker_only |  | not probed | not run | builder_writes_artifacts | writes the audit record |
 | `final-head-export-tracking-check` | D238 | check | suite: `tests/test_final_head_export_tracking.py::test_committed_wave16_tracking_record_is_current_and_the_negative_is_visible` | 0 | 15 generated_directory, 1 program | not run |  | the suite runs the same read-only check on the committed tracking record; it reads the append-only export store and transport pins under results/ci/, so it is not a receipt-tier member, and the target would repeat the suite test |
 | `final-head-export-tracking` | D238 | builder | worker_only |  | not probed | not run | builder_writes_artifacts | writes the tracking record and its Markdown rendering |
-| `owner-decision-dossier-check` | D241 | check | receipt_tier | 0 | nothing | not run |  | read-only, seconds: regenerates the dossier and scratch fixed-point rehearsal in memory, byte-checks the outputs, resolves stable artifact hashes outside results/ci/, keeps closure-phase dependencies unpinned and refuses a hidden decision or weakened guarded close |
-| `owner-decision-dossier` | D241 | builder | worker_only |  | not probed | not run | builder_writes_artifacts | writes the consolidated dossier, its rendering and the fixed-point rehearsal artifacts |
+| `owner-decision-dossier-check` | D241 | check | receipt_tier | 0 | nothing | not run |  | read-only, seconds: regenerates the dossier, scratch fixed-point rehearsal and operator evidence packet in memory, byte-checks the outputs, resolves stable artifact hashes outside results/ci/, keeps closure-phase dependencies unpinned, requires unfilled attestation/evidence slots and refuses a hidden decision or weakened guarded close |
+| `owner-decision-dossier` | D241 | builder | worker_only |  | not probed | not run | builder_writes_artifacts | writes the consolidated dossier, its rendering, the fixed-point rehearsal artifacts and the operator external-evidence packet |
 | `h5-statistical-check` | D242 | check | receipt_tier | 0 | nothing | not run |  | offline, under a minute: rebuilds the committed artifact and summary in memory and compares bytes; its probe opens nothing under results/ci/ |
 | `h5-statistical` | D242 | builder | worker_only |  | not probed | not run | builder_writes_artifacts | writes the statistical-deepening artifact and summary |
 | `closure-endgame-check` | D249 | check | suite: `tests/test_closure_endgame.py::test_the_committed_endgame_artifacts_are_what_the_script_writes` | 0 | 8 generated_directory, 3 program | not run |  | the suite byte-checks the committed ordering artifact and exercises the rehearsal; it reads the closure ledger, slot and run-attempt pin under results/ci/, so it is not a receipt-tier member, and the target would repeat the suite test |
@@ -145,7 +145,7 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 ## The records
 
 - `results/lane_check_tier/COVERAGE.json`: the machine-readable form of the coverage reading above (`7` worker-only checks, `65` worker-only builders/tools).
-- `results/lane_check_tier/PROBE.json`: probed at `b52b59c4c25f`; 22 of 57 programs opened a file under `results/ci/`.
+- `results/lane_check_tier/PROBE.json`: probed at `12434422b230`; 22 of 57 programs opened a file under `results/ci/`.
 - `results/lane_check_tier/experiment_0d78a2977afa_b88177841097.json`: receipt commit `0d78a2977afa`, closed head `b88177841097`, same contents outside `results/ci/`: yes; merged from 3 selected runs; holds_at_both 13. Flipped to fail: none.
 - `results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json`: receipt commit `2f202d1a5328`, closed head `d1f32ae39017`, same contents outside `results/ci/`: yes; flips_to_fail 1, flips_to_hold 1, holds_at_both 12. Flipped to fail: `revenue-field-deepening-check`.
 

@@ -47,6 +47,19 @@ def test_committed_report_and_rendering_are_exactly_what_the_script_writes():
     ]
 
 
+def test_dependency_order_puts_the_volatile_inputs_and_seed_consequence_before_the_dossier():
+    rep = od.build()
+    stages = [row["stage"] for row in rep["dependency_order"]]
+    assert stages == ["closure_release_inputs_first", "seed521_consequence_second", "owner_dossier_last"]
+    assert od.SEED_CONSEQUENCE in rep["dependency_order"][1]["artifacts"]
+    assert od.REPORT_REL in rep["dependency_order"][2]["artifacts"]
+    assert od.DOC_REL in rep["dependency_order"][2]["artifacts"]
+    assert "owner_dossier_last" in od.DOC.read_text()
+    tampered = copy.deepcopy(rep)
+    tampered["dependency_order"] = list(reversed(tampered["dependency_order"]))
+    assert any("dependency order" in x for x in od.validate_report(tampered))
+
+
 def test_every_item_is_exact_and_not_decided():
     rep = od.build()
     assert set(rep["owner_items"]) == set(rep["owner_items_in_order"])

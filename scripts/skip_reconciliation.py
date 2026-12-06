@@ -213,6 +213,10 @@ SITES = (
      "history_absent"),
     ("tests/test_w15_adversarial_audit.py", "pytestmark", "the audited head is not in this clone",
      "history_absent"),
+    # wave-17 lane w16-adversarial-closure-evidence-audit (D236), declared in the wave-18
+    # logical repair (D244): same shallow-clone cause as the w13/w14/w15 audit gates
+    ("tests/test_w16_adversarial_audit.py", "pytestmark", "the audited head is not in this clone",
+     "history_absent"),
     ("tests/test_v3x_migration_check.py", "test_pinned_tests_file_is_for_the_committed_patches",
      "migration/gen3_draft/PINNED_TESTS.json not built", "artifact_not_committed"),
     ("tests/test_v3x_seed521_postanchor.py", "art",

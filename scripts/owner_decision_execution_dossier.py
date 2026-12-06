@@ -116,6 +116,30 @@ OWNER_DECISION_FILES = [
     SEED_DECISION,
 ]
 
+# D244: the dossier is deliberately the last generated artifact of this dependency
+# chain. The closure/release artifacts are volatile while a closing order is walked,
+# the seed-521 consequence ledger is downstream of the owner-readiness artifacts, and
+# this dossier byte-pins both. The byte comparison remains the enforcement; this
+# machine-readable order keeps a blind mid-chain regeneration from being described as
+# a fixed point.
+DEPENDENCY_ORDER = [
+    {
+        "stage": "closure_release_inputs_first",
+        "artifacts": [HF_PLAN, HF_OFFLINE, HF_CROSS_GZIP, ARXIV_MANIFEST, ARXIV_PREFLIGHT],
+        "rule": "regenerate and check these upstream artifacts before downstream consolidations",
+    },
+    {
+        "stage": "seed521_consequence_second",
+        "artifacts": [SEED_CONSEQUENCE],
+        "rule": "regenerate after the seed-521 readiness inputs and before this dossier",
+    },
+    {
+        "stage": "owner_dossier_last",
+        "artifacts": [REPORT_REL, DOC_REL],
+        "rule": "regenerate only after every input in INPUTS is final for the tree being committed",
+    },
+]
+
 ITEM_ORDER = [
     "prereg_v3_push",
     "huggingface_upload",
@@ -920,6 +944,7 @@ def build() -> dict[str, Any]:
         "status": "post_hoc_no_owner_decision",
         "generated_by": SCRIPT,
         "inputs_sha256": input_hashes(),
+        "dependency_order": DEPENDENCY_ORDER,
         "owner_items_in_order": ITEM_ORDER,
         "owner_items": by_id,
         "global_state": {
@@ -1005,6 +1030,7 @@ def render(rep: dict[str, Any]) -> str:
     L += [
         "- No known owner decision file exists in this tree: `" + _yn(rep["global_state"]["no_owner_decision_file_exists"]) + "`.",
         "- A future integration or release commit can stale the underlying package evidence. The dossier is current only as a consolidation of the artifacts it hashes; it is not release authorization at a later head.",
+        "- Dependency order: " + " → ".join(row["stage"] for row in rep["dependency_order"]) + ". The dossier is regenerated last; the byte check, not this sentence, is the enforcement.",
         "- Public external effects are not treated as reversible merely because a local artifact can be rebuilt.",
     ]
     for row in rep["cross_item_execution_boundaries"]:
@@ -1053,6 +1079,10 @@ def validate_report(rep: dict[str, Any], *, committed: bool = False) -> list[str
     if rep.get("owner_items_in_order") != ITEM_ORDER:
         bad.append("the seven owner items are not in the registered dossier order")
     items = rep.get("owner_items", {})
+    if [x.get("stage") for x in rep.get("dependency_order", [])] != [
+        "closure_release_inputs_first", "seed521_consequence_second", "owner_dossier_last"
+    ]:
+        bad.append("dependency order is not closure inputs, seed consequence, owner dossier")
     if sorted(items) != sorted(ITEM_ORDER):
         bad.append("owner_items does not hold exactly the seven owner items")
     for item_id in ITEM_ORDER:

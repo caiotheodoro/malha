@@ -129,7 +129,7 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 ## The records
 
 - `results/lane_check_tier/COVERAGE.json`: the machine-readable form of the coverage reading above (`5` worker-only checks, `56` worker-only builders/tools).
-- `results/lane_check_tier/PROBE.json`: probed at `ba0277be00fa`; 19 of 50 programs opened a file under `results/ci/`.
+- `results/lane_check_tier/PROBE.json`: probed at `f1caac4fde59`; 19 of 50 programs opened a file under `results/ci/`.
 - `results/lane_check_tier/experiment_0d78a2977afa_b88177841097.json`: receipt commit `0d78a2977afa`, closed head `b88177841097`, same contents outside `results/ci/`: yes; merged from 3 selected runs; holds_at_both 13. Flipped to fail: none.
 - `results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json`: receipt commit `2f202d1a5328`, closed head `d1f32ae39017`, same contents outside `results/ci/`: yes; flips_to_fail 1, flips_to_hold 1, holds_at_both 12. Flipped to fail: `revenue-field-deepening-check`.
 

@@ -35,6 +35,34 @@
   }
  ],
  "decision": "D241",
+ "dependency_order": [
+  {
+   "artifacts": [
+    "release/hf-v2.2/UPLOAD_PLAN.json",
+    "results/release/hf_offline_proof.json",
+    "results/release/hf_cross_gzip.json",
+    "paper/arxiv/MANIFEST.json",
+    "paper/arxiv/PREFLIGHT.json"
+   ],
+   "rule": "regenerate and check these upstream artifacts before downstream consolidations",
+   "stage": "closure_release_inputs_first"
+  },
+  {
+   "artifacts": [
+    "results/v3x_seed521/decision_consequence/REPORT.json"
+   ],
+   "rule": "regenerate after the seed-521 readiness inputs and before this dossier",
+   "stage": "seed521_consequence_second"
+  },
+  {
+   "artifacts": [
+    "results/owner_decision_execution_dossier/DOSSIER.json",
+    "docs/OWNER_DECISION_EXECUTION_DOSSIER.md"
+   ],
+   "rule": "regenerate only after every input in INPUTS is final for the tree being committed",
+   "stage": "owner_dossier_last"
+  }
+ ],
  "generated_by": "scripts/owner_decision_execution_dossier.py",
  "global_state": {
   "future_head_refresh_required": true,
@@ -64,19 +92,19 @@
   ".zenodo.json": "86b89210a43dc7aaf149beda68052cf4571ce9961af37573dbc1af9807d71afd",
   "CITATION.cff": "cfb3fa0611aec5ef48038795f47d89ef36776a53dd15cb26d30bb63114b7632f",
   "Makefile": "2797f17c69da57b39db3d479743158ffbb696e6f3c8272258fa24d895dc31b6d",
-  "docs/HF_OFFLINE_PROOF.md": "45bcfc2db38d4ce0b4bddcaf103138eaa8e3f15e5a5afab37bf9e85df2c5852d",
+  "docs/HF_OFFLINE_PROOF.md": "aed7ce1698261468896f4ee6d30d5f79bad46e6862a0b8159e7dc18fe867308d",
   "docs/HF_UPLOAD_RUNBOOK.md": "e018d2d2311133d9153af49737a4f4e97b1638b52f6954264b1441d597c5518d",
   "docs/W14_FP_ADJUDICATION_GUARD_REPORT.md": "4a5a48b8fcc1cdeee5ba0843ae11d18a3fab01083d0ccaf2199fe1c8f3327728",
   "migration/revenue_field_draft/DECISION_PACKAGE.json": "81563497cc51702be1b577f242f3467f4892d3a48725df25860cae81189bf35a",
   "migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json": "9b5e64196bac61d60d7952821d19bda746311a2c55dc84f48fd3e095f10bf37c",
   "paper/arxiv/ABSTRACT_FIELD.txt": "916318d3e46c85bc162bcf49e33cac6d523941343cfa6b158b6e7ef197bfbe51",
-  "paper/arxiv/MANIFEST.json": "d5f438aee79bde749de9667b8005a6f16f8dce4db2b0ac9b7cd00f341cf6f4dc",
-  "paper/arxiv/PREFLIGHT.json": "3b52ebbf3882b773d2311dc8e23f69e2b65756ce98b61862e24148dde8c1df3c",
-  "release/hf-v2.2/UPLOAD_PLAN.json": "7d528e0a8d4244684bbfcae3c0abb860f32d6779adabd693d1012665d80eb9f1",
+  "paper/arxiv/MANIFEST.json": "ddd225a5b7074457cc67de9a71350b13cfd7ca28dc43bac795957a641f790528",
+  "paper/arxiv/PREFLIGHT.json": "9875c1b4044f183a3c3f6dedc91a53208c3870603aa168173746aa660ac298ce",
+  "release/hf-v2.2/UPLOAD_PLAN.json": "fa6074df94786523f53cac912db78255dfbd329a95c67e98c3dbf8bd46ae46fa",
   "results/provenance/prereg_v3_execution_pack.json": "3bed52eb4c8696e0f4eed451334dc3d5f4fed5b77e306169034d1a7822b2a38c",
   "results/provenance/prereg_v3_owner_execution_packet.json": "de7817a72745819821c51fbcf4739a28607eb0ceff51e53accd1c4ecb596e450",
-  "results/release/hf_cross_gzip.json": "136c30455bb845d786b1efd59f0f1d1d866dce759c590a3dea256e9b516f83c7",
-  "results/release/hf_offline_proof.json": "8b831dc252d67de1a7fa5251fb5b7bb22a4f016aa1b6a65b95b43c2048cbd18e",
+  "results/release/hf_cross_gzip.json": "151cb897364c62ab1cece8c02c1ed1b83f5acc850974f716af4ee56bc8dbeb65",
+  "results/release/hf_offline_proof.json": "78f4bf72e9d84370fce265b4d8f96d6ffd091f1512d6e6c4158765538799a795",
   "results/release/hf_viewer_loadability.json": "f4e28f45085f05dc9fa045eaabe7c8904067f345313dfccb498747ad601487c8",
   "results/revenue_field_cascade/cascade.json": "7f5acc8128767b2564603d1f34c97927659eaaae230bb3c8bc9924438e5587f6",
   "results/revenue_field_execution/execution.json": "714a440befd4e3c6b23ad32938c55cb988dbeea2a1d2f603d81f6d108027cf9b",
@@ -91,10 +119,10 @@
   "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.json": "c2e8890ba6f42b941334004977b2be1fedbb53a6b9d4ac923193df24c191cd73",
   "results/v22_fp_adjudication_human_package/OPERATOR_PACKET.json": "37bb9794bd13aaa173aceeadce39269cdff089180beec7bd5c0400b293f92987",
   "results/v3x_seed521/OWNER_PACKAGE.json": "1cc4d76bc66afee88b0bd64bc5a0a9c559fe89aecbf22f00b03206e065af3278",
-  "results/v3x_seed521/decision_consequence/REPORT.json": "6af94cfcc797afaccb10f8f2630053945c1b3743d4d281fbccfb3e41e5d6ac11",
+  "results/v3x_seed521/decision_consequence/REPORT.json": "3c03c4959f5e5953ad468afa1c511b736b87fdf3b381ed053975389a34c76007",
   "results/v3x_seed521/owner_readiness/REPORT.json": "b33ee33396a2b80b561150d2e4c4a1f8468a810d678a917e6e2fcdfdf004ec75",
   "scripts/fp_adjudication_guard.py": "37856bba00e856771629c83a83dc5de1d1fd41895c959b6f6c9aecc674da97bb",
-  "scripts/owner_decision_execution_dossier.py": "902bc2a831a85ca250c475feaddb1c8043a40212e5396c493f93ab32d8da10bf"
+  "scripts/owner_decision_execution_dossier.py": "55389d7cf1474461ffb4971c57f6005ac872cb0a836e321f9290a4b460545905"
  },
  "lane": "owner-decision-consolidated-execution-dossier",
  "owner_items": {
@@ -183,10 +211,10 @@
     "manifest_note": "Generated by scripts/verify_arxiv_package.py. Hashes of a source package that was built and compiled locally; nothing was submitted anywhere.",
     "metadata_wording_gap_present": false,
     "tarball_bytes": 282469,
-    "tarball_sha256": "5442d58407bc6416ceef4f9c6f418812190a0c5e004b6dc8d2bf5ad2e2144293",
+    "tarball_sha256": "5b6ceed0b3e9d859d51a3a4b8e7b4c408047b9101381e66de6d50ea13c7f0ee5",
     "verification": {
      "bbl_reproduced_by_bibtex": true,
-     "committed_pdf_sha256": "3740ff655ed67bea4f3d872fa603c6741b83007dc1aaf0bdc8b16c892eacd792",
+     "committed_pdf_sha256": "acfa767b3902381c1ca60f779ff468485b7c682d78d5177f2e2c10dc77e255dc",
      "committed_pdf_text_equal": true,
      "deterministic_rebuild": true,
      "engines": {
@@ -236,23 +264,23 @@
      "expected": "present",
      "path": "paper/arxiv/MANIFEST.json",
      "role": "committed arXiv package manifest: hashes of the reproducible source package",
-     "sha256": "d5f438aee79bde749de9667b8005a6f16f8dce4db2b0ac9b7cd00f341cf6f4dc"
+     "sha256": "ddd225a5b7074457cc67de9a71350b13cfd7ca28dc43bac795957a641f790528"
     },
     {
-     "bytes": 25771,
+     "bytes": 25333,
      "exists": true,
      "expected": "present",
      "path": "paper/arxiv/PREFLIGHT.json",
      "role": "paper preflight report",
-     "sha256": "3b52ebbf3882b773d2311dc8e23f69e2b65756ce98b61862e24148dde8c1df3c"
+     "sha256": "9875c1b4044f183a3c3f6dedc91a53208c3870603aa168173746aa660ac298ce"
     },
     {
-     "bytes": 11175,
+     "bytes": 11101,
      "exists": true,
      "expected": "present",
      "path": "docs/PAPER_PREFLIGHT.md",
      "role": "human rendering of the paper preflight",
-     "sha256": "4f7b50b86e37f2949b7d0638627418af12ca50c13b7ad7418a0865b8b4c232b7"
+     "sha256": "4b34c8b8db2105562c5270085d865e46c779e48de53e7bdad7c6e0864aabc0a8"
     },
     {
      "bytes": 1527,
@@ -292,7 +320,7 @@
      "expected": "present",
      "path": "paper/malha.pdf",
      "role": "committed compiled paper",
-     "sha256": "3740ff655ed67bea4f3d872fa603c6741b83007dc1aaf0bdc8b16c892eacd792"
+     "sha256": "acfa767b3902381c1ca60f779ff468485b7c682d78d5177f2e2c10dc77e255dc"
     },
     {
      "bytes": 4364,
@@ -639,7 +667,7 @@
      "remote_paths_left_untouched": 5113
     },
     "local_files_in_package": {
-     "bytes": 66217835,
+     "bytes": 66798687,
      "n_files": 442
     },
     "package_audit_ok": true,
@@ -661,12 +689,12 @@
     "offline_proof_uploaded": false,
     "remote_observation": {
      "n_files": 5114,
-     "observed_at": "2026-12-05T23:09:14Z",
+     "observed_at": "2026-12-06T04:34:28Z",
      "sha": "f862c83141bb74d348ee811998b80ab2331444e1",
      "tags": []
     },
     "remote_state": "not_started",
-    "source_commit_of_plan": "4ac7c7f6ad411feb8a75ffd1c44ea2afe3c548b8",
+    "source_commit_of_plan": "3b48db71403d5d5851b67fe3e3ec18777d539ea4",
     "target": {
      "new_tag": "v2.2-exploratory",
      "path_in_repo": ".",
@@ -710,7 +738,7 @@
      "expected": "present",
      "path": "release/hf-v2.2/MANIFEST.json",
      "role": "committed Hugging Face release index manifest",
-     "sha256": "f52b74d54e17f0e939c60271e6f98fdf946427ef9a2000234a1f06c6abf338a1"
+     "sha256": "f785fc228e1fa7b26c82ccb1bf9fe88478eba50f49aeab6dadd52f0c54819fb1"
     },
     {
      "bytes": 5230,
@@ -718,7 +746,7 @@
      "expected": "present",
      "path": "release/hf-v2.2/UPLOAD_PLAN.json",
      "role": "machine-readable upload plan and remote observation",
-     "sha256": "7d528e0a8d4244684bbfcae3c0abb860f32d6779adabd693d1012665d80eb9f1"
+     "sha256": "fa6074df94786523f53cac912db78255dfbd329a95c67e98c3dbf8bd46ae46fa"
     },
     {
      "bytes": 4630,
@@ -726,7 +754,7 @@
      "expected": "present",
      "path": "release/hf-v2.2/UPLOAD_PLAN.md",
      "role": "human rendering of the upload plan",
-     "sha256": "fc9f85390b45ddfb3cf0dc265d742a971e9d70fe43f79ccff74f04d6891250b4"
+     "sha256": "4a679baed1a22595981a7b8d8ea31d3e80dff8c3df41a6b31cc260bf905c7d3b"
     },
     {
      "bytes": 223593,
@@ -734,7 +762,7 @@
      "expected": "present",
      "path": "release/hf-v2.2/REMOTE_STATE.json",
      "role": "observed public remote state used by the plan",
-     "sha256": "fdb80d6c13982e92f2c5d22cce3eb87302e09a24dad9ebdd103a3655bfe901da"
+     "sha256": "81b2e439835bdaabc312d31486fc4453b3568913be3af8e0d314fe7e6f92080d"
     },
     {
      "bytes": 53778,
@@ -742,7 +770,7 @@
      "expected": "present",
      "path": "release/hf-v2.2/SHA256SUMS",
      "role": "release checksums",
-     "sha256": "5ed0de0bf86b77e619c9f405917af87c19e9ee3a0e5b4e201ef67c3b4e3298c4"
+     "sha256": "9ec2708eab6ca61594afe02bce2195a3ca00ba7ca04979292ce157f81cb77adf"
     },
     {
      "bytes": 777,
@@ -750,7 +778,7 @@
      "expected": "present",
      "path": "release/hf-v2.2/VERSIONS.json",
      "role": "release version metadata",
-     "sha256": "6f48749d4025142235fc7810de50585a7c1721d6d1a10b01d9f0ee0be3d2679d"
+     "sha256": "1680549e54bb7f14a80a5cbc5eecc661e59da2cb99dac68c0e759ed5334440e1"
     },
     {
      "bytes": 1380,
@@ -758,7 +786,7 @@
      "expected": "present",
      "path": "release/hf-v2.2/BUILDINFO.json",
      "role": "release build metadata",
-     "sha256": "a3186225c0e074904a658d0841f0f1fae2cd20b9aa30dd7f611dc507634b288c"
+     "sha256": "de27ec16d1a9a62627f95a33b485b8ce3327785a08624e443fcbbefc0ce738e3"
     },
     {
      "bytes": 37797,
@@ -766,7 +794,7 @@
      "expected": "present",
      "path": "results/release/hf_offline_proof.json",
      "role": "offline package/rebuild/dry-run proof receipt",
-     "sha256": "8b831dc252d67de1a7fa5251fb5b7bb22a4f016aa1b6a65b95b43c2048cbd18e"
+     "sha256": "78f4bf72e9d84370fce265b4d8f96d6ffd091f1512d6e6c4158765538799a795"
     },
     {
      "bytes": 15514,
@@ -774,7 +802,7 @@
      "expected": "present",
      "path": "docs/HF_OFFLINE_PROOF.md",
      "role": "human rendering and limits of the offline proof",
-     "sha256": "45bcfc2db38d4ce0b4bddcaf103138eaa8e3f15e5a5afab37bf9e85df2c5852d"
+     "sha256": "aed7ce1698261468896f4ee6d30d5f79bad46e6862a0b8159e7dc18fe867308d"
     },
     {
      "bytes": 20266,
@@ -782,7 +810,7 @@
      "expected": "present",
      "path": "results/release/hf_cross_gzip.json",
      "role": "cross-gzip reproducibility receipt",
-     "sha256": "136c30455bb845d786b1efd59f0f1d1d866dce759c590a3dea256e9b516f83c7"
+     "sha256": "151cb897364c62ab1cece8c02c1ed1b83f5acc850974f716af4ee56bc8dbeb65"
     },
     {
      "bytes": 3440,
@@ -790,7 +818,7 @@
      "expected": "present",
      "path": "docs/HF_CROSS_GZIP.md",
      "role": "human rendering of the cross-gzip receipt",
-     "sha256": "926f31e147857829e894a2a43a496a0fdd37d291bf5623b1364eb7a3bf517fec"
+     "sha256": "ceb1308becb812d1004d7799a8b48b8ef67f70508c1e1a41656fcf6199e9f754"
     },
     {
      "bytes": 32529,
@@ -839,7 +867,7 @@
      "writes_to_remote": true
     },
     {
-     "command": "uvx --from huggingface_hub==2.5.0 hf upload caiotheodoro/malha-benchmark . . --repo-type dataset --commit-message 'v2.2 exploratory artifacts from malha@4ac7c7f6ad41'",
+     "command": "uvx --from huggingface_hub==2.5.0 hf upload caiotheodoro/malha-benchmark . . --repo-type dataset --commit-message 'v2.2 exploratory artifacts from malha@3b48db71403d'",
      "exact_source": "release/hf-v2.2/UPLOAD_PLAN.json",
      "executor": "owner",
      "kind": "shell_command",
@@ -849,7 +877,7 @@
      "writes_to_remote": true
     },
     {
-     "command": "uvx --from huggingface_hub==2.5.0 hf repos tag create caiotheodoro/malha-benchmark v2.2-exploratory --repo-type dataset -m 'malha v2.2 exploratory artifacts, source commit 4ac7c7f6ad411feb8a75ffd1c44ea2afe3c548b8'",
+     "command": "uvx --from huggingface_hub==2.5.0 hf repos tag create caiotheodoro/malha-benchmark v2.2-exploratory --repo-type dataset -m 'malha v2.2 exploratory artifacts, source commit 3b48db71403d5d5851b67fe3e3ec18777d539ea4'",
      "exact_source": "release/hf-v2.2/UPLOAD_PLAN.json",
      "executor": "owner",
      "kind": "shell_command",
@@ -4463,6 +4491,7 @@
        "tracked_files_that_pin_a_changed_file": [
         "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
         "migration/seed521_owner/ADOPTION_CORRECTED_PROTOCOL.draft.json",
+        "results/owner_decision_execution_dossier/DOSSIER.json",
         "results/v22_revenue_field/revenue_field.json",
         "results/v3x_seed521/ADOPTION_LINEAGE.json",
         "results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json",
@@ -4471,7 +4500,7 @@
         "results/v3x_seed521/OWNER_REHEARSAL.json",
         "results/v3x_seed521/decision_consequence/REPORT.json"
        ],
-       "tracked_files_that_pin_a_changed_file_count": 9,
+       "tracked_files_that_pin_a_changed_file_count": 10,
        "verify_transcript": [
         "compare results/v3x_seed521/ADOPTION_CORRECTED.json with W_whole_designs.draft_child of this file"
        ],

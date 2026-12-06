@@ -20,6 +20,7 @@ The commands below are exact because they are copied or derived from the committ
 
 - No known owner decision file exists in this tree: `yes`.
 - A future integration or release commit can stale the underlying package evidence. The dossier is current only as a consolidation of the artifacts it hashes; it is not release authorization at a later head.
+- Dependency order: closure_release_inputs_first → seed521_consequence_second → owner_dossier_last. The dossier is regenerated last; the byte check, not this sentence, is the enforcement.
 - Public external effects are not treated as reversible merely because a local artifact can be rebuilt.
 - **external_public_actions_are_not_byte_reversible** (`huggingface_upload`, `arxiv_submission`): both have public external effects and no committed post-effect rollback command in the execution envelope
 - **fp_policy_couples_adjudication_and_close** (`human_fp_adjudication`, `guarded_close_choice`): the same owner decision file supplies rater/adjudicator identity and the unresolved-across-boundary policy read by G03

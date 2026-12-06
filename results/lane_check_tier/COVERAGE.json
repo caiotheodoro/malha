@@ -1,14 +1,14 @@
 {
-  "aggregate_or_suite_targets": 39,
+  "aggregate_or_suite_targets": 46,
   "base": "62cec51bc672fddd502334ccdcef64a147e90898",
   "decision": "D233",
   "extends": "D202",
   "placements": {
-    "closed_head_tier": 13,
+    "closed_head_tier": 12,
     "existing_gate": 1,
-    "receipt_tier": 20,
-    "suite": 5,
-    "worker_only": 50
+    "receipt_tier": 27,
+    "suite": 6,
+    "worker_only": 60
   },
   "reading": [
     "a builder or tool outside the tiers is not an unaggregated check",
@@ -17,22 +17,23 @@
     "the tiers run leaf recipes in table order and never themselves; the closed-head tier is ordered before the suite gates, and the negative controls cover recursion, ordering, worker-only promotion, experiment sharding and superseded program bytes"
   ],
   "schema": "malha-lane-check-aggregate-coverage/1",
-  "targets": 89,
+  "targets": 106,
   "what": "the aggregate-coverage reading of the lane-check table: which rows run in the receipt or closed-head tier, an existing gate or the suite, and why each worker-only row is outside; derived from scripts/lane_check_tier.py, with no typed count",
   "worker_only": {
     "by_kind": {
-      "builder_writes_artifacts": 20,
-      "covered_strong_check": 2,
+      "awaiting_closed_experiment": 1,
+      "builder_writes_artifacts": 26,
+      "covered_strong_check": 3,
       "tool_clone_state": 2,
       "tool_host_or_network": 10,
       "tool_needs_argument": 6,
-      "tool_operator_convenience": 9,
+      "tool_operator_convenience": 11,
       "tool_superseded_aggregate": 1
     },
     "by_role": {
-      "builder": 20,
-      "check": 2,
-      "tool": 28
+      "builder": 26,
+      "check": 4,
+      "tool": 30
     },
     "check_rows": [
       {
@@ -48,10 +49,23 @@
         "kind": "covered_strong_check",
         "target": "seed521-owner-readiness-build-check",
         "wanted": null
+      },
+      {
+        "covered_by": "fp-adjudication-owner-cascade-verify",
+        "decision": "D240",
+        "kind": "covered_strong_check",
+        "target": "fp-adjudication-owner-cascade-check",
+        "wanted": null
+      },
+      {
+        "decision": "D229",
+        "kind": "awaiting_closed_experiment",
+        "target": "revenue-field-cascade-check",
+        "wanted": "closed_head_tier"
       }
     ],
-    "checks": 2,
-    "non_checks": 48,
-    "total": 50
+    "checks": 4,
+    "non_checks": 56,
+    "total": 60
   }
 }

@@ -63,7 +63,7 @@
  "inputs_sha256": {
   ".zenodo.json": "86b89210a43dc7aaf149beda68052cf4571ce9961af37573dbc1af9807d71afd",
   "CITATION.cff": "cfb3fa0611aec5ef48038795f47d89ef36776a53dd15cb26d30bb63114b7632f",
-  "Makefile": "4bf089302dde75cf084e8b64eca0891efce1a6212f2125d3478ae0509bf9f543",
+  "Makefile": "2797f17c69da57b39db3d479743158ffbb696e6f3c8272258fa24d895dc31b6d",
   "docs/HF_OFFLINE_PROOF.md": "45bcfc2db38d4ce0b4bddcaf103138eaa8e3f15e5a5afab37bf9e85df2c5852d",
   "docs/HF_UPLOAD_RUNBOOK.md": "e018d2d2311133d9153af49737a4f4e97b1638b52f6954264b1441d597c5518d",
   "docs/W14_FP_ADJUDICATION_GUARD_REPORT.md": "4a5a48b8fcc1cdeee5ba0843ae11d18a3fab01083d0ccaf2199fe1c8f3327728",
@@ -526,12 +526,12 @@
      "sha256": "4a5a48b8fcc1cdeee5ba0843ae11d18a3fab01083d0ccaf2199fe1c8f3327728"
     },
     {
-     "bytes": 103868,
+     "bytes": 104558,
      "exists": true,
      "expected": "present",
      "path": "Makefile",
      "role": "current wiring of `make fp-close`",
-     "sha256": "4bf089302dde75cf084e8b64eca0891efce1a6212f2125d3478ae0509bf9f543"
+     "sha256": "2797f17c69da57b39db3d479743158ffbb696e6f3c8272258fa24d895dc31b6d"
     },
     {
      "exists": false,

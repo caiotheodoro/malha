@@ -145,14 +145,18 @@ def test_the_coverage_artifact_distinguishes_worker_checks_from_builders_and_too
     # execution-automation rehearsal runs as itself in the receipt tier. The only checks left
     # worker-only are the minutes-long seed-521 recomputations covered by read-only members.
     assert {"slot-handover-rehearsal-check", "run-attempts-check", "w13-adversarial-audit-check",
-            "w14-adversarial-audit-check", "w15-adversarial-audit-check", "revenue-field-cascade-check",
+            "w14-adversarial-audit-check", "w15-adversarial-audit-check",
             "final-head-transport-check", "final-head-transport-scope-check",
             "revenue-field-deepening-check"} <= {r["target"] for r in lt.members(lt.CLOSED)}
     assert "fp-adjudication-execution-automation-check" in {r["target"] for r in lt.members(lt.RECEIPT)}
     assert {r["target"] for r in worker["check_rows"]} == {
-        "seed521-blast-radius-build-check", "seed521-owner-readiness-build-check"}
-    assert all(r["kind"] == lt.COVERED_STRONG_CHECK for r in worker["check_rows"])
+        "seed521-blast-radius-build-check", "seed521-owner-readiness-build-check",
+        "fp-adjudication-owner-cascade-check", "revenue-field-cascade-check"}
+    assert {r["target"] for r in worker["check_rows"] if r["kind"] == lt.COVERED_STRONG_CHECK} == {
+        "seed521-blast-radius-build-check", "seed521-owner-readiness-build-check",
+        "fp-adjudication-owner-cascade-check"}
     awaiting = [r for r in worker["check_rows"] if r["kind"] == lt.AWAITING_CLOSED_EXPERIMENT]
+    assert [r["target"] for r in awaiting] == ["revenue-field-cascade-check"]
     assert all(r["wanted"] == lt.CLOSED for r in awaiting)
 
 

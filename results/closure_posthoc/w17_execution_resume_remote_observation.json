@@ -1,0 +1,23 @@
+{
+ "command_without_local_machine_parts": [
+  "git",
+  "ls-remote",
+  "origin",
+  "refs/heads/hillclimb/w17-integrated-malha",
+  "refs/heads/hillclimb/w20/malha-wave17-closure-fixedpoint-endgame"
+ ],
+ "observed_at_utc": "2026-12-06T20:41:49Z",
+ "refs": {
+  "refs/heads/hillclimb/w17-integrated-malha": {
+   "line_sha256": "c01e6f31205dbca662ce8aed40625a793a1e1a214b42db7f5de891f49eedbd43",
+   "sha": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495"
+  },
+  "refs/heads/hillclimb/w20/malha-wave17-closure-fixedpoint-endgame": {
+   "line_sha256": "d3d0f791e66d2ec4d34e7a89418eaced50587eee7101e1cc613a8cef78fb7b70",
+   "sha": "ba41d04c94a08ecc1fd5e214514e39d7a3a57553"
+  }
+ },
+ "schema": "malha-w17-execution-resume-remote-observation/1",
+ "stdout_sha256": "36c67d80d8803d31e82be877db75a0e76d65ed4f30dbb6fd3b78c2bb0b65c622",
+ "wave": "w17"
+}

@@ -137,6 +137,32 @@ def harness_facts() -> dict:
     }
 
 
+def thirdparty_packet_facts() -> dict:
+    """Static hashes of the D270 third-party readiness packet, when present.
+    Presence is procedure readiness only; no attestation exists by virtue of the schema."""
+    base = ROOT / "results" / "repro" / "thirdparty_readiness"
+    rels = {
+        "index": "THIRD_PARTY_REPLICATION_READINESS.json",
+        "independent_clone_instructions": "INDEPENDENT_CLONE.md",
+        "environment_manifest_schema": "HARDWARE_ENVIRONMENT_MANIFEST.schema.json",
+        "external_attestation_schema": "EXTERNAL_ATTESTATION.schema.json",
+    }
+    files = {}
+    missing = []
+    for key, name in rels.items():
+        path = base / name
+        if path.is_file():
+            files[key] = {"path": f"results/repro/thirdparty_readiness/{name}",
+                          "sha256": _sha256(path.read_bytes())}
+        else:
+            missing.append(name)
+    return {"path": "results/repro/thirdparty_readiness/", "files": files,
+            "missing_files": missing,
+            "procedure_status": "schema_and_instructions_present" if not missing else "incomplete",
+            "contains_no_attestation": not (base / "ATTESTATION.json").exists(),
+            "execution_evidence": False}
+
+
 def pool_facts() -> dict:
     slices = []
     total = 0
@@ -203,12 +229,14 @@ def build_report() -> dict:
             "harness": harness,
             "manual_hosted_workflow": workflow,
             "third_party_minimum_package": {
-                "status": "instructions_ready_no_evidence",
+                "status": "schema_and_instructions_ready_no_evidence",
+                "readiness_packet": thirdparty_packet_facts(),
                 "required_of_an_independent_operator": [
                     "run the container harness on the operator's own machine at a named exact commit",
-                    "preserve the unedited container receipt and enough provenance to identify the operator",
+                    "preserve the unedited container receipt, capture journal, command log and raw environment observation",
+                    "complete the hardware/environment manifest and external attestation schema in results/repro/thirdparty_readiness/",
                     "do not relabel a sample as full-pool evidence or a self-hosted run as third-party evidence",
-                    "submit the receipt out of band; this repository has no third-party attestation schema",
+                    "submit the receipt and attestation out of band; schema validity alone is not verification or tracked evidence",
                 ],
             },
         },
@@ -322,13 +350,21 @@ def semantic_problems(report: dict) -> list[str]:
     if workflow.get("procedure_status") == "wired_manual_only" and workflow.get("missing_requirements"):
         bad.append("the hosted workflow is called wired with missing requirements")
     if ev.get("third_party_container_reproduction"):
-        bad.append("third-party evidence appeared although no attestation schema exists")
+        bad.append("third-party evidence appeared in tracked container receipts despite the absence status")
     status = report.get("status") or {}
     if status.get("third_party_container") != "absent_no_submission_or_independent_attestation":
         bad.append("the third-party status is not the absence status")
     if status.get("local_full_pool_container") == "procedure_ready_not_executed" and \
             ev.get("exact_reference_full_pool_local_container"):
         bad.append("full-pool evidence is both present and merely procedural")
+    package = ((report.get("procedure") or {}).get("third_party_minimum_package") or {})
+    if package.get("status") != "schema_and_instructions_ready_no_evidence":
+        bad.append("the third-party package is not typed as schema/instructions ready with no evidence")
+    packet = package.get("readiness_packet") or {}
+    if packet.get("procedure_status") != "schema_and_instructions_present" or packet.get("missing_files"):
+        bad.append("the third-party readiness packet is incomplete")
+    if packet.get("execution_evidence") is not False or packet.get("contains_no_attestation") is not True:
+        bad.append("the third-party readiness packet is misread as execution evidence or an attestation")
     return bad
 
 

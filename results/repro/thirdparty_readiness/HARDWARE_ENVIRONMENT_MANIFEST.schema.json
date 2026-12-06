@@ -1,0 +1,242 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/caiotheodoro/malha/results/repro/thirdparty_readiness/HARDWARE_ENVIRONMENT_MANIFEST.schema.json",
+ "title": "malha third-party replication hardware/environment manifest",
+ "x-decision": "D270",
+ "x-generated-by": "scripts/thirdparty_replication_readiness.py",
+ "x-purpose": "a reviewed operator declaration; it is intake metadata, not reproduction evidence",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "manifest_version",
+  "operator",
+  "machine",
+  "software",
+  "execution_environment",
+  "privacy",
+  "capture"
+ ],
+ "properties": {
+  "schema": {
+   "const": "malha.thirdparty_hardware_environment_manifest/1"
+  },
+  "manifest_version": {
+   "const": 1
+  },
+  "operator": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "operator_id",
+    "independent_of_repository_authors",
+    "conflict_of_interest_disclosure"
+   ],
+   "properties": {
+    "operator_id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{2,80}$"
+    },
+    "independent_of_repository_authors": {
+     "const": true
+    },
+    "conflict_of_interest_disclosure": {
+     "type": "string"
+    }
+   }
+  },
+  "machine": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "os_name",
+    "os_release",
+    "machine_arch",
+    "cpu_logical_count",
+    "memory_total_bytes"
+   ],
+   "properties": {
+    "os_name": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "os_release": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "machine_arch": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "cpu_logical_count": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "memory_total_bytes": {
+     "oneOf": [
+      {
+       "type": "integer",
+       "minimum": 1
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "software": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "git_version",
+    "uv_version",
+    "python_version",
+    "docker_version",
+    "tesseract_version"
+   ],
+   "properties": {
+    "git_version": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "uv_version": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "python_version": {
+     "type": "string",
+     "pattern": "^\\d+\\.\\d+\\.\\d+"
+    },
+    "docker_version": {
+     "oneOf": [
+      {
+       "type": "string",
+       "pattern": "\\S"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "tesseract_version": {
+     "oneOf": [
+      {
+       "type": "string",
+       "pattern": "\\S"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "execution_environment": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "network_setup_use",
+    "container_network_disabled",
+    "cpus_requested",
+    "workers",
+    "filesystem_free_bytes_at_start"
+   ],
+   "properties": {
+    "network_setup_use": {
+     "enum": [
+      "none",
+      "git_clone_only",
+      "git_clone_and_dependency_downloads",
+      "dependency_downloads_only",
+      "other_disclosed"
+     ]
+    },
+    "container_network_disabled": {
+     "enum": [
+      "yes",
+      "no",
+      "not_applicable"
+     ]
+    },
+    "cpus_requested": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "workers": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "filesystem_free_bytes_at_start": {
+     "type": "integer",
+     "minimum": 0
+    }
+   }
+  },
+  "privacy": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "no_hostname",
+    "no_username",
+    "no_network_identity",
+    "no_absolute_home_paths",
+    "no_secrets_or_tokens"
+   ],
+   "properties": {
+    "no_hostname": {
+     "const": true
+    },
+    "no_username": {
+     "const": true
+    },
+    "no_network_identity": {
+     "const": true
+    },
+    "no_absolute_home_paths": {
+     "const": true
+    },
+    "no_secrets_or_tokens": {
+     "const": true
+    }
+   }
+  },
+  "capture": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "captured_at_utc",
+    "capture_method",
+    "capture_tool_sha256"
+   ],
+   "properties": {
+    "captured_at_utc": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "capture_method": {
+     "enum": [
+      "scripts/thirdparty_capture.py",
+      "other_disclosed"
+     ]
+    },
+    "capture_tool_sha256": {
+     "oneOf": [
+      {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "x-cross-checks": [
+  "the privacy fields must remain true",
+  "no string may contain a home path, token-shaped secret, hostname or user identity",
+  "the capture tool hash is compared with the repository file when intake supplies it"
+ ]
+}

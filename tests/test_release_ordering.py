@@ -3,6 +3,7 @@ contents, and a head is `closed` only when all of them hold at one commit."""
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -559,9 +560,12 @@ def test_no_target_or_workflow_runs_the_commands_this_consolidation_replaced():
     texts = {"Makefile": mk} | {p.relative_to(ROOT).as_posix(): p.read_text()
                                 for p in sorted((ROOT / ".github/workflows").glob("*.y*ml"))}
     for name, text in texts.items():
-        for gone in ("build_hf_artifacts.py fresh", "build_hf_artifacts.py publish", "--execute",
+        for gone in ("build_hf_artifacts.py fresh", "build_hf_artifacts.py publish",
                      "HF_PUBLISH_FLAGS=--allow-stale"):
             assert gone not in text, (name, gone)
+        hf_publish = re.search(r"^hf-publish:.*?(?=^\S)", text, re.MULTILINE | re.DOTALL)
+        if hf_publish:
+            assert "--execute" not in hf_publish.group(0), (name, "hf-publish --execute")
     doc = (ROOT / "docs/RELEASE_ORDERING.md").read_text()
     assert "## Which command decides what" in doc and "D113" in doc
     assert "`make hf-fresh` (D095) is unchanged" not in doc

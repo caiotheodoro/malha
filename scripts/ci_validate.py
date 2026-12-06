@@ -212,6 +212,14 @@ TIER_ORDER = ("validate", "repro", "extended", "full")
 ACTIONS_RECEIPTS = {"extended": ACTIONS_RECEIPT,
                     "full": f"{CI_DIR}/github_actions_full_receipt.json"}
 RECEIPTS = (RECEIPT, *ACTIONS_RECEIPTS.values())
+# D270: the exact closure fetch binds a tier to the workflow job that runs it and
+# to the artifact name that job uploads. The extended tier is `fresh-clone`; the
+# full tier is `fresh-clone-tex` (a pairing the wave-19 verifier found easy to
+# reverse in prose). tests/test_ci_validate.py reads the workflow against these rows.
+HOSTED_JOB_BY_TIER = {"extended": "fresh-clone", "full": "fresh-clone-tex"}
+HOSTED_ARTIFACT_TEMPLATE = {"extended": "validation-receipt-{head}",
+                            "full": "validation-receipt-full-{head}"}
+STRICT_FETCH_SCHEMA = "malha-exact-ci-receipt-fetch/1"
 
 
 def git(*args: str, check: bool = True) -> str:
@@ -799,6 +807,234 @@ def observe(token: str | None, branches: list[str], now: str) -> dict:
     return obs
 
 
+def expected_hosted_artifacts(head: str) -> dict:
+    """The exact artifact each hosted tier must upload for one commit."""
+    return {tier: {"job": HOSTED_JOB_BY_TIER[tier],
+                   "artifact": HOSTED_ARTIFACT_TEMPLATE[tier].format(head=head),
+                   "path": ACTIONS_RECEIPTS[tier]}
+            for tier in ACTIONS_RECEIPTS}
+
+
+def one_uploaded_receipt(zip_bytes: bytes) -> bytes:
+    """The bytes of the one validation receipt in an artifact zip, or a ValueError.
+
+    The bytes are returned exactly as the artifact holds them. This function never
+    constructs, repairs or normalizes receipt JSON.
+    """
+    with zipfile.ZipFile(io.BytesIO(zip_bytes)) as z:
+        names = [n for n in z.namelist() if n.endswith("validation_receipt.json")]
+        if len(names) != 1:
+            raise ValueError(f"artifact holds {len(names)} validation_receipt.json files")
+        return z.read(names[0])
+
+
+def strict_run_candidate(run: dict, head: str) -> tuple[dict | None, list[str]]:
+    """One run that may supply both hosted closure receipts, or why it may not."""
+    problems = []
+    if run.get("status") != "completed":
+        problems.append(f"run status is {run.get('status')}")
+    if run.get("conclusion") != "success":
+        problems.append(f"run conclusion is {run.get('conclusion')}")
+    jobs = {j.get("name"): j for j in run.get("jobs", [])}
+    artifacts = run.get("artifacts", [])
+    by_name: dict[str, list[dict]] = {}
+    for art in artifacts:
+        by_name.setdefault(art.get("name"), []).append(art)
+    chosen = {"run_id": run.get("id"), "tiers": {}}
+    for tier, exp in expected_hosted_artifacts(head).items():
+        job = jobs.get(exp["job"])
+        if job is None:
+            problems.append(f"job {exp['job']} is absent")
+        elif job.get("status") != "completed" or job.get("conclusion") != "success":
+            problems.append(f"job {exp['job']} is {job.get('status')}/{job.get('conclusion')}")
+        same = by_name.get(exp["artifact"], [])
+        if len(same) != 1:
+            problems.append(f"artifact {exp['artifact']} appears {len(same)} times")
+        elif same[0].get("expired"):
+            problems.append(f"artifact {exp['artifact']} is expired")
+        else:
+            chosen["tiers"][tier] = {**exp, "artifact_entry": same[0]}
+    return (None if problems else chosen), problems
+
+
+def strict_slot_action(repo: Path, rel: str, new_bytes: bytes, head_content: str,
+                       blobs: dict[str, str] | None = None) -> dict:
+    """Whether exact fetched bytes may occupy one top-level receipt slot.
+
+    A stale or moved slot byte string may be replaced. A current red/incomplete receipt
+    is failure evidence and is never overwritten by this fetch; a current green receipt is
+    kept, because replacing one valid green row with another adds no evidence.
+    """
+    path = repo / rel
+    if not path.exists():
+        return {"path": rel, "action": "install", "write": True, "problems": []}
+    old_bytes = path.read_bytes()
+    if old_bytes == new_bytes:
+        return {"path": rel, "action": "already_installed", "write": False, "problems": []}
+    try:
+        old = json.loads(old_bytes)
+    except ValueError:
+        return {"path": rel, "action": "refuse_overwrite_unparseable_slot", "write": False,
+                "problems": [("the existing slot file is not parseable JSON; preserve it for the "
+                              "closure ledger instead of overwriting it outside the fixed point")]}
+    provenance = moved_receipt_report(old_bytes, repo, blobs=blobs)
+    old_problems = receipt_problems(old, head_content)
+    stale = any(p.startswith("stale:") for p in old_problems)
+    if provenance["moved"] or stale:
+        return {"path": rel, "action": "replace_stale_or_moved", "write": True, "problems": [],
+                "replaced": {"status": provenance["status"], "codes": provenance["codes"],
+                             "stale_content": stale,
+                             "stored_sources": provenance["stored_sources"]}}
+    if old_problems:
+        return {"path": rel, "action": "refuse_overwrite_current_red_or_incomplete", "write": False,
+                "problems": ["the existing slot receipt is current but red or incomplete: " + p
+                             for p in old_problems]}
+    return {"path": rel, "action": "keep_existing_current_green", "write": False, "problems": []}
+
+
+def strict_fetch_actions_receipt(obs: dict, token: str, repo: Path = ROOT, *,
+                                 local_head: str | None = None,
+                                 head_content: str | None = None,
+                                 write: bool = True) -> tuple[str, dict]:
+    """Fetch both hosted receipts of one exact green head, transactionally and byte for byte.
+
+    This is stricter than the observational legacy fetch: both tiers must come from one
+    completed successful run at the remote branch head; that head must be the local HEAD
+    when `local_head` is given; the artifact names must be the exact workflow artifact
+    names; the API zip digest must match the downloaded zip bytes; each extracted receipt
+    must be green, clean, for that commit and for the exact content hash supplied; and no
+    slot byte is written until every download and validation has succeeded. A red,
+    unparseable or current-green existing slot file is never overwritten as a side effect.
+
+    The function writes nothing when `write` is false. It never creates receipt bytes:
+    the only installable bytes are the exact `validation_receipt.json` members downloaded
+    from the two artifacts.
+    """
+    b = (obs.get("branches") or [{}])[0]
+    head = b.get("remote_head")
+    # A caller printing the observation must be able to report the missing slots even
+    # when validation refuses before the download phase.
+    obs["actions_receipts_expected"] = sorted(ACTIONS_RECEIPTS.values())
+    obs["actions_receipts_missing"] = sorted(ACTIONS_RECEIPTS.values())
+    result: dict = {"schema": STRICT_FETCH_SCHEMA, "branch": b.get("branch"),
+                    "remote_head": head, "local_head": local_head, "write": write,
+                    "exact_head_bound": bool(head and local_head and head == local_head),
+                    "run_id": None, "tiers": {}, "slot_actions": [], "problems": []}
+    problems = result["problems"]
+    if not head:
+        problems.append("the branch is absent on the remote or its head was not read")
+    if local_head and head and head != local_head:
+        problems.append(f"remote head {head[:12]} is not local HEAD {local_head[:12]}")
+    if head_content is None and repo == ROOT:
+        head_content = content_tree_sha256("HEAD")
+    if problems:
+        obs["exact_closure_fetch"] = result
+        return "; ".join(problems), result
+
+    candidates, rejections = [], []
+    for run in b.get("runs_at_remote_head", []):
+        chosen, why = strict_run_candidate(run, head)
+        if chosen:
+            candidates.append(chosen)
+        else:
+            rejections.append({"run_id": run.get("id"), "problems": why})
+    result["candidate_rejections"] = rejections
+    if not candidates:
+        problems.append("no one completed successful run at the exact head supplies both "
+                        "expected job artifacts")
+        obs["exact_closure_fetch"] = result
+        return "; ".join(problems), result
+    chosen = candidates[0]
+    result["run_id"] = chosen["run_id"]
+    result["candidate_runs"] = [c["run_id"] for c in candidates]
+
+    downloads: dict[str, dict] = {}
+    for tier, row in chosen["tiers"].items():
+        art = row["artifact_entry"]
+        try:
+            blob = download_artifact(art["id"], token)
+        except (urllib.error.URLError, OSError, ValueError) as exc:
+            problems.append(f"{row['artifact']}: download failed ({type(exc).__name__})")
+            continue
+        zip_sha = hashlib.sha256(blob).hexdigest()
+        digest = art.get("digest")
+        if digest != "sha256:" + zip_sha:
+            problems.append(f"{row['artifact']}: API artifact digest {digest!r} is not the "
+                            "SHA-256 of the downloaded zip bytes")
+        try:
+            data = one_uploaded_receipt(blob)
+            receipt = json.loads(data)
+        except (ValueError, zipfile.BadZipFile) as exc:
+            problems.append(f"{row['artifact']}: no single parseable validation receipt "
+                            f"in the zip ({type(exc).__name__})")
+            continue
+        receipt_problems_strict = receipt_problems(receipt, head_content)
+        if receipt.get("commit") != head:
+            receipt_problems_strict.append(
+                f"receipt commit {str(receipt.get('commit'))[:12]} is not the exact head {head[:12]}")
+        if receipt.get("tier") != tier:
+            receipt_problems_strict.append(
+                f"artifact for job {row['job']} holds tier {receipt.get('tier')!r}, not {tier!r}")
+        if receipt.get("runner") != "github-actions":
+            receipt_problems_strict.append(
+                f"receipt runner is {receipt.get('runner')!r}, not 'github-actions'")
+        downloads[tier] = {**row, "artifact_id": art["id"], "artifact_zip_digest": digest,
+                           "artifact_zip_sha256": zip_sha, "receipt_bytes": data,
+                           "receipt": receipt, "receipt_sha256": hashlib.sha256(data).hexdigest(),
+                           "receipt_problems": receipt_problems_strict}
+        problems += [f"{row['artifact']}: {p}" for p in receipt_problems_strict]
+    missing_tiers = sorted(set(ACTIONS_RECEIPTS) - set(downloads))
+    problems += [f"no receipt was extracted for tier {t}" for t in missing_tiers]
+    result["tiers"] = {t: {k: v for k, v in row.items() if k not in ("receipt_bytes", "receipt", "artifact_entry")}
+                       for t, row in downloads.items()}
+    if problems:
+        obs["exact_closure_fetch"] = result
+        return "; ".join(problems), result
+
+    blobs = archive_blobs(repo)
+    actions = [strict_slot_action(repo, downloads[t]["path"], downloads[t]["receipt_bytes"],
+                                  head_content, blobs=blobs)
+               for t in sorted(downloads)]
+    result["slot_actions"] = actions
+    refused = [x for x in actions if x["problems"]]
+    problems += [p for x in refused for p in x["problems"]]
+    if problems:
+        obs["exact_closure_fetch"] = result
+        return "; ".join(problems), result
+
+    stored = []
+    if write:
+        for tier in sorted(downloads):
+            action = next(x for x in actions if x["path"] == downloads[tier]["path"])
+            if action["write"]:
+                write_bytes_atomic(repo / downloads[tier]["path"], downloads[tier]["receipt_bytes"])
+            if action["action"] in ("install", "replace_stale_or_moved", "already_installed"):
+                stored.append({"path": downloads[tier]["path"], "run_id": chosen["run_id"],
+                               "artifact": downloads[tier]["artifact"],
+                               "artifact_zip_digest": downloads[tier]["artifact_zip_digest"],
+                               "sha256": downloads[tier]["receipt_sha256"],
+                               "disposition": action["action"]})
+    else:
+        for tier in sorted(downloads):
+            action = next(x for x in actions if x["path"] == downloads[tier]["path"])
+            stored.append({"path": downloads[tier]["path"], "run_id": chosen["run_id"],
+                           "artifact": downloads[tier]["artifact"],
+                           "artifact_zip_digest": downloads[tier]["artifact_zip_digest"],
+                           "sha256": downloads[tier]["receipt_sha256"],
+                           "disposition": "would_" + action["action"]})
+    result["stored"] = stored
+    obs["actions_receipts"] = stored
+    # Every action that reached this point is satisfiable: exact bytes were written (or
+    # would be written on a dry run), already occupied the slot, or a current green receipt
+    # was deliberately kept. `stored` above keeps the installed/dry-run distinction explicit.
+    satisfied = {x["path"] for x in actions}
+    obs["actions_receipts_expected"] = sorted(ACTIONS_RECEIPTS.values())
+    obs["actions_receipts_missing"] = sorted(set(ACTIONS_RECEIPTS.values()) - satisfied)
+    obs["exact_closure_fetch"] = result
+    verb = "validated; nothing written" if not write else "installed/verified"
+    return f"{verb} both exact hosted receipts from run {chosen['run_id']}", result
+
+
 def fetch_actions_receipt(obs: dict, token: str) -> str:
     """Store every receipt the workflow uploaded for the first listed branch's head, byte for
     byte, under the name ACTIONS_RECEIPTS gives its tier. Only a completed run is read. A
@@ -862,14 +1098,20 @@ def cmd_observe(a: argparse.Namespace) -> int:
         print(f"  {b['branch']} @ {str(b['remote_head'])[:12]}: {b['verdict']}")
     green = all(b["verdict"] == "green_at_head" for b in obs["branches"])
     missing: list[str] = []
+    exact_bad = False
     if a.fetch_receipt:
-        fetched = fetch_actions_receipt(obs, token)
+        if a.exact_closure:
+            fetched, exact = strict_fetch_actions_receipt(
+                obs, token, ROOT, local_head=git("rev-parse", "HEAD"), write=True)
+            exact_bad = bool(exact["problems"])
+        else:
+            fetched = fetch_actions_receipt(obs, token)
         missing = obs["actions_receipts_missing"]
         (ROOT / a.out).write_text(json.dumps(obs, indent=1) + "\n")
         print(f"ci observe: receipts of the Actions run: {fetched}")
         for path in missing:
             print(f"ci observe: no receipt for {path} at the branch head")
-    return 1 if a.require_green and (not green or missing) else 0
+    return 1 if exact_bad or (a.require_green and (not green or missing)) else 0
 
 
 def main() -> int:
@@ -902,6 +1144,11 @@ def main() -> int:
     o.add_argument("--fetch-receipt", action="store_true",
                    help="also store the receipts uploaded by the run at the first branch's head; "
                         "with --require-green, fail unless every job's receipt was stored")
+    o.add_argument("--exact-closure", action="store_true",
+                   help="with --fetch-receipt: require one successful run at the exact local "
+                        "HEAD, exact workflow job/artifact names, matching artifact zip digests, "
+                        "green receipt contents, and a transactional stale/moved-only slot "
+                        "replacement; never overwrite current red evidence")
     o.set_defaults(fn=cmd_observe)
     a = ap.parse_args()
     return a.fn(a)

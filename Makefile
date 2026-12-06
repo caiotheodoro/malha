@@ -16,6 +16,7 @@
         closure-fixedpoint-plan closure-fixedpoint-run closure-fixedpoint-check closure-fixedpoint-stanza closure-stopped-calls-posthoc-check \
         closure-step-semantics closure-step-semantics-check \
         closure-endgame-plan closure-endgame-build closure-endgame-check \
+        ci-receipt-closure-plan ci-receipt-closure-build ci-receipt-closure-check ci-receipt-closure-fetch-dry-run \
         ci-receipt ci-receipt-check ci-observe \
         ci-receipt-check-all ci-fetch ci-archive-check ci-archive-status slot-transition-check slot-transition-gate \
         ci-final-head ci-final-head-check ci-final-head-dry-run \
@@ -706,6 +707,18 @@ closure-endgame-build:  ## D249: write results/ci/closure_endgame/w17/ (the orde
 closure-endgame-check:  ## D249: fail unless the committed endgame ordering artifacts are what the script writes now, the red-run pin is present, and every rehearsal control is as expected; no network, no close (also in the test suite)
 	@uv run python results/ci/closure_endgame.py check --wave w17
 
+ci-receipt-closure-plan:  ## D270: print the exact CI-receipt closure ordering and wave-19 base diagnosis; runs no close, fetch or validation and writes nothing
+	@uv run python results/ci/ci_receipt_closure.py plan
+
+ci-receipt-closure-build:  ## D270: write the generated exact-CI-receipt closure ordering artifacts; never writes a receipt and does not regenerate the committed network dry-run observation
+	uv run python results/ci/ci_receipt_closure.py write
+
+ci-receipt-closure-check:  ## D270: fail unless the ordering artifacts are what the script writes now, the committed real dry-run metadata is internally bound to the exact wave-19 head/run/artifacts, and every rehearsal control is as expected; no network, no close (also in the test suite)
+	@uv run python results/ci/ci_receipt_closure.py check
+
+ci-receipt-closure-fetch-dry-run:  ## D270: validate the live exact hosted fetch for CI_BRANCH in memory only; writes no receipt; with OUT=<path>, writes validation metadata only (needs GITHUB_TOKEN)
+	uv run python results/ci/ci_receipt_closure.py fetch-dry-run --branch $(CI_BRANCH) $(if $(OUT),--out $(OUT),)
+
 HF_OTHER_PYTHON ?=
 hf-cross-gzip:  ## D089: build the folder once per gzip implementation on this machine and record what moved; uploads nothing
 	uv run python scripts/hf_cross_gzip.py measure --index $(HF_INDEX) $(foreach p,$(HF_OTHER_PYTHON),--other-python $(p))
@@ -1013,8 +1026,8 @@ CI_BRANCH ?= $(shell git rev-parse --abbrev-ref HEAD)
 ci-observe:  ## D080: record which GitHub Actions runs exist for CI_BRANCH (needs GITHUB_TOKEN; without one, records that nothing was observed)
 	@uv run python scripts/ci_validate.py observe --branch $(CI_BRANCH)
 
-ci-fetch:  ## record the Actions runs at the remote head of CI_BRANCH and store each job's uploaded receipt; fails unless the head is green and every job's receipt was stored (needs GITHUB_TOKEN)
-	@uv run python scripts/ci_validate.py observe --branch $(CI_BRANCH) --fetch-receipt --require-green
+ci-fetch:  ## record the Actions runs at the remote head of CI_BRANCH and transactionally store each job's uploaded receipt only when one successful run at the exact local HEAD supplies both exact artifacts with matching zip digests; stale/moved slot bytes may be replaced, current red evidence is never overwritten (needs GITHUB_TOKEN)
+	@uv run python scripts/ci_validate.py observe --branch $(CI_BRANCH) --fetch-receipt --exact-closure --require-green
 
 fp-readiness:  ## D082: is every sampled false positive's evidence complete; with POOL=<scratch> also compare scan images
 	uv run python scripts/fp_review.py readiness --check $(if $(POOL),--pool $(POOL),)

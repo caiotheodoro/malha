@@ -1,0 +1,429 @@
+{
+ "decision": "D270",
+ "depends_on_head": false,
+ "exact_fetch_contract": {
+  "binding": [
+   "artifact_zip_digest_binding",
+   "current_red_evidence_preserved",
+   "exact_local_remote_head_binding",
+   "job_tier_artifact_binding",
+   "local_receipt_not_fabricated",
+   "no_manual_receipt_rewrites",
+   "one_successful_run_both_tiers",
+   "receipt_commit_content_green_binding",
+   "stale_moved_slots_replaceable"
+  ],
+  "constructs_or_repairs_receipt_json": false,
+  "legacy_observational_fetch_still_available_as": "scripts/ci_validate.py observe --fetch-receipt without --exact-closure",
+  "overwrites_current_red_evidence": false,
+  "production_command": "make ci-fetch CI_BRANCH=<closure-branch>",
+  "transactional": true,
+  "writes_local_receipt": false
+ },
+ "integration_order": [
+  {
+   "action": "Keep the wave-19 exact-head hosted green run as integration evidence only. Do not copy its artifacts into the wave-17 closure slot outside the fixed point.",
+   "actor": "integration",
+   "id": "do_not_install_the_integration_green_run_as_closure",
+   "n": 1,
+   "refusals": [
+    "manual receipt copies or hash edits are not evidence",
+    "hosted green at an integration head does not close the wave"
+   ],
+   "why": "a green integration branch is not a wave close; the slot is wave-17's and the fixed-point ledger must bind replacements"
+  },
+  {
+   "action": "Follow the D260 repair endgame into `hillclimb/w17-integrated-malha` without force-pushing, then walk `make closure-fixedpoint-run CLOSURE_WAVE=w17` without `--push` until the pushed-head entry exists at the exact remote head.",
+   "actor": "integration",
+   "id": "reconcile_into_the_exact_closure_branch",
+   "n": 2,
+   "refusals": [
+    "a diverged or dirty checkout is not exact",
+    "a typed or duplicate pushed-head entry refuses"
+   ],
+   "why": "the exact fetch binds the remote branch head to local HEAD, so it can run only at the fixed-point stage where those are the same commit"
+  },
+  {
+   "action": "At the exact clean pushed-head entry, run `make fresh-receipt CI_TIER=full` once. This is the only legitimate writer of `results/ci/validation_receipt.json`; copying either hosted artifact there is fabrication.",
+   "actor": "integration (heavyweight; not run by this worker lane)",
+   "id": "run_the_local_fresh_receipt_once",
+   "n": 3,
+   "refusals": [
+    "a dirty tree, a rerun merged into one row, or a red result is not a green local receipt"
+   ],
+   "why": "the local slot is fresh-clone evidence, while the two hosted slots are GitHub Actions evidence; their runner fields and tiers differ"
+  },
+  {
+   "action": "Run `make ci-fetch CI_BRANCH=hillclimb/w17-integrated-malha`. The exact-closure fetch validates one successful run at the exact local HEAD, the job/tier/artifact-name pairs, the API zip digests, receipt commits, content hashes and greenness before any slot byte is written.",
+   "actor": "integration",
+   "id": "strict_fetch_the_two_hosted_receipts",
+   "n": 4,
+   "refusals": [
+    "mixed runs, wrong artifact names, digest mismatch, wrong commit/tier/content, red or pending jobs, and unparseable zips all write nothing"
+   ],
+   "why": "stale or moved wave-16 bytes may be replaced only by real artifact bytes of the current exact head; current red evidence is never overwritten"
+  },
+  {
+   "action": "Run `make ci-receipt-check-all`; only then let the fixed point render the closing record and commit slot, ledger, outcome and record atomically.",
+   "actor": "integration",
+   "id": "check_all_three_receipts_before_the_atomic_commit",
+   "n": 5,
+   "refusals": [
+    "an absent, red, stale or moved receipt fails; a partial commit is not closure evidence"
+   ],
+   "why": "the release-ordering CI layer requires the local receipt and both hosted receipts to be green, current and not moved across a wave boundary"
+  },
+  {
+   "action": "Let the fixed point run `make release-close` after the atomic receipt commit, validate/export the exact final head, push the tail only when green, observe hosted CI, then run `make closure-verify CLOSURE_WAVE=w17` and `make closure-fixedpoint-check CLOSURE_WAVE=w17`.",
+   "actor": "integration",
+   "id": "only_then_release_close_and_verify_the_wave_fixed_point",
+   "n": 6,
+   "refusals": [
+    "release-close before the atomic receipt commit refuses",
+    "a red or absent exact-head row bars the tail push and verification"
+   ],
+   "why": "release ordering is one layer of wave closure, not the whole fixed point"
+  }
+ ],
+ "non_claims": [
+  "no receipt was run, installed, edited, fabricated or committed by this lane",
+  "the real fetch rehearsal downloaded artifact bytes in memory and wrote validation metadata only; it installed no slot byte",
+  "no hosted artifact was downloaded by the offline artifact builder or state-machine rehearsal",
+  "the wave-19 green integration run is not counted as wave-17 closure evidence",
+  "the wave-16 slot bytes remain visible as stale/moved evidence rather than being rewritten",
+  "no ledger row, closing record, outcome or release closure is written by this lane",
+  "the rehearsal is a model of ordering controls; the real gates remain authoritative"
+ ],
+ "problems": [],
+ "real_exact_fetch_dry_run": {
+  "artifact_zip_digest_by_tier": {
+   "extended": "sha256:e812bfcc8d9884a89a0cf96bba98b11428ed522c33bb36fff259c1a29451efdb",
+   "full": "sha256:24421311e8eb2b12e214d01c7dfa3c155c3fa256df13ccfb0e7030c67b63bca8"
+  },
+  "closure_evidence": false,
+  "exact_head_bound": true,
+  "observed_at_utc": "2026-12-06T17:17:32Z",
+  "path": "results/ci/ci_receipt_closure/W19_EXACT_FETCH_DRY_RUN.json",
+  "receipt_bytes_written": false,
+  "receipt_sha256_by_tier": {
+   "extended": "a889ec5f88071221b7f12a047464a08098c2e11a9b60d6c5d469fcbbacfb6112",
+   "full": "9a29c44bf21e916d602ca1a5e1f82b8439076ec130866db46f4eac10ce9847fa"
+  },
+  "run_id": 47668661655,
+  "slot_dispositions": [
+   {
+    "artifact": "validation-receipt-12434422b230c4c2fd244ee0775c91ddc9e9e42e",
+    "artifact_zip_digest": "sha256:e812bfcc8d9884a89a0cf96bba98b11428ed522c33bb36fff259c1a29451efdb",
+    "disposition": "would_replace_stale_or_moved",
+    "path": "results/ci/github_actions_receipt.json",
+    "run_id": 47668661655,
+    "sha256": "a889ec5f88071221b7f12a047464a08098c2e11a9b60d6c5d469fcbbacfb6112"
+   },
+   {
+    "artifact": "validation-receipt-full-12434422b230c4c2fd244ee0775c91ddc9e9e42e",
+    "artifact_zip_digest": "sha256:24421311e8eb2b12e214d01c7dfa3c155c3fa256df13ccfb0e7030c67b63bca8",
+    "disposition": "would_replace_stale_or_moved",
+    "path": "results/ci/github_actions_full_receipt.json",
+    "run_id": 47668661655,
+    "sha256": "9a29c44bf21e916d602ca1a5e1f82b8439076ec130866db46f4eac10ce9847fa"
+   }
+  ],
+  "write": false
+ },
+ "rehearsal": {
+  "all_as_expected": true,
+  "control_coverage": {
+   "exercised": [
+    "artifact_zip_digest_binding",
+    "atomic_receipt_commit_before_release_close",
+    "current_red_evidence_preserved",
+    "exact_local_remote_head_binding",
+    "hosted_green_not_wave_closure",
+    "job_tier_artifact_binding",
+    "local_receipt_not_fabricated",
+    "no_manual_receipt_rewrites",
+    "one_successful_run_both_tiers",
+    "receipt_commit_content_green_binding",
+    "stale_moved_slots_replaceable"
+   ],
+   "missing": [],
+   "required": [
+    "artifact_zip_digest_binding",
+    "atomic_receipt_commit_before_release_close",
+    "current_red_evidence_preserved",
+    "exact_local_remote_head_binding",
+    "hosted_green_not_wave_closure",
+    "job_tier_artifact_binding",
+    "local_receipt_not_fabricated",
+    "no_manual_receipt_rewrites",
+    "one_successful_run_both_tiers",
+    "receipt_commit_content_green_binding",
+    "stale_moved_slots_replaceable"
+   ]
+  },
+  "kind": "state-machine integration execution rehearsal only; no validation run, no receipt write, no network",
+  "negative_controls": [
+   {
+    "action": "fetch_with_wrong_commit",
+    "as_expected": true,
+    "control": "exact_local_remote_head_binding",
+    "expected_control": "exact_local_remote_head_binding",
+    "id": "a_wrong_remote_or_receipt_commit_refuses",
+    "prefix_actions": 0,
+    "problem": "the remote head and receipt commit must be the exact local HEAD",
+    "refused": true
+   },
+   {
+    "action": "mix_artifacts_across_runs",
+    "as_expected": true,
+    "control": "one_successful_run_both_tiers",
+    "expected_control": "one_successful_run_both_tiers",
+    "id": "artifacts_mixed_across_runs_refuse",
+    "prefix_actions": 1,
+    "problem": "both tiers must come from one successful run",
+    "refused": true
+   },
+   {
+    "action": "accept_misnamed_artifact",
+    "as_expected": true,
+    "control": "job_tier_artifact_binding",
+    "expected_control": "job_tier_artifact_binding",
+    "id": "a_misnamed_job_artifact_refuses",
+    "prefix_actions": 3,
+    "problem": "the artifact name must be the exact artifact of the job that runs the tier",
+    "refused": true
+   },
+   {
+    "action": "accept_digest_mismatch",
+    "as_expected": true,
+    "control": "artifact_zip_digest_binding",
+    "expected_control": "artifact_zip_digest_binding",
+    "id": "a_zip_digest_mismatch_refuses",
+    "prefix_actions": 3,
+    "problem": "the API zip digest must equal the downloaded zip bytes",
+    "refused": true
+   },
+   {
+    "action": "accept_red_or_stale_receipt",
+    "as_expected": true,
+    "control": "receipt_commit_content_green_binding",
+    "expected_control": "receipt_commit_content_green_binding",
+    "id": "a_red_or_stale_extracted_receipt_refuses",
+    "prefix_actions": 3,
+    "problem": "the receipt must be green and name the exact commit/content hash",
+    "refused": true
+   },
+   {
+    "action": "manual_rewrite_receipt",
+    "as_expected": true,
+    "control": "no_manual_receipt_rewrites",
+    "expected_control": "no_manual_receipt_rewrites",
+    "id": "manual_receipt_rewrite_refuses",
+    "prefix_actions": 0,
+    "problem": "a receipt is generated or downloaded bytes, never edited",
+    "refused": true
+   },
+   {
+    "action": "copy_hosted_receipt_to_local",
+    "as_expected": true,
+    "control": "local_receipt_not_fabricated",
+    "expected_control": "local_receipt_not_fabricated",
+    "id": "a_hosted_artifact_is_not_the_local_receipt",
+    "prefix_actions": 1,
+    "problem": "the local receipt is written only by fresh_clone_receipt.py",
+    "refused": true
+   },
+   {
+    "action": "fetch_hosted_receipts",
+    "as_expected": true,
+    "control": "stale_moved_slots_replaceable",
+    "expected_control": "stale_moved_slots_replaceable",
+    "id": "stale_moved_slots_are_the_only_replacements",
+    "prefix_actions": 4,
+    "problem": null,
+    "refused": false
+   },
+   {
+    "action": "fetch_hosted_receipts",
+    "as_expected": true,
+    "control": "current_red_evidence_preserved",
+    "expected_control": "current_red_evidence_preserved",
+    "id": "current_red_evidence_is_not_overwritten",
+    "prefix_actions": 4,
+    "problem": "the strict fetch refuses to overwrite current red evidence",
+    "refused": true
+   },
+   {
+    "action": "release_close",
+    "as_expected": true,
+    "control": "atomic_receipt_commit_before_release_close",
+    "expected_control": "atomic_receipt_commit_before_release_close",
+    "id": "release_close_refuses_before_the_atomic_receipt_commit",
+    "prefix_actions": 6,
+    "problem": "release-close follows the atomic receipt commit and the CI layer",
+    "refused": true
+   },
+   {
+    "action": "verify_wave_closure",
+    "as_expected": true,
+    "control": "hosted_green_not_wave_closure",
+    "expected_control": "hosted_green_not_wave_closure",
+    "id": "hosted_green_alone_is_not_wave_closure",
+    "prefix_actions": 5,
+    "problem": "exact hosted receipts are one layer; the fixed-point tail is incomplete",
+    "refused": true
+   }
+  ],
+  "valid_sequence": {
+   "actions": [
+    "align_exact_head",
+    "run_local_fresh_receipt",
+    "bind_one_successful_run",
+    "validate_exact_artifacts",
+    "fetch_hosted_receipts",
+    "check_all_receipts",
+    "commit_receipts_atomically",
+    "release_order_ci_layer",
+    "release_close",
+    "complete_fixedpoint_tail",
+    "verify_wave_closure"
+   ],
+   "all_as_expected": true,
+   "final_state": {
+    "all_receipts_checked": true,
+    "artifacts_validated": true,
+    "exact_head_aligned": true,
+    "fixedpoint_tail_completed": true,
+    "hosted_receipts": "green_current",
+    "hosted_run_bound": true,
+    "local_receipt": "green_current",
+    "receipts_committed_atomically": true,
+    "release_closed": true,
+    "release_order_ci_holds": true,
+    "verified": true
+   }
+  }
+ },
+ "schema": "malha-ci-receipt-closure/1",
+ "wave19_base_case": {
+  "commit_present": true,
+  "interpretation": "OPEN at the CI layer: the slot bytes are real wave-16 evidence but stale/moved for the wave-19 tree; they are not rewritten or counted",
+  "pin": {
+   "branch": "hillclimb/w19-integrated-malha",
+   "head": "12434422b230c4c2fd244ee0775c91ddc9e9e42e",
+   "hosted_run_id": 47668661655,
+   "prior_slot_wave": "w16"
+  },
+  "problems": [],
+  "reading": {
+   "all_three_are_prior_wave_byte_copies": true,
+   "all_three_slot_receipts_present": true,
+   "ci_layer_holds": false,
+   "current_green_candidate_paths": [],
+   "moved_or_stale_paths": [
+    "results/ci/validation_receipt.json",
+    "results/ci/github_actions_receipt.json",
+    "results/ci/github_actions_full_receipt.json"
+   ]
+  },
+  "slot_rows": [
+   {
+    "action": "do not cite, copy, delete or rewrite these bytes as evidence of the open wave; leave the stale/moved row visible, and replace the slot only by running that wave's receipt commands at its current pushed-head entry",
+    "all_steps_passed": true,
+    "base_content_tree_sha256": "7c6023583dce5c1023a348d6d47c3cbadb3b423812bc19d437edae14e9a4d77d",
+    "bytes_are_the_prior_wave_archive_copy": true,
+    "codes": [
+     "byte_identical_to_stored_receipt",
+     "run_before_last_archive",
+     "stale_content"
+    ],
+    "last_archive": "w16",
+    "missing_last_archive_files": 6,
+    "path": "results/ci/validation_receipt.json",
+    "present": true,
+    "problem_count": 3,
+    "provenance_status": "moved_archived_receipt",
+    "receipt_content_tree_sha256": "c5f4bb236b8f26323ce8d7419e407d50761a3527367671113de53cb5bf15001d",
+    "red_or_incomplete": false,
+    "run_before_last_archive": true,
+    "run_commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+    "schema": "malha-slot-receipt-status/1",
+    "sha256": "b03ae6c3a5152861c0d8246cec56c03e2c51c2222715b424398ab608169eb404",
+    "stale_content": true,
+    "status": "stale_moved_archived_receipt",
+    "stored_sources": [
+     "results/ci/w16/validation_receipt.json"
+    ],
+    "stored_waves": [
+     "w16"
+    ],
+    "tier": "full"
+   },
+   {
+    "action": "do not cite, copy, delete or rewrite these bytes as evidence of the open wave; leave the stale/moved row visible, and replace the slot only by running that wave's receipt commands at its current pushed-head entry",
+    "all_steps_passed": true,
+    "base_content_tree_sha256": "7c6023583dce5c1023a348d6d47c3cbadb3b423812bc19d437edae14e9a4d77d",
+    "bytes_are_the_prior_wave_archive_copy": true,
+    "codes": [
+     "byte_identical_to_stored_receipt",
+     "run_before_last_archive",
+     "stale_content"
+    ],
+    "last_archive": "w16",
+    "missing_last_archive_files": 6,
+    "path": "results/ci/github_actions_receipt.json",
+    "present": true,
+    "problem_count": 3,
+    "provenance_status": "moved_archived_receipt",
+    "receipt_content_tree_sha256": "c5f4bb236b8f26323ce8d7419e407d50761a3527367671113de53cb5bf15001d",
+    "red_or_incomplete": false,
+    "run_before_last_archive": true,
+    "run_commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+    "schema": "malha-slot-receipt-status/1",
+    "sha256": "cca8567ba0c0b1a0d65d1c2a18e5f759b3b2b6c9385c2c39dcbbf750c9f3ac52",
+    "stale_content": true,
+    "status": "stale_moved_archived_receipt",
+    "stored_sources": [
+     "results/ci/w16/github_actions_receipt.json"
+    ],
+    "stored_waves": [
+     "w16"
+    ],
+    "tier": "extended"
+   },
+   {
+    "action": "do not cite, copy, delete or rewrite these bytes as evidence of the open wave; leave the stale/moved row visible, and replace the slot only by running that wave's receipt commands at its current pushed-head entry",
+    "all_steps_passed": true,
+    "base_content_tree_sha256": "7c6023583dce5c1023a348d6d47c3cbadb3b423812bc19d437edae14e9a4d77d",
+    "bytes_are_the_prior_wave_archive_copy": true,
+    "codes": [
+     "byte_identical_to_stored_receipt",
+     "run_before_last_archive",
+     "stale_content"
+    ],
+    "last_archive": "w16",
+    "missing_last_archive_files": 6,
+    "path": "results/ci/github_actions_full_receipt.json",
+    "present": true,
+    "problem_count": 3,
+    "provenance_status": "moved_archived_receipt",
+    "receipt_content_tree_sha256": "c5f4bb236b8f26323ce8d7419e407d50761a3527367671113de53cb5bf15001d",
+    "red_or_incomplete": false,
+    "run_before_last_archive": true,
+    "run_commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+    "schema": "malha-slot-receipt-status/1",
+    "sha256": "43147cd01fefd7764b91765c9ed5ffc6754f2b43c453bf97da236ad117eb7214",
+    "stale_content": true,
+    "status": "stale_moved_archived_receipt",
+    "stored_sources": [
+     "results/ci/w16/github_actions_full_receipt.json"
+    ],
+    "stored_waves": [
+     "w16"
+    ],
+    "tier": "full"
+   }
+  ]
+ },
+ "what": "exact current-head CI receipt fetch/ordering machinery and an integration execution rehearsal; not a close and not validation evidence"
+}

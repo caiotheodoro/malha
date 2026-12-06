@@ -2,6 +2,7 @@
 including when what happened is a failure, a skip or nothing at all."""
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import itertools
 import json
@@ -126,6 +127,139 @@ def test_fetch_stores_one_receipt_per_job_and_names_the_one_it_did_not_get(monke
     assert obs["actions_receipts"][0]["run_id"] == 8
     assert obs["actions_receipts_missing"] == [ci.ACTIONS_RECEIPTS["full"]]
     assert "not stored" in msg and (tmp_path / ci.ACTIONS_RECEIPT).is_file()
+    assert not (tmp_path / ci.ACTIONS_RECEIPTS["full"]).exists()
+
+
+# ------------------------------------------------------ exact closure fetch (D270)
+
+
+def test_exact_closure_job_tier_and_artifact_binding_is_the_workflows():
+    """The pairing the wave-19 verifier saw reversed in prose is machine-pinned:
+    `fresh-clone` is extended, `fresh-clone-tex` is full, and each artifact name
+    ends in the exact run commit."""
+    wf = (ROOT / ".github/workflows/repro.yml").read_text()
+    assert sorted(ci.HOSTED_JOB_BY_TIER) == sorted(ci.ACTIONS_RECEIPTS)
+    for tier, job in ci.HOSTED_JOB_BY_TIER.items():
+        block = re.search(rf"\n  {re.escape(job)}:\n(.*?)(?=\n  [A-Za-z0-9_-]+:\n    runs-on:|\Z)",
+                          wf, re.DOTALL)
+        assert block, job
+        text = block.group(1)
+        assert f"ci_validate.py run --tier {tier}" in text
+        prefix = ci.HOSTED_ARTIFACT_TEMPLATE[tier].format(head="")
+        assert "name: " + prefix + "${{ github.sha }}" in text
+
+
+def _hosted_zip(tier: str, head: str, **over):
+    from fixed_zip import fixed_zip
+    r = receipt(tier=tier, commit=head, runner="github-actions", content_tree_sha256="abc")
+    r.update(over)
+    data = (json.dumps(r, indent=1) + "\n").encode()
+    blob = fixed_zip({"validation_receipt.json": data, "logs/lint.log": "x"})
+    return data, blob
+
+
+def _exact_obs(head: str, artifact_rows: list[dict], *, run_id=7, conclusion="success"):
+    jobs = [{"name": name, "status": "completed", "conclusion": "success"}
+            for name in ci.HOSTED_JOB_BY_TIER.values()]
+    run = {"id": run_id, "status": "completed", "conclusion": conclusion,
+           "jobs": jobs, "artifacts": artifact_rows}
+    return {"branches": [{"branch": "b", "remote_head": head, "runs_at_remote_head": [run]}]}
+
+
+def _artifact_row(art_id: int, name: str, blob: bytes, *, digest=None, expired=False):
+    return {"id": art_id, "name": name, "expired": expired,
+            "digest": digest if digest is not None else "sha256:" + hashlib.sha256(blob).hexdigest()}
+
+
+def _exact_fetch_obs(head: str, *, extended_over=None, full_over=None, names=None):
+    edata, ezip = _hosted_zip("extended", head, **(extended_over or {}))
+    fdata, fzip = _hosted_zip("full", head, **(full_over or {}))
+    expected = ci.expected_hosted_artifacts(head)
+    names = names or {}
+    arts = [_artifact_row(1, names.get("extended", expected["extended"]["artifact"]), ezip),
+            _artifact_row(2, names.get("full", expected["full"]["artifact"]), fzip)]
+    return _exact_obs(head, arts), {"extended": edata, "full": fdata},
+                                   # row order is deliberately workflow order above
+
+
+def test_exact_closure_fetch_installs_both_real_artifact_bytes_transactionally(monkeypatch, tmp_path):
+    head = "a" * 40
+    obs, data, *_ = _exact_fetch_obs(head)
+    blobs = {1: None, 2: None}
+    # recover the zip bytes from the artifact rows through the same digest helper: the
+    # test's download double is keyed by artifact id, so rebuild fixed zips directly
+    from fixed_zip import fixed_zip
+    for tier, art_id, receipt_data in (("extended", 1, data["extended"]), ("full", 2, data["full"])):
+        blobs[art_id] = fixed_zip({"validation_receipt.json": receipt_data, "logs/lint.log": "x"})
+    monkeypatch.setattr(ci, "download_artifact", lambda art_id, token: blobs[art_id])
+    (tmp_path / ci.CI_DIR).mkdir(parents=True)
+    msg, result = ci.strict_fetch_actions_receipt(obs, "t", tmp_path, local_head=head,
+                                                  head_content="abc", write=True)
+    assert result["problems"] == [], msg
+    assert result["exact_head_bound"] is True and result["run_id"] == 7
+    for tier, rel in ci.ACTIONS_RECEIPTS.items():
+        assert (tmp_path / rel).read_bytes() == data[tier]
+    assert not (tmp_path / ci.RECEIPT).exists(), "a hosted artifact never fabricates the local receipt"
+    assert obs["actions_receipts_missing"] == []
+
+
+def test_exact_closure_fetch_refuses_a_head_mismatch_and_downloads_nothing(monkeypatch, tmp_path):
+    head = "a" * 40
+    obs, _data, *_ = _exact_fetch_obs(head)
+    monkeypatch.setattr(ci, "download_artifact",
+                        lambda *_: (_ for _ in ()).throw(AssertionError("downloaded")))
+    msg, result = ci.strict_fetch_actions_receipt(obs, "t", tmp_path, local_head="b" * 40,
+                                                  head_content="abc", write=True)
+    assert "not local HEAD" in msg
+    assert result["problems"] and not (tmp_path / ci.ACTIONS_RECEIPT).exists()
+    assert obs["actions_receipts_missing"] == sorted(ci.ACTIONS_RECEIPTS.values())
+
+
+def test_exact_closure_fetch_requires_both_artifacts_in_one_successful_run(monkeypatch, tmp_path):
+    head = "a" * 40
+    obs, _data, *_ = _exact_fetch_obs(head)
+    first, second = obs["branches"][0]["runs_at_remote_head"][0]["artifacts"]
+    run = obs["branches"][0]["runs_at_remote_head"][0]
+    run["artifacts"] = [first]
+    other = dict(run, id=8, artifacts=[second])
+    obs["branches"][0]["runs_at_remote_head"].append(other)
+    monkeypatch.setattr(ci, "download_artifact",
+                        lambda *_: (_ for _ in ()).throw(AssertionError("downloaded")))
+    msg, result = ci.strict_fetch_actions_receipt(obs, "t", tmp_path, local_head=head,
+                                                  head_content="abc", write=True)
+    assert "no one completed successful run" in msg
+    assert len(result["candidate_rejections"]) == 2
+
+
+def test_exact_closure_fetch_checks_the_zip_digest_before_installing(monkeypatch, tmp_path):
+    head = "a" * 40
+    obs, _data, *_ = _exact_fetch_obs(head)
+    obs["branches"][0]["runs_at_remote_head"][0]["artifacts"][0]["digest"] = "sha256:" + "0" * 64
+    monkeypatch.setattr(ci, "download_artifact", lambda art_id, token: b"not the artifact")
+    msg, _result = ci.strict_fetch_actions_receipt(obs, "t", tmp_path, local_head=head,
+                                                   head_content="abc", write=True)
+    assert "not the SHA-256 of the downloaded zip bytes" in msg
+    assert not (tmp_path / ci.ACTIONS_RECEIPT).exists()
+
+
+def test_exact_closure_fetch_never_overwrites_current_red_evidence(monkeypatch, tmp_path):
+    head = "a" * 40
+    obs, data, *_ = _exact_fetch_obs(head)
+    from fixed_zip import fixed_zip
+    zips = {}
+    for tier, art_id in (("extended", 1), ("full", 2)):
+        zips[art_id] = fixed_zip({"validation_receipt.json": data[tier], "logs/lint.log": "x"})
+    monkeypatch.setattr(ci, "download_artifact", lambda art_id, token: zips[art_id])
+    red = receipt(tier="extended", commit=head, runner="github-actions", content_tree_sha256="abc",
+                  steps=[{"step": "test", "status": "failed"}], all_steps_passed=False)
+    red_bytes = (json.dumps(red) + "\n").encode()
+    dest = tmp_path / ci.ACTIONS_RECEIPT
+    dest.parent.mkdir(parents=True)
+    dest.write_bytes(red_bytes)
+    msg, _result = ci.strict_fetch_actions_receipt(obs, "t", tmp_path, local_head=head,
+                                                   head_content="abc", write=True)
+    assert "current but red or incomplete" in msg
+    assert dest.read_bytes() == red_bytes
     assert not (tmp_path / ci.ACTIONS_RECEIPTS["full"]).exists()
 
 

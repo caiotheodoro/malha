@@ -20052,3 +20052,64 @@ then unmerge the ten worker branches named above. Reversal restores the
 uncoordinated lane states and the wave-18 generated-artifact red state; it does
 not delete the stored red evidence as evidence, does not validate either open
 wave, and does not perform an owner action.
+## D270 — wave-20 lane `release-ordering-ci-receipt-closure` — POST HOC: exact current-head hosted-receipt fetch is transactional and bound to one green run, with the wave-19 open CI layer diagnosed and the integration execution rehearsed; no receipt is fabricated or installed (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, no owner decision file was written, and nothing was tagged, uploaded,
+submitted, deposited or opened as a pull request. No registered point, interval,
+decision, status or scientific claim changes.
+
+- **Finding answered.** The wave-19 independent verifier found release ordering
+  correctly `OPEN` at the CI layer: the three top-level receipts were green but
+  stale/moved wave-16 bytes. Exact-head hosted green evidence for the wave-19
+  integration was not wave closure. Copying those hosted bytes into the slot by
+  hand, editing a hash, or copying one into the local-receipt slot would have
+  been false evidence; none of those is done here.
+- **Exact fetch machinery.** `make ci-fetch` now uses the `--exact-closure` mode
+  of `scripts/ci_validate.py`. Before any slot byte is written, the mode requires
+  one completed successful run at the exact local HEAD, both expected workflow
+  artifacts in that same run, the correct job/tier pairing (`fresh-clone` is the
+  extended tier and `fresh-clone-tex` is the full tier), exact commit-suffixed
+  artifact names, API artifact zip digests equal to the downloaded zip bytes, and
+  extracted receipts that are green, clean, for that commit and for the exact
+  content hash. Installation is transactional. Only absent, stale or moved slot
+  bytes may be replaced; current red, current green or unparseable slot evidence
+  is not overwritten as a side effect. A hosted artifact never writes
+  `results/ci/validation_receipt.json`: the local receipt remains the output of
+  `scripts/fresh_clone_receipt.py` alone.
+- **Rehearsal and base diagnosis.** `results/ci/ci_receipt_closure.py` and the
+  generated files under `results/ci/ci_receipt_closure/` recompute the wave-19
+  base-slot state from git, classify all three receipts as stale/moved wave-16
+  byte copies, and rehearse the integration execution order in a state machine.
+  The rehearsal covers wrong-head fetches, artifacts mixed across runs, wrong
+  artifact names, digest mismatches, red or stale extracted receipts, manual
+  rewrites, use of a hosted artifact as the local receipt, overwriting current
+  red evidence, release-close before the atomic receipt commit, and the error of
+  treating hosted green integration evidence as wave closure. It runs no test
+  suite, downloads nothing and closes nothing.
+- **Real dry run, not a receipt.** The lane ran
+  `results/ci/ci_receipt_closure.py fetch-dry-run --branch hillclimb/w19-integrated-malha`
+  once with network and a token. The strict machinery validated both real hosted
+  artifacts in memory and wrote no slot byte. Only validation metadata is committed
+  as `results/ci/ci_receipt_closure/W19_EXACT_FETCH_DRY_RUN.json`; the receipt
+  bytes themselves are not committed there, the file is not a receipt, and it is
+  not wave-closure evidence. This demonstrates the machinery against the real
+  wave-19 artifacts without weakening the open-wave refusal.
+- **Execution boundary.** The operator commands are a rehearsal for integration.
+  This worker lane did not run `make fresh-receipt`, did not run a broad test or
+  validation tier, did not install or replace any receipt, did not append a fixed-point
+  ledger row, did not push the wave-17 closure branch, and did not close wave 17,
+  wave 18 or wave 19. Integration must still reconcile into the exact wave-17
+  closure branch and let the fixed point produce the local receipt, hosted receipts,
+  atomic receipt commit, release closure, exact-head tail evidence and verification
+  in order.
+
+Reversal clause: revert this entry, the exact-closure fetch implementation and
+`--exact-closure` wiring in `scripts/ci_validate.py` and `Makefile`, the release-ordering
+paragraph, `results/ci/ci_receipt_closure.py`, the generated artifacts and dry-run
+metadata under `results/ci/ci_receipt_closure/`, and the focused tests. Reversal
+restores the previous weaker fetch and the unmachined open CI-layer state; it does
+not edit frozen files, hide stale/moved evidence, delete red evidence, install a
+receipt, make an owner decision or close a wave.

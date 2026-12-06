@@ -20838,3 +20838,62 @@ then unmerge the ten worker branches named above. Reversal restores the
 uncoordinated lane states; it does not delete stored red or green evidence as
 evidence, does not close or validate any wave, does not execute a container or
 third-party replication packet, and does not perform an owner action.
+
+## D281 — wave-21 lane `wave17-closure-execution-resume` — POST HOC: a pinned admission record refuses wave-17 closure resumption before the first candidate push, while red and interrupted evidence remains preserved (2026-12-06)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, no owner decision file was written, and nothing was tagged, uploaded,
+submitted or opened as a pull request. No registered point, interval, decision
+or scientific status changes.
+
+- **Defect.** The wave-19 verifier's numbered nonblocking wave-17 closure debt
+  remained open after wave 20. D270 produced exactly one fixed-point candidate,
+  `5afbd59db9a6447e36a65735417397c73a844b92`, while preserving the superseded
+  pre-bookkeeping probe `175184548f24ce2d6c20fd2497a0d37478bc0ae4`; the D270
+  handoff also showed that the first executable gate was a manually reviewed
+  push of that candidate to `hillclimb/w17-integrated-malha`. A worker that is
+  not the integration operator still needed a machine-checkable admission
+  boundary separating preserved failure evidence from permission to resume.
+- **Admission machinery.** `scripts/w17_closure_resume_admission.py` now has
+  `observe`, `write` and `check` modes. The observation mode pins the relevant
+  remote ref advertisement without a credential; the admission artifact binds
+  that pinned observation by line and stdout hashes, recomputes candidate and
+  superseded-probe ancestry from git objects, reparses the candidate ledger
+  chain, checks the preserved failed/interrupted/refused rows, verifies that
+  the slot remains wave-16 archive bytes at the candidate, verifies that no
+  closing record or outcome exists there, and reads the D270 fixed-point log's
+  terminal blocked step. Its `check` mode uses the pinned observation and git
+  objects, not a live network read.
+- **State measured.** The pinned observation saw
+  `hillclimb/w17-integrated-malha` still advertising the red open head
+  `f1caac4fde598019c4f8f1ccfe5b17b289c3f495`, not the D270 candidate. The
+  generated verdict is therefore `blocked_before_first_candidate_push`, with
+  `resume_now` false. The artifact separately records that wave-17 receipts,
+  exact-head validation rows, green hosted final-head evidence and closure
+  verification are absent or not run at this stage, while stored wave-17
+  final-head-test evidence remains red failure evidence. It does not treat
+  those later absences as a reason to backfill anything: exact-head validation
+  belongs to the later tail step, and hosted observation and closure-verify
+  belong after the exact tail push.
+- **Focused evidence.** The script's check mode passes on the committed
+  artifact. Focused pytest covers the new admission artifact together with the
+  D270 execution-prefix handoff, and focused ruff passes on the new script and
+  test. No full suite, exact-head validation run, multi-clone reproduction,
+  hosted tail observation, receipt replacement, closure verification or wave
+  branch push was run in this worker phase.
+- **Limits.** The pinned remote observation is a starting-state observation,
+  not a live branch monitor. If integration pushes the candidate or a certified
+  fixed-point descendant, the admission artifact is historical until regenerated
+  from a new pinned observation. The artifact does not inspect mutable transport
+  refs, does not certify an arbitrary descendant as the fixed point, does not
+  repair the stale revenue-field cascade or release ordering found by the
+  wave-20 verifier, and does not close wave 17.
+
+Reversal clause: revert this entry, `scripts/w17_closure_resume_admission.py`,
+`tests/test_w17_closure_resume_admission.py` and
+`results/closure_posthoc/w17_execution_resume_*`. Reversal removes only this
+post hoc admission evidence; it does not rewrite the wave-17 ledger, delete red
+or interrupted evidence, validate or close a wave, replace a receipt, move a
+remote ref or perform an owner action.

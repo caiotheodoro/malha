@@ -1,0 +1,193 @@
+{
+ "admission": {
+  "first_unheld_precondition": "wave17_branch_at_fixedpoint_candidate",
+  "ordered_lawful_gate": [
+   "the wave-17 branch must first advertise exactly the fixed-point candidate or a certified fixed-point descendant",
+   "only then may the same fixed point resume receipt production and receipt closure",
+   "exact-head validation is owed at the later tail step, before the tail push",
+   "hosted observation and closure-verify are owed only after that exact tail is pushed"
+  ],
+  "resume_now": false,
+  "verdict": "blocked_before_first_candidate_push"
+ },
+ "base_commit": "12434422b230c4c2fd244ee0775c91ddc9e9e42e",
+ "boundary": {
+  "closes_wave17": false,
+  "observes_hosted_ci_after_a_tail_push": false,
+  "post_hoc_operational_evidence": true,
+  "pushes_wave17_branch": false,
+  "replaces_a_receipt": false,
+  "runs_closure_verify": false,
+  "runs_exact_head_validation": false
+ },
+ "candidate_commit": "5afbd59db9a6447e36a65735417397c73a844b92",
+ "decision": "D281",
+ "facts": {
+  "closing_files_at_candidate": {
+   "results/ci/W17_CLOSING.md": false,
+   "results/ci/W17_CLOSING_OUTCOME.md": false
+  },
+  "commits": {
+   "base_is_ancestor_of_candidate": true,
+   "base_present": true,
+   "candidate_is_ancestor_of_pinned_w20_worker_head": true,
+   "candidate_is_ancestor_of_superseded_probe": false,
+   "candidate_present": true,
+   "red_open_head_is_ancestor_of_candidate": true,
+   "red_open_head_present": true,
+   "superseded_probe_is_ancestor_of_candidate": true,
+   "superseded_probe_present": true,
+   "w20_worker_head_present": true
+  },
+  "downstream_closure_completion_evidence": {
+   "closing_record_and_outcome_at_candidate": {
+    "detail": "neither W17 closing file exists",
+    "expected_before_candidate_push": false,
+    "status": "absent"
+   },
+   "closure_verification": {
+    "detail": "closure-verify is lawful only after the pushed tail and hosted observation exist",
+    "expected_before_candidate_push": false,
+    "status": "not_run"
+   },
+   "exact_head_validation_rows_for_candidate": {
+    "detail": "no committed final-head-local row directory names the pre-push fixedpoint candidate; exact validation belongs to the later tail step",
+    "expected_before_candidate_push": false,
+    "status": "absent"
+   },
+   "green_hosted_final_head_evidence_for_w17": {
+    "detail": "no results/ci/final_head/w17 evidence exists at the candidate",
+    "expected_before_candidate_push": false,
+    "status": "absent"
+   },
+   "red_hosted_final_head_evidence_for_w17": {
+    "detail": "the stored w17 final-head-tests evidence is red evidence, not validation of the candidate",
+    "expected_before_candidate_push": true,
+    "status": "present_as_failure_evidence"
+   },
+   "wave17_receipts_in_slot_at_candidate": {
+    "detail": "every slot file is still the wave-16 archive copy",
+    "expected_before_candidate_push": false,
+    "status": "absent"
+   }
+  },
+  "ledger": {
+   "call_stopped_rows": 4,
+   "candidate_sha256": "322fc5bd71f6965945a99e89ea89ccbc67f3b8f4ea56519289ca007fa6c6b6bf",
+   "chain_problems": [],
+   "events": [
+    "walk_open",
+    "call_stopped",
+    "step_failed",
+    "walk_open",
+    "call_stopped",
+    "pushed_head_entry",
+    "walk_open",
+    "walk_open",
+    "call_stopped",
+    "walk_open",
+    "call_stopped"
+   ],
+   "interrupted_rows": 1,
+   "last_row": {
+    "content_tree_sha256": "36fecfc2159b1bdb692ded2c892a4b905d379a2e1973b2a39bf9a49a8a970221",
+    "event": "call_stopped",
+    "head": "f5e40d0c0cf57d22ee48911bf14cee97557470e4",
+    "kind": "refused",
+    "prev": "06c10edc8a878b028933a84715b097b346d02b5f311e1564be41ad53a3a541e0",
+    "reason": [
+     "step `index` wrote an index that does not hold:",
+     "- the committed upload plan has 1 blocker(s)",
+     "nothing committed, nothing reverted, so the source commit is still HEAD; remove the cause (a source commit that is not on the remote is pushed first) and call again"
+    ],
+    "reason_key_sha256": "9f76f9da7795c8d333dcf62136d8833b841519810ae20aade68efaf075c1279f",
+    "schema": "malha-closure-fixedpoint/1",
+    "seq": 11,
+    "session": "w20-w17-endgame",
+    "step": "index",
+    "walk": 5,
+    "wave": "w17"
+   },
+   "path": "results/ci/walks/w17.jsonl",
+   "receipts_closed_rows": 0,
+   "refused_rows": 3,
+   "rows": 11,
+   "step_failed_rows": 1
+  },
+  "remote_refs": {
+   "w20_worker_branch_ref": "refs/heads/hillclimb/w20/malha-wave17-closure-fixedpoint-endgame",
+   "w20_worker_branch_sha": "ba41d04c94a08ecc1fd5e214514e39d7a3a57553",
+   "wave_branch_ref": "refs/heads/hillclimb/w17-integrated-malha",
+   "wave_branch_sha": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+   "wave_branch_state": "red_open_head_still_advertised"
+  },
+  "slot_files_at_candidate": [
+   {
+    "archive_path": "results/ci/w16/validation_receipt.json",
+    "bytes_are_wave16_archive_copy": true,
+    "candidate_sha256": "b03ae6c3a5152861c0d8246cec56c03e2c51c2222715b424398ab608169eb404",
+    "path": "results/ci/validation_receipt.json"
+   },
+   {
+    "archive_path": "results/ci/w16/github_actions_receipt.json",
+    "bytes_are_wave16_archive_copy": true,
+    "candidate_sha256": "cca8567ba0c0b1a0d65d1c2a18e5f759b3b2b6c9385c2c39dcbbf750c9f3ac52",
+    "path": "results/ci/github_actions_receipt.json"
+   },
+   {
+    "archive_path": "results/ci/w16/github_actions_full_receipt.json",
+    "bytes_are_wave16_archive_copy": true,
+    "candidate_sha256": "43147cd01fefd7764b91765c9ed5ffc6754f2b43c453bf97da236ad117eb7214",
+    "path": "results/ci/github_actions_full_receipt.json"
+   },
+   {
+    "archive_path": "results/ci/w16/github_observation.json",
+    "bytes_are_wave16_archive_copy": true,
+    "candidate_sha256": "8dd8d285e78bd2ba7d74f8e343da667f7d5c472e5d947021bac00a7ca9ba7e7e",
+    "path": "results/ci/github_observation.json"
+   },
+   {
+    "archive_path": "results/ci/w16/fresh_clone_run.json",
+    "bytes_are_wave16_archive_copy": true,
+    "candidate_sha256": "30a9971924bac7406d980dcdcebe0b9f1397399ddf0bbe1f7e8214ce54d0b8a5",
+    "path": "results/ci/fresh_clone_run.json"
+   }
+  ]
+ },
+ "inputs": {
+  "fixedpoint_log": {
+   "blocked_at": "pushed",
+   "done_steps_in_final_state": [
+    "guards",
+    "ledger",
+    "report",
+    "walk",
+    "index",
+    "preflight",
+    "cross_gzip",
+    "offline_proof",
+    "slot"
+   ],
+   "last_next_step": "pushed",
+   "path": "results/closure_posthoc/w17_execution_prefix_fixedpoint.log",
+   "sha256": "d3fc1aef09bf6d23b2f808e45207bca05d02dd5b147f52c84882dea72ccbac7a"
+  },
+  "ledger_at_candidate_sha256": "322fc5bd71f6965945a99e89ea89ccbc67f3b8f4ea56519289ca007fa6c6b6bf",
+  "remote_observation": {
+   "observed_at_utc": "2026-12-06T20:41:49Z",
+   "path": "results/closure_posthoc/w17_execution_resume_remote_observation.json",
+   "sha256": "83f89843168d5560d954dbfb7bd0d505c7e16f9e460c080a5838677824b32035"
+  }
+ },
+ "non_claims": [
+  "the red and interrupted ledger rows are preservation evidence, not validation",
+  "absent downstream closure evidence is not backfilled or inferred",
+  "stored red wave-17 hosted evidence remains failure evidence",
+  "this artifact's pinned remote observation is a starting-state observation, not a live branch monitor"
+ ],
+ "red_open_head": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+ "schema": "malha-w17-execution-resume-admission/1",
+ "superseded_probe_commit": "175184548f24ce2d6c20fd2497a0d37478bc0ae4",
+ "wave": "w17",
+ "wave_branch": "hillclimb/w17-integrated-malha"
+}

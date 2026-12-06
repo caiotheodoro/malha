@@ -1,0 +1,724 @@
+{
+ "schema": "malha-w19-hosted-observation/1",
+ "what": "one workflow run as the GitHub REST API returned it: every attempt, the jobs of each attempt, the jobs the default listing gives, every artifact with the names in its zip, validation-receipt digests and counts of the JUnit cases inside it. The validation-receipt JSON bytes are stored beside this observation; the zips are not. This is a committed reading of hosted evidence, not proof that the run took place.",
+ "kind": "red",
+ "repository": "caiotheodoro/malha",
+ "branch": "hillclimb/w19-integrated-malha",
+ "commit": "369d6d3e2f46b4b85c3a50e164334ea26825918e",
+ "run_id": 47660898323,
+ "observed_at_utc": "2026-12-06T17:14:44Z",
+ "run": {
+  "id": 47660898323,
+  "event": "push",
+  "status": "completed",
+  "conclusion": "failure",
+  "head_branch": "hillclimb/w19-integrated-malha",
+  "head_sha": "369d6d3e2f46b4b85c3a50e164334ea26825918e",
+  "run_attempt": 1,
+  "path": ".github/workflows/repro.yml",
+  "created_at": "2026-12-06T14:26:56Z",
+  "updated_at": "2026-12-06T15:20:32Z",
+  "run_started_at": "2026-12-06T14:26:56Z"
+ },
+ "attempts": [
+  {
+   "id": 47660898323,
+   "event": "push",
+   "status": "completed",
+   "conclusion": "failure",
+   "head_branch": "hillclimb/w19-integrated-malha",
+   "head_sha": "369d6d3e2f46b4b85c3a50e164334ea26825918e",
+   "run_attempt": 1,
+   "path": ".github/workflows/repro.yml",
+   "created_at": "2026-12-06T14:26:56Z",
+   "updated_at": "2026-12-06T15:20:32Z",
+   "run_started_at": "2026-12-06T14:26:56Z",
+   "jobs": [
+    {
+     "id": 146118041899,
+     "name": "fresh-clone",
+     "status": "completed",
+     "conclusion": "failure",
+     "run_attempt": 1,
+     "started_at": "2026-12-06T14:27:18Z",
+     "completed_at": "2026-12-06T15:18:57Z",
+     "steps": [
+      {
+       "number": 1,
+       "name": "Set up job",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T14:27:19Z",
+       "completed_at": "2026-12-06T14:27:20Z"
+      },
+      {
+       "number": 2,
+       "name": "Run actions/checkout@v4",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T14:27:20Z",
+       "completed_at": "2026-12-06T14:27:36Z"
+      },
+      {
+       "number": 3,
+       "name": "Run astral-sh/setup-uv@v6",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T14:27:36Z",
+       "completed_at": "2026-12-06T14:27:38Z"
+      },
+      {
+       "number": 4,
+       "name": "Bootstrap (locked env + pinned Tesseract 5)",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T14:27:38Z",
+       "completed_at": "2026-12-06T14:27:44Z"
+      },
+      {
+       "number": 5,
+       "name": "lint, tests, privacy, provenance, frozen gate, rebuild byte-identity, pool sample, export/realism/missing-cells checks",
+       "status": "completed",
+       "conclusion": "failure",
+       "started_at": "2026-12-06T14:27:44Z",
+       "completed_at": "2026-12-06T15:18:54Z"
+      },
+      {
+       "number": 6,
+       "name": "Job summary (step table, failing and skipped tests by name)",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T15:18:54Z",
+       "completed_at": "2026-12-06T15:18:54Z"
+      },
+      {
+       "number": 7,
+       "name": "Upload receipt, JUnit report and step logs",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T15:18:54Z",
+       "completed_at": "2026-12-06T15:18:55Z"
+      },
+      {
+       "number": 13,
+       "name": "Post Run astral-sh/setup-uv@v6",
+       "status": "completed",
+       "conclusion": "skipped",
+       "started_at": "2026-12-06T15:18:55Z",
+       "completed_at": "2026-12-06T15:18:55Z"
+      },
+      {
+       "number": 14,
+       "name": "Post Run actions/checkout@v4",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T15:18:55Z",
+       "completed_at": "2026-12-06T15:18:56Z"
+      },
+      {
+       "number": 15,
+       "name": "Complete job",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T15:18:56Z",
+       "completed_at": "2026-12-06T15:18:56Z"
+      }
+     ]
+    },
+    {
+     "id": 146118042244,
+     "name": "fresh-clone-tex",
+     "status": "completed",
+     "conclusion": "failure",
+     "run_attempt": 1,
+     "started_at": "2026-12-06T14:27:19Z",
+     "completed_at": "2026-12-06T15:20:32Z",
+     "steps": [
+      {
+       "number": 1,
+       "name": "Set up job",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T14:27:20Z",
+       "completed_at": "2026-12-06T14:27:21Z"
+      },
+      {
+       "number": 2,
+       "name": "Run actions/checkout@v4",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T14:27:21Z",
+       "completed_at": "2026-12-06T14:27:39Z"
+      },
+      {
+       "number": 3,
+       "name": "Run astral-sh/setup-uv@v6",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T14:27:39Z",
+       "completed_at": "2026-12-06T14:27:42Z"
+      },
+      {
+       "number": 4,
+       "name": "TeX Live and poppler from the distribution (no recommends, as on the machine that wrote the manifest)",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T14:27:42Z",
+       "completed_at": "2026-12-06T14:28:29Z"
+      },
+      {
+       "number": 5,
+       "name": "Bootstrap (locked env + pinned Tesseract 5)",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T14:28:29Z",
+       "completed_at": "2026-12-06T14:28:39Z"
+      },
+      {
+       "number": 6,
+       "name": "every step of the extended tier, then arxiv-check and paper-preflight-check",
+       "status": "completed",
+       "conclusion": "failure",
+       "started_at": "2026-12-06T14:28:39Z",
+       "completed_at": "2026-12-06T15:20:27Z"
+      },
+      {
+       "number": 7,
+       "name": "Job summary (step table, failing and skipped tests by name)",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T15:20:27Z",
+       "completed_at": "2026-12-06T15:20:28Z"
+      },
+      {
+       "number": 8,
+       "name": "Upload receipt, JUnit report and step logs",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T15:20:28Z",
+       "completed_at": "2026-12-06T15:20:29Z"
+      },
+      {
+       "number": 15,
+       "name": "Post Run astral-sh/setup-uv@v6",
+       "status": "completed",
+       "conclusion": "skipped",
+       "started_at": "2026-12-06T15:20:29Z",
+       "completed_at": "2026-12-06T15:20:29Z"
+      },
+      {
+       "number": 16,
+       "name": "Post Run actions/checkout@v4",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T15:20:29Z",
+       "completed_at": "2026-12-06T15:20:30Z"
+      },
+      {
+       "number": 17,
+       "name": "Complete job",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T15:20:30Z",
+       "completed_at": "2026-12-06T15:20:30Z"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "jobs_default_listing": [
+  {
+   "id": 146118041899,
+   "name": "fresh-clone",
+   "status": "completed",
+   "conclusion": "failure",
+   "run_attempt": 1,
+   "started_at": "2026-12-06T14:27:18Z",
+   "completed_at": "2026-12-06T15:18:57Z",
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-06T14:27:19Z",
+     "completed_at": "2026-12-06T14:27:20Z"
+    },
+    {
+     "number": 2,
+     "name": "Run actions/checkout@v4",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-06T14:27:20Z",
+     "completed_at": "2026-12-06T14:27:36Z"
+    },
+    {
+     "number": 3,
+     "name": "Run astral-sh/setup-uv@v6",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-06T14:27:36Z",
+     "completed_at": "2026-12-06T14:27:38Z"
+    },
+    {
+     "number": 4,
+     "name": "Bootstrap (locked env + pinned Tesseract 5)",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-06T14:27:38Z",
+     "completed_at": "2026-12-06T14:27:44Z"
+    },
+    {
+     "number": 5,
+     "name": "lint, tests, privacy, provenance, frozen gate, rebuild byte-identity, pool sample, export/realism/missing-cells checks",
+     "status": "completed",
+     "conclusion": "failure",
+     "started_at": "2026-12-06T14:27:44Z",
+     "completed_at": "2026-12-06T15:18:54Z"
+    },
+    {
+     "number": 6,
+     "name": "Job summary (step table, failing and skipped tests by name)",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-06T15:18:54Z",
+     "completed_at": "2026-12-06T15:18:54Z"
+    },
+    {
+     "number": 7,
+     "name": "Upload receipt, JUnit report and step logs",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-06T15:18:54Z",
+     "completed_at": "2026-12-06T15:18:55Z"
+    },
+    {
+     "number": 13,
+     "name": "Post Run astral-sh/setup-uv@v6",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-06T15:18:55Z",
+     "completed_at": "2026-12-06T15:18:55Z"
+    },
+    {
+     "number": 14,
+     "name": "Post Run actions/checkout@v4",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-06T15:18:55Z",
+     "completed_at": "2026-12-06T15:18:56Z"
+    },
+    {
+     "number": 15,
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-06T15:18:56Z",
+     "completed_at": "2026-12-06T15:18:56Z"
+    }
+   ]
+  },
+  {
+   "id": 146118042244,
+   "name": "fresh-clone-tex",
+   "status": "completed",
+   "conclusion": "failure",
+   "run_attempt": 1,
+   "started_at": "2026-12-06T14:27:19Z",
+   "completed_at": "2026-12-06T15:20:32Z",
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-06T14:27:20Z",
+     "completed_at": "2026-12-06T14:27:21Z"
+    },
+    {
+     "number": 2,
+     "name": "Run actions/checkout@v4",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-06T14:27:21Z",
+     "completed_at": "2026-12-06T14:27:39Z"
+    },
+    {
+     "number": 3,
+     "name": "Run astral-sh/setup-uv@v6",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-06T14:27:39Z",
+     "completed_at": "2026-12-06T14:27:42Z"
+    },
+    {
+     "number": 4,
+     "name": "TeX Live and poppler from the distribution (no recommends, as on the machine that wrote the manifest)",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-06T14:27:42Z",
+     "completed_at": "2026-12-06T14:28:29Z"
+    },
+    {
+     "number": 5,
+     "name": "Bootstrap (locked env + pinned Tesseract 5)",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-06T14:28:29Z",
+     "completed_at": "2026-12-06T14:28:39Z"
+    },
+    {
+     "number": 6,
+     "name": "every step of the extended tier, then arxiv-check and paper-preflight-check",
+     "status": "completed",
+     "conclusion": "failure",
+     "started_at": "2026-12-06T14:28:39Z",
+     "completed_at": "2026-12-06T15:20:27Z"
+    },
+    {
+     "number": 7,
+     "name": "Job summary (step table, failing and skipped tests by name)",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-06T15:20:27Z",
+     "completed_at": "2026-12-06T15:20:28Z"
+    },
+    {
+     "number": 8,
+     "name": "Upload receipt, JUnit report and step logs",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-06T15:20:28Z",
+     "completed_at": "2026-12-06T15:20:29Z"
+    },
+    {
+     "number": 15,
+     "name": "Post Run astral-sh/setup-uv@v6",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-06T15:20:29Z",
+     "completed_at": "2026-12-06T15:20:29Z"
+    },
+    {
+     "number": 16,
+     "name": "Post Run actions/checkout@v4",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-06T15:20:29Z",
+     "completed_at": "2026-12-06T15:20:30Z"
+    },
+    {
+     "number": 17,
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-06T15:20:30Z",
+     "completed_at": "2026-12-06T15:20:30Z"
+    }
+   ]
+  }
+ ],
+ "artifacts": [
+  {
+   "id": 15994586690,
+   "name": "validation-receipt-369d6d3e2f46b4b85c3a50e164334ea26825918e",
+   "expired": false,
+   "created_at": "2026-12-06T15:18:55Z",
+   "digest": "sha256:2913aa436edd446ec25575b026f0ae3b05bb5fa68f233188fee730058d00d513",
+   "zip_sha256": "2913aa436edd446ec25575b026f0ae3b05bb5fa68f233188fee730058d00d513",
+   "zip_bytes": 103675,
+   "digest_is_the_zip_downloaded": true,
+   "members": [
+    "logs/ci_final_head_check.log",
+    "logs/export_check.log",
+    "logs/frozen_gate.log",
+    "logs/junit.xml",
+    "logs/lane_check_tier.log",
+    "logs/lint.log",
+    "logs/missing_cells_backtest_check.log",
+    "logs/missing_cells_plan_check.log",
+    "logs/privacy_gate.log",
+    "logs/provenance_gate.log",
+    "logs/realism_check.log",
+    "logs/repro_pool_sample.log",
+    "logs/repro_v22.log",
+    "logs/test.log",
+    "logs/validation_run_ci-2517-8c7b1c236d45.jsonl",
+    "validation_receipt.json"
+   ],
+   "receipt": {
+    "member": "validation_receipt.json",
+    "sha256": "65f49741346d763712b12c20a18ea05b32c49691d65f8c88a632f9d30db3ae99",
+    "bytes": 53947,
+    "tier": "extended",
+    "commit": "369d6d3e2f46b4b85c3a50e164334ea26825918e",
+    "content_tree_sha256": "7a44db96c8e05495ab7776778e12a5d0f04cbd2d43d1143d6ed7de0d0f116bb5",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "steps": 13,
+    "steps_passed": 12,
+    "all_steps_passed": false,
+    "failing_tests": 68,
+    "skipped_tests": 2,
+    "tests": {
+     "collected": 2888,
+     "passed": 2818,
+     "failed": 68,
+     "errors": 0,
+     "skipped": 2,
+     "failed_names": [
+      "tests.test_closure_fixedpoint::test_a_failed_local_run_is_failed_evidence_and_the_next_walk_closes_beside_it",
+      "tests.test_closure_fixedpoint::test_a_head_closed_by_the_runbook_alone_is_not_a_fixed_point_and_says_why",
+      "tests.test_closure_fixedpoint::test_a_hosted_run_that_completed_without_success_fails_the_walk_and_a_pending_one_only_blocks",
+      "tests.test_closure_fixedpoint::test_a_local_receipt_command_that_stops_before_receipt_evidence_is_not_a_completed_red_row",
+      "tests.test_closure_fixedpoint::test_a_take_over_names_the_holder_and_is_a_row_of_the_ledger",
+      "tests.test_closure_fixedpoint::test_an_entry_typed_by_hand_that_holds_is_adopted_and_not_written_again",
+      "tests.test_closure_fixedpoint::test_any_failed_command_of_the_order_is_a_row_and_closes_nothing[make hf-cross-gzip-cross_gzip]",
+      "tests.test_closure_fixedpoint::test_any_failed_command_of_the_order_is_a_row_and_closes_nothing[make hf-offline-proof-offline_proof]",
+      "tests.test_closure_fixedpoint::test_any_failed_command_of_the_order_is_a_row_and_closes_nothing[make release-close-release_close]",
+      "tests.test_closure_fixedpoint::test_any_failed_command_of_the_order_is_a_row_and_closes_nothing[make release-refresh-index]",
+      "tests.test_closure_fixedpoint::test_negative_control_a_commit_that_carries_an_entry_is_not_entered_as_a_pushed_head",
+      "tests.test_closure_fixedpoint::test_negative_control_a_head_rewound_under_the_lease_is_refused",
+      "tests.test_closure_fixedpoint::test_negative_control_a_ledger_that_enters_one_commit_twice_or_was_rewritten_is_refused",
+      "tests.test_closure_fixedpoint::test_negative_control_a_registry_with_a_duplicate_or_a_malformed_entry_is_refused[dict(w17=1)-not exactly one one-line literal]",
+      "tests.test_closure_fixedpoint::test_negative_control_a_registry_with_a_duplicate_or_a_malformed_entry_is_refused[literal0-holds wave w17 2 times]",
+      "tests.test_closure_fixedpoint::test_negative_control_a_registry_with_a_duplicate_or_a_malformed_entry_is_refused[literal1-name one commit]",
+      "tests.test_closure_fixedpoint::test_negative_control_a_registry_with_a_duplicate_or_a_malformed_entry_is_refused[{\"w17\": \"abc\"}-not a full commit id]",
+      "tests.test_closure_fixedpoint::test_negative_control_a_second_session_is_refused_while_the_first_holds_the_lease",
+      "tests.test_closure_fixedpoint::test_negative_control_a_stash_in_the_clone_stops_the_walk_before_anything_runs",
+      "tests.test_closure_fixedpoint::test_negative_control_an_outcome_that_is_not_the_rendering_or_is_about_other_contents_fails_the_check",
+      "tests.test_closure_fixedpoint::test_negative_control_an_outcome_typed_into_the_report_after_the_receipts_restarts_the_order",
+      "tests.test_closure_fixedpoint::test_negative_control_anything_written_under_results_ci_after_step_five_unmakes_step_five",
+      "tests.test_closure_fixedpoint::test_negative_control_two_calls_do_not_run_at_once",
+      "tests.test_closure_fixedpoint::test_negative_control_two_literals_are_not_edited_by_a_program",
+      "tests.test_closure_fixedpoint::test_the_entry_is_made_once_and_is_pushed_before_any_receipt_is_run",
+      "tests.test_closure_fixedpoint::test_the_ledger_and_the_outcome_carry_no_clock_time_and_the_outcome_is_a_function_of_the_rows",
+      "tests.test_closure_fixedpoint::test_the_order_closes_once_and_a_second_call_is_a_no_op",
+      "tests.test_closure_fixedpoint_refusals::test_a_refusal_inside_a_walk_is_one_committed_row_and_the_outcome_names_it",
+      "tests.test_closure_fixedpoint_refusals::test_a_tail_push_that_origin_rejects_is_a_row_and_no_receipt_is_run_again",
+      "tests.test_closure_fixedpoint_refusals::test_negative_control_a_program_file_that_changed_on_disk_is_refused_before_anything_runs",
+      "tests.test_closure_fixedpoint_refusals::test_negative_control_a_stop_before_a_walk_a_blocked_call_and_a_failed_command_are_not_stop_rows",
+      "tests.test_closure_fixedpoint_refusals::test_negative_control_a_stop_row_that_does_not_say_what_stopped_breaks_the_ledger",
+      "tests.test_closure_fixedpoint_refusals::test_one_read_of_the_state_asks_origin_once_and_is_made_again_when_the_clone_moves_under_it",
+      "tests.test_closure_fixedpoint_refusals::test_reproduction_without_the_last_step_the_order_ends_with_two_commits_on_one_machine",
+      "tests.test_closure_fixedpoint_refusals::test_reproduction_without_the_reload_the_wave_9_false_refusal_returns_and_a_new_process_disagrees",
+      "tests.test_closure_fixedpoint_refusals::test_the_record_is_judged_with_the_registry_on_disk_and_the_order_closes_in_one_call",
+      "tests.test_closure_fixedpoint_resume::test_a_call_killed_before_the_receipt_was_written_is_a_row_and_the_step_is_run_again",
+      "tests.test_closure_fixedpoint_resume::test_a_receipt_cut_short_is_refused_by_name_kept_and_never_judged_or_restored",
+      "tests.test_closure_fixedpoint_resume::test_a_receipt_the_dead_call_left_is_named_by_its_bytes_kept_and_said_to_be_the_closing_one",
+      "tests.test_closure_fixedpoint_resume::test_a_receipt_without_its_record_is_run_again_and_the_bytes_it_had_are_kept_and_named",
+      "tests.test_closure_fixedpoint_resume::test_negative_control_a_carried_file_that_git_does_not_hold_is_refused_and_nothing_runs",
+      "tests.test_closure_fixedpoint_resume::test_reproduction_a_resume_in_another_clone_closed_the_walk_with_no_row_of_the_dead_call",
+      "tests.test_closure_fixedpoint_resume::test_reproduction_the_receipt_of_a_dead_call_closed_the_head_and_no_file_said_whose_it_was",
+      "tests.test_closure_fixedpoint_resume::test_the_file_of_a_dead_call_is_carried_from_its_clone_and_is_a_row_that_says_so",
+      "tests.test_closure_fixedpoint_stopped_calls::test_a_call_that_dies_between_a_row_and_its_commit_loses_neither_row",
+      "tests.test_closure_fixedpoint_stopped_calls::test_a_killed_call_is_a_row_written_by_the_next_call_and_the_outcome_names_it",
+      "tests.test_closure_fixedpoint_stopped_calls::test_a_push_that_exits_zero_and_leaves_origin_short_of_head_is_a_row_and_no_fixed_point",
+      "tests.test_closure_fixedpoint_stopped_calls::test_a_receipt_replaced_after_the_receipts_were_recorded_is_named_with_the_bytes_it_had",
+      "tests.test_closure_fixedpoint_stopped_calls::test_a_refusal_while_the_state_is_read_after_a_step_ran_is_a_row",
+      "tests.test_closure_fixedpoint_stopped_calls::test_failed_evidence_removed_or_replaced_by_a_commit_is_refused",
+      "tests.test_closure_fixedpoint_stopped_calls::test_negative_control_a_row_of_no_known_event_or_without_its_fields_breaks_the_ledger",
+      "tests.test_closure_fixedpoint_stopped_calls::test_negative_control_what_is_not_an_interrupted_row_and_says_so",
+      "tests.test_closure_fixedpoint_stopped_calls::test_reproduction_a_commit_that_drops_the_stop_row_closed_the_head_with_no_stop_named",
+      "tests.test_closure_fixedpoint_stopped_calls::test_reproduction_a_killed_call_left_no_trace_and_the_walk_closed_as_if_it_had_not_been",
+      "tests.test_closure_fixedpoint_stopped_calls::test_the_stop_row_cannot_be_dropped_edited_or_deleted_with_its_ledger_by_a_commit",
+      "tests.test_closure_runbook::test_negative_control_a_command_that_writes_outside_its_layer_is_not_committed[make ci-fetch]",
+      "tests.test_closure_runbook::test_negative_control_a_command_that_writes_outside_its_layer_is_not_committed[make release-close]",
+      "tests.test_closure_runbook::test_negative_control_a_failed_command_stops_the_order_and_commits_nothing[make fresh-receipt]",
+      "tests.test_closure_runbook::test_negative_control_a_failed_command_stops_the_order_and_commits_nothing[make release-close]",
+      "tests.test_closure_runbook::test_negative_control_a_pending_hosted_run_blocks_and_commits_nothing",
+      "tests.test_closure_runbook::test_negative_control_a_record_that_says_no_is_left_uncommitted",
+      "tests.test_closure_runbook::test_negative_control_a_source_change_sends_the_order_back_to_step_one",
+      "tests.test_closure_runbook::test_negative_control_no_token_blocks_before_anything_runs_and_names_no_value",
+      "tests.test_closure_runbook::test_next_runs_one_step_and_a_later_call_resumes_where_it_stopped",
+      "tests.test_closure_runbook::test_resuming_after_an_interruption_commits_what_was_written_without_running_it_again",
+      "tests.test_closure_runbook::test_the_whole_order_runs_once_and_each_commit_holds_only_its_layer",
+      "tests.test_fresh_clone_receipt::test_run_with_tmpdir_gives_every_step_that_directory_and_says_so",
+      "tests.test_frozen_base::test_run_step_command_and_receipt_field"
+     ],
+     "error_names": []
+    }
+   },
+   "junit": {
+    "sha256": "c463a7ec5f13d1410205568ed6e03e19c26807c47ac4ba81286776a7b67f07f3",
+    "bytes": 576838,
+    "cases": 2888,
+    "passed": 2818,
+    "failed": 68,
+    "errors": 0,
+    "skipped": 2
+   }
+  },
+  {
+   "id": 15994207775,
+   "name": "validation-receipt-full-369d6d3e2f46b4b85c3a50e164334ea26825918e",
+   "expired": false,
+   "created_at": "2026-12-06T15:20:29Z",
+   "digest": "sha256:6e0f33037c582cb43871d563f56fb0d248bdfe95615aed2d1353e4ba209a0994",
+   "zip_sha256": "6e0f33037c582cb43871d563f56fb0d248bdfe95615aed2d1353e4ba209a0994",
+   "zip_bytes": 105384,
+   "digest_is_the_zip_downloaded": true,
+   "members": [
+    "logs/arxiv_check.log",
+    "logs/ci_final_head_check.log",
+    "logs/export_check.log",
+    "logs/frozen_gate.log",
+    "logs/junit.xml",
+    "logs/lane_check_tier.log",
+    "logs/lint.log",
+    "logs/missing_cells_backtest_check.log",
+    "logs/missing_cells_plan_check.log",
+    "logs/paper_preflight_check.log",
+    "logs/privacy_gate.log",
+    "logs/provenance_gate.log",
+    "logs/realism_check.log",
+    "logs/repro_pool_sample.log",
+    "logs/repro_v22.log",
+    "logs/test.log",
+    "logs/validation_run_ci-4037-7bc05a650e39.jsonl",
+    "validation_receipt.json"
+   ],
+   "receipt": {
+    "member": "validation_receipt.json",
+    "sha256": "d8213f48ee7c41a07bd57ffc9c121c2344d9fdefcef9e21ca09709c402bc82b8",
+    "bytes": 53390,
+    "tier": "full",
+    "commit": "369d6d3e2f46b4b85c3a50e164334ea26825918e",
+    "content_tree_sha256": "7a44db96c8e05495ab7776778e12a5d0f04cbd2d43d1143d6ed7de0d0f116bb5",
+    "platform": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.35",
+    "steps": 15,
+    "steps_passed": 14,
+    "all_steps_passed": false,
+    "failing_tests": 68,
+    "skipped_tests": 0,
+    "tests": {
+     "collected": 2888,
+     "passed": 2820,
+     "failed": 68,
+     "errors": 0,
+     "skipped": 0,
+     "failed_names": [
+      "tests.test_closure_fixedpoint::test_a_failed_local_run_is_failed_evidence_and_the_next_walk_closes_beside_it",
+      "tests.test_closure_fixedpoint::test_a_head_closed_by_the_runbook_alone_is_not_a_fixed_point_and_says_why",
+      "tests.test_closure_fixedpoint::test_a_hosted_run_that_completed_without_success_fails_the_walk_and_a_pending_one_only_blocks",
+      "tests.test_closure_fixedpoint::test_a_local_receipt_command_that_stops_before_receipt_evidence_is_not_a_completed_red_row",
+      "tests.test_closure_fixedpoint::test_a_take_over_names_the_holder_and_is_a_row_of_the_ledger",
+      "tests.test_closure_fixedpoint::test_an_entry_typed_by_hand_that_holds_is_adopted_and_not_written_again",
+      "tests.test_closure_fixedpoint::test_any_failed_command_of_the_order_is_a_row_and_closes_nothing[make hf-cross-gzip-cross_gzip]",
+      "tests.test_closure_fixedpoint::test_any_failed_command_of_the_order_is_a_row_and_closes_nothing[make hf-offline-proof-offline_proof]",
+      "tests.test_closure_fixedpoint::test_any_failed_command_of_the_order_is_a_row_and_closes_nothing[make release-close-release_close]",
+      "tests.test_closure_fixedpoint::test_any_failed_command_of_the_order_is_a_row_and_closes_nothing[make release-refresh-index]",
+      "tests.test_closure_fixedpoint::test_negative_control_a_commit_that_carries_an_entry_is_not_entered_as_a_pushed_head",
+      "tests.test_closure_fixedpoint::test_negative_control_a_head_rewound_under_the_lease_is_refused",
+      "tests.test_closure_fixedpoint::test_negative_control_a_ledger_that_enters_one_commit_twice_or_was_rewritten_is_refused",
+      "tests.test_closure_fixedpoint::test_negative_control_a_registry_with_a_duplicate_or_a_malformed_entry_is_refused[dict(w17=1)-not exactly one one-line literal]",
+      "tests.test_closure_fixedpoint::test_negative_control_a_registry_with_a_duplicate_or_a_malformed_entry_is_refused[literal0-holds wave w17 2 times]",
+      "tests.test_closure_fixedpoint::test_negative_control_a_registry_with_a_duplicate_or_a_malformed_entry_is_refused[literal1-name one commit]",
+      "tests.test_closure_fixedpoint::test_negative_control_a_registry_with_a_duplicate_or_a_malformed_entry_is_refused[{\"w17\": \"abc\"}-not a full commit id]",
+      "tests.test_closure_fixedpoint::test_negative_control_a_second_session_is_refused_while_the_first_holds_the_lease",
+      "tests.test_closure_fixedpoint::test_negative_control_a_stash_in_the_clone_stops_the_walk_before_anything_runs",
+      "tests.test_closure_fixedpoint::test_negative_control_an_outcome_that_is_not_the_rendering_or_is_about_other_contents_fails_the_check",
+      "tests.test_closure_fixedpoint::test_negative_control_an_outcome_typed_into_the_report_after_the_receipts_restarts_the_order",
+      "tests.test_closure_fixedpoint::test_negative_control_anything_written_under_results_ci_after_step_five_unmakes_step_five",
+      "tests.test_closure_fixedpoint::test_negative_control_two_calls_do_not_run_at_once",
+      "tests.test_closure_fixedpoint::test_negative_control_two_literals_are_not_edited_by_a_program",
+      "tests.test_closure_fixedpoint::test_the_entry_is_made_once_and_is_pushed_before_any_receipt_is_run",
+      "tests.test_closure_fixedpoint::test_the_ledger_and_the_outcome_carry_no_clock_time_and_the_outcome_is_a_function_of_the_rows",
+      "tests.test_closure_fixedpoint::test_the_order_closes_once_and_a_second_call_is_a_no_op",
+      "tests.test_closure_fixedpoint_refusals::test_a_refusal_inside_a_walk_is_one_committed_row_and_the_outcome_names_it",
+      "tests.test_closure_fixedpoint_refusals::test_a_tail_push_that_origin_rejects_is_a_row_and_no_receipt_is_run_again",
+      "tests.test_closure_fixedpoint_refusals::test_negative_control_a_program_file_that_changed_on_disk_is_refused_before_anything_runs",
+      "tests.test_closure_fixedpoint_refusals::test_negative_control_a_stop_before_a_walk_a_blocked_call_and_a_failed_command_are_not_stop_rows",
+      "tests.test_closure_fixedpoint_refusals::test_negative_control_a_stop_row_that_does_not_say_what_stopped_breaks_the_ledger",
+      "tests.test_closure_fixedpoint_refusals::test_one_read_of_the_state_asks_origin_once_and_is_made_again_when_the_clone_moves_under_it",
+      "tests.test_closure_fixedpoint_refusals::test_reproduction_without_the_last_step_the_order_ends_with_two_commits_on_one_machine",
+      "tests.test_closure_fixedpoint_refusals::test_reproduction_without_the_reload_the_wave_9_false_refusal_returns_and_a_new_process_disagrees",
+      "tests.test_closure_fixedpoint_refusals::test_the_record_is_judged_with_the_registry_on_disk_and_the_order_closes_in_one_call",
+      "tests.test_closure_fixedpoint_resume::test_a_call_killed_before_the_receipt_was_written_is_a_row_and_the_step_is_run_again",
+      "tests.test_closure_fixedpoint_resume::test_a_receipt_cut_short_is_refused_by_name_kept_and_never_judged_or_restored",
+      "tests.test_closure_fixedpoint_resume::test_a_receipt_the_dead_call_left_is_named_by_its_bytes_kept_and_said_to_be_the_closing_one",
+      "tests.test_closure_fixedpoint_resume::test_a_receipt_without_its_record_is_run_again_and_the_bytes_it_had_are_kept_and_named",
+      "tests.test_closure_fixedpoint_resume::test_negative_control_a_carried_file_that_git_does_not_hold_is_refused_and_nothing_runs",
+      "tests.test_closure_fixedpoint_resume::test_reproduction_a_resume_in_another_clone_closed_the_walk_with_no_row_of_the_dead_call",
+      "tests.test_closure_fixedpoint_resume::test_reproduction_the_receipt_of_a_dead_call_closed_the_head_and_no_file_said_whose_it_was",
+      "tests.test_closure_fixedpoint_resume::test_the_file_of_a_dead_call_is_carried_from_its_clone_and_is_a_row_that_says_so",
+      "tests.test_closure_fixedpoint_stopped_calls::test_a_call_that_dies_between_a_row_and_its_commit_loses_neither_row",
+      "tests.test_closure_fixedpoint_stopped_calls::test_a_killed_call_is_a_row_written_by_the_next_call_and_the_outcome_names_it",
+      "tests.test_closure_fixedpoint_stopped_calls::test_a_push_that_exits_zero_and_leaves_origin_short_of_head_is_a_row_and_no_fixed_point",
+      "tests.test_closure_fixedpoint_stopped_calls::test_a_receipt_replaced_after_the_receipts_were_recorded_is_named_with_the_bytes_it_had",
+      "tests.test_closure_fixedpoint_stopped_calls::test_a_refusal_while_the_state_is_read_after_a_step_ran_is_a_row",
+      "tests.test_closure_fixedpoint_stopped_calls::test_failed_evidence_removed_or_replaced_by_a_commit_is_refused",
+      "tests.test_closure_fixedpoint_stopped_calls::test_negative_control_a_row_of_no_known_event_or_without_its_fields_breaks_the_ledger",
+      "tests.test_closure_fixedpoint_stopped_calls::test_negative_control_what_is_not_an_interrupted_row_and_says_so",
+      "tests.test_closure_fixedpoint_stopped_calls::test_reproduction_a_commit_that_drops_the_stop_row_closed_the_head_with_no_stop_named",
+      "tests.test_closure_fixedpoint_stopped_calls::test_reproduction_a_killed_call_left_no_trace_and_the_walk_closed_as_if_it_had_not_been",
+      "tests.test_closure_fixedpoint_stopped_calls::test_the_stop_row_cannot_be_dropped_edited_or_deleted_with_its_ledger_by_a_commit",
+      "tests.test_closure_runbook::test_negative_control_a_command_that_writes_outside_its_layer_is_not_committed[make ci-fetch]",
+      "tests.test_closure_runbook::test_negative_control_a_command_that_writes_outside_its_layer_is_not_committed[make release-close]",
+      "tests.test_closure_runbook::test_negative_control_a_failed_command_stops_the_order_and_commits_nothing[make fresh-receipt]",
+      "tests.test_closure_runbook::test_negative_control_a_failed_command_stops_the_order_and_commits_nothing[make release-close]",
+      "tests.test_closure_runbook::test_negative_control_a_pending_hosted_run_blocks_and_commits_nothing",
+      "tests.test_closure_runbook::test_negative_control_a_record_that_says_no_is_left_uncommitted",
+      "tests.test_closure_runbook::test_negative_control_a_source_change_sends_the_order_back_to_step_one",
+      "tests.test_closure_runbook::test_negative_control_no_token_blocks_before_anything_runs_and_names_no_value",
+      "tests.test_closure_runbook::test_next_runs_one_step_and_a_later_call_resumes_where_it_stopped",
+      "tests.test_closure_runbook::test_resuming_after_an_interruption_commits_what_was_written_without_running_it_again",
+      "tests.test_closure_runbook::test_the_whole_order_runs_once_and_each_commit_holds_only_its_layer",
+      "tests.test_fresh_clone_receipt::test_run_with_tmpdir_gives_every_step_that_directory_and_says_so",
+      "tests.test_frozen_base::test_run_step_command_and_receipt_field"
+     ],
+     "error_names": []
+    }
+   },
+   "junit": {
+    "sha256": "95978242174d5ed0f495483b758e4b30a29e24353b0fb999f23be56a28a9323f",
+    "bytes": 576519,
+    "cases": 2888,
+    "passed": 2820,
+    "failed": 68,
+    "errors": 0,
+    "skipped": 0
+   }
+  }
+ ],
+ "remote_read_in_the_same_observation": {
+  "branch_head": "12434422b230c4c2fd244ee0775c91ddc9e9e42e",
+  "branch_name": "hillclimb/w19-integrated-malha",
+  "tag_refs": [
+   "refs/tags/prereg-v1",
+   "refs/tags/prereg-v2",
+   "refs/tags/v2.1-corrected-artifacts"
+  ],
+  "open_pull_requests": 0,
+  "open_pull_request_numbers": [],
+  "huggingface_dataset": {
+   "id": "caiotheodoro/malha-benchmark",
+   "sha": "f862c83141bb74d348ee811998b80ab2331444e1",
+   "last_modified": "2026-11-30T05:05:14.000Z",
+   "private": false,
+   "tags": [
+    "accounting",
+    "agentic-evaluation",
+    "benchmark",
+    "format:json",
+    "library:datasets",
+    "library:mlcroissant",
+    "library:pandas",
+    "library:polars",
+    "license:apache-2.0",
+    "modality:tabular",
+    "modality:text",
+    "multimodal",
+    "region:us",
+    "rlvr",
+    "size_categories:n<1K",
+    "sped",
+    "task_categories:image-text-to-text",
+    "task_categories:text-generation",
+    "vlm"
+   ],
+   "v22_exploratory_tag_present": false
+  },
+  "arxiv_submission_surface": "not queried; absence of submission evidence in the repository is not proof of absence on arXiv"
+ }
+}

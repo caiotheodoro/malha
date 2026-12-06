@@ -20052,3 +20052,60 @@ then unmerge the ten worker branches named above. Reversal restores the
 uncoordinated lane states and the wave-18 generated-artifact red state; it does
 not delete the stored red evidence as evidence, does not validate either open
 wave, and does not perform an owner action.
+## D270 — wave-20 lane `adversarial-w19-ready-verifier-audit` — POST HOC: the ready wave-19 head is bounded as integration readiness, final-head green and intermediate red hosted evidence become portable, and closure/container/lane/owner debt remains open (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, no registered point, interval, decision or status changes, and nothing
+was tagged, uploaded, submitted or opened as a pull request.
+
+- **Defect.** The independent wave-19 verifier's `ready` verdict was correct
+  but easy to overread. It meant that the exact pushed integration tree
+  `12434422b230c4c2fd244ee0775c91ddc9e9e42e` was hosted-green and internally
+  consistent; it did not close wave 17, finish release ordering, execute the
+  container reproduction packets, complete lane aggregation or decide an owner
+  item. The final green run was directly observed but its detailed evidence was
+  not committed in the wave-19 tree, the red intermediate integration run was
+  preserved only in clone-local/API/report evidence, and the release artifacts'
+  ancestor source commit could be misread as final-head evidence.
+- **Audit.** `scripts/w19_ready_verifier_audit.py` reads immutable git objects
+  of the audited head, the committed generated artifacts, and committed hosted
+  observations. It writes `results/audit/w19_ready_verifier/AUDIT.json` and
+  `AUDIT.md`; it does not rely on the external verifier report being present.
+  The audit machine-checks the scope of readiness, the correct workflow job to
+  tier mapping (`fresh-clone` is extended and `fresh-clone-tex` is full), the
+  API completion timestamp, the generated arXiv/paper/Hugging Face fixed-point
+  state, the stale moved wave-16 slot receipts that leave the CI layer open,
+  the wave-17 endgame non-claims, the wave-18 execution packets still being
+  `prepared_not_executed`, the lane-tier worker-only census, frozen/sealed-input
+  compliance, unchanged registered-analysis files, and the seven open owner
+  items. Counts and hashes in the audit are generated from the artifacts it
+  names, not typed conclusions.
+- **Hosted evidence correction.** One network observation is committed under
+  `results/audit/w19_ready_verifier/hosted/`. It records the green final-head
+  workflow run, its attempts, jobs, artifact digests and remote owner surfaces,
+  and stores the two hosted validation-receipt JSON files byte-for-byte under
+  `hosted/receipts/`. The same mechanism stores the red intermediate run at
+  `369d6d3e2f46b4b85c3a50e164334ea26825918e`, including byte-for-byte receipts.
+  The red rows are failure evidence only and are not counted as validation. The
+  observation makes the verifier's green receipt hashes independently
+  re-readable in the repository; it remains hosted evidence, not an independent
+  re-execution or proof that the hosted run took place.
+- **Boundary.** This lane does not edit the external integration or verifier
+  report, does not close a wave, does not execute a container packet, does not
+  promote a worker-only lane check, does not treat fixed-point internal
+  consistency as third-party reproduction, and does not make or infer an owner
+  decision. The release-source commit remains an ancestor of the final head by
+  design: the audit shows that only layer/evidence paths changed from it to the
+  audited head. The downstream release/paper/proof cascade is not regenerated
+  by this worker lane; integration remains responsible for carrying source
+  changes through that order.
+
+Reversal clause: revert this entry, `scripts/w19_ready_verifier_audit.py`,
+`tests/test_w19_ready_verifier_audit.py`, the two Makefile targets and lane-tier
+rows, the generated lane-tier coverage artifacts produced for those rows, and
+`results/audit/w19_ready_verifier/`. Reversal removes the portable wave-19
+hosted evidence and the machine-readable readiness boundary; it does not alter
+a frozen file, sealed input, scientific result, owner decision, upload, tag,
+submission or pull request, and it does not make any open closure debt green.

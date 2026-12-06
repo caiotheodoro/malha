@@ -1,0 +1,281 @@
+{
+ "actions": [
+  {
+   "command": [
+    "python",
+    "scripts/hf_offline_proof.py",
+    "measure",
+    "--jobs",
+    "2"
+   ],
+   "exit": 0,
+   "node": "offline_proof",
+   "pass": 1
+  }
+ ],
+ "decision": "D258",
+ "error": null,
+ "final_plan": {
+  "dirty": {},
+  "fixed_point": true,
+  "nodes": []
+ },
+ "final_scan": {
+  "decision": "D258",
+  "inputs_sha256": {
+   "scripts/build_hf_artifacts.py": "1e08d613f01d8b52493c8185b71a4d18f87d749928bdea34a97776a7b8d0e4e8",
+   "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
+   "scripts/hf_builder_cascade.py": "bcc1baa27aa55c73c63d9c7e5de3f7ce81470790364ada8fe0dea9d41bdad21d",
+   "scripts/hf_cross_gzip.py": "c58ae7211f06848400d72d00b88900054a43f4e9439928c70061ae306577822d",
+   "scripts/hf_offline_proof.py": "8eac1e6025016d5ea171a33165c7e100a84eacc07f5fa7335acd7c15366b38c6",
+   "scripts/release_ordering.py": "6e94e071286a18cd85ffa481dc1b911382413495dbb0258f6761c1b945aa83ba"
+  },
+  "node_specs": [
+   {
+    "builders": [
+     "scripts/build_release.py",
+     "scripts/build_hf_artifacts.py",
+     "scripts/hf_cross_gzip.py"
+    ],
+    "depends_on": [],
+    "measure": [
+     "python",
+     "scripts/hf_cross_gzip.py",
+     "measure",
+     "--jobs",
+     "1"
+    ],
+    "name": "cross_gzip",
+    "note": "docs/HF_CROSS_GZIP.md",
+    "receipt": "results/release/hf_cross_gzip.json"
+   },
+   {
+    "builders": [
+     "scripts/build_release.py",
+     "scripts/build_hf_artifacts.py",
+     "scripts/release_ordering.py",
+     "scripts/hf_offline_proof.py"
+    ],
+    "depends_on": [
+     "cross_gzip"
+    ],
+    "measure": [
+     "python",
+     "scripts/hf_offline_proof.py",
+     "measure",
+     "--jobs",
+     "2"
+    ],
+    "name": "offline_proof",
+    "note": "docs/HF_OFFLINE_PROOF.md",
+    "receipt": "results/release/hf_offline_proof.json"
+   }
+  ],
+  "nodes": [
+   {
+    "builders_sha256_now": {
+     "scripts/build_hf_artifacts.py": "1e08d613f01d8b52493c8185b71a4d18f87d749928bdea34a97776a7b8d0e4e8",
+     "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
+     "scripts/hf_cross_gzip.py": "c58ae7211f06848400d72d00b88900054a43f4e9439928c70061ae306577822d"
+    },
+    "builders_sha256_pinned": {
+     "scripts/build_hf_artifacts.py": "1e08d613f01d8b52493c8185b71a4d18f87d749928bdea34a97776a7b8d0e4e8",
+     "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
+     "scripts/hf_cross_gzip.py": "c58ae7211f06848400d72d00b88900054a43f4e9439928c70061ae306577822d"
+    },
+    "depends_on": [],
+    "missing_outputs": [],
+    "name": "cross_gzip",
+    "native_bad": [],
+    "outputs_sha256": {
+     "docs/HF_CROSS_GZIP.md": "ceb1308becb812d1004d7799a8b48b8ef67f70508c1e1a41656fcf6199e9f754",
+     "results/release/hf_cross_gzip.json": "151cb897364c62ab1cece8c02c1ed1b83f5acc850974f716af4ee56bc8dbeb65"
+    },
+    "stale_builders": []
+   },
+   {
+    "builders_sha256_now": {
+     "scripts/build_hf_artifacts.py": "1e08d613f01d8b52493c8185b71a4d18f87d749928bdea34a97776a7b8d0e4e8",
+     "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
+     "scripts/hf_offline_proof.py": "8eac1e6025016d5ea171a33165c7e100a84eacc07f5fa7335acd7c15366b38c6",
+     "scripts/release_ordering.py": "6e94e071286a18cd85ffa481dc1b911382413495dbb0258f6761c1b945aa83ba"
+    },
+    "builders_sha256_pinned": {
+     "scripts/build_hf_artifacts.py": "1e08d613f01d8b52493c8185b71a4d18f87d749928bdea34a97776a7b8d0e4e8",
+     "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
+     "scripts/hf_offline_proof.py": "8eac1e6025016d5ea171a33165c7e100a84eacc07f5fa7335acd7c15366b38c6",
+     "scripts/release_ordering.py": "6e94e071286a18cd85ffa481dc1b911382413495dbb0258f6761c1b945aa83ba"
+    },
+    "depends_on": [
+     "cross_gzip"
+    ],
+    "missing_outputs": [],
+    "name": "offline_proof",
+    "native_bad": [],
+    "outputs_sha256": {
+     "docs/HF_OFFLINE_PROOF.md": "aed7ce1698261468896f4ee6d30d5f79bad46e6862a0b8159e7dc18fe867308d",
+     "results/release/hf_offline_proof.json": "bccf587262f1daeed9a8e5ff065302bc163ee848ff833ea0f3bcd2c49ec8d7c2"
+    },
+    "stale_builders": []
+   }
+  ],
+  "schema": "malha-hf-builder-cascade-scan/1"
+ },
+ "fixed_point": true,
+ "initial_scan": {
+  "decision": "D258",
+  "inputs_sha256": {
+   "scripts/build_hf_artifacts.py": "1e08d613f01d8b52493c8185b71a4d18f87d749928bdea34a97776a7b8d0e4e8",
+   "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
+   "scripts/hf_builder_cascade.py": "bcc1baa27aa55c73c63d9c7e5de3f7ce81470790364ada8fe0dea9d41bdad21d",
+   "scripts/hf_cross_gzip.py": "c58ae7211f06848400d72d00b88900054a43f4e9439928c70061ae306577822d",
+   "scripts/hf_offline_proof.py": "8eac1e6025016d5ea171a33165c7e100a84eacc07f5fa7335acd7c15366b38c6",
+   "scripts/release_ordering.py": "6e94e071286a18cd85ffa481dc1b911382413495dbb0258f6761c1b945aa83ba"
+  },
+  "node_specs": [
+   {
+    "builders": [
+     "scripts/build_release.py",
+     "scripts/build_hf_artifacts.py",
+     "scripts/hf_cross_gzip.py"
+    ],
+    "depends_on": [],
+    "measure": [
+     "python",
+     "scripts/hf_cross_gzip.py",
+     "measure",
+     "--jobs",
+     "1"
+    ],
+    "name": "cross_gzip",
+    "note": "docs/HF_CROSS_GZIP.md",
+    "receipt": "results/release/hf_cross_gzip.json"
+   },
+   {
+    "builders": [
+     "scripts/build_release.py",
+     "scripts/build_hf_artifacts.py",
+     "scripts/release_ordering.py",
+     "scripts/hf_offline_proof.py"
+    ],
+    "depends_on": [
+     "cross_gzip"
+    ],
+    "measure": [
+     "python",
+     "scripts/hf_offline_proof.py",
+     "measure",
+     "--jobs",
+     "2"
+    ],
+    "name": "offline_proof",
+    "note": "docs/HF_OFFLINE_PROOF.md",
+    "receipt": "results/release/hf_offline_proof.json"
+   }
+  ],
+  "nodes": [
+   {
+    "builders_sha256_now": {
+     "scripts/build_hf_artifacts.py": "1e08d613f01d8b52493c8185b71a4d18f87d749928bdea34a97776a7b8d0e4e8",
+     "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
+     "scripts/hf_cross_gzip.py": "c58ae7211f06848400d72d00b88900054a43f4e9439928c70061ae306577822d"
+    },
+    "builders_sha256_pinned": {
+     "scripts/build_hf_artifacts.py": "1e08d613f01d8b52493c8185b71a4d18f87d749928bdea34a97776a7b8d0e4e8",
+     "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
+     "scripts/hf_cross_gzip.py": "c58ae7211f06848400d72d00b88900054a43f4e9439928c70061ae306577822d"
+    },
+    "depends_on": [],
+    "missing_outputs": [],
+    "name": "cross_gzip",
+    "native_bad": [],
+    "outputs_sha256": {
+     "docs/HF_CROSS_GZIP.md": "ceb1308becb812d1004d7799a8b48b8ef67f70508c1e1a41656fcf6199e9f754",
+     "results/release/hf_cross_gzip.json": "151cb897364c62ab1cece8c02c1ed1b83f5acc850974f716af4ee56bc8dbeb65"
+    },
+    "stale_builders": []
+   },
+   {
+    "builders_sha256_now": {
+     "scripts/build_hf_artifacts.py": "1e08d613f01d8b52493c8185b71a4d18f87d749928bdea34a97776a7b8d0e4e8",
+     "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
+     "scripts/hf_offline_proof.py": "8eac1e6025016d5ea171a33165c7e100a84eacc07f5fa7335acd7c15366b38c6",
+     "scripts/release_ordering.py": "6e94e071286a18cd85ffa481dc1b911382413495dbb0258f6761c1b945aa83ba"
+    },
+    "builders_sha256_pinned": {
+     "scripts/build_hf_artifacts.py": "1e08d613f01d8b52493c8185b71a4d18f87d749928bdea34a97776a7b8d0e4e8",
+     "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
+     "scripts/hf_offline_proof.py": "9fa4c5aa5bc1ee2574d8ef48f5d64211a8b3364b7af27bbf7c8ce67898cca7a2",
+     "scripts/release_ordering.py": "b35815efae0b21dd5024eafc86d6ba458ca780cbc218f9f1ea4e349068f545db"
+    },
+    "depends_on": [
+     "cross_gzip"
+    ],
+    "missing_outputs": [],
+    "name": "offline_proof",
+    "native_bad": [
+     "builder scripts changed since the measurement: ['scripts/hf_offline_proof.py', 'scripts/release_ordering.py']; rerun `make hf-offline-proof`"
+    ],
+    "outputs_sha256": {
+     "docs/HF_OFFLINE_PROOF.md": "aed7ce1698261468896f4ee6d30d5f79bad46e6862a0b8159e7dc18fe867308d",
+     "results/release/hf_offline_proof.json": "78f4bf72e9d84370fce265b4d8f96d6ffd091f1512d6e6c4158765538799a795"
+    },
+    "stale_builders": [
+     "scripts/hf_offline_proof.py",
+     "scripts/release_ordering.py"
+    ]
+   }
+  ],
+  "schema": "malha-hf-builder-cascade-scan/1"
+ },
+ "limits": [
+  "the receipt records regeneration evidence; it is not proof that a person could not edit files",
+  "the graph covers the two builder-pinned Hugging Face proof artifacts, not the whole D107 close",
+  "the artifact checks are re-read statically here; each measurement command remains the evidence for its own artifact"
+ ],
+ "manual_hash_edits": 0,
+ "max_passes": 3,
+ "node_specs": [
+  {
+   "builders": [
+    "scripts/build_release.py",
+    "scripts/build_hf_artifacts.py",
+    "scripts/hf_cross_gzip.py"
+   ],
+   "depends_on": [],
+   "measure": [
+    "python",
+    "scripts/hf_cross_gzip.py",
+    "measure",
+    "--jobs",
+    "1"
+   ],
+   "name": "cross_gzip",
+   "note": "docs/HF_CROSS_GZIP.md",
+   "receipt": "results/release/hf_cross_gzip.json"
+  },
+  {
+   "builders": [
+    "scripts/build_release.py",
+    "scripts/build_hf_artifacts.py",
+    "scripts/release_ordering.py",
+    "scripts/hf_offline_proof.py"
+   ],
+   "depends_on": [
+    "cross_gzip"
+   ],
+   "measure": [
+    "python",
+    "scripts/hf_offline_proof.py",
+    "measure",
+    "--jobs",
+    "2"
+   ],
+   "name": "offline_proof",
+   "note": "docs/HF_OFFLINE_PROOF.md",
+   "receipt": "results/release/hf_offline_proof.json"
+  }
+ ],
+ "schema": "malha-hf-builder-cascade/1",
+ "uploaded": false
+}

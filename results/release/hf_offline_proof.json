@@ -1282,8 +1282,8 @@
  "builders_sha256": {
   "scripts/build_hf_artifacts.py": "1e08d613f01d8b52493c8185b71a4d18f87d749928bdea34a97776a7b8d0e4e8",
   "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
-  "scripts/hf_offline_proof.py": "9fa4c5aa5bc1ee2574d8ef48f5d64211a8b3364b7af27bbf7c8ce67898cca7a2",
-  "scripts/release_ordering.py": "b35815efae0b21dd5024eafc86d6ba458ca780cbc218f9f1ea4e349068f545db"
+  "scripts/hf_offline_proof.py": "8eac1e6025016d5ea171a33165c7e100a84eacc07f5fa7335acd7c15366b38c6",
+  "scripts/release_ordering.py": "6e94e071286a18cd85ffa481dc1b911382413495dbb0258f6761c1b945aa83ba"
  },
  "decision": "D114, D129",
  "observed_on_this_machine": {

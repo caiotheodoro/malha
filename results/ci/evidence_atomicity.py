@@ -30,7 +30,8 @@ the same at the head and in the receipt. The comparison says nothing about three
     that is not checked out.
 
 The rule this script holds. Evidence run on a commit R is evidence of a head H when R is
-H or an ancestor of H, the hash R's receipt states is the hash of R and of H, and every
+H or an ancestor of H, the hash R's receipt states is the hash of R and of H, the slot
+bytes are not a stored or archived receipt moved across a wave boundary, and every
 commit after R up to H has one parent and changes nothing but the closing writes of the
 wave: the five slot files, the closing record, the outcome, the ledger, failed evidence
 of the wave's walks, and the step-5 record with its rendering. Then the bytes that
@@ -93,6 +94,8 @@ RULES = {
     "run_commit_on_history": "the commit a receipt was run on is the head or an ancestor of it",
     "receipt_hash_is_of_its_commit": "the content hash a receipt states is the hash of the commit "
                                      "it names, and of the head",
+    "slot_receipt_not_moved": "a receipt in the slot is neither byte-identical to stored evidence "
+                              "nor a run made before the latest archived wave",
     "closing_writes_only": "every commit after a run commit, up to the head, has one parent and "
                            "changes only the closing writes of the wave",
     "fresh_run_binds_local": "the fresh-clone record names the local receipt by its bytes and its commit",
@@ -143,7 +146,7 @@ GRAPH = (
 )
 # what every piece that names a run commit owes the head, whatever else it depends on
 TO_THE_HEAD = ("run_commit_known", "run_commit_on_history", "receipt_hash_is_of_its_commit",
-               "closing_writes_only")
+               "slot_receipt_not_moved", "closing_writes_only")
 
 
 def branch_of(wave: str) -> str:
@@ -229,12 +232,23 @@ def read(repo: Path, rev: str, wave: str) -> dict:
         if blobs[p] is None and (p not in optional or (p == outcome_path(wave) and ledger_at_head)):
             no("evidence_present", f"{p} is not in the commit")
 
-    # which commit each receipt was run on
+    # which commit each receipt was run on, and whether the slot bytes are a fresh run of
+    # this wave rather than stored evidence moved across a wave boundary. The archive is
+    # read from the tree of `head`, not from the checkout: reading an old head cannot be
+    # contaminated by a later archive, and reading HEAD cannot be contaminated by the
+    # working tree.
+    cr = _load("closing_record")
+    archived_blobs = ci.archive_blobs(repo, rev=head)
+    provenance: dict[str, dict] = {}
     receipts = {p: _json(blobs[p]) for p in ci.RECEIPTS}
     runs: dict[str, str] = {}
     for p, r in receipts.items():
         if blobs[p] is None:
             continue
+        provenance[p] = cr.moved_receipt_report(blobs[p], repo, blobs=archived_blobs)
+        provenance[p]["open_wave"] = wave
+        for problem in provenance[p]["problems"]:
+            no("slot_receipt_not_moved", f"{p}: {problem}")
         c = (r or {}).get("commit")
         if not isinstance(c, str) or not SHA.fullmatch(c):
             no("run_commit_known", f"{p} names no commit")
@@ -366,6 +380,9 @@ def read(repo: Path, rev: str, wave: str) -> dict:
     return {
         "wave": wave, "head": head, "content_tree_sha256": head_content,
         "run_commits": {p: runs.get(p) for p in ci.RECEIPTS},
+        "slot_receipt_provenance": {
+            p: {k: v for k, v in provenance[p].items() if k != "problems"}
+            for p in provenance},
         "distinct_run_commits": len(distinct),
         "pushed_head_entry": entry,
         "ledger_at_the_head": ledger_at_head,
@@ -486,7 +503,8 @@ def render(rec: dict) -> str:
            "commit the evidence of a closed head is about and what was committed after that commit.",
            "", "## The rule", "",
            "Evidence run on a commit is evidence of a head when that commit is the head or an "
-           "ancestor of it, the hash the receipt states is the hash of both, and every commit in "
+           "ancestor of it, the hash the receipt states is the hash of both, the slot bytes are "
+           "not a stored or archived receipt moved across a wave boundary, and every commit in "
            "between has one parent and changes only the closing writes of the wave: "
            + rec["closing_writes"] + ".", "",
            "| rule | what it holds |", "|---|---|"]
@@ -570,13 +588,29 @@ def gate(repo: Path = ROOT, wave: str | None = None, out=print) -> int:
             "is read from the commit")
         return REFUSED
     f = read(repo, "HEAD", wave)
+    receipt_rows = {
+        p: {"status": q["status"], "codes": q["codes"], "stored_sources": q["stored_sources"],
+            "last_archive": q["last_archive"], "run_before_last_archive": q["run_before_last_archive"]}
+        for p, q in f["slot_receipt_provenance"].items()}
     if f["problems"]:
         out(f"evidence atomicity ({DECISION}): NOT ATOMIC: wave {wave}, HEAD {f['head'][:12]}")
+        payload = {"schema": "malha-evidence-atomicity-gate/1", "wave": wave, "head": f["head"],
+                   "verdict": "not_atomic", "rules_not_held": f["rules_not_held"],
+                   "slot_receipts": receipt_rows,
+                   "action": ("do not close or cite this head from these receipts. Leave red, stale "
+                              "and moved rows visible; run the open wave's receipt steps at its "
+                              "current pushed-head entry, regenerate downstream closing artifacts "
+                              "in order, then rerun make slot-transition-gate and make "
+                              "evidence-atomicity-gate")}
+        out("evidence atomicity: GATE_STATUS " + json.dumps(payload, sort_keys=True))
         for b in f["problems"]:
             out(f"  - {b['rule']}: {b['problem']}")
         out("  the head cites evidence it is not shown to be the tree of; nothing was written")
         return REFUSED
     runs = sorted({c[:12] for c in f["run_commits"].values() if c})
+    payload = {"schema": "malha-evidence-atomicity-gate/1", "wave": wave, "head": f["head"],
+               "verdict": "atomic", "rules_not_held": [], "slot_receipts": receipt_rows}
+    out("evidence atomicity: GATE_STATUS " + json.dumps(payload, sort_keys=True))
     out(f"evidence atomicity ({DECISION}): ok: wave {wave}, HEAD {f['head'][:12]}; receipts run on "
         f"{', '.join(runs)}; {len(f['paths_changed_after_the_earliest_run'])} path(s) changed after the "
         "earliest run, each a closing write")

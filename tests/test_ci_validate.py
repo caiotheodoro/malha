@@ -146,6 +146,39 @@ def test_check_require_all_fails_when_a_receipt_is_absent(monkeypatch, tmp_path,
     assert ci.cmd_check(argparse.Namespace(receipt=None, require_all=True)) == 1
 
 
+def test_a_byte_copy_of_an_archived_green_receipt_is_moved_not_a_pass(monkeypatch, tmp_path, capsys):
+    """The cross-wave substitution the hash alone cannot see: green bytes, current content,
+    but exactly the file already stored as an earlier wave's receipt."""
+    repo = tmp_path / "repo"
+    (repo / ci.CI_DIR / "w1").mkdir(parents=True)
+    subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+    subprocess.run(["git", "config", "user.name", "t"], cwd=repo, check=True)
+    subprocess.run(["git", "config", "user.email", "t" + "@example.invalid"], cwd=repo, check=True)
+    (repo / "src.txt").write_text("source\n")
+    subprocess.run(["git", "add", "-A"], cwd=repo, check=True)
+    subprocess.run(["git", "commit", "-q", "-m", "source"], cwd=repo, check=True)
+    run = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, capture_output=True,
+                         text=True, check=True).stdout.strip()
+    data = json.dumps(receipt(commit=run)).encode()
+    (repo / ci.CI_DIR / "w1" / Path(ci.RECEIPT).name).write_bytes(data)
+    (repo / ci.RECEIPT).write_bytes(data)
+    subprocess.run(["git", "add", "-A"], cwd=repo, check=True)
+    subprocess.run(["git", "commit", "-q", "-m", "archive and slot"], cwd=repo, check=True)
+    monkeypatch.setattr(ci, "ROOT", repo)
+    monkeypatch.setattr(ci, "content_tree_sha256", lambda ref="HEAD": "abc")
+    monkeypatch.setattr(ci, "dirty", list)
+    import argparse
+    assert ci.cmd_check(argparse.Namespace(receipt=ci.RECEIPT, require_all=False)) == 1
+    out = capsys.readouterr().out
+    assert "ci receipt: MOVED" in out and "ci receipt: ok" not in out
+    line = next(ln for ln in out.splitlines() if ln.startswith("ci receipt: RECEIPT_STATUS "))
+    row = json.loads(line.removeprefix("ci receipt: RECEIPT_STATUS "))
+    assert row["status"] == "moved_archived_receipt"
+    assert "byte_identical_to_stored_receipt" in row["codes"]
+    assert row["stored_sources"] == [f"{ci.CI_DIR}/w1/{Path(ci.RECEIPT).name}"]
+    assert "leave the stale/moved row visible" in row["action"]
+
+
 def test_a_green_receipt_for_this_tree_has_no_problem():
     assert ci.receipt_problems(receipt(), "abc") == []
 

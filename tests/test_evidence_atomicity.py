@@ -225,6 +225,28 @@ def test_receipt_hash_is_of_its_commit_refuses_a_stale_receipt(tmp_path):
     assert "receipt_hash_is_of_its_commit" in got and "closing_writes_only" in got
 
 
+def test_slot_receipt_not_moved_refuses_a_byte_copy_substituted_from_an_archive(tmp_path):
+    """A moved-receipt substitution can satisfy every hash comparison: the tracked tree
+    outside results/ci/ is unchanged. Atomicity must still refuse the bytes because a
+    stored wave archive already contains exactly them."""
+    repo, entry, run = source(tmp_path)
+    copied = json.dumps(receipt(repo, run, "full"), indent=1) + "\n"
+    put(repo, "results/ci/w89/validation_receipt.json", copied)
+    commit(repo, "the same bytes stored under an earlier wave")
+    close(repo, entry, run)
+    head_content = ro.content_digest("HEAD", repo)
+    # the blind spot is real: freshness, cleanliness and step status all say yes
+    assert ci.receipt_problems(json.loads((repo / ci.RECEIPT).read_text()), head_content) == []
+    f = ea.read(repo, "HEAD", WAVE)
+    assert "slot_receipt_not_moved" in f["rules_not_held"]
+    assert any("stored receipt moved or left in the slot" in b["problem"]
+               for b in f["problems"] if b["rule"] == "slot_receipt_not_moved")
+    prov = f["slot_receipt_provenance"][ci.RECEIPT]
+    assert prov["status"] == "moved_archived_receipt"
+    assert prov["stored_sources"] == ["results/ci/w89/validation_receipt.json"]
+    assert "byte_identical_to_stored_receipt" in prov["codes"]
+
+
 # ------------------------------------------------------------ what was committed in between
 
 BETWEEN = {
@@ -247,7 +269,12 @@ def test_closing_writes_only_refuses_a_commit_between_the_run_and_the_head(tmp_p
     assert ro.content_digest(mid, repo) == ro.content_digest(run, repo)
     close(repo, entry, run)
     f = ea.read(repo, "HEAD", WAVE)
-    assert f["rules_not_held"] == ["closing_writes_only"], f["problems"]
+    want = ["closing_writes_only"]
+    if what == "an archived receipt":
+        # Changing the latest archive after the run also means the run commit does not
+        # hold that archive as the head does; the provenance rule names the same attack.
+        want.append("slot_receipt_not_moved")
+    assert f["rules_not_held"] == sorted(want), f["problems"]
     assert any(rel in b["problem"] and mid[:12] in b["problem"] for b in f["problems"])
 
 

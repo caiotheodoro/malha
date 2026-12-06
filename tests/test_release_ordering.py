@@ -208,6 +208,21 @@ def test_a_receipt_that_is_red_missing_or_uncommitted_does_not_close(closed):
     assert f"{rel} is absent" in ro.status(repo)["layers"][-1]["problems"]
 
 
+def test_a_slot_receipt_whose_bytes_are_stored_under_a_wave_directory_does_not_close(closed):
+    """Release closure asks the provenance question itself; it does not rely on a later
+    slot gate to notice cross-wave reuse."""
+    repo, _src = closed
+    data = (repo / ro.ci.RECEIPT).read_bytes()
+    archived = repo / "results/ci/w1" / Path(ro.ci.RECEIPT).name
+    archived.parent.mkdir(parents=True)
+    archived.write_bytes(data)
+    commit(repo, "the same bytes appear under a wave archive")
+    s = ro.status(repo)
+    assert s["verdict"] == "open" and holds(s)["ci"] is False
+    assert any("stored receipt moved or left in the slot" in p
+               for p in s["layers"][-1]["problems"]), s["layers"][-1]["problems"]
+
+
 def test_a_publish_record_after_the_receipts_keeps_them_and_any_other_path_does_not(closed):
     repo, _src = closed
     record(repo)

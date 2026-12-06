@@ -1,0 +1,168 @@
+uv run python results/ci/closure_fixedpoint.py run --apply --session w20-w17-endgame --wave w17 
+make[1]: Entering directory '<worktree>'
+make release-index RELEASE_REF=HEAD RELEASE_LABEL=v22-exploratory
+make[2]: Entering directory '<worktree>'
+uv run python scripts/build_release.py build --ref HEAD --label v22-exploratory --out dist/release --index release/v22-exploratory
+release v22-exploratory of 54f448039389: 6 bundles, 7666 files, 90.14 MiB -> 20.20 MiB; wrote dist/release
+  76c7e70bb199f9a5037a813ee38af59916ccca4a0db7977e88283abb04d2a357  bundles/malha-v22-exploratory-results-v22.tar.gz  5274 files  5.36 MiB
+  6a76451ae9ded7e85d0290464ee324f8af1289d51cf336b021b4abed536ae284  bundles/malha-v22-exploratory-results-v2.tar.gz  1231 files  1.39 MiB
+  0426efb329f2e6a4ba63eb0bc35aa571990d8b0e146cfac810923520efea81df  bundles/malha-v22-exploratory-results-v1.tar.gz  513 files  2.66 MiB
+  006c985c1595f812233902e5d48f04253d9824f610d272f67d7cbfee4a46d1e8  bundles/malha-v22-exploratory-paper.tar.gz  73 files  2.23 MiB
+  72181b4c4e11d51eed66b8681dbc0d9e8c2ccc9a3daa3a4933ba5651d9da8618  bundles/malha-v22-exploratory-training.tar.gz  11 files  11.6 KiB
+  167c2294cc1b2b6a39e4aea96626d0d035b0b9a702840a4d86235bee81cdf9f7  bundles/malha-v22-exploratory-source.tar.gz  564 files  8.54 MiB
+  e36fe38659392a7180ac306ba64ac5219e7653b4c7265f0181ea69624e609f39  snapshot/malha-v22-exploratory-slim.tar.gz  3533 files  15.94 MiB
+make[2]: Leaving directory '<worktree>'
+uv run python scripts/build_release.py verify --dir dist/release --index release/v22-exploratory
+release in dist/release verifies
+make hf-artifacts HF_REF=HEAD
+make[2]: Entering directory '<worktree>'
+uv run python scripts/build_hf_artifacts.py build --ref HEAD --out dist/hf/malha-v2.2 --index release/hf-v2.2
+hf folder v2.2 of 54f448039389: 442 files, 67,198,517 bytes -> dist/hf/malha-v2.2
+make[2]: Leaving directory '<worktree>'
+make hf-check hf-plan
+make[2]: Entering directory '<worktree>'
+uv run python scripts/build_hf_artifacts.py verify --dir dist/hf/malha-v2.2 --index release/hf-v2.2
+dist/hf/malha-v2.2: holds
+uv run python scripts/build_hf_artifacts.py upload --dir dist/hf/malha-v2.2 --index release/hf-v2.2 --check-cli
+dry run: nothing uploaded; credentials absent; remote state not_started; 0 blockers; plan in release/hf-v2.2/UPLOAD_PLAN.md
+make[2]: Leaving directory '<worktree>'
+make[1]: Leaving directory '<worktree>'
+make[1]: Entering directory '<worktree>'
+uv run python scripts/paper_preflight.py
+note  [metadata] arXiv abstract field: the paper's own abstract, approximate length from extracted PDF text, against 1920 characters (it does not fit; the exact copy-ready field is checked statically): {"pdf_extracted_characters_about": 6263, "fits": false}
+note  [macros] generated macros defined and not used by the source (they print nothing; the arXiv package omits them): {"defined": 526, "unused": 161, "names": ["provKindThree", "prvThreeChainN", "prvThreeChainOk", "prvThreeContentN", "prvThreeContentOk", "prvThreeLevel", "prvThreeObjects", "vatHfivePisCI", "vatHfivePisDelta", "vhdDateMeanExposure", "vhdDateN", "vhdOrigMixedFound", "vhdOrigMixedN", "vhdOrigN", "vhdOrigSemRecallCount", "vhdSemMeanExposure", "vphDateTolStrictCI", "vphDateTolStrictDelta", "vphHfiveGr
+note  [macros] tables read by the source with no copy under results/ and no generator header (legacy files not covered by a derivation): []
+note  [macros] files under paper/tables and paper/figures the source does not read (not in the arXiv package): ["figures/fig7_v22_regime_boundary", "tables/v22_repl_v21", "tables/v22_signs"]
+note  [navigation] PDF bookmarks: subsections: 2
+note  [navigation] PDF link annotations (uncompressed objects only; pdfTeX would warn of a missing destination, and the log has no warning): 0
+note  [package] paper/malha_v22_draft.pdf is byte-identical to paper/malha.pdf (the wrapper compiles the same source): true
+note  [package] release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper): {"release/v22-exploratory": {"source_commit": "54f44803938980e8734ae5a28cb42e6b82595ef2", "paper_changed_since": []}, "release/hf-v2.2": {"source_commit": "54f44803938980e8734ae5a28cb42e6b82595ef2", "paper_changed_since": []}}
+note  [layout] log: underfull boxes (loose lines; the source is \sloppy): {"hbox": 30, "vbox": 0}
+note  [layout] fonts: Type 3 (bitmap or procedure fonts; here from figure files, embedded): ["GALARA+DejaVuSans", "SYHPJG+DejaVuSans"]
+note  [layout] typography: negative numbers set with a hyphen instead of a minus sign, by page (all inside generated tables; the prose macros use a minus): {"hyphen": 304, "minus": 681, "by_page": {"14": 27, "47": 74, "48": 56, "49": 126, "55": 10, "57": 11}}
+wrote paper/arxiv/PREFLIGHT.json and docs/PAPER_PREFLIGHT.md: 55 pass, 0 fail, 11 observations that gate nothing
+make[1]: Leaving directory '<worktree>'
+make[1]: Entering directory '<worktree>'
+uv run python scripts/hf_cross_gzip.py measure --index release/hf-v2.2 
+wrote results/release/hf_cross_gzip.json and docs/HF_CROSS_GZIP.md: {"n_builds": 5, "n_builds_with_other_archive_bytes": 4, "builds_with_identical_archives": ["release-call"], "n_rows_not_holding": 0, "statement_holds_on_every_build": true}
+hf-cross-gzip: results/release/hf_cross_gzip.json holds
+make[1]: Leaving directory '<worktree>'
+make[1]: Entering directory '<worktree>'
+uv run python scripts/hf_offline_proof.py measure --index release/hf-v2.2 
+results/release/hf_offline_proof.json: package audit 16 checks, second build identical, 32 of 32 attack rows as expected; nothing uploaded
+make[1]: Leaving directory '<worktree>'
+closure fixed point: wave w17, branch `hillclimb/w17-integrated-malha`, HEAD 54f448039389, walk 5, 11 ledger rows, lease held by `w20-w17-endgame`
+  [done] guards
+  [done] ledger
+  [done] report
+  [done] walk
+  [NEXT] index  (closure_runbook.py)
+         - the committed upload plan has 1 blocker(s)
+  [open] preflight  (closure_runbook.py)
+  [open] cross_gzip  (closure_runbook.py)
+  [open] offline_proof  (closure_runbook.py)
+  [open] slot  (closure_runbook.py)
+  [open] pushed  (closure_runbook.py)
+  [open] pushed_head_entry
+  [open] entry_pushed
+  [open] local_receipt  (closure_runbook.py)
+  [open] hosted_receipts  (closure_runbook.py)
+  [open] closing_record  (closure_runbook.py)
+  [open] outcome
+  [open] commit_receipts  (closure_runbook.py)
+  [open] release_close  (closure_runbook.py)
+  [open] tail_pushed
+  next: index
+closure fixed point: wave w17, branch `hillclimb/w17-integrated-malha`, HEAD 68d33d550d79, walk 5, 11 ledger rows, lease held by `w20-w17-endgame`
+  [done] guards
+  [done] ledger
+  [done] report
+  [done] walk
+  [done] index  (closure_runbook.py)
+  [NEXT] preflight  (closure_runbook.py)
+         - paper/arxiv/PREFLIGHT.json quotes 8798b700fc19 for release/hf-v2.2; the committed index describes 54f448039389
+         - paper/arxiv/PREFLIGHT.json quotes 8798b700fc19 for release/v22-exploratory; the committed index describes 54f448039389
+  [open] cross_gzip  (closure_runbook.py)
+  [open] offline_proof  (closure_runbook.py)
+  [open] slot  (closure_runbook.py)
+  [open] pushed  (closure_runbook.py)
+  [open] pushed_head_entry
+  [open] entry_pushed
+  [open] local_receipt  (closure_runbook.py)
+  [open] hosted_receipts  (closure_runbook.py)
+  [open] closing_record  (closure_runbook.py)
+  [open] outcome
+  [open] commit_receipts  (closure_runbook.py)
+  [open] release_close  (closure_runbook.py)
+  [open] tail_pushed
+  next: preflight
+closure fixed point: wave w17, branch `hillclimb/w17-integrated-malha`, HEAD 9be7ce501cf4, walk 5, 11 ledger rows, lease held by `w20-w17-endgame`
+  [done] guards
+  [done] ledger
+  [done] report
+  [done] walk
+  [done] index  (closure_runbook.py)
+  [done] preflight  (closure_runbook.py)
+  [NEXT] cross_gzip  (closure_runbook.py)
+         - results/release/hf_cross_gzip.json was measured from 8798b700fc19, not from the index's commit 54f448039389
+  [open] offline_proof  (closure_runbook.py)
+  [open] slot  (closure_runbook.py)
+  [open] pushed  (closure_runbook.py)
+  [open] pushed_head_entry
+  [open] entry_pushed
+  [open] local_receipt  (closure_runbook.py)
+  [open] hosted_receipts  (closure_runbook.py)
+  [open] closing_record  (closure_runbook.py)
+  [open] outcome
+  [open] commit_receipts  (closure_runbook.py)
+  [open] release_close  (closure_runbook.py)
+  [open] tail_pushed
+  next: cross_gzip
+closure fixed point: wave w17, branch `hillclimb/w17-integrated-malha`, HEAD 847af9f45a03, walk 5, 11 ledger rows, lease held by `w20-w17-endgame`
+  [done] guards
+  [done] ledger
+  [done] report
+  [done] walk
+  [done] index  (closure_runbook.py)
+  [done] preflight  (closure_runbook.py)
+  [done] cross_gzip  (closure_runbook.py)
+  [NEXT] offline_proof  (closure_runbook.py)
+         - the package section of results/release/hf_offline_proof.json was measured from 8798b700fc19, not from the index's commit 54f448039389
+  [open] slot  (closure_runbook.py)
+  [open] pushed  (closure_runbook.py)
+  [open] pushed_head_entry
+  [open] entry_pushed
+  [open] local_receipt  (closure_runbook.py)
+  [open] hosted_receipts  (closure_runbook.py)
+  [open] closing_record  (closure_runbook.py)
+  [open] outcome
+  [open] commit_receipts  (closure_runbook.py)
+  [open] release_close  (closure_runbook.py)
+  [open] tail_pushed
+  next: offline_proof
+closure fixed point: wave w17, branch `hillclimb/w17-integrated-malha`, HEAD 5afbd59db9a6, walk 5, 11 ledger rows, lease held by `w20-w17-endgame`
+  [done] guards
+  [done] ledger
+  [done] report
+  [done] walk
+  [done] index  (closure_runbook.py)
+  [done] preflight  (closure_runbook.py)
+  [done] cross_gzip  (closure_runbook.py)
+  [done] offline_proof  (closure_runbook.py)
+  [done] slot  (closure_runbook.py)
+  [NEXT] pushed  (closure_runbook.py)
+         - origin has `hillclimb/w17-integrated-malha` at f1caac4fde59, whose contents outside results/ci/ are not HEAD's
+  [open] pushed_head_entry
+  [open] entry_pushed
+  [open] local_receipt  (closure_runbook.py)
+  [open] hosted_receipts  (closure_runbook.py)
+  [open] closing_record  (closure_runbook.py)
+  [open] outcome
+  [open] commit_receipts  (closure_runbook.py)
+  [open] release_close  (closure_runbook.py)
+  [open] tail_pushed
+  next: pushed
+closure fixed point: blocked at `pushed`
+origin has `hillclimb/w17-integrated-malha` at f1caac4fde59, whose contents outside results/ci/ are not HEAD's; push it, or pass --push to let the runbook run `git push origin HEAD:refs/heads/hillclimb/w17-integrated-malha`
+closure fixed point: blocked is not refused: nothing failed and no row is written; call again when what is missing is there
+make: *** [Makefile:683: closure-fixedpoint-run] Error 3

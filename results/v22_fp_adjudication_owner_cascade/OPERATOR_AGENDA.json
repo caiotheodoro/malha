@@ -1,0 +1,308 @@
+{
+ "active_stage": "O01",
+ "current_next_step": {
+  "audit_refresh_command": "uv run python scripts/fp_adjudication_execution_automation.py refresh-audit",
+  "commands": [
+   "if test ! -e results/v22/fp_audit/execution/OWNER_DECISION.json; then cp results/v22/fp_audit/execution/OWNER_DECISION.template.json results/v22/fp_audit/execution/OWNER_DECISION.json; fi",
+   "# the owner, not a program, replaces every null in the decision file",
+   "uv run python scripts/fp_adjudication_execution_automation.py owner-preconditions",
+   "uv run python scripts/fp_adjudication_execution_automation.py refresh-audit"
+  ],
+  "decision": "D228",
+  "exit_code": 2,
+  "generated_by": "scripts/fp_adjudication_execution_automation.py",
+  "kind": "execution_automation_operator_next",
+  "preflight": {
+   "reason": "awaiting_owner_decision",
+   "verdict": "no_go"
+  },
+  "says": "the exact next step and its branches; it takes none, judges nothing and prints no verdict, code or item id",
+  "schema": "malha-v22-fp-adjudication-design-1",
+  "shell_setup": [
+   "cd <repository-root>",
+   "A='<first-rater-id>'",
+   "B='<second-rater-id>'",
+   "ADJ='<adjudicator-id>'",
+   "FILLED='<path-to-returned-adjudication-csv>'",
+   "REASON=adjudicator_did_not_return   # or adjudicator_declined, adjudicator_unavailable",
+   "SHEET=\"results/v22/fp_audit/reconciliation/${A}__${B}.adjudication.${ADJ}.sheet.csv\""
+  ],
+  "stage": "O01",
+  "supersedes": "the command list of D172 owner-next only where that list predates the guarded D208 closure/import; the stage reading itself is unchanged",
+  "waits_on": "owner",
+  "what": "the owner has not decided"
+ },
+ "decision": "D233",
+ "evidential_status": "operator agenda; no verdict, code or item id",
+ "exit_code": 2,
+ "generated_by": "scripts/fp_adjudication_owner_cascade.py",
+ "kind": "fp_adjudication_exact_operator_agenda",
+ "ordering_invariant": "artifact appearance -> audit-current and refresh -> stage gate -> dry run -> writing command -> audit-current and refresh",
+ "says": "the agenda names the steps and takes none",
+ "schema": "malha-v22-fp-adjudication-owner-cascade-1",
+ "shell_setup": [
+  "cd <repository-root>",
+  "A='<first-rater-id>'",
+  "B='<second-rater-id>'",
+  "ADJ='<adjudicator-id>'",
+  "FILLED='<path-to-returned-adjudication-csv>'",
+  "REASON=adjudicator_did_not_return   # or adjudicator_declined, adjudicator_unavailable",
+  "SHEET=\"results/v22/fp_audit/reconciliation/${A}__${B}.adjudication.${ADJ}.sheet.csv\""
+ ],
+ "status": "post_hoc",
+ "steps": [
+  {
+   "after_any_artifact_appears": [
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "branch": "main",
+   "commands": [
+    "if test ! -e results/v22/fp_audit/execution/OWNER_DECISION.json; then cp results/v22/fp_audit/execution/OWNER_DECISION.template.json results/v22/fp_audit/execution/OWNER_DECISION.json; fi",
+    "# the owner, not a program, replaces every null in the decision file",
+    "uv run python scripts/fp_adjudication_execution_automation.py owner-preconditions",
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "gate": "exit 0 of owner-preconditions is go; exit 2 still waits on the owner; exit 1 is a wrong record",
+   "id": "A00",
+   "state": "waiting",
+   "title": "owner decision",
+   "trigger_key": "owner_decision_present",
+   "trigger_present_now": false
+  },
+  {
+   "after_any_artifact_appears": [
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "branch": "main",
+   "commands": [
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "gate": "all four companion files are present by hash; do not open answered cells for the cascade",
+   "id": "A01",
+   "state": "waiting",
+   "title": "first rater return complete",
+   "trigger_key": "first_rater_fileset",
+   "trigger_present_now": false
+  },
+  {
+   "after_any_artifact_appears": [
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "branch": "main",
+   "commands": [
+    "uv run python scripts/check_v22_fp_verdicts.py --strict",
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "gate": "strict intake has no errors before the lock",
+   "id": "A02",
+   "state": "waiting",
+   "title": "second rater return complete",
+   "trigger_key": "second_rater_fileset",
+   "trigger_present_now": false
+  },
+  {
+   "after_any_artifact_appears": [
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "branch": "main",
+   "commands": [
+    "uv run python scripts/check_v22_fp_verdicts.py --strict",
+    "uv run python scripts/fp_review.py reconcile lock --a \"$A\" --b \"$B\"",
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "gate": "the lock is never rewritten",
+   "id": "A03",
+   "state": "waiting",
+   "title": "independent-verdict lock",
+   "trigger_key": "reconciliation_lock",
+   "trigger_present_now": false
+  },
+  {
+   "after_any_artifact_appears": [
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "branch": "main",
+   "commands": [
+    "uv run python scripts/fp_review.py reconcile open --a \"$A\" --b \"$B\"",
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "gate": "the independent sheets are not edited",
+   "id": "A04",
+   "state": "waiting",
+   "title": "reconciliation worksheet",
+   "trigger_key": "reconciliation_worksheet",
+   "trigger_present_now": false
+  },
+  {
+   "after_any_artifact_appears": [
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "branch": "main",
+   "commands": [
+    "uv run python scripts/fp_adjudication_design.py adj-issue --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\"",
+    "uv run python scripts/fp_adjudication_design.py adj-audit --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\"",
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "gate": "the draw is a function of the lock and the audit refuses nothing",
+   "id": "A05",
+   "state": "waiting",
+   "title": "adjudication issue set",
+   "trigger_key": "adjudication_issue_set",
+   "trigger_present_now": false
+  },
+  {
+   "after_any_artifact_appears": [
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "branch": "returned file",
+   "commands": [
+    "uv run python scripts/fp_adjudication_execution_automation.py validate-csv --sheet \"$SHEET\" --filled \"$FILLED\"",
+    "uv run python scripts/fp_adjudication_guard.py apply --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --filled \"$FILLED\" --dry-run",
+    "uv run python scripts/fp_adjudication_guard.py apply --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --filled \"$FILLED\"",
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "gate": "validate first; dry-run import; write only if the dry run accepts",
+   "id": "A06",
+   "state": "waiting",
+   "title": "returned adjudication CSV",
+   "trigger_key": "adjudication_returned_csv_supplied",
+   "trigger_present_now": false
+  },
+  {
+   "after_any_artifact_appears": [
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "branch": "no return",
+   "commands": [
+    "uv run python scripts/fp_adjudication_absence.py withdraw --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --reason \"$REASON\" --dry-run",
+    "uv run python scripts/fp_adjudication_absence.py withdraw --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --reason \"$REASON\"",
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "gate": "only an unreturned sheet can be withdrawn",
+   "id": "A07",
+   "state": "waiting",
+   "title": "withdrawal record",
+   "trigger_key": "withdrawal_record",
+   "trigger_present_now": false
+  },
+  {
+   "after_any_artifact_appears": [
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "branch": "wrong non-late import",
+   "commands": [
+    "uv run python scripts/fp_adjudication_rehearsal.py revert --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --reason wrong_file_applied --dry-run",
+    "uv run python scripts/fp_adjudication_rehearsal.py revert --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --reason wrong_file_applied",
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "gate": "before closure only; dry run first",
+   "id": "A08",
+   "state": "waiting",
+   "title": "ordinary reversal record",
+   "trigger_key": "ordinary_revert_record",
+   "trigger_present_now": false
+  },
+  {
+   "after_any_artifact_appears": [
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "branch": "late file already applied by the unguarded older tool",
+   "commands": [
+    "uv run python scripts/fp_adjudication_guard.py take-back --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --dry-run",
+    "uv run python scripts/fp_adjudication_guard.py take-back --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\"",
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "gate": "before closure only; dry run first",
+   "id": "A09",
+   "state": "waiting",
+   "title": "late-file take-back record",
+   "trigger_key": "late_takeback_record",
+   "trigger_present_now": false
+  },
+  {
+   "after_any_artifact_appears": [
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "branch": "main",
+   "commands": [
+    "uv run python scripts/fp_review.py reconcile check --a \"$A\" --b \"$B\"",
+    "uv run python scripts/fp_adjudication_guard.py audit --a \"$A\" --b \"$B\"",
+    "uv run python scripts/fp_adjudication_guard.py close --a \"$A\" --b \"$B\" --dry-run",
+    "uv run python scripts/fp_adjudication_guard.py close --a \"$A\" --b \"$B\"",
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "gate": "the D208 audit refuses nothing before the guarded closure",
+   "id": "A10",
+   "state": "waiting",
+   "title": "reconciliation report and closure",
+   "trigger_key": "closure_record",
+   "trigger_present_now": false
+  },
+  {
+   "after_any_artifact_appears": [
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "branch": "main",
+   "commands": [
+    "uv run python scripts/fp_execution.py trail-seal --a \"$A\" --b \"$B\"",
+    "uv run python scripts/fp_adjudication_design.py adj-seal --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\"",
+    "uv run python scripts/fp_execution.py trail-verify --a \"$A\" --b \"$B\"",
+    "uv run python scripts/fp_adjudication_guard.py verify --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\"",
+    "uv run python scripts/fp_adjudication_guard.py reveal --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\"",
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "gate": "reveal only after both seals and verification",
+   "id": "A11",
+   "state": "waiting",
+   "title": "seals, verification and reveal",
+   "trigger_key": "adjudication_anchor",
+   "trigger_present_now": false
+  },
+  {
+   "after_any_artifact_appears": [
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "branch": "main",
+   "commands": [
+    "uv run python scripts/build_v22_fp_audit.py",
+    "uv run python scripts/fp_execution.py sensitivity --a \"$A\" --b \"$B\"",
+    "uv run python scripts/fp_protocol.py verify",
+    "uv run python scripts/fp_adjudication_human_package.py audit-current",
+    "uv run python scripts/fp_adjudication_owner_cascade.py refresh"
+   ],
+   "gate": "the estimate is post-closure because it reads results by cell",
+   "id": "A12",
+   "state": "waiting",
+   "title": "post-closure estimate",
+   "trigger_key": "hand_audit_estimate_recorded",
+   "trigger_present_now": false
+  }
+ ],
+ "universal_refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+ "waits_on": "owner"
+}

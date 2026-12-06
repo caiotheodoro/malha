@@ -1,0 +1,638 @@
+{
+ "d228_artifacts_current": true,
+ "d228_stale_until_refresh": false,
+ "d228_verify_error_count": 0,
+ "decision": "D233",
+ "evidential_status": "read-only dependency evidence; no verdict, code or item id",
+ "generated_by": "scripts/fp_adjudication_owner_cascade.py",
+ "holds_a_code_or_an_item": false,
+ "kind": "fp_adjudication_dependency_cascade",
+ "ok": true,
+ "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+ "refresh_order": [
+  "1. run the D228 refresh so the earlier state-dependent artifacts are current",
+  "2. render this entry's cascade, controls, agenda and README from the refreshed state",
+  "3. read the controls before taking any review action"
+ ],
+ "scan": {
+  "hand_audit_status": "not_done",
+  "missing_required_now": [
+   "results/v22/fp_audit/execution/OWNER_DECISION.json"
+  ],
+  "n_files": 0,
+  "observed_rater_filesets": 0,
+  "owner_decision_problems": [
+   "results/v22/fp_audit/execution/OWNER_DECISION.json is absent"
+  ],
+  "owner_decision_valid": false,
+  "preflight_verdict": "no_go",
+  "review_state": "not_started",
+  "sha256": {
+   "hand_audit_estimate": "45bad5cf46b9dbed3b18b8bed3a911fce0fef78dca84da1bb3468d8b2c07f3f5"
+  },
+  "triggers": {
+   "adjudication_anchor": false,
+   "adjudication_filled_in_place": false,
+   "adjudication_issue_set": false,
+   "adjudication_returned_csv_supplied": false,
+   "closure_record": false,
+   "first_rater_fileset": false,
+   "hand_audit_estimate_recorded": false,
+   "late_takeback_record": false,
+   "ordinary_revert_record": false,
+   "owner_decision_present": false,
+   "reconciliation_lock": false,
+   "reconciliation_report": false,
+   "reconciliation_worksheet": false,
+   "review_trail_anchor": false,
+   "second_rater_fileset": false,
+   "withdrawal_record": false
+  }
+ },
+ "schema": "malha-v22-fp-adjudication-owner-cascade-1",
+ "status": "post_hoc",
+ "triggers": [
+  {
+   "appearance_requires_refresh": true,
+   "appears_when": "the owner writes the decision file",
+   "artifact": "owner decision file",
+   "downstream_generated": [
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.json",
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.md",
+    "results/v22_fp_adjudication_human_package/README.md",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.md",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.json",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.md",
+    "results/v22_fp_adjudication_execution_automation/README.md",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.json",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.md",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.json",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.md",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.json",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.md",
+    "results/v22_fp_adjudication_owner_cascade/README.md"
+   ],
+   "key": "owner_decision_present",
+   "operator_controls": [
+    "owner-preconditions",
+    "audit-current",
+    "refresh"
+   ],
+   "post_appearance_controls": [
+    "owner-preconditions",
+    "audit-current",
+    "refresh"
+   ],
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the review leaves the waiting-for-owner stage only when the file is valid",
+   "state_now": "absent"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "appears_when": "the first rater's sheet, attestation, session log and origin guesses are all in place",
+   "artifact": "first rater's four-file return",
+   "downstream_generated": [
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.json",
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.md",
+    "results/v22_fp_adjudication_human_package/README.md",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.md",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.json",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.md",
+    "results/v22_fp_adjudication_execution_automation/README.md",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.json",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.md",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.json",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.md",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.json",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.md",
+    "results/v22_fp_adjudication_owner_cascade/README.md"
+   ],
+   "key": "first_rater_fileset",
+   "operator_controls": [
+    "audit-current",
+    "refresh"
+   ],
+   "post_appearance_controls": [
+    "audit-current",
+    "refresh"
+   ],
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the review waits on the other rater or advances toward the lock",
+   "state_now": "absent"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "appears_when": "the second rater's sheet, attestation, session log and origin guesses are all in place",
+   "artifact": "second rater's four-file return",
+   "downstream_generated": [
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.json",
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.md",
+    "results/v22_fp_adjudication_human_package/README.md",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.md",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.json",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.md",
+    "results/v22_fp_adjudication_execution_automation/README.md",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.json",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.md",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.json",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.md",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.json",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.md",
+    "results/v22_fp_adjudication_owner_cascade/README.md"
+   ],
+   "key": "second_rater_fileset",
+   "operator_controls": [
+    "audit-current",
+    "strict-intake",
+    "refresh"
+   ],
+   "post_appearance_controls": [
+    "audit-current",
+    "strict-intake",
+    "refresh"
+   ],
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the lock can be taken when both independent returns are complete",
+   "state_now": "absent"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "appears_when": "the coordinator locks the two independent returns",
+   "artifact": "independent-verdict lock",
+   "downstream_generated": [
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.json",
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.md",
+    "results/v22_fp_adjudication_human_package/README.md",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.md",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.json",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.md",
+    "results/v22_fp_adjudication_execution_automation/README.md",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.json",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.md",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.json",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.md",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.json",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.md",
+    "results/v22_fp_adjudication_owner_cascade/README.md"
+   ],
+   "key": "reconciliation_lock",
+   "operator_controls": [
+    "audit-current",
+    "refresh"
+   ],
+   "post_appearance_controls": [
+    "audit-current",
+    "refresh"
+   ],
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the worksheet can be opened; independent files must not change afterwards",
+   "state_now": "absent"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "appears_when": "the coordinator opens the worksheet",
+   "artifact": "reconciliation worksheet",
+   "downstream_generated": [
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.json",
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.md",
+    "results/v22_fp_adjudication_human_package/README.md",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.md",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.json",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.md",
+    "results/v22_fp_adjudication_execution_automation/README.md",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.json",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.md",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.json",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.md",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.json",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.md",
+    "results/v22_fp_adjudication_owner_cascade/README.md"
+   ],
+   "key": "reconciliation_worksheet",
+   "operator_controls": [
+    "audit-current",
+    "refresh"
+   ],
+   "post_appearance_controls": [
+    "audit-current",
+    "refresh"
+   ],
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "open across-boundary rows decide whether adjudication is issued",
+   "state_now": "absent"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "appears_when": "the coordinator issues the blind adjudication sheet",
+   "artifact": "adjudication sheet, key and trail",
+   "downstream_generated": [
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.json",
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.md",
+    "results/v22_fp_adjudication_human_package/README.md",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.md",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.json",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.md",
+    "results/v22_fp_adjudication_execution_automation/README.md",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.json",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.md",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.json",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.md",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.json",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.md",
+    "results/v22_fp_adjudication_owner_cascade/README.md"
+   ],
+   "key": "adjudication_issue_set",
+   "operator_controls": [
+    "adjudication-audit",
+    "audit-current",
+    "refresh"
+   ],
+   "post_appearance_controls": [
+    "adjudication-audit",
+    "audit-current",
+    "refresh"
+   ],
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the review waits on the adjudicator or on withdrawal",
+   "state_now": "absent"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "appears_when": "the adjudicator hands a file back, before it is imported",
+   "artifact": "returned adjudication CSV supplied to the operator",
+   "downstream_generated": [
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.json",
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.md",
+    "results/v22_fp_adjudication_human_package/README.md",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.md",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.json",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.md",
+    "results/v22_fp_adjudication_execution_automation/README.md",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.json",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.md",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.json",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.md",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.json",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.md",
+    "results/v22_fp_adjudication_owner_cascade/README.md"
+   ],
+   "key": "adjudication_returned_csv_supplied",
+   "operator_controls": [
+    "validate-csv",
+    "refresh"
+   ],
+   "post_appearance_controls": [
+    "validate-csv",
+    "refresh"
+   ],
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the file is validated; validation alone writes nothing",
+   "state_now": "absent"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "appears_when": "the guarded import accepts a returned file",
+   "artifact": "adjudicator's file in place",
+   "downstream_generated": [
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.json",
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.md",
+    "results/v22_fp_adjudication_human_package/README.md",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.md",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.json",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.md",
+    "results/v22_fp_adjudication_execution_automation/README.md",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.json",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.md",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.json",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.md",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.json",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.md",
+    "results/v22_fp_adjudication_owner_cascade/README.md"
+   ],
+   "key": "adjudication_filled_in_place",
+   "operator_controls": [
+    "guarded-audit",
+    "audit-current",
+    "refresh"
+   ],
+   "post_appearance_controls": [
+    "guarded-audit",
+    "audit-current",
+    "refresh"
+   ],
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the worksheet carries the imported answers until closure or a rollback",
+   "state_now": "absent"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "appears_when": "the coordinator withdraws an unreturned sheet",
+   "artifact": "adjudication no-return record",
+   "downstream_generated": [
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.json",
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.md",
+    "results/v22_fp_adjudication_human_package/README.md",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.md",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.json",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.md",
+    "results/v22_fp_adjudication_execution_automation/README.md",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.json",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.md",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.json",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.md",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.json",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.md",
+    "results/v22_fp_adjudication_owner_cascade/README.md"
+   ],
+   "key": "withdrawal_record",
+   "operator_controls": [
+    "guarded-audit",
+    "audit-current",
+    "refresh"
+   ],
+   "post_appearance_controls": [
+    "guarded-audit",
+    "audit-current",
+    "refresh"
+   ],
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the sheet is void and a late guarded import is refused",
+   "state_now": "absent"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "appears_when": "a non-late import is taken back before closure",
+   "artifact": "ordinary adjudication reversal record",
+   "downstream_generated": [
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.json",
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.md",
+    "results/v22_fp_adjudication_human_package/README.md",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.md",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.json",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.md",
+    "results/v22_fp_adjudication_execution_automation/README.md",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.json",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.md",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.json",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.md",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.json",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.md",
+    "results/v22_fp_adjudication_owner_cascade/README.md"
+   ],
+   "key": "ordinary_revert_record",
+   "operator_controls": [
+    "guarded-audit",
+    "audit-current",
+    "refresh"
+   ],
+   "post_appearance_controls": [
+    "guarded-audit",
+    "audit-current",
+    "refresh"
+   ],
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the worksheet returns to its issued bytes and the sheet is void",
+   "state_now": "absent"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "appears_when": "a file applied after withdrawal through the unguarded older importer is taken back",
+   "artifact": "late-file take-back record",
+   "downstream_generated": [
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.json",
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.md",
+    "results/v22_fp_adjudication_human_package/README.md",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.md",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.json",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.md",
+    "results/v22_fp_adjudication_execution_automation/README.md",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.json",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.md",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.json",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.md",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.json",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.md",
+    "results/v22_fp_adjudication_owner_cascade/README.md"
+   ],
+   "key": "late_takeback_record",
+   "operator_controls": [
+    "guarded-audit",
+    "audit-current",
+    "refresh"
+   ],
+   "post_appearance_controls": [
+    "guarded-audit",
+    "audit-current",
+    "refresh"
+   ],
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the withdrawal state is restored before closure",
+   "state_now": "absent"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "appears_when": "the raters settle what remains and the worksheet checks",
+   "artifact": "reconciliation check report",
+   "downstream_generated": [
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.json",
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.md",
+    "results/v22_fp_adjudication_human_package/README.md",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.md",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.json",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.md",
+    "results/v22_fp_adjudication_execution_automation/README.md",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.json",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.md",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.json",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.md",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.json",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.md",
+    "results/v22_fp_adjudication_owner_cascade/README.md"
+   ],
+   "key": "reconciliation_report",
+   "operator_controls": [
+    "guarded-audit",
+    "audit-current",
+    "refresh"
+   ],
+   "post_appearance_controls": [
+    "guarded-audit",
+    "audit-current",
+    "refresh"
+   ],
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the guarded closure audit is next",
+   "state_now": "absent"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "appears_when": "the guarded closure is written",
+   "artifact": "review closure",
+   "downstream_generated": [
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.json",
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.md",
+    "results/v22_fp_adjudication_human_package/README.md",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.md",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.json",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.md",
+    "results/v22_fp_adjudication_execution_automation/README.md",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.json",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.md",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.json",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.md",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.json",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.md",
+    "results/v22_fp_adjudication_owner_cascade/README.md"
+   ],
+   "key": "closure_record",
+   "operator_controls": [
+    "seal",
+    "verify",
+    "refresh"
+   ],
+   "post_appearance_controls": [
+    "seal",
+    "verify",
+    "refresh"
+   ],
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "rollback is no longer available; seals precede reveal",
+   "state_now": "absent"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "appears_when": "the review trail is sealed against the closure",
+   "artifact": "review trail anchor",
+   "downstream_generated": [
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.json",
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.md",
+    "results/v22_fp_adjudication_human_package/README.md",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.md",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.json",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.md",
+    "results/v22_fp_adjudication_execution_automation/README.md",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.json",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.md",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.json",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.md",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.json",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.md",
+    "results/v22_fp_adjudication_owner_cascade/README.md"
+   ],
+   "key": "review_trail_anchor",
+   "operator_controls": [
+    "trail-verify",
+    "refresh"
+   ],
+   "post_appearance_controls": [
+    "trail-verify",
+    "refresh"
+   ],
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the review trail must verify against immutable bytes",
+   "state_now": "absent"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "appears_when": "the adjudication trail is sealed against the same closure",
+   "artifact": "adjudication trail anchor",
+   "downstream_generated": [
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.json",
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.md",
+    "results/v22_fp_adjudication_human_package/README.md",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.md",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.json",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.md",
+    "results/v22_fp_adjudication_execution_automation/README.md",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.json",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.md",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.json",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.md",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.json",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.md",
+    "results/v22_fp_adjudication_owner_cascade/README.md"
+   ],
+   "key": "adjudication_anchor",
+   "operator_controls": [
+    "guarded-verify",
+    "reveal-after-verification",
+    "refresh"
+   ],
+   "post_appearance_controls": [
+    "guarded-verify",
+    "reveal-after-verification",
+    "refresh"
+   ],
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the post-closure reveal can run only after verification",
+   "state_now": "absent"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "appears_when": "the post-closure estimate is rebuilt and its status is no longer not_done",
+   "artifact": "post-closure hand-audit estimate",
+   "downstream_generated": [
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.json",
+    "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.md",
+    "results/v22_fp_adjudication_human_package/README.md",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.md",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.json",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.md",
+    "results/v22_fp_adjudication_execution_automation/README.md",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.json",
+    "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.md",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.json",
+    "results/v22_fp_adjudication_owner_cascade/CROSS_ARTIFACT_CONTROLS.md",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.json",
+    "results/v22_fp_adjudication_owner_cascade/OPERATOR_AGENDA.md",
+    "results/v22_fp_adjudication_owner_cascade/README.md"
+   ],
+   "key": "hand_audit_estimate_recorded",
+   "operator_controls": [
+    "protocol-verify",
+    "audit-current",
+    "refresh"
+   ],
+   "post_appearance_controls": [
+    "protocol-verify",
+    "audit-current",
+    "refresh"
+   ],
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the review can move from estimate outstanding to complete",
+   "state_now": "absent"
+  }
+ ]
+}

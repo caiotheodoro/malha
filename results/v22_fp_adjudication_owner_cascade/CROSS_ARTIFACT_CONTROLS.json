@@ -1,0 +1,87 @@
+{
+ "decision": "D233",
+ "evidential_status": "machine consistency controls; no verdict, code or item id",
+ "generated_by": "scripts/fp_adjudication_owner_cascade.py",
+ "holds_a_code_or_an_item": false,
+ "kind": "fp_adjudication_cross_artifact_controls",
+ "ok": true,
+ "rows": [
+  {
+   "error_count": 0,
+   "id": "X01",
+   "ok": true,
+   "what": "the D228 execution-automation artifacts are current before this cascade is read"
+  },
+  {
+   "id": "X02",
+   "ok": true,
+   "what": "owner-decision presence and validity agree across the missing-data audit and precondition record"
+  },
+  {
+   "id": "X03",
+   "ok": true,
+   "what": "the agenda's active stage is the corrected operator-next stage and carries the same exit discipline"
+  },
+  {
+   "id": "X04",
+   "ok": true,
+   "what": "every dependency trigger names every state-dependent generated artifact and the one refresh command"
+  },
+  {
+   "id": "X05",
+   "ok": true,
+   "what": "the trigger keys of the graph are exactly the keys the scanner can observe"
+  },
+  {
+   "id": "X06",
+   "ok": true,
+   "what": "the refresh contract is the D228 write list followed by exactly this entry's dynamic files, with no review-file write"
+  },
+  {
+   "id": "X07",
+   "ok": true,
+   "what": "every rollback route in the D228 artifact is a dry-run/write pair and uses guarded tools"
+  },
+  {
+   "id": "X08",
+   "ok": true,
+   "what": "the drill record is the sixteen-row synthetic cascade record and every row holds"
+  },
+  {
+   "id": "X09",
+   "ok": true,
+   "what": "the drill record is of the same protocol and issued-pin hashes as the committed review artifacts"
+  },
+  {
+   "id": "X10",
+   "ok": true,
+   "what": "the agenda carries the rollback branches and every writing rollback command follows its dry run"
+  },
+  {
+   "id": "X11",
+   "ok": true,
+   "what": "no agenda or cascade command names the unguarded closure/import as an operator instruction"
+  },
+  {
+   "id": "X12",
+   "ok": true,
+   "what": "the scan does not invent per-person paths while the owner decision is absent or invalid"
+  },
+  {
+   "evaluated": false,
+   "id": "X13",
+   "ok": true,
+   "reason": "owner decision absent or invalid",
+   "what": "when a valid two-rater decision exists, rollback/withdrawal/file-in-place scan triggers agree with the adjudication trail states"
+  },
+  {
+   "error_count": 0,
+   "evaluated": false,
+   "id": "X14",
+   "ok": true,
+   "what": "when the independent-verdict lock exists, the locked rater and origin-guess files still have the locked bytes"
+  }
+ ],
+ "schema": "malha-v22-fp-adjudication-owner-cascade-1",
+ "status": "post_hoc"
+}

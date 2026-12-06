@@ -62,6 +62,12 @@
 >   false-positive break-even ratio is accounting rather than a causal price, and the
 >   interval, permutation and sign-test columns answer different questions. Read that
 >   summary before turning any component into a one-sentence explanation.
+>   The share and utility-boundary questions left open by that build are separated in
+>   `results/v22_h5_semantic_utility/SUMMARY.md` (post hoc, lane
+>   `h5-semantic-statistical-deepening`, check with `uv run python
+>   scripts/posthoc_h5_semantic_utility.py --check`): reference-component share is not
+>   observed utility, neither ratio is a causal margin share, and the robustness ledger
+>   is mixed rather than a blanket semantic result.
 >   The H1 mean and the H5 reading also depend on a price that is not statutory
 >   (post hoc, D097, `results/v22/posthoc_tax_base/SUMMARY.md`): the substantive
 >   term of the loss takes the document value as the principal where `CONTRACTS.md`

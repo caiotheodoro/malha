@@ -20134,3 +20134,29 @@ the corresponding paragraphs in `docs/REPRODUCTION.md` and
 but does not create or destroy any execution evidence, close container
 reproduction debt, alter frozen files or scientific results, or perform an
 owner action.
+## D271 — wave-20 frozen-base bookkeeping: the base record advances to the wave-19 integrated head so descendant lanes are gated against it; no frozen bytes move (2026-12-06)
+
+Post-freeze provenance bookkeeping. No frozen file is edited: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. No validation tier was run, no
+hosted evidence is rewritten, no owner decision is made and no scientific
+result changes.
+
+- **Defect found under the wave-20 lane.** The lane descends from wave-19
+  integrated head `12434422b230c4c2fd244ee0775c91ddc9e9e42e`. With that
+  integrated ref present in the clone and the lane branch not itself named as
+  the wave-19 integration branch, the frozen gate correctly reported the
+  committed base record as stale: the record still ended at wave 18 while HEAD
+  contained the wave-19 integrated head. This was provenance bookkeeping, not
+  a frozen-file difference and not evidence about the lane's readiness packet.
+- **Append-only repair.** `results/provenance/frozen_bases.json` is advanced
+  by its existing program to append the wave-19 integrated head, exactly as
+  D259 did for wave 18. The append neither closes nor validates wave 19 and
+  does not alter the stored red or green evidence of any prior wave. Every
+  frozen path and sealed input remains byte-identical to every listed base.
+
+Reversal clause: revert this entry and the final entry of
+`results/provenance/frozen_bases.json`. Reversal restores the stale-base
+refusal on clones holding the wave-19 integrated ref under a descendant lane;
+it does not change a frozen file, validate or invalidate either wave, remove
+red evidence or make any hosted run green.

@@ -54,6 +54,7 @@ import hashlib
 import importlib.util
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -96,7 +97,9 @@ SCAN_EXCLUDE_PREFIXES = ("results/ci/", "results/revenue_field_execution/")
 SCAN_EXCLUDE_FILES = {"docs/REVENUE_FIELD_EXECUTION_DEEPENING.md"}
 
 CASCADE_OUT = "results/revenue_field_cascade/cascade.json"
-CASCADE_SCHEMA = "malha-revenue-field-cascade-1"
+CASCADE_SCHEMA = "malha-revenue-field-cascade-2"
+CASCADE_HARDENING_DECISION = "D233"
+PIN_HEX_LENGTH = {"git_blob": 40, "sha256": 64}
 # The generated documents are not markdown inputs to the cascade report: this
 # registry is the boundary of what a merge can make stale. The statute excerpt
 # is deliberately absent from lineage outputs: `build` reads it, while
@@ -106,6 +109,9 @@ CASCADE_STAGES = {
         "report": "results/revenue_field_lineage/lineage.json",
         "pin_field": "inputs_git_blob",
         "pin_kind": "git_blob",
+        "expected_schema": "malha-revenue-field-lineage-2",
+        "expected_decision": "D161",
+        "expected_lane": "revenue-field-owner-decision-deepening",
         "builder_target": "revenue-field-lineage",
         "check_target": "revenue-field-lineage-check",
         "outputs": [
@@ -119,6 +125,9 @@ CASCADE_STAGES = {
         "report": "results/revenue_field_rehearsal/rehearsal.json",
         "pin_field": "inputs_git_blob",
         "pin_kind": "git_blob",
+        "expected_schema": "malha-revenue-field-migration-rehearsal-1",
+        "expected_decision": "D173",
+        "expected_lane": "revenue-field-migration-rehearsal",
         "builder_target": "revenue-field-rehearsal",
         "check_target": "revenue-field-rehearsal-check",
         "outputs": [
@@ -130,6 +139,9 @@ CASCADE_STAGES = {
         "report": "results/revenue_field_deepening/deepening.json",
         "pin_field": "inputs_sha256",
         "pin_kind": "sha256",
+        "expected_schema": "malha-revenue-field-decision-deepening-1",
+        "expected_decision": "D197",
+        "expected_lane": "revenue-field-migration-decision-deepening",
         "builder_target": "revenue-field-deepening",
         "check_target": "revenue-field-deepening-check",
         "outputs": [
@@ -142,6 +154,9 @@ CASCADE_STAGES = {
         "report": "results/revenue_field_execution/execution.json",
         "pin_field": "inputs_sha256",
         "pin_kind": "sha256",
+        "expected_schema": "malha-revenue-field-execution-deepening-1",
+        "expected_decision": "D220",
+        "expected_lane": "revenue-field-owner-decision-package-deepening",
         "builder_target": "revenue-field-execution",
         "check_target": "revenue-field-execution-check",
         "outputs": [
@@ -347,6 +362,44 @@ def _topological_order(nodes: list[str], edges: list[dict]) -> tuple[list[str], 
     return out, cyclic
 
 
+def _conflict_marker_lines(data: bytes) -> list[int]:
+    """Line numbers of git merge-conflict structure, without copying content.
+
+    A bare line of seven equals is also a Markdown underline, so it is treated
+    as conflict structure only when an opening or closing conflict marker is
+    present in the same file."""
+    lines = data.splitlines()
+    outer = [i for i, ln in enumerate(lines, 1)
+             if ln.startswith((b"<<<<<<<", b">>>>>>>", b"|||||||"))]
+    if not outer:
+        return []
+    middle = [i for i, ln in enumerate(lines, 1) if ln == b"======="]
+    return sorted(set(outer + middle))
+
+
+def _pin_path_problem(rel: str) -> str | None:
+    if not rel or rel.startswith(("/", "\\")) or "\\" in rel:
+        return "not_a_relative_repository_path"
+    parts = rel.split("/")
+    if any(x in ("", ".", "..") for x in parts):
+        return "escapes_or_is_not_normalized"
+    return None
+
+
+def _pin_digest_problem(digest: str, kind: str) -> str | None:
+    want = PIN_HEX_LENGTH[kind]
+    if len(digest) != want:
+        return "wrong_length"
+    if not re.fullmatch(r"[0-9a-f]+", digest):
+        return "not_lowercase_hex"
+    return None
+
+
+def _snapshot_file_bytes(root: Path) -> dict[str, bytes]:
+    return {str(p.relative_to(root)): p.read_bytes()
+            for p in sorted(root.rglob("*")) if p.is_file()}
+
+
 def evaluate_cascade(root: Path = REPO, stages: dict | None = None,
                      extra_stale: dict[str, list[str]] | None = None) -> dict:
     """Evaluate the declared pins of the cascade artifacts against the bytes
@@ -373,6 +426,15 @@ def evaluate_cascade(root: Path = REPO, stages: dict | None = None,
             "report_present": False,
             "report_valid": False,
             "invalid_reason": None,
+            "schema_valid": False,
+            "schema_findings": [],
+            "pin_shape_findings": [],
+            "input_file_type_findings": [],
+            "output_file_type_findings": [],
+            "report_merge_conflict_marker_lines": [],
+            "merge_conflict_marker_inputs": [],
+            "merge_conflict_marker_outputs": [],
+            "dependency_inference_compromised": False,
             "declared_input_count": 0,
             "missing_inputs": [],
             "unreadable_inputs": [],
@@ -382,33 +444,70 @@ def evaluate_cascade(root: Path = REPO, stages: dict | None = None,
         }
         pins: dict[str, str] = {}
         rp = root / report_rel
-        if rp.is_file():
+        if rp.exists() or rp.is_symlink():
             rec["report_present"] = True
-            try:
-                rep = json.loads(rp.read_text())
-                raw = rep.get(spec["pin_field"])
-                if not isinstance(raw, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in raw.items()):
-                    rec["invalid_reason"] = f"{spec['pin_field']} is not a string-to-string object"
-                else:
-                    pins = dict(raw)
-                    rec["report_valid"] = True
-            except (OSError, json.JSONDecodeError) as exc:
-                rec["invalid_reason"] = type(exc).__name__
+            if rp.is_symlink() or not rp.is_file():
+                rec["invalid_reason"] = "report_is_not_a_regular_file"
+            else:
+                try:
+                    report_bytes = rp.read_bytes()
+                    rec["report_merge_conflict_marker_lines"] = _conflict_marker_lines(report_bytes)
+                    rep = json.loads(report_bytes)
+                    if not isinstance(rep, dict):
+                        raise json.JSONDecodeError("top level is not an object", "", 0)
+                    for field, want in (("_schema", spec.get("expected_schema")),
+                                        ("decision", spec.get("expected_decision")),
+                                        ("lane", spec.get("expected_lane"))):
+                        if want is not None and rep.get(field) != want:
+                            rec["schema_findings"].append(f"{field}_is_not_the_registered_value")
+                    rec["schema_valid"] = not rec["schema_findings"]
+                    raw = rep.get(spec["pin_field"])
+                    if not isinstance(raw, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in raw.items()):
+                        rec["invalid_reason"] = f"{spec['pin_field']} is not a string-to-string object"
+                    else:
+                        pins = dict(raw)
+                        rec["report_valid"] = True
+                except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+                    rec["invalid_reason"] = type(exc).__name__
+        for rel in outputs:
+            out = root / rel
+            if out.is_symlink() or (out.exists() and not out.is_file()):
+                rec["output_file_type_findings"].append({"file": rel, "kind": "not_a_regular_file"})
+            elif out.is_file():
+                try:
+                    markers = _conflict_marker_lines(out.read_bytes())
+                except OSError:
+                    markers = []
+                if markers:
+                    rec["merge_conflict_marker_outputs"].append({"file": rel, "lines": markers})
         missing, unreadable, changed = [], [], []
         for rel, recorded in sorted(pins.items()):
             pin_material.add(recorded)
+            path_problem = _pin_path_problem(rel)
+            digest_problem = _pin_digest_problem(recorded, spec["pin_kind"])
+            if path_problem:
+                rec["pin_shape_findings"].append({"input": rel, "problem": path_problem})
+                continue
+            if digest_problem:
+                rec["pin_shape_findings"].append({"input": rel, "problem": f"pin_{digest_problem}"})
+                continue
             f = root / rel
             if not f.exists():
                 missing.append(rel)
                 continue
-            if not f.is_file():
+            if f.is_symlink() or not f.is_file():
+                rec["input_file_type_findings"].append({"input": rel, "kind": "not_a_regular_file"})
                 unreadable.append(rel)
                 continue
             try:
-                actual = _pin_digest(f.read_bytes(), spec["pin_kind"])
+                data = f.read_bytes()
+                actual = _pin_digest(data, spec["pin_kind"])
             except OSError:
                 unreadable.append(rel)
                 continue
+            markers = _conflict_marker_lines(data)
+            if markers:
+                rec["merge_conflict_marker_inputs"].append({"input": rel, "lines": markers})
             pin_material.add(actual)
             if actual != recorded:
                 changed.append(rel)
@@ -417,6 +516,8 @@ def evaluate_cascade(root: Path = REPO, stages: dict | None = None,
         rec["unreadable_inputs"] = unreadable
         rec["changed_inputs"] = changed
         rec["direct_self_references"] = sorted(set(pins) & set(outputs))
+        rec["dependency_inference_compromised"] = bool(
+            rec["invalid_reason"] or rec["schema_findings"] or rec["pin_shape_findings"])
         info[key] = rec
         pins_by[key] = set(pins)
 
@@ -443,6 +544,15 @@ def evaluate_cascade(root: Path = REPO, stages: dict | None = None,
             reasons.append("report_missing")
         elif not rec["report_valid"]:
             reasons.append("report_invalid")
+        if rec["schema_findings"]:
+            reasons.append("artifact_schema_or_provenance_mismatch")
+        if rec["pin_shape_findings"]:
+            reasons.append("pin_shape_invalid")
+        if rec["input_file_type_findings"] or rec["output_file_type_findings"]:
+            reasons.append("not_a_regular_file")
+        if (rec["report_merge_conflict_marker_lines"] or rec["merge_conflict_marker_inputs"]
+                or rec["merge_conflict_marker_outputs"]):
+            reasons.append("merge_conflict_structure_present")
         if rec["missing_inputs"]:
             reasons.append("declared_input_missing")
         if rec["unreadable_inputs"]:
@@ -466,6 +576,20 @@ def evaluate_cascade(root: Path = REPO, stages: dict | None = None,
             if up not in inherited[down]:
                 inherited[down].append(up)
             required[down] = True
+    conservative_fallback = []
+    for i, up in enumerate(walk):
+        if not (required.get(up) and info[up]["dependency_inference_compromised"]):
+            continue
+        # A conflicted, substituted or malformed report cannot prove what it
+        # pins. In that failure mode the registry order is used only as a
+        # conservative suffix: never earlier than the compromised artifact,
+        # never silent, and never presented as pin inference.
+        for down in walk[i + 1:]:
+            if up not in inherited[down]:
+                inherited[down].append(up)
+            required[down] = True
+            conservative_fallback.append({"upstream": up, "downstream": down,
+                                          "reason": "dependency_inference_compromised"})
     self_referential = any(info[key]["direct_self_references"] for key in keys)
     rebuild_order_valid = not cyclic and not self_referential
     rebuild_order = [k for k in walk if required.get(k)] if rebuild_order_valid else []
@@ -486,7 +610,11 @@ def evaluate_cascade(root: Path = REPO, stages: dict | None = None,
         rec["direct_rebuild_reasons"] = direct_reasons[key]
         rec["rebuild_required_inherited_from"] = inherited[key]
         rec["rebuild_required"] = required[key]
-        if rec["changed_inputs"] or rec["missing_inputs"] or rec["unreadable_inputs"]:
+        if (rec["changed_inputs"] or rec["missing_inputs"] or rec["unreadable_inputs"]
+                or rec["schema_findings"] or rec["pin_shape_findings"]
+                or rec["input_file_type_findings"] or rec["output_file_type_findings"]
+                or rec["report_merge_conflict_marker_lines"] or rec["merge_conflict_marker_inputs"]
+                or rec["merge_conflict_marker_outputs"]):
             rec["input_state"] = "stale"
         elif not rec["report_present"]:
             rec["input_state"] = "missing_report"
@@ -505,6 +633,7 @@ def evaluate_cascade(root: Path = REPO, stages: dict | None = None,
         "rebuild_order_valid": rebuild_order_valid,
         "rebuild_order": rebuild_order,
         "control_findings": findings,
+        "conservative_inference_fallback": conservative_fallback,
         "pin_material": pin_material,
         "declared_inputs": {k: sorted(pins_by.get(k, set())) for k in keys},
     }
@@ -527,6 +656,9 @@ def _synthetic_cascade(root: Path) -> dict:
             "report": report,
             "pin_field": "inputs_sha256",
             "pin_kind": "sha256",
+            "expected_schema": f"synthetic-{key}",
+            "expected_decision": "synthetic",
+            "expected_lane": "synthetic",
             "builder_target": f"build-{key}",
             "check_target": f"check-{key}",
             "outputs": [report],
@@ -546,8 +678,147 @@ def _synthetic_cascade(root: Path) -> dict:
         pins = {}
         for rel in inputs[key]:
             pins[rel] = _pin_digest((root / rel).read_bytes(), "sha256")
-        _write_json_at(root, spec["report"], {"inputs_sha256": pins})
+        _write_json_at(root, spec["report"], {
+            "_schema": spec["expected_schema"], "decision": spec["expected_decision"],
+            "lane": spec["expected_lane"], "inputs_sha256": pins})
     return specs
+
+
+def _patch_created_files(patch: Path) -> list[str]:
+    created = []
+    lines = patch.read_text(encoding="utf-8").splitlines()
+    for i, line in enumerate(lines):
+        if line.startswith("--- /dev/null") and i + 1 < len(lines) and lines[i + 1].startswith("+++ b/"):
+            created.append(lines[i + 1][len("+++ b/"):])
+    return sorted(set(created))
+
+
+def _cascade_workspace_paths() -> list[str]:
+    """Every file byte the cascade evaluator can ask for, plus the files the
+    owner-option patches touch. Copying this small closure is what lets the
+    integration consequences be measured rather than typed."""
+    rels = set()
+    for spec in CASCADE_STAGES.values():
+        rels.update(spec["outputs"])
+        rp = REPO / spec["report"]
+        if rp.is_file():
+            try:
+                rep = json.loads(rp.read_text())
+                raw = rep.get(spec["pin_field"], {})
+                if isinstance(raw, dict):
+                    rels.update(k for k in raw if isinstance(k, str) and not _pin_path_problem(k))
+            except (OSError, json.JSONDecodeError):
+                pass
+    pkg = json.loads((REPO / PACKAGE).read_text())
+    for spec in pkg["options"].values():
+        for name in list(spec["source_patches"]) + ([spec["contract_patch"]] if spec.get("contract_patch") else []):
+            text = (REPO / DRAFT / name).read_text(encoding="utf-8")
+            for line in text.splitlines():
+                if line.startswith("--- a/"):
+                    rels.add(line[len("--- a/"):])
+                elif line.startswith("+++ b/") and not line.startswith("+++ b/dev/null"):
+                    rels.add(line[len("+++ b/"):])
+    rels.add(f"{DRAFT}/test_revenue_entry_points.py")
+    return sorted(rels)
+
+
+def _copy_cascade_workspace(scratch: Path) -> dict:
+    copied, missing, not_regular = [], [], []
+    for rel in _cascade_workspace_paths():
+        src, dst = REPO / rel, scratch / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        if src.is_symlink() or (src.exists() and not src.is_file()):
+            not_regular.append(rel)
+        elif src.is_file():
+            shutil.copyfile(src, dst)
+            copied.append(rel)
+        else:
+            missing.append(rel)
+    return {"files_copied": len(copied), "missing_at_head": missing, "not_regular_at_head": not_regular}
+
+
+def owner_choice_cascade_consequences(options: dict) -> dict:
+    """Measure, in scratch byte workspaces, what each owner choice does to the
+    cascade. This is an integration consequence rehearsal, not an adoption:
+    the patches are applied only to copies, reversed, and the workspace is
+    deleted. No artifact builder is run and no owner file is written."""
+    execution = json.loads((REPO / "results/revenue_field_execution/execution.json").read_text())
+    transcripts = execution["execution_transcripts"]
+    h5_interaction = execution["h5_sensitivity"]["wording_interaction"]
+    per_option = {}
+    for opt in ("K", "B", "W", "C"):
+        spec = options[opt]
+        patches = list(spec["source_patches"]) + ([spec["contract_patch"]] if spec.get("contract_patch") else [])
+        with tempfile.TemporaryDirectory(prefix="rf_owner_choice_") as td:
+            scratch = Path(td)
+            workspace = _copy_cascade_workspace(scratch)
+            before = _snapshot_file_bytes(scratch)
+            forward = []
+            forward_ok = True
+            for name in patches:
+                r = _apply(scratch, REPO / DRAFT / name)
+                forward_ok = forward_ok and r.returncode == 0
+                forward.append({"patch": name, "applied": r.returncode == 0})
+            gate_copy = scratch / "tests/test_revenue_entry_points.py"
+            gate_test_copied = opt != "K"
+            if gate_test_copied:
+                gate_copy.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(REPO / DRAFT / "test_revenue_entry_points.py", gate_copy)
+            created_by_patches = sorted({x for name in patches
+                                         for x in _patch_created_files(REPO / DRAFT / name)})
+            new_python = sorted({x for x in created_by_patches if x.endswith(".py")}
+                                | ({"tests/test_revenue_entry_points.py"} if gate_test_copied else set()))
+            extra = {"deepening": ["adoption_adds_tracked_python_files_to_the_census"]} if new_python else {}
+            ev = evaluate_cascade(scratch, extra_stale=extra)
+            reverse_ok = True
+            for name in reversed(patches):
+                r = _apply(scratch, REPO / DRAFT / name, reverse=True)
+                reverse_ok = reverse_ok and r.returncode == 0
+            if gate_test_copied and gate_copy.exists():
+                gate_copy.unlink()
+            after = _snapshot_file_bytes(scratch)
+            direct = {k: r["direct_rebuild_reasons"] for k, r in ev["stage_details"].items()
+                      if r["direct_rebuild_required"]}
+            per_option[opt] = {
+                "option": opt,
+                "name": spec["name"],
+                "owner_decision_entry_and_file_required": opt != "K",
+                "frozen_edit_authorization_required": bool(spec["edits_frozen_files"]),
+                "frozen_gate_authorization_required": opt != "K",
+                "patches_in_order": patches,
+                "created_by_patches": created_by_patches,
+                "draft_gate_test_copied": gate_test_copied,
+                "new_python_files_that_move_the_deepening_census": new_python,
+                "committed_rows_repriced": spec["committed_rows_repriced"],
+                "entry_points_agree_by_default": spec["entry_points_agree_by_default"],
+                "malha_eval_default_output_identical_to_frozen": spec["malha_eval_default_output_identical_to_frozen"],
+                "runner_default_rows_identical_to_frozen": spec["runner_default_rows_identical_to_frozen"],
+                "a_flag_reproduces_the_committed_rows": spec["a_flag_reproduces_the_committed_rows"],
+                "draft_gate_tests_failing": spec["draft_gate_tests_failing"],
+                "h5_wording_interaction": h5_interaction,
+                "forward_patch_application_in_scratch": {"steps": forward, "every_forward_applied": forward_ok},
+                "cascade_directly_stale_stages": direct,
+                "cascade_rebuild_order": ev["rebuild_order"],
+                "cascade_rebuild_order_valid": ev["rebuild_order_valid"],
+                "execution_package_artifact_rebuild_order": (
+                    [] if opt == "K" else transcripts["artifact_rebuild_order"]),
+                "reverse_patch_application_in_reverse_order": reverse_ok,
+                "copied_gate_test_removed_during_rollback": gate_test_copied,
+                "workspace_bytes_after_rollback_equal_before": after == before,
+                "workspace": workspace,
+                "no_adoption_package_must_be_replaced": opt != "K",
+                "adopted_here": False,
+                "owner_decision_written_here": False,
+            }
+    return {
+        "method": ("the cascade input/output closure is copied to scratch; each option's patches are applied "
+                   "there in package order, the evaluator is rerun on those bytes, the patches are reversed, "
+                   "the copied gate test is removed, and the workspace is compared byte for byte"),
+        "options_compared": ["K", "B", "W", "C"],
+        "per_option": per_option,
+        "no_option_recommended": True,
+        "no_patch_applied_to_this_tree": True,
+    }
 
 
 def rehearse_cascade_ordering() -> dict:
@@ -586,6 +857,83 @@ def rehearse_cascade_ordering() -> dict:
             cases.append({"case": name, "mutated_input": mutate,
                           "expected_rebuild_order": expected, "rebuild_order": got,
                           "passed": passed})
+
+        root = base / "simultaneous_merge_inputs"
+        specs = _synthetic_cascade(root)
+        for rel in ("inputs/rehearsal.txt", "inputs/execution.txt"):
+            with (root / rel).open("a") as f:
+                f.write("one side of the merge\n")
+        ev = evaluate_cascade(root, specs)
+        expected = ["rehearsal", "deepening", "execution"]
+        passed = ev["rebuild_order"] == expected
+        all_passed &= passed
+        cases.append({"case": "simultaneous_merge_inputs_take_the_union_in_order",
+                      "mutated_input": "inputs/rehearsal.txt+inputs/execution.txt",
+                      "expected_rebuild_order": expected,
+                      "rebuild_order": ev["rebuild_order"], "passed": passed})
+
+        root = base / "merge_conflicted_input"
+        specs = _synthetic_cascade(root)
+        conflicted = root / "inputs/deepening.txt"
+        conflicted.write_text("<<<<<<< ours\nbase\n=======\nmerged\n>>>>>>> theirs\n")
+        ev = evaluate_cascade(root, specs)
+        expected = ["deepening", "execution"]
+        detail = ev["stage_details"]["deepening"]
+        passed = (ev["rebuild_order"] == expected and detail["merge_conflict_marker_inputs"]
+                  and "merge_conflict_structure_present" in detail["direct_rebuild_reasons"])
+        all_passed &= passed
+        cases.append({"case": "merge_conflicted_input_is_localised_and_order_survives",
+                      "mutated_input": "inputs/deepening.txt",
+                      "expected_rebuild_order": expected,
+                      "rebuild_order": ev["rebuild_order"], "passed": passed})
+
+        root = base / "merge_conflicted_reports"
+        specs = _synthetic_cascade(root)
+        for key in ("deepening", "execution"):
+            (root / specs[key]["report"]).write_text("<<<<<<< ours\n{}\n=======\n{}\n>>>>>>> theirs\n")
+        ev = evaluate_cascade(root, specs)
+        expected = ["deepening", "execution"]
+        passed = (ev["rebuild_order"] == expected
+                  and bool(ev["stage_details"]["deepening"]["report_merge_conflict_marker_lines"])
+                  and bool(ev["stage_details"]["deepening"]["dependency_inference_compromised"])
+                  and bool(ev["conservative_inference_fallback"]))
+        all_passed &= passed
+        cases.append({"case": "merge_conflicted_reports_use_the_conservative_suffix",
+                      "mutated_input": "artifacts/deepening.json+artifacts/execution.json",
+                      "expected_rebuild_order": expected,
+                      "rebuild_order": ev["rebuild_order"], "passed": passed})
+
+        root = base / "malformed_pin_shape"
+        specs = _synthetic_cascade(root)
+        report = specs["rehearsal"]["report"]
+        obj = json.loads((root / report).read_text())
+        first = min(obj["inputs_sha256"])
+        obj["inputs_sha256"][first] = "not-a-pin"
+        _write_json_at(root, report, obj)
+        ev = evaluate_cascade(root, specs)
+        expected = ["rehearsal", "deepening", "execution"]
+        detail = ev["stage_details"]["rehearsal"]
+        passed = (ev["rebuild_order"] == expected and detail["pin_shape_findings"]
+                  and "pin_shape_invalid" in detail["direct_rebuild_reasons"])
+        all_passed &= passed
+        cases.append({"case": "malformed_pin_shape_is_refused",
+                      "mutated_input": report, "expected_rebuild_order": expected,
+                      "rebuild_order": ev["rebuild_order"], "passed": passed})
+
+        root = base / "schema_substitution"
+        specs = _synthetic_cascade(root)
+        report = specs["execution"]["report"]
+        obj = json.loads((root / report).read_text())
+        obj["_schema"] = "substituted"
+        _write_json_at(root, report, obj)
+        ev = evaluate_cascade(root, specs)
+        detail = ev["stage_details"]["execution"]
+        passed = (ev["rebuild_order"] == ["execution"] and detail["schema_findings"]
+                  and "artifact_schema_or_provenance_mismatch" in detail["direct_rebuild_reasons"])
+        all_passed &= passed
+        cases.append({"case": "schema_substitution_is_refused",
+                      "mutated_input": report, "expected_rebuild_order": ["execution"],
+                      "rebuild_order": ev["rebuild_order"], "passed": passed})
 
         root = base / "direct_self_reference"
         specs = _synthetic_cascade(root)
@@ -680,6 +1028,8 @@ def build_cascade() -> dict:
                                                        "problem_samples_redacted": [],
                                                        "exception_type": "missing_check_result"})
     rehearsal = rehearse_cascade_ordering()
+    package = json.loads((REPO / PACKAGE).read_text())
+    owner_consequences = owner_choice_cascade_consequences(package["options"])
     make_text = (REPO / "Makefile").read_text(encoding="utf-8")
     target_lines = make_text.splitlines()
     violations = list(ev["control_findings"])
@@ -692,26 +1042,51 @@ def build_cascade() -> dict:
                 violations.append(f"{key}: `{target}` is not a Makefile target")
     if not rehearsal["all_cases_passed"]:
         violations.append("the scratch ordering rehearsal has a failed case")
+    for opt, row in owner_consequences["per_option"].items():
+        if not row["forward_patch_application_in_scratch"]["every_forward_applied"]:
+            violations.append(f"owner option {opt}: a patch does not apply in the scratch consequence rehearsal")
+        if not row["reverse_patch_application_in_reverse_order"]:
+            violations.append(f"owner option {opt}: reverse patch application fails in the scratch consequence rehearsal")
+        if not row["workspace_bytes_after_rollback_equal_before"]:
+            violations.append(f"owner option {opt}: the scratch consequence workspace does not roll back byte-identically")
+        if not row["cascade_rebuild_order_valid"]:
+            violations.append(f"owner option {opt}: the scratch consequence cascade produces no trusted rebuild order")
     required = ev["rebuild_required"]
     order = ev["rebuild_order"]
     rep = {
         "_schema": CASCADE_SCHEMA,
         "_note": ("Generated by scripts/revenue_field_execution_deepening.py cascade-build. "
                   "Post hoc, not registered. This is a freshness detector and ordering rehearsal: "
-                  "it runs no artifact builder, applies no patch, edits no frozen file, rewrites no "
-                  "committed row, writes no owner decision, calls no provider and no network."),
+                  "it runs no artifact builder, applies no patch to this tree, edits no frozen file, "
+                  "rewrites no committed row, writes no owner decision, calls no provider and no network."),
         "decision": "D229",
         "lane": "revenue-field-cascade-automation",
+        "hardening": {
+            "decision": CASCADE_HARDENING_DECISION,
+            "lane": "revenue-field-automation-integration-hardening",
+            "no_adoption": True,
+        },
         "builds_on": ["D161", "D173", "D197", "D220"],
         "detection_rule": {
             "compares": "each digest declared by a committed artifact with the digest recomputed from current file bytes",
             "uses_file_bytes_not_file_times": True,
             "uses_no_commit_id_or_timestamp": True,
-            "propagation": "conservative: when an upstream artifact is stale, every downstream artifact that pins one of its outputs is rebuilt after it even before the upstream bytes are known",
+            "propagation": "conservative: when an upstream artifact is stale, every downstream artifact that pins one of its outputs is rebuilt after it even before the upstream bytes are known; when a report cannot prove its pins, the registry suffix is used only as a labelled conservative fallback",
+        },
+        "adversarial_freshness_controls": {
+            "artifact_schema_decision_and_lane_are_exact": True,
+            "pin_paths_must_be_normalized_relative_repository_paths": True,
+            "pin_digests_must_have_the_registered_length_and_lowercase_hex_form": True,
+            "symlinks_and_non_regular_files_are_refused": True,
+            "merge_conflict_structure_is_localized_by_file_and_line_without_copying_content": True,
+            "conflicted_or_substituted_reports_use_only_the_labelled_conservative_suffix": True,
+            "pin_material_is_never_printed_even_when_a_control_fails": True,
         },
         "stages": ev["stage_details"],
         "dependencies": ev["edges"],
         "dependency_order": ev["dependency_order"],
+        "conservative_inference_fallback": ev["conservative_inference_fallback"],
+        "owner_choice_consequences": owner_consequences,
         "rebuild_required": required,
         "rebuild_order_valid": ev["rebuild_order_valid"],
         "rebuild_order": order,

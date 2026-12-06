@@ -288,10 +288,10 @@ TABLE = [
         test="tests/test_revenue_field_execution_deepening.py::test_the_committed_files_are_what_the_script_writes_now"),
     row("revenue-field-execution", "D220", BUILDER, WORKER, "writes the report and its document"),
     # D229: the cascade freshness detector and ordering rehearsal
-    row("revenue-field-cascade-check", "D229", CHECK, WORKER,
+    row("revenue-field-cascade-check", "D229", CHECK, CLOSED,
         "merge-maintenance across artifacts whose strong rebuilds are worker-only; its cheap freshness "
-        "checks scan the closing slot without counting it, so no receipt covers it",
-        wanted=CLOSED),
+        "checks scan the closing slot without counting it, so no receipt covers it; the wave-16 experiment "
+        "saw it hold at the receipt commit and at the closed head"),
     row("revenue-field-cascade", "D229", BUILDER, WORKER, "writes the cascade report"),
     # D221: the audit of the wave-14 head
     row("w14-adversarial-audit-check", "D221", CHECK, WORKER,
@@ -429,7 +429,6 @@ WORKER_JUSTIFICATIONS = {
     "fp-adjudication-execution-refresh-audit": {"kind": TOOL_OPERATOR_CONVENIENCE},
     "fp-adjudication-execution-validate-csv": {"kind": TOOL_NEEDS_ARGUMENT},
     "fp-adjudication-execution-drills": {"kind": TOOL_OPERATOR_CONVENIENCE},
-    "revenue-field-cascade-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "revenue-field-cascade": {"kind": BUILDER_WRITES},
     "seed521-decision-consequence": {"kind": BUILDER_WRITES},
     "w15-adversarial-audit-check": {"kind": AWAITING_CLOSED_EXPERIMENT},

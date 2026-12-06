@@ -17697,3 +17697,95 @@ the archive commit makes wave 15 the open wave again (D190's clause).
 Reverting the renumbering repair does not change any lane's content but
 restores the collision it repaired. Any reversal changes files outside
 `results/ci/` and so restarts the D107 order.
+
+## D233 (wave-17 lane `revenue-field-automation-integration-hardening`) — POST HOC: the field-choice cascade is hardened for integration: its check is closed-head tiered on wave-16 evidence, merge-conflict structure is localised without breaking the ordering rehearsal, pin/schema substitution and file-type attacks fail closed, and the integration consequences of K, B, W and C are measured in scratch byte workspaces; nothing is adopted or decided (2026-12-06)
+
+**Status.** Post hoc, exploratory, not registered. No frozen file is edited:
+nothing under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. No committed row is rewritten or
+rescored, no world is built, no pool is read, no provider or network is
+called, and no owner file is written. The decision in force does not move:
+nothing is adopted, no option is recommended, and the draft owner file remains
+absent. Nothing was tagged, uploaded, deposited, submitted or opened as a pull
+request. Figures are not repeated here; the generated artifacts are
+`results/revenue_field_cascade/cascade.json`,
+`results/lane_check_tier/experiment_0d78a2977afa_b88177841097.json`,
+`results/lane_check_tier/PROBE.json`, `results/lane_check_tier/COVERAGE.json`
+and `docs/LANE_CHECK_TIER.md`.
+
+**What was open.** D229 could compare declared pins after a merge, infer a
+conservative rebuild order and refuse direct self-reference, dependency cycles
+and leakage of pin material. Four integration hazards remained. First, the
+check was worker-only because it reads the closing slot and no closed-wave
+experiment yet held it. Second, a conflicted input was visible only as changed
+bytes and a conflicted report only as invalid JSON; simultaneous merge inputs
+were not rehearsed as one case. Third, pin-shape, path-shape, schema,
+provenance and file-type substitution were not separate refusal reasons.
+Fourth, the owner-choice consequences were spread across the draft package,
+the migration rehearsal and the execution transcript; no artifact measured
+the cascade state after each choice's patches without adopting the choice.
+
+**What was done.**
+
+1. **Closed-head tiering.** The wave-16 receipt commit and closed head were
+   read through the existing two-commit lane-tier experiment for only
+   `revenue-field-cascade-check`; the focused record says the check held at
+   both. The D202 table therefore places the check in the closed-head tier,
+   removes the now-stale worker-only justification, regenerates the coverage
+   artifact and rendering, and carries a fresh probe of the hardened entry
+   program. The probe still sees the check open files under `results/ci/`, so
+   it is not in the receipt tier.
+2. **Merge-conflict resilience.** The evaluator localises conflict structure
+   by file and line without copying conflict content. A conflicted input is
+   both stale bytes and a named merge-conflict finding. A conflicted or
+   malformed report marks dependency inference compromised; when that happens
+   the registry order is used only as a labelled conservative suffix, never as
+   pin inference. Scratch controls cover simultaneous input changes, a
+   conflicted input, conflicted reports, malformed pin shape and schema
+   substitution, in addition to the D229 suffix, self-reference and cycle
+   controls.
+3. **Stronger adversarial freshness controls.** Every stage report must carry
+   its registered schema, decision and lane. Pin paths must be normalized
+   relative repository paths; pin digests must have the registered length and
+   lowercase hexadecimal form; symlinks and non-regular files are refused for
+   reports, inputs and outputs. These controls fail closed as rebuild causes.
+   The report still prints no raw pin material, including when diagnostics
+   fail.
+4. **Exact owner-choice consequences, with no adoption.** For K, B, W and C
+   the cascade input/output closure is copied into a temporary byte workspace;
+   the option's patches are applied there in package order, the copied gate
+   test required by the adoption transcript is represented, and the evaluator
+   is rerun on those bytes. The artifact records the exact forward patch
+   outcome, the census-moving Python paths, the directly stale stages, the
+   cascade rebuild order, the execution-package rebuild order carried forward
+   from D220, reverse application, removal of the copied gate test, and
+   whether the workspace returns byte-identically to its pre-patch state. K
+   remains the state of the tree. Each adopting option is measured, not
+   asserted, to stale the lineage, rehearsal and deepening stages directly and
+   the execution stage by inheritance. The temporary workspaces are removed;
+   no patch touches this tree.
+
+**Limits.** The closed-head experiment is evidence about the program as the
+two wave-16 commits had it; the fresh probe is what binds the hardened bytes
+now in the tree. The owner-choice rehearsal measures integration freshness
+and rollback, not statutory meaning, model capability, registered H5, or
+whether any option should be chosen. It does not rebuild the four artifacts;
+it prints what would have to be rebuilt. The conservative suffix is a failure
+mode for compromised inference, not proof of semantic equivalence. The D220
+rebuild order carried into the report keeps that entry's own scope and is not
+rewritten here.
+
+**Focused evidence on this lane.** The cascade build and read-only check
+pass; the focused execution test file passes; the focused lane-tier test file
+passes; ruff on the lane's two scripts and two test files passes; the static
+lane-tier gate passes. The two-commit experiment and probe named above were
+run for the cascade target only. No full suite, broad validation, multi-shard
+mutation run, world build, pool run, provider call or heavyweight rehearsal
+was run in the worker phase.
+
+Reversal clause: revert the commit of this entry. The hardening in the
+cascade evaluator and its generated report, the closed-head experiment
+record, probe and coverage updates, the lane-tier row change and the focused
+tests go with it. No frozen file, sealed input, committed row, owner choice
+or adoption state is touched, because this entry created or changed none of
+them.

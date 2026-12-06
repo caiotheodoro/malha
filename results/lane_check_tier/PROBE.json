@@ -1,12 +1,16 @@
 {
-  "commit": "e1db796ae304e8fdecaa0d38294f7631a00d4cbf",
+  "commit": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
     "The exit code is recorded as it was on this machine; for a row outside a tier it is not this record's subject.",
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
-  "paths_changed_outside_this_lane_s_files": [],
+  "paths_changed_outside_this_lane_s_files": [
+    "results/revenue_field_cascade/cascade.json",
+    "scripts/revenue_field_execution_deepening.py",
+    "tests/test_revenue_field_execution_deepening.py"
+  ],
   "rows_probed_at": {
     "final-head-transport-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
     "final-head-transport-observe": "e55a73fd6e3a1928bcec621730227a9edfe2a857",
@@ -23,7 +27,7 @@
     "fp-adjudication-execution-validate-csv": "e9f89400c63aa70b59a2c28458cf40d9bc7ad222",
     "fp-adjudication-guard-check": "dc30ea24245adbfed706515c726e99eccbc36a60",
     "fp-adjudication-human-package-check": "dc30ea24245adbfed706515c726e99eccbc36a60",
-    "revenue-field-cascade-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
+    "revenue-field-cascade-check": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
     "seed521-decision-consequence-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
     "slot-handover-rehearsal-check": "e1db796ae304e8fdecaa0d38294f7631a00d4cbf",
     "w15-adversarial-audit-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe"
@@ -1008,13 +1012,13 @@
       "commands": [
         "scripts/revenue_field_execution_deepening.py cascade-check"
       ],
-      "exit_code": 2,
+      "exit_code": 0,
       "opened_by_kind": {
-        "archive": 102,
-        "closing_record": 16,
+        "archive": 116,
+        "closing_record": 18,
         "generated_directory": 32,
         "generated_top_level": 6,
-        "ledger": 16,
+        "ledger": 19,
         "program": 12,
         "slot": 5
       },
@@ -1035,6 +1039,8 @@
         "results/ci/W14_CLOSING_OUTCOME.md",
         "results/ci/W15_CLOSING.md",
         "results/ci/W15_CLOSING_OUTCOME.md",
+        "results/ci/W16_CLOSING.md",
+        "results/ci/W16_CLOSING_OUTCOME.md",
         "results/ci/W4_CLOSING.md",
         "results/ci/W5_CLOSING.md",
         "results/ci/W7_CLOSING.md",
@@ -1062,6 +1068,11 @@
         "results/ci/final_head/w14/final_push/github_actions_full_receipt.json",
         "results/ci/final_head/w14/final_push/github_actions_receipt.json",
         "results/ci/final_head/w14/final_push_observation.json",
+        "results/ci/final_head/w15/FINAL_HEAD_EVIDENCE.json",
+        "results/ci/final_head/w15/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head/w15/final_push/github_actions_full_receipt.json",
+        "results/ci/final_head/w15/final_push/github_actions_receipt.json",
+        "results/ci/final_head/w15/final_push_observation.json",
         "results/ci/final_head/w8/FINAL_HEAD_EVIDENCE.json",
         "results/ci/final_head/w8/FINAL_HEAD_EVIDENCE.md",
         "results/ci/final_head/w8/final_push/github_actions_full_receipt.json",
@@ -1151,6 +1162,15 @@
         "results/ci/w14/github_actions_receipt.json",
         "results/ci/w14/github_observation.json",
         "results/ci/w14/validation_receipt.json",
+        "results/ci/w15/README.md",
+        "results/ci/w15/final_push/github_actions_full_receipt.json",
+        "results/ci/w15/final_push/github_actions_receipt.json",
+        "results/ci/w15/final_push_observation.json",
+        "results/ci/w15/fresh_clone_run.json",
+        "results/ci/w15/github_actions_full_receipt.json",
+        "results/ci/w15/github_actions_receipt.json",
+        "results/ci/w15/github_observation.json",
+        "results/ci/w15/validation_receipt.json",
         "results/ci/w4/README.md",
         "results/ci/w4/github_actions_full_receipt.json",
         "results/ci/w4/github_actions_receipt.json",
@@ -1207,11 +1227,14 @@
         "results/ci/walks/w14/walk-2/failed-local_receipt/5f3dbe00dbc8-validation_receipt.json",
         "results/ci/walks/w14/walk-2/failed-local_receipt/ae57347480be-fresh_clone_run.json",
         "results/ci/walks/w15.jsonl",
+        "results/ci/walks/w16.jsonl",
+        "results/ci/walks/w16/walk-3/failed-local_receipt/4bf282db5c4c-validation_receipt.json",
+        "results/ci/walks/w16/walk-3/failed-local_receipt/5b72be6fa42f-fresh_clone_run.json",
         "results/ci/walks/w9.jsonl"
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "scripts/revenue_field_execution_deepening.py": "aa60fe307da5ac5ece8bdfabe564cc3a34ac5e6c"
+        "scripts/revenue_field_execution_deepening.py": "dad389ad00e7a7f9a754e5ea2fe66f7058301645"
       },
       "target": "revenue-field-cascade-check"
     },

@@ -1,0 +1,86 @@
+{
+  "closed_head": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+  "closed_head_descends_from_receipt_commit": true,
+  "content_tree_sha256": {
+    "closed_head": "c5f4bb236b8f26323ce8d7419e407d50761a3527367671113de53cb5bf15001d",
+    "receipt_commit": "c5f4bb236b8f26323ce8d7419e407d50761a3527367671113de53cb5bf15001d"
+  },
+  "decision": "D202",
+  "limits": [
+    "The clones are made from this repository's objects and have it as their only remote.",
+    "A check is read by its exit code against the code the table expects; `says` is the first lines it printed.",
+    "One closed wave. A check that holds at both commits here can still hold a record that another wave's closing writes move.",
+    "The interpreter and the installed packages are this machine's, the same in both clones."
+  ],
+  "paths_changed_between": [
+    {
+      "kind": "generated_top_level",
+      "path": "results/ci/RELEASE_CLOSURE.json"
+    },
+    {
+      "kind": "generated_top_level",
+      "path": "results/ci/RELEASE_CLOSURE.md"
+    },
+    {
+      "kind": "closing_record",
+      "path": "results/ci/W16_CLOSING.md"
+    },
+    {
+      "kind": "closing_record",
+      "path": "results/ci/W16_CLOSING_OUTCOME.md"
+    },
+    {
+      "kind": "slot",
+      "path": "results/ci/fresh_clone_run.json"
+    },
+    {
+      "kind": "slot",
+      "path": "results/ci/github_actions_full_receipt.json"
+    },
+    {
+      "kind": "slot",
+      "path": "results/ci/github_actions_receipt.json"
+    },
+    {
+      "kind": "slot",
+      "path": "results/ci/github_observation.json"
+    },
+    {
+      "kind": "slot",
+      "path": "results/ci/validation_receipt.json"
+    },
+    {
+      "kind": "ledger",
+      "path": "results/ci/walks/w16.jsonl"
+    }
+  ],
+  "receipt_commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+  "same_contents_outside_results_ci": true,
+  "schema": "malha-lane-check-tier-experiment/1",
+  "targets": [
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "revenue-field-cascade-check: 0 problem(s)"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "revenue-field-cascade-check: 0 problem(s)"
+        ]
+      },
+      "target": "revenue-field-cascade-check",
+      "verdict": "holds_at_both"
+    }
+  ],
+  "targets_selected": [
+    "revenue-field-cascade-check"
+  ],
+  "tools": {
+    "git": "git version 2.56.0"
+  },
+  "what": "each check target's recipe run as `python <program> <args>` in two scratch clones: the commit the receipts of a closed wave name, and the head that wave's closing order produced; about the commits named and the programs as they were there, not about HEAD; not a validation run"
+}

@@ -279,6 +279,13 @@ def volatile_artifact_phase(rel: str) -> str | None:
         "docs/HF_OFFLINE_PROOF.md": "offline_proof",
         "results/release/hf_builder_cascade.json": "offline_proof",
         "docs/HF_BUILDER_CASCADE.md": "offline_proof",
+        # D280 integration wiring: release_ordering.py groups these downstream
+        # renderings/bindings with the offline-proof layer so regenerating them does
+        # not look like source movement. Their own byte checks remain separate.
+        "results/release/publication_evidence_package.json": "offline_proof",
+        "docs/PUBLICATION_EVIDENCE_PACKAGE.md": "offline_proof",
+        "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json": "offline_proof",
+        "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.md": "offline_proof",
         HF_CROSS_GZIP: "cross_gzip",
         "docs/HF_CROSS_GZIP.md": "cross_gzip",
         ARXIV_PREFLIGHT: "preflight",

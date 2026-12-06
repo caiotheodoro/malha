@@ -892,6 +892,37 @@ def strict_slot_action(repo: Path, rel: str, new_bytes: bytes, head_content: str
     return {"path": rel, "action": "keep_existing_current_green", "write": False, "problems": []}
 
 
+def write_receipt_slots_transactionally(writes: list[tuple[Path, bytes]]) -> str | None:
+    """Write several receipt slots after validation, restoring prior bytes on a write error.
+
+    This cannot make two independent files one kernel transaction, and a power loss can
+    still interrupt it. It does make the programmable failure mode all-or-nothing: if any
+    validated write raises, every slot touched by this call is restored to its prior byte
+    string (or removed if it was absent) before the error is reported.
+    """
+    backups: dict[Path, bytes | None] = {}
+    try:
+        for path, _data in writes:
+            if path in backups:
+                raise ValueError(f"duplicate receipt slot write {path}")
+            backups[path] = path.read_bytes() if path.exists() else None
+        for path, data in writes:
+            write_bytes_atomic(path, data)
+    except (OSError, ValueError) as exc:
+        rollback_errors = []
+        for path, old in reversed(list(backups.items())):
+            try:
+                if old is None:
+                    path.unlink(missing_ok=True)
+                else:
+                    write_bytes_atomic(path, old)
+            except OSError as rollback_exc:
+                rollback_errors.append(f"{path}: {type(rollback_exc).__name__}")
+        detail = f"; rollback also failed for {', '.join(rollback_errors)}" if rollback_errors else ""
+        return f"transactional receipt write failed ({type(exc).__name__}: {exc}){detail}"
+    return None
+
+
 def strict_fetch_actions_receipt(obs: dict, token: str, repo: Path = ROOT, *,
                                  local_head: str | None = None,
                                  head_content: str | None = None,
@@ -1004,10 +1035,16 @@ def strict_fetch_actions_receipt(obs: dict, token: str, repo: Path = ROOT, *,
 
     stored = []
     if write:
+        write_error = write_receipt_slots_transactionally(
+            [(repo / downloads[tier]["path"], downloads[tier]["receipt_bytes"])
+             for tier in sorted(downloads)
+             if next(x for x in actions if x["path"] == downloads[tier]["path"])["write"]])
+        if write_error:
+            problems.append(write_error)
+            obs["exact_closure_fetch"] = result
+            return "; ".join(problems), result
         for tier in sorted(downloads):
             action = next(x for x in actions if x["path"] == downloads[tier]["path"])
-            if action["write"]:
-                write_bytes_atomic(repo / downloads[tier]["path"], downloads[tier]["receipt_bytes"])
             if action["action"] in ("install", "replace_stale_or_moved", "already_installed"):
                 stored.append({"path": downloads[tier]["path"], "run_id": chosen["run_id"],
                                "artifact": downloads[tier]["artifact"],

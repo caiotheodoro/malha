@@ -203,6 +203,35 @@ def test_exact_closure_fetch_installs_both_real_artifact_bytes_transactionally(m
     assert obs["actions_receipts_missing"] == []
 
 
+def test_exact_closure_fetch_rolls_back_the_first_slot_if_the_second_write_fails(monkeypatch, tmp_path):
+    head = "a" * 40
+    obs, data, *_ = _exact_fetch_obs(head)
+    from fixed_zip import fixed_zip
+    zips = {art_id: fixed_zip({"validation_receipt.json": data[tier], "logs/lint.log": "x"})
+            for tier, art_id in (("extended", 1), ("full", 2))}
+    monkeypatch.setattr(ci, "download_artifact", lambda art_id, token: zips[art_id])
+    first = tmp_path / ci.ACTIONS_RECEIPT
+    second = tmp_path / ci.ACTIONS_RECEIPTS["full"]
+    first.parent.mkdir(parents=True)
+    stale = receipt(tier="extended", commit=head, runner="github-actions", content_tree_sha256="old")
+    stale_bytes = (json.dumps(stale) + "\n").encode()
+    first.write_bytes(stale_bytes)
+    real_replace = ci.os.replace
+
+    def fail_second_replace(src, dst):
+        if Path(dst) == second:
+            raise OSError("simulated second-write failure")
+        return real_replace(src, dst)
+
+    monkeypatch.setattr(ci.os, "replace", fail_second_replace)
+    msg, result = ci.strict_fetch_actions_receipt(obs, "t", tmp_path, local_head=head,
+                                                  head_content="abc", write=True)
+    assert "transactional receipt write failed" in msg
+    assert result["problems"]
+    assert first.read_bytes() == stale_bytes
+    assert not second.exists()
+
+
 def test_exact_closure_fetch_refuses_a_head_mismatch_and_downloads_nothing(monkeypatch, tmp_path):
     head = "a" * 40
     obs, _data, *_ = _exact_fetch_obs(head)

@@ -4,10 +4,10 @@ Written by `scripts/hf_cross_gzip.py measure` from `results/release/hf_cross_gzi
 Post hoc engineering measurement (D089). It concerns the release packaging only: no
 episode, score or registered quantity is involved.
 
-Source commit `4ac7c7f6ad411feb8a75ffd1c44ea2afe3c548b8`. The folder was built once per compressor from
+Source commit `3b48db71403d5d5851b67fe3e3ec18777d539ea4`. The folder was built once per compressor from
 that commit; the first row is the release call and the reference for the others.
 
-Commit-invariant digest of the reference build: `6df84906f2980a5300d902400fa35fde4b69054eee5f179d571d221c267af076`.
+Commit-invariant digest of the reference build: `75c7c066cf4b006b372fe642d2c0b846deee629897faa794060361e642aac73d`.
 Files in the folder: 442; declared gzip-dependent: 13.
 
 | build | observed on this machine | archives with other bytes | files differing | `verify` | tar digests | `gzip -dc` gives `tar_sha256` | invariant digest | RELEASE.json fields differing | against the reference as index |
@@ -22,7 +22,7 @@ Builds: 5. With archive bytes other than the reference: 4. Rows on which a check
 
 Not measured: `zlib-ng` (not on this machine), `isa-l` (not on this machine).
 
-Committed index `release/hf-v2.2` at measurement time: source commit `4ac7c7f6ad411feb8a75ffd1c44ea2afe3c548b8` (the commit measured); invariant digest equal; reference build reproduces its four files byte for byte.
+Committed index `release/hf-v2.2` at measurement time: source commit `3b48db71403d5d5851b67fe3e3ec18777d539ea4` (the commit measured); invariant digest equal; reference build reproduces its four files byte for byte.
 
 ## What a row checks
 

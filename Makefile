@@ -32,6 +32,7 @@
         lane-check-tier lane-check-tier-closed lane-check-tier-plan lane-check-tier-probe lane-check-tier-experiment \
         lane-check-tier-controls lane-check-tier-build lane-check-tier-check \
         lane-closedwave-debt-check lane-closedwave-readiness lane-closedwave-readiness-check lane-closedwave-readiness-scan \
+        lane-closedwave-experiment lane-closedwave-experiment-plan \
         h5-first-read-wording h5-first-read-wording-check \
         h5-wording-qualification h5-wording-qualification-check \
         w13-adversarial-audit w13-adversarial-audit-check w13-unaggregated-checks \
@@ -868,6 +869,12 @@ lane-closedwave-readiness-check:  ## D263: recompute the pinned readiness artifa
 
 lane-closedwave-readiness-scan:  ## D263: print a read-only live scan of the wave-17 closed-wave lane-check debt; writes nothing and never edits the lane-tier table or promotes a check
 	@uv run python scripts/lane_closedwave_readiness.py scan --wave w17
+
+lane-closedwave-experiment-plan:  ## D270: print the exact current-byte closed-wave experiment execution plan for CLOSEDWAVE_WAVE (default w17), or for explicit RECEIPT_COMMIT/CLOSED_HEAD; runs no check, writes nothing and promotes nothing
+	@uv run python scripts/lane_closedwave_experiment.py plan --wave $(if $(CLOSEDWAVE_WAVE),$(CLOSEDWAVE_WAVE),w17) $(if $(RECEIPT_COMMIT),--receipt-commit $(RECEIPT_COMMIT),) $(if $(CLOSED_HEAD),--closed-head $(CLOSED_HEAD),)
+
+lane-closedwave-experiment:  ## D270: only after the receipt-commit/closed-head pair validates and the debt target's recipe and entry-program bytes are current, run exactly the ready targets in the two scratch clones and write/merge the D202 experiment record; never edits the lane-tier table or promotes a check
+	uv run python scripts/lane_closedwave_experiment.py run --wave $(if $(CLOSEDWAVE_WAVE),$(CLOSEDWAVE_WAVE),w17) --write --merge $(if $(RECEIPT_COMMIT),--receipt-commit $(RECEIPT_COMMIT),) $(if $(CLOSED_HEAD),--closed-head $(CLOSED_HEAD),)
 
 slot-transition-check:  ## D190: results/ci/slot_transition/ is what git gives: for each archived wave the commit that added its archive, that each file is the blob of the slot commit there, that the slot was unchanged in its parent and that no record of a later wave was in that tree; waves from wave 11 on must hold, earlier ones are recorded as they are; wave 12 is recomputed as closed by wave 11's order; never about HEAD (also in the test suite)
 	@uv run python results/ci/slot_transition.py --check

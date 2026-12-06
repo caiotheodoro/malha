@@ -454,6 +454,13 @@ TABLE = [
         "writes the pinned readiness JSON and Markdown"),
     row("lane-closedwave-readiness-scan", "D263", TOOL, WORKER,
         "prints a read-only live scan for the operator; writes nothing and never promotes a check"),
+    # D270: the exact runner boundary for the debt D263 can only scan
+    row("lane-closedwave-experiment-plan", "D270", TOOL, WORKER,
+        "prints the validated-pair/current-byte execution plan for the operator; runs no check, writes nothing "
+        "and never promotes a target"),
+    row("lane-closedwave-experiment", "D270", BUILDER, WORKER,
+        "when a validated closed-wave pair exists, writes the D202 experiment shard for exactly the ready "
+        "current-byte debt targets; refuses stale bytes and false promotions and never edits placements"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
                "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",
@@ -560,6 +567,8 @@ WORKER_JUSTIFICATIONS = {
     "closure-endgame-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
     "lane-closedwave-readiness": {"kind": BUILDER_WRITES},
     "lane-closedwave-readiness-scan": {"kind": TOOL_OPERATOR_CONVENIENCE},
+    "lane-closedwave-experiment-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
+    "lane-closedwave-experiment": {"kind": BUILDER_WRITES},
 }
 
 
@@ -779,6 +788,7 @@ def _own_path(rel: str) -> bool:
             or rel in (DOC, "scripts/lane_check_tier.py", "tests/test_lane_check_tier.py",
                        "scripts/lane_closedwave_debt.py", "tests/test_lane_closedwave_debt.py",
                        "scripts/lane_closedwave_readiness.py", "tests/test_lane_closedwave_readiness.py",
+                       "scripts/lane_closedwave_experiment.py", "tests/test_lane_closedwave_experiment.py",
                        "Makefile", CI_VALIDATE, RUNBOOK, "docs/DECISIONS.md",
                        "docs/CI-COVERAGE.md", "docs/RELEASE_ORDERING.md",
                        "docs/REPRODUCTION.md", "docs/HANDOFF.md",

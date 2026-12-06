@@ -19421,3 +19421,31 @@ above; delete `results/ci/final_head_tests/w18/` and
 `results/ci/run_attempts/w18/`. Reversal removes the disclosure and restores
 the stale generated-artifact state; it does not make run 47623270817 green,
 does not validate the wave-18 head, and does not close either open wave.
+## D259 — wave-19 lane `hosted-red-five-logical-repair` bookkeeping: the frozen-base record advances to the wave-18 integrated head so descendant lanes are gated against it; no frozen bytes move (2026-12-06)
+
+Post-freeze provenance bookkeeping. No frozen file is edited: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. No hosted evidence is rewritten,
+no validation count is invented, no owner decision is made and no scientific
+result changes.
+
+- **Defect found under the wave-19 branch.** D258's lane descends from the
+  wave-18 integrated head. With that integrated ref present in the clone, the
+  frozen gate correctly reported the committed base record as stale: the
+  record still ended at wave 17 while HEAD contained wave-18 integrated head
+  `911a404e1a251889a5eb555436d31235933eef99`. This was not a frozen-file
+  difference and not part of the five hosted test failures; it is provenance
+  bookkeeping owed before a descendant branch can be gated honestly.
+- **Append-only repair.** `results/provenance/frozen_bases.json` is advanced
+  by its existing program to append the wave-18 integrated head, exactly as
+  D251 did for wave 17. The append neither closes nor validates wave 18 and
+  does not alter the red evidence of run 47623270817 stored under D258. Every
+  frozen path and sealed input remains byte-identical to every listed base;
+  the generated paper/provenance and release-layer cascade is refreshed after
+  this entry because the decision number is part of that generated evidence.
+
+Reversal clause: revert this entry and the final entry of
+`results/provenance/frozen_bases.json`, then regenerate the dependent evidence
+or revert the regeneration commits with it. Reversal restores the stale-base
+refusal on clones holding the wave-18 integrated ref; it does not change a
+frozen file, remove red evidence, close a wave or make any hosted run green.

@@ -5,8 +5,8 @@ Nothing was submitted, uploaded or deposited. No result of the paper is read or
 compared here: these are checks of the document and its package.
 
 - Source `paper/malha.tex`: sha256 `08f6d06a5e5404e8e1137297f8c647c5b2377421981a5068743fb9e5847f0bb7`
-- Committed `paper/malha.pdf`: sha256 `275924a21b2b035b552747ad4646ca46bf40eb2d05003bfdc76298b98aeaf643`
-- arXiv source package (`paper/arxiv/MANIFEST.json`): 60 files, tarball sha256 `9fbe82b55c66c9e0ce4ad74ad98c6fba030dd4768c95d665acea4c4da91032a8`
+- Committed `paper/malha.pdf`: sha256 `3740ff655ed67bea4f3d872fa603c6741b83007dc1aaf0bdc8b16c892eacd792`
+- arXiv source package (`paper/arxiv/MANIFEST.json`): 60 files, tarball sha256 `5442d58407bc6416ceef4f9c6f418812190a0c5e004b6dc8d2bf5ad2e2144293`
 - Built: 61 pages, 6 figures, 40 tables; page size 612 x 792 pts (letter)
 - Engines: pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian); pdftotext version 22.02.0
 
@@ -25,9 +25,9 @@ Checks: 55 pass, 0 fail, 11 observations (an observation gates nothing).
 | pass | citations: every \cite key is in refs.bib and every entry is cited | `{"cited": 19, "entries": 19, "missing": [], "uncited": []}` |
 | pass | .zenodo.json references are the entries of refs.bib (author, title, venue, year), in order; regenerate with --write-zenodo | `{"differ": [], "entries": 19}` |
 | pass | .zenodo.json related_identifiers cite the arXiv identifiers of refs.bib | `{"only_bib": [], "only_zenodo": [], "refs_bib": 11, "zenodo": 11}` |
-| pass | decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md | `{"decisions_md": "D232", "paper": "D232"}` |
-| pass | arXiv abstract field: CITATION.cff abstract fits 1920 characters | `{"characters": 1434}` |
-| pass | arXiv abstract field: paper/arxiv/ABSTRACT_FIELD.txt is exactly the CITATION.cff abstract, measured character-for-character, and fits | `{"characters_exact": 1434, "file_present": true, "limit": 1920, "sha256": "083bece8ee555b7684f74cf8cc56faf5a5bafaef5dc13afe4d9fd3989442b8f4"}` |
+| pass | decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md | `{"decisions_md": "D233", "paper": "D233"}` |
+| pass | arXiv abstract field: CITATION.cff abstract fits 1920 characters | `{"characters": 1526}` |
+| pass | arXiv abstract field: paper/arxiv/ABSTRACT_FIELD.txt is exactly the CITATION.cff abstract, measured character-for-character, and fits | `{"characters_exact": 1526, "file_present": true, "limit": 1920, "sha256": "916318d3e46c85bc162bcf49e33cac6d523941343cfa6b158b6e7ef197bfbe51"}` |
 | pass | PDF Info: Title and Author equal the source | `{"Author": "Caio Theodoro, Matheus Theodoro", "Title": "Priced, not passed: what accounting agents actually lose in a SPED-native audit environment"}` |
 | note | arXiv abstract field: the paper's own abstract, approximate length from extracted PDF text, against 1920 characters (it does not fit; the exact copy-ready field is checked statically) | `{"fits": false, "pdf_extracted_characters_about": 6263}` |
 
@@ -70,10 +70,10 @@ Checks: 55 pass, 0 fail, 11 observations (an observation gates nothing).
 | status | check | detail |
 |---|---|---|
 | pass | arXiv manifest matches the tracked sources (verify_arxiv_package.py --static) | `"arxiv manifest matches the paper sources in the tree, with generated macro pruning accounted for"` |
-| pass | arXiv manifest names the committed paper/malha.pdf | `"275924a21b2b035b552747ad4646ca46bf40eb2d05003bfdc76298b98aeaf643"` |
+| pass | arXiv manifest names the committed paper/malha.pdf | `"3740ff655ed67bea4f3d872fa603c6741b83007dc1aaf0bdc8b16c892eacd792"` |
 | pass | arXiv manifest hashes the present paper/malha.tex | `"08f6d06a5e5404e8e1137297f8c647c5b2377421981a5068743fb9e5847f0bb7"` |
 | note | paper/malha_v22_draft.pdf is byte-identical to paper/malha.pdf (the wrapper compiles the same source) | `true` |
-| note | release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper) | `{"release/hf-v2.2": {"paper_changed_since": [], "source_commit": "4ac7c7f6ad411feb8a75ffd1c44ea2afe3c548b8"}, "release/v22-exploratory": {"paper_changed_since": [], "source_commit": "4ac7c7f6ad411feb8a75ffd1c44ea2afe3c548b8"}}` |
+| note | release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper) | `{"release/hf-v2.2": {"paper_changed_since": ["paper/arxiv/ABSTRACT_FIELD.txt", "paper/arxiv/MANIFEST.json", "paper/malha.pdf", "paper/malha_v22_draft.pdf", "paper/tables/provenance_macros.tex"], "source_commit": "4ac7c7f6ad411feb8a75ffd1c44ea2afe3c548b8"}, "release/v22-exploratory": {"paper_chang...` |
 | pass | the committed PDF has the text and page count of a build of this source | `{"pages_built": 61, "pages_committed": 61}` |
 | pass | page count equals the arXiv manifest's | `61` |
 

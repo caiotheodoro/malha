@@ -1,10 +1,10 @@
 {
  "schema": "malha.repro_pool_execution_packet/1",
- "decision": "D258",
+ "decision": "D264",
  "what": "an executable preparation packet for one manual GitHub-hosted container pool run at one exact commit; prepared only, with no execution or evidence claimed",
  "generator": {
   "path": "scripts/repro_pool_execution_packet.py",
-  "sha256": "e65293037dc19ab0eb5bfa7156c4c02a21df357cbc7b06b9eeb11db374ba7573"
+  "sha256": "43b53a773cf6b9267004ac7a62f7c2bbfe4c06b1c768a81e2659ae3de8ef123f"
  },
  "reference": {
   "label": "wave-18 integrated head",

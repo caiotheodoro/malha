@@ -107,6 +107,10 @@ SCRATCH = "dist/release-closure"
 # this module; `invariants` fails when the two names are not that script's RECEIPT and NOTE.
 OFFLINE_PROOF = "results/release/hf_offline_proof.json"
 OFFLINE_PROOF_NOTE = "docs/HF_OFFLINE_PROOF.md"
+# D269: the cascade receipt is downstream proof evidence of the same layer. Grouping it
+# here keeps a regeneration of that proof from looking like unrelated source movement.
+CASCADE_PROOF = "results/release/hf_builder_cascade.json"
+CASCADE_PROOF_NOTE = "docs/HF_BUILDER_CASCADE.md"
 
 # name, path prefixes, exact paths, the command that writes it, what its files may name
 LAYERS = (
@@ -116,7 +120,7 @@ LAYERS = (
      "the source commit, as each index quotes it"),
     ("cross_gzip", (), (cg.RECEIPT, cg.NOTE), "make hf-cross-gzip",
      "the source commit and the hashes of the builder scripts"),
-    ("offline_proof", (), (OFFLINE_PROOF, OFFLINE_PROOF_NOTE), "make hf-offline-proof",
+    ("offline_proof", (), (OFFLINE_PROOF, OFFLINE_PROOF_NOTE, CASCADE_PROOF, CASCADE_PROOF_NOTE), "make hf-offline-proof",
      "the source commit and the hashes of the builder scripts"),
     ("ci", (ci.CI_DIR + "/",), (), "make ci-receipt CI_TIER=full && make ci-fetch",
      f"the hash of the tree without {ci.CI_DIR}/"),
@@ -536,6 +540,7 @@ def invariants(repo: Path = ROOT) -> list[str]:
     probes = {hf.INDEX_ONLY_PREFIX + "x": "index", ci.CI_DIR + "/x": "ci", CLOSURE: "ci",
               CLOSURE_NOTE: "ci", cg.RECEIPT: "cross_gzip", cg.NOTE: "cross_gzip",
               OFFLINE_PROOF: "offline_proof", OFFLINE_PROOF_NOTE: "offline_proof",
+              CASCADE_PROOF: "offline_proof", CASCADE_PROOF_NOTE: "offline_proof",
               **{p: "preflight" for p in hf.INDEX_DERIVED_FILES},
               **{p: "index" for p in PUBLICATION}, **{p: "ci" for p in ci.RECEIPTS},
               ci.OBSERVATION: "ci"}

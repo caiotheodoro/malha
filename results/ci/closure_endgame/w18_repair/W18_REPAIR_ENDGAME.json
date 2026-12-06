@@ -1,5 +1,5 @@
 {
- "decision": "D258",
+ "decision": "D260",
  "depends_on_head": false,
  "non_claims": [
   "no wave-17 ledger row was appended, rewritten or deleted by this lane",
@@ -421,19 +421,19 @@
   "files": {
    "results/ci/final_head_tests/w18/FINAL_HEAD_TESTS.json": {
     "present": true,
-    "sha256": "662d4836170743b0f3eb2240a4724bd252008c58fe12b016e2fa6d9528a3e55d"
+    "sha256": "ea96f1de31112daccea971e7fd0250ab50f5b0d2e9030b0d99856a8188811228"
    },
    "results/ci/final_head_tests/w18/final_push_observation.json": {
     "present": true,
-    "sha256": "4f3aeab47b3554c6246fc49fc1b0e5f62681d2b4f8e929dd94ffc2e598dd8a0b"
+    "sha256": "b447097dc9183fffd57908ffe4671833b80a4fefa30c6fc70360ae20b6c20179"
    },
    "results/ci/run_attempts/w18/RUN_ATTEMPTS.json": {
     "present": true,
-    "sha256": "5ec6f1782c69bc6fc32efb96c006a64d7eb6ef0f96d210381a7ca1cafa1d72b3"
+    "sha256": "a221b23226986dcb10c2776f2245fb4d1753b3f500af2ff12399db14b705dc55"
    },
    "results/ci/run_attempts/w18/attempts_observation.json": {
     "present": true,
-    "sha256": "a10e27bd02a1e5db64e2f197600621f15b00da446c8bb4ede5108e9051543cbf"
+    "sha256": "14e002d867e315a74178b792adb3a7527342a16b59973a494b19efef5e62a680"
    }
   },
   "final_head_evidence": {

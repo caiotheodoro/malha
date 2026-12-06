@@ -97,6 +97,27 @@ def file_hash(root: Path, rel: str) -> str | None:
         return None
 
 
+def index_source_commit(root: Path = ROOT) -> str | None:
+    """The source commit the committed Hugging Face index describes."""
+    try:
+        return (json.loads((root / "release/hf-v2.2/MANIFEST.json").read_text()).get("source") or {}).get("commit")
+    except (OSError, ValueError):
+        return None
+
+
+def measured_source_commit(name: str, receipt: Path) -> str | None:
+    """The commit a proof artifact says its real package measurement is of."""
+    try:
+        r = json.loads(receipt.read_text())
+    except (OSError, ValueError):
+        return None
+    if name == "cross_gzip":
+        return (r.get("source") or {}).get("commit")
+    if name == "offline_proof":
+        return ((r.get("package") or {}).get("source") or {}).get("commit")
+    return None
+
+
 def node_specs() -> list[dict]:
     return [
         {
@@ -127,6 +148,7 @@ def scan(root: Path = ROOT) -> dict:
     """A read-only scan of the two artifacts and every builder input they pin."""
     rows = []
     inputs = {p: file_hash(root, p) for p in INPUTS}
+    index_source = index_source_commit(root)
     for n in NODES:
         receipt, note = root / n.receipt, root / n.note
         outputs = {p: file_hash(root, p) for p in (n.receipt, n.note)}
@@ -148,6 +170,8 @@ def scan(root: Path = ROOT) -> dict:
             "stale_builders": stale,
             "native_bad": [] if missing else native_problems(n.name, receipt, note),
             "depends_on": list(n.depends_on),
+            "index_source_commit": index_source,
+            "measured_source_commit": measured_source_commit(n.name, receipt),
         })
     return {"schema": SCAN_SCHEMA, "decision": DECISION, "inputs_sha256": inputs,
             "node_specs": node_specs(), "nodes": rows}
@@ -169,6 +193,8 @@ def plan_from_scan(sc: dict) -> dict:
                      if not p.startswith("builder scripts changed since the measurement:")]
         if other_bad:
             reasons.append("the artifact's own check does not hold")
+        if row.get("index_source_commit") is not None and row.get("measured_source_commit") != row.get("index_source_commit"):
+            reasons.append("the real package measurement is not of the committed index's source commit")
         for dep in spec["depends_on"]:
             if dep in dirty:
                 reasons.append(f"downstream of `{dep}`, which is being regenerated")

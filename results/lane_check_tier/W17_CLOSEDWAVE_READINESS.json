@@ -19,7 +19,7 @@
       "only then is the lane-tier table edited for that target, with the worker-only justification removed"
     ]
   },
-  "decision": "D258",
+  "decision": "D263",
   "lane": "lane-tier-closedwave-debt-completion",
   "limits": [
     "This is pinned historical readiness, not a live closure gate and not a validation run.",

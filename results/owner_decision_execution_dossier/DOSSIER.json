@@ -40,7 +40,7 @@
   "decision": "D244",
   "fixedpoint_rehearsal": "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json",
   "future_follower_default": "unclassified artifacts are not byte-pinned and validation refuses them until classified",
-  "order_hardening_decision": "D258",
+  "order_hardening_decision": "D262",
   "owner_dossier_phase": "source: build after the stable owner packets and before the D107 index layer",
   "rule": "stable upstream inputs are byte-pinned; closure-phase and release-derived artifacts are read only through semantic fields and command references",
   "stable_pinning_rule": "only paths explicitly reviewed in PINNED_STABLE_ARTIFACTS may carry a byte pin",
@@ -104,7 +104,7 @@
  "inputs_sha256": {
   ".zenodo.json": "86b89210a43dc7aaf149beda68052cf4571ce9961af37573dbc1af9807d71afd",
   "CITATION.cff": "cfb3fa0611aec5ef48038795f47d89ef36776a53dd15cb26d30bb63114b7632f",
-  "Makefile": "ba83cac232fb1d07b584e945a85924ffa6282f36ec2cff6105e60111d6a01fc0",
+  "Makefile": "a97a97196b9be7f6e1f7e7da7ba9037fe3057a521d798674f8ffd9e94eadaa9a",
   "docs/HF_UPLOAD_RUNBOOK.md": "e018d2d2311133d9153af49737a4f4e97b1638b52f6954264b1441d597c5518d",
   "docs/W14_FP_ADJUDICATION_GUARD_REPORT.md": "4a5a48b8fcc1cdeee5ba0843ae11d18a3fab01083d0ccaf2199fe1c8f3327728",
   "migration/revenue_field_draft/DECISION_PACKAGE.json": "81563497cc51702be1b577f242f3467f4892d3a48725df25860cae81189bf35a",
@@ -113,7 +113,7 @@
   "results/provenance/prereg_v3_execution_pack.json": "3bed52eb4c8696e0f4eed451334dc3d5f4fed5b77e306169034d1a7822b2a38c",
   "results/provenance/prereg_v3_owner_execution_packet.json": "de7817a72745819821c51fbcf4739a28607eb0ceff51e53accd1c4ecb596e450",
   "results/revenue_field_cascade/cascade.json": "653e259227f6f86125fbd86728956706967092bc2fb29fc1e16513d4188c39ed",
-  "results/revenue_field_execution/execution.json": "febb95b06a7ff64f57965c366d12e68d45676d6c701c0fb5692977702fd2eec1",
+  "results/revenue_field_execution/execution.json": "68903549161b75e55333fb19bd7e9f3155647e0f6bde87245bd536db771544d5",
   "results/v22/fp_audit/execution/OWNER_DECISION.template.json": "d155d18c649528d6b92f54f96e6acfdf8d4b040c7a70193ad7f7433832143012",
   "results/v22/h5_decomposition.json": "c650e75bbb0ee2c78c2d1e11efd9981dbfbe3c46c621b194b48d65c5a909c3c0",
   "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json": "5f2a2a970c9667f4b0b365cfdb1aae7d752ed4e54443921a4bdbd8f08e900aa9",
@@ -128,7 +128,7 @@
   "results/v3x_seed521/decision_consequence/REPORT.json": "3c03c4959f5e5953ad468afa1c511b736b87fdf3b381ed053975389a34c76007",
   "results/v3x_seed521/owner_readiness/REPORT.json": "b33ee33396a2b80b561150d2e4c4a1f8468a810d678a917e6e2fcdfdf004ec75",
   "scripts/fp_adjudication_guard.py": "37856bba00e856771629c83a83dc5de1d1fd41895c959b6f6c9aecc674da97bb",
-  "scripts/owner_decision_execution_dossier.py": "f965cac04f40e4ddeaf8550933d760f54ec9b2239885f2f558dc40c4b50d22b8"
+  "scripts/owner_decision_execution_dossier.py": "ee7199fc7ef4654b709cbeba40080c4477874305085ffbf61d9257332272f1e1"
  },
  "lane": "owner-decision-consolidated-execution-dossier",
  "owner_items": {
@@ -567,13 +567,13 @@
      "sha256": "4a5a48b8fcc1cdeee5ba0843ae11d18a3fab01083d0ccaf2199fe1c8f3327728"
     },
     {
-     "bytes": 107142,
+     "bytes": 110040,
      "exists": true,
      "expected": "present",
      "path": "Makefile",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "current wiring of `make fp-close`",
-     "sha256": "ba83cac232fb1d07b584e945a85924ffa6282f36ec2cff6105e60111d6a01fc0"
+     "sha256": "a97a97196b9be7f6e1f7e7da7ba9037fe3057a521d798674f8ffd9e94eadaa9a"
     },
     {
      "exists": false,
@@ -691,7 +691,7 @@
     "viewer_verdict": "required"
    },
    "current_state": {
-    "blockers_present": false,
+    "blockers_present": true,
     "commands_carried_as": "references into the current upload plan, not copied command strings",
     "credential_present_when_planned": false,
     "evidence_boundary": "the plan and remote listing are committed observations of a closure phase; refresh and re-read them at the release head before execution",
@@ -699,7 +699,7 @@
     "offline_proof_uploaded": false,
     "planned_step_count": 5,
     "remote_observation_carried": false,
-    "remote_state": "not_started",
+    "remote_state": "blocked",
     "source_commit_carried": false,
     "target": {
      "new_tag": "v2.2-exploratory",
@@ -2541,7 +2541,7 @@
      "path": "results/revenue_field_execution/execution.json",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "execution consequences and transcripts of the revenue-field choice",
-     "sha256": "febb95b06a7ff64f57965c366d12e68d45676d6c701c0fb5692977702fd2eec1"
+     "sha256": "68903549161b75e55333fb19bd7e9f3155647e0f6bde87245bd536db771544d5"
     },
     {
      "bytes": 17783,
@@ -2604,7 +2604,7 @@
      "path": "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "decision deepening",
-     "sha256": "2fb1841a50724df3cf5e81b787d95c1a42b17f8ab426e86a80d408391fdcc79d"
+     "sha256": "7097ed37be1d6381c366a03b455a198d6376991d601a03cdc1e1e079894b0874"
     },
     {
      "bytes": 32034,

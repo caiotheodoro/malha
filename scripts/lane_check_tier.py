@@ -194,6 +194,9 @@ TABLE = [
         "and static workflow wiring; runs no docker, no Tesseract, no hosted API and no world regeneration; seconds"),
     row("repro-pool-container-readiness", "D252", BUILDER, WORKER,
         "writes the readiness JSON and Markdown"),
+    # D266: the canonical scratch paper-PDF build
+    row("paper-pdf", "D266", BUILDER, WORKER,
+        "compiles the paper in scratch and atomically replaces both committed PDFs; it writes artifacts"),
     # D264: executable exact-head container/manual-hosted execution packets, still unexecuted
     row("repro-pool-execution-packet-check", "D264", CHECK, RECEIPT,
         "recomputes the exact wave-18-head sample/full execution packets, parses their shell files "
@@ -495,6 +498,7 @@ WORKER_JUSTIFICATIONS = {
     "slot-transition-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "repro-pool-container-readiness": {"kind": BUILDER_WRITES},
     "repro-pool-execution-packet": {"kind": BUILDER_WRITES},
+    "paper-pdf": {"kind": BUILDER_WRITES},
     "slot-handover-rehearsal-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "slot-handover-rehearsal": {"kind": BUILDER_WRITES},
     "slot-handover-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},

@@ -1,4 +1,4 @@
-"""D258: dependency-aware regeneration of the builder-pinned Hugging Face proofs."""
+"""D268: dependency-aware regeneration of the builder-pinned Hugging Face proofs."""
 from __future__ import annotations
 
 import inspect
@@ -26,6 +26,8 @@ def fake_scan(*, cross_stale=(), offline_stale=(), cross_bad=(), offline_bad=())
             "stale_builders": list(stale),
             "native_bad": bad,
             "depends_on": spec["depends_on"],
+            "index_source_commit": None,
+            "measured_source_commit": None,
         })
     return {"schema": bc.SCAN_SCHEMA, "decision": bc.DECISION,
             "inputs_sha256": {p: "2" * 64 for p in bc.INPUTS},
@@ -60,6 +62,20 @@ def test_a_release_ordering_change_selects_only_the_offline_proof():
 def test_a_clean_scan_is_already_the_fixed_point():
     pl = bc.plan_from_scan(fake_scan())
     assert pl == {"fixed_point": True, "nodes": [], "dirty": {}}
+
+
+def test_a_package_measurement_of_another_source_commit_is_dirty_and_cascades():
+    sc = fake_scan()
+    for row in sc["nodes"]:
+        row["index_source_commit"] = "a" * 40
+        row["measured_source_commit"] = "b" * 40
+    pl = bc.plan_from_scan(sc)
+    assert [n["name"] for n in pl["nodes"]] == ["cross_gzip", "offline_proof"]
+    assert pl["dirty"]["cross_gzip"] == [
+        "the real package measurement is not of the committed index's source commit"]
+    assert pl["dirty"]["offline_proof"] == [
+        "the real package measurement is not of the committed index's source commit",
+        "downstream of `cross_gzip`, which is being regenerated"]
 
 
 def test_the_loop_runs_dependency_order_and_rescans_to_a_fixed_point():

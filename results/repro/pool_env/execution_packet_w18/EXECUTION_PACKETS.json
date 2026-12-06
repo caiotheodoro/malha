@@ -1,6 +1,6 @@
 {
  "schema": "malha.repro_pool_execution_packet_index/1",
- "decision": "D258",
+ "decision": "D264",
  "what": "the committed exact-head execution packets for manual hosted and local container pool reproduction at the wave-18 integrated head; preparation only",
  "reference": {
   "label": "wave-18 integrated head",
@@ -16,7 +16,7 @@
    "required_receipt_outcome": "reproduced_sample",
    "files": {
     "sample/EXECUTION_PACKET.json": {
-     "sha256": "926002bd616241d45f38bc4845cb47ed2224a37edd555d7879557d19762809b7",
+     "sha256": "d5e69a8b47cc09c27ce309e64934d1f884277ad7cefcc14a9598109e23a19200",
      "bytes": 4742
     },
     "sample/README.md": {
@@ -39,7 +39,7 @@
    "required_receipt_outcome": "reproduced_full",
    "files": {
     "full/EXECUTION_PACKET.json": {
-     "sha256": "ecdc9bd25f981f1e38f2e6372e014810314af5f1bcbc111dc18edb5fb06a9644",
+     "sha256": "4ed7428dcf2398a873371b6f536b1fa6e08aac1355f96c6f032ec3724b6367cb",
      "bytes": 4892
     },
     "full/README.md": {

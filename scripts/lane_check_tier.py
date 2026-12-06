@@ -370,12 +370,13 @@ TABLE = [
         test="tests/test_final_head_export_tracking.py::test_committed_wave16_tracking_record_is_current_and_the_negative_is_visible"),
     row("final-head-export-tracking", "D238", BUILDER, WORKER,
         "writes the tracking record and its Markdown rendering"),
-    # D241: the consolidated owner-decision execution dossier
+    # D241/D244: the consolidated owner-decision execution dossier and its dependency fixed point
     row("owner-decision-dossier-check", "D241", CHECK, RECEIPT,
-        "read-only, seconds: regenerates the dossier in memory, byte-checks both outputs, resolves artifact "
-        "hashes outside results/ci/ and refuses a hidden decision or weakened guarded close"),
+        "read-only, seconds: regenerates the dossier and scratch fixed-point rehearsal in memory, byte-checks "
+        "the outputs, resolves stable artifact hashes outside results/ci/, keeps closure-phase dependencies "
+        "unpinned and refuses a hidden decision or weakened guarded close"),
     row("owner-decision-dossier", "D241", BUILDER, WORKER,
-        "writes the consolidated dossier and its rendering"),
+        "writes the consolidated dossier, its rendering and the fixed-point rehearsal artifacts"),
     # D242: statistical deepening of the H5 decomposition
     row("h5-statistical-check", "D242", CHECK, RECEIPT,
         "offline, under a minute: rebuilds the committed artifact and summary in memory and compares bytes; "
@@ -688,11 +689,15 @@ def probe(root: Path = ROOT, table: list[dict] = TABLE, python: str = sys.execut
 
 
 def _own_path(rel: str) -> bool:
-    return (rel.startswith((OUT_DIR + "/", "results/v22_h5_statistical/"))
+    return (rel.startswith((OUT_DIR + "/", "results/v22_h5_statistical/",
+                            "results/owner_decision_execution_dossier/"))
             or rel in (DOC, "scripts/lane_check_tier.py", "tests/test_lane_check_tier.py",
                        "Makefile", CI_VALIDATE, RUNBOOK, "docs/DECISIONS.md",
                        "docs/CI-COVERAGE.md", "docs/RELEASE_ORDERING.md",
                        "docs/REPRODUCTION.md", "docs/HANDOFF.md",
+                       "docs/OWNER_DECISION_EXECUTION_DOSSIER.md",
+                       "scripts/owner_decision_execution_dossier.py",
+                       "tests/test_owner_decision_execution_dossier.py",
                        "scripts/posthoc_h5_statistical.py", "tests/test_posthoc_h5_statistical.py"))
 
 

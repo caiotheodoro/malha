@@ -73,7 +73,8 @@ def test_no_known_owner_decision_file_exists_and_the_report_says_so():
 
 def test_artifact_hashes_and_packet_pins_resolve_to_the_current_tree():
     rep = od.build()
-    seen = 0
+    stable_seen = 0
+    volatile_seen = 0
     for item in rep["owner_items"].values():
         for row in item["exact_artifacts"]:
             path = ROOT / row["path"]
@@ -84,14 +85,54 @@ def test_artifact_hashes_and_packet_pins_resolve_to_the_current_tree():
             if row.get("self_generated"):
                 assert "sha256" not in row
                 assert "not pinned" in row["hashing"]
+            elif od.volatile_artifact_phase(row["path"]):
+                assert row["pinning"] == "not_byte_pinned", row["path"]
+                assert row["dependency_phase"] == od.volatile_artifact_phase(row["path"])
+                assert "sha256" not in row and "bytes" not in row, row["path"]
+                volatile_seen += 1
             else:
+                assert row["pinning"] == "byte_pinned_stable_input_or_upstream_artifact", row["path"]
                 assert row["sha256"] == od.sha_path(path), row["path"]
-                seen += 1
+                stable_seen += 1
             if "packet_manifest_sha256" in row:
                 assert row["matches_packet_manifest"] is True
             if "owner_package_pin_sha256" in row:
                 assert row["matches_owner_package_pin"] is True
-    assert seen >= 80
+    assert stable_seen >= 80
+    assert volatile_seen >= len(od.VOLATILE_DEPENDENCIES)
+
+
+def test_dependency_repair_does_not_byte_pin_or_transcribe_closure_phase_evidence():
+    rep = od.build()
+    assert not (set(rep["inputs_sha256"]) & set(od.VOLATILE_DEPENDENCIES))
+    assert rep["dependency_repair"]["decision"] == od.DEPENDENCY_REPAIR_DECISION
+    assert rep["dependency_repair"]["volatile_dependencies"] == od.VOLATILE_DEPENDENCIES
+    hf = rep["owner_items"]["huggingface_upload"]
+    assert hf["current_state"]["source_commit_carried"] is False
+    assert hf["current_state"]["remote_observation_carried"] is False
+    assert hf["consequences"]["package_file_inventory_carried"] is False
+    rows = hf["execution_commands"] + hf["verification_commands"][:1]
+    assert rows and all(r["kind"] == "closure_phase_command_reference" for r in rows)
+    assert all(r["command"] is None and r["reference"].startswith(od.HF_PLAN) for r in rows)
+    arx = rep["owner_items"]["arxiv_submission"]["current_state"]
+    assert arx["package_hash_fields_carried"] is False
+    assert arx["abstract_field_hash_carried"] is False
+    assert "verification" not in arx and "verification_semantics" in arx
+
+
+def test_fixedpoint_rehearsal_is_present_passing_and_byte_current():
+    rep = od.fixedpoint_rehearsal()
+    assert rep["status"] == "pass"
+    assert od.validate_fixedpoint(rep) == []
+    rows = {r["id"]: r for r in rep["rows"]}
+    assert rows["closure_volatile_bytes_regenerated"]["holds"] is True
+    assert rows["stable_input_negative_control"]["holds"] is True
+    assert rep["digests"]["before_volatile_mutation_sha256"] == rep["digests"]["after_volatile_mutation_sha256"]
+    assert rep["digests"]["before_volatile_mutation_sha256"] != rep["digests"]["after_stable_control_sha256"]
+    assert od.FIXEDPOINT.read_text() == od.canon(rep)
+    assert od.FIXEDPOINT_DOC.read_text() == od.render_fixedpoint(rep)
+    assert rep["scratch"]["committed_tree_mutated"] is False
+    assert rep["verdict"]["no_owner_decision_written"] is True
 
 
 def test_source_specific_open_states_are_preserved():
@@ -160,9 +201,10 @@ def test_validate_refuses_a_tampered_or_decided_dossier():
     assert any("huggingface_upload" in x and "missing keys" in x for x in od.validate_report(bad))
 
 
-def test_script_is_a_writer_of_only_the_dossier_and_document():
+def test_script_is_a_writer_of_only_the_dossier_documents_and_fixedpoint_rehearsal():
     text = (ROOT / od.SCRIPT).read_text()
     assert "REPORT.write_text" in text and "DOC.write_text" in text
+    assert "FIXEDPOINT.write_text" in text and "FIXEDPOINT_DOC.write_text" in text
     for forbidden in (
         "push --porcelain",
         "hf upload caiotheodoro",

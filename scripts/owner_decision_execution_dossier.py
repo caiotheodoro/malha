@@ -1,28 +1,34 @@
 #!/usr/bin/env python3
 """One machine-checked execution dossier for the owner decisions left open.
 
-POST HOC (docs/DECISIONS.md D241). This script decides nothing. It writes no owner
-file, pushes no tag, uploads nothing, submits nothing, adjudicates nothing, applies
-no patch and points no closure command anywhere else. It reads the committed owner
-packages and records for the seven owner items named by the wave-16 verifier and
-writes one consolidated dossier:
+POST HOC (docs/DECISIONS.md D241; dependency repair D244). This script decides
+nothing. It writes no owner file, pushes no tag, uploads nothing, submits nothing,
+adjudicates nothing, applies no patch and points no closure command anywhere else.
+It reads the committed owner packages and records for the seven owner items named
+by the wave-16 verifier and writes one consolidated dossier plus a scratch
+fixed-point rehearsal of the dossier's dependency design:
 
     uv run python scripts/owner_decision_execution_dossier.py            # write artifacts
     uv run python scripts/owner_decision_execution_dossier.py --check    # byte check + guards
     uv run python scripts/owner_decision_execution_dossier.py verify     # committed-record check
 
-The dossier is evidence organization, not authorization. Where a committed package
-has an exact command, the dossier carries it as text. Where execution is an owner
-action in a web interface, or no committed rollback exists, the dossier says that
-explicitly rather than inventing a command. Every file hash is computed at build
-time; no result figure is typed here.
+The dossier is evidence organization, not authorization. Where a stable committed
+package has an exact command, the dossier carries it as text. Commands generated in
+closure-phase artifacts are references into those current artifacts, not copies.
+Where execution is an owner action in a web interface, or no committed rollback
+exists, the dossier says that explicitly rather than inventing a command. Stable
+file hashes are computed at build time; closure/release artifacts are deliberately
+not byte-pinned. No result figure is typed here.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import re
+import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -30,12 +36,18 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = "scripts/owner_decision_execution_dossier.py"
 SCHEMA = "malha-owner-decision-execution-dossier/1"
 LANE = "owner-decision-consolidated-execution-dossier"
-DECISION = "D241"  # the lane's number; the integration may renumber it
+DECISION = "D241"  # the original dossier lane; the integration may renumber it
+DEPENDENCY_REPAIR_DECISION = "D244"  # post-hoc dependency/ordering repair; no owner decision
 OUT_DIR = ROOT / "results" / "owner_decision_execution_dossier"
 REPORT = OUT_DIR / "DOSSIER.json"
 DOC = ROOT / "docs" / "OWNER_DECISION_EXECUTION_DOSSIER.md"
+FIXEDPOINT = OUT_DIR / "FIXEDPOINT_REHEARSAL.json"
+FIXEDPOINT_DOC = OUT_DIR / "FIXEDPOINT_REHEARSAL.md"
 REPORT_REL = "results/owner_decision_execution_dossier/DOSSIER.json"
 DOC_REL = "docs/OWNER_DECISION_EXECUTION_DOSSIER.md"
+FIXEDPOINT_REL = "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json"
+FIXEDPOINT_DOC_REL = "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.md"
+FIXEDPOINT_SCHEMA = "malha-owner-decision-dossier-fixedpoint/1"
 
 PREREG_PACKET = "results/provenance/prereg_v3_owner_execution_packet.json"
 PREREG_PACK = "results/provenance/prereg_v3_execution_pack.json"
@@ -69,22 +81,17 @@ GUARD_SCRIPT = "scripts/fp_adjudication_guard.py"
 GUARD_OWNER_SH = "results/v22_fp_adjudication_guard/OWNER_GUARD.sh"
 PREREG_DECISION = "results/provenance/prereg_v3_owner_decision.json"
 
-# Inputs whose bytes pin this consolidation. The exact-artifact sections name more
-# files; these are the records the dossier interprets. The output files are not in
-# this list: their check is regeneration and byte comparison.
+# Stable inputs whose bytes pin this consolidation. They are upstream owner
+# packages, source documents, scripts or non-closure evidence. Closure-phase and
+# release-derived artifacts are deliberately absent: the dossier is itself a
+# source-path artifact, so byte-pinning files the D107 order rewrites after the
+# source commit makes a fixed point impossible (the wave-17 verifier's B2).
 INPUTS = [
     SCRIPT,
     "Makefile",
     PREREG_PACKET,
     PREREG_PACK,
-    HF_PLAN,
-    HF_OFFLINE,
-    HF_CROSS_GZIP,
-    HF_VIEWER,
     "docs/HF_UPLOAD_RUNBOOK.md",
-    "docs/HF_OFFLINE_PROOF.md",
-    ARXIV_MANIFEST,
-    ARXIV_PREFLIGHT,
     ARXIV_ABSTRACT,
     "CITATION.cff",
     ".zenodo.json",
@@ -108,6 +115,61 @@ INPUTS = [
     GUARD_OWNER_SH,
     "docs/W14_FP_ADJUDICATION_GUARD_REPORT.md",
 ]
+
+# Volatile generated evidence the dossier may read semantically but may not
+# byte-pin or transcribe. `index`, `preflight`, `cross_gzip` and
+# `offline_proof` are the D107 close phases. `source_derived_package` and
+# `release_derived_evidence` are not closure layers, but they are regenerated
+# from the same release/evidence cascade and were part of the stale byte-pin
+# failure; they are treated with the same rule.
+VOLATILE_DEPENDENCIES = {
+    HF_PLAN: {
+        "phase": "index",
+        "semantic_use": "not-uploaded state, target, mode, blocker presence and step count; exact commands stay in the current plan",
+    },
+    HF_OFFLINE: {
+        "phase": "offline_proof",
+        "semantic_use": "not-uploaded state and package/rebuild/dry-run verdicts",
+    },
+    HF_CROSS_GZIP: {
+        "phase": "cross_gzip",
+        "semantic_use": "the reproducibility summary, not archive bytes or source pins",
+    },
+    ARXIV_PREFLIGHT: {
+        "phase": "preflight",
+        "semantic_use": "abstract check names/statuses with hashes removed",
+    },
+    ARXIV_MANIFEST: {
+        "phase": "source_derived_package",
+        "semantic_use": "package verification booleans/counts, not tarball or member hashes",
+    },
+    HF_VIEWER: {
+        "phase": "release_derived_evidence",
+        "semantic_use": "the card-statement verdict only",
+    },
+}
+
+# Exact-artifact rows for these paths name the evidence and its refresh phase,
+# never its bytes. Every file of the HF release index is in the index layer;
+# the notes/receipts below are the later D107 layers or release-derived output.
+def volatile_artifact_phase(rel: str) -> str | None:
+    if rel.startswith("release/hf-v2.2/"):
+        return "index"
+    exact = {
+        HF_OFFLINE: "offline_proof",
+        "docs/HF_OFFLINE_PROOF.md": "offline_proof",
+        HF_CROSS_GZIP: "cross_gzip",
+        "docs/HF_CROSS_GZIP.md": "cross_gzip",
+        ARXIV_PREFLIGHT: "preflight",
+        "docs/PAPER_PREFLIGHT.md": "preflight",
+        ARXIV_MANIFEST: "source_derived_package",
+        HF_VIEWER: "release_derived_evidence",
+        "docs/HF_VIEWER_LOADABILITY.md": "release_derived_evidence",
+    }
+    return exact.get(rel)
+
+
+PHRASE_FILES = ("CITATION.cff", ".zenodo.json", ARXIV_ABSTRACT, "paper/malha.tex", "paper/blog.md", "README.md", "llms.txt")
 
 OWNER_DECISION_FILES = [
     PREREG_DECISION,
@@ -173,6 +235,17 @@ def artifact(rel: str, role: str, *, expected: str = "present", self_generated: 
         row["self_generated"] = True
         row["hashing"] = "not pinned inside the dossier it describes; --check regenerates and compares bytes"
         return row
+    phase = volatile_artifact_phase(rel)
+    if phase is not None:
+        row["pinning"] = "not_byte_pinned"
+        row["dependency_phase"] = phase
+        row["hashing"] = (
+            "no byte hash or size is carried: this artifact is regenerated by the release/closure "
+            "dependency cascade after source paths are fixed; the dossier carries only semantic fields "
+            "and requires the artifact's own current check before execution"
+        )
+        return row
+    row["pinning"] = "byte_pinned_stable_input_or_upstream_artifact"
     if p.is_file():
         row["sha256"] = sha_path(p)
         row["bytes"] = p.stat().st_size
@@ -181,6 +254,48 @@ def artifact(rel: str, role: str, *, expected: str = "present", self_generated: 
 
 def input_hashes() -> dict[str, str | None]:
     return {rel: sha_path(ROOT / rel) if (ROOT / rel).is_file() else None for rel in INPUTS}
+
+
+def strip_volatile_json(value: Any) -> Any:
+    """Remove byte/commit/time fields from a small semantic projection.
+
+    This is not a general JSON normalizer and is used only for fields copied into
+    the dossier. Booleans, verdicts, counts of a fixed measurement design and
+    wording remain visible; hashes, byte sizes, commit ids, trees and observation
+    times do not.
+    """
+    volatile_exact = {
+        "sha256", "hash", "bytes", "commit", "commit_time", "tree", "observed_at",
+        "source_commit", "manifest_sha256", "sha256sums_sha256", "tarball_sha256",
+        "tarball_bytes", "committed_pdf_sha256",
+    }
+    if isinstance(value, dict):
+        return {
+            k: strip_volatile_json(v)
+            for k, v in value.items()
+            if k not in volatile_exact and not k.endswith("_sha256")
+        }
+    if isinstance(value, list):
+        return [strip_volatile_json(x) for x in value]
+    return value
+
+
+def closure_reference(reference: str, purpose: str, *, executor: str, owner_only: bool = False,
+                      remote: bool = False) -> dict[str, Any]:
+    return {
+        "kind": "closure_phase_command_reference",
+        "reference": reference,
+        "command": None,
+        "purpose": purpose,
+        "writes": "whatever the current referenced artifact says; this dossier writes nothing",
+        "executor": executor,
+        "writes_to_remote": remote,
+        "owner_only": owner_only,
+        "why_not_transcribed": (
+            "the command text is regenerated with source-commit, package-hash or remote-observation "
+            "fields in a closure phase; copying those bytes here would recreate the stale fixed point"
+        ),
+    }
 
 
 def command(text: str, purpose: str, *, writes: str, executor: str, remote: bool = False,
@@ -331,7 +446,7 @@ def hf_item() -> dict[str, Any]:
         artifact("docs/HF_UPLOAD_RUNBOOK.md", "operator runbook"),
     ]
     steps = [
-        command(s["command"], s["what"], writes=("the hub" if i in (1, 2, 3) else "nothing on the hub"), executor="owner", remote=i in (1, 2, 3), owner_only=True, exact_source=HF_PLAN)
+        closure_reference(f"{HF_PLAN}#steps[{i}].command", s["what"], executor="owner", owner_only=True, remote=i in (1, 2, 3))
         for i, s in enumerate(plan["steps"])
     ]
     return {
@@ -349,12 +464,14 @@ def hf_item() -> dict[str, Any]:
             "uploaded": plan["uploaded"],
             "offline_proof_uploaded": offline["uploaded"],
             "remote_state": plan["remote_state"],
-            "source_commit_of_plan": plan["source_commit"],
             "target": plan["target"],
             "credential_present_when_planned": plan["credentials"]["present"],
-            "blockers": plan["blockers"],
-            "remote_observation": {k: plan["remote"].get(k) for k in ("observed_at", "sha", "n_files", "tags")},
-            "evidence_boundary": "the plan and remote listing are committed observations; they must be renewed at the release head before execution",
+            "blockers_present": bool(plan["blockers"]),
+            "planned_step_count": len(plan["steps"]),
+            "commands_carried_as": "references into the current upload plan, not copied command strings",
+            "remote_observation_carried": False,
+            "source_commit_carried": False,
+            "evidence_boundary": "the plan and remote listing are committed observations of a closure phase; refresh and re-read them at the release head before execution",
         },
         "exact_artifacts": artifacts,
         "decision_space": {
@@ -381,13 +498,17 @@ def hf_item() -> dict[str, Any]:
         ],
         "execution_commands": steps,
         "verification_commands": [
-            command(plan["steps"][-1]["command"], "download the published revision and check checksums", writes="local round-trip directory only", executor="owner", owner_only=True, exact_source=HF_PLAN),
+            closure_reference(f"{HF_PLAN}#steps[{len(plan['steps']) - 1}].command", "download the published revision and check checksums", executor="owner", owner_only=True),
             command("docs/RELEASE_ORDERING.md steps h and i", "audit the returned copy and commit the publish record", writes="post-publication audit/record artifacts", executor="owner", owner_only=True),
         ],
         "consequences": {
-            "effect": plan["effect"],
+            "effect_semantics": {
+                "deletes_remote_paths": plan["effect"]["deleted"] != 0,
+                "overwrites_root_readme": "README.md" in plan["effect"]["overwritten"],
+                "leaves_other_remote_paths_untouched": plan["effect"]["remote_paths_left_untouched"] >= 0,
+            },
             "target": plan["target"],
-            "local_files_in_package": plan["local"],
+            "package_file_inventory_carried": False,
             "package_audit_ok": offline["package"]["audit"]["ok"],
             "rebuild_elsewhere_verdict": offline["package"]["rebuild_elsewhere"]["verdict"],
             "dry_run_hub_changed": offline["package"]["dry_run_replay"]["hub_changed"],
@@ -420,7 +541,7 @@ def hf_item() -> dict[str, Any]:
 
 def _phrase_counts() -> dict[str, dict[str, int]]:
     out = {}
-    for rel in ("CITATION.cff", ".zenodo.json", ARXIV_ABSTRACT, "paper/malha.tex", "paper/blog.md", "README.md", "llms.txt"):
+    for rel in PHRASE_FILES:
         p = ROOT / rel
         text = p.read_text() if p.is_file() else ""
         out[rel] = {"not cheaper": text.count("not cheaper"), "not dearer": text.count("not dearer")}
@@ -436,7 +557,25 @@ def arxiv_item() -> dict[str, Any]:
     without_class = h5["contrasts"]["without_surface_form_class"]
     unresolved = without_class["decision"] == "not_resolved"
     metadata_gap = unresolved and bool(files_holding_directional)
-    abstract_checks = [c for c in preflight["checks"] if "abstract" in c["check"].lower()]
+    abstract_checks = [strip_volatile_json(c) for c in preflight["checks"] if "abstract" in c["check"].lower()]
+    verification = manifest["verification"]
+    verification_semantics = {
+        k: verification[k]
+        for k in (
+            "bbl_reproduced_by_bibtex",
+            "committed_pdf_text_equal",
+            "deterministic_rebuild",
+            "files_read_equal_files_shipped",
+            "generated_macro_pruning_independently_recomputed",
+            "pages_pdflatex",
+            "pages_tectonic",
+            "pending_boxes",
+            "sources_equal_head",
+            "undefined_references",
+            "unused_generated_macro_definitions_in_package",
+        )
+        if k in verification
+    }
     artifacts = [
         artifact(ARXIV_MANIFEST, "committed arXiv package manifest: hashes of the reproducible source package"),
         artifact(ARXIV_PREFLIGHT, "paper preflight report"),
@@ -464,11 +603,10 @@ def arxiv_item() -> dict[str, Any]:
         },
         "current_state": {
             "manifest_note": manifest["note"],
-            "tarball_sha256": manifest["package"]["tarball_sha256"],
-            "tarball_bytes": manifest["package"]["tarball_bytes"],
+            "package_hash_fields_carried": False,
             "main": manifest["package"]["main"],
-            "verification": manifest["verification"],
-            "abstract_field_sha256": sha_path(ROOT / ARXIV_ABSTRACT),
+            "verification_semantics": verification_semantics,
+            "abstract_field_hash_carried": False,
             "h5_without_surface_form_class_decision": without_class["decision"],
             "h5_interval_includes_zero": without_class["ci95"][0] <= 0 <= without_class["ci95"][1],
             "directional_phrase_counts_by_file": counts,
@@ -919,6 +1057,14 @@ def build() -> dict[str, Any]:
         "lane": LANE,
         "status": "post_hoc_no_owner_decision",
         "generated_by": SCRIPT,
+        "dependency_repair": {
+            "decision": DEPENDENCY_REPAIR_DECISION,
+            "rule": "stable upstream inputs are byte-pinned; closure-phase and release-derived artifacts are read only through semantic fields and command references",
+            "owner_dossier_phase": "source: build after the stable owner packets and before the D107 index layer",
+            "closure_phase_rule": "D107 index/preflight/cross_gzip/offline_proof artifacts are refreshed after source paths are fixed; their own gates, not this dossier's byte pins, are the evidence of currency",
+            "volatile_dependencies": VOLATILE_DEPENDENCIES,
+            "fixedpoint_rehearsal": FIXEDPOINT_REL,
+        },
         "inputs_sha256": input_hashes(),
         "owner_items_in_order": ITEM_ORDER,
         "owner_items": by_id,
@@ -943,7 +1089,11 @@ def build() -> dict[str, Any]:
             {
                 "id": "scientific_wording_blocks_arxiv_submission_until_owner_action",
                 "items": ["arxiv_submission"],
-                "reading": "the copy-ready metadata still carries a directional phrase for an unresolved H5 contrast in the committed tree",
+                "reading": (
+                    "the copy-ready metadata still carries a directional phrase for an unresolved H5 contrast in the committed tree"
+                    if by_id["arxiv_submission"]["current_state"]["metadata_wording_gap_present"]
+                    else "the copy-ready metadata does not currently carry the directional phrase for the unresolved H5 contrast; the stop remains armed if that gap returns"
+                ),
             },
             {
                 "id": "frozen_file_choices_need_explicit_owner_entries",
@@ -982,7 +1132,9 @@ def render(rep: dict[str, Any]) -> str:
         "",
         "This dossier consolidates the execution evidence for the seven owner items left open by the wave-16 verifier. **It makes none of the decisions.** No tag is pushed, nothing is uploaded or submitted, no person is asked to adjudicate by this artifact, no revenue or seed-521 option is adopted, and the guarded close is not repointed.",
         "",
-        "The commands below are exact because they are copied or derived from the committed owner packages at build time. They are not executed here. Remote observations remain observations, not live guarantees; every external action must be preceded by the refresh/go-no-go command its own row names at the then-current head.",
+        "Stable owner-package commands below are exact because they are copied or derived from the committed stable inputs at build time. Commands that live in closure-phase artifacts are **references**, not transcriptions: the upload plan and package manifests carry source-commit, hash and remote-observation bytes that the D107 order must regenerate after source paths are fixed. They are not executed here. Remote observations remain observations, not live guarantees; every external action must be preceded by the refresh/go-no-go command its own row names at the then-current head.",
+        "",
+        f"Dependency repair `{DEPENDENCY_REPAIR_DECISION}`: stable upstream inputs remain byte-pinned, while closure-phase/release-derived artifacts carry no byte hash in this dossier. The scratch fixed-point rehearsal is `{FIXEDPOINT_REL}`; its negative control mutates a stable input and must change the dossier.",
         "",
         "| owner item | state now | owner decision file | execution boundary | rollback boundary |",
         "|---|---|---|---|---|",
@@ -997,6 +1149,8 @@ def render(rep: dict[str, Any]) -> str:
             exdesc = "interfaces/transcripts in JSON"
         elif execution and execution[0].get("kind") == "owner_external_action":
             exdesc = "owner external action; no shell command"
+        elif execution and execution[0].get("kind") == "closure_phase_command_reference":
+            exdesc = f"{len(execution)} references into the current closure-phase plan"
         else:
             exdesc = f"{len(execution)} exact command/group rows"
         rollback = x["rollback"].get("honest_boundary") or x["rollback"].get("post_publish") or x["rollback"].get("post_submission") or "see state rollback table"
@@ -1004,7 +1158,7 @@ def render(rep: dict[str, Any]) -> str:
     L += ["", "## Global stops", ""]
     L += [
         "- No known owner decision file exists in this tree: `" + _yn(rep["global_state"]["no_owner_decision_file_exists"]) + "`.",
-        "- A future integration or release commit can stale the underlying package evidence. The dossier is current only as a consolidation of the artifacts it hashes; it is not release authorization at a later head.",
+        "- A future integration or release commit can stale the underlying package evidence. The dossier is current only as a consolidation of the stable artifacts it hashes plus the semantic closure-phase fields it declares; it is not release authorization at a later head.",
         "- Public external effects are not treated as reversible merely because a local artifact can be rebuilt.",
     ]
     for row in rep["cross_item_execution_boundaries"]:
@@ -1016,7 +1170,7 @@ def render(rep: dict[str, Any]) -> str:
             f"### `{item_id}` — {x['owner_item']}",
             "",
             f"- Status: **{x['status']}**; not decided: **{_yn(x['not_decided'])}**.",
-            f"- Exact artifact rows in the JSON: **{len(x['exact_artifacts'])}**; every present non-self-generated row carries a build-time SHA-256.",
+            f"- Exact artifact rows in the JSON: **{len(x['exact_artifacts'])}**; present stable rows carry a build-time SHA-256, while rows marked `not_byte_pinned` are closure/release dependencies carried by phase rather than bytes.",
             "- Stop conditions:",
         ]
         L += [f"  - {s}" for s in x["stop_conditions"]]
@@ -1041,9 +1195,247 @@ def render(rep: dict[str, Any]) -> str:
         "",
         "## Check",
         "",
-        "`make owner-decision-dossier-check` regenerates the dossier in memory, compares both committed files byte-for-byte, verifies the seven-item schema, resolves artifact hashes, checks the known owner-decision files are absent, checks source-specific open states, and refuses hidden weakening of the guarded close. `uv run python scripts/owner_decision_execution_dossier.py verify` is the read-only committed-record check.",
+        "`make owner-decision-dossier-check` regenerates the dossier and scratch fixed-point rehearsal in memory, compares all committed generated files byte-for-byte, verifies the seven-item schema, resolves stable artifact hashes, refuses byte pins on closure/release dependencies, checks the known owner-decision files are absent, checks source-specific open states, and refuses hidden weakening of the guarded close. `uv run python scripts/owner_decision_execution_dossier.py verify` is the read-only committed-record check.",
     ]
     return "\n".join(L) + "\n"
+
+
+# --------------------------------------------------------------- fixed-point rehearsal
+
+def dependency_paths(rep: dict[str, Any]) -> list[str]:
+    """Every file a scratch copy needs for `build()` and `validate_report()`."""
+    paths = set(INPUTS) | set(VOLATILE_DEPENDENCIES) | set(PHRASE_FILES)
+    paths.add("scripts/hf_readiness.py")
+    for item in rep["owner_items"].values():
+        for row in item["exact_artifacts"]:
+            if row.get("expected", "present") == "present":
+                paths.add(row["path"])
+    # The dossier's own outputs are not dependencies. The rehearsal writes the
+    # in-memory baseline into scratch before validating it; copying the committed
+    # outputs instead would make the rehearsal digest depend on the artifact it
+    # is supposed to check.
+    paths.discard(REPORT_REL)
+    paths.discard(DOC_REL)
+    paths.discard(FIXEDPOINT_REL)
+    paths.discard(FIXEDPOINT_DOC_REL)
+    return sorted(paths)
+
+
+def copy_dependency_tree(rep: dict[str, Any], dst: Path) -> dict[str, int]:
+    files = 0
+    nbytes = 0
+    for rel in dependency_paths(rep):
+        src = ROOT / rel
+        if not src.is_file():
+            continue
+        out = dst / rel
+        out.parent.mkdir(parents=True, exist_ok=True)
+        data = src.read_bytes()
+        out.write_bytes(data)
+        files += 1
+        nbytes += len(data)
+    return {"files": files, "bytes": nbytes}
+
+
+def load_scratch_module(scratch: Path):
+    script = scratch / SCRIPT
+    name = "owner_decision_execution_dossier_scratch_" + sha_bytes(str(script).encode())[:16]
+    spec = importlib.util.spec_from_file_location(name, script)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"cannot load scratch module {script}")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def mutate_scalar(value: Any) -> Any:
+    if isinstance(value, bool) or value is None:
+        return value
+    if isinstance(value, int):
+        return value + 1
+    if isinstance(value, float):
+        return value + 1.0
+    if isinstance(value, str):
+        return value + "-volatile-fixedpoint-rehearsal"
+    return value
+
+
+def mutate_volatile_json(value: Any) -> Any:
+    """Change byte/commit/hash/count fields of one volatile artifact copy.
+
+    The mutation deliberately leaves verdicts and not-uploaded state alone. It is
+    a rehearsal of closure regeneration, not a model of every legal rewrite: if a
+    dossier field changes here, that field was still byte- or provenance-dependent.
+    """
+    exact = {
+        "sha256", "hash", "bytes", "commit", "commit_time", "tree", "observed_at",
+        "source_commit", "manifest_sha256", "sha256sums_sha256", "tarball_sha256",
+        "tarball_bytes", "committed_pdf_sha256", "n_files", "added",
+        "remote_paths_left_untouched", "head_at_info", "head_at_refs",
+    }
+    if isinstance(value, dict):
+        out = {}
+        for k, v in value.items():
+            if k in exact or k.endswith("_sha256"):
+                out[k] = mutate_scalar(v) if not isinstance(v, (dict, list)) else mutate_volatile_json(v)
+            elif k == "command" and isinstance(v, str):
+                out[k] = v + " # volatile-fixedpoint-rehearsal"
+            else:
+                out[k] = mutate_volatile_json(v)
+        return out
+    if isinstance(value, list):
+        return [mutate_volatile_json(x) for x in value]
+    return value
+
+
+def mutate_volatile_files(scratch: Path, rels: list[str]) -> dict[str, int]:
+    json_files = 0
+    text_files = 0
+    for rel in rels:
+        p = scratch / rel
+        if not p.is_file():
+            continue
+        if rel.endswith(".json"):
+            data = json.loads(p.read_text())
+            p.write_text(json.dumps(mutate_volatile_json(data), indent=1, sort_keys=True, ensure_ascii=False) + "\n")
+            json_files += 1
+        else:
+            with p.open("a") as fh:
+                fh.write("\nvolatile fixed-point rehearsal mutation\n")
+            text_files += 1
+    return {"json_files": json_files, "text_files": text_files}
+
+
+def fixedpoint_rehearsal() -> dict[str, Any]:
+    """Run the dossier build in scratch, mutate volatile closure bytes, then rebuild.
+
+    Nothing in the committed tree is changed. The positive row must be byte-for-byte
+    fixed; the negative stable-input control must move the dossier, proving that the
+    redesign has not simply stopped depending on evidence.
+    """
+    base_report = build()
+    with tempfile.TemporaryDirectory(prefix="owner-dossier-fixedpoint-") as tmp:
+        scratch = Path(tmp) / "tree"
+        scratch.mkdir()
+        copied = copy_dependency_tree(base_report, scratch)
+        mod = load_scratch_module(scratch)
+        for rel in (mod.REPORT_REL, mod.DOC_REL):
+            p = scratch / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text("")
+        before = mod.build()
+        before_bytes = mod.canon(before)
+        (scratch / mod.REPORT_REL).parent.mkdir(parents=True, exist_ok=True)
+        (scratch / mod.REPORT_REL).write_text(before_bytes)
+        (scratch / mod.DOC_REL).parent.mkdir(parents=True, exist_ok=True)
+        (scratch / mod.DOC_REL).write_text(mod.render(before))
+        shape_errors = mod.validate_report(before)
+        volatile_rels = sorted({rel for rel in dependency_paths(base_report) if mod.volatile_artifact_phase(rel)})
+        mutations = mutate_volatile_files(scratch, volatile_rels)
+        after = mod.build()
+        after_bytes = mod.canon(after)
+        stable_control_path = "docs/HF_UPLOAD_RUNBOOK.md"
+        with (scratch / stable_control_path).open("a") as fh:
+            fh.write("\nstable-input negative control mutation\n")
+        stable_after_bytes = mod.canon(mod.build())
+    volatile_fixed = before_bytes == after_bytes
+    stable_moves = before_bytes != stable_after_bytes
+    rows = [
+        {
+            "id": "closure_volatile_bytes_regenerated",
+            "mutated_files": volatile_rels,
+            "expected": "dossier bytes identical",
+            "holds": volatile_fixed,
+            "reading": "source pins, artifact hashes/sizes, remote-observation fields and closure-phase command text may be regenerated without dossier staleness",
+        },
+        {
+            "id": "stable_input_negative_control",
+            "mutated_files": [stable_control_path],
+            "expected": "dossier bytes differ",
+            "holds": stable_moves,
+            "reading": "a stable upstream input remains byte-pinned; the rehearsal did not weaken evidence dependency",
+        },
+    ]
+    ok = volatile_fixed and stable_moves and not shape_errors
+    return {
+        "_schema": FIXEDPOINT_SCHEMA,
+        "decision": DEPENDENCY_REPAIR_DECISION,
+        "status": "pass" if ok else "fail",
+        "generated_by": SCRIPT,
+        "scratch": {
+            "kind": "temporary dependency-only copy",
+            "committed_tree_mutated": False,
+            "path_in_report": None,
+            "copied": copied,
+        },
+        "baseline_scratch_validation_errors": shape_errors,
+        "volatile_dependency_policy": VOLATILE_DEPENDENCIES,
+        "mutations": mutations,
+        "rows": rows,
+        "digests": {
+            "before_volatile_mutation_sha256": sha_bytes(before_bytes.encode()),
+            "after_volatile_mutation_sha256": sha_bytes(after_bytes.encode()),
+            "after_stable_control_sha256": sha_bytes(stable_after_bytes.encode()),
+        },
+        "verdict": {
+            "volatile_closure_regeneration_is_fixed_point": volatile_fixed,
+            "stable_input_negative_control_moves_dossier": stable_moves,
+            "scratch_baseline_validates": not shape_errors,
+            "no_owner_decision_written": True,
+        },
+        "limits": [
+            "the rehearsal mutates a dependency-only scratch copy; it does not run the D107 closure order",
+            "semantic fields such as uploaded=false, blocker/credential state, verdicts and wording controls are intentionally not mutated away",
+            "a changed semantic verdict or go/no-go state is still expected to change or fail the dossier",
+        ],
+    }
+
+
+def validate_fixedpoint(fp: dict[str, Any]) -> list[str]:
+    bad = []
+    if fp.get("_schema") != FIXEDPOINT_SCHEMA:
+        bad.append("fixed-point rehearsal schema is wrong")
+    if fp.get("decision") != DEPENDENCY_REPAIR_DECISION:
+        bad.append("fixed-point rehearsal decision is not the dependency repair entry")
+    rows = {r.get("id"): r for r in fp.get("rows", [])}
+    if rows.get("closure_volatile_bytes_regenerated", {}).get("holds") is not True:
+        bad.append("volatile closure mutation is not a byte fixed point")
+    if rows.get("stable_input_negative_control", {}).get("holds") is not True:
+        bad.append("stable-input negative control does not move the dossier")
+    if fp.get("baseline_scratch_validation_errors"):
+        bad.append("the scratch baseline does not validate")
+    if fp.get("scratch", {}).get("committed_tree_mutated") is not False:
+        bad.append("the rehearsal does not state that the committed tree was unmutated")
+    if fp.get("verdict", {}).get("no_owner_decision_written") is not True:
+        bad.append("fixed-point rehearsal no-owner-decision boundary is absent")
+    if fp.get("status") != "pass":
+        bad.append("fixed-point rehearsal status is not pass")
+    return bad
+
+
+def render_fixedpoint(fp: dict[str, Any]) -> str:
+    lines = [
+        "# Owner dossier fixed-point rehearsal (D244, post hoc)",
+        "",
+        f"Generated by `{SCRIPT}`. The rehearsal copies only the dossier's dependency files into a temporary scratch tree, mutates volatile closure/release bytes there, and rebuilds. The committed tree is not mutated. No owner decision is written or made.",
+        "",
+        "| row | expected | holds | reading |",
+        "|---|---|---|---|",
+    ]
+    for row in fp["rows"]:
+        lines.append(f"| `{row['id']}` | {row['expected']} | {_yn(row['holds'])} | {row['reading']} |")
+    lines += [
+        "",
+        f"- Scratch baseline validation errors: **{len(fp['baseline_scratch_validation_errors'])}**.",
+        f"- Dependency files copied into scratch: **{fp['scratch']['copied']['files']}**.",
+        "- The absolute scratch path is deliberately not carried into the committed artifact.",
+        "",
+        "## Limits",
+        "",
+    ]
+    lines += [f"- {x}" for x in fp["limits"]]
+    return "\n".join(lines) + "\n"
 
 
 def validate_report(rep: dict[str, Any], *, committed: bool = False) -> list[str]:
@@ -1078,7 +1470,13 @@ def validate_report(rep: dict[str, Any], *, committed: bool = False) -> list[str
                 bad.append(f"{item_id}: artifact {row['path']} is absent")
             if expected.startswith("absent") and p.exists():
                 bad.append(f"{item_id}: artifact/decision file {row['path']} exists")
-            if p.is_file() and not row.get("self_generated") and row.get("sha256") != sha_path(p):
+            phase = volatile_artifact_phase(row["path"])
+            if phase is not None:
+                if row.get("pinning") != "not_byte_pinned" or row.get("dependency_phase") != phase:
+                    bad.append(f"{item_id}: volatile artifact {row['path']} is not marked as an unpinned {phase} dependency")
+                if "sha256" in row or "bytes" in row:
+                    bad.append(f"{item_id}: volatile artifact {row['path']} carries a byte pin")
+            elif p.is_file() and not row.get("self_generated") and row.get("sha256") != sha_path(p):
                 bad.append(f"{item_id}: artifact {row['path']} sha256 is not current")
             if "packet_manifest_sha256" in row and row.get("sha256") != row["packet_manifest_sha256"]:
                 bad.append(f"{item_id}: artifact {row['path']} does not match its packet manifest pin")
@@ -1095,6 +1493,35 @@ def validate_report(rep: dict[str, Any], *, committed: bool = False) -> list[str
             bad.append(f"input {rel} is absent")
         elif digest != sha_path(p):
             bad.append(f"input {rel} is stale or mis-hashed")
+    pinned_volatile = sorted(set(rep.get("inputs_sha256", {})) & set(VOLATILE_DEPENDENCIES))
+    if pinned_volatile:
+        bad.append(f"volatile closure/release dependencies are byte-pinned as inputs: {pinned_volatile}")
+    dep = rep.get("dependency_repair", {})
+    if dep.get("decision") != DEPENDENCY_REPAIR_DECISION or dep.get("volatile_dependencies") != VOLATILE_DEPENDENCIES:
+        bad.append("dependency repair policy is absent or not the declared volatile-input policy")
+    try:
+        plan = load_json(HF_PLAN)
+        hf_text = json.dumps(items.get("huggingface_upload", {}), sort_keys=True, ensure_ascii=False)
+        forbidden_hf = [
+            plan.get("source_commit"), plan.get("manifest_sha256"), plan.get("sha256sums_sha256"),
+            (plan.get("remote") or {}).get("sha"), (plan.get("remote") or {}).get("observed_at"),
+            *[s.get("command") for s in plan.get("steps", [])],
+        ]
+        if any(v and str(v) in hf_text for v in forbidden_hf):
+            bad.append("Hugging Face item transcribes a volatile source/hash/observation/command field")
+        if items["huggingface_upload"]["execution_commands"][0].get("kind") != "closure_phase_command_reference":
+            bad.append("Hugging Face execution rows are not closure-phase references")
+        manifest = load_json(ARXIV_MANIFEST)
+        arx_text = json.dumps(items.get("arxiv_submission", {}), sort_keys=True, ensure_ascii=False)
+        forbidden_arxiv = [
+            manifest["package"].get("tarball_sha256"), str(manifest["package"].get("tarball_bytes")),
+        ]
+        if any(v and str(v) in arx_text for v in forbidden_arxiv):
+            bad.append("arXiv item transcribes a volatile tarball hash or size field")
+        if "verification" in items["arxiv_submission"]["current_state"]:
+            bad.append("arXiv item carries the raw manifest verification object rather than its semantic projection")
+    except (KeyError, TypeError, json.JSONDecodeError) as exc:
+        bad.append(f"volatile-dependency validation shape error: {exc}")
     try:
         preg = items["prereg_v3_push"]["current_state"]
         if preg["verdict"] != "no_push" or preg["class"] != "awaiting_owner_decision":
@@ -1146,7 +1573,8 @@ def validate_report(rep: dict[str, Any], *, committed: bool = False) -> list[str
 
 def check() -> list[str]:
     rep = build()
-    bad = validate_report(rep)
+    fp = fixedpoint_rehearsal()
+    bad = validate_report(rep) + validate_fixedpoint(fp)
     if not REPORT.is_file():
         bad.append(f"{REPORT_REL} is absent: run make owner-decision-dossier")
     elif REPORT.read_text() != canon(rep):
@@ -1155,6 +1583,14 @@ def check() -> list[str]:
         bad.append(f"{DOC_REL} is absent: run make owner-decision-dossier")
     elif DOC.read_text() != render(rep):
         bad.append(f"{DOC_REL} is not the rendering of the dossier: run make owner-decision-dossier")
+    if not FIXEDPOINT.is_file():
+        bad.append(f"{FIXEDPOINT_REL} is absent: run make owner-decision-dossier")
+    elif FIXEDPOINT.read_text() != canon(fp):
+        bad.append(f"{FIXEDPOINT_REL} is not what the script writes now: run make owner-decision-dossier")
+    if not FIXEDPOINT_DOC.is_file():
+        bad.append(f"{FIXEDPOINT_DOC_REL} is absent: run make owner-decision-dossier")
+    elif FIXEDPOINT_DOC.read_text() != render_fixedpoint(fp):
+        bad.append(f"{FIXEDPOINT_DOC_REL} is not the rendering of the fixed-point rehearsal: run make owner-decision-dossier")
     if not rep["verdict"]["seven_owner_items_present"]:
         bad.append("verdict: seven owner items are not present")
     if not rep["verdict"]["all_items_not_decided"]:
@@ -1176,15 +1612,29 @@ def verify() -> list[str]:
         bad.append(f"{DOC_REL} is absent")
     elif not DOC.read_text().startswith("# Owner decision execution dossier"):
         bad.append(f"{DOC_REL} is not the dossier rendering")
+    if not FIXEDPOINT.is_file():
+        bad.append(f"{FIXEDPOINT_REL} is absent")
+    else:
+        try:
+            bad += validate_fixedpoint(json.loads(FIXEDPOINT.read_text()))
+        except json.JSONDecodeError:
+            bad.append(f"{FIXEDPOINT_REL} is not JSON")
+    if not FIXEDPOINT_DOC.is_file():
+        bad.append(f"{FIXEDPOINT_DOC_REL} is absent")
+    elif not FIXEDPOINT_DOC.read_text().startswith("# Owner dossier fixed-point rehearsal"):
+        bad.append(f"{FIXEDPOINT_DOC_REL} is not the fixed-point rehearsal rendering")
     return bad
 
 
 def write() -> None:
     rep = build()
+    fp = fixedpoint_rehearsal()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     REPORT.write_text(canon(rep))
     DOC.write_text(render(rep))
-    print(f"owner decision dossier: wrote {REPORT_REL} and {DOC_REL}; no decision made")
+    FIXEDPOINT.write_text(canon(fp))
+    FIXEDPOINT_DOC.write_text(render_fixedpoint(fp))
+    print(f"owner decision dossier: wrote {REPORT_REL}, {DOC_REL}, {FIXEDPOINT_REL} and {FIXEDPOINT_DOC_REL}; no decision made")
 
 
 def main(argv: list[str] | None = None) -> int:

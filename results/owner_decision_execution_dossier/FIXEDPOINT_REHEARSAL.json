@@ -1,0 +1,97 @@
+{
+ "_schema": "malha-owner-decision-dossier-fixedpoint/1",
+ "baseline_scratch_validation_errors": [],
+ "decision": "D244",
+ "digests": {
+  "after_stable_control_sha256": "8173e3cf165d66ab6c37d4c50211da9b661f6ee1e567c61bdae151f8cea47771",
+  "after_volatile_mutation_sha256": "0253e706c068a5e6247b1251439bc74ed7a8125c7322e793e978a2a4a3b9984e",
+  "before_volatile_mutation_sha256": "0253e706c068a5e6247b1251439bc74ed7a8125c7322e793e978a2a4a3b9984e"
+ },
+ "generated_by": "scripts/owner_decision_execution_dossier.py",
+ "limits": [
+  "the rehearsal mutates a dependency-only scratch copy; it does not run the D107 closure order",
+  "semantic fields such as uploaded=false, blocker/credential state, verdicts and wording controls are intentionally not mutated away",
+  "a changed semantic verdict or go/no-go state is still expected to change or fail the dossier"
+ ],
+ "mutations": {
+  "json_files": 10,
+  "text_files": 6
+ },
+ "rows": [
+  {
+   "expected": "dossier bytes identical",
+   "holds": true,
+   "id": "closure_volatile_bytes_regenerated",
+   "mutated_files": [
+    "docs/HF_CROSS_GZIP.md",
+    "docs/HF_OFFLINE_PROOF.md",
+    "docs/HF_VIEWER_LOADABILITY.md",
+    "docs/PAPER_PREFLIGHT.md",
+    "paper/arxiv/MANIFEST.json",
+    "paper/arxiv/PREFLIGHT.json",
+    "release/hf-v2.2/BUILDINFO.json",
+    "release/hf-v2.2/MANIFEST.json",
+    "release/hf-v2.2/REMOTE_STATE.json",
+    "release/hf-v2.2/SHA256SUMS",
+    "release/hf-v2.2/UPLOAD_PLAN.json",
+    "release/hf-v2.2/UPLOAD_PLAN.md",
+    "release/hf-v2.2/VERSIONS.json",
+    "results/release/hf_cross_gzip.json",
+    "results/release/hf_offline_proof.json",
+    "results/release/hf_viewer_loadability.json"
+   ],
+   "reading": "source pins, artifact hashes/sizes, remote-observation fields and closure-phase command text may be regenerated without dossier staleness"
+  },
+  {
+   "expected": "dossier bytes differ",
+   "holds": true,
+   "id": "stable_input_negative_control",
+   "mutated_files": [
+    "docs/HF_UPLOAD_RUNBOOK.md"
+   ],
+   "reading": "a stable upstream input remains byte-pinned; the rehearsal did not weaken evidence dependency"
+  }
+ ],
+ "scratch": {
+  "committed_tree_mutated": false,
+  "copied": {
+   "bytes": 13041578,
+   "files": 122
+  },
+  "kind": "temporary dependency-only copy",
+  "path_in_report": null
+ },
+ "status": "pass",
+ "verdict": {
+  "no_owner_decision_written": true,
+  "scratch_baseline_validates": true,
+  "stable_input_negative_control_moves_dossier": true,
+  "volatile_closure_regeneration_is_fixed_point": true
+ },
+ "volatile_dependency_policy": {
+  "paper/arxiv/MANIFEST.json": {
+   "phase": "source_derived_package",
+   "semantic_use": "package verification booleans/counts, not tarball or member hashes"
+  },
+  "paper/arxiv/PREFLIGHT.json": {
+   "phase": "preflight",
+   "semantic_use": "abstract check names/statuses with hashes removed"
+  },
+  "release/hf-v2.2/UPLOAD_PLAN.json": {
+   "phase": "index",
+   "semantic_use": "not-uploaded state, target, mode, blocker presence and step count; exact commands stay in the current plan"
+  },
+  "results/release/hf_cross_gzip.json": {
+   "phase": "cross_gzip",
+   "semantic_use": "the reproducibility summary, not archive bytes or source pins"
+  },
+  "results/release/hf_offline_proof.json": {
+   "phase": "offline_proof",
+   "semantic_use": "not-uploaded state and package/rebuild/dry-run verdicts"
+  },
+  "results/release/hf_viewer_loadability.json": {
+   "phase": "release_derived_evidence",
+   "semantic_use": "the card-statement verdict only"
+  }
+ }
+}

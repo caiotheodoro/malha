@@ -166,12 +166,12 @@ git -C /tmp/prereg-v3-staged push --porcelain --no-follow-tags https://github.co
 | `results/provenance/prereg_v3_closure.json` | `54ad3e1fd30dfe4aa2a1dc0d6ac550e324ea70f72db7b8683cda28017ce419a4` |
 | `results/provenance/prereg_v3_objects.json` | `376a2bcff9ecd62919cab389947eb40e821913dea4fb470d76f18b047333db78` |
 | `results/provenance/prereg_v3_proof.json` | `dd8be7e8c9a046a6e167a2eb182d332a2b988446def922b6535ff6b90d13f471` |
-| `results/provenance/prereg_v3_owner_package.json` | `1fad519d55f05ee289cfe63b522433810c338a7f92b68ecc31f8cc6094e17458` |
-| `results/provenance/prereg_v3_execution_pack.json` | `3bed52eb4c8696e0f4eed451334dc3d5f4fed5b77e306169034d1a7822b2a38c` |
-| `results/provenance/tag_audit.json` | `f76fb4a20074c6134f3faa54000a5822e3314de6be7517eafb65d8bcd1eaa06a` |
+| `results/provenance/prereg_v3_owner_package.json` | `653490daa2c5d99d08214acab6a9e4d5acc68712f5c485a543d7aabb6dfa747e` |
+| `results/provenance/prereg_v3_execution_pack.json` | `c0b79b743f70974c00b958ad6f0dbdfa4b29db2198432a4db6599877c7b42286` |
+| `results/provenance/tag_audit.json` | `785f6137794e3f86dabafe5ea9298a89bc63ac95f3c469e757f8b82e892bf035` |
 | `results/provenance/prereg_v3_owner_preflight.json` | `066a9cb419c496247b952828a5691e77d6ffb87ce4d548d78a329feb3465ca24` |
 | `results/provenance/prereg_v3_owner_postflight.json` | `5ad102a919d50ac140e8c16cc5987c2f7c9ff83df650a67122e03b3ba0d3f8ed` |
 | `results/provenance/prereg_v3_certificate_observation.json` | `0c67ea361191d700a21ac5b4047aea6c6956d17f176299ff0966627e7991be43` |
 | `results/provenance/prereg_v3_owner_decision.json` | not in the tree |
 
-SHA-256 of the certificate's body (canonical JSON without this field): `43332ea874ea50ba18bdda2bb95b6c2d174d9c6dc31b726405245e886a8c64d7`
+SHA-256 of the certificate's body (canonical JSON without this field): `eca9ab92c96b03f1f32a5fc5726bbe658a043b96db0b45237c4e09ba2f1812da`

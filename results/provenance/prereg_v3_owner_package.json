@@ -412,9 +412,9 @@
    },
    {
     "path": "results/provenance/tag_audit.json",
-    "bytes": 3060,
-    "sha256": "f76fb4a20074c6134f3faa54000a5822e3314de6be7517eafb65d8bcd1eaa06a",
-    "git_blob": "2c8218e09d38673364c78eb8e0ac51ed2b2b2f95"
+    "bytes": 3062,
+    "sha256": "785f6137794e3f86dabafe5ea9298a89bc63ac95f3c469e757f8b82e892bf035",
+    "git_blob": "6560579ad60c2d72b7c5ce8eda7e5d5b8c1079bc"
    },
    {
     "path": "scripts/prereg_v3_proof.py",
@@ -707,8 +707,8 @@
   ],
   "missing": [],
   "n_files": 63,
-  "bytes": 1934286,
-  "listing_sha256": "f861ff65b537a02d07cf65af115e319a529a2a5f5e6c45cafa53fdaf6114de04",
+  "bytes": 1934288,
+  "listing_sha256": "5f9985a59d78462fa21f1e843dabb596146c48e82bd755b168378f431bd4d751",
   "not_in_the_list": [
    {
     "path": "docs/PREREG_V3_TAG_RUNBOOK.md",

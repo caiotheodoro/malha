@@ -394,13 +394,13 @@ By stand-in, with no repository that holds a tag. The gate controls start from t
 | `results/provenance/prereg_v3_closure.json` | `54ad3e1fd30dfe4aa2a1dc0d6ac550e324ea70f72db7b8683cda28017ce419a4` |
 | `results/provenance/prereg_v3_objects.json` | `376a2bcff9ecd62919cab389947eb40e821913dea4fb470d76f18b047333db78` |
 | `results/provenance/prereg_v3_proof.json` | `dd8be7e8c9a046a6e167a2eb182d332a2b988446def922b6535ff6b90d13f471` |
-| `results/provenance/tag_audit.json` | `f76fb4a20074c6134f3faa54000a5822e3314de6be7517eafb65d8bcd1eaa06a` |
-| `results/provenance/prereg_v3_owner_package.json` | `1fad519d55f05ee289cfe63b522433810c338a7f92b68ecc31f8cc6094e17458` |
-| `docs/PREREG_V3_OWNER_PACKAGE.md` | `bd0736d5af3474a357ce88978f4b2692b42983d921e7a5d14510e0d220090989` |
-| `results/provenance/prereg_v3_execution_pack.json` | `3bed52eb4c8696e0f4eed451334dc3d5f4fed5b77e306169034d1a7822b2a38c` |
-| `docs/PREREG_V3_EXECUTION_PACK.md` | `6b5a880513f3a406ec98385bde0439b5d7d0681a528a1342283e7de18d4b3850` |
-| `results/provenance/prereg_v3_execution_certificate.json` | `5e450a06547c7420457dc1022651595952892606628f58d77c67c8cd9a20d650` |
-| `docs/PREREG_V3_EXECUTION_CERTIFICATE.md` | `9d2e080903b1113fa758ff67bd00545fd1f3ad6d19e710f52fa7c6eb7c28af44` |
+| `results/provenance/tag_audit.json` | `785f6137794e3f86dabafe5ea9298a89bc63ac95f3c469e757f8b82e892bf035` |
+| `results/provenance/prereg_v3_owner_package.json` | `653490daa2c5d99d08214acab6a9e4d5acc68712f5c485a543d7aabb6dfa747e` |
+| `docs/PREREG_V3_OWNER_PACKAGE.md` | `1ef8136d7f9b06dd0f02f622d13f93dc2c868b0de7066b19e78c35ff7e70244f` |
+| `results/provenance/prereg_v3_execution_pack.json` | `c0b79b743f70974c00b958ad6f0dbdfa4b29db2198432a4db6599877c7b42286` |
+| `docs/PREREG_V3_EXECUTION_PACK.md` | `65d77f0fa3519059b4d31d0a2f792cc9bfda7e0c29484bf92c0883988e6df5fe` |
+| `results/provenance/prereg_v3_execution_certificate.json` | `6dc1936aee896c29bb8c1b3ff9304018b9700278120fd33fcca5d15c4a407944` |
+| `docs/PREREG_V3_EXECUTION_CERTIFICATE.md` | `2181f0a843d89779eafa59c79508dcaed3f0fdfe54c9c3ae01f84a7c60b0560c` |
 | `results/provenance/prereg_v3_owner_preflight.json` | `066a9cb419c496247b952828a5691e77d6ffb87ce4d548d78a329feb3465ca24` |
 | `results/provenance/prereg_v3_owner_postflight.json` | `5ad102a919d50ac140e8c16cc5987c2f7c9ff83df650a67122e03b3ba0d3f8ed` |
 | `results/provenance/prereg_v3_certificate_observation.json` | `0c67ea361191d700a21ac5b4047aea6c6956d17f176299ff0966627e7991be43` |
@@ -408,4 +408,4 @@ By stand-in, with no repository that holds a tag. The gate controls start from t
 | `docs/PREREG_V3_TAG_RUNBOOK.md` | `ef17e2684008b3e97560f103c83f59ecdd2a2ed28f49281b9b286e545f53e40b` |
 | `PRE-REGISTRATION-V3.md` | `c64e08742ec148a199ad84fcb13d9c34dc55de172a0e5bc3b310eb5efcb084df` |
 
-SHA-256 of the packet's body (canonical JSON without this field): `f9201b27934107c0dbf5b174e5bc6685af4f1010fd773c9aa17f11b6b9a51a1b`
+SHA-256 of the packet's body (canonical JSON without this field): `9f74075d4d93af056e50e85184934448351159cce27a26de7f54b8193380dd95`

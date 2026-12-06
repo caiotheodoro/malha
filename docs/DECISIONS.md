@@ -20838,3 +20838,70 @@ then unmerge the ten worker branches named above. Reversal restores the
 uncoordinated lane states; it does not delete stored red or green evidence as
 evidence, does not close or validate any wave, does not execute a container or
 third-party replication packet, and does not perform an owner action.
+
+## D281 — wave-21 lane `h5-falsepositive-scientific-deepening` — POST HOC: an exhaustive H5 false-positive forgiveness lattice bounds decision leverage, while rework-only adjudication cannot move semantic/format recall accounting (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, no false-positive verdict was written or inferred, no owner decision
+was made, and nothing was tagged, uploaded, submitted or opened as a pull
+request. No registered point, interval, decision or scientific status changes.
+
+- **Defect.** The uniform-q false-positive bound of D064 and the H5 utility
+  bridge of D278 left three boundaries easy to collapse: which mechanical
+  false-positive categories carry decision leverage if a future auditor
+  upholds them, whether false-positive adjudication can alter the
+  semantic-versus-format recall decomposition, and what the committed sample
+  design says before one verdict exists.
+- **Addition.** `scripts/posthoc_h5_fp_consequences.py` reads only committed
+  episode rows, the committed false-positive audit population and audit
+  artifact, and the committed H5 statistical and semantic-utility artifacts.
+  It writes `results/v22_h5_fp_consequences/h5_fp_consequences.json` and
+  `results/v22_h5_fp_consequences/SUMMARY.md`. It runs no world, episode,
+  model or provider and is not a step of `scripts/rebuild_v22.sh`.
+- **Decision leverage.** The artifact enumerates every all-or-none subset of
+  the mechanical agent-originated categories on one shared world-resampling
+  stream. The empty and full vertices are controls and reproduce the committed
+  uniform-q endpoints exactly. Every vertex keeps the registered H5 decision.
+  The artifact also states the arithmetic reason for partial selections: every
+  forgiven item has the same committed rework price and every per-world
+  adjustment is nonnegative in this one-sided frame, so no partial selection
+  can reverse the registered direction within the frame. That negative result
+  bounds adjudication leverage; it does not say any flag is defensible.
+- **Semantic/format boundary.** False-positive forgiveness subtracts rework
+  only. It cannot change matched defects, missed-defect exposure, the
+  surface-form or semantic recovery terms, or the observed semantic-utility
+  share. The artifact keeps the unresolved component ordering and the fragile
+  assumed semantic reference level visible. A false positive whose claimed
+  class is semantic is not semantic recall evidence. The surface date-format
+  class is absent from the agent-originated false-positive claims in this one
+  cell; the artifact presents that as a committed-row description, not a law.
+- **Adjudication value.** The artifact recomputes the stratified sample's
+  worst-case binomial design scale at one half, with finite-population scaling
+  and stratum weights, and converts that scale to the committed rework-price
+  units. Reliability rows are not counted as extra primary observations. This
+  is planning arithmetic before verdicts, not an inferred uphold rate or a
+  confidence interval.
+- **Controls.** The generated wording controls mark reversal of H5 by this
+  adjudication frame and movement of the semantic/format split as contradicted;
+  truth measurement, semantic-recall evidence from false-positive claims and
+  confirmatory status as forbidden; and an uphold-rate estimate as not
+  measured while no verdict exists. Guards hold input hashes, lattice
+  exhaustion, exact endpoint reproduction, rework-not-recall accounting,
+  complementarity of the utility-share frame, absence of fabricated verdicts
+  and framing consistency. A guard failure requires a new dated entry and
+  rewording, not silent prose repair.
+- **Not done here.** No human adjudication, reconciliation, import or verdict
+  was performed. No registered reading moves. No floor repaired for the
+  reworded semantics was written or run. No paper, README, blog, release
+  metadata or frozen prose is edited. The artifact does not measure new floor
+  evidence, false negatives, causal false-positive prices or truth outside the
+  scorer's injected-defect frame.
+
+Reversal clause: delete `scripts/posthoc_h5_fp_consequences.py`,
+`results/v22_h5_fp_consequences/`,
+`tests/test_posthoc_h5_fp_consequences.py`, the pointer in `docs/HANDOFF.md`,
+and this entry. Reversal removes only this post hoc consequence analysis; it
+does not alter a frozen file, sealed input, registered result, human verdict,
+owner decision, upload, tag, submission or pull request.

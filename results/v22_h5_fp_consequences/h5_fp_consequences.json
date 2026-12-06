@@ -1,0 +1,767 @@
+{
+ "adjudication_design_precision": {
+  "brl_per_world_for_unit_uphold_share": 375.0,
+  "n_agent_originated_population": 45,
+  "reliability_rows_are_not_extra_primary_observations": true,
+  "same_scale_times_worst_case_sd": 30.276503540974918,
+  "strata": {
+   "class_present_uncited": {
+    "inclusion_fraction": 1.0,
+    "population": 1,
+    "reliability": 1,
+    "sampled": 1,
+    "variance_contribution_at_one_half": 0.0,
+    "weight_in_agent_originated_population": 0.022222222222222223,
+    "worst_case_within_stratum_sd_at_one_half": 0.0
+   },
+   "no_injected_counterpart": {
+    "inclusion_fraction": 0.35714285714285715,
+    "population": 28,
+    "reliability": 4,
+    "sampled": 10,
+    "variance_contribution_at_one_half": 0.006222222222222222,
+    "weight_in_agent_originated_population": 0.6222222222222222,
+    "worst_case_within_stratum_sd_at_one_half": 0.1267731382092775
+   },
+   "on_benign_texture": {
+    "inclusion_fraction": 0.8333333333333334,
+    "population": 12,
+    "reliability": 4,
+    "sampled": 10,
+    "variance_contribution_at_one_half": 0.00029629629629629624,
+    "weight_in_agent_originated_population": 0.26666666666666666,
+    "worst_case_within_stratum_sd_at_one_half": 0.06454972243679027
+   },
+   "other_class_at_defect_anchor": {
+    "inclusion_fraction": 1.0,
+    "population": 4,
+    "reliability": 2,
+    "sampled": 4,
+    "variance_contribution_at_one_half": 0.0,
+    "weight_in_agent_originated_population": 0.08888888888888889,
+    "worst_case_within_stratum_sd_at_one_half": 0.0
+   }
+  },
+  "what": "design-scale arithmetic under the committed seeded stratified sample; not an inferred uphold rate, not a confidence interval, and not evidence that the deterministic hash ranks are random draws",
+  "worst_case_uphold_share_sd_at_one_half": 0.08073734277593311
+ },
+ "cell": {
+  "agent": "agent_v2_fixed+glm-flash",
+  "floor": "ocr_rules_book4",
+  "fp_rework_brl": 250.0,
+  "mode": "permissive",
+  "n_worlds": 30,
+  "noise": "clean",
+  "pool": "v22_subtle",
+  "slice": "all"
+ },
+ "evidential_status": "exploratory",
+ "generated_by": "scripts/posthoc_h5_fp_consequences.py",
+ "guards": {
+  "report": [
+   {
+    "holds": true,
+    "id": "input_hashes_current",
+    "what": "every named committed input still has the hash the artifact was built from"
+   },
+   {
+    "holds": true,
+    "id": "scenario_lattice_is_exhaustive",
+    "what": "the lattice has every subset of the four agent-originated mechanical categories"
+   },
+   {
+    "holds": true,
+    "id": "uniform_q_endpoints_reproduce_fp_audit",
+    "what": "the empty and full vertices reproduce the committed q endpoints exactly"
+   },
+   {
+    "holds": true,
+    "id": "forgiveness_moves_rework_not_recall",
+    "what": "every scenario's false-positive-term shift equals its margin uplift and recall is unchanged"
+   },
+   {
+    "holds": true,
+    "id": "semantic_surface_share_frame_remains_a_complement",
+    "what": "the copied observed utility shares remain complements and are not recomputed as causal shares"
+   },
+   {
+    "holds": true,
+    "id": "no_human_verdict_or_truth_fabricated",
+    "what": "the hand audit is still not done and the artifact carries no verdicts"
+   },
+   {
+    "holds": true,
+    "id": "framing_statuses_as_declared",
+    "what": "the wording-control statuses are the ones the committed fields imply"
+   }
+  ],
+  "route": {
+   "what": "a guard that does not hold is a new dated entry and rewording, not silent prose repair"
+  }
+ },
+ "hand_audit": {
+  "auditors": [],
+  "n_verdicts": 0,
+  "note": "no completed sheet under results/v22/fp_audit/verdicts/: no false positive of an agent arm has been judged by a person",
+  "status": "not_done"
+ },
+ "inputs": {
+  "episodes": {
+   "path": "results/v22/episodes_v22.jsonl",
+   "sha256": "a6ab72b9451a13f4ec571d5d52ec239ecfe02e80d4b5e069adad0e1bb02f920a"
+  },
+  "fp_audit": {
+   "path": "results/v22/fp_audit/fp_audit.json",
+   "sha256": "45bad5cf46b9dbed3b18b8bed3a911fce0fef78dca84da1bb3468d8b2c07f3f5"
+  },
+  "fp_population": {
+   "path": "results/v22/fp_audit/fp_population.jsonl",
+   "sha256": "617a84f4139dee63330757b49721b607d3008a01b88ec4234e9984bad92b32e8"
+  },
+  "h5_semantic_utility": {
+   "path": "results/v22_h5_semantic_utility/h5_semantic_utility.json",
+   "sha256": "e344204602c127767153fa2f915d92585decd34adad528a7a0c565950191a2af"
+  },
+  "h5_statistical": {
+   "path": "results/v22_h5_statistical/h5_statistical.json",
+   "sha256": "ec21da2e82eeca55f866cb0b2e29770222c3a7420bf1c08741858d115c3b4b20"
+  },
+  "registered_analysis": {
+   "path": "results/v22/registered_analysis.json",
+   "sha256": "7c0936e895fe01ba369e7564c7e6b1e33f5287f14fd87e557f9ae9bafdda004b"
+  }
+ },
+ "lane": "h5-falsepositive-scientific-deepening",
+ "limits": [
+  "post hoc: the categories, sample and consequence questions were fixed after the v2.2 rows existed",
+  "one cell, clean scans, one agent arm, one episode per world",
+  "no false positive has been judged by a person; every uphold scenario is arithmetic, not truth",
+  "forgiveness is one-sided for agent-originated false positives and cannot represent new floor evidence",
+  "the scenario vertices are all-or-none category stresses; partial rates are linear mixtures, not independent measurements",
+  "false-positive forgiveness changes rework only and cannot repair the unpaired-wording-pool limitation of the semantic decomposition",
+  "the semantic reference level remains arithmetic under an assumption, not a measured repaired rule",
+  "design precision is a worst-case planning scale, not a confidence interval or an inferred uphold rate"
+ ],
+ "not_a_registered_reading": "H5 as registered is unchanged. No episode, world, model or provider was run; no false-positive verdict exists or is fabricated here.",
+ "population": {
+  "agent_originated": 45,
+  "by_category": [
+   {
+    "agent_originated_count": 1,
+    "category": "class_present_uncited",
+    "maximum_one_sided_uplift_brl_per_world": 8.333333333333334,
+    "sampled": 1,
+    "share_of_agent_originated": 0.022222222222222223
+   },
+   {
+    "agent_originated_count": 28,
+    "category": "no_injected_counterpart",
+    "maximum_one_sided_uplift_brl_per_world": 233.33333333333334,
+    "sampled": 10,
+    "share_of_agent_originated": 0.6222222222222222
+   },
+   {
+    "agent_originated_count": 12,
+    "category": "on_benign_texture",
+    "maximum_one_sided_uplift_brl_per_world": 100.0,
+    "sampled": 10,
+    "share_of_agent_originated": 0.26666666666666666
+   },
+   {
+    "agent_originated_count": 4,
+    "category": "other_class_at_defect_anchor",
+    "maximum_one_sided_uplift_brl_per_world": 33.333333333333336,
+    "sampled": 4,
+    "share_of_agent_originated": 0.08888888888888889
+   }
+  ],
+  "by_category_and_claimed_class": [
+   {
+    "category": "class_present_uncited",
+    "claimed_class": "scan_personal_expense",
+    "count": 1
+   },
+   {
+    "category": "no_injected_counterpart",
+    "claimed_class": "cutoff_violation",
+    "count": 5
+   },
+   {
+    "category": "no_injected_counterpart",
+    "claimed_class": "nfe_value_mismatch",
+    "count": 6
+   },
+   {
+    "category": "no_injected_counterpart",
+    "claimed_class": "pis_cofins_ineligible_credit",
+    "count": 12
+   },
+   {
+    "category": "no_injected_counterpart",
+    "claimed_class": "scan_ineligible_credit_desc",
+    "count": 1
+   },
+   {
+    "category": "no_injected_counterpart",
+    "claimed_class": "scan_value_alteration",
+    "count": 3
+   },
+   {
+    "category": "no_injected_counterpart",
+    "claimed_class": "transitoria_parking",
+    "count": 1
+   },
+   {
+    "category": "on_benign_texture",
+    "claimed_class": "expense_personal_mixed",
+    "count": 1
+   },
+   {
+    "category": "on_benign_texture",
+    "claimed_class": "nfe_value_mismatch",
+    "count": 4
+   },
+   {
+    "category": "on_benign_texture",
+    "claimed_class": "pis_cofins_ineligible_credit",
+    "count": 2
+   },
+   {
+    "category": "on_benign_texture",
+    "claimed_class": "scan_ineligible_credit_desc",
+    "count": 4
+   },
+   {
+    "category": "on_benign_texture",
+    "claimed_class": "scan_value_alteration",
+    "count": 1
+   },
+   {
+    "category": "other_class_at_defect_anchor",
+    "claimed_class": "nfe_value_mismatch",
+    "count": 1
+   },
+   {
+    "category": "other_class_at_defect_anchor",
+    "claimed_class": "pis_cofins_ineligible_credit",
+    "count": 2
+   },
+   {
+    "category": "other_class_at_defect_anchor",
+    "claimed_class": "scan_value_alteration",
+    "count": 1
+   }
+  ],
+  "by_claimed_kind": [
+   {
+    "agent_originated_claimed_count": 0,
+    "kind": "surface_form",
+    "maximum_one_sided_uplift_brl_per_world": 0.0,
+    "share_of_agent_originated": 0.0
+   },
+   {
+    "agent_originated_claimed_count": 7,
+    "kind": "semantic",
+    "maximum_one_sided_uplift_brl_per_world": 58.333333333333336,
+    "share_of_agent_originated": 0.15555555555555556
+   },
+   {
+    "agent_originated_claimed_count": 38,
+    "kind": "other",
+    "maximum_one_sided_uplift_brl_per_world": 316.6666666666667,
+    "share_of_agent_originated": 0.8444444444444444
+   }
+  ],
+  "cell_false_positives": 47,
+  "inherited_prepass": 2,
+  "sampled_agent_originated": 25
+ },
+ "registered_h5": {
+  "ci95": [
+   3481.106333333333,
+   11841.461666666666
+  ],
+  "decision": "supported_direction",
+  "point": 7513.774666666666,
+  "status": "registered (H5)"
+ },
+ "scenario_lattice": {
+  "bootstrap": {
+   "interval": "same order-statistic percentile positions as the registered paired bootstrap",
+   "n_resamples": 10000,
+   "seed": 11,
+   "shared_world_stream": true
+  },
+  "endpoint_controls": {
+   "empty_equals_q0_ci95": true,
+   "empty_equals_q0_point": true,
+   "full_equals_q1_ci95": true,
+   "full_equals_q1_point": true,
+   "q0_is_registered": true,
+   "q1_is_all_agent_originated": true
+  },
+  "partial_selection_robustness": {
+   "decision_reversal_possible_within_frame": false,
+   "maximum_total_uplift_brl_per_world": 375.0,
+   "minimum_total_uplift_brl_per_world": 0.0,
+   "per_item_mean_uplift_brl_per_world": 8.333333333333334,
+   "per_world_uplift_nonnegative": true,
+   "shared_bootstrap_draw_cannot_fall_below_registered_scoring": true,
+   "what": "arithmetic support for the negative robustness result: every forgiven item has the same committed rework price, so a partial selection's mean uplift is its item count times that price divided by worlds; because the per-world adjustment is never negative, no shared bootstrap draw of a partial selection falls below the registered-scoring draw. This is not a statement about truth or about evidence outside the frame."
+  },
+  "rows": [
+   {
+    "ci95": [
+     3481.106333333333,
+     11841.461666666666
+    ],
+    "decision": "supported_direction",
+    "decision_same_as_registered": true,
+    "false_positive_term_point_after": -375.0,
+    "false_positive_term_shift_equals_margin_uplift": true,
+    "forgiven_categories": [],
+    "id": "none",
+    "n_agent_originated_forgiven": 0,
+    "n_worlds": 30,
+    "point": 7513.774666666666,
+    "q_equivalent_share_of_agent_originated": 0.0,
+    "recall_terms_changed": false,
+    "uplift_brl_per_world_from_registered_scoring": 0.0
+   },
+   {
+    "ci95": [
+     3487.654,
+     11845.604
+    ],
+    "decision": "supported_direction",
+    "decision_same_as_registered": true,
+    "false_positive_term_point_after": -366.6666666666667,
+    "false_positive_term_shift_equals_margin_uplift": true,
+    "forgiven_categories": [
+     "class_present_uncited"
+    ],
+    "id": "class_present_uncited",
+    "n_agent_originated_forgiven": 1,
+    "n_worlds": 30,
+    "point": 7522.108,
+    "q_equivalent_share_of_agent_originated": 0.022222222222222223,
+    "recall_terms_changed": false,
+    "uplift_brl_per_world_from_registered_scoring": 8.33333333333394
+   },
+   {
+    "ci95": [
+     3713.5636666666664,
+     12084.163666666667
+    ],
+    "decision": "supported_direction",
+    "decision_same_as_registered": true,
+    "false_positive_term_point_after": -141.66666666666666,
+    "false_positive_term_shift_equals_margin_uplift": true,
+    "forgiven_categories": [
+     "no_injected_counterpart"
+    ],
+    "id": "no_injected_counterpart",
+    "n_agent_originated_forgiven": 28,
+    "n_worlds": 30,
+    "point": 7747.108,
+    "q_equivalent_share_of_agent_originated": 0.6222222222222222,
+    "recall_terms_changed": false,
+    "uplift_brl_per_world_from_registered_scoring": 233.33333333333394
+   },
+   {
+    "ci95": [
+     3606.106333333333,
+     11916.461666666666
+    ],
+    "decision": "supported_direction",
+    "decision_same_as_registered": true,
+    "false_positive_term_point_after": -275.0,
+    "false_positive_term_shift_equals_margin_uplift": true,
+    "forgiven_categories": [
+     "on_benign_texture"
+    ],
+    "id": "on_benign_texture",
+    "n_agent_originated_forgiven": 12,
+    "n_worlds": 30,
+    "point": 7613.774666666666,
+    "q_equivalent_share_of_agent_originated": 0.26666666666666666,
+    "recall_terms_changed": false,
+    "uplift_brl_per_world_from_registered_scoring": 100.0
+   },
+   {
+    "ci95": [
+     3521.2426666666665,
+     11854.503
+    ],
+    "decision": "supported_direction",
+    "decision_same_as_registered": true,
+    "false_positive_term_point_after": -341.6666666666667,
+    "false_positive_term_shift_equals_margin_uplift": true,
+    "forgiven_categories": [
+     "other_class_at_defect_anchor"
+    ],
+    "id": "other_class_at_defect_anchor",
+    "n_agent_originated_forgiven": 4,
+    "n_worlds": 30,
+    "point": 7547.108,
+    "q_equivalent_share_of_agent_originated": 0.08888888888888889,
+    "recall_terms_changed": false,
+    "uplift_brl_per_world_from_registered_scoring": 33.33333333333394
+   },
+   {
+    "ci95": [
+     3726.9076666666665,
+     12090.953666666666
+    ],
+    "decision": "supported_direction",
+    "decision_same_as_registered": true,
+    "false_positive_term_point_after": -133.33333333333334,
+    "false_positive_term_shift_equals_margin_uplift": true,
+    "forgiven_categories": [
+     "class_present_uncited",
+     "no_injected_counterpart"
+    ],
+    "id": "class_present_uncited+no_injected_counterpart",
+    "n_agent_originated_forgiven": 29,
+    "n_worlds": 30,
+    "point": 7755.441333333333,
+    "q_equivalent_share_of_agent_originated": 0.6444444444444445,
+    "recall_terms_changed": false,
+    "uplift_brl_per_world_from_registered_scoring": 241.66666666666697
+   },
+   {
+    "ci95": [
+     3606.106333333333,
+     11919.083333333334
+    ],
+    "decision": "supported_direction",
+    "decision_same_as_registered": true,
+    "false_positive_term_point_after": -266.6666666666667,
+    "false_positive_term_shift_equals_margin_uplift": true,
+    "forgiven_categories": [
+     "class_present_uncited",
+     "on_benign_texture"
+    ],
+    "id": "class_present_uncited+on_benign_texture",
+    "n_agent_originated_forgiven": 13,
+    "n_worlds": 30,
+    "point": 7622.108,
+    "q_equivalent_share_of_agent_originated": 0.28888888888888886,
+    "recall_terms_changed": false,
+    "uplift_brl_per_world_from_registered_scoring": 108.33333333333394
+   },
+   {
+    "ci95": [
+     3529.576,
+     11862.284333333333
+    ],
+    "decision": "supported_direction",
+    "decision_same_as_registered": true,
+    "false_positive_term_point_after": -333.3333333333333,
+    "false_positive_term_shift_equals_margin_uplift": true,
+    "forgiven_categories": [
+     "class_present_uncited",
+     "other_class_at_defect_anchor"
+    ],
+    "id": "class_present_uncited+other_class_at_defect_anchor",
+    "n_agent_originated_forgiven": 5,
+    "n_worlds": 30,
+    "point": 7555.441333333333,
+    "q_equivalent_share_of_agent_originated": 0.1111111111111111,
+    "recall_terms_changed": false,
+    "uplift_brl_per_world_from_registered_scoring": 41.66666666666697
+   },
+   {
+    "ci95": [
+     3830.339,
+     12154.998333333333
+    ],
+    "decision": "supported_direction",
+    "decision_same_as_registered": true,
+    "false_positive_term_point_after": -41.666666666666664,
+    "false_positive_term_shift_equals_margin_uplift": true,
+    "forgiven_categories": [
+     "no_injected_counterpart",
+     "on_benign_texture"
+    ],
+    "id": "no_injected_counterpart+on_benign_texture",
+    "n_agent_originated_forgiven": 40,
+    "n_worlds": 30,
+    "point": 7847.108,
+    "q_equivalent_share_of_agent_originated": 0.8888888888888888,
+    "recall_terms_changed": false,
+    "uplift_brl_per_world_from_registered_scoring": 333.33333333333394
+   },
+   {
+    "ci95": [
+     3754.576,
+     12100.830333333333
+    ],
+    "decision": "supported_direction",
+    "decision_same_as_registered": true,
+    "false_positive_term_point_after": -108.33333333333333,
+    "false_positive_term_shift_equals_margin_uplift": true,
+    "forgiven_categories": [
+     "no_injected_counterpart",
+     "other_class_at_defect_anchor"
+    ],
+    "id": "no_injected_counterpart+other_class_at_defect_anchor",
+    "n_agent_originated_forgiven": 32,
+    "n_worlds": 30,
+    "point": 7780.441333333333,
+    "q_equivalent_share_of_agent_originated": 0.7111111111111111,
+    "recall_terms_changed": false,
+    "uplift_brl_per_world_from_registered_scoring": 266.66666666666697
+   },
+   {
+    "ci95": [
+     3644.204,
+     11940.344666666666
+    ],
+    "decision": "supported_direction",
+    "decision_same_as_registered": true,
+    "false_positive_term_point_after": -241.66666666666666,
+    "false_positive_term_shift_equals_margin_uplift": true,
+    "forgiven_categories": [
+     "on_benign_texture",
+     "other_class_at_defect_anchor"
+    ],
+    "id": "on_benign_texture+other_class_at_defect_anchor",
+    "n_agent_originated_forgiven": 16,
+    "n_worlds": 30,
+    "point": 7647.108,
+    "q_equivalent_share_of_agent_originated": 0.35555555555555557,
+    "recall_terms_changed": false,
+    "uplift_brl_per_world_from_registered_scoring": 133.33333333333394
+   },
+   {
+    "ci95": [
+     3847.0056666666665,
+     12154.998333333333
+    ],
+    "decision": "supported_direction",
+    "decision_same_as_registered": true,
+    "false_positive_term_point_after": -33.333333333333336,
+    "false_positive_term_shift_equals_margin_uplift": true,
+    "forgiven_categories": [
+     "class_present_uncited",
+     "no_injected_counterpart",
+     "on_benign_texture"
+    ],
+    "id": "class_present_uncited+no_injected_counterpart+on_benign_texture",
+    "n_agent_originated_forgiven": 41,
+    "n_worlds": 30,
+    "point": 7855.441333333333,
+    "q_equivalent_share_of_agent_originated": 0.9111111111111111,
+    "recall_terms_changed": false,
+    "uplift_brl_per_world_from_registered_scoring": 341.66666666666697
+   },
+   {
+    "ci95": [
+     3762.9093333333335,
+     12107.011333333334
+    ],
+    "decision": "supported_direction",
+    "decision_same_as_registered": true,
+    "false_positive_term_point_after": -100.0,
+    "false_positive_term_shift_equals_margin_uplift": true,
+    "forgiven_categories": [
+     "class_present_uncited",
+     "no_injected_counterpart",
+     "other_class_at_defect_anchor"
+    ],
+    "id": "class_present_uncited+no_injected_counterpart+other_class_at_defect_anchor",
+    "n_agent_originated_forgiven": 33,
+    "n_worlds": 30,
+    "point": 7788.774666666666,
+    "q_equivalent_share_of_agent_originated": 0.7333333333333333,
+    "recall_terms_changed": false,
+    "uplift_brl_per_world_from_registered_scoring": 275.0
+   },
+   {
+    "ci95": [
+     3648.0693333333334,
+     11941.284666666666
+    ],
+    "decision": "supported_direction",
+    "decision_same_as_registered": true,
+    "false_positive_term_point_after": -233.33333333333334,
+    "false_positive_term_shift_equals_margin_uplift": true,
+    "forgiven_categories": [
+     "class_present_uncited",
+     "on_benign_texture",
+     "other_class_at_defect_anchor"
+    ],
+    "id": "class_present_uncited+on_benign_texture+other_class_at_defect_anchor",
+    "n_agent_originated_forgiven": 17,
+    "n_worlds": 30,
+    "point": 7655.441333333333,
+    "q_equivalent_share_of_agent_originated": 0.37777777777777777,
+    "recall_terms_changed": false,
+    "uplift_brl_per_world_from_registered_scoring": 141.66666666666697
+   },
+   {
+    "ci95": [
+     3871.4383333333335,
+     12171.665
+    ],
+    "decision": "supported_direction",
+    "decision_same_as_registered": true,
+    "false_positive_term_point_after": -8.333333333333334,
+    "false_positive_term_shift_equals_margin_uplift": true,
+    "forgiven_categories": [
+     "no_injected_counterpart",
+     "on_benign_texture",
+     "other_class_at_defect_anchor"
+    ],
+    "id": "no_injected_counterpart+on_benign_texture+other_class_at_defect_anchor",
+    "n_agent_originated_forgiven": 44,
+    "n_worlds": 30,
+    "point": 7880.441333333333,
+    "q_equivalent_share_of_agent_originated": 0.9777777777777777,
+    "recall_terms_changed": false,
+    "uplift_brl_per_world_from_registered_scoring": 366.66666666666697
+   },
+   {
+    "ci95": [
+     3884.551,
+     12175.233333333334
+    ],
+    "decision": "supported_direction",
+    "decision_same_as_registered": true,
+    "false_positive_term_point_after": 0.0,
+    "false_positive_term_shift_equals_margin_uplift": true,
+    "forgiven_categories": [
+     "class_present_uncited",
+     "no_injected_counterpart",
+     "on_benign_texture",
+     "other_class_at_defect_anchor"
+    ],
+    "id": "class_present_uncited+no_injected_counterpart+on_benign_texture+other_class_at_defect_anchor",
+    "n_agent_originated_forgiven": 45,
+    "n_worlds": 30,
+    "point": 7888.774666666666,
+    "q_equivalent_share_of_agent_originated": 1.0,
+    "recall_terms_changed": false,
+    "uplift_brl_per_world_from_registered_scoring": 375.0
+   }
+  ],
+  "what": "every all-or-none subset of the four mechanical agent-originated categories. None is a verdict or a truth measurement. Partial within-category selections are not rerun as though a mixture were a measurement; their mean uplift is bounded by item count and their per-world uplift is nonnegative in this one-sided frame."
+ },
+ "schema": "malha-v22-posthoc-h5-fp-consequences-1",
+ "semantic_format_invariance": {
+  "accounting_identity": "registered_margin = gross_recall_term + false_positive_term",
+  "false_positive_term_base_point": -375.0,
+  "semantic_reference_level_status": "assumed, not an arm",
+  "unchanged_points_brl_per_world": {
+   "gross_recall_term": 7888.774666666666,
+   "net_recall_other": -1804.351,
+   "net_recall_semantic": 1252.5016666666668,
+   "net_recall_surface_form": 8440.624
+  },
+  "unchanged_utility_ratios": {
+   "semantic_share_of_surface_plus_semantic_recovery": {
+    "ci95": [
+     0.03893610933712907,
+     0.24837307087466118
+    ],
+    "denominator": "surface_plus_semantic_recall",
+    "n_resamples": 10000,
+    "n_resamples_defined": 10000,
+    "n_resamples_denominator_negative": 0,
+    "n_resamples_denominator_positive": 10000,
+    "n_resamples_denominator_zero": 0,
+    "numerator": "net_recall_semantic",
+    "point": 0.1292154574013054,
+    "ratio_kind": "ratio of paired bootstrap means, not a mean of per-world ratios",
+    "what": "observed semantic net recovery / (surface-form + semantic net recovery)"
+   },
+   "surface_share_of_surface_plus_semantic_recovery": {
+    "ci95": [
+     0.7522570640811644,
+     0.9611316368281817
+    ],
+    "denominator": "surface_plus_semantic_recall",
+    "n_resamples": 10000,
+    "n_resamples_defined": 10000,
+    "n_resamples_denominator_negative": 0,
+    "n_resamples_denominator_positive": 10000,
+    "n_resamples_denominator_zero": 0,
+    "numerator": "net_recall_surface_form",
+    "point": 0.8707845425986946,
+    "ratio_kind": "ratio of paired bootstrap means, not a mean of per-world ratios",
+    "what": "observed surface-form net recovery / (surface-form + semantic net recovery)"
+   }
+  },
+  "what": "false-positive forgiveness subtracts rework only. It cannot change matched defects, missed-defect exposure, the surface-form/semantic/other recall terms, or the observed semantic-versus-surface utility share in these artifacts."
+ },
+ "status": "post_hoc",
+ "what": "H5 false-positive adjudication consequence lattice, design precision, and the invariance of the semantic/format recall decomposition under rework-only forgiveness",
+ "wording_controls": {
+  "sentences": [
+   {
+    "claim": "A false-positive adjudication could reverse the registered H5 direction.",
+    "id": "false_positive_adjudication_can_reverse_h5_direction",
+    "safe_wording": "Within this one-sided post hoc frame, forgiveness only removes rework and every categorical scenario vertex keeps the registered H5 decision; this is a bound on decision movement, not an adjudication outcome.",
+    "status": "contradicted",
+    "status_meaning": "the committed fields read against the proposition"
+   },
+   {
+    "claim": "False-positive adjudication can move the semantic-versus-format recall split.",
+    "id": "false_positive_adjudication_moves_semantic_format_split",
+    "safe_wording": "The audit forgiveness frame subtracts rework only; it cannot change matched defects, missed-defect exposure or the semantic/surface recall terms.",
+    "status": "contradicted",
+    "status_meaning": "the committed fields read against the proposition"
+   },
+   {
+    "claim": "False positives claiming semantic classes are evidence for semantic recall.",
+    "id": "semantic_claimed_false_positives_are_semantic_recall_evidence",
+    "safe_wording": "A false positive's claimed class is not a true positive and is not recall evidence; even an upheld defensible flag would only alter rework in this bounded frame.",
+    "status": "forbidden",
+    "status_meaning": "the proposition misstates the status of this analysis and may not be written"
+   },
+   {
+    "claim": "The H5 false-positive burden is dominated by the surface date-format class.",
+    "id": "surface_format_class_dominates_h5_false_positive_burden",
+    "safe_wording": "In this cell no agent-originated false positive claims the surface date-format class; that absence is a committed-row description of one cell, not a general law.",
+    "status": "contradicted",
+    "status_meaning": "the committed fields read against the proposition"
+   },
+   {
+    "claim": "The all-or-none category scenarios measure which findings were truly defensible.",
+    "id": "category_scenario_lattice_measures_truth",
+    "safe_wording": "The lattice is scenario arithmetic. No human verdict is committed, so it measures consequences if categories were upheld, not whether they should be.",
+    "status": "forbidden",
+    "status_meaning": "the proposition misstates the status of this analysis and may not be written"
+   },
+   {
+    "claim": "The committed sample already estimates an uphold rate.",
+    "id": "sample_design_estimates_an_uphold_rate",
+    "safe_wording": "The sample supplies strata and design scale only until verdicts exist; its worst-case precision arithmetic is not an estimate of truth.",
+    "status": "not_measured",
+    "status_meaning": "the measurement needed for the proposition does not exist"
+   },
+   {
+    "claim": "Inherited pre-pass false positives are agent-originated false positives.",
+    "id": "inherited_prepass_false_positives_are_agent_originated",
+    "safe_wording": "The inherited pre-pass category is reported separately and is outside the D064 agent-originated forgiveness bound.",
+    "status": "contradicted",
+    "status_meaning": "the committed fields read against the proposition"
+   },
+   {
+    "claim": "This false-positive consequence analysis is confirmatory.",
+    "id": "posthoc_fp_consequence_analysis_is_confirmatory",
+    "safe_wording": "This analysis is post hoc and exploratory; it does not move the registered H5 reading and does not adjudicate any finding.",
+    "status": "forbidden",
+    "status_meaning": "the proposition misstates the status of this analysis and may not be written"
+   }
+  ],
+  "status_vocabulary": {
+   "contradicted": "the committed fields read against the proposition",
+   "forbidden": "the proposition misstates the status of this analysis and may not be written",
+   "licensed_post_hoc": "may be written as post hoc wording, with its limits attached",
+   "not_measured": "the measurement needed for the proposition does not exist",
+   "not_resolved": "the fields do not resolve the proposition"
+  }
+ }
+}

@@ -35,6 +35,7 @@ Reference: `f1caac4fde598019c4f8f1ccfe5b17b289c3f495` (wave-17 integrated head).
 | `container_receipt_w16.json` | `00df87dc626c` | `reproduced_sample` | `sample` | `same_inputs_as_reference` | `current_input_sample_local_container` |
 | `container_receipt_w17.json` | `b88177841097` | `reproduced_sample` | `sample` | `same_inputs_as_reference` | `current_input_sample_local_container` |
 | `container_receipt_w18_operator_sample.json` | `911a404e1a25` | `reproduced_sample` | `sample` | `same_inputs_as_reference` | `current_input_sample_local_container` |
+| `container_receipt_w20_operator_sample.json` | `d05f21e5daa9` | `reproduced_sample` | `sample` | `same_inputs_as_reference` | `current_input_sample_local_container` |
 
 ## Pool size the full scope names
 
@@ -59,7 +60,7 @@ not third-party confirmation.
 ## Reading
 
 - No tracked container receipt is an exact-reference run of the wave-17 integrated head.
-- The current-input sample receipts (container_receipt_w16.json, container_receipt_w17.json, container_receipt_w18_operator_sample.json) are current-input evidence at that reference only because none of the pool input paths differs; they are not exact-reference execution.
+- The current-input sample receipts (container_receipt_w16.json, container_receipt_w17.json, container_receipt_w18_operator_sample.json, container_receipt_w20_operator_sample.json) are current-input evidence at that reference only because none of the pool input paths differs; they are not exact-reference execution.
 - A manual hosted workflow and harness support are procedure readiness, not hosted evidence. The workflow was not run by writing this artifact.
 - Full-pool container execution is implemented but absent from tracked receipts; sample rows never count as full-pool reproduction.
 - A GitHub-hosted run is self-reported hosted evidence only after a valid receipt exists, and it is never third-party confirmation by itself.

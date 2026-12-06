@@ -21,12 +21,12 @@ object store of one commit.
 | | |
 |---|---|
 | source repository | https://github.com/caiotheodoro/malha |
-| source commit | `0f70d23a6973adfd3cdd1992db4912834bedf21d` |
-| source tree | `dea1fc20b99023f2f298b5573998e6adf0706ba8` |
-| committer time (UTC epoch, also every archive mtime) | 1796580994 |
+| source commit | `e8f67a4a3f887d4e1b8cb8e669dbe18b22512b26` |
+| source tree | `27c76a22f76891b9bea25b2147d645c93c946245` |
+| committer time (UTC epoch, also every archive mtime) | 1796582673 |
 | files | 7724 regular + 2 symlinks |
-| bytes, uncompressed | 95,898,523 |
-| bytes, archives | 21,457,765 |
+| bytes, uncompressed | 95,899,346 |
+| bytes, archives | 21,458,098 |
 
 ## Status of what is inside
 
@@ -55,12 +55,12 @@ Every tracked file of the commit is in exactly one bundle. Archives unpack under
 
 | archive | files | bytes | uncompressed bytes | sha256 | contents |
 |---|---|---|---|---|---|
-| `bundles/malha-v22-exploratory-results-v22.tar.gz` | 5274 | 5,620,779 | 44,652,443 | `835386b1d067f9a4b1018817ef1cda3b039f3a7980b4465149e0aa5b4384aa99` | v2.2 exploratory measurement: episodes, shards, manifests, analysis, VLM transcripts |
-| `bundles/malha-v22-exploratory-results-v2.tar.gz` | 1231 | 1,457,552 | 10,516,583 | `d14ffccd8974b698e2b9b1291f90111fcd007a5d628f3efd7c5a03d55ae1fd3e` | v2 / v2.1 measurement: episodes, analysis, expert traces, generated tables |
-| `bundles/malha-v22-exploratory-results-v1.tar.gz` | 548 | 2,922,863 | 12,669,519 | `7746383243ef131ae2442721ca2ac0f217f5dc7258bc0195bafdcd3a8b877f0f` | v1 rollout and probe reports (legacy, exploratory) |
-| `bundles/malha-v22-exploratory-paper.tar.gz` | 73 | 2,339,650 | 2,707,696 | `143cf944b5e56939968247b59760ec851531912e45a365ba1ffa4a29c0cd6bb6` | LaTeX source of the paper with generated tables and figures |
-| `bundles/malha-v22-exploratory-training.tar.gz` | 11 | 11,927 | 44,971 | `2935d8f2b5e57e2918658399def58b289fc012f620b2308c877177d783d61ba8` | SFT/GRPO training scripts and diagnostic reports (no weights) |
-| `bundles/malha-v22-exploratory-source.tar.gz` | 587 | 9,104,994 | 25,307,311 | `63aca9363b5388c7e30404cf71a74e7bfc8bd07204a920546cb9526fba3a78d5` | code, tests, scripts, specs, frozen contract and pre-registrations, docs, decision log |
+| `bundles/malha-v22-exploratory-results-v22.tar.gz` | 5274 | 5,620,817 | 44,652,443 | `4ee0501a85d6f951713a4331bc94a8ac2162bde659dead477ffb80d132b77aa5` | v2.2 exploratory measurement: episodes, shards, manifests, analysis, VLM transcripts |
+| `bundles/malha-v22-exploratory-results-v2.tar.gz` | 1231 | 1,457,574 | 10,516,583 | `4f8f47d74604d57836f1b850bdd7a3a47440a354cdbc87f074ad3a50143a6ba8` | v2 / v2.1 measurement: episodes, analysis, expert traces, generated tables |
+| `bundles/malha-v22-exploratory-results-v1.tar.gz` | 548 | 2,923,005 | 12,669,717 | `a2ee2e0276204124fd5ed78d482f8f3ec20fa45761708390ca3ad06ca5e47c07` | v1 rollout and probe reports (legacy, exploratory) |
+| `bundles/malha-v22-exploratory-paper.tar.gz` | 73 | 2,339,654 | 2,707,696 | `035c6764604017dc96137788cb460bd008d753553b97259171313b0c1533926c` | LaTeX source of the paper with generated tables and figures |
+| `bundles/malha-v22-exploratory-training.tar.gz` | 11 | 11,929 | 44,971 | `3c8c10aed3c8430fbf5afb99105a495c7a2039b4adfb33c47b090e0b483ef708` | SFT/GRPO training scripts and diagnostic reports (no weights) |
+| `bundles/malha-v22-exploratory-source.tar.gz` | 587 | 9,105,119 | 25,307,936 | `7ec6873d12f406d257cde1fdb3f0ee283d9ed385b4b7e666fed2a986ab51b746` | code, tests, scripts, specs, frozen contract and pre-registrations, docs, decision log |
 
 ## Snapshot
 
@@ -70,7 +70,7 @@ under `malha-v22-exploratory-slim/` and carries its manifest as `RELEASE_MANIFES
 
 | archive | files | symlinks | bytes | uncompressed bytes | sha256 |
 |---|---|---|---|---|---|
-| `snapshot/malha-v22-exploratory-slim.tar.gz` | 3591 | 1 | 16,989,697 | 84,922,676 | `a40bf88c29edf672bc6d4b92a699a83dd9d0df15470c95a83a3d64c17c91b090` |
+| `snapshot/malha-v22-exploratory-slim.tar.gz` | 3591 | 1 | 16,990,138 | 84,923,499 | `094df7b0a347f99c94a7205b97b5e2abd451b0da6f5e18328912603b7a0d774f` |
 
 Left out of the snapshot (4146 files, 11,438,244 bytes), each listed
 with size and sha256 in `snapshot/malha-v22-exploratory-slim.manifest.json`:
@@ -89,8 +89,8 @@ with size and sha256 in `snapshot/malha-v22-exploratory-slim.manifest.json`:
 | file | what |
 |---|---|
 | `RELEASE.json` | manifest: commit, bundle sizes and digests, symlinks, schema `malha-release/2` |
-| `FILES.sha256` | sha256 of each of the 7724 regular files; sha256 of this list: `e4b6d9eab4961c2b2b4a2a385dee594b18fa20850bbd86e26d8cc5d33cd6cbf2` |
-| `snapshot/malha-v22-exploratory-slim.manifest.json` | the snapshot's included and excluded files; sha256 `a3d1bb81cd5343e99c30f639d8f49a86fe93895dcb0c42249c07081ad5a2685b` |
+| `FILES.sha256` | sha256 of each of the 7724 regular files; sha256 of this list: `df7b4c1ed04554e1d72fb17a455058a557830edfe5419ba0806fa88e0480a1f4` |
+| `snapshot/malha-v22-exploratory-slim.manifest.json` | the snapshot's included and excluded files; sha256 `90dcaf34c5a9be806462f8e8b18be306e5f38e0cf65ed9a2ec4b6c22bfbca962` |
 | `SHA256SUMS` | sha256 of every archive, of the snapshot manifest, of `FILES.sha256` and of `RELEASE.json` |
 | `BUILDINFO.json` | Python and zlib of the build machine and the registration tags its clone held (not part of the deterministic output) |
 
@@ -106,7 +106,7 @@ From a checkout of the repository at the source commit:
 
 ```bash
 uv run python scripts/build_release.py verify --dir <this directory>
-uv run python scripts/build_release.py build --ref 0f70d23a6973adfd3cdd1992db4912834bedf21d --out /tmp/rebuild
+uv run python scripts/build_release.py build --ref e8f67a4a3f887d4e1b8cb8e669dbe18b22512b26 --out /tmp/rebuild
 diff /tmp/rebuild/RELEASE.json <this directory>/RELEASE.json
 ```
 
@@ -120,7 +120,7 @@ build; if only that one differs, compare `gzip -dc archive | sha256sum` with
 The build uploads nothing. With credentials, from this directory:
 
 ```bash
-gh release create <tag> --target 0f70d23a6973adfd3cdd1992db4912834bedf21d --title "malha v22-exploratory" \
+gh release create <tag> --target e8f67a4a3f887d4e1b8cb8e669dbe18b22512b26 --title "malha v22-exploratory" \
     --notes-file README.md bundles/*.tar.gz snapshot/* RELEASE.json FILES.sha256 SHA256SUMS
 hf upload <namespace>/<dataset-repo> . . --repo-type dataset
 ```

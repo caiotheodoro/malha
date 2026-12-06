@@ -19430,3 +19430,33 @@ restoring the D244 design. That reversal also restores implicit byte pinning of
 unclassified future artifacts, the compiled-PDF byte pin and the missing
 adversarial transcription controls; it does not make any owner decision, alter
 frozen files, repair the wave-18 release cascade, or close a wave.
+
+## D259 (wave-19 lane `owner-dossier-order-hardening-residual`) — POST HOC: frozen-base bookkeeping advance for wave-19 lanes descending from the wave-18 integrated head; no validation or closure is implied (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, no registered point, interval, decision or status changes, and no owner
+decision file is written. Nothing is tagged, uploaded, submitted or opened as a
+pull request.
+
+- **Why the append is needed.** This lane descends from the wave-18 integrated
+  head `911a404e1a251889a5eb555436d31235933eef99`. While the lane was exactly at
+  that commit, the frozen gate treated the ref as the head under construction;
+  once D258 descended from it, the gate correctly refused because the committed
+  frozen-base record still ended at wave 17. `scripts/frozen_base.py advance
+  --ref origin/hillclimb/w18-integrated-malha` appended that exact commit by the
+  mechanism the record names.
+- **What the append means.** It is append-only provenance bookkeeping of a head
+  already in history, so wave-19 descendants compare frozen paths against the
+  correct previous integrated head. It does not close wave 17 or wave 18, does
+  not validate the red wave-18 hosted run, does not repair the stale
+  release/paper/offline-proof cascade, does not move a remote ref, and does not
+  decide any owner item. The red and stale rows remain visible and are not
+  evidence of wave 19.
+
+Reversal clause: remove the appended wave-18 row from
+`results/provenance/frozen_bases.json` and this entry. That reversal restores
+the frozen gate's stale-record refusal at descendants of the wave-18 integrated
+head; it does not close or open a wave, edit a frozen path, repair the wave-18
+cascade, or alter the owner-dossier hardening of D258.

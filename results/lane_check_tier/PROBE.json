@@ -1,5 +1,5 @@
 {
-  "commit": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+  "commit": "5a3e60eb96407a89fdd73c9342193465f0a669df",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -8,15 +8,10 @@
   ],
   "paths_changed_outside_this_lane_s_files": [
     "results/ci/final_head_export_tracking.py",
-    "results/ci/final_head_export_tracking/",
-    "results/ci/final_head_local/REHEARSAL.json",
-    "results/ci/final_head_local/b881778410975b6e172cf2c6d17b8ab668ac1cb4/",
-    "results/ci/final_head_transport/CLOSURE_SCOPE.md",
-    "results/ci/final_head_transport/observations/c93dccad6dcfbffc.json",
     "tests/test_final_head_export_tracking.py"
   ],
   "rows_probed_at": {
-    "final-head-export-tracking-check": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+    "final-head-export-tracking-check": "5a3e60eb96407a89fdd73c9342193465f0a669df",
     "final-head-transport-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
     "final-head-transport-observe": "e55a73fd6e3a1928bcec621730227a9edfe2a857",
     "final-head-transport-pin": "e55a73fd6e3a1928bcec621730227a9edfe2a857",
@@ -1262,7 +1257,7 @@
       ],
       "exit_code": 0,
       "opened_by_kind": {
-        "generated_directory": 9,
+        "generated_directory": 15,
         "program": 1
       },
       "opened_under_results_ci": [
@@ -1273,13 +1268,19 @@
         "results/ci/final_head_export_tracking.py",
         "results/ci/final_head_export_tracking/W16_EXPORT_TRACKING.json",
         "results/ci/final_head_export_tracking/W16_EXPORT_TRACKING.md",
+        "results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json",
+        "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json",
+        "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/e2279b896e69798c.json",
         "results/ci/final_head_local/b881778410975b6e172cf2c6d17b8ab668ac1cb4/50103f83d2c99900.json",
+        "results/ci/final_head_local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb.json",
+        "results/ci/final_head_local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9.json",
+        "results/ci/final_head_local/fb33f4917dcae57e57dde80903ae62dcb063365a/711052ca793f8435.json",
         "results/ci/final_head_transport/observations/6f9c723da3f95358.json",
         "results/ci/final_head_transport/observations/c93dccad6dcfbffc.json"
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "results/ci/final_head_export_tracking.py": "e2a69fe9c4a14d47c760248e08f3176c8290275b"
+        "results/ci/final_head_export_tracking.py": "d7c7401e96c1b17f1ebb599a29cb7699a1315a1f"
       },
       "target": "final-head-export-tracking-check"
     }

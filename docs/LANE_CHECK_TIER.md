@@ -107,13 +107,13 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 | `seed521-decision-consequence` | D230 | builder | worker_only |  | not probed | not run | builder_writes_artifacts | writes the consequence report and its document |
 | `w15-adversarial-audit-check` | D231 | check | worker_only (wants closed_head_tier) | 0 | 3 generated_directory | not run | awaiting_closed_experiment | reads the committed detailed final-run observation, the closing ledger and committed final-head export evidence under results/ci/ or derived from it, so no receipt covers it; and no experiment record holds it at a receipt commit and at the closed head of one wave: the program did not exist at a closed wave. Run by hand at the final head; tests/test_w15_adversarial_audit.py reads the committed record in the suite |
 | `w15-adversarial-audit` | D231 | builder | worker_only |  | not probed | not run | builder_writes_artifacts | writes the audit record |
-| `final-head-export-tracking-check` | D233 | check | suite: `tests/test_final_head_export_tracking.py::test_committed_wave16_tracking_record_is_current_and_the_negative_is_visible` | 0 | 9 generated_directory, 1 program | not run |  | the suite runs the same read-only check on the committed tracking record; it reads the append-only export store and transport pins under results/ci/, so it is not a receipt-tier member, and the target would repeat the suite test |
+| `final-head-export-tracking-check` | D233 | check | suite: `tests/test_final_head_export_tracking.py::test_committed_wave16_tracking_record_is_current_and_the_negative_is_visible` | 0 | 15 generated_directory, 1 program | not run |  | the suite runs the same read-only check on the committed tracking record; it reads the append-only export store and transport pins under results/ci/, so it is not a receipt-tier member, and the target would repeat the suite test |
 | `final-head-export-tracking` | D233 | builder | worker_only |  | not probed | not run | builder_writes_artifacts | writes the tracking record and its Markdown rendering |
 
 ## The records
 
 - `results/lane_check_tier/COVERAGE.json`: the machine-readable form of the coverage reading above (`12` worker-only checks, `49` worker-only builders/tools).
-- `results/lane_check_tier/PROBE.json`: probed at `b88177841097`; 18 of 42 programs opened a file under `results/ci/`.
+- `results/lane_check_tier/PROBE.json`: probed at `5a3e60eb9640`; 18 of 42 programs opened a file under `results/ci/`.
 - `results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json`: receipt commit `2f202d1a5328`, closed head `d1f32ae39017`, same contents outside `results/ci/`: yes; flips_to_fail 1, flips_to_hold 1, holds_at_both 12. Flipped to fail: `revenue-field-deepening-check`.
 
 ## What the gate holds (`make lane-check-tier-check`, also in the suite)

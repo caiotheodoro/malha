@@ -229,9 +229,21 @@ def write(repo: Path = ROOT, out=print) -> int:
     return OK
 
 
+def evidence_layer_problems(repo: Path = ROOT) -> list[str]:
+    """Problems of the immutable evidence layers this tracking view reads."""
+    bad = []
+    for label, fn in (("tracked export store", fx.check), ("transport pins", tr.check)):
+        lines: list[str] = []
+        rc = fn(repo, out=lines.append)
+        if rc != OK:
+            first = next((x for x in lines if "PROBLEM" in x), lines[0] if lines else "no output")
+            bad.append(f"the {label} check fails: {first}")
+    return bad
+
+
 def check(repo: Path = ROOT, require_local: bool = False, out=print) -> int:
     rec = build(repo)
-    bad = []
+    bad = evidence_layer_problems(repo)
     for w in rec["waves"]:
         pj, pm = paths(w["wave"])
         one = {**rec, "waves": [w], "summary": {"waves": 1,

@@ -361,8 +361,8 @@ pin directory append-only while detecting movement or disappearance across pins.
 Malformed, inconsistent and red rows stay rows. The pin proves what was observed;
 it cannot prove that a host never moved a ref and later restored it.
 
-`make final-head-export-tracking-check` reads the append-only bundle store and
-those pins and holds
+`make final-head-export-tracking-check` reruns the append-only bundle-store and
+transport-pin checks, then holds
 `results/ci/final_head_export_tracking/W16_EXPORT_TRACKING.json` and its Markdown
 rendering current. It counts local and hosted rows separately. At D233 the
 wave-16 tracked exact-head bundle was hosted-only: the original local row was

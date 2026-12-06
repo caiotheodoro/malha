@@ -27,6 +27,16 @@ def test_classification_requires_a_local_row_and_hosted_evidence_is_not_a_substi
         "transport_refs_present_without_tracked_local_row"
 
 
+def test_tracking_check_carries_failures_of_the_immutable_evidence_layers(monkeypatch):
+    def red_store(repo, out):
+        out("final head local: PROBLEM (a stored file is not removed)")
+        return xt.RED
+
+    monkeypatch.setattr(xt.fx, "check", red_store)
+    problems = xt.evidence_layer_problems()
+    assert any("tracked export store" in p and "not removed" in p for p in problems)
+
+
 def test_committed_wave16_tracking_record_is_current_and_the_negative_is_visible():
     lines: list[str] = []
     assert xt.check(out=lines.append) == xt.OK, lines

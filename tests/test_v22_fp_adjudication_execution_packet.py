@@ -1,4 +1,4 @@
-"""Execution-packet infrastructure for the human false-positive adjudication (D270).
+"""Execution-packet infrastructure for the human false-positive adjudication (D276).
 
 The sheet rows in temporary directories are positional fixtures. They are not verdicts,
 not review data and not model output being treated as human truth.
@@ -41,7 +41,7 @@ def test_committed_artifacts_are_byte_current_and_controls_hold():
     for rel, text in files.items():
         assert (REPO / rel).read_text() == text, f"stale: {rel}"
     assert M.verify_committed() == []
-    assert rep["decision"] == "D270" and rep["status"] == "post_hoc"
+    assert rep["decision"] == "D276" and rep["status"] == "post_hoc"
     assert rep["evidential_status"].startswith("readiness and conformance evidence")
 
 

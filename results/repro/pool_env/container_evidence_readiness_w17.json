@@ -286,7 +286,7 @@
     "files": {
      "index": {
       "path": "results/repro/thirdparty_readiness/THIRD_PARTY_REPLICATION_READINESS.json",
-      "sha256": "8e1288306dacebbcc2116f95f255d5836a9ac830d2c0448fec50dbbc7e82466c"
+      "sha256": "cd6f315aa1e769be82350ac2d70bcb9a5860403257bad189faa26843cc5c9ee5"
      },
      "independent_clone_instructions": {
       "path": "results/repro/thirdparty_readiness/INDEPENDENT_CLONE.md",
@@ -294,11 +294,11 @@
      },
      "environment_manifest_schema": {
       "path": "results/repro/thirdparty_readiness/HARDWARE_ENVIRONMENT_MANIFEST.schema.json",
-      "sha256": "7771adf9fc673f026d30ec334244da54302567fc9318e26f68bfc09a1e67226f"
+      "sha256": "f60f9e1c0ffe7c9e6f277b28dcd8862620cc51bb847e9f373fef64a8c913d396"
      },
      "external_attestation_schema": {
       "path": "results/repro/thirdparty_readiness/EXTERNAL_ATTESTATION.schema.json",
-      "sha256": "ecb15966196e9165377c7f32ebe16d441b52c141328ce52b08a273b25bd8f8e0"
+      "sha256": "5e49fe223bb65f8a777afcd6d4c9592fc24d452324bee5c418b9993d03606075"
      }
     },
     "missing_files": [],

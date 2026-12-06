@@ -1,4 +1,4 @@
-"""Third-party fresh-replication readiness packet and capture wrapper (D270).
+"""Third-party fresh-replication readiness packet and capture wrapper (D271).
 
 Offline focused tests: no clone, no docker, no validation tier, no Tesseract and no
 pool regeneration. The capture test runs only a Python one-liner in a temporary
@@ -59,7 +59,7 @@ def test_committed_packet_is_deterministic_and_readiness_only():
     assert T.artifact_problems() == []
     idx = json.loads((T.OUT_ROOT / T.INDEX_FILE).read_text())
     assert idx["schema"] == T.SCHEMA_INDEX
-    assert idx["decision"] == "D270"
+    assert idx["decision"] == "D271"
     assert idx["reference"]["commit"] == T.W19_INTEGRATED_HEAD
     assert idx["execution_state"] == "readiness_only_not_executed"
     assert idx["evidence_boundary"]["third_party_execution"] is False
@@ -72,7 +72,7 @@ def test_committed_packet_is_deterministic_and_readiness_only():
     assert T.W19_INTEGRATED_HEAD in instructions
     for name in (T.ENV_SCHEMA_FILE, T.ATTEST_SCHEMA_FILE):
         schema = json.loads((T.OUT_ROOT / name).read_text())
-        assert schema["x-decision"] == "D270"
+        assert schema["x-decision"] == "D271"
         assert schema["x-cross-checks"]
 
 

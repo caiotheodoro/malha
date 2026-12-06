@@ -212,7 +212,7 @@ TIER_ORDER = ("validate", "repro", "extended", "full")
 ACTIONS_RECEIPTS = {"extended": ACTIONS_RECEIPT,
                     "full": f"{CI_DIR}/github_actions_full_receipt.json"}
 RECEIPTS = (RECEIPT, *ACTIONS_RECEIPTS.values())
-# D270: the exact closure fetch binds a tier to the workflow job that runs it and
+# D272: the exact closure fetch binds a tier to the workflow job that runs it and
 # to the artifact name that job uploads. The extended tier is `fresh-clone`; the
 # full tier is `fresh-clone-tex` (a pairing the wave-19 verifier found easy to
 # reverse in prose). tests/test_ci_validate.py reads the workflow against these rows.

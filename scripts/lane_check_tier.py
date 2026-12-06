@@ -204,14 +204,14 @@ TABLE = [
         "no world regeneration; seconds"),
     row("repro-pool-execution-packet", "D264", BUILDER, WORKER,
         "writes the execution packet JSON, Markdown and shell files"),
-    # D270: one-command operator execution and binding, with only the sample executed
-    row("repro-pool-operator-execution-check", "D270", CHECK, RECEIPT,
+    # D273: one-command operator execution and binding, with only the sample executed
+    row("repro-pool-operator-execution-check", "D273", CHECK, RECEIPT,
         "validates the committed exact wave-18-head local sample execution report, binding and "
         "receipt byte-for-byte relationships and scope boundaries; runs no docker, no GitHub API, "
         "no Tesseract and no world regeneration; seconds"),
-    row("repro-pool-operator-execution-plan", "D270", TOOL, WORKER,
+    row("repro-pool-operator-execution-plan", "D273", TOOL, WORKER,
         "prints the one-command local and manual-hosted operator paths; judges nothing, writes nothing"),
-    row("repro-pool-operator-local-sample", "D270", TOOL, WORKER,
+    row("repro-pool-operator-local-sample", "D273", TOOL, WORKER,
         "executes the exact wave-18-head sample in Docker and installs a receipt; needs the exact "
         "image or one network-using image build, starts a container and regenerates the sample"),
     # D203: the hand-over of the slot
@@ -322,16 +322,16 @@ TABLE = [
         "writes state-dependent generated readiness artifacts after owner/rater/adjudicator files appear; depends on the review state"),
     row("fp-adjudication-owner-cascade-drills", "D240", TOOL, WORKER,
         "repeats the artifact-appearance and rollback cascade drills on temporary placeholder files; prints them and writes nothing"),
-    # D270: execution-packet conformance and blind adjudicator packet infrastructure
-    row("fp-adjudication-execution-packet-verify", "D270", CHECK, RECEIPT,
+    # D276: execution-packet conformance and blind adjudicator packet infrastructure
+    row("fp-adjudication-execution-packet-verify", "D276", CHECK, RECEIPT,
         "read-only, seconds: the committed execution-infrastructure controls and consequence map are current"),
-    row("fp-adjudication-execution-packet-check", "D270", CHECK, WORKER,
+    row("fp-adjudication-execution-packet-check", "D276", CHECK, RECEIPT,
         "recomputes the same conformance controls and compares bytes; the verify target is the tier member"),
-    row("fp-adjudication-execution-packet", "D270", BUILDER, WORKER,
+    row("fp-adjudication-execution-packet", "D276", BUILDER, WORKER,
         "writes the execution-infrastructure controls and adjudication consequence map"),
-    row("fp-adjudication-packet", "D270", TOOL, WORKER,
+    row("fp-adjudication-packet", "D276", TOOL, WORKER,
         "needs SHEET=<issued csv>, SOURCE_PACKET=<verified first packet> and OUT=<new dir>; writes a local adjudicator packet"),
-    row("fp-adjudication-packet-verify", "D270", TOOL, WORKER,
+    row("fp-adjudication-packet-verify", "D276", TOOL, WORKER,
         "needs PACKET=<dir>; verifies a local adjudicator packet"),
     # D220: the execution package of the revenue-field choice, deepened
     row("revenue-field-execution-check", "D220", CHECK, SUITE,
@@ -422,13 +422,13 @@ TABLE = [
         "would repeat the suite test",
         test="tests/test_w18_adversarial_audit.py::test_the_committed_record_is_current_and_is_its_rendering"),
     row("w18-adversarial-audit", "D261", BUILDER, WORKER, "writes the audit record"),
-    # D270: the audit of the ready wave-19 head
-    row("w19-ready-verifier-audit-check", "D270", CHECK, SUITE,
+    # D279: the audit of the ready wave-19 head
+    row("w19-ready-verifier-audit-check", "D279", CHECK, SUITE,
         "the suite runs the same read-only check on the committed audit; the target would repeat the "
         "suite test. The audit reads committed hosted evidence under results/audit/ and immutable git "
         "blobs of the audited head, including historical results/ci/ blobs, not the moving slot",
         test="tests/test_w19_ready_verifier_audit.py::test_the_committed_record_is_current_and_is_its_rendering"),
-    row("w19-ready-verifier-audit", "D270", BUILDER, WORKER, "writes the audit record"),
+    row("w19-ready-verifier-audit", "D279", BUILDER, WORKER, "writes the audit record"),
     # D238: exact-final-head local-row export tracking
     row("final-head-export-tracking-check", "D238", CHECK, SUITE,
         "the suite runs the same read-only check on the committed tracking record; it reads the "
@@ -437,7 +437,7 @@ TABLE = [
         test="tests/test_final_head_export_tracking.py::test_committed_wave16_tracking_record_is_current_and_the_negative_is_visible"),
     row("final-head-export-tracking", "D238", BUILDER, WORKER,
         "writes the tracking record and its Markdown rendering"),
-    # D241/D244/D270: the consolidated owner-decision execution dossier, its dependency fixed point
+    # D241/D244/D275: the consolidated owner-decision execution dossier, its dependency fixed point
     # and the operator external-evidence packet derived from it.
     row("owner-decision-dossier-check", "D241", CHECK, RECEIPT,
         "read-only, seconds: regenerates the dossier, scratch fixed-point rehearsal and operator evidence "
@@ -452,6 +452,17 @@ TABLE = [
         "offline, under a minute: rebuilds the committed artifact and summary in memory and compares bytes; "
         "its probe opens nothing under results/ci/"),
     row("h5-statistical", "D242", BUILDER, WORKER, "writes the statistical-deepening artifact and summary"),
+    # D272: exact current-head hosted receipt closure machinery
+    row("ci-receipt-closure-check", "D272", CHECK, SUITE,
+        "the suite byte-checks the committed ordering artifact and rehearsal controls; the artifact lives "
+        "under results/ci/ and the target would repeat the suite test",
+        test="tests/test_ci_receipt_closure.py::test_the_committed_artifacts_are_what_the_script_writes"),
+    row("ci-receipt-closure-build", "D272", BUILDER, WORKER,
+        "writes the generated exact-CI-receipt closure ordering artifacts; never writes a receipt"),
+    row("ci-receipt-closure-plan", "D272", TOOL, WORKER,
+        "prints the exact closure ordering and wave-19 diagnosis for the operator; writes nothing"),
+    row("ci-receipt-closure-fetch-dry-run", "D272", TOOL, WORKER,
+        "validates a live exact hosted fetch in memory or writes explicit metadata; needs network/token"),
     # D249: the safe endgame order from the red open wave-17 state
     row("closure-endgame-check", "D249", CHECK, SUITE,
         "the suite byte-checks the committed ordering artifact and exercises the rehearsal; it reads the "
@@ -475,19 +486,19 @@ TABLE = [
         "writes the pinned readiness JSON and Markdown"),
     row("lane-closedwave-readiness-scan", "D263", TOOL, WORKER,
         "prints a read-only live scan for the operator; writes nothing and never promotes a check"),
-    # D270: the exact runner boundary for the debt D263 can only scan
-    row("lane-closedwave-experiment-plan", "D270", TOOL, WORKER,
+    # D274: the exact runner boundary for the debt D263 can only scan
+    row("lane-closedwave-experiment-plan", "D274", TOOL, WORKER,
         "prints the validated-pair/current-byte execution plan for the operator; runs no check, writes nothing "
         "and never promotes a target"),
-    row("lane-closedwave-experiment", "D270", BUILDER, WORKER,
+    row("lane-closedwave-experiment", "D274", BUILDER, WORKER,
         "when a validated closed-wave pair exists, writes the D202 experiment shard for exactly the ready "
         "current-byte debt targets; refuses stale bytes and false promotions and never edits placements"),
-    # D270: the credential-bound GitHub/HF publication evidence package
-    row("publication-evidence-package-check", "D270", CHECK, RECEIPT,
+    # D277: the credential-bound GitHub/HF publication evidence package
+    row("publication-evidence-package-check", "D277", CHECK, RECEIPT,
         "read-only, seconds: fixed-point-safe integrity validation of the committed "
         "checksum/provenance/dry-run snapshot, not a freshness proof; opens nothing under results/ci/, "
         "contacts no remote and reads no credential"),
-    row("publication-evidence-package", "D270", BUILDER, WORKER,
+    row("publication-evidence-package", "D277", BUILDER, WORKER,
         "writes the evidence package and runs the loopback GitHub CLI probe with a marked non-credential"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
@@ -581,8 +592,6 @@ WORKER_JUSTIFICATIONS = {
     "fp-adjudication-owner-cascade": {"kind": BUILDER_WRITES},
     "fp-adjudication-owner-cascade-refresh": {"kind": TOOL_OPERATOR_CONVENIENCE},
     "fp-adjudication-owner-cascade-drills": {"kind": TOOL_OPERATOR_CONVENIENCE},
-    "fp-adjudication-execution-packet-check": {"kind": COVERED_STRONG_CHECK,
-                                                "covered_by": "fp-adjudication-execution-packet-verify"},
     "fp-adjudication-execution-packet": {"kind": BUILDER_WRITES},
     "fp-adjudication-packet": {"kind": TOOL_NEEDS_ARGUMENT},
     "fp-adjudication-packet-verify": {"kind": TOOL_NEEDS_ARGUMENT},
@@ -597,6 +606,9 @@ WORKER_JUSTIFICATIONS = {
     "final-head-export-tracking": {"kind": BUILDER_WRITES},
     "owner-decision-dossier": {"kind": BUILDER_WRITES},
     "h5-statistical": {"kind": BUILDER_WRITES},
+    "ci-receipt-closure-build": {"kind": BUILDER_WRITES},
+    "ci-receipt-closure-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
+    "ci-receipt-closure-fetch-dry-run": {"kind": TOOL_HOST_OR_NETWORK},
     "closure-endgame-build": {"kind": BUILDER_WRITES},
     "closure-endgame-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
     "lane-closedwave-readiness": {"kind": BUILDER_WRITES},

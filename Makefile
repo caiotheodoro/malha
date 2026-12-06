@@ -194,13 +194,13 @@ repro-pool-execution-packet:  ## D264: write the exact wave-18-head sample/full 
 repro-pool-execution-packet-check:  ## D264: the exact-head execution packets are the deterministic rendering and stay typed prepared_not_executed; runs no docker, no API and no world regeneration
 	uv run python scripts/repro_pool_execution_packet.py check
 
-repro-pool-operator-execution-plan:  ## D270: print the one-command local sample and manual-hosted operator paths -- contacts nothing, builds nothing, regenerates nothing
+repro-pool-operator-execution-plan:  ## D273: print the one-command local sample and manual-hosted operator paths -- contacts nothing, builds nothing, regenerates nothing
 	uv run python scripts/repro_pool_operator_execution.py plan
 
-repro-pool-operator-local-sample:  ## D270: execute only the exact wave-18-head local container sample and install its bound receipt (explicit operator path; never full pool)
+repro-pool-operator-local-sample:  ## D273: execute only the exact wave-18-head local container sample and install its bound receipt (explicit operator path; never full pool)
 	uv run python scripts/repro_pool_operator_execution.py local-sample --execute
 
-repro-pool-operator-execution-check:  ## D270: the committed wave-18 local sample execution report, local binding and receipt agree and never claim full-pool/hosted/third-party evidence; runs no docker, no API and no world regeneration
+repro-pool-operator-execution-check:  ## D273: the committed wave-18 local sample execution report, local binding and receipt agree and never claim full-pool/hosted/third-party evidence; runs no docker, no API and no world regeneration
 	uv run python scripts/repro_pool_operator_execution.py check
 
 realism-audit:  ## D068: rebuild the generator texture audit and the v3 overlay diagnostics (minutes; no API)
@@ -664,10 +664,10 @@ hf-readiness-attacks:  ## D140, D146: apply each stale-release mutation to a cop
 hf-commands:  ## D140: print each planned command with what it writes and the credential it needs; runs none of them
 	@uv run python scripts/hf_readiness.py commands
 
-publication-evidence-package:  ## D270: build the credential-bound GitHub/HF publication evidence package; uploads nothing, contacts no external host, reads no credential
+publication-evidence-package:  ## D277: build the credential-bound GitHub/HF publication evidence package; uploads nothing, contacts no external host, reads no credential
 	uv run python scripts/publication_evidence_package.py build
 
-publication-evidence-package-check:  ## D270: read-only fixed-point-safe integrity check of the committed publication evidence package; freshness is `check --current`
+publication-evidence-package-check:  ## D277: read-only fixed-point-safe integrity check of the committed publication evidence package; freshness is `check --current`
 	@uv run python scripts/publication_evidence_package.py check
 
 HF_GATE_FLAGS ?=
@@ -728,16 +728,16 @@ closure-endgame-build:  ## D249: write results/ci/closure_endgame/w17/ (the orde
 closure-endgame-check:  ## D249: fail unless the committed endgame ordering artifacts are what the script writes now, the red-run pin is present, and every rehearsal control is as expected; no network, no close (also in the test suite)
 	@uv run python results/ci/closure_endgame.py check --wave w17
 
-ci-receipt-closure-plan:  ## D270: print the exact CI-receipt closure ordering and wave-19 base diagnosis; runs no close, fetch or validation and writes nothing
+ci-receipt-closure-plan:  ## D272: print the exact CI-receipt closure ordering and wave-19 base diagnosis; runs no close, fetch or validation and writes nothing
 	@uv run python results/ci/ci_receipt_closure.py plan
 
-ci-receipt-closure-build:  ## D270: write the generated exact-CI-receipt closure ordering artifacts; never writes a receipt and does not regenerate the committed network dry-run observation
+ci-receipt-closure-build:  ## D272: write the generated exact-CI-receipt closure ordering artifacts; never writes a receipt and does not regenerate the committed network dry-run observation
 	uv run python results/ci/ci_receipt_closure.py write
 
-ci-receipt-closure-check:  ## D270: fail unless the ordering artifacts are what the script writes now, the committed real dry-run metadata is internally bound to the exact wave-19 head/run/artifacts, and every rehearsal control is as expected; no network, no close (also in the test suite)
+ci-receipt-closure-check:  ## D272: fail unless the ordering artifacts are what the script writes now, the committed real dry-run metadata is internally bound to the exact wave-19 head/run/artifacts, and every rehearsal control is as expected; no network, no close (also in the test suite)
 	@uv run python results/ci/ci_receipt_closure.py check
 
-ci-receipt-closure-fetch-dry-run:  ## D270: validate the live exact hosted fetch for CI_BRANCH in memory only; writes no receipt; with OUT=<path>, writes validation metadata only (needs GITHUB_TOKEN)
+ci-receipt-closure-fetch-dry-run:  ## D272: validate the live exact hosted fetch for CI_BRANCH in memory only; writes no receipt; with OUT=<path>, writes validation metadata only (needs GITHUB_TOKEN)
 	uv run python results/ci/ci_receipt_closure.py fetch-dry-run --branch $(CI_BRANCH) $(if $(OUT),--out $(OUT),)
 
 HF_OTHER_PYTHON ?=
@@ -838,10 +838,10 @@ w18-adversarial-audit:  ## D261: rebuild the audit of the wave-18 integrated hea
 w18-adversarial-audit-check:  ## D261: write nothing; fails when the stored wave-18 red evidence is not exact-head logical-test evidence, when an environmental explanation is invented, when stale generated artifacts or integration ordering omissions are hidden, when wave-17 closure or owner debt is claimed closed, when a frozen/sealed input moved, or when the record is not its rendering (also in the test suite)
 	@uv run python scripts/w18_adversarial_audit.py check
 
-w19-ready-verifier-audit:  ## D270: rebuild the audit of the ready wave-19 integrated head from git, committed artifacts and the committed hosted observations/receipt bytes (readiness scope, exact-head green evidence, portable red intermediate evidence, generated fixed points, closure/container/lane-tier limits, scientific and owner boundaries); writes results/audit/w19_ready_verifier/AUDIT.json and AUDIT.md, no network
+w19-ready-verifier-audit:  ## D279: rebuild the audit of the ready wave-19 integrated head from git, committed artifacts and the committed hosted observations/receipt bytes (readiness scope, exact-head green evidence, portable red intermediate evidence, generated fixed points, closure/container/lane-tier limits, scientific and owner boundaries); writes results/audit/w19_ready_verifier/AUDIT.json and AUDIT.md, no network
 	@uv run python scripts/w19_ready_verifier_audit.py build --write
 
-w19-ready-verifier-audit-check:  ## D270: write nothing; fails when exact-head green hosted evidence or the red intermediate evidence is absent, altered, miscounted or overclaimed, when the release-source ancestor is misread as final-head evidence, when closure/container/lane/owner debt is claimed closed, when a frozen/sealed input moved, or when the record is not its rendering (also in the test suite)
+w19-ready-verifier-audit-check:  ## D279: write nothing; fails when exact-head green hosted evidence or the red intermediate evidence is absent, altered, miscounted or overclaimed, when the release-source ancestor is misread as final-head evidence, when closure/container/lane/owner debt is claimed closed, when a frozen/sealed input moved, or when the record is not its rendering (also in the test suite)
 	@uv run python scripts/w19_ready_verifier_audit.py check
 
 release-records-status:  ## D171: print the ledger rows and the owner's choices; writes nothing
@@ -886,10 +886,10 @@ lane-closedwave-readiness-check:  ## D263: recompute the pinned readiness artifa
 lane-closedwave-readiness-scan:  ## D263: print a read-only live scan of the wave-17 closed-wave lane-check debt; writes nothing and never edits the lane-tier table or promotes a check
 	@uv run python scripts/lane_closedwave_readiness.py scan --wave w17
 
-lane-closedwave-experiment-plan:  ## D270: print the exact current-byte closed-wave experiment execution plan for CLOSEDWAVE_WAVE (default w17), or for explicit RECEIPT_COMMIT/CLOSED_HEAD; runs no check, writes nothing and promotes nothing
+lane-closedwave-experiment-plan:  ## D274: print the exact current-byte closed-wave experiment execution plan for CLOSEDWAVE_WAVE (default w17), or for explicit RECEIPT_COMMIT/CLOSED_HEAD; runs no check, writes nothing and promotes nothing
 	@uv run python scripts/lane_closedwave_experiment.py plan --wave $(if $(CLOSEDWAVE_WAVE),$(CLOSEDWAVE_WAVE),w17) $(if $(RECEIPT_COMMIT),--receipt-commit $(RECEIPT_COMMIT),) $(if $(CLOSED_HEAD),--closed-head $(CLOSED_HEAD),)
 
-lane-closedwave-experiment:  ## D270: only after the receipt-commit/closed-head pair validates and the debt target's recipe and entry-program bytes are current, run exactly the ready targets in the two scratch clones and write/merge the D202 experiment record; never edits the lane-tier table or promotes a check
+lane-closedwave-experiment:  ## D274: only after the receipt-commit/closed-head pair validates and the debt target's recipe and entry-program bytes are current, run exactly the ready targets in the two scratch clones and write/merge the D202 experiment record; never edits the lane-tier table or promotes a check
 	uv run python scripts/lane_closedwave_experiment.py run --wave $(if $(CLOSEDWAVE_WAVE),$(CLOSEDWAVE_WAVE),w17) --write --merge $(if $(RECEIPT_COMMIT),--receipt-commit $(RECEIPT_COMMIT),) $(if $(CLOSED_HEAD),--closed-head $(CLOSED_HEAD),)
 
 slot-transition-check:  ## D190: results/ci/slot_transition/ is what git gives: for each archived wave the commit that added its archive, that each file is the blob of the slot commit there, that the slot was unchanged in its parent and that no record of a later wave was in that tree; waves from wave 11 on must hold, earlier ones are recorded as they are; wave 12 is recomputed as closed by wave 11's order; never about HEAD (also in the test suite)
@@ -1236,26 +1236,26 @@ fp-adjudication-owner-cascade-agenda:  ## D240: print the exact operator agenda:
 fp-adjudication-owner-cascade-drills:  ## D240: rerun the artifact-appearance and rollback cascade drills on temporary placeholder files; writes nothing in the repository
 	uv run python scripts/fp_adjudication_owner_cascade.py drills
 
-fp-adjudication-execution-packet:  ## D270: write the execution-infrastructure controls and adjudication consequence map
+fp-adjudication-execution-packet:  ## D276: write the execution-infrastructure controls and adjudication consequence map
 	uv run python scripts/fp_adjudication_execution_packet.py
 
-fp-adjudication-execution-packet-check:  ## D270: the same controls; fails unless the committed files are what the script writes
+fp-adjudication-execution-packet-check:  ## D276: the same controls; fails unless the committed files are what the script writes
 	uv run python scripts/fp_adjudication_execution_packet.py --check
 
-fp-adjudication-execution-packet-verify:  ## D270: read-only, seconds: committed execution infrastructure artifacts current and controls hold
+fp-adjudication-execution-packet-verify:  ## D276: read-only, seconds: committed execution infrastructure artifacts current and controls hold
 	uv run python scripts/fp_adjudication_execution_packet.py verify
 
-fp-adjudication-packet:  ## D270: SHEET=<issued csv> SOURCE_PACKET=<verified first packet> OUT=<new dir>: write a blind adjudicator packet
+fp-adjudication-packet:  ## D276: SHEET=<issued csv> SOURCE_PACKET=<verified first packet> OUT=<new dir>: write a blind adjudicator packet
 	uv run python scripts/fp_adjudication_execution_packet.py packet --sheet "$(SHEET)" --source-packet "$(SOURCE_PACKET)" --out "$(OUT)"
 
-fp-adjudication-packet-verify:  ## D270: PACKET=<dir>: verify a local blind adjudicator packet; writes nothing
+fp-adjudication-packet-verify:  ## D276: PACKET=<dir>: verify a local blind adjudicator packet; writes nothing
 	uv run python scripts/fp_adjudication_execution_packet.py packet-verify --packet "$(PACKET)"
 
-owner-decision-dossier:  ## D241/D244/D262/D270: write the consolidated owner-decision execution dossier across prereg-v3, Hugging Face, arXiv, human FP adjudication, revenue field, seed-521 and the guarded close, plus the scratch fixed-point rehearsal and operator external-evidence packet; makes no decision
+owner-decision-dossier:  ## D241/D244/D262/D275: write the consolidated owner-decision execution dossier across prereg-v3, Hugging Face, arXiv, human FP adjudication, revenue field, seed-521 and the guarded close, plus the scratch fixed-point rehearsal and operator external-evidence packet; makes no decision
 	uv run python scripts/owner_decision_execution_dossier.py
 	uv run python scripts/owner_operator_evidence_packet.py
 
-owner-decision-dossier-check:  ## D241/D244/D262/D270: regenerate in memory and byte-check the dossier, rendering, fixed-point rehearsal and operator external-evidence packet; verify stable pins, volatile refresh boundaries, adversarial transcription refusals, consequences, rollback, commands, evidence slots, human attestations, open states and no owner decision
+owner-decision-dossier-check:  ## D241/D244/D262/D275: regenerate in memory and byte-check the dossier, rendering, fixed-point rehearsal and operator external-evidence packet; verify stable pins, volatile refresh boundaries, adversarial transcription refusals, consequences, rollback, commands, evidence slots, human attestations, open states and no owner decision
 	uv run python scripts/owner_decision_execution_dossier.py --check
 	uv run python scripts/owner_operator_evidence_packet.py --check
 

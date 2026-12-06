@@ -1,6 +1,6 @@
 {
  "schema": "malha.thirdparty_replication_readiness_index/1",
- "decision": "D270",
+ "decision": "D271",
  "what": "independent-clone instructions, hardware/environment manifest schema, quiet/interruption capture wiring and external attestation schema for third-party replication readiness; preparation only",
  "reference": {
   "label": "wave-19 integrated head (exact replication target)",
@@ -9,7 +9,7 @@
  },
  "generator": {
   "path": "scripts/thirdparty_replication_readiness.py",
-  "sha256": "efce250019353927e02e7edb4360d5a96cdaeb289159e2bf1e372de214e53998"
+  "sha256": "2d04463346e5c7610b4a81d306217ba600fc61882487693ffe95726323ae0e51"
  },
  "capture_wrapper": {
   "path": "scripts/thirdparty_capture.py",
@@ -18,7 +18,7 @@
  "execution_state": "readiness_only_not_executed",
  "files": {
   "EXTERNAL_ATTESTATION.schema.json": {
-   "sha256": "ecb15966196e9165377c7f32ebe16d441b52c141328ce52b08a273b25bd8f8e0",
+   "sha256": "5e49fe223bb65f8a777afcd6d4c9592fc24d452324bee5c418b9993d03606075",
    "bytes": 7320
   },
   "EXTERNAL_ATTESTATION.template.json": {
@@ -26,7 +26,7 @@
    "bytes": 1622
   },
   "HARDWARE_ENVIRONMENT_MANIFEST.schema.json": {
-   "sha256": "7771adf9fc673f026d30ec334244da54302567fc9318e26f68bfc09a1e67226f",
+   "sha256": "f60f9e1c0ffe7c9e6f277b28dcd8862620cc51bb847e9f373fef64a8c913d396",
    "bytes": 4863
   },
   "HARDWARE_ENVIRONMENT_MANIFEST.template.json": {

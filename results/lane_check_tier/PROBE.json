@@ -1,5 +1,5 @@
 {
-  "commit": "12434422b230c4c2fd244ee0775c91ddc9e9e42e",
+  "commit": "481fa7eb808fa5810dc1afb2750f6920b854c115",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -7,28 +7,57 @@
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
   "paths_changed_outside_this_lane_s_files": [
+    "docs/OWNER_OPERATOR_EVIDENCE_PACKET.md",
+    "docs/PUBLICATION_EVIDENCE_PACKAGE.md",
     "docs/REPRO_POOL_RUNBOOK.md",
-    "results/repro/pool_env/container_evidence_matrix_w16.json",
-    "results/repro/pool_env/container_evidence_matrix_w17.json",
+    "docs/W20_FP_ADJUDICATION_EXECUTION_PACKET_REPORT.md",
+    "paper/tables/provenance_macros.tex",
+    "results/ci/ci_receipt_closure.py",
+    "results/ci/ci_receipt_closure/CI_RECEIPT_CLOSURE.json",
+    "results/ci/ci_receipt_closure/README.md",
+    "results/ci/ci_receipt_closure/W19_EXACT_FETCH_DRY_RUN.json",
+    "results/provenance/tag_statement.json",
+    "results/release/publication_evidence_package.json",
     "results/repro/pool_env/container_evidence_readiness_w17.json",
-    "results/repro/pool_env/container_evidence_readiness_w17.md",
-    "results/repro/pool_env/container_receipt_w18_operator_sample.json",
-    "results/repro/pool_env/operator_execution_w18/",
+    "results/repro/pool_env/operator_execution_w18/LOCAL_BINDING.json",
+    "results/repro/pool_env/operator_execution_w18/OPERATOR_EXECUTION.json",
+    "results/repro/thirdparty_readiness/EXTERNAL_ATTESTATION.schema.json",
+    "results/repro/thirdparty_readiness/HARDWARE_ENVIRONMENT_MANIFEST.schema.json",
+    "results/repro/thirdparty_readiness/THIRD_PARTY_REPLICATION_READINESS.json",
+    "results/v22_fp_adjudication_execution_packet/DECISION_CONSEQUENCES.json",
+    "results/v22_fp_adjudication_execution_packet/DECISION_CONSEQUENCES.md",
+    "results/v22_fp_adjudication_execution_packet/EXECUTION_INFRASTRUCTURE.json",
+    "results/v22_fp_adjudication_execution_packet/EXECUTION_INFRASTRUCTURE.md",
+    "results/v22_fp_adjudication_execution_packet/README.md",
+    "scripts/fp_adjudication_execution_packet.py",
+    "scripts/owner_operator_evidence_packet.py",
+    "scripts/publication_evidence_package.py",
     "scripts/repro_pool_container_readiness.py",
     "scripts/repro_pool_operator_execution.py",
-    "tests/test_repro_pool_operator_execution.py"
+    "scripts/thirdparty_replication_readiness.py",
+    "tests/test_ci_receipt_closure.py",
+    "tests/test_ci_validate.py",
+    "tests/test_owner_operator_evidence_packet.py",
+    "tests/test_publication_evidence_package.py",
+    "tests/test_repro_pool_operator_execution.py",
+    "tests/test_thirdparty_replication_readiness.py",
+    "tests/test_v22_fp_adjudication_execution_packet.py"
   ],
   "rows_probed_at": {
+    "ci-receipt-closure-check": "481fa7eb808fa5810dc1afb2750f6920b854c115",
     "closure-endgame-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+    "fp-adjudication-execution-packet-check": "481fa7eb808fa5810dc1afb2750f6920b854c115",
+    "fp-adjudication-execution-packet-verify": "481fa7eb808fa5810dc1afb2750f6920b854c115",
     "lane-closedwave-debt-check": "48561c3e15c4565e5ad677e82312dffcc34aa2f8",
     "lane-closedwave-readiness-check": "48561c3e15c4565e5ad677e82312dffcc34aa2f8",
-    "owner-decision-dossier-check": "b52b59c4c25fdda5913725b3698c43e97d1109ce",
+    "owner-decision-dossier-check": "481fa7eb808fa5810dc1afb2750f6920b854c115",
+    "publication-evidence-package-check": "481fa7eb808fa5810dc1afb2750f6920b854c115",
     "repro-pool-container-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "repro-pool-container-controls": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
-    "repro-pool-container-readiness-check": "12434422b230c4c2fd244ee0775c91ddc9e9e42e",
+    "repro-pool-container-readiness-check": "481fa7eb808fa5810dc1afb2750f6920b854c115",
     "repro-pool-evidence-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "repro-pool-execution-packet-check": "48561c3e15c4565e5ad677e82312dffcc34aa2f8",
-    "repro-pool-operator-execution-check": "12434422b230c4c2fd244ee0775c91ddc9e9e42e",
+    "repro-pool-operator-execution-check": "481fa7eb808fa5810dc1afb2750f6920b854c115",
     "revenue-field-cascade-check": "053847edd3635769b7013cfd809246a384a60b06",
     "revenue-field-deepening-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
     "run-attempts-check": "48561c3e15c4565e5ad677e82312dffcc34aa2f8",
@@ -36,7 +65,8 @@
     "seed521-owner-readiness-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
     "slot-transition-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "w17-adversarial-audit-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
-    "w18-adversarial-audit-check": "48561c3e15c4565e5ad677e82312dffcc34aa2f8"
+    "w18-adversarial-audit-check": "48561c3e15c4565e5ad677e82312dffcc34aa2f8",
+    "w19-ready-verifier-audit-check": "481fa7eb808fa5810dc1afb2750f6920b854c115"
   },
   "schema": "malha-lane-check-tier-probe/1",
   "targets": [
@@ -1500,14 +1530,16 @@
     },
     {
       "commands": [
-        "scripts/owner_decision_execution_dossier.py --check"
+        "scripts/owner_decision_execution_dossier.py --check",
+        "scripts/owner_operator_evidence_packet.py --check"
       ],
       "exit_code": 0,
       "opened_by_kind": {},
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/owner_decision_execution_dossier.py": "6eac497319456bca9cc5e6f292efb099a8a092ab"
+        "scripts/owner_decision_execution_dossier.py": "485ce4af12786a340aaa7b814cf89ab6ec6f57a2",
+        "scripts/owner_operator_evidence_packet.py": "2545b3d7fa41e1403cc3687ef56053691f3ac4f8"
       },
       "target": "owner-decision-dossier-check"
     },
@@ -1561,7 +1593,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/repro_pool_container_readiness.py": "ff1ce30ddf5a93ece70e329e8b88ef23ffbe9aea"
+        "scripts/repro_pool_container_readiness.py": "4835477583c31c35b359483bc2c7c0c7e9b98ade"
       },
       "target": "repro-pool-container-readiness-check"
     },
@@ -1655,9 +1687,83 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/repro_pool_operator_execution.py": "6e3c52745869c11cd04c0c3fb2b9f29dbbe23447"
+        "scripts/repro_pool_operator_execution.py": "f32ff211142436f057b6d70ac58c2344f21fef52"
       },
       "target": "repro-pool-operator-execution-check"
+    },
+    {
+      "commands": [
+        "scripts/fp_adjudication_execution_packet.py verify"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/fp_adjudication_execution_packet.py": "049fd1070d2fd6191ce7e034c89b8855afef3397"
+      },
+      "target": "fp-adjudication-execution-packet-verify"
+    },
+    {
+      "commands": [
+        "scripts/w19_ready_verifier_audit.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/w19_ready_verifier_audit.py": "77ca34a3acc1c03b55cf45c39ebafbdc58cf8b56"
+      },
+      "target": "w19-ready-verifier-audit-check"
+    },
+    {
+      "commands": [
+        "results/ci/ci_receipt_closure.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {
+        "generated_directory": 4,
+        "program": 1
+      },
+      "opened_under_results_ci": [
+        "results/ci/ci_receipt_closure.py",
+        "results/ci/ci_receipt_closure/CI_RECEIPT_CLOSURE.json",
+        "results/ci/ci_receipt_closure/OPERATOR_COMMANDS.md",
+        "results/ci/ci_receipt_closure/README.md",
+        "results/ci/ci_receipt_closure/W19_EXACT_FETCH_DRY_RUN.json"
+      ],
+      "opens_results_ci": true,
+      "program_blobs": {
+        "results/ci/ci_receipt_closure.py": "b68e94edd0ab8c8e2d4457c26804e4614d1a595d"
+      },
+      "target": "ci-receipt-closure-check"
+    },
+    {
+      "commands": [
+        "scripts/publication_evidence_package.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/publication_evidence_package.py": "9f313309c42dec90adc90bfeba98259ea29eab63"
+      },
+      "target": "publication-evidence-package-check"
+    },
+    {
+      "commands": [
+        "scripts/fp_adjudication_execution_packet.py --check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/fp_adjudication_execution_packet.py": "049fd1070d2fd6191ce7e034c89b8855afef3397"
+      },
+      "target": "fp-adjudication-execution-packet-check"
     }
   ],
   "what": "each check target's recipe run as `python <program> <args>` under an audit hook that lists the files under results/ci/ opened by that process and by every Python process it started (the hook of D167, scripts/slot_guard.py); not a validation run"

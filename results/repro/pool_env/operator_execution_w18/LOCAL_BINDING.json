@@ -1,6 +1,6 @@
 {
  "schema": "malha.repro_pool_local_container_binding/1",
- "decision": "D270",
+ "decision": "D273",
  "what": "offline binding of a local container receipt to one exact execution packet; scope and machine boundaries only, never hosted or third-party typing",
  "packet": {
   "file": "EXECUTION_PACKET.json",

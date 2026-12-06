@@ -2,7 +2,7 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://github.com/caiotheodoro/malha/results/repro/thirdparty_readiness/HARDWARE_ENVIRONMENT_MANIFEST.schema.json",
  "title": "malha third-party replication hardware/environment manifest",
- "x-decision": "D270",
+ "x-decision": "D271",
  "x-generated-by": "scripts/thirdparty_replication_readiness.py",
  "x-purpose": "a reviewed operator declaration; it is intake metadata, not reproduction evidence",
  "type": "object",

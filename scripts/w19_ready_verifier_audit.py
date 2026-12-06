@@ -1,4 +1,4 @@
-"""The ready wave-19 integrated head read hostilely against its verifier report (D270, post hoc).
+"""The ready wave-19 integrated head read hostilely against its verifier report (D279, post hoc).
 
     GITHUB_TOKEN=... uv run python scripts/w19_ready_verifier_audit.py observe   # network, once
     uv run python scripts/w19_ready_verifier_audit.py build --write              # record + rendering
@@ -35,7 +35,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D270"
+DECISION = "D279"
 LANE = "adversarial-w19-ready-verifier-audit"
 AUDITED_HEAD = "12434422b230c4c2fd244ee0775c91ddc9e9e42e"
 AUDITED_TREE = "3cfd68ffbde0eba657252ce6dcd265855bd47359"
@@ -418,8 +418,8 @@ def frozen_section(root: Path = ROOT) -> dict:
         "decision_log_added_lines_in_wave19_range": added,
         "decision_log_deleted_lines_in_wave19_range": deleted,
         "decision_log_append_only_by_numstat": deleted == 0,
-        "last_decision_at_audited_head": max(heads) if heads else None,
-        "last_decision_in_this_tree": max(current_heads) if current_heads else None,
+        "last_decision_at_audited_head": max(heads, key=lambda x: int(x[1:])) if heads else None,
+        "last_decision_in_this_tree": max(current_heads, key=lambda x: int(x[1:])) if current_heads else None,
         "registered_analysis_files": registered_hashes,
         "no_registered_result_moved_in_wave19": all(v["same_bytes"] for v in registered_hashes.values()),
     }

@@ -1,4 +1,4 @@
-"""Exact CI-receipt closure machinery and integration execution rehearsal (D270).
+"""Exact CI-receipt closure machinery and integration execution rehearsal (D272).
 
 The committed artifact is compared byte for byte with what the program writes. The
 state-machine rehearsal exercises ordering controls only: no validation run, hosted

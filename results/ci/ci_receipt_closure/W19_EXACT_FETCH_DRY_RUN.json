@@ -2,7 +2,7 @@
  "boundary": "the artifacts were downloaded and validated in memory; no slot byte, local receipt, closing record or ledger row was written, and this observation is not wave-closure evidence",
  "branch": "hillclimb/w19-integrated-malha",
  "closure_evidence": false,
- "decision": "D270",
+ "decision": "D272",
  "observed_at_utc": "2026-12-06T17:29:20Z",
  "receipt_bytes_committed_here": false,
  "receipt_bytes_written": false,

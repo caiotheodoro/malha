@@ -1,6 +1,6 @@
 # Wave 20, lane `falsepositive-adjudication-protocol-infrastructure` — report
 
-Decision entry: D270 (the number is the integration's to settle). Branch:
+Decision entry: D276 (the number is the integration's to settle). Branch:
 `hillclimb/w20/malha-falsepositive-adjudication-protocol-infrastructure`, from
 `hillclimb/w19-integrated-malha`. No human verdict or model verdict was created, and none
 from a program is committed. Counts, hashes and control rows are in
@@ -19,8 +19,8 @@ infrastructure around the already issued blind review design.
 | `results/v22_fp_adjudication_execution_packet/` | generated execution-infrastructure controls, decision consequence map and README |
 | `tests/test_v22_fp_adjudication_execution_packet.py` | new offline tests with positional fixture sheets only |
 | `Makefile` | builder/check/verify targets plus local packet build/verify convenience targets |
-| `scripts/lane_check_tier.py`, `docs/LANE_CHECK_TIER.md`, `results/lane_check_tier/` | D270 rows and regenerated probe/coverage renderings |
-| `docs/DECISIONS.md` | D270, appended |
+| `scripts/lane_check_tier.py`, `docs/LANE_CHECK_TIER.md`, `results/lane_check_tier/` | D276 rows and regenerated probe/coverage renderings |
+| `docs/DECISIONS.md` | D276, appended |
 
 Not changed: `src/`, `taxonomy.json`, `CONTRACTS.md`, `AGENTS.md`, any pre-registration,
 any sealed input, any committed episode/result under `results/v22/`, any issued sheet or

@@ -122,7 +122,7 @@ def test_the_live_scan_of_the_open_wave17_state_waits_and_prints_no_experiment_c
     scan = cr.scan("w17", root=ROOT)
     assert scan["scan_input_problems"] == []
     assert scan["candidate_pair"] is None
-    assert scan["live_closure_state"]["terminal_event"] == "pushed_head_entry"
+    assert scan["live_closure_state"]["terminal_event"] == "call_stopped"
     assert scan["states"] == {"waiting_for_validated_closed_wave_pair": 4}
     assert scan["experiment_command"] is None
     assert scan["false_promotions"] == []

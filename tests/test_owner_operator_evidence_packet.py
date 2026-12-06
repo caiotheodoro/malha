@@ -36,7 +36,7 @@ def test_committed_packet_and_markdown_are_exactly_what_the_script_writes():
     assert op.DOC.read_text() == op.render(packet)
     assert packet["_schema"] == op.SCHEMA
     assert packet["lane"] == "owner-decision-external-evidence-dossier"
-    assert packet["decision"] == "D270"
+    assert packet["decision"] == "D275"
     assert packet["input_dossier"]["canonical_sha256"] == op.sha_text(od.canon(od.build()))
 
 

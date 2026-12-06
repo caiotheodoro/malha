@@ -1,4 +1,4 @@
-"""One-command operator execution and local artifact binding (D270).
+"""One-command operator execution and local artifact binding (D273).
 
 Offline tests except for reading the committed execution artifacts: no docker command is
 run, no GitHub API is contacted, no workflow is dispatched, no Tesseract is run and no
@@ -183,7 +183,7 @@ def test_committed_operator_execution_artifacts_are_bound_and_not_overclaimed():
     receipt = json.loads(O.DEFAULT_RECEIPT.read_text())
     binding = json.loads(O.DEFAULT_BINDING.read_text())
     assert report["schema"] == O.SCHEMA_REPORT
-    assert report["decision"] == "D270"
+    assert report["decision"] == "D273"
     assert report["execution_state"] == "executed_local_sample_reproduced"
     assert report["reference"]["commit"] == W18
     assert report["evidence_boundary"]["is_full_pool_reproduction"] is False

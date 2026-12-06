@@ -1,4 +1,4 @@
-"""Exact current-head CI receipt closure machinery, rehearsed (D270).
+"""Exact current-head CI receipt closure machinery, rehearsed (D272).
 
     uv run python results/ci/ci_receipt_closure.py plan          # print the ordering; writes nothing
     uv run python results/ci/ci_receipt_closure.py write         # write results/ci/ci_receipt_closure/
@@ -52,7 +52,7 @@ ci = _load_script("ci_validate")
 ro = _load_script("release_ordering")
 
 SCHEMA = "malha-ci-receipt-closure/1"
-DECISION = "D270"
+DECISION = "D272"
 OUT = HERE / "ci_receipt_closure"
 OK, OPEN, REFUSED, BLOCKED = 0, 1, 2, 3
 

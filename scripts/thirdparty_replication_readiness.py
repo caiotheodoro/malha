@@ -25,7 +25,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D270"
+DECISION = "D271"
 W19_INTEGRATED_HEAD = "12434422b230c4c2fd244ee0775c91ddc9e9e42e"
 W19_LABEL = "wave-19 integrated head"
 PUBLIC_REMOTE = "https://github.com/caiotheodoro/malha.git"

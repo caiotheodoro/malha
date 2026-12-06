@@ -138,7 +138,7 @@ def harness_facts() -> dict:
 
 
 def thirdparty_packet_facts() -> dict:
-    """Static hashes of the D270 third-party readiness packet, when present.
+    """Static hashes of the D271 third-party readiness packet, when present.
     Presence is procedure readiness only; no attestation exists by virtue of the schema."""
     base = ROOT / "results" / "repro" / "thirdparty_readiness"
     rels = {

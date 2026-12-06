@@ -186,7 +186,7 @@ first failing step, fetches one commit without history and writes no receipt
 that `make ci-receipt-check` reads.
 
 For an independent operator rather than this repository's own fresh-validation
-writer, `results/repro/thirdparty_readiness/INDEPENDENT_CLONE.md` is the D270
+writer, `results/repro/thirdparty_readiness/INDEPENDENT_CLONE.md` is the D271
 procedure packet: exact-clone steps, a hardware/environment manifest schema, a
 durable quiet/interruption capture wrapper and an external attestation intake
 schema. It is procedure readiness only. It was not executed by being written,

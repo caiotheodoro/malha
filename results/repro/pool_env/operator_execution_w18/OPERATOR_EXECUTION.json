@@ -1,6 +1,6 @@
 {
  "schema": "malha.repro_pool_operator_execution/1",
- "decision": "D270",
+ "decision": "D273",
  "lane": "fullpool-container-operator-execution",
  "what": "operator execution report for one exact packet scope; the receipt and binding carry the evidence, while this report binds command, artifacts and boundaries",
  "mode": "local_sample",
@@ -102,12 +102,12 @@
  },
  "artifacts": {
   "receipt": {
-   "path": "results/repro/pool_env/container_receipt_w18_operator_sample.json",
+   "path": "<outside-repository>/container_receipt_w18_operator_sample.json",
    "sha256": "3d686534cb0ac1156cf7ae87134b77f925be8373959aa53f02cb2e351a7ff229"
   },
   "binding": {
-   "path": "results/repro/pool_env/operator_execution_w18/LOCAL_BINDING.json",
-   "sha256": "682127ea1a46755902da81e961d9a89902f3d9db21bdf748129a4bbff3b8dbf4"
+   "path": "<outside-repository>/LOCAL_BINDING.json",
+   "sha256": "0275f38dee8b220d28a27df6ac0a01d9a36a00201b957abd54fb55c857f37add"
   }
  },
  "result": {

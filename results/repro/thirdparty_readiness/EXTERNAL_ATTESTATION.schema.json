@@ -2,7 +2,7 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://github.com/caiotheodoro/malha/results/repro/thirdparty_readiness/EXTERNAL_ATTESTATION.schema.json",
  "title": "malha external replication attestation",
- "x-decision": "D270",
+ "x-decision": "D271",
  "x-generated-by": "scripts/thirdparty_replication_readiness.py",
  "x-purpose": "the shape of an independent operator's signed statement; schema validity is not verification",
  "type": "object",

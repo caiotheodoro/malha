@@ -126,7 +126,7 @@ between steps; it prints the next command.
 4. **CI receipts.** Push. `make ci-receipt CI_TIER=full` on a machine with TeX (in the
    fixed-point order this is `make fresh-receipt CI_TIER=full` at the exact pushed-head
    entry); wait for both jobs of the workflow at the pushed head; `make ci-fetch`.
-   Since D270 the fetch is exact and transactional: one completed successful run of
+   Since D272 the fetch is exact and transactional: one completed successful run of
    `.github/workflows/repro.yml` at the exact local HEAD must supply both
    commit-suffixed artifacts, `fresh-clone` for the extended tier and
    `fresh-clone-tex` for the full tier; each API artifact zip digest

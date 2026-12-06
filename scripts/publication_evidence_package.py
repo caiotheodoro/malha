@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Credential-bound GitHub/Hugging Face publication evidence package (D270).
+"""Credential-bound GitHub/Hugging Face publication evidence package (D277).
 
 POST HOC evidence engineering. This script publishes nothing, submits nothing,
 reads no credential value, writes no owner decision and creates no tag. It binds
@@ -40,7 +40,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = "scripts/publication_evidence_package.py"
 SCHEMA = "malha-publication-evidence-package/1"
-DECISION = "D270"
+DECISION = "D277"
 REPORT_REL = "results/release/publication_evidence_package.json"
 DOC_REL = "docs/PUBLICATION_EVIDENCE_PACKAGE.md"
 REPORT = ROOT / REPORT_REL

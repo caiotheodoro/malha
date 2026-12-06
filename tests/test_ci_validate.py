@@ -130,7 +130,7 @@ def test_fetch_stores_one_receipt_per_job_and_names_the_one_it_did_not_get(monke
     assert not (tmp_path / ci.ACTIONS_RECEIPTS["full"]).exists()
 
 
-# ------------------------------------------------------ exact closure fetch (D270)
+# ------------------------------------------------------ exact closure fetch (D272)
 
 
 def test_exact_closure_job_tier_and_artifact_binding_is_the_workflows():

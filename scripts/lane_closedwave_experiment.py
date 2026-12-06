@@ -1,4 +1,4 @@
-"""The exact current-byte closed-wave lane-check experiment runner (D270).
+"""The exact current-byte closed-wave lane-check experiment runner (D274).
 
     uv run python scripts/lane_closedwave_experiment.py plan --wave w17
     uv run python scripts/lane_closedwave_experiment.py run --wave w17 \
@@ -25,7 +25,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D270"
+DECISION = "D274"
 LANE = "closedwave-currentbyte-experiment-completion"
 DEFAULT_WAVE = "w17"
 PLAN_SCHEMA = "malha-lane-closedwave-currentbyte-plan/1"

@@ -96,7 +96,7 @@ def completion_contract(targets: list[str]) -> dict:
     return {"automatic_promotion": False,
             "completion_means_zero_worker_only_checks": False,
             "targets": list(targets),
-            "runner_temporal_scope": ("the lane-closedwave-experiment target is current D270 machinery, not a "
+            "runner_temporal_scope": ("the lane-closedwave-experiment target is current D274 machinery, not a "
                                       "claim that the target existed at the pinned wave-18 head"),
             "covered_strong_checks": ("remain worker-only by design while their covering aggregate rows remain "
                                       "in force; they are not closed-wave debt"),
@@ -104,7 +104,7 @@ def completion_contract(targets: list[str]) -> dict:
                 "a real wave close supplies a receipt commit and closed head of the same closed wave",
                 "the candidate pair validates: ancestry, same contents outside results/ci, terminal receipts_closed row, receipts naming the receipt commit, and release closure of the outcome bytes",
                 "the recipe and every entry-program blob at the receipt commit are the bytes this tree has",
-                "the D270 runner also requires every entry-program blob to be the same at the receipt commit and the closed head",
+                "the D274 runner also requires every entry-program blob to be the same at the receipt commit and the closed head",
                 "the focused two-commit experiment is run and committed, and the row for the target says holds_at_both",
                 "only then is the lane-tier table edited for that target, with the worker-only justification removed"],
             "experiment_command_template": (

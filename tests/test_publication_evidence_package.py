@@ -1,4 +1,4 @@
-"""D270: the credential-bound GitHub/Hugging Face publication evidence package.
+"""D277: the credential-bound GitHub/Hugging Face publication evidence package.
 
 The tests read the committed package and mutate copies in memory. They do not run an
 upload, contact GitHub or Hugging Face, read a credential, or make an owner decision.

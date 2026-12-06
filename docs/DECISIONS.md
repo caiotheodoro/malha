@@ -20890,3 +20890,43 @@ revenue-field rehearsal, deepening, execution and cascade artifacts. Reversal
 restores the stale-artifact failure as evidence; it does not edit a frozen
 file or sealed input, erase the wave-20 integration defect, close release
 ordering, run validation, or perform an owner action.
+
+## D282 — wave-21 lane `revenue-field-generated-cascade-fixedpoint` — POST HOC: wave-20 frozen-base bookkeeping is appended before the revenue cascade fixed point is rerun (2026-12-06)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, no owner decision file was written, and nothing was tagged, uploaded,
+submitted or opened as a pull request. No registered point, interval, decision
+or scientific status changes.
+
+- **Frozen-base bookkeeping.** This lane descends from the wave-20 integrated
+  head `d05f21e5daa9a988e6922c06ee51b2946735e984`. Once its first commit
+  descended from that head, the frozen gate correctly reported that the
+  committed base record still ended at wave 19. `scripts/frozen_base.py
+  advance --ref origin/hillclimb/w20-integrated-malha` appends that exact
+  commit by the mechanism the record names. The append is provenance
+  bookkeeping only: it does not close or validate wave 20, does not alter a
+  frozen file or sealed input, and does not move a remote ref.
+- **Cascade consequence.** The migration rehearsal pins the frozen-base
+  record. This bookkeeping append therefore makes the D281 rehearsal,
+  deepening, execution and cascade bytes stale again, by design rather than by
+  accident. The correct response is not to avoid the append or copy the old
+  artifacts: after the bookkeeping commit, the D281 fixed-point runner is
+  rerun so the canonical builders regenerate the chain in detector order on
+  the tree that contains the append. The committed fixed-point run record is
+  the latest such run; the pre-append run remains visible in worker-branch
+  history and is not represented as current evidence.
+- **Boundary.** This entry and rerun are generated-evidence/provenance repair,
+  not a scientific result and not broad validation. They do not close release
+  ordering, install or fabricate a CI receipt, execute a container or
+  third-party replication packet, adjudicate a false positive, move a
+  registered result, or resolve an owner decision.
+
+Reversal clause: revert this entry and the final wave-20 entry of
+`results/provenance/frozen_bases.json`, then restore the revenue-field
+artifacts regenerated after the append to their immediately prior committed
+bytes. Reversal restores the stale-base refusal on descendant clones and the
+post-bookkeeping cascade debt; it does not edit a frozen file or sealed input,
+close or validate wave 20, erase the wave-20 integration defect, close release
+ordering, run validation, or perform an owner action.

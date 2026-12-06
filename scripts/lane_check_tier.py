@@ -26,7 +26,7 @@ would join. `--check` refuses to leave it outside once its probe says it fits.
     uv run python scripts/lane_check_tier.py run --tier receipt   # make lane-check-tier
     uv run python scripts/lane_check_tier.py run --tier closed    # make lane-check-tier-closed
     uv run python scripts/lane_check_tier.py probe --write        # what each program opens under results/ci/
-    uv run python scripts/lane_check_tier.py experiment --receipt-commit A --closed-head B --write
+    uv run python scripts/lane_check_tier.py experiment --receipt-commit A --closed-head B --write [--merge]
     uv run python scripts/lane_check_tier.py controls             # negative controls, scratch files, no network
     uv run python scripts/lane_check_tier.py build                # base target list and the document
     uv run python scripts/lane_check_tier.py --check              # the static gate; runs no member
@@ -68,7 +68,7 @@ OUT_DIR = "results/lane_check_tier"
 BASE_TARGETS = f"{OUT_DIR}/TARGETS_AT_BASE.json"
 PROBE = f"{OUT_DIR}/PROBE.json"
 COVERAGE = f"{OUT_DIR}/COVERAGE.json"
-COVERAGE_DECISION = "D223"
+COVERAGE_DECISION = "D233"
 DOC = "docs/LANE_CHECK_TIER.md"
 CI_DIR = "results/ci"
 SCHEMA_PROBE = "malha-lane-check-tier-probe/1"
@@ -150,14 +150,10 @@ TABLE = [
     row("revenue-field-adoption-gate", "D197", OWNER_GATE, RECEIPT,
         "shut by design until the owner decides an adoption in a later entry: expected exit 2; an exit 0 "
         "with no such entry is a failure of this tier", expect=2),
-    row("revenue-field-deepening-check", "D197", CHECK, WORKER,
-        "the only recomputation of the D197 report, and it is in neither tier: the experiment of the "
-        "wave-13 head shows the flip of the program as it was then, whose census counted prose under "
-        "results/ci/. Since D205 the census counts none of that prose, and the program still opens it to "
-        "say what it left out, so the probe keeps it out of the receipt tier; no experiment at a receipt "
-        "commit and a closed head exists for the program as it is now (D211). It joins the receipt tier "
-        "when its probe opens nothing under results/ci/",
-        wanted=RECEIPT),
+    row("revenue-field-deepening-check", "D197", CHECK, CLOSED,
+        "the only full recomputation of the D197 report (minutes). It cannot join the receipt tier because "
+        "it deliberately reads prose under results/ci/ as a negative control while counting none of it; the "
+        "wave-16 experiment saw the post-D205 program hold at the receipt commit and the closed head"),
     row("revenue-field-deepening", "D197", BUILDER, WORKER, "writes the report, the package and the document"),
     # D198: the priced blast radius
     row("seed521-blast-radius-check", "D198", CHECK, RECEIPT,
@@ -186,11 +182,9 @@ TABLE = [
     row("repro-pool-container-full-receipt", "D216", TOOL, WORKER,
         "regenerates every selected pool world in the container; needs the exact image and minutes"),
     # D203: the hand-over of the slot
-    row("slot-handover-rehearsal-check", "D203", CHECK, WORKER,
-        "reads and rehearses on results/ci/, so no receipt covers it; and no experiment record holds it at "
-        "a receipt commit and at the closed head of one wave, which the closed-head tier asks for: the "
-        "program did not exist at a closed wave. Run by hand at the hand-over and at the final head",
-        wanted=CLOSED),
+    row("slot-handover-rehearsal-check", "D203", CHECK, CLOSED,
+        "reads and rehearses on results/ci/, so no receipt covers it; the wave-16 experiment saw it hold "
+        "at the receipt commit and at the closed head"),
     row("slot-handover-rehearsal", "D203", BUILDER, WORKER, "writes the rehearsal record"),
     row("slot-handover-plan", "D203", TOOL, WORKER, "prints the steps of the hand-over; judges nothing, writes nothing"),
     row("final-head-carry-out", "D203", TOOL, WORKER, "needs BUNDLE=<file>; writes a ref of the clone"),
@@ -198,11 +192,9 @@ TABLE = [
         "reads refs under refs/malha/ of the clone, which a fresh clone does not hold; FETCH=1 "
         "fetches them from origin without moving a branch"),
     # D204: every attempt of a stored hosted run
-    row("run-attempts-check", "D204", CHECK, WORKER,
-        "its records are under results/ci/run_attempts/, so no receipt covers it; and no experiment record "
-        "holds it at a receipt commit and at the closed head of one wave: the program did not exist at a "
-        "closed wave. Run by hand after the attempts of a run are stored and at the final head",
-        wanted=CLOSED),
+    row("run-attempts-check", "D204", CHECK, CLOSED,
+        "its records are under results/ci/run_attempts/, so no receipt covers it; the wave-16 experiment "
+        "saw it hold at the receipt commit and at the closed head"),
     row("run-attempts", "D204", TOOL, WORKER, "needs GITHUB_TOKEN and the network; writes the stored attempts"),
     row("run-attempts-dry-run", "D204", TOOL, WORKER, "needs GITHUB_TOKEN and the network; writes nothing"),
     # D205: the census of the revenue-field report in two tiers
@@ -235,12 +227,10 @@ TABLE = [
         "walks a scratch clone through every option again (minutes); the read-only check is the tier member"),
     row("seed521-owner-readiness", "D209", BUILDER, WORKER, "writes the report and its document"),
     # D210: the audit of the wave-13 head
-    row("w13-adversarial-audit-check", "D210", CHECK, WORKER,
-        "reads the stored hosted run and the attempts under results/ci/, so no receipt covers it; and no "
-        "experiment record holds it at a receipt commit and at the closed head of one wave: the program "
-        "did not exist at a closed wave. Run by hand at the final head; tests/test_w13_adversarial_audit.py "
-        "reads the committed record in the suite",
-        wanted=CLOSED),
+    row("w13-adversarial-audit-check", "D210", CHECK, CLOSED,
+        "reads the stored hosted run and the attempts under results/ci/, so no receipt covers it; the "
+        "wave-16 experiment saw it hold at the receipt commit and at the closed head; "
+        "tests/test_w13_adversarial_audit.py reads the committed record in the suite"),
     row("w13-adversarial-audit", "D210", BUILDER, WORKER, "writes the audit record"),
     row("w13-unaggregated-checks", "D210", TOOL, WORKER,
         "an aggregate with prerequisites, written by the audit lane before it knew of the two tiers of D202; "
@@ -268,8 +258,10 @@ TABLE = [
         "read-only, seconds; shut by design while the owner's decision is absent", expect=2),
     row("fp-adjudication-execution-operator-next", "D228", OWNER_GATE, RECEIPT,
         "read-only, seconds; shut by design while the review waits on the owner", expect=2),
-    row("fp-adjudication-execution-automation-check", "D228", CHECK, WORKER,
-        "repeats the synthetic CSV and rollback drills and compares bytes (tens of seconds); the verify target is the tier member"),
+    row("fp-adjudication-execution-automation-check", "D228", CHECK, RECEIPT,
+        "repeats the synthetic CSV and rollback drills and compares bytes (tens of seconds); offline, its "
+        "probe opened nothing under results/ci/, so the strong check itself is a receipt-tier member beside "
+        "the seconds-long verify target"),
     row("fp-adjudication-execution-automation", "D228", BUILDER, WORKER,
         "writes the automation artifacts and refreshes state-dependent D219 renderings"),
     row("fp-adjudication-execution-refresh-audit", "D228", TOOL, WORKER,
@@ -288,19 +280,17 @@ TABLE = [
         test="tests/test_revenue_field_execution_deepening.py::test_the_committed_files_are_what_the_script_writes_now"),
     row("revenue-field-execution", "D220", BUILDER, WORKER, "writes the report and its document"),
     # D229: the cascade freshness detector and ordering rehearsal
-    row("revenue-field-cascade-check", "D229", CHECK, WORKER,
+    row("revenue-field-cascade-check", "D229", CHECK, CLOSED,
         "merge-maintenance across artifacts whose strong rebuilds are worker-only; its cheap freshness "
-        "checks scan the closing slot without counting it, so no receipt covers it",
-        wanted=CLOSED),
+        "checks scan the closing slot without counting it, so no receipt covers it; the wave-16 experiment "
+        "saw it hold at the receipt commit and at the closed head"),
     row("revenue-field-cascade", "D229", BUILDER, WORKER, "writes the cascade report"),
     # D221: the audit of the wave-14 head
-    row("w14-adversarial-audit-check", "D221", CHECK, WORKER,
+    row("w14-adversarial-audit-check", "D221", CHECK, CLOSED,
         "reads the stored hosted run, the closing ledger and committed final-head export evidence under "
-        "results/ci/ or derived from it, so no receipt covers it; and no experiment record holds it at a "
-        "receipt commit and at the closed head of one wave: the program did not exist at a closed wave. "
-        "Run by hand at the final head; tests/test_w14_adversarial_audit.py reads the committed record in "
-        "the suite",
-        wanted=CLOSED),
+        "results/ci/ or derived from it, so no receipt covers it; the wave-16 experiment saw it hold at "
+        "the receipt commit and at the closed head; tests/test_w14_adversarial_audit.py reads the committed "
+        "record in the suite"),
     row("w14-adversarial-audit", "D221", BUILDER, WORKER, "writes the audit record"),
     # D226: completion semantics of step_failed closure-ledger rows
     row("closure-step-semantics-check", "D226", CHECK, SUITE,
@@ -316,17 +306,15 @@ TABLE = [
         "not a validation gate"),
     row("final-head-transport-pin", "D227", TOOL, WORKER,
         "needs OBSERVATION=<file> and writes the pinned observation into the tree"),
-    row("final-head-transport-check", "D227", CHECK, WORKER,
+    row("final-head-transport-check", "D227", CHECK, CLOSED,
         "reads the pinned observations and tracked final-head store under results/ci/, so no receipt covers it; "
-        "no experiment record holds it at a receipt commit and closed head because the program did not exist at "
-        "a closed wave. Run by hand at the final head; tests/test_final_head_transport.py reads the committed pins",
-        wanted=CLOSED),
+        "the wave-16 experiment saw it hold at the receipt commit and at the closed head; "
+        "tests/test_final_head_transport.py reads the committed pins"),
     row("final-head-transport-scope", "D227", BUILDER, WORKER,
         "writes the closure-scope rendering"),
-    row("final-head-transport-scope-check", "D227", CHECK, WORKER,
-        "reads the pinned observations under results/ci/ and compares their rendering; worker-only for the same "
-        "closed-wave experiment reason as final-head-transport-check",
-        wanted=CLOSED),
+    row("final-head-transport-scope-check", "D227", CHECK, CLOSED,
+        "reads the pinned observations under results/ci/ and compares their rendering; the wave-16 experiment "
+        "saw it hold at the receipt commit and at the closed head"),
     # D230: the seed-521 decision-consequence ledger
     row("seed521-decision-consequence-check", "D230", CHECK, RECEIPT,
         "read-only, seconds: regenerates the consequence ledger in memory, resolves every evidence pointer, "
@@ -334,13 +322,11 @@ TABLE = [
     row("seed521-decision-consequence", "D230", BUILDER, WORKER,
         "writes the consequence report and its document"),
     # D231: the audit of the wave-15 head
-    row("w15-adversarial-audit-check", "D231", CHECK, WORKER,
+    row("w15-adversarial-audit-check", "D231", CHECK, CLOSED,
         "reads the committed detailed final-run observation, the closing ledger and committed final-head "
-        "export evidence under results/ci/ or derived from it, so no receipt covers it; and no experiment "
-        "record holds it at a receipt commit and at the closed head of one wave: the program did not exist "
-        "at a closed wave. Run by hand at the final head; tests/test_w15_adversarial_audit.py reads the "
-        "committed record in the suite",
-        wanted=CLOSED),
+        "export evidence under results/ci/ or derived from it, so no receipt covers it; the wave-16 experiment "
+        "saw it hold at the receipt commit and at the closed head; tests/test_w15_adversarial_audit.py reads "
+        "the committed record in the suite"),
     row("w15-adversarial-audit", "D231", BUILDER, WORKER, "writes the audit record"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
@@ -381,7 +367,6 @@ WORKER_JUSTIFICATIONS = {
     "repro-pool-receipt": {"kind": TOOL_HOST_OR_NETWORK},
     "fp-adjudication-absence": {"kind": BUILDER_WRITES},
     "fp-adjudication-absence-commands": {"kind": TOOL_OPERATOR_CONVENIENCE},
-    "revenue-field-deepening-check": {"kind": RECEIPT_BLOCKED_BY_RESULTS_CI},
     "revenue-field-deepening": {"kind": BUILDER_WRITES},
     "seed521-blast-radius-build-check": {"kind": COVERED_STRONG_CHECK,
                                           "covered_by": "seed521-blast-radius-check"},
@@ -393,12 +378,10 @@ WORKER_JUSTIFICATIONS = {
     "repro-pool-full-receipt": {"kind": TOOL_HOST_OR_NETWORK},
     "repro-pool-container-full-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
     "repro-pool-container-full-receipt": {"kind": TOOL_HOST_OR_NETWORK},
-    "slot-handover-rehearsal-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "slot-handover-rehearsal": {"kind": BUILDER_WRITES},
     "slot-handover-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
     "final-head-carry-out": {"kind": TOOL_NEEDS_ARGUMENT},
     "final-head-carry-in": {"kind": TOOL_CLONE_STATE},
-    "run-attempts-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "run-attempts": {"kind": TOOL_HOST_OR_NETWORK},
     "run-attempts-dry-run": {"kind": TOOL_HOST_OR_NETWORK},
     "h5-first-read-wording": {"kind": BUILDER_WRITES},
@@ -409,30 +392,22 @@ WORKER_JUSTIFICATIONS = {
     "seed521-owner-readiness-build-check": {"kind": COVERED_STRONG_CHECK,
                                              "covered_by": "seed521-owner-readiness-check"},
     "seed521-owner-readiness": {"kind": BUILDER_WRITES},
-    "w13-adversarial-audit-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "w13-adversarial-audit": {"kind": BUILDER_WRITES},
     "w13-unaggregated-checks": {"kind": TOOL_SUPERSEDED_AGGREGATE},
     "fp-adjudication-human-package": {"kind": BUILDER_WRITES},
     "fp-adjudication-human-package-audit": {"kind": TOOL_OPERATOR_CONVENIENCE},
     "revenue-field-execution": {"kind": BUILDER_WRITES},
-    "w14-adversarial-audit-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "w14-adversarial-audit": {"kind": BUILDER_WRITES},
     "closure-step-semantics": {"kind": BUILDER_WRITES},
     "final-head-transport-observe": {"kind": TOOL_HOST_OR_NETWORK},
     "final-head-transport-pin": {"kind": TOOL_NEEDS_ARGUMENT},
-    "final-head-transport-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "final-head-transport-scope": {"kind": BUILDER_WRITES},
-    "final-head-transport-scope-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
-    "fp-adjudication-execution-automation-check": {"kind": COVERED_STRONG_CHECK,
-                                                    "covered_by": "fp-adjudication-execution-automation-verify"},
     "fp-adjudication-execution-automation": {"kind": BUILDER_WRITES},
     "fp-adjudication-execution-refresh-audit": {"kind": TOOL_OPERATOR_CONVENIENCE},
     "fp-adjudication-execution-validate-csv": {"kind": TOOL_NEEDS_ARGUMENT},
     "fp-adjudication-execution-drills": {"kind": TOOL_OPERATOR_CONVENIENCE},
-    "revenue-field-cascade-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "revenue-field-cascade": {"kind": BUILDER_WRITES},
     "seed521-decision-consequence": {"kind": BUILDER_WRITES},
-    "w15-adversarial-audit-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "w15-adversarial-audit": {"kind": BUILDER_WRITES},
 }
 
@@ -497,6 +472,76 @@ def load_json(rel: str, root: Path = ROOT):
 
 def experiments(root: Path = ROOT) -> list[dict]:
     return [json.loads(p.read_text()) for p in sorted((root / OUT_DIR).glob("experiment_*.json"))]
+
+
+# ------------------------------------------------------------------ experiment evidence at current bytes
+def make_targets_from_text(text: str) -> dict[str, list[str]]:
+    """The Makefile reader of SG.make_targets, for the Makefile as a commit had it."""
+    targets: dict[str, list[str]] = {}
+    cur = None
+    for ln in text.splitlines():
+        m = re.match(r"^([A-Za-z0-9_-]+):(?!=)(.*)$", ln)
+        if m:
+            cur = m.group(1)
+            targets[cur] = [m.group(2).split("##")[0]]
+        elif ln.startswith("\t") and cur:
+            targets[cur].append(ln.strip())
+        elif ln.strip() and not ln.startswith("#"):
+            cur = None
+    return targets
+
+
+@functools.cache
+def make_targets_at(ref: str, root: Path = ROOT) -> dict[str, list[str]] | None:
+    p = subprocess.run(["git", "show", f"{ref}:Makefile"], cwd=root, capture_output=True, text=True, check=False)
+    return make_targets_from_text(p.stdout) if p.returncode == 0 else None
+
+
+@functools.cache
+def blob_at(ref: str, rel: str, root: Path = ROOT) -> str | None:
+    p = subprocess.run(["git", "rev-parse", "--verify", f"{ref}:{rel}"], cwd=root,
+                       capture_output=True, text=True, check=False)
+    return p.stdout.strip() if p.returncode == 0 else None
+
+
+def experiment_applicability(e: dict, root: Path = ROOT) -> dict[str, bool | None]:
+    """Whether each row of an experiment is about the recipe and entry-program bytes this tree has.
+
+    `None` means the clone cannot read the experiment commit (the scratch controls are not git
+    repositories) and the row is conservatively treated as applicable. `False` means the recipe or
+    one entry program differs, so an old flip cannot bar a repaired program forever and an old hold
+    cannot promote it either. Imported modules remain outside this byte comparison, as the probe's
+    own limits say.
+    """
+    old_targets = make_targets_at(e.get("receipt_commit", ""), root)
+    now_targets = SG.make_targets(root)
+    out = {}
+    for p in e.get("targets", []):
+        t = p.get("target", "")
+        if old_targets is None:
+            out[t] = None
+            continue
+        old_cmds, old_why = recipe(t, old_targets)
+        now_cmds, now_why = recipe(t, now_targets)
+        if old_why or now_why or old_cmds != now_cmds:
+            out[t] = False
+            continue
+        programs = sorted({c[0] for c in now_cmds})
+        out[t] = all(blob_at(e["receipt_commit"], prog, root) == blob_of(prog, root)
+                     and blob_of(prog, root) is not None for prog in programs)
+    return out
+
+
+def experiment_verdicts(root: Path = ROOT) -> tuple[dict[str, list[tuple[str, str]]], dict[str, list[tuple[str, str]]]]:
+    """(rows about the bytes this tree has, rows superseded by other bytes), by target."""
+    current: dict[str, list[tuple[str, str]]] = {}
+    superseded: dict[str, list[tuple[str, str]]] = {}
+    for e in experiments(root):
+        applicable = experiment_applicability(e, root)
+        for p in e.get("targets", []):
+            dst = superseded if applicable.get(p["target"]) is False else current
+            dst.setdefault(p["target"], []).append((p["verdict"], experiment_name(e)))
+    return current, superseded
 
 
 # ------------------------------------------------------------------ the base list
@@ -662,6 +707,45 @@ def experiment_name(rec: dict) -> str:
     return f"experiment_{rec['receipt_commit'][:12]}_{rec['closed_head'][:12]}.json"
 
 
+def _experiment_selection(rec: dict) -> list[str]:
+    return list(rec.get("targets_selected") or [t["target"] for t in rec.get("targets", [])])
+
+
+def merge_experiment_records(old: dict, new: dict) -> dict:
+    """Merge a later shard of the same two-commit experiment into an earlier record.
+
+    Rows are evidence of separate invocations, not of one rerun of the whole table; the
+    `merged_from_runs` field says which targets each invocation selected. A repeated target
+    is replaced by its newer row, never duplicated. Anything about the commit pair itself
+    that differs makes the records unmergeable.
+    """
+    keys = ("schema", "receipt_commit", "closed_head", "closed_head_descends_from_receipt_commit",
+            "content_tree_sha256", "same_contents_outside_results_ci", "paths_changed_between")
+    different = [k for k in keys if old.get(k) != new.get(k)]
+    if different:
+        raise ValueError("not shards of one experiment: " + ", ".join(different))
+    fresh = {t["target"]: t for t in new.get("targets", [])}
+    if len(fresh) != len(new.get("targets", [])):
+        raise ValueError("the new shard names a target twice")
+    rows = []
+    for t in old.get("targets", []):
+        rows.append(fresh.pop(t["target"], t))
+    rows += fresh.values()
+    prior_runs = old.get("merged_from_runs") or [{"targets_selected": _experiment_selection(old)}]
+    runs = [*prior_runs, {"targets_selected": _experiment_selection(new)}]
+    merged = dict(new)
+    merged["targets"] = rows
+    merged["targets_selected"] = sorted({t for run in runs for t in run["targets_selected"]})
+    merged["merged_from_runs"] = runs
+    limits = list(merged.get("limits", []))
+    sharded = ("Rows may come from more than one invocation of the same commit-pair experiment; "
+               "merged_from_runs names the targets each invocation selected.")
+    if sharded not in limits:
+        limits.append(sharded)
+    merged["limits"] = limits
+    return merged
+
+
 # ------------------------------------------------------------------ aggregate coverage
 def _counts(values) -> dict[str, int]:
     out: dict[str, int] = {}
@@ -701,7 +785,10 @@ def coverage(root: Path = ROOT, table: list[dict] = TABLE) -> dict:
                         ("a worker-only check is outside only as a covered stronger recomputation, as a "
                          "results/ci reader waiting for the closed-wave experiment, or as the recorded "
                          "receipt-tier exception"),
-                        "the coverage denominator is targets, not checks: most worker-only rows write or operate artifacts"]}
+                        "the coverage denominator is targets, not checks: most worker-only rows write or operate artifacts",
+                        ("the tiers run leaf recipes in table order and never themselves; the closed-head "
+                         "tier is ordered before the suite gates, and the negative controls cover recursion, "
+                         "ordering, worker-only promotion, experiment sharding and superseded program bytes")]}
 
 
 def worker_coverage_problems(table: list[dict], probed: dict | None = None, flips: dict | None = None,
@@ -802,7 +889,7 @@ def wiring_problems(root: Path = ROOT) -> list[str]:
 
 
 def check_problems(root: Path = ROOT, table: list[dict] = TABLE, wiring: bool = True,
-                   tier_of_d167=None) -> list[str]:
+                   tier_of_d167=None, justifications: dict | None = None) -> list[str]:
     bad = []
     targets = SG.make_targets(root)
     names = [r["target"] for r in table]
@@ -831,10 +918,7 @@ def check_problems(root: Path = ROOT, table: list[dict] = TABLE, wiring: bool = 
     # 2. what a row may say
     probe_rec = load_json(PROBE, root) or {}
     probed = {p["target"]: p for p in probe_rec.get("targets", [])}
-    flips = {}
-    for e in experiments(root):
-        for p in e.get("targets", []):
-            flips.setdefault(p["target"], []).append((p["verdict"], experiment_name(e)))
+    flips, _superseded_flips = experiment_verdicts(root)
     for r in table:
         t, place = r["target"], r["placement"]
         if place not in (RECEIPT, CLOSED, EXISTING, SUITE, WORKER):
@@ -897,7 +981,7 @@ def check_problems(root: Path = ROOT, table: list[dict] = TABLE, wiring: bool = 
                     if file not in tier:
                         bad.append(f"`{t}`: its program opens {CI_DIR}/ and {file} is not in the tier of D167: "
                                    "nothing runs the check at the closed head")
-    bad += worker_coverage_problems(table, probed, flips)
+    bad += worker_coverage_problems(table, probed, flips, justifications=justifications)
     if wiring:
         bad += wiring_problems(root)
         doc = root / DOC
@@ -955,6 +1039,7 @@ def render(root: Path = ROOT, table: list[dict] = TABLE) -> str:
     probe_rec = load_json(PROBE, root) or {}
     probed = {p["target"]: p for p in probe_rec.get("targets", [])}
     exps = experiments(root)
+    current_verdicts, superseded_verdicts = experiment_verdicts(root)
     cov = coverage(root, table)
     worker_cov = cov["worker_only"]
     L = [f"# Where the check targets added since the wave-12 head run ({DECISION}, post hoc)", "",
@@ -979,8 +1064,12 @@ def render(root: Path = ROOT, table: list[dict] = TABLE) -> str:
          + ", ".join(f"`{k}` {n}" for k, n in worker_cov["by_kind"].items()) + ".",
          ("- A `covered_strong_check` stays runnable by hand and names the aggregate check covering the same "
           "artifact; an `awaiting_closed_experiment` row names the closed-head tier and is refused once an "
-          "experiment saw it hold at both commits; `receipt_blocked_by_results_ci` is the one recorded "
-          "receipt-tier exception."),
+          "experiment saw it hold at both commits; `receipt_blocked_by_results_ci` is permitted only while "
+          "the probe still opens the closing layer."),
+         ("- Recursion and ordering are controlled rather than asserted: tiers run leaf recipes in table order, "
+          "never themselves, and never stop at the first failure; the closed-head tier is wired before the "
+          "suite gates. The controls below cover those rules, worker-only promotion, sharded experiments and "
+          "superseded entry-program bytes."),
          "- Worker-only checks: "
          + "; ".join(f"`{r['target']}` ({r['kind']}"
                      + (f", covered by `{r['covered_by']}`" if r.get("covered_by") else "")
@@ -995,8 +1084,10 @@ def render(root: Path = ROOT, table: list[dict] = TABLE) -> str:
         opened = "not probed" if not p or "not_run" in p else (
             "nothing" if not p["opens_results_ci"] else
             ", ".join(f"{n} {k}" for k, n in p["opened_by_kind"].items()))
-        seen = [next((f"{t['verdict']}" for t in e["targets"] if t["target"] == r["target"]), None) for e in exps]
-        seen = [s for s in seen if s]
+        seen = [v for v, _ in current_verdicts.get(r["target"], [])]
+        stale = [v for v, _ in superseded_verdicts.get(r["target"], [])]
+        if stale:
+            seen += [f"{v} (superseded program bytes)" for v in stale]
         where = r["placement"] + (f" (wants {r['wanted']})" if r["wanted"] else "")
         if r["placement"] == SUITE:
             where += f": `{r['test']}`"
@@ -1017,9 +1108,10 @@ def render(root: Path = ROOT, table: list[dict] = TABLE) -> str:
                  "a file under `results/ci/`.")
     for e in exps:
         n = {v: sum(1 for t in e["targets"] if t["verdict"] == v) for v in sorted({t["verdict"] for t in e["targets"]})}
+        shards = f"; merged from {len(e['merged_from_runs'])} selected runs" if e.get("merged_from_runs") else ""
         L.append(f"- `{OUT_DIR}/{experiment_name(e)}`: receipt commit `{e['receipt_commit'][:12]}`, closed head "
                  f"`{e['closed_head'][:12]}`, same contents outside `results/ci/`: "
-                 f"{'yes' if e['same_contents_outside_results_ci'] else 'no'}; "
+                 f"{'yes' if e['same_contents_outside_results_ci'] else 'no'}{shards}; "
                  + ", ".join(f"{k} {v}" for k, v in n.items()) + ". Flipped to fail: "
                  + (", ".join(f"`{t['target']}`" for t in e["targets"] if t["verdict"] == "flips_to_fail") or "none")
                  + ".")
@@ -1031,6 +1123,10 @@ def render(root: Path = ROOT, table: list[dict] = TABLE) -> str:
           "- A reader that is not a Python process is not seen by the probe.",
           "- The probe is held to the bytes of the entry program of a recipe, not of the modules it imports.",
           "- The experiment is one closed wave, with the programs as its two commits had them.",
+          ("- A merged experiment record is shards of that same commit pair, not one invocation; the record "
+           "names each shard's selected targets."),
+          ("- Whether an experiment row is about current bytes is decided from the recipe and entry-program "
+           "blobs only; imported modules can change without changing that comparison."),
           "- A `suite` row names a test; that the test is the same check as the target is read by a person.",
           ("- A target added by a later lane fails the gate until it has a row. That is the point of the gate "
           "and a cost to every integration."), ""]
@@ -1043,7 +1139,8 @@ RULES = [
     "and never a tier, `validate`, `test`, `closure-verify` or `slot-tier`"),
     "a tier member, and a row that names the tier it wants, has a probe row of the bytes its entry program has now",
     "a member of the receipt tier opened nothing under `results/ci/`",
-    "no tier member flipped to fail in an experiment; a member of the closed-head tier held at both commits of one",
+    ("no tier member flipped to fail in an experiment of the recipe and entry-program bytes this tree has; "
+     "a member of the closed-head tier held at both commits of one such experiment"),
     "a row that wants the receipt tier and opens nothing under `results/ci/` is not left outside it",
     ("every worker-only row carries one machine-readable justification of a closed enumeration, consistent "
      "with its role; a builder writes artifacts and a tool's argument, host, network, clone-state or "
@@ -1104,8 +1201,8 @@ def _py_runner(calls: list[str]):
 EXIT0, EXIT1, EXIT2 = "raise SystemExit(0)\n", "raise SystemExit(1)\n", "raise SystemExit(2)\n"
 
 
-def _static(root, table):
-    return check_problems(root, table, wiring=False, tier_of_d167=lambda r: set())
+def _static(root, table, justifications=None):
+    return check_problems(root, table, wiring=False, tier_of_d167=lambda r: set(), justifications=justifications)
 
 
 def c_order(tmp):
@@ -1185,11 +1282,13 @@ def c_aggregate_or_self_member(tmp):
 
 
 def c_wanted_row_left_outside(tmp):
-    name = "revenue-field-deepening-check"
+    name = "closing-reader-check"
     t = [row(name, "D0", CHECK, WORKER, "x", wanted=RECEIPT)]
+    just = {name: {"kind": RECEIPT_BLOCKED_BY_RESULTS_CI}}
     reads = _scratch(tmp / "reads", {name: EXIT0}, t, probe_rows={name: {"opened": ["results/ci/W99_CLOSING.md"]}})
     free = _scratch(tmp / "free", {name: EXIT0}, t)
-    return _static(reads, t) == [] and any("still leaves it outside" in b for b in _static(free, t))
+    return (_static(reads, t, just) == []
+            and any("still leaves it outside" in b for b in _static(free, t, just)))
 
 
 def c_worker_reason_closed_enum(tmp):
@@ -1232,6 +1331,52 @@ def c_closed_experiment_promotion(tmp):
     wrong_kind = worker_coverage_problems([audit], free, {}, just)
     return (waiting == [] and any("move it into that tier" in b for b in promoted)
             and any("opened nothing" in b for b in wrong_kind))
+
+
+def c_experiment_merge_shards(tmp):
+    base = {"schema": SCHEMA_EXPERIMENT, "receipt_commit": "a" * 40, "closed_head": "b" * 40,
+            "closed_head_descends_from_receipt_commit": True,
+            "content_tree_sha256": {"receipt_commit": "x", "closed_head": "x"},
+            "same_contents_outside_results_ci": True, "paths_changed_between": [], "limits": []}
+    old = {**base, "targets": [{"target": "a-check", "verdict": "holds_at_both"},
+                               {"target": "b-check", "verdict": "holds_at_both"}],
+           "targets_selected": ["a-check", "b-check"]}
+    new = {**base, "targets": [{"target": "c-check", "verdict": "holds_at_both"}],
+           "targets_selected": ["c-check"]}
+    merged = merge_experiment_records(old, new)
+    replacement = {**base, "targets": [{"target": "a-check", "verdict": "flips_to_fail"}],
+                   "targets_selected": ["a-check"]}
+    again = merge_experiment_records(merged, replacement)
+    mismatched = dict(new, closed_head="c" * 40)
+    try:
+        merge_experiment_records(old, mismatched)
+        refused = False
+    except ValueError:
+        refused = True
+    return ([t["target"] for t in merged["targets"]] == ["a-check", "b-check", "c-check"]
+            and merged["targets_selected"] == ["a-check", "b-check", "c-check"]
+            and len(merged["merged_from_runs"]) == 2 and len(again["merged_from_runs"]) == 3
+            and [t["target"] for t in again["targets"]].count("a-check") == 1
+            and next(t for t in again["targets"] if t["target"] == "a-check")["verdict"] == "flips_to_fail"
+            and refused)
+
+
+def c_superseded_experiment_bytes(tmp):
+    subprocess.run(["git", "init", "-q"], cwd=tmp, check=True, capture_output=True)
+    (tmp / "scripts").mkdir()
+    (tmp / "Makefile").write_text("a-check:\n\t@uv run python scripts/a-check.py\n")
+    original = "raise SystemExit(0)\n"
+    (tmp / "scripts/a-check.py").write_text(original)
+    subprocess.run(["git", "add", "Makefile", "scripts/a-check.py"], cwd=tmp, check=True, capture_output=True)
+    subprocess.run(["git", "-c", "user.name=control", "-c", "user.email=control",
+                    "commit", "-q", "-m", "control"], cwd=tmp, check=True, capture_output=True)
+    old = subprocess.run(["git", "rev-parse", "HEAD"], cwd=tmp, check=True, capture_output=True,
+                         text=True).stdout.strip()
+    e = {"receipt_commit": old, "targets": [{"target": "a-check", "verdict": "flips_to_fail"}]}
+    same = experiment_applicability(e, tmp)["a-check"]
+    (tmp / "scripts/a-check.py").write_text("raise SystemExit(1)\n")
+    changed = experiment_applicability(e, tmp)["a-check"]
+    return same is True and changed is False
 
 
 def c_wiring(tmp):
@@ -1298,6 +1443,11 @@ CONTROLS = [
     ("closed_experiment_promotion", ("a worker-only check waiting for the closed-head experiment is accepted "
      "while the evidence is absent, refused when its probe opens nothing under results/ci/, and refused once "
      "an experiment saw it hold at both commits"), c_closed_experiment_promotion),
+    ("experiment_merge_shards", ("shards of one commit-pair experiment merge in target order without duplication, "
+     "a repeated target is replaced rather than doubled, and a shard of another closed head is refused"),
+     c_experiment_merge_shards),
+    ("superseded_experiment_bytes", ("an experiment row is applicable to the same entry-program bytes and is "
+     "superseded once those bytes differ"), c_superseded_experiment_bytes),
     ("wiring", ("the step missing from the extended tier, the gate missing from closure-verify or placed after a "
      "gate that runs the suite, and a recipe that hides the exit code are each refused"), c_wiring),
     ("probe_sees_an_open", ("the probe lists a file under results/ci/ opened by a child Python process and lists "
@@ -1360,6 +1510,8 @@ def main(argv=None) -> int:
     ap.add_argument("--receipt-commit")
     ap.add_argument("--closed-head")
     ap.add_argument("--workdir", default=None, help="experiment: keep the scratch clones here")
+    ap.add_argument("--merge", action="store_true",
+                    help="experiment --write: merge this shard into an existing record of the same two commits")
     a = ap.parse_args(argv)
     if a.check:
         bad = check_problems()
@@ -1397,7 +1549,14 @@ def main(argv=None) -> int:
         rec = experiment(a.receipt_commit, a.closed_head, workdir=Path(a.workdir) if a.workdir else None, only=a.only)
         if a.write:
             (ROOT / OUT_DIR).mkdir(parents=True, exist_ok=True)
-            (ROOT / OUT_DIR / experiment_name(rec)).write_text(dumps(rec))
+            out = ROOT / OUT_DIR / experiment_name(rec)
+            if a.merge and out.is_file():
+                try:
+                    rec = merge_experiment_records(json.loads(out.read_text()), rec)
+                except ValueError as e:
+                    print(f"lane check tier: experiment merge refused: {e}")
+                    return REFUSED
+            out.write_text(dumps(rec))
             print(f"lane check tier: wrote {OUT_DIR}/{experiment_name(rec)}")
         else:
             print(dumps(rec))

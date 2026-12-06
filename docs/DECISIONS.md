@@ -17697,3 +17697,79 @@ the archive commit makes wave 15 the open wave again (D190's clause).
 Reverting the renumbering repair does not change any lane's content but
 restores the collision it repaired. Any reversal changes files outside
 `results/ci/` and so restarts the D107 order.
+
+## D233 — wave-17 lane `lane-check-workeronly-aggregate-closure`: closed-wave lane-check evidence is sharded and tied to current entry-program bytes, the closing-layer checks join the closed-head tier, and the worker-only checks are only the covered seed-521 recomputations (2026-12-06)
+
+Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
+under `src/`, not `taxonomy.json`, `CONTRACTS.md`, `AGENTS.md` or a
+`PRE-REGISTRATION` file, and no sealed result input. No agent episode was run
+or rescored, no provider was called, and no registered point, interval,
+decision or status changes. Nothing was tagged, uploaded, submitted or opened
+as a pull request. No count is typed here as independent evidence; the counts
+are generated in `results/lane_check_tier/COVERAGE.json` and
+`docs/LANE_CHECK_TIER.md`. This entry answers the wave-16 verifier's
+non-blocking finding that most lane-check targets remained worker-only.
+
+- **The evidence.** `results/lane_check_tier/experiment_0d78a2977afa_b88177841097.json`
+  is a merged record of selected shards run at the commit the wave-16 receipts
+  name and at that wave's closed head. The two commits have the same contents
+  outside `results/ci/`; every target row in the record holds at both. The
+  record names the targets of each shard. It is not represented as one
+  invocation, and the merge refuses a shard of another commit pair or a
+  duplicated target rather than silently doubling it.
+- **Aggregation.** The closing-layer readers that D223 left waiting for this
+  experiment now join the closed-head tier: `slot-handover-rehearsal-check`,
+  `run-attempts-check`, `w13-adversarial-audit-check`,
+  `w14-adversarial-audit-check`, `w15-adversarial-audit-check`,
+  `revenue-field-cascade-check`, `final-head-transport-check`,
+  `final-head-transport-scope-check` and `revenue-field-deepening-check`. The
+  last of these remains out of the receipt tier by design because it reads the
+  closing layer as a negative control; the closed-head tier is the principled
+  place for that read. `fp-adjudication-execution-automation-check` joins the
+  receipt tier as itself: it is offline, its refreshed probe opens nothing under
+  `results/ci/`, and it is not merely represented by its cheaper verify sibling.
+  No recipe, expected exit code, test oracle or gate is weakened or removed.
+- **What remains worker-only.** The only worker-only rows whose role is `check`
+  are `seed521-blast-radius-build-check` and
+  `seed521-owner-readiness-build-check`. Both are minutes-long recomputations
+  left runnable by hand, and each names the read-only receipt-tier member that
+  covers the committed artifact. Builders and operator tools remain outside the
+  tiers for the machine-checked reasons already in the table; the coverage
+  artifact keeps them separate from checks so the target denominator cannot be
+  misread as a check denominator.
+- **Byte applicability.** Experiment rows are now read against the recipe and
+  entry-program blob this tree has. The wave-13 flip of
+  `revenue-field-deepening-check` remains committed and visible, but it is
+  marked as evidence about superseded program bytes rather than either a
+  permanent bar or evidence for the repaired program. The same strict reading
+  showed that the wave-13 evidence for the pre-existing closed-head members was
+  also of earlier bytes, so those members were rerun in the wave-16 experiment
+  before the tier was allowed to stand. Imported modules remain outside the
+  byte comparison, as the generated document states.
+- **Recursion, ordering and negative controls.** No tier runs itself, another
+  aggregate, a builder, `validate`, `test`, `closure-verify` or `slot-tier`.
+  Members remain leaf recipes run in table order without an early stop, and the
+  closed-head tier remains wired before the gates that run the suite. The
+  negative controls cover those rules and now also cover shard merging, refusal
+  of a mismatched shard, replacement rather than duplication of a repeated
+  target, and superseded entry-program bytes.
+- **What the lane ran.** The three selected closed-wave experiment shards; a
+  focused refresh of the probe rows whose exit state or entry-program bytes were
+  stale; the direct full `revenue-field-deepening-check`; the cheaper census
+  check after the generated files were rebuilt; the generated lane-check build;
+  the static lane-check gate; the single focused lane-check test file; and ruff
+  on the edited Python files. The full `revenue-field-deepening-check` and all
+  experiment rows passed at the points their records describe.
+- **What was not run.** The full test suite, `make validate`, `make
+  closure-verify`, either complete lane-check tier, the minutes-long seed-521
+  recomputation checks, a multi-clone reproduction or any broad validation was
+  not run in this worker phase. Those remain integration-scope evidence. The
+  experiment is one closed wave even though it is now sharded; a future wave can
+  still move a record in a way this pair did not.
+
+Reversal clause: revert the commits of this entry. The promoted checks return
+to worker-only rows with their D223 justifications, the sharded wave-16
+experiment record, byte-applicability reading, generated coverage and controls
+are removed, and the table is as it was at the wave-16 head. No frozen file,
+sealed input, registered result or owner decision is affected in either
+direction.

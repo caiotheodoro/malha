@@ -82,14 +82,14 @@ def test_the_experiment_is_of_a_closed_wave_and_the_stale_check_is_the_one_that_
     for e in exps:
         assert e["same_contents_outside_results_ci"] and e["closed_head_descends_from_receipt_commit"]
         assert all(p["kind"] != "outside" for p in e["paths_changed_between"])
-    seen = {t["target"]: t["verdict"] for e in exps for t in e["targets"]}
+    current, superseded = lt.experiment_verdicts()
+    seen = {t: v for t, rows in current.items() for v, _ in rows}
     for r in lt.members(lt.CLOSED):
         assert seen[r["target"]] == "holds_at_both", r["target"]
-    # the wave-13 verifier's not blocking 1, reproduced from the two commits: the reason
-    # the D197 recomputation is in no tier, and what the row says it is waiting for
-    r = next(r for r in lt.TABLE if r["target"] == "revenue-field-deepening-check")
-    if r["placement"] == lt.WORKER:
-        assert seen[r["target"]] == "flips_to_fail" and r["wanted"] == lt.RECEIPT
+    # the wave-13 verifier's not blocking 1 remains visible, but as evidence of the
+    # pre-D205 program bytes: it neither bars nor promotes the repaired program forever
+    old = [v for v, _ in superseded.get("revenue-field-deepening-check", [])]
+    assert "flips_to_fail" in old
 
 
 def test_a_run_executes_the_recipes_as_the_makefile_has_them_and_reads_the_exit_codes():
@@ -136,12 +136,24 @@ def test_the_coverage_artifact_distinguishes_worker_checks_from_builders_and_too
     assert worker["by_role"]["builder"] + worker["by_role"]["tool"] == worker["non_checks"]
     assert len(worker["check_rows"]) == worker["checks"]
     assert all(r["kind"] for r in worker["check_rows"])
-    # the two byte-for-byte rehearsal checks are not merely covered by their read-only verifies:
+    # byte-for-byte rehearsal checks are not merely covered by their read-only verifies:
     # they are cheap enough to run as themselves in the receipt tier, so they do
     assert {"fp-adjudication-guard-check", "fp-adjudication-human-package-check"} <= {
         r["target"] for r in lt.members(lt.RECEIPT)}
+    # wave-17 closure of the verifier's worker-only finding: every results/ci reader that
+    # waited for a closed-wave experiment in wave 16 is now in that tier, and the offline
+    # execution-automation rehearsal runs as itself in the receipt tier. The only checks left
+    # worker-only are the minutes-long seed-521 recomputations covered by read-only members.
+    assert {"slot-handover-rehearsal-check", "run-attempts-check", "w13-adversarial-audit-check",
+            "w14-adversarial-audit-check", "w15-adversarial-audit-check", "revenue-field-cascade-check",
+            "final-head-transport-check", "final-head-transport-scope-check",
+            "revenue-field-deepening-check"} <= {r["target"] for r in lt.members(lt.CLOSED)}
+    assert "fp-adjudication-execution-automation-check" in {r["target"] for r in lt.members(lt.RECEIPT)}
+    assert {r["target"] for r in worker["check_rows"]} == {
+        "seed521-blast-radius-build-check", "seed521-owner-readiness-build-check"}
+    assert all(r["kind"] == lt.COVERED_STRONG_CHECK for r in worker["check_rows"])
     awaiting = [r for r in worker["check_rows"] if r["kind"] == lt.AWAITING_CLOSED_EXPERIMENT]
-    assert awaiting and all(r["wanted"] == lt.CLOSED for r in awaiting)
+    assert all(r["wanted"] == lt.CLOSED for r in awaiting)
 
 
 def test_the_document_and_the_makefile_name_what_the_script_holds():

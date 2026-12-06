@@ -1,0 +1,195 @@
+{
+  "activation": {
+    "experiment_executed_by_this_assessment": false,
+    "experiment_must_not_start": true,
+    "experiment_record_written_by_this_assessment": false,
+    "lane_table_edited_by_this_assessment": false,
+    "lawful_exact_pair_visible_for_current_bytes": false,
+    "lawful_execution_permitted": false,
+    "promotion_action_taken": "none"
+  },
+  "blocker": {
+    "blocking_codes": [
+      "closed_wave_pair_not_visible",
+      "historical_closed_pairs_not_current_byte_runnable",
+      "historical_closed_pairs_are_of_other_entry_bytes"
+    ],
+    "candidate_pair_valid": false,
+    "candidate_pair_visible": false,
+    "exact_pair_rule": "a receipt commit and the closed head of the same wave must validate; the wave ledger must terminate in receipts_closed; the pair must preserve contents outside results/ci; the receipts and release closure must bind those bytes; the recipe and entry-program blobs must be the current bytes and must also match inside the pair; at least one debt target must be ready, with no false promotion present",
+    "experiment_must_not_start": true,
+    "historical_closed_pairs_runnable": 0,
+    "historical_closed_pairs_seen": 2,
+    "historical_closed_pairs_valid": 2,
+    "lawful_exact_pair_visible_for_current_bytes": false,
+    "lawful_execution_permitted": false,
+    "missing_or_failed_premises": [
+      "no receipt-commit/closed-head pair is visible or supplied"
+    ],
+    "operator_next_lawful_step": "close a wave whose commits contain the unchanged entry-program bytes, then rerun the read-only scan; the validated historical pairs are of other bytes and must not be rerun as current-byte evidence",
+    "primary_blocker": "no_lawful_current_byte_pair_visible"
+  },
+  "candidate_pair_observation": null,
+  "closure_observation": {
+    "closed_wave_pair_visible_in_worktree": false,
+    "ledger_path": "results/ci/walks/w17.jsonl",
+    "ledger_rows": 11,
+    "ledger_sha256": "322fc5bd71f6965945a99e89ea89ccbc67f3b8f4ea56519289ca007fa6c6b6bf",
+    "malformed_json_rows": [],
+    "present": true,
+    "receipts_closed_events": 0,
+    "terminal_event": "call_stopped",
+    "terminal_row": {
+      "event": "call_stopped",
+      "head": "f5e40d0c0cf57d22ee48911bf14cee97557470e4",
+      "kind": "refused",
+      "reason_key_sha256": "9f76f9da7795c8d333dcf62136d8833b841519810ae20aade68efaf075c1279f",
+      "row": 11,
+      "seq": 11,
+      "sha256": "500430f2df29683b302b4b035438d7832d0c6569dc32ce3fd3e98f71bfbf4889",
+      "step": "index",
+      "walk": 5
+    }
+  },
+  "debt_targets": [
+    {
+      "placement": "worker_only",
+      "promotion_action_taken": "none",
+      "state": "waiting_for_validated_closed_wave_pair",
+      "target": "slot-transition-check",
+      "wanted": "closed_head_tier"
+    },
+    {
+      "placement": "worker_only",
+      "promotion_action_taken": "none",
+      "state": "waiting_for_validated_closed_wave_pair",
+      "target": "slot-handover-rehearsal-check",
+      "wanted": "closed_head_tier"
+    },
+    {
+      "placement": "worker_only",
+      "promotion_action_taken": "none",
+      "state": "waiting_for_validated_closed_wave_pair",
+      "target": "run-attempts-check",
+      "wanted": "closed_head_tier"
+    },
+    {
+      "placement": "worker_only",
+      "promotion_action_taken": "none",
+      "state": "waiting_for_validated_closed_wave_pair",
+      "target": "revenue-field-cascade-check",
+      "wanted": "closed_head_tier"
+    }
+  ],
+  "decision": "D281",
+  "historical_pair_observations": [
+    {
+      "candidate_pair_valid": true,
+      "closed_head": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+      "evaluation_wave": "w16",
+      "exact_command": null,
+      "pair_internal_byte_problem_targets": [],
+      "premise_failures": [
+        "no debt target is ready_to_run_closed_wave_experiment for this pair"
+      ],
+      "ready_targets": [],
+      "receipt_commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+      "record": "results/lane_check_tier/experiment_0d78a2977afa_b88177841097.json",
+      "record_sha256": "d6a5dbbe98f67fcbaaf9739927af083894463d3a25d089499dfed834b3da4777",
+      "runnable": false,
+      "scan_ready_targets_before_pair_internal_byte_check": [],
+      "target_states": {
+        "blocked_candidate_pair_is_of_other_entry_bytes": [
+          "revenue-field-cascade-check",
+          "run-attempts-check",
+          "slot-handover-rehearsal-check",
+          "slot-transition-check"
+        ]
+      },
+      "validated_as_closed_wave_of": [
+        "w16"
+      ]
+    },
+    {
+      "candidate_pair_valid": true,
+      "closed_head": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+      "evaluation_wave": "w13",
+      "exact_command": null,
+      "pair_internal_byte_problem_targets": [],
+      "premise_failures": [
+        "no debt target is ready_to_run_closed_wave_experiment for this pair"
+      ],
+      "ready_targets": [],
+      "receipt_commit": "2f202d1a53289e0239cdbecf6a88aedb70e7ad91",
+      "record": "results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json",
+      "record_sha256": "9900f8993025d3d36de23d5483b4d942f2364818c821b29acde1f226ac9356b0",
+      "runnable": false,
+      "scan_ready_targets_before_pair_internal_byte_check": [],
+      "target_states": {
+        "blocked_candidate_pair_is_of_other_entry_bytes": [
+          "revenue-field-cascade-check",
+          "run-attempts-check",
+          "slot-handover-rehearsal-check",
+          "slot-transition-check"
+        ]
+      },
+      "validated_as_closed_wave_of": [
+        "w13"
+      ]
+    }
+  ],
+  "lane": "closedwave-currentbyte-experiment-activation",
+  "non_execution_boundary": [
+    "this assessor never edits the lane-tier table or a worker-only justification",
+    "this assessor never writes a D202 experiment record",
+    "a refusal rehearsal is invoked only after no visible live or historical plan is runnable",
+    "a future runnable plan does not execute here; it only makes the exact runner command visible"
+  ],
+  "not_done_here": [
+    "no wave is closed or repaired",
+    "no lane check is executed in scratch clones",
+    "no worker-only target is promoted",
+    "no frozen file, sealed input or scientific result is touched"
+  ],
+  "pair_search_scope": {
+    "current_wave_ledger": "w17",
+    "historical_pairs_source": "unique receipt-commit/closed-head pairs named by committed experiment_*.json lane-check records",
+    "historical_wave_inference": "closing-outcome names in the immutable results/ci tree supply candidates; candidate-pair validation decides the wave",
+    "is_census_of_every_possible_closed_wave": false,
+    "visibility_boundary": "the activation bits concern pairs visible in this scope; they do not invent or search unrecorded commit pairs"
+  },
+  "runnable_exact_commands": [],
+  "runner_observation": {
+    "exit_code": 2,
+    "invocation_shape": "nonwriting_refusal_rehearsal_only",
+    "invoked": true,
+    "problems": [
+      "no receipt-commit/closed-head pair is visible or supplied"
+    ],
+    "promotion_action_taken": "none",
+    "ran": false,
+    "refused": true
+  },
+  "runner_plan_observation": {
+    "exact_command": null,
+    "pair_internal_byte_problem_targets": [],
+    "premise_failures": [
+      "no receipt-commit/closed-head pair is visible or supplied"
+    ],
+    "ready_targets": [],
+    "runnable": false,
+    "scan_ready_targets_before_pair_internal_byte_check": [],
+    "target_states": {
+      "waiting_for_validated_closed_wave_pair": [
+        "revenue-field-cascade-check",
+        "run-attempts-check",
+        "slot-handover-rehearsal-check",
+        "slot-transition-check"
+      ]
+    }
+  },
+  "schema": "malha-lane-closedwave-activation/1",
+  "state": "blocked_no_lawful_current_byte_pair_visible",
+  "wave": "w17",
+  "what": "the machine-visible activation assessment of the exact closed-wave current-byte experiment runner; it records why execution is blocked or ready, but it is not experiment evidence and it promotes nothing"
+}

@@ -24,6 +24,7 @@ V = _load("repro_pool_evidence_t", ROOT / "scripts" / "repro_pool_evidence.py")
 C = V.C
 W16_HEAD = "b881778410975b6e172cf2c6d17b8ab668ac1cb4"
 W15_INTEGRATED_HEAD = "00df87dc626cf1664900e883d12614b96ff67a0e"
+W17_INTEGRATED_HEAD = "f1caac4fde598019c4f8f1ccfe5b17b289c3f495"
 
 
 def _matrix():
@@ -93,6 +94,51 @@ def test_the_tracked_matrix_is_current_and_separates_exactness_input_currency_an
     assert "full_pool_container_reproduction" in claims["tracked_container_evidence_absent_at_reference"]
     assert "hosted_execution" in claims["tracked_container_evidence_absent_at_reference"]
     assert "third_party_execution" in claims["tracked_container_evidence_absent_at_reference"]
+
+
+def test_the_wave17_reference_matrix_keeps_current_input_and_exactness_separate():
+    path = ROOT / "results" / "repro" / "pool_env" / "container_evidence_matrix_w17.json"
+    assert V.check_matrix(path) == []
+    m = json.loads(path.read_text())
+    assert m["reference"]["commit"] == W17_INTEGRATED_HEAD
+    rows = _rows(m)
+    w17 = rows["results/repro/pool_env/container_receipt_w17.json"]
+    assert w17["git_commit"] == W16_HEAD
+    assert w17["reference_relation"] == "same_inputs_as_reference"
+    assert w17["exact_reference_commit"] is False
+    assert w17["inputs_current_at_reference"] is True
+    assert w17["evidence_class"] == "current_input_sample_local_container"
+    assert w17["counts_as_full_pool_reproduction"] is False
+    claims = m["claims"]
+    assert claims["exact_reference_sample_local_container_reproduction"] is False
+    assert claims["exact_reference_full_pool_local_container_reproduction"] is False
+    assert claims["current_input_full_pool_local_container_reproduction_at_reference"] is False
+    assert claims["hosted_container_reproduction_in_tracked_container_receipts"] is False
+    assert claims["third_party_container_reproduction_in_tracked_container_receipts"] is False
+    assert "full_pool_container_reproduction" in claims["tracked_container_evidence_absent_at_reference"]
+    assert "hosted_execution" in claims["tracked_container_evidence_absent_at_reference"]
+    assert "third_party_execution" in claims["tracked_container_evidence_absent_at_reference"]
+
+
+def test_a_future_hosted_reproduction_row_is_not_local_or_third_party_and_is_aggregated():
+    m = copy.deepcopy(_matrix())
+    row = _rows(m)["results/repro/pool_env/container_receipt_w17.json"]
+    row["runner_kind"] = "github-actions"
+    row["evidence_class"] = "exact_reference_sample_hosted_container"
+    row["may_be_cited_as"] = ["exact_reference_sample_hosted_container",
+                              "current_input_sample_hosted_container"]
+    row["never_evidence_for"].remove("hosted_execution")
+    row["never_evidence_for"].remove("third_party_execution")
+    assert V.semantic_problems(m)  # a self-hosted row still cannot drop the third-party exclusion
+
+    row["never_evidence_for"].append("third_party_execution")
+    m["claims"]["hosted_container_reproduction_in_tracked_container_receipts"] = True
+    assert V.semantic_problems(m) == []
+    m["claims"]["hosted_container_reproduction_in_tracked_container_receipts"] = False
+    assert V.semantic_problems(m)
+    row["evidence_class"] = "exact_reference_sample_local_container"
+    m["claims"]["hosted_container_reproduction_in_tracked_container_receipts"] = True
+    assert V.semantic_problems(m)
 
 
 def test_the_renderer_is_deterministic_and_the_semantic_guards_reject_promotion():

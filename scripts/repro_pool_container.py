@@ -26,8 +26,12 @@ one commit. This script is the only writer of a container receipt:
             must get the verdict written beside it; a refused run must start
             no container.
 
-What a container receipt is: a local run, on the machine that wrote it, at the
-commit and scope it names. A sample receipt is not the whole pool; even a full
+What a container receipt is: one run, on the machine that wrote it, at the
+commit and scope it names. Harness v1/v2 receipts are local-only historical
+records. A v3 receipt carries a runner block: `local`, or `github-actions`
+when the outer process was handed GitHub's runner variables. That hosted field
+is self-reported until the Actions run is observed, and even then it is not
+third-party confirmation. A sample receipt is not the whole pool; even a full
 receipt is not a statement about any other commit or machine. A refusal is a
 receipt too and is not a reproduction.
 
@@ -94,7 +98,7 @@ VERDICTS = {
 BUILD_BLOCKERS = ("not_a_clone", "no_commit", "tracked_files_differ", "no_docker",
                   "daemon_unreachable")
 
-OUTCOMES = {
+OUTCOMES_V1_2 = {
     "refused_host": "No container was started: the host could not run the container route "
                     "(see the preflight verdict). No world was regenerated. This receipt is not "
                     "a reproduction and is not a failure of the committed hashes.",
@@ -117,6 +121,32 @@ OUTCOMES = {
     "error": "The container ran and left no receipt of the pool check; nothing is known from "
              "this run.",
 }
+
+# Harness v3 keeps the v1/v2 outcomes unchanged for historical receipts and
+# makes the reproduction sentences runner-neutral for new receipts. Whether
+# the one machine was local or GitHub-hosted is a field with its own checks,
+# not prose baked into the outcome.
+OUTCOMES = {
+    **{k: v for k, v in OUTCOMES_V1_2.items()
+       if k not in ("reproduced_sample", "reproduced_full")},
+    "reproduced_sample": "Inside a container built from the commit named here, with no network, "
+                         "the selected worlds were regenerated and every hash equals the "
+                         "committed manifest. The selection is part of each slice, not all of "
+                         "it. The run is one machine and one image; the runner block says "
+                         "whether that machine was local or GitHub-hosted. It is not "
+                         "third-party confirmation.",
+    "reproduced_full": "Inside a container built from the commit named here, with no network, "
+                       "every world of the selected slices was regenerated and every hash equals "
+                       "the committed manifest. The run is one machine and one image; the "
+                       "runner block says whether that machine was local or GitHub-hosted. It "
+                       "is not third-party confirmation.",
+}
+
+
+def outcome_readings(version: int) -> dict[str, str]:
+    """The fixed outcome sentences of one harness version."""
+    return OUTCOMES_V1_2 if version in (1, 2) else OUTCOMES
+
 
 # The program the D201 container ran. A v1 receipt is read against exactly
 # this program: it is historical evidence, not the program a new run uses.
@@ -171,7 +201,7 @@ exit 0
 INNER_FULL = INNER.replace("make repro-pool-receipt", "make repro-pool-full-receipt")
 SCOPES = ("sample", "full")
 INNER_PROGRAMS = {"sample": INNER, "full": INNER_FULL}
-HARNESS_VERSION = 2
+HARNESS_VERSION = 3
 
 
 def _env_module():
@@ -475,27 +505,31 @@ def outcome_of(p: dict, left: dict | None) -> str:
     return o if o in OUTCOMES else "error"
 
 
-def claim_for(outcome: str) -> dict:
-    """The boundary a receipt may be cited for, derived from its outcome. A
-    sample is never full-pool evidence; no local container receipt extends to
-    another machine or to a later commit."""
+def claim_for(outcome: str, runner_kind: str = "local") -> dict:
+    """The boundary a receipt may be cited for, derived from its outcome and
+    runner. A sample is never full-pool evidence; no container receipt extends
+    to another machine or to a later commit. A GitHub-hosted runner is still
+    not third-party confirmation."""
+    if runner_kind not in ("local", "github-actions"):
+        raise ValueError(f"unknown runner kind {runner_kind!r}")
     return {
         "scope_of_reproduction": ("full" if outcome == "reproduced_full" else
                                   "sample" if outcome == "reproduced_sample" else "none"),
         "full_pool_reproduction": outcome == "reproduced_full",
         "extends_to_later_commits": False,
         "extends_to_other_machines": False,
-        "hosted_run": False,
+        "hosted_run": runner_kind == "github-actions",
     }
 
 
 def build_receipt(state: dict, p: dict, left: dict | None, *, cpus: int, workers: int,
-                  scope: str = "sample") -> dict:
+                  scope: str = "sample", runner: dict | None = None) -> dict:
     if scope not in SCOPES:
         raise ValueError(f"unknown pool scope {scope!r}")
     outcome = outcome_of(p, left)
     started = left is not None and left["created"]
     image_id = (p.get("image") or {}).get("id")
+    runner = {"kind": "local", "github": None} if runner is None else runner
     target = "repro-pool-full-receipt" if scope == "full" else "repro-pool-receipt"
     program = INNER_PROGRAMS[scope]
     return {
@@ -509,8 +543,10 @@ def build_receipt(state: dict, p: dict, left: dict | None, *, cpus: int, workers
         "git_commit": state["commit"],
         "git_tree": state["tree"],
         "pool_scope": scope,
-        "claim": claim_for(outcome),
-        "runner": {"kind": "local", "container": "docker", "github": None},
+        "claim": claim_for(outcome, runner.get("kind")),
+        "runner": {"kind": runner.get("kind"), "container": "docker",
+                   "github": runner.get("github")},
+        "harness_script_sha256": _sha256(Path(__file__).read_bytes()),
         "host": {"platform": platform.platform(), "docker_server": p["docker_server"]},
         "preflight": {k: p[k] for k in ("for", "verdict", "ready", "note", "docker_on_path",
                                         "tracked_changes")},
@@ -548,7 +584,7 @@ def receipt_problems(r: dict) -> list[str]:
     image, run, inner = r.get("image"), r.get("run"), r.get("inner_receipt")
     commit = str(r.get("git_commit"))
     version = r.get("harness_version", 1)  # D201 receipts predate the field
-    if version not in (1, 2):
+    if version not in (1, 2, 3):
         bad.append(f"unknown harness_version {version!r}")
         version = 1
     scope = "sample" if version == 1 else r.get("pool_scope")
@@ -557,16 +593,40 @@ def receipt_problems(r: dict) -> list[str]:
         scope = "sample"
     if version == 1 and outcome == "reproduced_full":
         bad.append("the v1 harness ran the sample only and cannot carry a full reproduction")
+    runner = r.get("runner") or {}
+    if not isinstance(runner, dict):
+        bad.append("the runner is not an object")
+        runner = {}
     if version == 2 and r.get("claim") != claim_for(outcome):
         bad.append("the claim boundary is not the one the outcome gives")
-    if outcome not in OUTCOMES:
+    if version == 3 and runner.get("kind") in ("local", "github-actions") \
+            and r.get("claim") != claim_for(outcome, str(runner.get("kind"))):
+        bad.append("the claim boundary is not the one the outcome and runner give")
+    readings = outcome_readings(version)
+    if outcome not in readings:
         return [f"unknown outcome {outcome!r}"]
-    if r.get("reading") != OUTCOMES[outcome]:
-        bad.append("the reading is not the sentence of the outcome")
+    if r.get("reading") != readings[outcome]:
+        bad.append("the reading is not the sentence of the outcome for the harness version")
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         bad.append("no commit")
-    if (r.get("runner") or {}).get("kind") != "local" or (r.get("runner") or {}).get("github"):
-        bad.append("a container receipt is a local run; this one says otherwise")
+    if version in (1, 2):
+        if runner.get("kind") != "local" or runner.get("github"):
+            bad.append("a v1/v2 container receipt is a local run; this one says otherwise")
+    else:
+        if runner.get("kind") not in ("local", "github-actions"):
+            bad.append(f"unknown runner kind {runner.get('kind')!r}")
+        if runner.get("container") != "docker":
+            bad.append("the runner does not name docker as the container")
+        if runner.get("kind") == "local" and runner.get("github") is not None:
+            bad.append("a local runner with a GitHub block")
+        if runner.get("kind") == "github-actions":
+            gh = runner.get("github") or {}
+            if not gh.get("GITHUB_RUN_ID"):
+                bad.append("a hosted runner without a GitHub run id")
+            if not gh.get("GITHUB_WORKFLOW") or not gh.get("GITHUB_SHA"):
+                bad.append("a hosted runner without workflow or sha metadata")
+        if not re.fullmatch(r"[0-9a-f]{64}", str(r.get("harness_script_sha256"))):
+            bad.append("no harness script hash")
     v = p.get("verdict")
     if v not in VERDICTS or p.get("ready") != VERDICTS[v][0]:
         bad.append(f"preflight verdict {v!r} is unknown or contradicts `ready`")
@@ -624,7 +684,7 @@ def receipt_problems(r: dict) -> list[str]:
     image_refused = bool(inside.get("pool_check_refused_by_image"))
     files_equal = (inside.get("commit") == commit and inside.get("tracked_status") == ""
                    and inside.get("status_exit") == "0")
-    if version == 2:
+    if version in (2, 3):
         files_equal = files_equal and inside.get("untracked_before") == "" \
             and inside.get("untracked_exit") == "0"
     if image_refused != (outcome == "refused_image"):
@@ -731,7 +791,8 @@ def cmd_run(a) -> int:
               "No container was started and no world was regenerated.", file=sys.stderr)
     if not state["commit"]:
         return EXIT_REFUSED  # no commit, no receipt
-    receipt = build_receipt(state, p, left, cpus=a.cpus, workers=a.workers, scope=scope)
+    receipt = build_receipt(state, p, left, cpus=a.cpus, workers=a.workers, scope=scope,
+                            runner=_env_module().runner(env))
     bad = receipt_problems(receipt)
     if bad:  # never write a receipt this script would itself reject
         print("repro_pool_container: receipt not written: " + "; ".join(bad), file=sys.stderr)
@@ -776,10 +837,13 @@ def print_check_result(path: Path, r: dict) -> None:
     boundary = ("every selected world" if r["outcome"] == "reproduced_full" else
                 "not the whole pool" if r["outcome"] == "reproduced_sample" else
                 "no reproduction")
-    print(f"repro_pool_container check: ok: {path.name} is a local container receipt at "
+    runner_kind = (r.get("runner") or {}).get("kind")
+    runner_note = ("it is not a hosted run" if runner_kind == "local" else
+                   "the hosted runner is self-reported and is not third-party confirmation")
+    print(f"repro_pool_container check: ok: {path.name} is a {runner_kind} container receipt at "
           f"{r['git_commit'][:12]}, outcome {r['outcome']}, scope {scope} "
           f"({pc.get('worlds_matching', 0)} of {pc.get('worlds_regenerated', 0)} regenerated "
-          f"worlds match); it is not a hosted run; {boundary}")
+          f"worlds match); {runner_note}; {boundary}")
 
 
 def cmd_check(a) -> int:
@@ -937,7 +1001,7 @@ def cmd_controls(a) -> int:
         ok = ready["ready"] and good_run["outcome"] == "reproduced_sample" \
             and not receipt_problems(good_run)
         failed += not ok
-        print(f"{'ok  ' if ok else 'FAIL'} a v2 sample reproduction control reads clean "
+        print(f"{'ok  ' if ok else 'FAIL'} a v3 sample reproduction control reads clean "
               f"(image reference {good_run['run']['image_reference']})")
 
         def clone_receipt(x):
@@ -973,6 +1037,30 @@ def cmd_controls(a) -> int:
         failed += not ok
         print(f"{'ok  ' if ok else 'FAIL'} the sample and full in-container programs are "
               "distinct and name their own receipt targets")
+
+        github = {"GITHUB_RUN_ID": "1", "GITHUB_RUN_ATTEMPT": "1",
+                  "GITHUB_WORKFLOW": "repro-pool-container", "GITHUB_JOB": "job",
+                  "GITHUB_SHA": s["commit"], "GITHUB_REF": "refs/heads/x",
+                  "GITHUB_REPOSITORY": "o/r", "RUNNER_OS": "Linux", "ImageOS": "ubuntu24"}
+        hosted = build_receipt(s, ready, left, cpus=2, workers=2,
+                               runner={"kind": "github-actions", "github": github})
+        ok = hosted["runner"]["kind"] == "github-actions" and hosted["claim"]["hosted_run"] \
+            and not receipt_problems(hosted)
+        failed += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} a v3 GitHub-hosted runner control reads as hosted, "
+              "still not third-party or full-pool evidence")
+        missing = clone_receipt(hosted)
+        missing["runner"]["github"].pop("GITHUB_RUN_ID")
+        ok = bool(receipt_problems(missing))
+        failed += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} a hosted runner without a GitHub run id is rejected")
+        relabelled = clone_receipt(hosted)
+        relabelled["harness_version"] = 2
+        relabelled["reading"] = OUTCOMES_V1_2[relabelled["outcome"]]
+        relabelled["claim"] = claim_for(relabelled["outcome"])
+        ok = bool(receipt_problems(relabelled))
+        failed += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} a v2 receipt relabelled as hosted is rejected")
     print(f"repro_pool_container controls: {'ok' if not failed else f'{failed} FAILED'} "
           "(fake docker only; no image built, no container started, nothing reproduced)")
     return 1 if failed else 0

@@ -1,0 +1,121 @@
+name: repro-pool-container
+
+# Manual hosted route for the container pool check. This workflow is
+# workflow_dispatch-only: merging or pushing it is not container evidence.
+# A run is evidence only after its uploaded receipt is read by
+# scripts/repro_pool_container.py check --receipt. The exact commit input must
+# contain harness v3; earlier commits predate hosted-runner metadata and are
+# refused rather than being mislabeled as local evidence.
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Exact 40-hex commit to build with git archive and check"
+        required: true
+        type: string
+      scope:
+        description: "Pool scope; full regenerates every selected world"
+        required: true
+        default: sample
+        type: choice
+        options:
+          - sample
+          - full
+      full_pool_confirmation:
+        description: "For scope=full only: type REGENERATE-EVERY-SELECTED-WORLD"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  container-pool-reproduction:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      INPUT_COMMIT: ${{ inputs.commit }}
+      INPUT_SCOPE: ${{ inputs.scope }}
+      INPUT_FULL_CONFIRMATION: ${{ inputs.full_pool_confirmation }}
+    steps:
+      - name: Validate inputs before checkout
+        run: |
+          if ! printf '%s' "$INPUT_COMMIT" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "commit must be exactly 40 lowercase hex characters" >&2
+            exit 3
+          fi
+          if [ "$INPUT_SCOPE" = full ] && \
+             [ "$INPUT_FULL_CONFIRMATION" != "REGENERATE-EVERY-SELECTED-WORLD" ]; then
+            echo "scope=full requires the exact confirmation string" >&2
+            exit 3
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit }}
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refuse a commit whose harness predates hosted-runner metadata
+        run: |
+          test "$(git rev-parse HEAD)" = "$INPUT_COMMIT"
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          text = Path("scripts/repro_pool_container.py").read_text()
+          m = re.search(r"^HARNESS_VERSION = (\d+)$", text, re.MULTILINE)
+          if not m or int(m.group(1)) < 3:
+              raise SystemExit(
+                  "this commit's container harness predates v3 hosted-runner metadata; "
+                  "refusing rather than writing a receipt that calls a hosted run local"
+              )
+          PY
+
+      - name: Build the exact-commit image
+        run: python3 scripts/repro_pool_container.py build
+
+      - name: Run the pool check in the exact inspected image
+        id: container_run
+        continue-on-error: true
+        run: |
+          mkdir -p results/generated/repro_pool_container
+          args="--cpus 2 --workers 2"
+          if [ "$INPUT_SCOPE" = full ]; then args="--full --cpus 2 --workers 2"; fi
+          python3 scripts/repro_pool_container.py run $args \
+            --out results/generated/repro_pool_container/hosted_container_receipt.json
+
+      - name: Validate the receipt shape
+        if: always()
+        run: |
+          test -f results/generated/repro_pool_container/hosted_container_receipt.json
+          python3 scripts/repro_pool_container.py check \
+            --receipt results/generated/repro_pool_container/hosted_container_receipt.json
+
+      - name: Enforce the requested reproduction outcome
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          path = Path("results/generated/repro_pool_container/hosted_container_receipt.json")
+          receipt = json.loads(path.read_text())
+          want = "reproduced_full" if os.environ["INPUT_SCOPE"] == "full" else "reproduced_sample"
+          got = receipt.get("outcome")
+          if got != want:
+              raise SystemExit(f"container outcome is {got!r}, not {want!r}")
+          if (receipt.get("runner") or {}).get("kind") != "github-actions":
+              raise SystemExit("the receipt does not carry GitHub-hosted runner metadata")
+          PY
+
+      - name: Upload the hosted container receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: container-pool-receipt-${{ inputs.scope }}-${{ inputs.commit }}-${{ github.run_id }}
+          path: results/generated/repro_pool_container/
+          if-no-files-found: error

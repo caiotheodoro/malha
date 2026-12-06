@@ -19043,3 +19043,93 @@ an authorized integration or lane commit. The reversal moves no remote ref,
 does not make wave 17 open or closed, and does not restore any frozen file or
 sealed input because none was changed. Any reversal changes files outside
 `results/ci/` and so restarts the D107 order.
+
+## D244 (wave-18 lane `full-pool-hosted-container-evidence-deepening`) — POST HOC: container evidence at the wave-17 integration head is typed as current-input sample rather than exact, new receipts can carry bounded GitHub-hosted runner metadata, and manual hosted/full-pool procedures are ready but unexecuted; no hosted, third-party or full-pool reproduction is claimed (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v22/` or `results/ci/` is changed.
+No image was built, no container was started, no world was regenerated, no
+hosted workflow was dispatched, no provider was called, and no registered
+point, interval, decision or reading changes. Nothing was tagged, uploaded,
+deposited, submitted or opened as a pull request, and no image was pushed to
+a registry.
+
+- **Finding answered.** The wave-17 verifier's third non-blocking finding:
+  exact-reference sample container evidence had improved, but full-pool,
+  hosted/third-party and current-wave container evidence remained absent.
+  This lane deepens readiness and typing without pretending that wiring is a
+  run.
+- **Wave-17 reference matrix.** `results/repro/pool_env/container_evidence_matrix_w17.json`
+  applies the D237 matrix rules to the wave-17 integrated head
+  `f1caac4fde598019c4f8f1ccfe5b17b289c3f495`. Its rows, classes and input-path
+  fields are generated, not typed here. The important reading is negative and
+  exactness-preserving: the wave-16 and wave-17 sample receipts are
+  same-input rows at that reference, not exact-reference execution; no
+  full-pool, hosted or third-party container reproduction is present.
+  `scripts/repro_pool_evidence.py check` now checks every tracked matrix, not
+  only the wave-16 one. A future hosted reproduction row can be classified as
+  hosted without becoming third-party evidence, and the aggregate hosted bit
+  must follow from rows.
+- **Harness v3.** `scripts/repro_pool_container.py` keeps v1/v2 receipts under
+  their historical local-only rules. New receipts are harness v3: the outer
+  runner block may be `local` or `github-actions`, hosted metadata requires a
+  GitHub run id, workflow and sha, the claim's `hosted_run` bit must follow
+  the runner, and the outcome prose is runner-neutral rather than falsely
+  calling a hosted run local. The harness records the SHA-256 of the script
+  that wrote a v3 receipt. The in-container pool receipt remains local in the
+  normal manual workflow because GitHub variables are not passed through the
+  container. Hosted metadata is self-reported until the Actions run is
+  observed, and even then it is not third-party confirmation. Offline controls
+  and tests reject a missing run id, a mismatched hosted claim, a local runner
+  carrying GitHub metadata, and a v1/v2 receipt relabelled as hosted. No
+  exact-image, network, scope, sample/full or in-container tree rule is
+  weakened.
+- **Manual hosted procedure, not evidence.** `.github/workflows/repro-pool-container.yml`
+  is `workflow_dispatch`-only. It requires an exact 40-hex commit, checks out
+  that commit with full history, refuses a commit whose harness predates v3
+  hosted-runner metadata, builds through the harness, runs the requested
+  sample or full scope, checks the receipt shape, enforces the requested
+  outcome and uploads the receipt as an artifact. The full scope requires the
+  literal confirmation `REGENERATE-EVERY-SELECTED-WORLD`. It does not push an
+  image, commit a receipt, open a pull request or publish anything. The
+  workflow was not run in this worker phase. A later artifact is not evidence
+  until it is preserved and checked; even then it is self-reported
+  GitHub-hosted evidence, not independent third-party evidence.
+- **Readiness artifact.** `scripts/repro_pool_container_readiness.py` writes
+  `results/repro/pool_env/container_evidence_readiness_w17.json` and `.md`.
+  The report separates evidence, procedure and independence at the wave-17
+  integrated head; counts the committed pool worlds the full scope names;
+  records the workflow's static wiring requirements; and states that the
+  wave-17 reference tree's own harness predates v3 hosted-runner metadata.
+  `make repro-pool-container-readiness-check` recomputes both artifacts
+  byte-for-byte and semantic controls reject sample promotion, a ready
+  workflow with missing requirements, simultaneous presence and absence of
+  full-pool evidence, and any third-party claim. `tests/test_repro_pool_container_readiness.py`
+  holds those boundaries. The target is receipt-tier because it is read-only,
+  opens nothing under `results/ci/`, runs no docker or Tesseract and finishes
+  in seconds; its probe and generated lane-tier coverage were refreshed for
+  the affected rows alone.
+- **Input currency preserved.** `tools/repro-pool.Dockerfile`,
+  `scripts/repro_pool_env.py`, the pool manifests, generator inputs and locks
+  are unchanged. A comment-only Dockerfile edit was considered and rejected so
+  the existing sample receipts would not lose current-input status at this
+  lane head. The v3 runner semantics are documented in the harness and the
+  runbook instead. No full-pool execution was attempted under the worker
+  resource limits; `procedure_ready_not_executed` is the intended honest
+  state, not a hidden pass.
+
+Reversal clause: remove `.github/workflows/repro-pool-container.yml`,
+`scripts/repro_pool_container_readiness.py`,
+`tests/test_repro_pool_container_readiness.py`,
+`results/repro/pool_env/container_evidence_matrix_w17.json`,
+`results/repro/pool_env/container_evidence_readiness_w17.json` and `.md`;
+revert the v3 runner-metadata extension and controls in
+`scripts/repro_pool_container.py`, the hosted-row extension in
+`scripts/repro_pool_evidence.py`, the runbook paragraphs, Makefile targets,
+lane-tier rows and generated lane-tier artifacts, the added tests and this
+entry. The state is then again D237's: exact-reference local sample evidence
+at the wave-16 head, no wave-17-reference matrix, no hosted-runner receipt
+semantics, and the full-pool/hosted/third-party container debts standing.
+Reverting this entry does not alter frozen files, committed pool manifests,
+any image, any remote ref or any registered result.

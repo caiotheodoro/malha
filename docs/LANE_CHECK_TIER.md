@@ -11,8 +11,8 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 
 ## Aggregate coverage reading (D233)
 
-- `44` of `109` rows are in the receipt tier, the closed-head tier, an existing gate or the suite. The rest are not a pile of unaggregated checks: `58` of `65` worker-only rows are builders or tools, and `7` are checks.
-- Worker-only rows by machine-checked justification: `awaiting_closed_experiment` 4, `builder_writes_artifacts` 27, `covered_strong_check` 3, `tool_clone_state` 2, `tool_host_or_network` 10, `tool_needs_argument` 6, `tool_operator_convenience` 12, `tool_superseded_aggregate` 1.
+- `45` of `111` rows are in the receipt tier, the closed-head tier, an existing gate or the suite. The rest are not a pile of unaggregated checks: `59` of `66` worker-only rows are builders or tools, and `7` are checks.
+- Worker-only rows by machine-checked justification: `awaiting_closed_experiment` 4, `builder_writes_artifacts` 28, `covered_strong_check` 3, `tool_clone_state` 2, `tool_host_or_network` 10, `tool_needs_argument` 6, `tool_operator_convenience` 12, `tool_superseded_aggregate` 1.
 - A `covered_strong_check` stays runnable by hand and names the aggregate check covering the same artifact; an `awaiting_closed_experiment` row names the closed-head tier and is refused once an experiment saw it hold at both commits; `receipt_blocked_by_results_ci` is permitted only while the probe still opens the closing layer.
 - Recursion and ordering are controlled rather than asserted: tiers run leaf recipes in table order, never themselves, and never stop at the first failure; the closed-head tier is wired before the suite gates. The controls below cover those rules, worker-only promotion, sharded experiments and superseded entry-program bytes.
 - Worker-only checks: `slot-transition-check` (awaiting_closed_experiment, wants `closed_head_tier`); `seed521-blast-radius-build-check` (covered_strong_check, covered by `seed521-blast-radius-check`); `slot-handover-rehearsal-check` (awaiting_closed_experiment, wants `closed_head_tier`); `run-attempts-check` (awaiting_closed_experiment, wants `closed_head_tier`); `seed521-owner-readiness-build-check` (covered_strong_check, covered by `seed521-owner-readiness-check`); `fp-adjudication-owner-cascade-check` (covered_strong_check, covered by `fp-adjudication-owner-cascade-verify`); `revenue-field-cascade-check` (awaiting_closed_experiment, wants `closed_head_tier`).
@@ -55,6 +55,8 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 | `repro-pool-container-full-plan` | D216 | tool | worker_only |  | not probed | not run | tool_operator_convenience | prints the full-pool container command as a dry-run; judges nothing, writes nothing |
 | `repro-pool-container-full-receipt` | D216 | tool | worker_only |  | not probed | not run | tool_host_or_network | regenerates every selected pool world in the container; needs the exact image and minutes |
 | `repro-pool-evidence-check` | D237 | check | receipt_tier | 0 | nothing | not run |  | recomputes the committed matrix from tracked receipts and git objects; runs no docker, no Tesseract and no world regeneration; seconds |
+| `repro-pool-container-readiness-check` | D244 | check | receipt_tier | 0 | nothing | not run |  | recomputes the wave-17-head readiness JSON and Markdown from tracked receipts, git objects and static workflow wiring; runs no docker, no Tesseract, no hosted API and no world regeneration; seconds |
+| `repro-pool-container-readiness` | D244 | builder | worker_only |  | not probed | not run | builder_writes_artifacts | writes the readiness JSON and Markdown |
 | `slot-handover-rehearsal-check` | D203 | check | worker_only (wants closed_head_tier) | 0 | 6 generated_directory, 1 program | holds_at_both (superseded program bytes) | awaiting_closed_experiment | reads and rehearses on results/ci/, so no receipt covers it. The wave-16 experiment is of entry-program bytes before the wave-17 hand-over pin was typed and is superseded under the byte-applicability rule; a closed-wave experiment of the current bytes is still owed |
 | `slot-handover-rehearsal` | D203 | builder | worker_only |  | not probed | not run | builder_writes_artifacts | writes the rehearsal record |
 | `slot-handover-plan` | D203 | tool | worker_only |  | not probed | not run | tool_operator_convenience | prints the steps of the hand-over; judges nothing, writes nothing |
@@ -131,8 +133,8 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 
 ## The records
 
-- `results/lane_check_tier/COVERAGE.json`: the machine-readable form of the coverage reading above (`7` worker-only checks, `58` worker-only builders/tools).
-- `results/lane_check_tier/PROBE.json`: probed at `f1caac4fde59`; 20 of 51 programs opened a file under `results/ci/`.
+- `results/lane_check_tier/COVERAGE.json`: the machine-readable form of the coverage reading above (`7` worker-only checks, `59` worker-only builders/tools).
+- `results/lane_check_tier/PROBE.json`: probed at `f1caac4fde59`; 20 of 52 programs opened a file under `results/ci/`.
 - `results/lane_check_tier/experiment_0d78a2977afa_b88177841097.json`: receipt commit `0d78a2977afa`, closed head `b88177841097`, same contents outside `results/ci/`: yes; merged from 3 selected runs; holds_at_both 13. Flipped to fail: none.
 - `results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json`: receipt commit `2f202d1a5328`, closed head `d1f32ae39017`, same contents outside `results/ci/`: yes; flips_to_fail 1, flips_to_hold 1, holds_at_both 12. Flipped to fail: `revenue-field-deepening-check`.
 

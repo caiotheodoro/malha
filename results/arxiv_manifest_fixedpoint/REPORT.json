@@ -16,7 +16,7 @@
   "static_fixed_point_holds": true,
   "volatile_byte_pins": []
  },
- "decision": "D258",
+ "decision": "D267",
  "dependency_order": [
   {
    "inputs": [

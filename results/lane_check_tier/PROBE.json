@@ -1,5 +1,5 @@
 {
-  "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+  "commit": "053847edd3635769b7013cfd809246a384a60b06",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -7,65 +7,23 @@
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
   "paths_changed_outside_this_lane_s_files": [
-    ".github/workflows/repro-pool-container.yml",
-    "docs/REPRO_POOL_RUNBOOK.md",
-    "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
-    "docs/V3X_SEED521_EXECUTION_READINESS.md",
-    "results/audit/w17_adversarial/AUDIT.json",
-    "results/audit/w17_adversarial/AUDIT.md",
-    "results/ci/SKIP_RECONCILIATION.json",
-    "results/ci/SKIP_RECONCILIATION.md",
-    "results/ci/closing_record.py",
-    "results/ci/closure_endgame.py",
-    "results/ci/closure_endgame/",
-    "results/ci/evidence_atomicity.py",
-    "results/ci/evidence_atomicity/ATOMICITY.json",
-    "results/ci/evidence_atomicity/README.md",
-    "results/ci/final_head_tests.py",
-    "results/ci/final_head_tests/w17/FINAL_HEAD_TESTS.json",
-    "results/ci/final_head_tests/w17/FINAL_HEAD_TESTS.md",
-    "results/ci/final_head_tests/w17/final_push/github_actions_full_receipt.json",
-    "results/ci/final_head_tests/w17/final_push/github_actions_receipt.json",
-    "results/ci/final_head_tests/w17/final_push_observation.json",
-    "results/ci/run_attempts.py",
-    "results/ci/slot_transition.py",
-    "results/repro/pool_env/container_evidence_matrix_w17.json",
-    "results/repro/pool_env/container_evidence_readiness_w17.json",
-    "results/repro/pool_env/container_evidence_readiness_w17.md",
+    "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
+    "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
     "results/revenue_field_cascade/cascade.json",
-    "results/v3x_seed521/decision_consequence/REPORT.json",
-    "results/v3x_seed521/execution_readiness/REPORT.json",
-    "scripts/release_ordering.py",
-    "scripts/repro_pool_container.py",
-    "scripts/repro_pool_container_readiness.py",
-    "scripts/repro_pool_evidence.py",
-    "scripts/revenue_field_execution_deepening.py",
-    "scripts/skip_reconciliation.py",
-    "scripts/v3x_seed521_execution_readiness.py",
-    "scripts/w17_adversarial_audit.py",
-    "tests/test_ci_validate.py",
-    "tests/test_closure_endgame.py",
-    "tests/test_evidence_atomicity.py",
-    "tests/test_release_ordering.py",
-    "tests/test_repro_pool_container.py",
-    "tests/test_repro_pool_container_readiness.py",
-    "tests/test_repro_pool_evidence.py",
-    "tests/test_revenue_field_execution_deepening.py",
-    "tests/test_slot_transition.py",
-    "tests/test_v3x_seed521_execution_readiness.py",
-    "tests/test_w16_adversarial_audit.py",
-    "tests/test_w17_adversarial_audit.py"
+    "results/revenue_field_deepening/deepening.json",
+    "results/revenue_field_execution/execution.json",
+    "results/revenue_field_rehearsal/rehearsal.json"
   ],
   "rows_probed_at": {
     "closure-endgame-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
-    "owner-decision-dossier-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
+    "owner-decision-dossier-check": "053847edd3635769b7013cfd809246a384a60b06",
     "repro-pool-container-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "repro-pool-container-controls": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "repro-pool-container-readiness-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "repro-pool-evidence-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
-    "revenue-field-cascade-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+    "revenue-field-cascade-check": "053847edd3635769b7013cfd809246a384a60b06",
     "revenue-field-deepening-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
-    "run-attempts-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+    "run-attempts-check": "053847edd3635769b7013cfd809246a384a60b06",
     "seed521-execution-readiness-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "seed521-owner-readiness-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
     "slot-transition-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
@@ -526,11 +484,11 @@
       "commands": [
         "results/ci/run_attempts.py check"
       ],
-      "exit_code": 1,
+      "exit_code": 0,
       "opened_by_kind": {
         "archive": 7,
-        "generated_directory": 8,
-        "program": 2
+        "generated_directory": 14,
+        "program": 1
       },
       "opened_under_results_ci": [
         "results/ci/__pycache__/final_head_evidence.cpython-312.pyc",
@@ -542,18 +500,23 @@
         "results/ci/final_head/w16/final_push_observation.json",
         "results/ci/final_head/w8/final_push_observation.json",
         "results/ci/final_head/w9/final_push_observation.json",
-        "results/ci/final_head_tests.py",
         "results/ci/final_head_tests/w10/final_push_observation.json",
+        "results/ci/final_head_tests/w17/final_push_observation.json",
         "results/ci/run_attempts.py",
         "results/ci/run_attempts/w13/RUN_ATTEMPTS.json",
         "results/ci/run_attempts/w13/RUN_ATTEMPTS.md",
         "results/ci/run_attempts/w13/attempts_observation.json",
         "results/ci/run_attempts/w13/receipts/15783615684.json",
-        "results/ci/run_attempts/w13/receipts/15788233171.json"
+        "results/ci/run_attempts/w13/receipts/15788233171.json",
+        "results/ci/run_attempts/w17/RUN_ATTEMPTS.json",
+        "results/ci/run_attempts/w17/RUN_ATTEMPTS.md",
+        "results/ci/run_attempts/w17/attempts_observation.json",
+        "results/ci/run_attempts/w17/receipts/15971469937.json",
+        "results/ci/run_attempts/w17/receipts/15971951840.json"
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "results/ci/run_attempts.py": "8690acfc68f9a25970849017e511b9557bede3f6"
+        "results/ci/run_attempts.py": "a607aa2d92f7463c3a8a37d0eac9cb6803ef3f5a"
       },
       "target": "run-attempts-check"
     },
@@ -1080,10 +1043,10 @@
       "opened_by_kind": {
         "archive": 130,
         "closing_record": 18,
-        "generated_directory": 36,
+        "generated_directory": 49,
         "generated_top_level": 6,
         "ledger": 20,
-        "program": 13,
+        "program": 14,
         "slot": 5
       },
       "opened_under_results_ci": [
@@ -1112,6 +1075,10 @@
         "results/ci/W9_CLOSING.md",
         "results/ci/W9_CLOSING_OUTCOME.md",
         "results/ci/closing_record.py",
+        "results/ci/closure_endgame.py",
+        "results/ci/closure_endgame/w17/ENDGAME.json",
+        "results/ci/closure_endgame/w17/OPERATOR_COMMANDS.md",
+        "results/ci/closure_endgame/w17/README.md",
         "results/ci/closure_fixedpoint.py",
         "results/ci/closure_runbook.py",
         "results/ci/evidence_atomicity.py",
@@ -1171,6 +1138,11 @@
         "results/ci/final_head_tests/w10/final_push/github_actions_full_receipt.json",
         "results/ci/final_head_tests/w10/final_push/github_actions_receipt.json",
         "results/ci/final_head_tests/w10/final_push_observation.json",
+        "results/ci/final_head_tests/w17/FINAL_HEAD_TESTS.json",
+        "results/ci/final_head_tests/w17/FINAL_HEAD_TESTS.md",
+        "results/ci/final_head_tests/w17/final_push/github_actions_full_receipt.json",
+        "results/ci/final_head_tests/w17/final_push/github_actions_receipt.json",
+        "results/ci/final_head_tests/w17/final_push_observation.json",
         "results/ci/final_head_transport.py",
         "results/ci/final_head_transport/CLOSURE_SCOPE.md",
         "results/ci/final_head_transport/observations/6f9c723da3f95358.json",
@@ -1186,6 +1158,11 @@
         "results/ci/run_attempts/w13/attempts_observation.json",
         "results/ci/run_attempts/w13/receipts/15783615684.json",
         "results/ci/run_attempts/w13/receipts/15788233171.json",
+        "results/ci/run_attempts/w17/RUN_ATTEMPTS.json",
+        "results/ci/run_attempts/w17/RUN_ATTEMPTS.md",
+        "results/ci/run_attempts/w17/attempts_observation.json",
+        "results/ci/run_attempts/w17/receipts/15971469937.json",
+        "results/ci/run_attempts/w17/receipts/15971951840.json",
         "results/ci/skip_profile/README.md",
         "results/ci/skip_profile/replay_c928b7f80f1f.json",
         "results/ci/slot_guard/README.md",
@@ -1318,7 +1295,7 @@
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "scripts/revenue_field_execution_deepening.py": "7991524f8db0855bf0b9a10d9144c52f208debdc"
+        "scripts/revenue_field_execution_deepening.py": "b453a22329037f5a1141287c37126be146b5f12c"
       },
       "target": "revenue-field-cascade-check"
     },
@@ -1515,7 +1492,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/owner_decision_execution_dossier.py": "502a5c992c5e79a0157155ef33267a2ee3ed215f"
+        "scripts/owner_decision_execution_dossier.py": "1ad36ce1c515c5070f9aa6648f39e0c7ee034cad"
       },
       "target": "owner-decision-dossier-check"
     },

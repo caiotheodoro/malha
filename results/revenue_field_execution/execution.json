@@ -873,6 +873,7 @@
    "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
    "release/hf-v2.2/UPLOAD_PLAN.json",
    "release/hf-v2.2/UPLOAD_PLAN.md",
+   "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json",
    "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
    "results/v3x_seed521/OWNER_PACKAGE.json",
    "results/v3x_seed521/OWNER_REHEARSAL.json",
@@ -964,7 +965,7 @@
   "migration/revenue_field_draft/DECISION_PACKAGE.json": "81563497cc51702be1b577f242f3467f4892d3a48725df25860cae81189bf35a",
   "migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json": "9b5e64196bac61d60d7952821d19bda746311a2c55dc84f48fd3e095f10bf37c",
   "results/audit/h5_first_read_wording/wording.json": "49af78df9b6387d345104760fdfb1c1646d834e51516e7c2c12b7af000ad64c2",
-  "results/revenue_field_deepening/deepening.json": "f6bda4d973c27da873627b6fd360b454ca7707da6d46108010601b731b0067dd",
+  "results/revenue_field_deepening/deepening.json": "7561509e345585d7a31691d14825e7e5e4b8619a2859d617674aa71cde936181",
   "results/v22/h5_decomposition.json": "c650e75bbb0ee2c78c2d1e11efd9981dbfbe3c46c621b194b48d65c5a909c3c0",
   "results/v22_revenue_field/revenue_field.json": "9d2c08f7e6e3ffa1b0e1925b142211257c74bfaff456b50bc1df6cbc3cba8480"
  },
@@ -982,7 +983,8 @@
    "scripts/paper_preflight.py",
    "scripts/prereg_v3_proof.py",
    "scripts/release_ordering.py",
-   "scripts/w16_adversarial_audit.py"
+   "scripts/w16_adversarial_audit.py",
+   "scripts/w17_adversarial_audit.py"
   ],
   "release/hf-v2.2/SHA256SUMS": [
    "scripts/build_hf_artifacts.py",
@@ -993,10 +995,13 @@
    "scripts/hf_viewer_loadability.py",
    "scripts/owner_decision_execution_dossier.py",
    "scripts/prereg_v3_proof.py",
-   "scripts/w16_adversarial_audit.py"
+   "scripts/w16_adversarial_audit.py",
+   "scripts/w17_adversarial_audit.py"
   ],
   "results/owner_decision_execution_dossier/DOSSIER.json": [
-   "scripts/owner_decision_execution_dossier.py"
+   "scripts/lane_check_tier.py",
+   "scripts/owner_decision_execution_dossier.py",
+   "scripts/w17_adversarial_audit.py"
   ],
   "results/v22/posthoc_art12/art12_reading.json": [
    "scripts/posthoc_art12_reading.py",

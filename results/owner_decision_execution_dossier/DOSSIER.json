@@ -96,7 +96,7 @@
  "inputs_sha256": {
   ".zenodo.json": "86b89210a43dc7aaf149beda68052cf4571ce9961af37573dbc1af9807d71afd",
   "CITATION.cff": "cfb3fa0611aec5ef48038795f47d89ef36776a53dd15cb26d30bb63114b7632f",
-  "Makefile": "d08096663ff684961bbde3dc0f66df01766f995df735e6bb976585fd537d9479",
+  "Makefile": "4c71287f499b901479c74f5541f7ca51dbfa3567d9f491be96b1b37359e8d45e",
   "docs/HF_UPLOAD_RUNBOOK.md": "e018d2d2311133d9153af49737a4f4e97b1638b52f6954264b1441d597c5518d",
   "docs/W14_FP_ADJUDICATION_GUARD_REPORT.md": "4a5a48b8fcc1cdeee5ba0843ae11d18a3fab01083d0ccaf2199fe1c8f3327728",
   "migration/revenue_field_draft/DECISION_PACKAGE.json": "81563497cc51702be1b577f242f3467f4892d3a48725df25860cae81189bf35a",
@@ -105,7 +105,7 @@
   "results/provenance/prereg_v3_execution_pack.json": "3bed52eb4c8696e0f4eed451334dc3d5f4fed5b77e306169034d1a7822b2a38c",
   "results/provenance/prereg_v3_owner_execution_packet.json": "de7817a72745819821c51fbcf4739a28607eb0ceff51e53accd1c4ecb596e450",
   "results/revenue_field_cascade/cascade.json": "653e259227f6f86125fbd86728956706967092bc2fb29fc1e16513d4188c39ed",
-  "results/revenue_field_execution/execution.json": "714a440befd4e3c6b23ad32938c55cb988dbeea2a1d2f603d81f6d108027cf9b",
+  "results/revenue_field_execution/execution.json": "febb95b06a7ff64f57965c366d12e68d45676d6c701c0fb5692977702fd2eec1",
   "results/v22/fp_audit/execution/OWNER_DECISION.template.json": "d155d18c649528d6b92f54f96e6acfdf8d4b040c7a70193ad7f7433832143012",
   "results/v22/h5_decomposition.json": "c650e75bbb0ee2c78c2d1e11efd9981dbfbe3c46c621b194b48d65c5a909c3c0",
   "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json": "5f2a2a970c9667f4b0b365cfdb1aae7d752ed4e54443921a4bdbd8f08e900aa9",
@@ -565,7 +565,7 @@
      "path": "Makefile",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "current wiring of `make fp-close`",
-     "sha256": "d08096663ff684961bbde3dc0f66df01766f995df735e6bb976585fd537d9479"
+     "sha256": "4c71287f499b901479c74f5541f7ca51dbfa3567d9f491be96b1b37359e8d45e"
     },
     {
      "exists": false,
@@ -2273,6 +2273,7 @@
       "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
       "release/hf-v2.2/UPLOAD_PLAN.json",
       "release/hf-v2.2/UPLOAD_PLAN.md",
+      "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json",
       "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
       "results/v3x_seed521/OWNER_PACKAGE.json",
       "results/v3x_seed521/OWNER_REHEARSAL.json",
@@ -2523,22 +2524,22 @@
    ],
    "exact_artifacts": [
     {
-     "bytes": 35811,
+     "bytes": 36034,
      "exists": true,
      "expected": "present",
      "path": "results/revenue_field_execution/execution.json",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "execution consequences and transcripts of the revenue-field choice",
-     "sha256": "714a440befd4e3c6b23ad32938c55cb988dbeea2a1d2f603d81f6d108027cf9b"
+     "sha256": "febb95b06a7ff64f57965c366d12e68d45676d6c701c0fb5692977702fd2eec1"
     },
     {
-     "bytes": 17574,
+     "bytes": 17783,
      "exists": true,
      "expected": "present",
      "path": "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "human rendering of execution consequences",
-     "sha256": "2c033c9a0ae6c54d1499b87987dc718d37fec2ccae2d885831193fd67e197691"
+     "sha256": "4660135399e9d89ce6e434749e6f1302aa59e558eb9f598492be912ca13ddf79"
     },
     {
      "bytes": 26625,
@@ -2592,7 +2593,7 @@
      "path": "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "decision deepening",
-     "sha256": "b870715882d54545d50113ab85a0948c56573dc06ae85464f4ee7c372971a983"
+     "sha256": "2fb1841a50724df3cf5e81b787d95c1a42b17f8ab426e86a80d408391fdcc79d"
     },
     {
      "bytes": 32034,

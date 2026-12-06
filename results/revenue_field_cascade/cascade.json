@@ -271,16 +271,8 @@
    "K": {
     "a_flag_reproduces_the_committed_rows": true,
     "adopted_here": false,
-    "cascade_directly_stale_stages": {
-     "rehearsal": [
-      "declared_input_changed"
-     ]
-    },
-    "cascade_rebuild_order": [
-     "rehearsal",
-     "deepening",
-     "execution"
-    ],
+    "cascade_directly_stale_stages": {},
+    "cascade_rebuild_order": [],
     "cascade_rebuild_order_valid": true,
     "committed_rows_repriced": 0,
     "copied_gate_test_removed_during_rollback": false,
@@ -408,22 +400,14 @@
    }
   }
  },
- "rebuild_commands": [
-  "make revenue-field-rehearsal",
-  "make revenue-field-deepening",
-  "make revenue-field-execution"
- ],
- "rebuild_order": [
-  "rehearsal",
-  "deepening",
-  "execution"
- ],
+ "rebuild_commands": [],
+ "rebuild_order": [],
  "rebuild_order_valid": true,
  "rebuild_required": {
-  "deepening": true,
-  "execution": true,
+  "deepening": false,
+  "execution": false,
   "lineage": false,
-  "rehearsal": true,
+  "rehearsal": false,
   "seed521_decision_consequence": false,
   "seed521_execution_readiness": false
  },
@@ -623,22 +607,16 @@
    "changed_inputs": [],
    "cheap_freshness_check": {
     "command": "check --no-recompute",
-    "passed": false,
-    "problem_count": 3,
-    "problem_samples_redacted": [
-     "the census of results/revenue_field_deepening/deepening.json is not this tree's (rebuild: make revenue-field-deepening): readers.python_files_read: 392 in the report, 400 on this tree",
-     "the census of results/revenue_field_deepening/deepening.json is not this tree's (rebuild: make revenue-field-deepening): prose.prose_files_read: 533 in the report, 537 on this tree",
-     "the census of results/revenue_field_deepening/deepening.json is not this tree's (rebuild: make revenue-field-deepening): printed_amounts.prose_files_searched: 523 in the report, 527 on this tree"
-    ]
+    "passed": true,
+    "problem_count": 0,
+    "problem_samples_redacted": []
    },
    "check_target": "revenue-field-deepening-check",
    "check_target_declared_in_makefile": true,
    "declared_input_count": 42,
    "dependency_inference_compromised": false,
-   "direct_rebuild_reasons": [
-    "cheap_freshness_check_reports_drift"
-   ],
-   "direct_rebuild_required": true,
+   "direct_rebuild_reasons": [],
+   "direct_rebuild_required": false,
    "direct_self_references": [],
    "input_file_type_findings": [],
    "input_state": "current",
@@ -656,10 +634,8 @@
    "pin_field": "inputs_sha256",
    "pin_kind": "sha256",
    "pin_shape_findings": [],
-   "rebuild_required": true,
-   "rebuild_required_inherited_from": [
-    "rehearsal"
-   ],
+   "rebuild_required": false,
+   "rebuild_required_inherited_from": [],
    "report": "results/revenue_field_deepening/deepening.json",
    "report_merge_conflict_marker_lines": [],
    "report_present": true,
@@ -678,21 +654,16 @@
    "changed_inputs": [],
    "cheap_freshness_check": {
     "command": "check",
-    "passed": false,
-    "problem_count": 2,
-    "problem_samples_redacted": [
-     "results/revenue_field_execution/execution.json is not what the script writes now",
-     "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md is not what the script writes now"
-    ]
+    "passed": true,
+    "problem_count": 0,
+    "problem_samples_redacted": []
    },
    "check_target": "revenue-field-execution-check",
    "check_target_declared_in_makefile": true,
    "declared_input_count": 6,
    "dependency_inference_compromised": false,
-   "direct_rebuild_reasons": [
-    "cheap_freshness_check_reports_drift"
-   ],
-   "direct_rebuild_required": true,
+   "direct_rebuild_reasons": [],
+   "direct_rebuild_required": false,
    "direct_self_references": [],
    "input_file_type_findings": [],
    "input_state": "current",
@@ -709,10 +680,8 @@
    "pin_field": "inputs_sha256",
    "pin_kind": "sha256",
    "pin_shape_findings": [],
-   "rebuild_required": true,
-   "rebuild_required_inherited_from": [
-    "deepening"
-   ],
+   "rebuild_required": false,
+   "rebuild_required_inherited_from": [],
    "report": "results/revenue_field_execution/execution.json",
    "report_merge_conflict_marker_lines": [],
    "report_present": true,
@@ -772,29 +741,22 @@
   "rehearsal": {
    "builder_target": "revenue-field-rehearsal",
    "builder_target_declared_in_makefile": true,
-   "changed_inputs": [
-    "results/provenance/frozen_bases.json"
-   ],
+   "changed_inputs": [],
    "cheap_freshness_check": {
     "command": "check --no-recompute",
-    "passed": false,
-    "problem_count": 1,
-    "problem_samples_redacted": [
-     "results/provenance/frozen_bases.json changed since the report was built"
-    ]
+    "passed": true,
+    "problem_count": 0,
+    "problem_samples_redacted": []
    },
    "check_target": "revenue-field-rehearsal-check",
    "check_target_declared_in_makefile": true,
    "declared_input_count": 81,
    "dependency_inference_compromised": false,
-   "direct_rebuild_reasons": [
-    "declared_input_changed",
-    "cheap_freshness_check_reports_drift"
-   ],
-   "direct_rebuild_required": true,
+   "direct_rebuild_reasons": [],
+   "direct_rebuild_required": false,
    "direct_self_references": [],
    "input_file_type_findings": [],
-   "input_state": "stale",
+   "input_state": "current",
    "invalid_reason": null,
    "merge_conflict_marker_inputs": [],
    "merge_conflict_marker_outputs": [],
@@ -808,7 +770,7 @@
    "pin_field": "inputs_git_blob",
    "pin_kind": "git_blob",
    "pin_shape_findings": [],
-   "rebuild_required": true,
+   "rebuild_required": false,
    "rebuild_required_inherited_from": [],
    "report": "results/revenue_field_rehearsal/rehearsal.json",
    "report_merge_conflict_marker_lines": [],

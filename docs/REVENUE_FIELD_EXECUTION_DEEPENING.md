@@ -23,9 +23,9 @@ First-order pinners (full hash) and short-hash mentions, and the make target tha
 | `docs/REVENUE_FIELD_DECISION_DEEPENING.md` | short12 | `make revenue-field-deepening` |
 | `migration/revenue_field_draft/DECISION_PACKAGE.json` | full | `make revenue-field-owner` |
 | `migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json` | full | `make revenue-field-deepening` |
-| `release/hf-v2.2/MANIFEST.json` | full | no make target names it; named by `scripts/build_hf_artifacts.py`, `scripts/hf_cross_gzip.py`, `scripts/hf_offline_proof.py`, `scripts/hf_readiness.py`, `scripts/hf_remote_compare.py`, `scripts/hf_viewer_loadability.py`, `scripts/owner_decision_execution_dossier.py`, `scripts/paper_preflight.py`, `scripts/prereg_v3_proof.py`, `scripts/release_ordering.py`, `scripts/w16_adversarial_audit.py` |
-| `release/hf-v2.2/SHA256SUMS` | full | no make target names it; named by `scripts/build_hf_artifacts.py`, `scripts/hf_cross_gzip.py`, `scripts/hf_offline_proof.py`, `scripts/hf_readiness.py`, `scripts/hf_remote_compare.py`, `scripts/hf_viewer_loadability.py`, `scripts/owner_decision_execution_dossier.py`, `scripts/prereg_v3_proof.py`, `scripts/w16_adversarial_audit.py` |
-| `results/owner_decision_execution_dossier/DOSSIER.json` | short12 | no make target names it; named by `scripts/owner_decision_execution_dossier.py` |
+| `release/hf-v2.2/MANIFEST.json` | full | no make target names it; named by `scripts/build_hf_artifacts.py`, `scripts/hf_cross_gzip.py`, `scripts/hf_offline_proof.py`, `scripts/hf_readiness.py`, `scripts/hf_remote_compare.py`, `scripts/hf_viewer_loadability.py`, `scripts/owner_decision_execution_dossier.py`, `scripts/paper_preflight.py`, `scripts/prereg_v3_proof.py`, `scripts/release_ordering.py`, `scripts/w16_adversarial_audit.py`, `scripts/w17_adversarial_audit.py` |
+| `release/hf-v2.2/SHA256SUMS` | full | no make target names it; named by `scripts/build_hf_artifacts.py`, `scripts/hf_cross_gzip.py`, `scripts/hf_offline_proof.py`, `scripts/hf_readiness.py`, `scripts/hf_remote_compare.py`, `scripts/hf_viewer_loadability.py`, `scripts/owner_decision_execution_dossier.py`, `scripts/prereg_v3_proof.py`, `scripts/w16_adversarial_audit.py`, `scripts/w17_adversarial_audit.py` |
+| `results/owner_decision_execution_dossier/DOSSIER.json` | short12 | no make target names it; named by `scripts/lane_check_tier.py`, `scripts/owner_decision_execution_dossier.py`, `scripts/w17_adversarial_audit.py` |
 | `results/revenue_field_deepening/deepening.json` | full | `make revenue-field-deepening` |
 | `results/v22/posthoc_art12/art12_reading.json` | full | no make target names it; named by `scripts/posthoc_art12_reading.py`, `scripts/revenue_field_lineage.py` |
 | `results/v22/posthoc_revenue_base/revenue_base.json` | full | `make revenue-base` |
@@ -49,10 +49,11 @@ Short-hash mentions (the first twelve characters, as prose prints them; mentions
 - `docs/REVENUE_FIELD_DECISION_DEEPENING.md` mentions `CONTRACTS.md`
 - `results/owner_decision_execution_dossier/DOSSIER.json` mentions `CONTRACTS.md`
 
-Second-order dependents (tracked files that pin a first-order pinner): 7. The closure is computed to two levels and no deeper; a deeper level, if one exists, is not claimed.
+Second-order dependents (tracked files that pin a first-order pinner): 8. The closure is computed to two levels and no deeper; a deeper level, if one exists, is not claimed.
 - `docs/V3X_SEED521_DECISION_CONSEQUENCE.md`
 - `release/hf-v2.2/UPLOAD_PLAN.json`
 - `release/hf-v2.2/UPLOAD_PLAN.md`
+- `results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json`
 - `results/v3x_seed521/ADOPTION_POSTANCHOR.json`
 - `results/v3x_seed521/OWNER_PACKAGE.json`
 - `results/v3x_seed521/OWNER_REHEARSAL.json`

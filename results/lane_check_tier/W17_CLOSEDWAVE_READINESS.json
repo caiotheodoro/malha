@@ -1,0 +1,260 @@
+{
+  "completion_contract": {
+    "after_experiment": [
+      "inspect the experiment record; rows that do not say holds_at_both are not promoted",
+      "move each evidenced row to closed_head_tier and remove only that row's worker-only justification",
+      "run `make lane-check-tier-build` and `make lane-check-tier-check`",
+      "run the focused lane-tier and closed-wave tests; broad validation remains integration-scope"
+    ],
+    "automatic_promotion": false,
+    "completion_means_zero_worker_only_checks": false,
+    "covered_strong_checks": "remain worker-only by design while their covering aggregate rows remain in force; they are not closed-wave debt",
+    "experiment_command_template": "make lane-check-tier-experiment RECEIPT_COMMIT=<validated receipt commit> CLOSED_HEAD=<validated closed head of the same wave> ONLY=\"slot-transition-check slot-handover-rehearsal-check run-attempts-check revenue-field-cascade-check\" MERGE=1",
+    "false_promotion_refused": "neither this script nor the scan edits scripts/lane_check_tier.py; the existing static gate is the mechanism that refuses stale worker-only rows once evidence exists",
+    "required_before_promotion": [
+      "a real wave close supplies a receipt commit and closed head of the same closed wave",
+      "the candidate pair validates: ancestry, same contents outside results/ci, terminal receipts_closed row, receipts naming the receipt commit, and release closure of the outcome bytes",
+      "the recipe and every entry-program blob at the receipt commit are the bytes this tree has",
+      "the focused two-commit experiment is run and committed, and the row for the target says holds_at_both",
+      "only then is the lane-tier table edited for that target, with the worker-only justification removed"
+    ]
+  },
+  "decision": "D258",
+  "lane": "lane-tier-closedwave-debt-completion",
+  "limits": [
+    "This is pinned historical readiness, not a live closure gate and not a validation run.",
+    "The scan is read-only operator machinery; a scan exit of zero means the evaluation completed, not that the debt is complete.",
+    "Only recipes and entry-program blobs are byte-compared; imported modules remain outside the comparison, as in D202.",
+    "A future wave close can make the experiment possible; it cannot make an unrun experiment into evidence.",
+    "The covered strong checks are intentionally outside the tiers even after the closed-wave debt is complete."
+  ],
+  "reference": {
+    "commit": "911a404e1a251889a5eb555436d31235933eef99",
+    "label": "wave-18 integrated head",
+    "subject": "provenance: refresh tag statement after integration decisions"
+  },
+  "scan_interface": {
+    "command": "uv run python scripts/lane_closedwave_readiness.py scan --wave w17",
+    "explicit_candidate": "uv run python scripts/lane_closedwave_readiness.py scan --wave w17 --receipt-commit <commit> --closed-head <commit>",
+    "uses_current_table_only_to_report": true,
+    "writes_nothing": true
+  },
+  "schema": "malha-lane-closedwave-readiness/1",
+  "state_at_pin": {
+    "closed_wave_pair_missing_at_pin": true,
+    "kind": "waiting_for_closed_wave_pair",
+    "promoted_targets_at_pin": [],
+    "statement": "No closed wave-17 pair existed at the pinned head, and no applicable current-byte holds-at-both experiment existed for the awaiting rows. The truthful state is readiness for a later close, not completion.",
+    "targets_without_applicable_current_byte_hold_at_pin": [
+      "slot-transition-check",
+      "slot-handover-rehearsal-check",
+      "run-attempts-check",
+      "revenue-field-cascade-check"
+    ]
+  },
+  "targets_at_pin": [
+    {
+      "applicable_holds_at_both_at_pin": [],
+      "committed_experiment_rows_at_pin": [
+        {
+          "applicable_to_pin_entry_bytes": false,
+          "closed_head": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+          "not_applicable_because": [
+            "entry_program_blob_differs"
+          ],
+          "program_bytes": [
+            {
+              "experiment_receipt_blob": "affb220d1cf1de007b0e1b9f059c466fd4322dcc",
+              "path": "results/ci/slot_transition.py",
+              "pin_blob": "7357edc334f74c94ae444b9370c2000d35d3cb03",
+              "same_bytes": false
+            }
+          ],
+          "receipt_commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+          "recipe_same_as_pin": true,
+          "record": "results/lane_check_tier/experiment_0d78a2977afa_b88177841097.json",
+          "record_sha256": "d6a5dbbe98f67fcbaaf9739927af083894463d3a25d089499dfed834b3da4777",
+          "verdict": "holds_at_both"
+        },
+        {
+          "applicable_to_pin_entry_bytes": false,
+          "closed_head": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+          "not_applicable_because": [
+            "entry_program_blob_differs"
+          ],
+          "program_bytes": [
+            {
+              "experiment_receipt_blob": "97474943828790253cb9553718551efe023538a1",
+              "path": "results/ci/slot_transition.py",
+              "pin_blob": "7357edc334f74c94ae444b9370c2000d35d3cb03",
+              "same_bytes": false
+            }
+          ],
+          "receipt_commit": "2f202d1a53289e0239cdbecf6a88aedb70e7ad91",
+          "recipe_same_as_pin": true,
+          "record": "results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json",
+          "record_sha256": "9900f8993025d3d36de23d5483b4d942f2364818c821b29acde1f226ac9356b0",
+          "verdict": "holds_at_both"
+        }
+      ],
+      "conclusion": "no_current_byte_closed_wave_experiment_at_pin",
+      "entry_programs_at_pin": [
+        {
+          "git_blob": "7357edc334f74c94ae444b9370c2000d35d3cb03",
+          "path": "results/ci/slot_transition.py"
+        }
+      ],
+      "recipe_at_pin": [
+        "results/ci/slot_transition.py --check"
+      ],
+      "recipe_problem_at_pin": null,
+      "required_future_evidence": "after a wave containing these entry-program bytes closes, run the D202 two-commit experiment for this target at that wave's receipt commit and closed head; a wave-16 rerun would measure the superseded bytes again",
+      "target": "slot-transition-check"
+    },
+    {
+      "applicable_holds_at_both_at_pin": [],
+      "committed_experiment_rows_at_pin": [
+        {
+          "applicable_to_pin_entry_bytes": false,
+          "closed_head": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+          "not_applicable_because": [
+            "entry_program_blob_differs"
+          ],
+          "program_bytes": [
+            {
+              "experiment_receipt_blob": "e378d1ae1dcabaeff790b2b0f09d6eb28ca4f9f6",
+              "path": "results/ci/slot_handover.py",
+              "pin_blob": "cd1f2cfd0074edb25456ff8d90720818320ed9c3",
+              "same_bytes": false
+            }
+          ],
+          "receipt_commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+          "recipe_same_as_pin": true,
+          "record": "results/lane_check_tier/experiment_0d78a2977afa_b88177841097.json",
+          "record_sha256": "d6a5dbbe98f67fcbaaf9739927af083894463d3a25d089499dfed834b3da4777",
+          "verdict": "holds_at_both"
+        }
+      ],
+      "conclusion": "no_current_byte_closed_wave_experiment_at_pin",
+      "entry_programs_at_pin": [
+        {
+          "git_blob": "cd1f2cfd0074edb25456ff8d90720818320ed9c3",
+          "path": "results/ci/slot_handover.py"
+        }
+      ],
+      "recipe_at_pin": [
+        "results/ci/slot_handover.py rehearse --check"
+      ],
+      "recipe_problem_at_pin": null,
+      "required_future_evidence": "after a wave containing these entry-program bytes closes, run the D202 two-commit experiment for this target at that wave's receipt commit and closed head; a wave-16 rerun would measure the superseded bytes again",
+      "target": "slot-handover-rehearsal-check"
+    },
+    {
+      "applicable_holds_at_both_at_pin": [],
+      "committed_experiment_rows_at_pin": [
+        {
+          "applicable_to_pin_entry_bytes": false,
+          "closed_head": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+          "not_applicable_because": [
+            "entry_program_blob_differs"
+          ],
+          "program_bytes": [
+            {
+              "experiment_receipt_blob": "7bd8185388c6326a02b768e3074802596b6baa66",
+              "path": "results/ci/run_attempts.py",
+              "pin_blob": "a607aa2d92f7463c3a8a37d0eac9cb6803ef3f5a",
+              "same_bytes": false
+            }
+          ],
+          "receipt_commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+          "recipe_same_as_pin": true,
+          "record": "results/lane_check_tier/experiment_0d78a2977afa_b88177841097.json",
+          "record_sha256": "d6a5dbbe98f67fcbaaf9739927af083894463d3a25d089499dfed834b3da4777",
+          "verdict": "holds_at_both"
+        }
+      ],
+      "conclusion": "no_current_byte_closed_wave_experiment_at_pin",
+      "entry_programs_at_pin": [
+        {
+          "git_blob": "a607aa2d92f7463c3a8a37d0eac9cb6803ef3f5a",
+          "path": "results/ci/run_attempts.py"
+        }
+      ],
+      "recipe_at_pin": [
+        "results/ci/run_attempts.py check"
+      ],
+      "recipe_problem_at_pin": null,
+      "required_future_evidence": "after a wave containing these entry-program bytes closes, run the D202 two-commit experiment for this target at that wave's receipt commit and closed head; a wave-16 rerun would measure the superseded bytes again",
+      "target": "run-attempts-check"
+    },
+    {
+      "applicable_holds_at_both_at_pin": [],
+      "committed_experiment_rows_at_pin": [
+        {
+          "applicable_to_pin_entry_bytes": false,
+          "closed_head": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+          "not_applicable_because": [
+            "entry_program_blob_differs"
+          ],
+          "program_bytes": [
+            {
+              "experiment_receipt_blob": "aa60fe307da5ac5ece8bdfabe564cc3a34ac5e6c",
+              "path": "scripts/revenue_field_execution_deepening.py",
+              "pin_blob": "b453a22329037f5a1141287c37126be146b5f12c",
+              "same_bytes": false
+            }
+          ],
+          "receipt_commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+          "recipe_same_as_pin": true,
+          "record": "results/lane_check_tier/experiment_0d78a2977afa_b88177841097.json",
+          "record_sha256": "d6a5dbbe98f67fcbaaf9739927af083894463d3a25d089499dfed834b3da4777",
+          "verdict": "holds_at_both"
+        }
+      ],
+      "conclusion": "no_current_byte_closed_wave_experiment_at_pin",
+      "entry_programs_at_pin": [
+        {
+          "git_blob": "b453a22329037f5a1141287c37126be146b5f12c",
+          "path": "scripts/revenue_field_execution_deepening.py"
+        }
+      ],
+      "recipe_at_pin": [
+        "scripts/revenue_field_execution_deepening.py cascade-check"
+      ],
+      "recipe_problem_at_pin": null,
+      "required_future_evidence": "after a wave containing these entry-program bytes closes, run the D202 two-commit experiment for this target at that wave's receipt commit and closed head; a wave-16 rerun would measure the superseded bytes again",
+      "target": "revenue-field-cascade-check"
+    }
+  ],
+  "wave": "w17",
+  "wave17_closure_at_pin": {
+    "closed_wave_pair_available_at_pin": false,
+    "closing_outcome_present": false,
+    "closing_record_present": false,
+    "ledger_path": "results/ci/walks/w17.jsonl",
+    "ledger_row_count": 6,
+    "ledger_sha256": "082321636770a9409fb52e4137b460f294f9f669f4630349d33de9adeb31f314",
+    "receipts_closed_events": 0,
+    "terminal_event": "pushed_head_entry",
+    "terminal_seq": 6
+  },
+  "what": "pinned closed-wave lane-check completion readiness at the wave-18 integrated head: which worker-only checks are deliberate covered recomputations, which are closed-wave experiment debt, and the exact non-promoting evidence contract; not experiment evidence",
+  "worker_check_census_at_pin": {
+    "awaiting_closed_experiment": [
+      "slot-transition-check",
+      "slot-handover-rehearsal-check",
+      "run-attempts-check",
+      "revenue-field-cascade-check"
+    ],
+    "coverage_path": "results/lane_check_tier/COVERAGE.json",
+    "coverage_sha256_at_pin": "cc711ad75779fe748494d40c73442fce8957998e704281f02b5f0c74ce7774b7",
+    "covered_strong_check": [
+      "seed521-blast-radius-build-check",
+      "seed521-owner-readiness-build-check",
+      "fp-adjudication-owner-cascade-check"
+    ],
+    "other_kind_rows": [],
+    "reading": "only the awaiting_closed_experiment rows are closed-wave experiment debt; covered strong checks are deliberate worker-only recomputations, not missing aggregation",
+    "worker_only_checks": 7
+  }
+}

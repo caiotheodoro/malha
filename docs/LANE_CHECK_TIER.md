@@ -11,8 +11,8 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 
 ## Aggregate coverage reading (D233)
 
-- `46` of `113` rows are in the receipt tier, the closed-head tier, an existing gate or the suite. The rest are not a pile of unaggregated checks: `60` of `67` worker-only rows are builders or tools, and `7` are checks.
-- Worker-only rows by machine-checked justification: `awaiting_closed_experiment` 4, `builder_writes_artifacts` 29, `covered_strong_check` 3, `tool_clone_state` 2, `tool_host_or_network` 10, `tool_needs_argument` 6, `tool_operator_convenience` 12, `tool_superseded_aggregate` 1.
+- `48` of `117` rows are in the receipt tier, the closed-head tier, an existing gate or the suite. The rest are not a pile of unaggregated checks: `62` of `69` worker-only rows are builders or tools, and `7` are checks.
+- Worker-only rows by machine-checked justification: `awaiting_closed_experiment` 4, `builder_writes_artifacts` 30, `covered_strong_check` 3, `tool_clone_state` 2, `tool_host_or_network` 10, `tool_needs_argument` 6, `tool_operator_convenience` 13, `tool_superseded_aggregate` 1.
 - A `covered_strong_check` stays runnable by hand and names the aggregate check covering the same artifact; an `awaiting_closed_experiment` row names the closed-head tier and is refused once an experiment saw it hold at both commits; `receipt_blocked_by_results_ci` is permitted only while the probe still opens the closing layer.
 - Recursion and ordering are controlled rather than asserted: tiers run leaf recipes in table order, never themselves, and never stop at the first failure; the closed-head tier is wired before the suite gates. The controls below cover those rules, worker-only promotion, sharded experiments and superseded entry-program bytes.
 - Worker-only checks: `slot-transition-check` (awaiting_closed_experiment, wants `closed_head_tier`); `seed521-blast-radius-build-check` (covered_strong_check, covered by `seed521-blast-radius-check`); `slot-handover-rehearsal-check` (awaiting_closed_experiment, wants `closed_head_tier`); `run-attempts-check` (awaiting_closed_experiment, wants `closed_head_tier`); `seed521-owner-readiness-build-check` (covered_strong_check, covered by `seed521-owner-readiness-check`); `fp-adjudication-owner-cascade-check` (covered_strong_check, covered by `fp-adjudication-owner-cascade-verify`); `revenue-field-cascade-check` (awaiting_closed_experiment, wants `closed_head_tier`).
@@ -132,11 +132,15 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 | `closure-endgame-check` | D249 | check | suite: `tests/test_closure_endgame.py::test_the_committed_endgame_artifacts_are_what_the_script_writes` | 0 | 8 generated_directory, 3 program | not run |  | the suite byte-checks the committed ordering artifact and exercises the rehearsal; it reads the closure ledger, slot and run-attempt pin under results/ci/, so it is not a receipt-tier member, and the target would repeat the suite test |
 | `closure-endgame-build` | D249 | builder | worker_only |  | not probed | not run | builder_writes_artifacts | writes the ordering artifact, its rendering and the operator commands |
 | `closure-endgame-plan` | D249 | tool | worker_only |  | not probed | not run | tool_operator_convenience | prints the ordering for the operator; judges nothing and writes nothing |
+| `lane-closedwave-debt-check` | D258 | check | suite: `tests/test_lane_closedwave_debt.py::test_the_committed_non_applicability_record_is_what_the_script_writes_from_the_pin` | 0 | nothing | not run |  | the suite byte-checks the pinned wave-17 non-applicability record; the record is built from immutable git objects rather than the moving results/ci/ slot, and the target would repeat the suite test |
+| `lane-closedwave-readiness-check` | D258 | check | suite: `tests/test_lane_closedwave_readiness.py::test_the_committed_readiness_record_is_what_the_script_writes_from_the_pin` | 0 | nothing | not run |  | the suite byte-checks the pinned readiness artifact and its false-promotion refusals; the artifact is built from immutable git objects rather than the moving results/ci/ slot, and the target would repeat the suite test |
+| `lane-closedwave-readiness` | D258 | builder | worker_only |  | not probed | not run | builder_writes_artifacts | writes the pinned readiness JSON and Markdown |
+| `lane-closedwave-readiness-scan` | D258 | tool | worker_only |  | not probed | not run | tool_operator_convenience | prints a read-only live scan for the operator; writes nothing and never promotes a check |
 
 ## The records
 
-- `results/lane_check_tier/COVERAGE.json`: the machine-readable form of the coverage reading above (`7` worker-only checks, `60` worker-only builders/tools).
-- `results/lane_check_tier/PROBE.json`: probed at `053847edd363`; 21 of 53 programs opened a file under `results/ci/`.
+- `results/lane_check_tier/COVERAGE.json`: the machine-readable form of the coverage reading above (`7` worker-only checks, `62` worker-only builders/tools).
+- `results/lane_check_tier/PROBE.json`: probed at `911a404e1a25`; 21 of 55 programs opened a file under `results/ci/`.
 - `results/lane_check_tier/experiment_0d78a2977afa_b88177841097.json`: receipt commit `0d78a2977afa`, closed head `b88177841097`, same contents outside `results/ci/`: yes; merged from 3 selected runs; holds_at_both 13. Flipped to fail: none.
 - `results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json`: receipt commit `2f202d1a5328`, closed head `d1f32ae39017`, same contents outside `results/ci/`: yes; flips_to_fail 1, flips_to_hold 1, holds_at_both 12. Flipped to fail: `revenue-field-deepening-check`.
 

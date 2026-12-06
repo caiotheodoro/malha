@@ -1,21 +1,16 @@
 {
-  "commit": "053847edd3635769b7013cfd809246a384a60b06",
+  "commit": "911a404e1a251889a5eb555436d31235933eef99",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
     "The exit code is recorded as it was on this machine; for a row outside a tier it is not this record's subject.",
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
-  "paths_changed_outside_this_lane_s_files": [
-    "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
-    "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
-    "results/revenue_field_cascade/cascade.json",
-    "results/revenue_field_deepening/deepening.json",
-    "results/revenue_field_execution/execution.json",
-    "results/revenue_field_rehearsal/rehearsal.json"
-  ],
+  "paths_changed_outside_this_lane_s_files": [],
   "rows_probed_at": {
     "closure-endgame-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+    "lane-closedwave-debt-check": "911a404e1a251889a5eb555436d31235933eef99",
+    "lane-closedwave-readiness-check": "911a404e1a251889a5eb555436d31235933eef99",
     "owner-decision-dossier-check": "053847edd3635769b7013cfd809246a384a60b06",
     "repro-pool-container-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "repro-pool-container-controls": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
@@ -1568,6 +1563,32 @@
         "scripts/w17_adversarial_audit.py": "b221438fd6cb23f90412b414b4080ae970a2893b"
       },
       "target": "w17-adversarial-audit-check"
+    },
+    {
+      "commands": [
+        "scripts/lane_closedwave_debt.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/lane_closedwave_debt.py": "92a17b6841733a73a4583a59c929fd6af9db5468"
+      },
+      "target": "lane-closedwave-debt-check"
+    },
+    {
+      "commands": [
+        "scripts/lane_closedwave_readiness.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/lane_closedwave_readiness.py": "6a3f6476ed72032bf30ccc38baff28a3cfae98f4"
+      },
+      "target": "lane-closedwave-readiness-check"
     }
   ],
   "what": "each check target's recipe run as `python <program> <args>` under an audit hook that lists the files under results/ci/ opened by that process and by every Python process it started (the hook of D167, scripts/slot_guard.py); not a validation run"

@@ -34,7 +34,7 @@
    "reading": "both can require edits under frozen paths; no execution transcript begins without a dated owner authorization"
   }
  ],
- "decision": "D233",
+ "decision": "D241",
  "generated_by": "scripts/owner_decision_execution_dossier.py",
  "global_state": {
   "future_head_refresh_required": true,
@@ -61,24 +61,24 @@
   "remote_observations_are_not_live_guarantees": true
  },
  "inputs_sha256": {
-  ".zenodo.json": "018c8f870a49f5089203fd06c29c1c271111b54d6d93dba2ccbae54aae37fbf3",
-  "CITATION.cff": "b5ab2b207328b91a190925147e981e2db4cd3bc9eb1c842ce067d7c8838365dc",
-  "Makefile": "31ce648bd60a32b80f9acd65696631f290321952949cebf20948132c70ef6fc1",
+  ".zenodo.json": "86b89210a43dc7aaf149beda68052cf4571ce9961af37573dbc1af9807d71afd",
+  "CITATION.cff": "cfb3fa0611aec5ef48038795f47d89ef36776a53dd15cb26d30bb63114b7632f",
+  "Makefile": "4bf089302dde75cf084e8b64eca0891efce1a6212f2125d3478ae0509bf9f543",
   "docs/HF_OFFLINE_PROOF.md": "45bcfc2db38d4ce0b4bddcaf103138eaa8e3f15e5a5afab37bf9e85df2c5852d",
   "docs/HF_UPLOAD_RUNBOOK.md": "e018d2d2311133d9153af49737a4f4e97b1638b52f6954264b1441d597c5518d",
   "docs/W14_FP_ADJUDICATION_GUARD_REPORT.md": "4a5a48b8fcc1cdeee5ba0843ae11d18a3fab01083d0ccaf2199fe1c8f3327728",
   "migration/revenue_field_draft/DECISION_PACKAGE.json": "81563497cc51702be1b577f242f3467f4892d3a48725df25860cae81189bf35a",
   "migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json": "9b5e64196bac61d60d7952821d19bda746311a2c55dc84f48fd3e095f10bf37c",
-  "paper/arxiv/ABSTRACT_FIELD.txt": "083bece8ee555b7684f74cf8cc56faf5a5bafaef5dc13afe4d9fd3989442b8f4",
-  "paper/arxiv/MANIFEST.json": "54cc2e5af7d4362bff5eca67cf56c45422c855eb43c75862d539f297be0e3fd9",
-  "paper/arxiv/PREFLIGHT.json": "77bbae727b4d9f5c83d7fbc81e25574fc6a75a4808788faf3f4456d75e4d5d85",
+  "paper/arxiv/ABSTRACT_FIELD.txt": "916318d3e46c85bc162bcf49e33cac6d523941343cfa6b158b6e7ef197bfbe51",
+  "paper/arxiv/MANIFEST.json": "d5f438aee79bde749de9667b8005a6f16f8dce4db2b0ac9b7cd00f341cf6f4dc",
+  "paper/arxiv/PREFLIGHT.json": "3b52ebbf3882b773d2311dc8e23f69e2b65756ce98b61862e24148dde8c1df3c",
   "release/hf-v2.2/UPLOAD_PLAN.json": "7d528e0a8d4244684bbfcae3c0abb860f32d6779adabd693d1012665d80eb9f1",
   "results/provenance/prereg_v3_execution_pack.json": "3bed52eb4c8696e0f4eed451334dc3d5f4fed5b77e306169034d1a7822b2a38c",
   "results/provenance/prereg_v3_owner_execution_packet.json": "de7817a72745819821c51fbcf4739a28607eb0ceff51e53accd1c4ecb596e450",
   "results/release/hf_cross_gzip.json": "136c30455bb845d786b1efd59f0f1d1d866dce759c590a3dea256e9b516f83c7",
   "results/release/hf_offline_proof.json": "8b831dc252d67de1a7fa5251fb5b7bb22a4f016aa1b6a65b95b43c2048cbd18e",
   "results/release/hf_viewer_loadability.json": "f4e28f45085f05dc9fa045eaabe7c8904067f345313dfccb498747ad601487c8",
-  "results/revenue_field_cascade/cascade.json": "0cbab2aa72d4de1bbba8fd18b7bff922aba026d6e59a600eac134366423604fa",
+  "results/revenue_field_cascade/cascade.json": "7f97792bc691cfc35a46b406f45271c22bd1ab8c41cf059b606690e485d817bb",
   "results/revenue_field_execution/execution.json": "f49d85aea1968f17721f83d2ca969e873d2d1262d0f32639ec7fe5e13641ee45",
   "results/v22/fp_audit/execution/OWNER_DECISION.template.json": "d155d18c649528d6b92f54f96e6acfdf8d4b040c7a70193ad7f7433832143012",
   "results/v22/h5_decomposition.json": "c650e75bbb0ee2c78c2d1e11efd9981dbfbe3c46c621b194b48d65c5a909c3c0",
@@ -94,7 +94,7 @@
   "results/v3x_seed521/decision_consequence/REPORT.json": "6af94cfcc797afaccb10f8f2630053945c1b3743d4d281fbccfb3e41e5d6ac11",
   "results/v3x_seed521/owner_readiness/REPORT.json": "92149af71220db4b1f5ab1f8f9099fa1a1919ca47297c38ba1e5b13e3ce8cfac",
   "scripts/fp_adjudication_guard.py": "37856bba00e856771629c83a83dc5de1d1fd41895c959b6f6c9aecc674da97bb",
-  "scripts/owner_decision_execution_dossier.py": "27260f0492105a9be81a690ddd22b382918e8ab56fcdc335ad1556c7e60e436b"
+  "scripts/owner_decision_execution_dossier.py": "902bc2a831a85ca250c475feaddb1c8043a40212e5396c493f93ab32d8da10bf"
  },
  "lane": "owner-decision-consolidated-execution-dossier",
  "owner_items": {
@@ -104,7 +104,7 @@
      {
       "check": "arXiv abstract field: CITATION.cff abstract fits 1920 characters",
       "detail": {
-       "characters": 1434
+       "characters": 1526
       },
       "group": "metadata",
       "status": "pass"
@@ -112,10 +112,10 @@
      {
       "check": "arXiv abstract field: paper/arxiv/ABSTRACT_FIELD.txt is exactly the CITATION.cff abstract, measured character-for-character, and fits",
       "detail": {
-       "characters_exact": 1434,
+       "characters_exact": 1526,
        "file_present": true,
        "limit": 1920,
-       "sha256": "083bece8ee555b7684f74cf8cc56faf5a5bafaef5dc13afe4d9fd3989442b8f4"
+       "sha256": "916318d3e46c85bc162bcf49e33cac6d523941343cfa6b158b6e7ef197bfbe51"
       },
       "group": "metadata",
       "status": "pass"
@@ -141,13 +141,13 @@
      "arXiv's own TeX installation",
      "arXiv's submission form"
     ],
-    "unrepaired_scientific_framing_gap": true
+    "unrepaired_scientific_framing_gap": false
    },
    "current_state": {
-    "abstract_field_sha256": "083bece8ee555b7684f74cf8cc56faf5a5bafaef5dc13afe4d9fd3989442b8f4",
+    "abstract_field_sha256": "916318d3e46c85bc162bcf49e33cac6d523941343cfa6b158b6e7ef197bfbe51",
     "directional_phrase_counts_by_file": {
      ".zenodo.json": {
-      "not cheaper": 1,
+      "not cheaper": 0,
       "not dearer": 0
      },
      "CITATION.cff": {
@@ -163,7 +163,7 @@
       "not dearer": 0
      },
      "paper/arxiv/ABSTRACT_FIELD.txt": {
-      "not cheaper": 1,
+      "not cheaper": 0,
       "not dearer": 0
      },
      "paper/blog.md": {
@@ -176,20 +176,17 @@
      }
     },
     "evidence_boundary": "the manifest is evidence for the commit it was verified on; rebuild and recheck before any submission from a later head",
-    "files_holding_directional_phrase": [
-     ".zenodo.json",
-     "paper/arxiv/ABSTRACT_FIELD.txt"
-    ],
+    "files_holding_directional_phrase": [],
     "h5_interval_includes_zero": true,
     "h5_without_surface_form_class_decision": "not_resolved",
     "main": "malha.tex",
     "manifest_note": "Generated by scripts/verify_arxiv_package.py. Hashes of a source package that was built and compiled locally; nothing was submitted anywhere.",
-    "metadata_wording_gap_present": true,
-    "tarball_bytes": 282470,
-    "tarball_sha256": "9fbe82b55c66c9e0ce4ad74ad98c6fba030dd4768c95d665acea4c4da91032a8",
+    "metadata_wording_gap_present": false,
+    "tarball_bytes": 282469,
+    "tarball_sha256": "5442d58407bc6416ceef4f9c6f418812190a0c5e004b6dc8d2bf5ad2e2144293",
     "verification": {
      "bbl_reproduced_by_bibtex": true,
-     "committed_pdf_sha256": "275924a21b2b035b552747ad4646ca46bf40eb2d05003bfdc76298b98aeaf643",
+     "committed_pdf_sha256": "3740ff655ed67bea4f3d872fa603c6741b83007dc1aaf0bdc8b16c892eacd792",
      "committed_pdf_text_equal": true,
      "deterministic_rebuild": true,
      "engines": {
@@ -239,47 +236,47 @@
      "expected": "present",
      "path": "paper/arxiv/MANIFEST.json",
      "role": "committed arXiv package manifest: hashes of the reproducible source package",
-     "sha256": "54cc2e5af7d4362bff5eca67cf56c45422c855eb43c75862d539f297be0e3fd9"
+     "sha256": "d5f438aee79bde749de9667b8005a6f16f8dce4db2b0ac9b7cd00f341cf6f4dc"
     },
     {
-     "bytes": 25333,
+     "bytes": 25771,
      "exists": true,
      "expected": "present",
      "path": "paper/arxiv/PREFLIGHT.json",
      "role": "paper preflight report",
-     "sha256": "77bbae727b4d9f5c83d7fbc81e25574fc6a75a4808788faf3f4456d75e4d5d85"
+     "sha256": "3b52ebbf3882b773d2311dc8e23f69e2b65756ce98b61862e24148dde8c1df3c"
     },
     {
-     "bytes": 11101,
+     "bytes": 11175,
      "exists": true,
      "expected": "present",
      "path": "docs/PAPER_PREFLIGHT.md",
      "role": "human rendering of the paper preflight",
-     "sha256": "4bc579505f7108995914068f94c23019d2bb75d7351643d35eb6bd6c9d8ab714"
+     "sha256": "4f7b50b86e37f2949b7d0638627418af12ca50c13b7ad7418a0865b8b4c232b7"
     },
     {
-     "bytes": 1435,
+     "bytes": 1527,
      "exists": true,
      "expected": "present",
      "path": "paper/arxiv/ABSTRACT_FIELD.txt",
      "role": "copy-ready abstract field exactly tied to CITATION.cff",
-     "sha256": "083bece8ee555b7684f74cf8cc56faf5a5bafaef5dc13afe4d9fd3989442b8f4"
+     "sha256": "916318d3e46c85bc162bcf49e33cac6d523941343cfa6b158b6e7ef197bfbe51"
     },
     {
-     "bytes": 2175,
+     "bytes": 2269,
      "exists": true,
      "expected": "present",
      "path": "CITATION.cff",
      "role": "citation metadata whose abstract is the submission abstract field",
-     "sha256": "b5ab2b207328b91a190925147e981e2db4cd3bc9eb1c842ce067d7c8838365dc"
+     "sha256": "cfb3fa0611aec5ef48038795f47d89ef36776a53dd15cb26d30bb63114b7632f"
     },
     {
-     "bytes": 7742,
+     "bytes": 7834,
      "exists": true,
      "expected": "present",
      "path": ".zenodo.json",
      "role": "release metadata sharing the unresolved directional wording gap",
-     "sha256": "018c8f870a49f5089203fd06c29c1c271111b54d6d93dba2ccbae54aae37fbf3"
+     "sha256": "86b89210a43dc7aaf149beda68052cf4571ce9961af37573dbc1af9807d71afd"
     },
     {
      "bytes": 168444,
@@ -295,7 +292,7 @@
      "expected": "present",
      "path": "paper/malha.pdf",
      "role": "committed compiled paper",
-     "sha256": "275924a21b2b035b552747ad4646ca46bf40eb2d05003bfdc76298b98aeaf643"
+     "sha256": "3740ff655ed67bea4f3d872fa603c6741b83007dc1aaf0bdc8b16c892eacd792"
     },
     {
      "bytes": 4364,
@@ -366,7 +363,7 @@
     "in_envelope_post_submission_commands": [],
     "post_submission": "no committed rollback, withdrawal or replacement runbook exists in this repository"
    },
-   "status": "open_not_submitted_and_metadata_wording_gap_unresolved",
+   "status": "open_not_submitted",
    "stop_conditions": [
     "paper/arxiv/ABSTRACT_FIELD.txt, CITATION.cff or .zenodo.json still says `not cheaper` while the H5 artifact decision is `not_resolved`",
     "make arxiv-check or make paper-preflight-check fails",
@@ -529,12 +526,12 @@
      "sha256": "4a5a48b8fcc1cdeee5ba0843ae11d18a3fab01083d0ccaf2199fe1c8f3327728"
     },
     {
-     "bytes": 99212,
+     "bytes": 103868,
      "exists": true,
      "expected": "present",
      "path": "Makefile",
      "role": "current wiring of `make fp-close`",
-     "sha256": "31ce648bd60a32b80f9acd65696631f290321952949cebf20948132c70ef6fc1"
+     "sha256": "4bf089302dde75cf084e8b64eca0891efce1a6212f2125d3478ae0509bf9f543"
     },
     {
      "exists": false,
@@ -2447,12 +2444,12 @@
      "sha256": "a988fbf66d8c3d6c80da52f2b6955dab000dec8676cbd2164bf99c6b411a22c8"
     },
     {
-     "bytes": 8968,
+     "bytes": 22847,
      "exists": true,
      "expected": "present",
      "path": "results/revenue_field_cascade/cascade.json",
      "role": "staleness/cascade detector and rebuild order",
-     "sha256": "0cbab2aa72d4de1bbba8fd18b7bff922aba026d6e59a600eac134366423604fa"
+     "sha256": "7f97792bc691cfc35a46b406f45271c22bd1ab8c41cf059b606690e485d817bb"
     },
     {
      "bytes": 41476,

@@ -142,6 +142,15 @@ ARCHIVE = {
             "slot_commit": "00df87dc626cf1664900e883d12614b96ff67a0e",
             "files": [*RECEIPT_NAMES, OBSERVATION_NAME, "fresh_clone_run.json"],
             "gap_closed_by": None},
+    # wave 16: closed on its own branch; the receipts were run on cr.W16_RECEIPT_COMMIT and
+    # the pushed head differs from it under results/ci/ only. Archived at the wave-17
+    # integration in the order the hand-over plan prints (D217), before any record of
+    # wave 17 existed. The stopped and failed intermediate rows remain visible in the closing records.
+    "w16": {"branch": "hillclimb/w16-integrated-malha",
+            "integrated_head": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+            "slot_commit": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+            "files": [*RECEIPT_NAMES, OBSERVATION_NAME, "fresh_clone_run.json"],
+            "gap_closed_by": None},
 }
 
 # wave -> the typed identifiers of a wave that made no closing run. Nothing here is a

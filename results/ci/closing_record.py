@@ -94,6 +94,9 @@ W14_RECEIPT_COMMIT = "d4d3ef33229c861fa656a378eaaec3330cb6c675"
 # the commit the wave-15 receipts were run on after the additive closure repairs of
 # the order; the head of that branch, 00df87dc6, differs from it under results/ci/ only
 W15_RECEIPT_COMMIT = "57c2f6fb82a3c56dffca7fe673281702362a4f3f"
+# the commit the wave-16 receipts were run on after the additive closure repairs of
+# the order; the head of that branch, b88177841, differs from it under results/ci/ only
+W16_RECEIPT_COMMIT = "0d78a2977afaf09c48485dce5662f7580710f746"
 # wave -> (directory of its receipts, ref whose contents they should be about, output)
 WAVES = {"w4": (HERE / "w4", W4_HEAD, HERE / "W4_CLOSING.md"),
          "w5": (HERE / "w5", W5_RECEIPT_COMMIT, HERE / "W5_CLOSING.md"),
@@ -135,13 +138,17 @@ WAVES = {"w4": (HERE / "w4", W4_HEAD, HERE / "W4_CLOSING.md"),
          # integration, in the order the hand-over plan prints (D217). The record is about
          # W15_RECEIPT_COMMIT, the commit the three receipts were run on.
          "w15": (HERE / "w15", W15_RECEIPT_COMMIT, HERE / "W15_CLOSING.md"),
-         # wave 16: the open wave. The receipts are the top-level slot and the record is
+         # wave 16: closed by its own integration and archived in w16/ at the wave-17
+         # integration, in the order the hand-over plan prints (D217). The record is about
+         # W16_RECEIPT_COMMIT, the commit the three receipts were run on.
+         "w16": (HERE / "w16", W16_RECEIPT_COMMIT, HERE / "W16_CLOSING.md"),
+         # wave 17: the open wave. The receipts are the top-level slot and the record is
          # about HEAD until a later wave archives them (results/ci/README.md, rules for a
          # later wave). One slot serves one wave: results/ci/closure_runbook.py refuses a
          # wave while the record of an earlier one exists and that wave is not archived,
          # and a receipt left in the slot by the archived wave is never this wave's
          # (moved_receipt_problems below, results/ci/slot_transition.py).
-         "w16": (HERE, "HEAD", HERE / "W16_CLOSING.md")}
+         "w17": (HERE, "HEAD", HERE / "W17_CLOSING.md")}
 # wave with no slot, ledger or record of its own -> the wave whose closing order ended on
 # its integrated head (D186, D190). Wave 12: `hillclimb/w12-integrated-malha` was pushed as
 # the last commit of wave 11's order, so the wave-11 receipts are about its contents and
@@ -166,7 +173,7 @@ def branch_of(wave: str) -> str:
 ARCHIVED = frozenset(w for w, (_, ref, _) in WAVES.items() if ref != "HEAD")
 # open wave -> the integrated head as it was pushed and as its verifier read it (D132).
 # The record is compared with this commit; nothing about it is typed in the record.
-PUSHED_HEAD: dict[str, str] = {"w16": "72cba693eaccd793ceb9b9eef2d9d5a4cbc3ff49"}
+PUSHED_HEAD: dict[str, str] = {}
 # archived wave -> the same commit for a record that was rendered with those sentences
 # while its wave was open. They are recomputed against the commit the record is pinned
 # to, so they do not move with HEAD (D141). Waves 4 and 5 have no such sentences.
@@ -176,7 +183,8 @@ PUSHED_AT_ARCHIVE = {"w7": W7_RECEIPT_COMMIT, "w8": "9d4f89ef00fab37254ec9d22082
                      "w11": "075271eb1df637e8bcb7204e699ab3cc27bd9b32",
                      "w13": "fe531334ee4c11c762bb1167de840c987bf85330",
                      "w14": "aca2d70ab98ce57fc15ed98840548b101731d55e",
-                     "w15": "2d1f81303c4a8173d2a3fe06b9c4a9696a528d9e"}
+                     "w15": "2d1f81303c4a8173d2a3fe06b9c4a9696a528d9e",
+                     "w16": "72cba693eaccd793ceb9b9eef2d9d5a4cbc3ff49"}
 
 spec = importlib.util.spec_from_file_location("ci_validate", ROOT / "scripts/ci_validate.py")
 ci = importlib.util.module_from_spec(spec)

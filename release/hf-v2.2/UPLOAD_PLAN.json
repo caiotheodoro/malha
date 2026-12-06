@@ -1,7 +1,5 @@
 {
- "blockers": [
-  "source commit 4cdf325a6142 is not reachable from any branch or tag of https://github.com/caiotheodoro/malha.git that this clone holds; push it first, the card links to it"
- ],
+ "blockers": [],
  "cli_check": {
   "all_accepted": true,
   "checked": true,
@@ -20,12 +18,12 @@
    },
    {
     "arguments_accepted": true,
-    "command": "uvx --from huggingface_hub==2.5.0 hf upload caiotheodoro/malha-benchmark . . --repo-type dataset --commit-message 'v2.2 exploratory artifacts from malha@4cdf325a6142'",
+    "command": "uvx --from huggingface_hub==2.5.0 hf upload caiotheodoro/malha-benchmark . . --repo-type dataset --commit-message 'v2.2 exploratory artifacts from malha@c2c5a1bfe108'",
     "exit": 1
    },
    {
     "arguments_accepted": true,
-    "command": "uvx --from huggingface_hub==2.5.0 hf repos tag create caiotheodoro/malha-benchmark v2.2-exploratory --repo-type dataset -m 'malha v2.2 exploratory artifacts, source commit 4cdf325a6142be7d9ebcc754af69d215e046a4c0'",
+    "command": "uvx --from huggingface_hub==2.5.0 hf repos tag create caiotheodoro/malha-benchmark v2.2-exploratory --repo-type dataset -m 'malha v2.2 exploratory artifacts, source commit c2c5a1bfe108ea099277d00cdc03464186c4cc38'",
     "exit": 1
    },
    {
@@ -51,11 +49,13 @@
   "remote_paths_left_untouched": 5113
  },
  "github": {
-  "n_branches": 233,
+  "n_branches": 234,
   "observed": true,
   "refs_not_in_this_clone": [],
-  "source_commit": "4cdf325a6142be7d9ebcc754af69d215e046a4c0",
-  "source_commit_reachable_from": [],
+  "source_commit": "c2c5a1bfe108ea099277d00cdc03464186c4cc38",
+  "source_commit_reachable_from": [
+   "refs/heads/hillclimb/w21-integrated-malha"
+  ],
   "tags": [
    "prereg-v1",
    "prereg-v2",
@@ -64,10 +64,10 @@
   "url": "https://github.com/caiotheodoro/malha.git"
  },
  "local": {
-  "bytes": 68437709,
+  "bytes": 68437782,
   "n_files": 442
  },
- "manifest_sha256": "87782fa938accdddfe0a825d0319de345f4393706a318a308201fccba4a5e989",
+ "manifest_sha256": "f20765a65b7b44b20a8a26d2bd4f9b412af8be0a389dd6eb624eea875182b283",
  "mode": "dry-run",
  "remote": {
   "exists": true,
@@ -82,7 +82,7 @@
   },
   "n_files": 5114,
   "observed": true,
-  "observed_at": "2026-12-06T21:54:37Z",
+  "observed_at": "2026-12-06T22:02:17Z",
   "private": false,
   "repo_id": "caiotheodoro/malha-benchmark",
   "repo_type": "dataset",
@@ -103,11 +103,11 @@
   }
  },
  "remote_observed": true,
- "remote_state": "blocked",
+ "remote_state": "not_started",
  "run_from": "the built folder (the directory that holds MANIFEST.json)",
  "schema": "malha-hf-upload-plan/2",
- "sha256sums_sha256": "ed056017593e45b34fa14018ec0c7fccc2c904393a46569ee67fe1d06160c36e",
- "source_commit": "4cdf325a6142be7d9ebcc754af69d215e046a4c0",
+ "sha256sums_sha256": "dfd1f9c4fbc1445f586108b71c619370bc856d6ff9ec673af8ec0eb0e89ba861",
+ "source_commit": "c2c5a1bfe108ea099277d00cdc03464186c4cc38",
  "steps": [
   {
    "command": "uvx --from huggingface_hub==2.5.0 hf auth whoami",
@@ -118,11 +118,11 @@
    "what": "freeze the present v2.1 head as tag v2.1 (its card stays readable there)"
   },
   {
-   "command": "uvx --from huggingface_hub==2.5.0 hf upload caiotheodoro/malha-benchmark . . --repo-type dataset --commit-message 'v2.2 exploratory artifacts from malha@4cdf325a6142'",
+   "command": "uvx --from huggingface_hub==2.5.0 hf upload caiotheodoro/malha-benchmark . . --repo-type dataset --commit-message 'v2.2 exploratory artifacts from malha@c2c5a1bfe108'",
    "what": "add v2.2/ and replace the root index files; no remote path is deleted"
   },
   {
-   "command": "uvx --from huggingface_hub==2.5.0 hf repos tag create caiotheodoro/malha-benchmark v2.2-exploratory --repo-type dataset -m 'malha v2.2 exploratory artifacts, source commit 4cdf325a6142be7d9ebcc754af69d215e046a4c0'",
+   "command": "uvx --from huggingface_hub==2.5.0 hf repos tag create caiotheodoro/malha-benchmark v2.2-exploratory --repo-type dataset -m 'malha v2.2 exploratory artifacts, source commit c2c5a1bfe108ea099277d00cdc03464186c4cc38'",
    "what": "tag the new head"
   },
   {

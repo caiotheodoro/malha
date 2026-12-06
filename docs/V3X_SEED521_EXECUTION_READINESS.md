@@ -112,7 +112,7 @@ Each consequence row carries evidence pointers in the JSON report. `check` resol
 - `results/v3x_seed521/ADOPTION.json` `9da311ca9c81f8fe`
 - `results/v3x_seed521/ADOPTION_POSTANCHOR.json` `415191d7398e560d`
 - `results/v3x_seed521/blast_radius/REPORT.json` `5e27e24bff0e0fa7`
-- `results/v3x_seed521/decision_consequence/REPORT.json` `6af94cfcc797afac`
+- `results/v3x_seed521/decision_consequence/REPORT.json` `3c03c4959f5e5953`
 - `migration/gen3_draft/gate.patch` `f57c82d175ee3c46`
 - `migration/gen3_draft/PINNED_TESTS.json` `a675b558014ddb69`
 - `migration/gen3_draft/src.patch` `8e0a924d0f64a3bf`

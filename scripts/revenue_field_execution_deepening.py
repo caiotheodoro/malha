@@ -164,6 +164,38 @@ CASCADE_STAGES = {
             "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
         ],
     },
+    # D244: the seed-521 owner-decision chain is part of the same revenue-field
+    # consequence surface. The first stage pins its inputs by repository path
+    # already. The second keeps its original logical input names for the D239
+    # reader and, for this detector, also publishes the same pins by path.
+    "seed521_decision_consequence": {
+        "report": "results/v3x_seed521/decision_consequence/REPORT.json",
+        "pin_field": "inputs_sha256",
+        "pin_kind": "sha256",
+        "expected_schema": "malha-seed521-decision-consequence-1",
+        "expected_decision": "D230",
+        "expected_lane": "seed521-decision-consequence-science",
+        "builder_target": "seed521-decision-consequence",
+        "check_target": "seed521-decision-consequence-check",
+        "outputs": [
+            "results/v3x_seed521/decision_consequence/REPORT.json",
+            "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
+        ],
+    },
+    "seed521_execution_readiness": {
+        "report": "results/v3x_seed521/execution_readiness/REPORT.json",
+        "pin_field": "inputs_sha256_by_path",
+        "pin_kind": "sha256",
+        "expected_schema": "malha-seed521-execution-readiness-1",
+        "expected_decision": "D239",
+        "expected_lane": "seed521-owner-implementation-readiness",
+        "builder_target": "seed521-execution-readiness",
+        "check_target": "seed521-execution-readiness-check",
+        "outputs": [
+            "results/v3x_seed521/execution_readiness/REPORT.json",
+            "docs/V3X_SEED521_EXECUTION_READINESS.md",
+        ],
+    },
 }
 
 
@@ -684,6 +716,48 @@ def _synthetic_cascade(root: Path) -> dict:
     return specs
 
 
+def _synthetic_seed521_cascade(root: Path) -> dict:
+    """A two-stage scratch cascade with the seed-521 dependency shape.
+
+    The readiness input is not copied from the repository. Its only role is to
+    move as bytes: the consequence report must be directly stale when it moves,
+    and the execution-readiness report must follow because it pins the
+    consequence report by path."""
+    keys = ["seed521_decision_consequence", "seed521_execution_readiness"]
+    specs = {}
+    for key in keys:
+        report = f"artifacts/{key}.json"
+        specs[key] = {
+            "report": report,
+            "pin_field": "inputs_sha256",
+            "pin_kind": "sha256",
+            "expected_schema": f"synthetic-{key}",
+            "expected_decision": "synthetic",
+            "expected_lane": "synthetic",
+            "builder_target": f"build-{key}",
+            "check_target": f"check-{key}",
+            "outputs": [report],
+        }
+    inputs = {
+        "seed521_decision_consequence": ["inputs/owner_readiness.txt"],
+        "seed521_execution_readiness": [
+            "artifacts/seed521_decision_consequence.json",
+            "inputs/owner_readiness.txt",
+        ],
+    }
+    readiness = root / "inputs/owner_readiness.txt"
+    readiness.parent.mkdir(parents=True, exist_ok=True)
+    readiness.write_text("scratch owner readiness bytes\n")
+    for key in keys:
+        spec = specs[key]
+        pins = {rel: _pin_digest((root / rel).read_bytes(), "sha256")
+                for rel in inputs[key] if (root / rel).exists()}
+        _write_json_at(root, spec["report"], {
+            "_schema": spec["expected_schema"], "decision": spec["expected_decision"],
+            "lane": spec["expected_lane"], "inputs_sha256": pins})
+    return specs
+
+
 def _patch_created_files(patch: Path) -> list[str]:
     created = []
     lines = patch.read_text(encoding="utf-8").splitlines()
@@ -858,6 +932,24 @@ def rehearse_cascade_ordering() -> dict:
                           "expected_rebuild_order": expected, "rebuild_order": got,
                           "passed": passed})
 
+        root = base / "seed521_owner_readiness_changed_after_merge"
+        specs = _synthetic_seed521_cascade(root)
+        with (root / "inputs/owner_readiness.txt").open("a") as f:
+            f.write("merge-time readiness change\n")
+        ev = evaluate_cascade(root, specs)
+        expected = ["seed521_decision_consequence", "seed521_execution_readiness"]
+        consequence = ev["stage_details"]["seed521_decision_consequence"]
+        execution = ev["stage_details"]["seed521_execution_readiness"]
+        passed = (ev["rebuild_order"] == expected
+                  and consequence["changed_inputs"] == ["inputs/owner_readiness.txt"]
+                  and consequence["direct_rebuild_required"]
+                  and "seed521_decision_consequence" in execution["rebuild_required_inherited_from"])
+        all_passed &= passed
+        cases.append({"case": "seed521_owner_readiness_changed_after_merge",
+                      "mutated_input": "inputs/owner_readiness.txt",
+                      "expected_rebuild_order": expected,
+                      "rebuild_order": ev["rebuild_order"], "passed": passed})
+
         root = base / "simultaneous_merge_inputs"
         specs = _synthetic_cascade(root)
         for rel in ("inputs/rehearsal.txt", "inputs/execution.txt"):
@@ -1016,6 +1108,19 @@ def cheap_freshness_checks() -> dict:
     except Exception as exc:  # noqa: BLE001 — the detector reports any check failure and fails closed
         out["execution"] = {"command": "check", "passed": False, "problem_count": None,
                             "problem_samples_redacted": [], "exception_type": type(exc).__name__}
+    seed521_scripts = {
+        "seed521_decision_consequence": "scripts/v3x_seed521_decision_consequence.py",
+        "seed521_execution_readiness": "scripts/v3x_seed521_execution_readiness.py",
+    }
+    for key, rel in seed521_scripts.items():
+        try:
+            problems = _load_cascade_script(rel).check()
+            out[key] = {"command": "check", "passed": not problems,
+                        "problem_count": len(problems),
+                        "problem_samples_redacted": [_redact_pin_like(x[:240]) for x in problems[:3]]}
+        except Exception as exc:  # noqa: BLE001 — the detector reports any check failure and fails closed
+            out[key] = {"command": "check", "passed": False, "problem_count": None,
+                        "problem_samples_redacted": [], "exception_type": type(exc).__name__}
     return out
 
 
@@ -1066,7 +1171,7 @@ def build_cascade() -> dict:
             "lane": "revenue-field-automation-integration-hardening",
             "no_adoption": True,
         },
-        "builds_on": ["D161", "D173", "D197", "D220"],
+        "builds_on": ["D161", "D173", "D197", "D220", "D230", "D239"],
         "detection_rule": {
             "compares": "each digest declared by a committed artifact with the digest recomputed from current file bytes",
             "uses_file_bytes_not_file_times": True,

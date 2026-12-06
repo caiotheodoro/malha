@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -151,15 +152,78 @@ def test_the_cascade_report_is_what_the_script_writes_now():
 def test_the_cascade_dependency_shape_and_order_are_inferred_from_pins():
     rep = _cascade()
     stages = rep["stages"]
-    assert sorted(stages) == ["deepening", "execution", "lineage", "rehearsal"]
-    assert rep["dependency_order"] == ["lineage", "rehearsal", "deepening", "execution"]
+    assert sorted(stages) == [
+        "deepening",
+        "execution",
+        "lineage",
+        "rehearsal",
+        "seed521_decision_consequence",
+        "seed521_execution_readiness",
+    ]
+    assert rep["dependency_order"] == [
+        "lineage",
+        "rehearsal",
+        "deepening",
+        "execution",
+        "seed521_decision_consequence",
+        "seed521_execution_readiness",
+    ]
     assert stages["lineage"]["upstream_dependencies"] == []
     assert stages["rehearsal"]["upstream_dependencies"] == ["lineage"]
     assert stages["deepening"]["upstream_dependencies"] == ["lineage", "rehearsal"]
     assert stages["execution"]["upstream_dependencies"] == ["deepening"]
+    assert stages["seed521_decision_consequence"]["upstream_dependencies"] == []
+    assert stages["seed521_execution_readiness"]["upstream_dependencies"] == [
+        "seed521_decision_consequence"]
     assert all(not r["rebuild_required"] for r in stages.values())
     assert all(r["cheap_freshness_check"]["passed"] for r in stages.values())
     assert rep["rebuild_order"] == []
+
+
+def test_seed521_owner_readiness_movement_cascades_to_consequence_and_execution(tmp_path):
+    """Mutation regression for the wave-17 stale-artifact failure.
+
+    The scratch tree keeps the real seed-521 artifacts and inputs byte-for-byte,
+    then adds only whitespace to the owner-readiness report. That whitespace is
+    not a semantic edit; it is exactly the kind of byte movement the freshness
+    cascade must refuse to hide. The decision-consequence artifact is directly
+    stale because it pins the moved readiness bytes, and execution readiness is
+    ordered after it because it pins the consequence report by path.
+    """
+    keys = ["seed521_decision_consequence", "seed521_execution_readiness"]
+    stages = {k: E.CASCADE_STAGES[k] for k in keys}
+
+    def copy_rel(rel: str) -> None:
+        src = REPO / rel
+        assert src.is_file(), rel
+        dst = tmp_path / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dst)
+
+    for spec in stages.values():
+        committed = json.loads((REPO / spec["report"]).read_text())
+        for rel in committed[spec["pin_field"]]:
+            copy_rel(rel)
+        for rel in spec["outputs"]:
+            copy_rel(rel)
+
+    before = E.evaluate_cascade(tmp_path, stages)
+    assert before["rebuild_order"] == []
+    assert all(not r["rebuild_required"] for r in before["stage_details"].values())
+
+    readiness_rel = "results/v3x_seed521/owner_readiness/REPORT.json"
+    with (tmp_path / readiness_rel).open("a", encoding="utf-8") as fh:
+        fh.write("\n")
+    after = E.evaluate_cascade(tmp_path, stages)
+    consequence = after["stage_details"]["seed521_decision_consequence"]
+    execution = after["stage_details"]["seed521_execution_readiness"]
+    assert consequence["changed_inputs"] == [readiness_rel]
+    assert consequence["direct_rebuild_required"] is True
+    assert "declared_input_changed" in consequence["direct_rebuild_reasons"]
+    assert execution["rebuild_required"] is True
+    assert "seed521_decision_consequence" in execution["rebuild_required_inherited_from"]
+    assert after["rebuild_order"] == keys
+    assert after["rebuild_order_valid"] is True
 
 
 def test_the_cascade_scratch_rehearsal_covers_the_merge_suffixes_and_refusals():
@@ -175,6 +239,9 @@ def test_the_cascade_scratch_rehearsal_covers_the_merge_suffixes_and_refusals():
     assert cases["deepening_input_changed_after_merge"]["rebuild_order"] == ["deepening", "execution"]
     assert cases["execution_input_changed_after_merge"]["rebuild_order"] == ["execution"]
     assert cases["deepening_census_changed_after_merge"]["rebuild_order"] == ["deepening", "execution"]
+    assert cases["seed521_owner_readiness_changed_after_merge"]["rebuild_order"] == [
+        "seed521_decision_consequence", "seed521_execution_readiness"]
+    assert cases["seed521_owner_readiness_changed_after_merge"]["passed"] is True
     assert cases["simultaneous_merge_inputs_take_the_union_in_order"]["passed"] is True
     assert cases["merge_conflicted_input_is_localised_and_order_survives"]["passed"] is True
     assert cases["merge_conflicted_reports_use_the_conservative_suffix"]["passed"] is True

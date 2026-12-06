@@ -14,7 +14,9 @@
   "D161",
   "D173",
   "D197",
-  "D220"
+  "D220",
+  "D230",
+  "D239"
  ],
  "conservative_inference_fallback": [],
  "decision": "D229",
@@ -47,13 +49,22 @@
     "migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json",
     "results/revenue_field_deepening/deepening.json"
    ]
+  },
+  {
+   "downstream": "seed521_execution_readiness",
+   "upstream": "seed521_decision_consequence",
+   "upstream_outputs_pinned": [
+    "results/v3x_seed521/decision_consequence/REPORT.json"
+   ]
   }
  ],
  "dependency_order": [
   "lineage",
   "rehearsal",
   "deepening",
-  "execution"
+  "execution",
+  "seed521_decision_consequence",
+  "seed521_execution_readiness"
  ],
  "detection_rule": {
   "compares": "each digest declared by a committed artifact with the digest recomputed from current file bytes",
@@ -158,7 +169,7 @@
     "reverse_patch_application_in_reverse_order": true,
     "runner_default_rows_identical_to_frozen": true,
     "workspace": {
-     "files_copied": 110,
+     "files_copied": 132,
      "missing_at_head": [
       "src/malha/eval/revenue.py"
      ],
@@ -249,7 +260,7 @@
     "reverse_patch_application_in_reverse_order": true,
     "runner_default_rows_identical_to_frozen": false,
     "workspace": {
-     "files_copied": 110,
+     "files_copied": 132,
      "missing_at_head": [
       "src/malha/eval/revenue.py"
      ],
@@ -288,7 +299,7 @@
     "reverse_patch_application_in_reverse_order": true,
     "runner_default_rows_identical_to_frozen": true,
     "workspace": {
-     "files_copied": 110,
+     "files_copied": 132,
      "missing_at_head": [
       "src/malha/eval/revenue.py"
      ],
@@ -379,7 +390,7 @@
     "reverse_patch_application_in_reverse_order": true,
     "runner_default_rows_identical_to_frozen": true,
     "workspace": {
-     "files_copied": 110,
+     "files_copied": 132,
      "missing_at_head": [
       "src/malha/eval/revenue.py"
      ],
@@ -396,7 +407,9 @@
   "deepening": false,
   "execution": false,
   "lineage": false,
-  "rehearsal": false
+  "rehearsal": false,
+  "seed521_decision_consequence": false,
+  "seed521_execution_readiness": false
  },
  "scratch_rehearsal": {
   "all_cases_passed": true,
@@ -475,6 +488,19 @@
     "rebuild_order": [
      "deepening",
      "execution"
+    ]
+   },
+   {
+    "case": "seed521_owner_readiness_changed_after_merge",
+    "expected_rebuild_order": [
+     "seed521_decision_consequence",
+     "seed521_execution_readiness"
+    ],
+    "mutated_input": "inputs/owner_readiness.txt",
+    "passed": true,
+    "rebuild_order": [
+     "seed521_decision_consequence",
+     "seed521_execution_readiness"
     ]
    },
    {
@@ -755,6 +781,94 @@
    "unreadable_inputs": [],
    "upstream_dependencies": [
     "lineage"
+   ]
+  },
+  "seed521_decision_consequence": {
+   "builder_target": "seed521-decision-consequence",
+   "builder_target_declared_in_makefile": true,
+   "changed_inputs": [],
+   "cheap_freshness_check": {
+    "command": "check",
+    "passed": true,
+    "problem_count": 0,
+    "problem_samples_redacted": []
+   },
+   "check_target": "seed521-decision-consequence-check",
+   "check_target_declared_in_makefile": true,
+   "declared_input_count": 13,
+   "dependency_inference_compromised": false,
+   "direct_rebuild_reasons": [],
+   "direct_rebuild_required": false,
+   "direct_self_references": [],
+   "input_file_type_findings": [],
+   "input_state": "current",
+   "invalid_reason": null,
+   "merge_conflict_marker_inputs": [],
+   "merge_conflict_marker_outputs": [],
+   "missing_inputs": [],
+   "output_file_type_findings": [],
+   "output_files_missing": [],
+   "outputs": [
+    "results/v3x_seed521/decision_consequence/REPORT.json",
+    "docs/V3X_SEED521_DECISION_CONSEQUENCE.md"
+   ],
+   "pin_field": "inputs_sha256",
+   "pin_kind": "sha256",
+   "pin_shape_findings": [],
+   "rebuild_required": false,
+   "rebuild_required_inherited_from": [],
+   "report": "results/v3x_seed521/decision_consequence/REPORT.json",
+   "report_merge_conflict_marker_lines": [],
+   "report_present": true,
+   "report_valid": true,
+   "schema_findings": [],
+   "schema_valid": true,
+   "unreadable_inputs": [],
+   "upstream_dependencies": []
+  },
+  "seed521_execution_readiness": {
+   "builder_target": "seed521-execution-readiness",
+   "builder_target_declared_in_makefile": true,
+   "changed_inputs": [],
+   "cheap_freshness_check": {
+    "command": "check",
+    "passed": true,
+    "problem_count": 0,
+    "problem_samples_redacted": []
+   },
+   "check_target": "seed521-execution-readiness-check",
+   "check_target_declared_in_makefile": true,
+   "declared_input_count": 14,
+   "dependency_inference_compromised": false,
+   "direct_rebuild_reasons": [],
+   "direct_rebuild_required": false,
+   "direct_self_references": [],
+   "input_file_type_findings": [],
+   "input_state": "current",
+   "invalid_reason": null,
+   "merge_conflict_marker_inputs": [],
+   "merge_conflict_marker_outputs": [],
+   "missing_inputs": [],
+   "output_file_type_findings": [],
+   "output_files_missing": [],
+   "outputs": [
+    "results/v3x_seed521/execution_readiness/REPORT.json",
+    "docs/V3X_SEED521_EXECUTION_READINESS.md"
+   ],
+   "pin_field": "inputs_sha256_by_path",
+   "pin_kind": "sha256",
+   "pin_shape_findings": [],
+   "rebuild_required": false,
+   "rebuild_required_inherited_from": [],
+   "report": "results/v3x_seed521/execution_readiness/REPORT.json",
+   "report_merge_conflict_marker_lines": [],
+   "report_present": true,
+   "report_valid": true,
+   "schema_findings": [],
+   "schema_valid": true,
+   "unreadable_inputs": [],
+   "upstream_dependencies": [
+    "seed521_decision_consequence"
    ]
   }
  }

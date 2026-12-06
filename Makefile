@@ -324,10 +324,10 @@ revenue-field-execution:  ## lane revenue-field-owner-decision-package-deepening
 revenue-field-execution-check:  ## same build; write nothing; fail unless the committed report and document are what the script writes now, no draft file is applied and the decision in force on this tree is no adoption
 	@uv run python scripts/revenue_field_execution_deepening.py check
 
-revenue-field-cascade:  ## D229: rebuild results/revenue_field_cascade/cascade.json (which lineage/rehearsal/deepening/execution artifacts are stale after the current tree's merges, the conservative rebuild order, and a scratch ordering rehearsal; seconds; no artifact builder, no pool, no API, no network)
+revenue-field-cascade:  ## D229/D244: rebuild results/revenue_field_cascade/cascade.json (which lineage/rehearsal/deepening/execution and seed-521 consequence/execution-readiness artifacts are stale after the current tree's merges, the conservative rebuild order, and scratch ordering rehearsals; seconds; no artifact builder, no pool, no API, no network)
 	@uv run python scripts/revenue_field_execution_deepening.py cascade-build
 
-revenue-field-cascade-check:  ## D229: same detector, write nothing; fail when a cascade artifact needs rebuild, the committed report is not current, or an ordering/self-reference control fails
+revenue-field-cascade-check:  ## D229/D244: same detector, write nothing; fail when a cascade artifact needs rebuild, the committed report is not current, or an ordering/self-reference control fails
 	@uv run python scripts/revenue_field_execution_deepening.py cascade-check
 
 coverage-design-check:  ## D094: fail unless results/v3_design/coverage_sweep.json is what the script writes now

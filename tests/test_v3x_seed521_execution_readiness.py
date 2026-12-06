@@ -38,6 +38,15 @@ def test_committed_report_and_rendering_are_exactly_what_the_script_writes():
     assert rep["lane"] == "seed521-owner-implementation-readiness"
 
 
+def test_path_keyed_input_pins_make_the_downstream_cascade_edge_explicit():
+    rep = er.build()
+    expected = {rel: er._sha(ROOT / rel) for rel in er.INPUTS.values()}
+    assert rep["inputs_sha256_by_path"] == dict(sorted(expected.items()))
+    assert rep["inputs_sha256"]["decision_consequence"] == expected[er.CONSEQUENCE]
+    assert rep["inputs_sha256_by_path"][er.CONSEQUENCE] == expected[er.CONSEQUENCE]
+    assert rep["inputs_sha256_by_path"][er.READINESS] == expected[er.READINESS]
+
+
 def test_nothing_is_decided_applied_or_counterfactually_invented():
     rep = er.build()
     assert rep["verdict"]["option_chosen_here"] is None

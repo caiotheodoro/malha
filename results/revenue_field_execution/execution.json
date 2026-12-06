@@ -232,6 +232,7 @@
  "execution_transcripts": {
   "artifact_rebuild_order": [
    "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
+   "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
    "results/v22/posthoc_art12/art12_reading.json",
    "results/v22/posthoc_revenue_base/revenue_base.json",
    "results/v22/posthoc_tax_base/tax_base_sensitivity.json",
@@ -251,7 +252,7 @@
    "B": {
     "name": "both fields, named; every default as it is",
     "option": "B",
-    "rebuild_count": 14,
+    "rebuild_count": 15,
     "steps": [
      {
       "kind": "owner_decision_entry",
@@ -288,10 +289,17 @@
       "what": "rebuild docs/REVENUE_FIELD_DECISION_DEEPENING.md (make revenue-field-deepening)"
      },
      {
-      "artifact": "results/v22/posthoc_art12/art12_reading.json",
+      "artifact": "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
       "kind": "rebuild_artifact",
       "make_targets": [],
       "step": 7,
+      "what": "rebuild results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json (no make target names it: rebuilt by the script that writes it)"
+     },
+     {
+      "artifact": "results/v22/posthoc_art12/art12_reading.json",
+      "kind": "rebuild_artifact",
+      "make_targets": [],
+      "step": 8,
       "what": "rebuild results/v22/posthoc_art12/art12_reading.json (no make target names it: rebuilt by the script that writes it)"
      },
      {
@@ -300,14 +308,14 @@
       "make_targets": [
        "revenue-base"
       ],
-      "step": 8,
+      "step": 9,
       "what": "rebuild results/v22/posthoc_revenue_base/revenue_base.json (make revenue-base)"
      },
      {
       "artifact": "results/v22/posthoc_tax_base/tax_base_sensitivity.json",
       "kind": "rebuild_artifact",
       "make_targets": [],
-      "step": 9,
+      "step": 10,
       "what": "rebuild results/v22/posthoc_tax_base/tax_base_sensitivity.json (no make target names it: rebuilt by the script that writes it)"
      },
      {
@@ -316,7 +324,7 @@
       "make_targets": [
        "revenue-field"
       ],
-      "step": 10,
+      "step": 11,
       "what": "rebuild results/v22_revenue_field/revenue_field.json (make revenue-field)"
      },
      {
@@ -337,7 +345,7 @@
        "seed521-rehearsal",
        "seed521-remediation"
       ],
-      "step": 11,
+      "step": 12,
       "what": "rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-decision-consequence or make seed521-execution-readiness or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)"
      },
      {
@@ -346,14 +354,14 @@
       "make_targets": [
        "revenue-field-owner"
       ],
-      "step": 12,
+      "step": 13,
       "what": "rebuild migration/revenue_field_draft/DECISION_PACKAGE.json (make revenue-field-owner)"
      },
      {
       "artifact": "release/hf-v2.2/MANIFEST.json",
       "kind": "rebuild_artifact",
       "make_targets": [],
-      "step": 13,
+      "step": 14,
       "what": "rebuild release/hf-v2.2/MANIFEST.json (no make target names it: rebuilt by the script that writes it)"
      },
      {
@@ -362,7 +370,7 @@
       "make_targets": [
        "seed521-lineage"
       ],
-      "step": 14,
+      "step": 15,
       "what": "rebuild results/v3x_seed521/ADOPTION_LINEAGE.json (make seed521-lineage)"
      },
      {
@@ -371,14 +379,14 @@
       "make_targets": [
        "revenue-field-deepening"
       ],
-      "step": 15,
+      "step": 16,
       "what": "rebuild migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json (make revenue-field-deepening)"
      },
      {
       "artifact": "release/hf-v2.2/SHA256SUMS",
       "kind": "rebuild_artifact",
       "make_targets": [],
-      "step": 16,
+      "step": 17,
       "what": "rebuild release/hf-v2.2/SHA256SUMS (no make target names it: rebuilt by the script that writes it)"
      },
      {
@@ -387,26 +395,26 @@
       "make_targets": [
        "revenue-field-deepening"
       ],
-      "step": 17,
+      "step": 18,
       "what": "rebuild results/revenue_field_deepening/deepening.json (make revenue-field-deepening)"
      },
      {
       "artifact": "results/owner_decision_execution_dossier/DOSSIER.json",
       "kind": "rebuild_artifact",
       "make_targets": [],
-      "step": 18,
+      "step": 19,
       "what": "rebuild results/owner_decision_execution_dossier/DOSSIER.json (no make target names it: rebuilt by the script that writes it)"
      },
      {
       "artifact": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
       "kind": "rebuild_artifact",
       "make_targets": [],
-      "step": 19,
+      "step": 20,
       "what": "rebuild results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json (no make target names it: rebuilt by the script that writes it)"
      },
      {
       "kind": "replace_no_adoption_package",
-      "step": 20,
+      "step": 21,
       "what": "the D197 package refuses every tree on which a draft file is applied: it is replaced by a new package in the same entry, not edited"
      }
     ]
@@ -414,7 +422,7 @@
    "C": {
     "name": "the post-injection field prices everywhere",
     "option": "C",
-    "rebuild_count": 14,
+    "rebuild_count": 15,
     "steps": [
      {
       "kind": "owner_decision_entry",
@@ -456,10 +464,17 @@
       "what": "rebuild docs/REVENUE_FIELD_DECISION_DEEPENING.md (make revenue-field-deepening)"
      },
      {
-      "artifact": "results/v22/posthoc_art12/art12_reading.json",
+      "artifact": "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
       "kind": "rebuild_artifact",
       "make_targets": [],
       "step": 8,
+      "what": "rebuild results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json (no make target names it: rebuilt by the script that writes it)"
+     },
+     {
+      "artifact": "results/v22/posthoc_art12/art12_reading.json",
+      "kind": "rebuild_artifact",
+      "make_targets": [],
+      "step": 9,
       "what": "rebuild results/v22/posthoc_art12/art12_reading.json (no make target names it: rebuilt by the script that writes it)"
      },
      {
@@ -468,14 +483,14 @@
       "make_targets": [
        "revenue-base"
       ],
-      "step": 9,
+      "step": 10,
       "what": "rebuild results/v22/posthoc_revenue_base/revenue_base.json (make revenue-base)"
      },
      {
       "artifact": "results/v22/posthoc_tax_base/tax_base_sensitivity.json",
       "kind": "rebuild_artifact",
       "make_targets": [],
-      "step": 10,
+      "step": 11,
       "what": "rebuild results/v22/posthoc_tax_base/tax_base_sensitivity.json (no make target names it: rebuilt by the script that writes it)"
      },
      {
@@ -484,7 +499,7 @@
       "make_targets": [
        "revenue-field"
       ],
-      "step": 11,
+      "step": 12,
       "what": "rebuild results/v22_revenue_field/revenue_field.json (make revenue-field)"
      },
      {
@@ -505,7 +520,7 @@
        "seed521-rehearsal",
        "seed521-remediation"
       ],
-      "step": 12,
+      "step": 13,
       "what": "rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-decision-consequence or make seed521-execution-readiness or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)"
      },
      {
@@ -514,14 +529,14 @@
       "make_targets": [
        "revenue-field-owner"
       ],
-      "step": 13,
+      "step": 14,
       "what": "rebuild migration/revenue_field_draft/DECISION_PACKAGE.json (make revenue-field-owner)"
      },
      {
       "artifact": "release/hf-v2.2/MANIFEST.json",
       "kind": "rebuild_artifact",
       "make_targets": [],
-      "step": 14,
+      "step": 15,
       "what": "rebuild release/hf-v2.2/MANIFEST.json (no make target names it: rebuilt by the script that writes it)"
      },
      {
@@ -530,7 +545,7 @@
       "make_targets": [
        "seed521-lineage"
       ],
-      "step": 15,
+      "step": 16,
       "what": "rebuild results/v3x_seed521/ADOPTION_LINEAGE.json (make seed521-lineage)"
      },
      {
@@ -539,14 +554,14 @@
       "make_targets": [
        "revenue-field-deepening"
       ],
-      "step": 16,
+      "step": 17,
       "what": "rebuild migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json (make revenue-field-deepening)"
      },
      {
       "artifact": "release/hf-v2.2/SHA256SUMS",
       "kind": "rebuild_artifact",
       "make_targets": [],
-      "step": 17,
+      "step": 18,
       "what": "rebuild release/hf-v2.2/SHA256SUMS (no make target names it: rebuilt by the script that writes it)"
      },
      {
@@ -555,26 +570,26 @@
       "make_targets": [
        "revenue-field-deepening"
       ],
-      "step": 18,
+      "step": 19,
       "what": "rebuild results/revenue_field_deepening/deepening.json (make revenue-field-deepening)"
      },
      {
       "artifact": "results/owner_decision_execution_dossier/DOSSIER.json",
       "kind": "rebuild_artifact",
       "make_targets": [],
-      "step": 19,
+      "step": 20,
       "what": "rebuild results/owner_decision_execution_dossier/DOSSIER.json (no make target names it: rebuilt by the script that writes it)"
      },
      {
       "artifact": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
       "kind": "rebuild_artifact",
       "make_targets": [],
-      "step": 20,
+      "step": 21,
       "what": "rebuild results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json (no make target names it: rebuilt by the script that writes it)"
      },
      {
       "kind": "replace_no_adoption_package",
-      "step": 21,
+      "step": 22,
       "what": "the D197 package refuses every tree on which a draft file is applied: it is replaced by a new package in the same entry, not edited"
      }
     ]
@@ -582,7 +597,7 @@
    "W": {
     "name": "the pre-injection field prices everywhere",
     "option": "W",
-    "rebuild_count": 14,
+    "rebuild_count": 15,
     "steps": [
      {
       "kind": "owner_decision_entry",
@@ -624,10 +639,17 @@
       "what": "rebuild docs/REVENUE_FIELD_DECISION_DEEPENING.md (make revenue-field-deepening)"
      },
      {
-      "artifact": "results/v22/posthoc_art12/art12_reading.json",
+      "artifact": "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
       "kind": "rebuild_artifact",
       "make_targets": [],
       "step": 8,
+      "what": "rebuild results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json (no make target names it: rebuilt by the script that writes it)"
+     },
+     {
+      "artifact": "results/v22/posthoc_art12/art12_reading.json",
+      "kind": "rebuild_artifact",
+      "make_targets": [],
+      "step": 9,
       "what": "rebuild results/v22/posthoc_art12/art12_reading.json (no make target names it: rebuilt by the script that writes it)"
      },
      {
@@ -636,14 +658,14 @@
       "make_targets": [
        "revenue-base"
       ],
-      "step": 9,
+      "step": 10,
       "what": "rebuild results/v22/posthoc_revenue_base/revenue_base.json (make revenue-base)"
      },
      {
       "artifact": "results/v22/posthoc_tax_base/tax_base_sensitivity.json",
       "kind": "rebuild_artifact",
       "make_targets": [],
-      "step": 10,
+      "step": 11,
       "what": "rebuild results/v22/posthoc_tax_base/tax_base_sensitivity.json (no make target names it: rebuilt by the script that writes it)"
      },
      {
@@ -652,7 +674,7 @@
       "make_targets": [
        "revenue-field"
       ],
-      "step": 11,
+      "step": 12,
       "what": "rebuild results/v22_revenue_field/revenue_field.json (make revenue-field)"
      },
      {
@@ -673,7 +695,7 @@
        "seed521-rehearsal",
        "seed521-remediation"
       ],
-      "step": 12,
+      "step": 13,
       "what": "rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-decision-consequence or make seed521-execution-readiness or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)"
      },
      {
@@ -682,14 +704,14 @@
       "make_targets": [
        "revenue-field-owner"
       ],
-      "step": 13,
+      "step": 14,
       "what": "rebuild migration/revenue_field_draft/DECISION_PACKAGE.json (make revenue-field-owner)"
      },
      {
       "artifact": "release/hf-v2.2/MANIFEST.json",
       "kind": "rebuild_artifact",
       "make_targets": [],
-      "step": 14,
+      "step": 15,
       "what": "rebuild release/hf-v2.2/MANIFEST.json (no make target names it: rebuilt by the script that writes it)"
      },
      {
@@ -698,7 +720,7 @@
       "make_targets": [
        "seed521-lineage"
       ],
-      "step": 15,
+      "step": 16,
       "what": "rebuild results/v3x_seed521/ADOPTION_LINEAGE.json (make seed521-lineage)"
      },
      {
@@ -707,14 +729,14 @@
       "make_targets": [
        "revenue-field-deepening"
       ],
-      "step": 16,
+      "step": 17,
       "what": "rebuild migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json (make revenue-field-deepening)"
      },
      {
       "artifact": "release/hf-v2.2/SHA256SUMS",
       "kind": "rebuild_artifact",
       "make_targets": [],
-      "step": 17,
+      "step": 18,
       "what": "rebuild release/hf-v2.2/SHA256SUMS (no make target names it: rebuilt by the script that writes it)"
      },
      {
@@ -723,26 +745,26 @@
       "make_targets": [
        "revenue-field-deepening"
       ],
-      "step": 18,
+      "step": 19,
       "what": "rebuild results/revenue_field_deepening/deepening.json (make revenue-field-deepening)"
      },
      {
       "artifact": "results/owner_decision_execution_dossier/DOSSIER.json",
       "kind": "rebuild_artifact",
       "make_targets": [],
-      "step": 19,
+      "step": 20,
       "what": "rebuild results/owner_decision_execution_dossier/DOSSIER.json (no make target names it: rebuilt by the script that writes it)"
      },
      {
       "artifact": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
       "kind": "rebuild_artifact",
       "make_targets": [],
-      "step": 20,
+      "step": 21,
       "what": "rebuild results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json (no make target names it: rebuilt by the script that writes it)"
      },
      {
       "kind": "replace_no_adoption_package",
-      "step": 21,
+      "step": 22,
       "what": "the D197 package refuses every tree on which a draft file is applied: it is replaced by a new package in the same entry, not edited"
      }
     ]
@@ -779,6 +801,10 @@
     },
     {
      "file": "results/owner_decision_execution_dossier/DOSSIER.json",
+     "hash_kind": "short12"
+    },
+    {
+     "file": "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
      "hash_kind": "short12"
     },
     {
@@ -824,6 +850,10 @@
      "hash_kind": "short12"
     },
     {
+     "file": "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
+     "hash_kind": "short12"
+    },
+    {
      "file": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
      "hash_kind": "short12"
     },
@@ -866,6 +896,10 @@
      "hash_kind": "short12"
     },
     {
+     "file": "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
+     "hash_kind": "short12"
+    },
+    {
      "file": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
      "hash_kind": "short12"
     },
@@ -894,6 +928,7 @@
    "release/hf-v2.2/MANIFEST.json",
    "release/hf-v2.2/SHA256SUMS",
    "results/owner_decision_execution_dossier/DOSSIER.json",
+   "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
    "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
    "results/revenue_field_deepening/deepening.json",
    "results/v22/posthoc_art12/art12_reading.json",
@@ -909,7 +944,6 @@
    "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
    "release/hf-v2.2/UPLOAD_PLAN.json",
    "release/hf-v2.2/UPLOAD_PLAN.md",
-   "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json",
    "results/release/publication_evidence_package.json",
    "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
    "results/v3x_seed521/OWNER_PACKAGE.json",
@@ -1002,7 +1036,7 @@
   "migration/revenue_field_draft/DECISION_PACKAGE.json": "81563497cc51702be1b577f242f3467f4892d3a48725df25860cae81189bf35a",
   "migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json": "9b5e64196bac61d60d7952821d19bda746311a2c55dc84f48fd3e095f10bf37c",
   "results/audit/h5_first_read_wording/wording.json": "49af78df9b6387d345104760fdfb1c1646d834e51516e7c2c12b7af000ad64c2",
-  "results/revenue_field_deepening/deepening.json": "a8f7618cfb0f5bc63ddfa382a3521dd6c0ba50a80d1429b524bd5da9ec993175",
+  "results/revenue_field_deepening/deepening.json": "5c3b99a5c835f5147b9ee8bf3c254eebcb55d68be9b09dd369489f31774a0f1a",
   "results/v22/h5_decomposition.json": "c650e75bbb0ee2c78c2d1e11efd9981dbfbe3c46c621b194b48d65c5a909c3c0",
   "results/v22_revenue_field/revenue_field.json": "9d2c08f7e6e3ffa1b0e1925b142211257c74bfaff456b50bc1df6cbc3cba8480"
  },
@@ -1048,6 +1082,17 @@
   "results/owner_decision_execution_dossier/DOSSIER.json": [
    "scripts/lane_check_tier.py",
    "scripts/owner_decision_execution_dossier.py",
+   "scripts/owner_external_evidence_deepening.py",
+   "scripts/owner_operator_evidence_packet.py",
+   "scripts/release_ordering.py",
+   "scripts/w17_adversarial_audit.py",
+   "scripts/w18_adversarial_audit.py",
+   "scripts/w19_ready_verifier_audit.py"
+  ],
+  "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json": [
+   "scripts/lane_check_tier.py",
+   "scripts/owner_decision_execution_dossier.py",
+   "scripts/owner_external_evidence_deepening.py",
    "scripts/owner_operator_evidence_packet.py",
    "scripts/release_ordering.py",
    "scripts/w17_adversarial_audit.py",
@@ -1057,6 +1102,7 @@
   "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json": [
    "scripts/lane_check_tier.py",
    "scripts/owner_decision_execution_dossier.py",
+   "scripts/owner_external_evidence_deepening.py",
    "scripts/owner_operator_evidence_packet.py",
    "scripts/release_ordering.py",
    "scripts/w17_adversarial_audit.py",
@@ -1084,6 +1130,7 @@
   "release/hf-v2.2/MANIFEST.json": [],
   "release/hf-v2.2/SHA256SUMS": [],
   "results/owner_decision_execution_dossier/DOSSIER.json": [],
+  "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json": [],
   "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json": [],
   "results/revenue_field_deepening/deepening.json": [
    "revenue-field-deepening"

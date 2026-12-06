@@ -189,7 +189,7 @@ def test_the_cascade_scratch_rehearsal_covers_the_merge_suffixes_and_refusals():
 def test_the_hardened_cascade_schema_and_adversarial_controls_hold_on_this_tree():
     rep = _cascade()
     assert rep["_schema"] == "malha-revenue-field-cascade-2"
-    assert rep["hardening"]["decision"] == "D233"
+    assert rep["hardening"]["decision"] == "D234"
     assert rep["hardening"]["no_adoption"] is True
     assert rep["conservative_inference_fallback"] == []
     for stage in rep["stages"].values():

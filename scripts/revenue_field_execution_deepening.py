@@ -98,7 +98,7 @@ SCAN_EXCLUDE_FILES = {"docs/REVENUE_FIELD_EXECUTION_DEEPENING.md"}
 
 CASCADE_OUT = "results/revenue_field_cascade/cascade.json"
 CASCADE_SCHEMA = "malha-revenue-field-cascade-2"
-CASCADE_HARDENING_DECISION = "D233"
+CASCADE_HARDENING_DECISION = "D234"
 PIN_HEX_LENGTH = {"git_blob": 40, "sha256": 64}
 # The generated documents are not markdown inputs to the cascade report: this
 # registry is the boundary of what a merge can make stale. The statute excerpt

@@ -62,7 +62,7 @@
   "uses_no_commit_id_or_timestamp": true
  },
  "hardening": {
-  "decision": "D233",
+  "decision": "D234",
   "lane": "revenue-field-automation-integration-hardening",
   "no_adoption": true
  },

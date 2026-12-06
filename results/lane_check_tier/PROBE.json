@@ -1,5 +1,5 @@
 {
-  "commit": "053847edd3635769b7013cfd809246a384a60b06",
+  "commit": "911a404e1a251889a5eb555436d31235933eef99",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -7,12 +7,10 @@
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
   "paths_changed_outside_this_lane_s_files": [
-    "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
-    "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
-    "results/revenue_field_cascade/cascade.json",
-    "results/revenue_field_deepening/deepening.json",
-    "results/revenue_field_execution/execution.json",
-    "results/revenue_field_rehearsal/rehearsal.json"
+    "docs/REPRO_POOL_RUNBOOK.md",
+    "results/repro/pool_env/execution_packet_w18/",
+    "scripts/repro_pool_execution_packet.py",
+    "tests/test_repro_pool_execution_packet.py"
   ],
   "rows_probed_at": {
     "closure-endgame-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
@@ -21,6 +19,7 @@
     "repro-pool-container-controls": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "repro-pool-container-readiness-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "repro-pool-evidence-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+    "repro-pool-execution-packet-check": "911a404e1a251889a5eb555436d31235933eef99",
     "revenue-field-cascade-check": "053847edd3635769b7013cfd809246a384a60b06",
     "revenue-field-deepening-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
     "run-attempts-check": "053847edd3635769b7013cfd809246a384a60b06",
@@ -1568,6 +1567,19 @@
         "scripts/w17_adversarial_audit.py": "b221438fd6cb23f90412b414b4080ae970a2893b"
       },
       "target": "w17-adversarial-audit-check"
+    },
+    {
+      "commands": [
+        "scripts/repro_pool_execution_packet.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/repro_pool_execution_packet.py": "d3478c937105532765d11b688dfce9b446a4bfe0"
+      },
+      "target": "repro-pool-execution-packet-check"
     }
   ],
   "what": "each check target's recipe run as `python <program> <args>` under an audit hook that lists the files under results/ci/ opened by that process and by every Python process it started (the hook of D167, scripts/slot_guard.py); not a validation run"

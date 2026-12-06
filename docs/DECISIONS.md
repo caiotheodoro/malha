@@ -19371,3 +19371,78 @@ Reversal clause: revert this entry and the two test corrections. The reversal
 restores tests that deny the committed red-evidence store and omit the
 slot-transition byte debt; it does not remove evidence, promote a check or close
 the wave.
+
+## D258 (wave-19 lane `fullpool-hosted-container-execution-readiness`) — POST HOC: exact wave-18-head sample/full manual-hosted container execution packets are executable and offline intake binding is validated, but everything remains `prepared_not_executed`; no hosted, full-pool or third-party reproduction is claimed (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v22/` or `results/ci/` is changed.
+No image was built, no container was started, no workflow was dispatched, no
+GitHub API object was read for this entry, no artifact was downloaded, no world
+was regenerated, no provider was called, and no registered point, interval,
+decision or reading changes. Nothing was tagged, uploaded, deposited, submitted
+or opened as a pull request, and no image was pushed to a registry.
+
+- **Finding answered.** The wave-18 verifier's fourth non-blocking finding:
+  container reproduction debt remained procedure-only, with no exact-reference
+  current-head run, no full-pool run, no hosted run and no third-party run.
+  This lane deepens the executable readiness package while preserving every one
+  of those absences. It does not execute the missing evidence.
+- **Exact-head packet.** `scripts/repro_pool_execution_packet.py` writes and
+  checks `results/repro/pool_env/execution_packet_w18/`. The committed packet
+  targets the wave-18 integrated head, the first integrated reference whose
+  container harness carries v3 hosted-runner metadata; the wave-17 reference
+  remains not ready for the manual hosted route because its harness predates
+  that metadata. Separate `sample/` and `full/` packets pin the commit, tree,
+  Dockerfile, Tesseract lock, `uv.lock`, workflow and harness bytes at the
+  target commit. Both are typed `prepared_not_executed`, include no receipt and
+  carry explicit negative evidence bits.
+- **Executable but guarded dispatch.** Each generated dispatch shell file is
+  executable and is shell-parsed by the check. Without `--execute` it only
+  prints the exact manual workflow command and contacts nothing. With
+  `--execute` it first requires the remote dispatch ref's head to equal the
+  exact target commit, refusing a moved ref rather than letting other workflow
+  bytes supply the job definition. The sample packet takes no further phrase;
+  the full packet additionally requires the literal
+  `REGENERATE-EVERY-SELECTED-WORLD` confirmation to be repeated as the second
+  argument before it dispatches. This is preparation for an operator action,
+  not an operator action performed here.
+- **Offline intake binding.** The generated collection shell file names the
+  exact artifact of a supplied run, requires exactly one
+  `hosted_container_receipt.json`, invokes the existing container receipt
+  reader, and then calls the packet binder. `bind` is offline: it compares
+  packet and receipt commit, scope, outcome, outer GitHub-hosted runner
+  metadata, local inner runner, networkless execution and exact inspected-image
+  use. Without an Actions API observation it classifies a self-consistent
+  receipt as self-reported, unobserved and not tracked. With a consistent
+  observation it classifies it as GitHub-observed hosted evidence of that exact
+  commit and scope only. In both cases it is never third-party execution, and
+  binding neither commits the receipt nor promotes it into the tracked
+  evidence matrices.
+- **Controls.** `tests/test_repro_pool_execution_packet.py` holds the
+  deterministic packet bytes, executable bits, shell parsing and dry-run
+  behaviour; rejects execution/evidence relabelling, moved dispatch heads,
+  scope or outcome substitution, wrong runner kind, wrong run id, wrong commit
+  and inconsistent Actions observations; and builds only synthetic in-memory
+  hosted receipts. The check target is receipt-tier because it recomputes
+  committed files and opens nothing under `results/ci/`; it runs no docker, no
+  GitHub API, no Tesseract and no world regeneration. The generated lane-tier
+  rows are refreshed for that wiring. No test executes the dispatch or
+  collection network path.
+- **Boundary.** The packet does not repair the wave-18 head's separate
+  validation state and does not make any container claim about it. The absences
+  remain exact and visible: no full-pool container reproduction, no hosted
+  container reproduction in tracked receipts, and no third-party container
+  reproduction. A later manual run becomes relevant only after its artifact is
+  preserved, bound and classified; even then a sample is not the full pool and
+  GitHub-hosted execution is not third-party confirmation.
+
+Reversal clause: remove `scripts/repro_pool_execution_packet.py`,
+`tests/test_repro_pool_execution_packet.py`,
+`results/repro/pool_env/execution_packet_w18/`, the two Makefile targets, the
+lane-tier rows and their regenerated probe/coverage rendering, the runbook
+paragraphs and table row, and this entry; revert no other file. The state is
+then again D252's: manual hosted/full-pool container procedure wiring without
+an executable exact-head packet or offline intake binder. Reverting this entry
+does not alter frozen files, pool inputs, any receipt, any image, any remote
+ref or any registered result.

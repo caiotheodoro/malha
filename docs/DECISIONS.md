@@ -18687,3 +18687,39 @@ the D190 prose refusals and prior closed-wave tier placement return. That
 reversal weakens provenance enforcement and is justified only if a stronger
 signed or otherwise independently bound receipt format replaces it. Any
 reversal changes files outside `results/ci/` and so restarts the D107 order.
+
+## D245 — wave-18 lane `stale-receipt-slot-atomicity-hardening` — POST HOC: the frozen-base record appends the wave-17 integrated head as provenance bookkeeping for lanes descending from it; the append neither closes nor validates wave 17 (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, and no registered point, interval, decision or status changes.
+
+- **Why the append is needed.** This lane descends from the wave-17
+  integrated head `f1caac4fde598019c4f8f1ccfe5b17b289c3f495`. While the lane
+  itself was at that commit, the frozen gate treated the ref as the head under
+  construction and passed; once the lane's first commit descended from it, the
+  same gate correctly reported that an unrecorded wave-17 integrated head was
+  in HEAD's history while `results/provenance/frozen_bases.json` still ended
+  at wave 16. `scripts/frozen_base.py advance --ref
+  origin/hillclimb/w17-integrated-malha` appended that exact commit by the
+  mechanism the record itself names.
+- **What the append means.** It is append-only provenance bookkeeping of a
+  head already in history, so descendants are compared against the correct
+  previous integrated head. It does not close wave 17, validate its stale
+  receipts, repair its hosted-CI failure, advance its closure, alter a frozen
+  file or sealed input, move a remote ref, or decide any owner item. The red
+  and stale rows of wave 17 remain visible and are not evidence of wave 18.
+- **Relation to D244.** This bookkeeping commit is separate from the
+  provenance-hardening mechanism so the gate failure that motivated it remains
+  reconstructible: before the append, `make frozen-gate` failed only because
+  the record ended at wave 16; after the append, the same frozen paths compare
+  identical to every recorded base. No result of D244 depends on this append.
+
+Reversal clause: revert the commit of this entry. The appended base row and
+this entry are removed together; descendants of the wave-17 integrated head
+again fail the frozen gate's staleness check until the same append is made by
+an authorized integration or lane commit. The reversal moves no remote ref,
+does not make wave 17 open or closed, and does not restore any frozen file or
+sealed input because none was changed. Any reversal changes files outside
+`results/ci/` and so restarts the D107 order.

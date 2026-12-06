@@ -1,0 +1,61 @@
+{
+ "schema": "malha.thirdparty_replication_attestation/1",
+ "attestation_version": 1,
+ "attestation_id": "REPLACE_WITH_UNIQUE_ATTESTATION_ID",
+ "operator": {
+  "operator_id": "REPLACE_WITH_PSEUDONYMOUS_OPERATOR_ID",
+  "independent_of_repository_authors": null,
+  "conflict_of_interest_disclosure": "REPLACE_WITH_NONE_OR_A_DISCLOSURE"
+ },
+ "subject": {
+  "repository_url": "https://github.com/caiotheodoro/malha.git",
+  "commit": null,
+  "tree": null
+ },
+ "execution": {
+  "mode": "container_pool_sample",
+  "pool_scope": "sample",
+  "started_utc": null,
+  "finished_utc": null,
+  "outcome": null,
+  "commands": [
+   {
+    "argv": [
+     "REPLACE_WITH_COMMAND"
+    ],
+    "exit_code": null,
+    "log_sha256": null
+   }
+  ],
+  "no_step_rerun": null
+ },
+ "artifacts": {
+  "receipt_name": "container_receipt.json",
+  "receipt_sha256": null,
+  "environment_manifest_name": "operator-environment.json",
+  "environment_manifest_sha256": null,
+  "files": []
+ },
+ "quiet_interruption_evidence": {
+  "capture_wrapper": "scripts/thirdparty_capture.py",
+  "progress_journal_present": null,
+  "process_lock_used": null,
+  "heartbeat_seconds": null,
+  "terminal_event": null,
+  "interrupted": null,
+  "no_partial_pass_claimed": null,
+  "quiet_period_policy": "heartbeats distinguish a live quiet run from an interruption"
+ },
+ "independence_and_scope": {
+  "independent_operator": null,
+  "sample_is_not_full_pool": null,
+  "not_tracked_until_intake": null,
+  "no_registered_result_rescored": null,
+  "no_frozen_input_modified": null
+ },
+ "authentication": {
+  "method": "none",
+  "signed_at_utc": null,
+  "signature_sha256": null
+ }
+}

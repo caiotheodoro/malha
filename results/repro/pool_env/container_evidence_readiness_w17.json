@@ -250,12 +250,38 @@
    "reading": "a manual workflow is wiring only; no hosted container reproduction exists unless a later run leaves a valid receipt"
   },
   "third_party_minimum_package": {
-   "status": "instructions_ready_no_evidence",
+   "status": "schema_and_instructions_ready_no_evidence",
+   "readiness_packet": {
+    "path": "results/repro/thirdparty_readiness/",
+    "files": {
+     "index": {
+      "path": "results/repro/thirdparty_readiness/THIRD_PARTY_REPLICATION_READINESS.json",
+      "sha256": "8e1288306dacebbcc2116f95f255d5836a9ac830d2c0448fec50dbbc7e82466c"
+     },
+     "independent_clone_instructions": {
+      "path": "results/repro/thirdparty_readiness/INDEPENDENT_CLONE.md",
+      "sha256": "7c5cf3f18a4fd73b43fb2713534728dc60a7e8accb89638abaddd9bbd21fe3b5"
+     },
+     "environment_manifest_schema": {
+      "path": "results/repro/thirdparty_readiness/HARDWARE_ENVIRONMENT_MANIFEST.schema.json",
+      "sha256": "7771adf9fc673f026d30ec334244da54302567fc9318e26f68bfc09a1e67226f"
+     },
+     "external_attestation_schema": {
+      "path": "results/repro/thirdparty_readiness/EXTERNAL_ATTESTATION.schema.json",
+      "sha256": "ecb15966196e9165377c7f32ebe16d441b52c141328ce52b08a273b25bd8f8e0"
+     }
+    },
+    "missing_files": [],
+    "procedure_status": "schema_and_instructions_present",
+    "contains_no_attestation": true,
+    "execution_evidence": false
+   },
    "required_of_an_independent_operator": [
     "run the container harness on the operator's own machine at a named exact commit",
-    "preserve the unedited container receipt and enough provenance to identify the operator",
+    "preserve the unedited container receipt, capture journal, command log and raw environment observation",
+    "complete the hardware/environment manifest and external attestation schema in results/repro/thirdparty_readiness/",
     "do not relabel a sample as full-pool evidence or a self-hosted run as third-party evidence",
-    "submit the receipt out of band; this repository has no third-party attestation schema"
+    "submit the receipt and attestation out of band; schema validity alone is not verification or tracked evidence"
    ]
   }
  },

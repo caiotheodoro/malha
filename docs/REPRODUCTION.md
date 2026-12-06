@@ -185,6 +185,14 @@ covers and what it does not. The older `make fresh-clone-check` stops at its
 first failing step, fetches one commit without history and writes no receipt
 that `make ci-receipt-check` reads.
 
+For an independent operator rather than this repository's own fresh-validation
+writer, `results/repro/thirdparty_readiness/INDEPENDENT_CLONE.md` is the D270
+procedure packet: exact-clone steps, a hardware/environment manifest schema, a
+durable quiet/interruption capture wrapper and an external attestation intake
+schema. It is procedure readiness only. It was not executed by being written,
+no external attestation exists in the repository, and a schema-valid future
+attestation is still unverified and untracked until independent review.
+
 ## What reproduces what
 
 | Artifact | Command | Gate |

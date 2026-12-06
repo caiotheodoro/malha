@@ -20052,3 +20052,85 @@ then unmerge the ten worker branches named above. Reversal restores the
 uncoordinated lane states and the wave-18 generated-artifact red state; it does
 not delete the stored red evidence as evidence, does not validate either open
 wave, and does not perform an owner action.
+## D270 — wave-20 lane `fresh-replication-thirdparty-readiness` — POST HOC: independent-clone instructions, hardware/environment manifests, quiet/interruption capture and external attestation intake are readiness artifacts, not executions (2026-12-06)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No validation tier, docker build, container, pool world,
+independent clone, hosted workflow or third-party command was run by this lane;
+no agent episode was run or rescored, no provider was called, no owner decision
+was made, and nothing was tagged, uploaded, submitted or opened as a pull
+request. No registered point, interval, decision or scientific status changes.
+
+- **Defect.** The wave-19 verifier correctly reported that container
+  reproduction debt remained open: D264 was preparation only and no third-party
+  reproduction or attestation existed. The D252 readiness report could only say
+  that the repository had no third-party attestation schema. That absence made
+  even a careful independent operator's submission informal: there was no common
+  machine/environment manifest, no durable quiet-period/interruption evidence
+  format, and no intake boundary separating a signed statement from verified or
+  tracked evidence.
+- **Readiness packet.** `scripts/thirdparty_replication_readiness.py` now
+  deterministically writes `results/repro/thirdparty_readiness/`: independent
+  clone operator instructions, a hardware/environment manifest JSON Schema and
+  template, an external attestation JSON Schema and template, a README and a
+  hashed index. Its `check` mode recomputes the packet byte-for-byte and rejects
+  execution, attestation or third-party overclaiming. The instructions pin the
+  wave-19 integrated head as the exact replication target. Because the capture
+  and intake programs are post-target tooling, the procedure uses a separate
+  tooling checkout at an exact commit containing the packet and never copies
+  those programs into the clean target checkout. The packet is typed
+  `readiness_only_not_executed` and contains no external attestation.
+- **Hardware/environment manifests.** The manifest schema requires machine,
+  operating-system, CPU, memory, git, uv, Python, Docker, Tesseract, network-use,
+  container-network, CPU/worker and filesystem-free-space fields, while requiring
+  privacy declarations that no hostname, user name, network identity, absolute
+  home path, secret or token is present. `scripts/thirdparty_capture.py` writes a
+  raw environment observation before a captured command; the operator still has
+  to review and complete declarations the program cannot know. A raw observation
+  or schema-valid manifest is metadata, never reproduction evidence.
+- **Quiet and interruption evidence.** The capture wrapper holds a
+  process-lifetime lock, writes a fsynced JSONL journal, emits heartbeat rows
+  while a command is alive but quiet, captures stdout/stderr once, refuses to
+  merge into a non-empty run directory, and writes an outcome only for a wrapper
+  that reaches one. `scan` classifies active, completed, marked-interrupted,
+  error-marked and no-terminal states. A free lock with no terminal row is
+  interruption evidence, never a partial pass. Focused tests exercise this only
+  with a Python one-liner and a synthetic dead directory; they run no validation,
+  docker, Tesseract or pool regeneration.
+- **External attestation intake.** The attestation schema binds the public
+  repository URL, an exact commit and tree, execution mode and pool scope,
+  start/finish times, command rows, receipt/environment/journal/log hashes,
+  quiet/interruption state, independence and scope declarations, and optional
+  signature metadata. The semantic intake rejects sample/full exchange,
+  interruption relabelling, missing evidence files, hash substitution, privacy
+  violations and impossible timing. When supplied, it compares the environment
+  manifest, receipt and capture directory bytes. Its only successful
+  classifications are schema-valid but unauthenticated/unverified/untracked or
+  schema-valid with an unverified signature/untracked. It never emits an
+  evidence-promoting classification, and schema validity is not verification.
+- **Existing readiness report.** `scripts/repro_pool_container_readiness.py`
+  now records the packet's schema/instruction readiness and hashes in the wave-17
+  container evidence/readiness artifact. The report still states that no
+  third-party execution exists; procedure readiness is not execution evidence.
+  `docs/REPRODUCTION.md` and `docs/REPRO_POOL_RUNBOOK.md` point to the packet
+  with the same boundary.
+- **Boundary.** This lane closes none of the underlying reproduction debt. No
+  independent operator has executed the procedure here, no full-pool container
+  receipt exists, no hosted packet was dispatched, no external attestation was
+  received, and no artifact of this lane is tracked third-party evidence. The
+  worker branch named in the instructions is only a discovery ref for the
+  tooling checkout; an operator's attestation must bind the exact replication
+  target commit and tree, while the environment manifest records the capture
+  tool hash.
+
+Reversal clause: revert this entry, `scripts/thirdparty_capture.py`,
+`scripts/thirdparty_replication_readiness.py`,
+`tests/test_thirdparty_replication_readiness.py`,
+`results/repro/thirdparty_readiness/`, the third-party readiness additions to
+`scripts/repro_pool_container_readiness.py` and its regenerated artifact, and
+the corresponding paragraphs in `docs/REPRODUCTION.md` and
+`docs/REPRO_POOL_RUNBOOK.md`. Reversal removes the schema and capture readiness
+but does not create or destroy any execution evidence, close container
+reproduction debt, alter frozen files or scientific results, or perform an
+owner action.

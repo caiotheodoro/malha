@@ -113,7 +113,7 @@
   "results/provenance/prereg_v3_execution_pack.json": "3bed52eb4c8696e0f4eed451334dc3d5f4fed5b77e306169034d1a7822b2a38c",
   "results/provenance/prereg_v3_owner_execution_packet.json": "de7817a72745819821c51fbcf4739a28607eb0ceff51e53accd1c4ecb596e450",
   "results/revenue_field_cascade/cascade.json": "653e259227f6f86125fbd86728956706967092bc2fb29fc1e16513d4188c39ed",
-  "results/revenue_field_execution/execution.json": "68903549161b75e55333fb19bd7e9f3155647e0f6bde87245bd536db771544d5",
+  "results/revenue_field_execution/execution.json": "6d3189b769dd986cba28a422099ecf4e54a4723161665125af529783db2038fc",
   "results/v22/fp_audit/execution/OWNER_DECISION.template.json": "d155d18c649528d6b92f54f96e6acfdf8d4b040c7a70193ad7f7433832143012",
   "results/v22/h5_decomposition.json": "c650e75bbb0ee2c78c2d1e11efd9981dbfbe3c46c621b194b48d65c5a909c3c0",
   "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json": "5f2a2a970c9667f4b0b365cfdb1aae7d752ed4e54443921a4bdbd8f08e900aa9",
@@ -128,7 +128,7 @@
   "results/v3x_seed521/decision_consequence/REPORT.json": "3c03c4959f5e5953ad468afa1c511b736b87fdf3b381ed053975389a34c76007",
   "results/v3x_seed521/owner_readiness/REPORT.json": "b33ee33396a2b80b561150d2e4c4a1f8468a810d678a917e6e2fcdfdf004ec75",
   "scripts/fp_adjudication_guard.py": "37856bba00e856771629c83a83dc5de1d1fd41895c959b6f6c9aecc674da97bb",
-  "scripts/owner_decision_execution_dossier.py": "ee7199fc7ef4654b709cbeba40080c4477874305085ffbf61d9257332272f1e1"
+  "scripts/owner_decision_execution_dossier.py": "f6dcc82a9a962b5c41962ffd926c6780674a51750a84abc33d6ccbcd03d825bb"
  },
  "lane": "owner-decision-consolidated-execution-dossier",
  "owner_items": {
@@ -2535,22 +2535,22 @@
    ],
    "exact_artifacts": [
     {
-     "bytes": 36034,
+     "bytes": 36223,
      "exists": true,
      "expected": "present",
      "path": "results/revenue_field_execution/execution.json",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "execution consequences and transcripts of the revenue-field choice",
-     "sha256": "68903549161b75e55333fb19bd7e9f3155647e0f6bde87245bd536db771544d5"
+     "sha256": "6d3189b769dd986cba28a422099ecf4e54a4723161665125af529783db2038fc"
     },
     {
-     "bytes": 17783,
+     "bytes": 17957,
      "exists": true,
      "expected": "present",
      "path": "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "human rendering of execution consequences",
-     "sha256": "4660135399e9d89ce6e434749e6f1302aa59e558eb9f598492be912ca13ddf79"
+     "sha256": "bcd6d58281f47f5e429fe8dd19a24ddaa3e3908303715978c521b2c0cb92fb52"
     },
     {
      "bytes": 26625,
@@ -2604,7 +2604,7 @@
      "path": "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "decision deepening",
-     "sha256": "7097ed37be1d6381c366a03b455a198d6376991d601a03cdc1e1e079894b0874"
+     "sha256": "289f447bd59398c0a2594b80b671eb16ae109f11f05d9466baea6aee44233260"
     },
     {
      "bytes": 32034,

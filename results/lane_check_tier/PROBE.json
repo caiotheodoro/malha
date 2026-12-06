@@ -1,5 +1,5 @@
 {
-  "commit": "48561c3e15c4565e5ad677e82312dffcc34aa2f8",
+  "commit": "b52b59c4c25fdda5913725b3698c43e97d1109ce",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -7,26 +7,22 @@
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
   "paths_changed_outside_this_lane_s_files": [
-    "docs/HF_BUILDER_CASCADE.md",
-    "docs/HF_OFFLINE_PROOF.md",
-    "results/audit/w18_adversarial/AUDIT.json",
-    "results/audit/w18_adversarial/AUDIT.md",
-    "results/ci/closure_endgame/w18_repair/README.md",
-    "results/ci/closure_endgame/w18_repair/W18_REPAIR_ENDGAME.json",
-    "results/release/hf_builder_cascade.json",
-    "results/release/hf_offline_proof.json",
-    "results/repro/pool_env/execution_packet_w18/EXECUTION_PACKETS.json",
-    "results/repro/pool_env/execution_packet_w18/full/EXECUTION_PACKET.json",
-    "results/repro/pool_env/execution_packet_w18/sample/EXECUTION_PACKET.json",
-    "scripts/hf_builder_cascade.py",
-    "scripts/release_ordering.py",
-    "tests/test_hf_builder_cascade.py"
+    "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
+    "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
+    "paper/arxiv/MANIFEST.json",
+    "paper/malha.pdf",
+    "paper/malha_v22_draft.pdf",
+    "results/ci/SKIP_RECONCILIATION.json",
+    "results/ci/SKIP_RECONCILIATION.md",
+    "results/revenue_field_deepening/deepening.json",
+    "results/revenue_field_execution/execution.json",
+    "results/revenue_field_rehearsal/rehearsal.json"
   ],
   "rows_probed_at": {
     "closure-endgame-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "lane-closedwave-debt-check": "48561c3e15c4565e5ad677e82312dffcc34aa2f8",
     "lane-closedwave-readiness-check": "48561c3e15c4565e5ad677e82312dffcc34aa2f8",
-    "owner-decision-dossier-check": "48561c3e15c4565e5ad677e82312dffcc34aa2f8",
+    "owner-decision-dossier-check": "b52b59c4c25fdda5913725b3698c43e97d1109ce",
     "repro-pool-container-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "repro-pool-container-controls": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "repro-pool-container-readiness-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
@@ -1510,7 +1506,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/owner_decision_execution_dossier.py": "86039327720336ce715b239bab4de08e1430f4f3"
+        "scripts/owner_decision_execution_dossier.py": "6eac497319456bca9cc5e6f292efb099a8a092ab"
       },
       "target": "owner-decision-dossier-check"
     },

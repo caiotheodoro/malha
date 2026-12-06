@@ -16,6 +16,7 @@ A wave from wave 11 on must hold every column; earlier waves were archived befor
 | w13 | `d1f32ae39017` | `73c12312f688` | 5 | yes | yes | none | yes | yes |
 | w14 | `fb33f4917dca` | `ff1c093c3fa2` | 5 | yes | yes | none | yes | yes |
 | w15 | `00df87dc626c` | `ba0d20276a71` | 5 | yes | yes | none | yes | yes |
+| w16 | `b88177841097` | `48643d61c92d` | 5 | yes | yes | none | yes | yes |
 
 - recorded, not required: w4: W5_CLOSING.md existed when the archive was committed.
 

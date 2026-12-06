@@ -486,6 +486,55 @@
    "records_of_later_waves_in_the_tree_of_the_archive_commit": [],
    "holds": true,
    "what_does_not_hold": []
+  },
+  {
+   "wave": "w16",
+   "slot_commit": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+   "files": 5,
+   "commits_that_added_the_archive": [
+    "48643d61c92d23aa17832439d318b32eb18520fb"
+   ],
+   "required": true,
+   "archive_commit": "48643d61c92d23aa17832439d318b32eb18520fb",
+   "slot_commit_is_an_ancestor_of_it": true,
+   "rows": [
+    {
+     "file": "validation_receipt.json",
+     "blob_at_the_slot_commit": "971774f393a61f5b56f253f802af8cfbbdb8e140",
+     "archived_as_that_blob": true,
+     "slot_still_that_blob_in_the_parent": true
+    },
+    {
+     "file": "github_actions_receipt.json",
+     "blob_at_the_slot_commit": "ef8034a3ccbaefab4933cd2774bcd0db554b1d6e",
+     "archived_as_that_blob": true,
+     "slot_still_that_blob_in_the_parent": true
+    },
+    {
+     "file": "github_actions_full_receipt.json",
+     "blob_at_the_slot_commit": "261bed6dbb24bd8bb3ecea1db764c1e0838a374e",
+     "archived_as_that_blob": true,
+     "slot_still_that_blob_in_the_parent": true
+    },
+    {
+     "file": "github_observation.json",
+     "blob_at_the_slot_commit": "c40dcaf7ba9c717767ef0ea65b087297819ed292",
+     "archived_as_that_blob": true,
+     "slot_still_that_blob_in_the_parent": true
+    },
+    {
+     "file": "fresh_clone_run.json",
+     "blob_at_the_slot_commit": "131fcb957224e21b00d7a8a8293ba7c12cc0bb71",
+     "archived_as_that_blob": true,
+     "slot_still_that_blob_in_the_parent": true
+    }
+   ],
+   "every_file_is_the_blob_of_the_slot_commit": true,
+   "copied_in_place_from_an_unchanged_slot": true,
+   "own_record_in_the_tree_of_the_archive_commit": true,
+   "records_of_later_waves_in_the_tree_of_the_archive_commit": [],
+   "holds": true,
+   "what_does_not_hold": []
   }
  ],
  "closed_by_an_earlier_order": [

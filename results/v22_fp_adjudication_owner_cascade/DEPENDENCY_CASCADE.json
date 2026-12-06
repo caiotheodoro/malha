@@ -2,7 +2,7 @@
  "d228_artifacts_current": true,
  "d228_stale_until_refresh": false,
  "d228_verify_error_count": 0,
- "decision": "D233",
+ "decision": "D240",
  "evidential_status": "read-only dependency evidence; no verdict, code or item id",
  "generated_by": "scripts/fp_adjudication_owner_cascade.py",
  "holds_a_code_or_an_item": false,

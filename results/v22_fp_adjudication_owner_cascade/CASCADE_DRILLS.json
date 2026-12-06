@@ -1,5 +1,5 @@
 {
- "decision": "D233",
+ "decision": "D240",
  "evidential_status": "synthetic artifact-appearance and rollback drills; no human or model judgment",
  "generated_by": "scripts/fp_adjudication_owner_cascade.py",
  "holds_a_code_or_an_item": false,

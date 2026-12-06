@@ -32,7 +32,7 @@
   "waits_on": "owner",
   "what": "the owner has not decided"
  },
- "decision": "D233",
+ "decision": "D240",
  "evidential_status": "operator agenda; no verdict, code or item id",
  "exit_code": 2,
  "generated_by": "scripts/fp_adjudication_owner_cascade.py",

@@ -1111,22 +1111,22 @@ fp-adjudication-execution-validate-csv:  ## D228: SHEET=<issued csv> FILLED=<ret
 fp-adjudication-execution-drills:  ## D228: rerun the rollback drill matrix on temporary placeholder codes and print it; writes nothing in the repository
 	uv run python scripts/fp_adjudication_execution_automation.py drills
 
-fp-adjudication-owner-cascade:  ## D233: write the dependency cascade, cross-artifact controls, rollback drills and exact operator agenda
+fp-adjudication-owner-cascade:  ## D240: write the dependency cascade, cross-artifact controls, rollback drills and exact operator agenda
 	uv run python scripts/fp_adjudication_owner_cascade.py
 
-fp-adjudication-owner-cascade-check:  ## D233: the same run; fails unless the committed files are what it produces and every drill/control holds
+fp-adjudication-owner-cascade-check:  ## D240: the same run; fails unless the committed files are what it produces and every drill/control holds
 	uv run python scripts/fp_adjudication_owner_cascade.py --check
 
-fp-adjudication-owner-cascade-verify:  ## D233: read-only, seconds: committed cascade artifacts are current and coherent; no scratch walk
+fp-adjudication-owner-cascade-verify:  ## D240: read-only, seconds: committed cascade artifacts are current and coherent; no scratch walk
 	uv run python scripts/fp_adjudication_owner_cascade.py verify
 
-fp-adjudication-owner-cascade-refresh:  ## D233: regenerate only state-dependent readiness artifacts after owner/rater/adjudicator files appear; DRY=1 prints what would change
+fp-adjudication-owner-cascade-refresh:  ## D240: regenerate only state-dependent readiness artifacts after owner/rater/adjudicator files appear; DRY=1 prints what would change
 	uv run python scripts/fp_adjudication_owner_cascade.py refresh $(if $(DRY),--dry-run,)
 
-fp-adjudication-owner-cascade-agenda:  ## D233: print the exact operator agenda: exit 0 coordinator can act, 2 waits on a person, 1 a record is wrong; writes nothing
+fp-adjudication-owner-cascade-agenda:  ## D240: print the exact operator agenda: exit 0 coordinator can act, 2 waits on a person, 1 a record is wrong; writes nothing
 	uv run python scripts/fp_adjudication_owner_cascade.py agenda
 
-fp-adjudication-owner-cascade-drills:  ## D233: rerun the artifact-appearance and rollback cascade drills on temporary placeholder files; writes nothing in the repository
+fp-adjudication-owner-cascade-drills:  ## D240: rerun the artifact-appearance and rollback cascade drills on temporary placeholder files; writes nothing in the repository
 	uv run python scripts/fp_adjudication_owner_cascade.py drills
 
 fp-status:   ## D082: progress of the hand audit per filed sheet (counts only, no code)

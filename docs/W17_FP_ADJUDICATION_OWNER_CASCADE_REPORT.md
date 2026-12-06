@@ -1,6 +1,6 @@
 # Wave 17, lane `fp-adjudication-owner-cascade-deepening` — report
 
-Decision entry: D233 (the number is the integration's to settle). Branch:
+Decision entry: D240 (the number is the integration's to settle). Branch:
 `hillclimb/w17/malha-fp-adjudication-owner-cascade-deepening`, from
 `hillclimb/w16-integrated-malha`. No human verdict or model verdict was created, and none
 from a program is committed. Numbers are in `results/v22_fp_adjudication_owner_cascade/`.
@@ -18,8 +18,8 @@ artifact dependency cascade executable and observable.
 | `results/v22_fp_adjudication_owner_cascade/` | `DEPENDENCY_CASCADE`, `CASCADE_DRILLS`, `CROSS_ARTIFACT_CONTROLS`, `OPERATOR_AGENDA` and README, each as JSON and/or Markdown |
 | `tests/test_v22_fp_adjudication_owner_cascade.py` | new, offline apart from deterministic temporary scratch drills; no skip |
 | `Makefile` | new owner-cascade builder/check/verify/refresh/agenda/drills targets |
-| `scripts/lane_check_tier.py`, `docs/LANE_CHECK_TIER.md`, `results/lane_check_tier/` | D233 rows and regenerated probe/coverage renderings |
-| `docs/DECISIONS.md` | D233, appended |
+| `scripts/lane_check_tier.py`, `docs/LANE_CHECK_TIER.md`, `results/lane_check_tier/` | D240 rows and regenerated probe/coverage renderings |
+| `docs/DECISIONS.md` | D240, appended |
 
 Not changed: every issued file, every file of D116, D163, D172, D181, D196, D208, D219 or
 D228, anything under `results/v22/` apart from reading the committed estimate status,

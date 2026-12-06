@@ -102,7 +102,7 @@
   },
   "closure_evidence": false,
   "exact_head_bound": true,
-  "observed_at_utc": "2026-12-06T17:17:32Z",
+  "observed_at_utc": "2026-12-06T17:29:20Z",
   "path": "results/ci/ci_receipt_closure/W19_EXACT_FETCH_DRY_RUN.json",
   "receipt_bytes_written": false,
   "receipt_sha256_by_tier": {

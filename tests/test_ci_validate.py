@@ -161,7 +161,8 @@ def _hosted_zip(tier: str, head: str, **over):
 def _exact_obs(head: str, artifact_rows: list[dict], *, run_id=7, conclusion="success"):
     jobs = [{"name": name, "status": "completed", "conclusion": "success"}
             for name in ci.HOSTED_JOB_BY_TIER.values()]
-    run = {"id": run_id, "status": "completed", "conclusion": conclusion,
+    run = {"id": run_id, "name": "repro", "path": ci.WORKFLOW_FILE,
+           "status": "completed", "conclusion": conclusion,
            "jobs": jobs, "artifacts": artifact_rows}
     return {"branches": [{"branch": "b", "remote_head": head, "runs_at_remote_head": [run]}]}
 
@@ -197,6 +198,7 @@ def test_exact_closure_fetch_installs_both_real_artifact_bytes_transactionally(m
                                                   head_content="abc", write=True)
     assert result["problems"] == [], msg
     assert result["exact_head_bound"] is True and result["run_id"] == 7
+    assert result["workflow_path"] == ci.WORKFLOW_FILE
     for tier, rel in ci.ACTIONS_RECEIPTS.items():
         assert (tmp_path / rel).read_bytes() == data[tier]
     assert not (tmp_path / ci.RECEIPT).exists(), "a hosted artifact never fabricates the local receipt"
@@ -258,6 +260,18 @@ def test_exact_closure_fetch_requires_both_artifacts_in_one_successful_run(monke
                                                   head_content="abc", write=True)
     assert "no one completed successful run" in msg
     assert len(result["candidate_rejections"]) == 2
+
+
+def test_exact_closure_fetch_refuses_a_run_of_another_workflow(monkeypatch, tmp_path):
+    head = "a" * 40
+    obs, _data, *_ = _exact_fetch_obs(head)
+    obs["branches"][0]["runs_at_remote_head"][0]["path"] = ".github/workflows/repro-pool-container.yml"
+    monkeypatch.setattr(ci, "download_artifact",
+                        lambda *_: (_ for _ in ()).throw(AssertionError("downloaded")))
+    msg, result = ci.strict_fetch_actions_receipt(obs, "t", tmp_path, local_head=head,
+                                                  head_content="abc", write=True)
+    assert "no one completed successful run" in msg
+    assert any("run workflow path" in p for p in result["candidate_rejections"][0]["problems"])
 
 
 def test_exact_closure_fetch_checks_the_zip_digest_before_installing(monkeypatch, tmp_path):

@@ -193,6 +193,8 @@ def dry_run_record() -> tuple[dict | None, list[str]]:
         bad.append("the dry run was not of the wave-19 integrated branch")
     if result.get("run_id") != pin["hosted_run_id"]:
         bad.append("the dry run does not bind the typed wave-19 hosted run pin")
+    if result.get("workflow_path") != ci.WORKFLOW_FILE:
+        bad.append("the dry run does not bind the exact hosted workflow path")
     if result.get("local_head") != pin["head"] or result.get("remote_head") != pin["head"]:
         bad.append("the dry run is not bound to the exact wave-19 head on both sides")
     if result.get("exact_head_bound") is not True or result.get("problems") != []:
@@ -594,7 +596,7 @@ def render(rec: dict) -> str:
     lines += [
         "## Exact fetch contract now wired into `make ci-fetch`",
         "",
-        "- one completed successful hosted run at the exact local HEAD supplies both tiers;",
+        "- one completed successful run of `.github/workflows/repro.yml` at the exact local HEAD supplies both tiers;",
         "- `fresh-clone` is the extended tier and `fresh-clone-tex` is the full tier;",
         "- artifact names must be the workflow's exact commit-suffixed names;",
         "- each API artifact zip digest must equal the downloaded zip bytes;",

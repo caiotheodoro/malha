@@ -20069,9 +20069,10 @@ decision, status or scientific claim changes.
   been false evidence; none of those is done here.
 - **Exact fetch machinery.** `make ci-fetch` now uses the `--exact-closure` mode
   of `scripts/ci_validate.py`. Before any slot byte is written, the mode requires
-  one completed successful run at the exact local HEAD, both expected workflow
-  artifacts in that same run, the correct job/tier pairing (`fresh-clone` is the
-  extended tier and `fresh-clone-tex` is the full tier), exact commit-suffixed
+  one completed successful run of `.github/workflows/repro.yml` at the exact
+  local HEAD, both expected workflow artifacts in that same run, the correct
+  job/tier pairing (`fresh-clone` is the extended tier and `fresh-clone-tex` is
+  the full tier), exact commit-suffixed
   artifact names, API artifact zip digests equal to the downloaded zip bytes, and
   extracted receipts that are green, clean, for that commit and for the exact
   content hash. Installation is transactional. Only absent, stale or moved slot

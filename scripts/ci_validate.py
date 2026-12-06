@@ -792,7 +792,7 @@ def observe(token: str | None, branches: list[str], now: str) -> dict:
             at_head = [r for r in mine if r["head_sha"] == head]
             obs["branches"].append({
                 "branch": b, "remote_head": head, "runs_on_branch": len(mine),
-                "runs_at_remote_head": [{**{k: r[k] for k in ("id", "event", "status",
+                "runs_at_remote_head": [{**{k: r[k] for k in ("id", "name", "path", "event", "status",
                                                               "conclusion", "html_url")},
                                          **run_detail(r["id"], token)} for r in at_head],
                 "verdict": ("branch_absent_on_remote" if head is None
@@ -831,6 +831,8 @@ def one_uploaded_receipt(zip_bytes: bytes) -> bytes:
 def strict_run_candidate(run: dict, head: str) -> tuple[dict | None, list[str]]:
     """One run that may supply both hosted closure receipts, or why it may not."""
     problems = []
+    if run.get("path") != WORKFLOW_FILE:
+        problems.append(f"run workflow path is {run.get('path')!r}, not {WORKFLOW_FILE!r}")
     if run.get("status") != "completed":
         problems.append(f"run status is {run.get('status')}")
     if run.get("conclusion") != "success":
@@ -840,7 +842,7 @@ def strict_run_candidate(run: dict, head: str) -> tuple[dict | None, list[str]]:
     by_name: dict[str, list[dict]] = {}
     for art in artifacts:
         by_name.setdefault(art.get("name"), []).append(art)
-    chosen = {"run_id": run.get("id"), "tiers": {}}
+    chosen = {"run_id": run.get("id"), "workflow_path": run.get("path"), "tiers": {}}
     for tier, exp in expected_hosted_artifacts(head).items():
         job = jobs.get(exp["job"])
         if job is None:
@@ -977,6 +979,7 @@ def strict_fetch_actions_receipt(obs: dict, token: str, repo: Path = ROOT, *,
         return "; ".join(problems), result
     chosen = candidates[0]
     result["run_id"] = chosen["run_id"]
+    result["workflow_path"] = chosen["workflow_path"]
     result["candidate_runs"] = [c["run_id"] for c in candidates]
 
     downloads: dict[str, dict] = {}

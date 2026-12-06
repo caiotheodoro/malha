@@ -122,6 +122,7 @@ def test_the_committed_real_dry_run_is_validation_metadata_not_receipt_or_closur
     assert rec["closure_evidence"] is False and rec["receipt_bytes_committed_here"] is False
     result = rec["result"]
     assert result["run_id"] == crc.W19_BASE["hosted_run_id"]
+    assert result["workflow_path"] == crc.ci.WORKFLOW_FILE
     assert result["local_head"] == result["remote_head"] == crc.W19_BASE["head"]
     assert result["problems"] == [] and result["exact_head_bound"] is True
     assert sorted(result["tiers"]) == ["extended", "full"]

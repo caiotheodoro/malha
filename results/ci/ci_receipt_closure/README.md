@@ -18,7 +18,7 @@ The correct result at that base is refusal: all three files are green wave-16 re
 
 ## Real exact-fetch dry run (metadata, not a receipt)
 
-`results/ci/ci_receipt_closure/W19_EXACT_FETCH_DRY_RUN.json` records a live dry run at 2026-12-06T17:17:32Z: run `47668661655`, exact-head bound **True**, write **False**, receipt bytes written **False**, closure evidence **False**.
+`results/ci/ci_receipt_closure/W19_EXACT_FETCH_DRY_RUN.json` records a live dry run at 2026-12-06T17:29:20Z: run `47668661655`, exact-head bound **True**, write **False**, receipt bytes written **False**, closure evidence **False**.
 
 | tier | extracted receipt SHA-256 | artifact zip digest | disposition |
 |---|---|---|---|
@@ -29,7 +29,7 @@ The artifacts were downloaded and validated in memory only. This observation doe
 
 ## Exact fetch contract now wired into `make ci-fetch`
 
-- one completed successful hosted run at the exact local HEAD supplies both tiers;
+- one completed successful run of `.github/workflows/repro.yml` at the exact local HEAD supplies both tiers;
 - `fresh-clone` is the extended tier and `fresh-clone-tex` is the full tier;
 - artifact names must be the workflow's exact commit-suffixed names;
 - each API artifact zip digest must equal the downloaded zip bytes;

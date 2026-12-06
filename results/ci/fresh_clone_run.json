@@ -1,13 +1,13 @@
 {
  "what": "one invocation of scripts/fresh_clone_receipt.py: fresh clone, bootstrap, one run of scripts/ci_validate.py; the receipt is the file that run wrote",
- "commit": "57c2f6fb82a3c56dffca7fe673281702362a4f3f",
+ "commit": "0d78a2977afaf09c48485dce5662f7580710f746",
  "tier": "full",
  "frozen_base": {
-  "ref": "hillclimb/w14-integrated-malha",
-  "commit": "fb33f4917dcae57e57dde80903ae62dcb063365a",
+  "ref": "hillclimb/w15-integrated-malha",
+  "commit": "00df87dc626cf1664900e883d12614b96ff67a0e",
   "role": "previous_integrated_head",
   "source": "results/provenance/frozen_bases.json",
-  "source_sha256": "ad5dc68e0d09fe40a2ad639b199a5ec91ba9fa5bfc5afd2a8bbf21e456cf0272",
+  "source_sha256": "06646cc43bfd39c2041cc627ebac02c8f54507c21b669c32a6501336999c9741",
   "chain": [
    {
     "ref": "v22-exploratory-snapshot",
@@ -83,12 +83,17 @@
     "ref": "hillclimb/w14-integrated-malha",
     "wave": 14,
     "commit": "fb33f4917dcae57e57dde80903ae62dcb063365a"
+   },
+   {
+    "ref": "hillclimb/w15-integrated-malha",
+    "wave": 15,
+    "commit": "00df87dc626cf1664900e883d12614b96ff67a0e"
    }
   ]
  },
  "clone": {
   "method": "git init in an empty directory, then a fetch of the commit with its full history, of the frozen base and of the tags from the object store of the source repository; no working-tree file, .venv or .tools is inherited",
-  "tracked_files": 7493,
+  "tracked_files": 7549,
   "clean_after_checkout": true,
   "environment_variables_removed": [
    "VIRTUAL_ENV",
@@ -111,19 +116,19 @@
    "step": "ci_validate",
    "command": "uv run python scripts/ci_validate.py run --tier full --out results/generated/ci/validation_receipt.json --logdir results/generated/ci/logs --tmpdir <run>/tmp",
    "exit_code": 0,
-   "seconds": 3310
+   "seconds": 3721
   }
  ],
- "started_utc": "2026-12-05T14:51:46Z",
- "finished_utc": "2026-12-05T15:47:07Z",
+ "started_utc": "2026-12-05T23:14:18Z",
+ "finished_utc": "2026-12-06T00:16:29Z",
  "receipt_written": true,
- "receipt_sha256": "fbcc766043b0eb6a2a2625ea071be562b721a8e4dc29aaa738823ee81056a46b",
- "receipt_content_tree_sha256": "9453be1a5d81989e03c38bdc7414b9d2163b5a24d9113c2297ccd79c8008ad47",
+ "receipt_sha256": "b03ae6c3a5152861c0d8246cec56c03e2c51c2222715b424398ab608169eb404",
+ "receipt_content_tree_sha256": "c5f4bb236b8f26323ce8d7419e407d50761a3527367671113de53cb5bf15001d",
  "receipt_all_steps_passed": true,
  "receipt_steps_not_passed": [],
  "receipt_tests": {
-  "collected": 2625,
-  "passed": 2618,
+  "collected": 2691,
+  "passed": 2684,
   "failed": 0,
   "errors": 0,
   "skipped": 7

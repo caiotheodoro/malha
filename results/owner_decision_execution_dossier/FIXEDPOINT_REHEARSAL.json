@@ -1,14 +1,12 @@
 {
  "_schema": "malha-owner-decision-dossier-fixedpoint/1",
- "baseline_scratch_validation_errors": [
-  "prereg_v3_push: artifact results/provenance/tag_audit.json does not match its packet manifest pin"
- ],
+ "baseline_scratch_validation_errors": [],
  "decision": "D244",
  "digests": {
-  "after_semantic_mutation_sha256": "d56f21afd6c18b5277ef33b4a73f609bbb6d2595e94b286e4ea39e2e2c42a843",
-  "after_stable_control_sha256": "84a7a0c3e8fbb5248ae9ed6f3323d4ea35110af3b74716110f61ccd758512070",
-  "after_volatile_mutation_sha256": "9e7c9b03aa55001c1abe0c6fc5a2d80733042abe4620a39a552b19645fa608fa",
-  "before_volatile_mutation_sha256": "9e7c9b03aa55001c1abe0c6fc5a2d80733042abe4620a39a552b19645fa608fa"
+  "after_semantic_mutation_sha256": "526dfd88c1fd8ae17545efd88580da20494072db6899ecf9b06099801d020b29",
+  "after_stable_control_sha256": "b40a32383b974874d35f0a4a29cfdcfc64e2823b0a678b7e336c8e55033e0cc2",
+  "after_volatile_mutation_sha256": "10770a3d3253357b1d2b6b7ca5b2af8d11f8438ccc5201ea94a0fb56087fe87c",
+  "before_volatile_mutation_sha256": "10770a3d3253357b1d2b6b7ca5b2af8d11f8438ccc5201ea94a0fb56087fe87c"
  },
  "generated_by": "scripts/owner_decision_execution_dossier.py",
  "limits": [
@@ -105,17 +103,17 @@
  "scratch": {
   "committed_tree_mutated": false,
   "copied": {
-   "bytes": 13089501,
+   "bytes": 13089646,
    "files": 122
   },
   "kind": "temporary dependency-only copy",
   "path_in_report": null
  },
- "status": "fail",
+ "status": "pass",
  "verdict": {
   "future_follower_forged_pin_refused": true,
   "no_owner_decision_written": true,
-  "scratch_baseline_validates": false,
+  "scratch_baseline_validates": true,
   "semantic_state_mutation_moves_or_fails": true,
   "stable_input_negative_control_moves_dossier": true,
   "volatile_closure_regeneration_is_fixed_point": true,

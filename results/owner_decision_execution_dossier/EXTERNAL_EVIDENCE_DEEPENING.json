@@ -2135,7 +2135,6 @@
      ],
      "artifact_rebuild_order": [
       "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
-      "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
       "results/v22/posthoc_art12/art12_reading.json",
       "results/v22/posthoc_revenue_base/revenue_base.json",
       "results/v22/posthoc_tax_base/tax_base_sensitivity.json",
@@ -2148,7 +2147,8 @@
       "release/hf-v2.2/SHA256SUMS",
       "results/revenue_field_deepening/deepening.json",
       "results/owner_decision_execution_dossier/DOSSIER.json",
-      "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json"
+      "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+      "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json"
      ],
      "cascade_rebuild_order": [],
      "created_files": [
@@ -2333,6 +2333,7 @@
        "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
        "release/hf-v2.2/UPLOAD_PLAN.json",
        "release/hf-v2.2/UPLOAD_PLAN.md",
+       "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json",
        "results/release/publication_evidence_package.json",
        "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
        "results/v3x_seed521/OWNER_PACKAGE.json",
@@ -2688,7 +2689,6 @@
      ],
      "artifact_rebuild_order": [
       "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
-      "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
       "results/v22/posthoc_art12/art12_reading.json",
       "results/v22/posthoc_revenue_base/revenue_base.json",
       "results/v22/posthoc_tax_base/tax_base_sensitivity.json",
@@ -2701,7 +2701,8 @@
       "release/hf-v2.2/SHA256SUMS",
       "results/revenue_field_deepening/deepening.json",
       "results/owner_decision_execution_dossier/DOSSIER.json",
-      "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json"
+      "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+      "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json"
      ],
      "cascade_rebuild_order": [],
      "created_files": [
@@ -2886,6 +2887,7 @@
        "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
        "release/hf-v2.2/UPLOAD_PLAN.json",
        "release/hf-v2.2/UPLOAD_PLAN.md",
+       "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json",
        "results/release/publication_evidence_package.json",
        "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
        "results/v3x_seed521/OWNER_PACKAGE.json",
@@ -3248,7 +3250,6 @@
      ],
      "artifact_rebuild_order": [
       "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
-      "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
       "results/v22/posthoc_art12/art12_reading.json",
       "results/v22/posthoc_revenue_base/revenue_base.json",
       "results/v22/posthoc_tax_base/tax_base_sensitivity.json",
@@ -3261,7 +3262,8 @@
       "release/hf-v2.2/SHA256SUMS",
       "results/revenue_field_deepening/deepening.json",
       "results/owner_decision_execution_dossier/DOSSIER.json",
-      "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json"
+      "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+      "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json"
      ],
      "cascade_rebuild_order": [],
      "created_files": [
@@ -3446,6 +3448,7 @@
        "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
        "release/hf-v2.2/UPLOAD_PLAN.json",
        "release/hf-v2.2/UPLOAD_PLAN.md",
+       "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json",
        "results/release/publication_evidence_package.json",
        "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
        "results/v3x_seed521/OWNER_PACKAGE.json",
@@ -3805,7 +3808,6 @@
      ],
      "artifact_rebuild_order": [
       "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
-      "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
       "results/v22/posthoc_art12/art12_reading.json",
       "results/v22/posthoc_revenue_base/revenue_base.json",
       "results/v22/posthoc_tax_base/tax_base_sensitivity.json",
@@ -3818,7 +3820,8 @@
       "release/hf-v2.2/SHA256SUMS",
       "results/revenue_field_deepening/deepening.json",
       "results/owner_decision_execution_dossier/DOSSIER.json",
-      "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json"
+      "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+      "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json"
      ],
      "cascade_rebuild_order": [],
      "created_files": [
@@ -4003,6 +4006,7 @@
        "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
        "release/hf-v2.2/UPLOAD_PLAN.json",
        "release/hf-v2.2/UPLOAD_PLAN.md",
+       "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json",
        "results/release/publication_evidence_package.json",
        "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
        "results/v3x_seed521/OWNER_PACKAGE.json",
@@ -11983,7 +11987,7 @@
  ],
  "generated_by": "scripts/owner_external_evidence_deepening.py",
  "input_packet": {
-  "canonical_sha256": "e4956f81aeb45289d0a10f4938269cdc1fd911d16e0a521cd183e17fcfd339c2",
+  "canonical_sha256": "060dd1d550748ebc1800c1e13007de1c3364da2d991cc138d7856b3d096dae33",
   "currency_rule": "the committed operator packet must byte-equal the packet rebuilt from the current dossier before this deepening is accepted",
   "generated_by": "scripts/owner_operator_evidence_packet.py",
   "path": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",

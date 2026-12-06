@@ -1,17 +1,12 @@
 {
-  "commit": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+  "commit": "90d7f63be3363cc385d0f724cc105387860bc1f5",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
     "The exit code is recorded as it was on this machine; for a row outside a tier it is not this record's subject.",
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
-  "paths_changed_outside_this_lane_s_files": [
-    "docs/OWNER_DECISION_EXECUTION_DOSSIER.md",
-    "results/owner_decision_execution_dossier/DOSSIER.json",
-    "scripts/owner_decision_execution_dossier.py",
-    "tests/test_owner_decision_execution_dossier.py"
-  ],
+  "paths_changed_outside_this_lane_s_files": [],
   "rows_probed_at": {
     "final-head-transport-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
     "final-head-transport-observe": "e55a73fd6e3a1928bcec621730227a9edfe2a857",
@@ -28,7 +23,7 @@
     "fp-adjudication-execution-validate-csv": "e9f89400c63aa70b59a2c28458cf40d9bc7ad222",
     "fp-adjudication-guard-check": "dc30ea24245adbfed706515c726e99eccbc36a60",
     "fp-adjudication-human-package-check": "dc30ea24245adbfed706515c726e99eccbc36a60",
-    "owner-decision-dossier-check": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+    "owner-decision-dossier-check": "90d7f63be3363cc385d0f724cc105387860bc1f5",
     "revenue-field-cascade-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
     "seed521-decision-consequence-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
     "slot-handover-rehearsal-check": "e1db796ae304e8fdecaa0d38294f7631a00d4cbf",

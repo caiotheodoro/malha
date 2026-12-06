@@ -342,6 +342,12 @@ TABLE = [
         "committed record in the suite",
         wanted=CLOSED),
     row("w15-adversarial-audit", "D231", BUILDER, WORKER, "writes the audit record"),
+    # D233: the audit of the wave-16 head
+    row("w16-adversarial-audit-check", "D233", CHECK, RECEIPT,
+        "read-only, seconds: the historical wave-16 files it reads are git blobs of the audited head, not "
+        "the moving results/ci/ slot; its probe opens nothing under results/ci/, and the suite reads the "
+        "committed record too"),
+    row("w16-adversarial-audit", "D233", BUILDER, WORKER, "writes the audit record"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
                "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",
@@ -434,6 +440,7 @@ WORKER_JUSTIFICATIONS = {
     "seed521-decision-consequence": {"kind": BUILDER_WRITES},
     "w15-adversarial-audit-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "w15-adversarial-audit": {"kind": BUILDER_WRITES},
+    "w16-adversarial-audit": {"kind": BUILDER_WRITES},
 }
 
 

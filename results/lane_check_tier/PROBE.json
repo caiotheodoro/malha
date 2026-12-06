@@ -1,12 +1,19 @@
 {
-  "commit": "e1db796ae304e8fdecaa0d38294f7631a00d4cbf",
+  "commit": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
     "The exit code is recorded as it was on this machine; for a row outside a tier it is not this record's subject.",
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
-  "paths_changed_outside_this_lane_s_files": [],
+  "paths_changed_outside_this_lane_s_files": [
+    ".zenodo.json",
+    "CITATION.cff",
+    "paper/arxiv/ABSTRACT_FIELD.txt",
+    "results/audit/w16_adversarial/",
+    "scripts/w16_adversarial_audit.py",
+    "tests/test_w16_adversarial_audit.py"
+  ],
   "rows_probed_at": {
     "final-head-transport-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
     "final-head-transport-observe": "e55a73fd6e3a1928bcec621730227a9edfe2a857",
@@ -26,7 +33,8 @@
     "revenue-field-cascade-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
     "seed521-decision-consequence-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
     "slot-handover-rehearsal-check": "e1db796ae304e8fdecaa0d38294f7631a00d4cbf",
-    "w15-adversarial-audit-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe"
+    "w15-adversarial-audit-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
+    "w16-adversarial-audit-check": "b881778410975b6e172cf2c6d17b8ab668ac1cb4"
   },
   "schema": "malha-lane-check-tier-probe/1",
   "targets": [
@@ -1246,6 +1254,19 @@
         "scripts/w15_adversarial_audit.py": "02ee633f19f48c24fe4d6b8647d7bb11310b5a13"
       },
       "target": "w15-adversarial-audit-check"
+    },
+    {
+      "commands": [
+        "scripts/w16_adversarial_audit.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/w16_adversarial_audit.py": "67d45b0efb3a8ed7ab52d9b14da827bfb2a2e5bc"
+      },
+      "target": "w16-adversarial-audit-check"
     }
   ],
   "what": "each check target's recipe run as `python <program> <args>` under an audit hook that lists the files under results/ci/ opened by that process and by every Python process it started (the hook of D167, scripts/slot_guard.py); not a validation run"

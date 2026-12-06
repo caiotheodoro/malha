@@ -153,6 +153,12 @@ FINAL_HEADS = {
     "w15": {"branch": "hillclimb/w15-integrated-malha",
             "final_head": "00df87dc626cf1664900e883d12614b96ff67a0e",
             "run_id": 47538429336},
+    # wave 16: pinned before the archive hand-over so `check` reports the run as pending
+    # and this integration can fetch it once; the run id is the exact-final-head hosted
+    # run independently named by the wave-16 verifier and audit. Nothing is stored by typing the pin.
+    "w16": {"branch": "hillclimb/w16-integrated-malha",
+            "final_head": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+            "run_id": 47587083626},
 }
 # the first wave whose pushed head has a stored run (D145). An archived wave from this
 # one on must have a pin and a stored run; earlier waves keep what the index says of them

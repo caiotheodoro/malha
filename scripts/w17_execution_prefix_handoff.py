@@ -292,6 +292,20 @@ def collect() -> tuple[dict, list[str]]:
         problems.append("the fixed-point log does not end blocked at `pushed`")
     elif "slot" not in log.get("done_steps_in_final_state", []):
         problems.append("the fixed-point log does not show the pre-push slot step done")
+    else:
+        states = log.get("states") or []
+        if len(states) != 2:
+            problems.append("the fixed-point log does not carry exactly the before/after states")
+        else:
+            first, second = states
+            if first.get("head_prefix") != BASE[:12] or first.get("ledger_rows") != len(base_rows):
+                problems.append("the fixed-point log's first state is not the repaired base and ledger")
+            if second.get("head_prefix") != CANDIDATE[:12] or second.get("ledger_rows") != len(candidate_rows):
+                problems.append("the fixed-point log's final state is not the candidate and ledger")
+            if second.get("walk") != last.get("walk"):
+                problems.append("the fixed-point log's final walk is not the appended ledger walk")
+        if "--push" in log.get("apply_command_line", ""):
+            problems.append("the fixed-point apply command carried --push")
     return data, problems
 
 

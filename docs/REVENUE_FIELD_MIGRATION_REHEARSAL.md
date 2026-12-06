@@ -111,18 +111,18 @@ Searched: every tracked file outside results/ci/, and every tracked Python progr
 
 | identifier of | kind | holders | holders D136 does not list |
 |---|---|---|---|
-| `src/malha/cli.py` | sha256 | 8 | `docs/REVENUE_FIELD_DECISION_DEEPENING.md`, `docs/REVENUE_FIELD_EXECUTION_DEEPENING.md`, `results/revenue_field_execution/execution.json` |
+| `src/malha/cli.py` | sha256 | 9 | `docs/REVENUE_FIELD_DECISION_DEEPENING.md`, `docs/REVENUE_FIELD_EXECUTION_DEEPENING.md`, `results/owner_decision_execution_dossier/DOSSIER.json`, `results/revenue_field_execution/execution.json` |
 | `src/malha/cli.py` | git blob | 3 | `results/provenance/prereg_v3_closure.json`, `results/revenue_field_decision/decision_analysis.json`, `results/revenue_field_lineage/lineage.json` |
-| `scripts/run_v2_ablation.py` | sha256 | 9 | `docs/REVENUE_FIELD_DECISION_DEEPENING.md`, `docs/REVENUE_FIELD_EXECUTION_DEEPENING.md`, `results/revenue_field_execution/execution.json` |
+| `scripts/run_v2_ablation.py` | sha256 | 10 | `docs/REVENUE_FIELD_DECISION_DEEPENING.md`, `docs/REVENUE_FIELD_EXECUTION_DEEPENING.md`, `results/owner_decision_execution_dossier/DOSSIER.json`, `results/revenue_field_execution/execution.json` |
 | `scripts/run_v2_ablation.py` | git blob | 3 | `results/provenance/prereg_v3_closure.json`, `results/revenue_field_decision/decision_analysis.json`, `results/revenue_field_lineage/lineage.json` |
-| `CONTRACTS.md` | sha256 | 11 | `docs/REVENUE_FIELD_DECISION_DEEPENING.md`, `docs/REVENUE_FIELD_EXECUTION_DEEPENING.md`, `results/revenue_field_execution/execution.json` |
+| `CONTRACTS.md` | sha256 | 12 | `docs/REVENUE_FIELD_DECISION_DEEPENING.md`, `docs/REVENUE_FIELD_EXECUTION_DEEPENING.md`, `results/owner_decision_execution_dossier/DOSSIER.json`, `results/revenue_field_execution/execution.json` |
 | `CONTRACTS.md` | git blob | 4 | `release/hf-v2.2/MANIFEST.json`, `results/provenance/prereg_v3_closure.json`, `results/revenue_field_decision/decision_analysis.json`, `results/revenue_field_lineage/lineage.json` |
 | `src` | git tree | 1 | `results/provenance/prereg_v3_closure.json` |
 | `src/malha` | git tree | 1 | `results/provenance/prereg_v3_closure.json` |
 | `src/malha/eval` | git tree | 1 | `results/provenance/prereg_v3_closure.json` |
 | `scripts` | git tree | 0 | none |
 
-All holders (16): `docs/REVENUE_FIELD_DECISION_DEEPENING.md`, `docs/REVENUE_FIELD_EXECUTION_DEEPENING.md`, `migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json`, `release/hf-v2.2/MANIFEST.json`, `release/hf-v2.2/SHA256SUMS`, `results/provenance/prereg_v3_closure.json`, `results/revenue_field_decision/decision_analysis.json`, `results/revenue_field_deepening/deepening.json`, `results/revenue_field_execution/execution.json`, `results/revenue_field_lineage/lineage.json`, `results/v22/posthoc_art12/art12_reading.json`, `results/v22/posthoc_revenue_base/revenue_base.json`, `results/v22/posthoc_tax_base/tax_base_sensitivity.json`, `results/v22_revenue_field/revenue_field.json`, `results/v3x_seed521/ADOPTION_LINEAGE.json`, `results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json`.
+All holders (17): `docs/REVENUE_FIELD_DECISION_DEEPENING.md`, `docs/REVENUE_FIELD_EXECUTION_DEEPENING.md`, `migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json`, `release/hf-v2.2/MANIFEST.json`, `release/hf-v2.2/SHA256SUMS`, `results/owner_decision_execution_dossier/DOSSIER.json`, `results/provenance/prereg_v3_closure.json`, `results/revenue_field_decision/decision_analysis.json`, `results/revenue_field_deepening/deepening.json`, `results/revenue_field_execution/execution.json`, `results/revenue_field_lineage/lineage.json`, `results/v22/posthoc_art12/art12_reading.json`, `results/v22/posthoc_revenue_base/revenue_base.json`, `results/v22/posthoc_tax_base/tax_base_sensitivity.json`, `results/v22_revenue_field/revenue_field.json`, `results/v3x_seed521/ADOPTION_LINEAGE.json`, `results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json`.
 
 Closing-slot evidence: records under results/ci/ that are not Python programs are evidence of past trees, are never rebuilt by an adoption, and are not holders.
 

@@ -242,14 +242,15 @@
    "results/v3x_seed521/ADOPTION_LINEAGE.json",
    "migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json",
    "release/hf-v2.2/SHA256SUMS",
-   "results/revenue_field_deepening/deepening.json"
+   "results/revenue_field_deepening/deepening.json",
+   "results/owner_decision_execution_dossier/DOSSIER.json"
   ],
   "note": "K has no transcript: it is the state of the tree and nothing is applied or rebuilt",
   "per_option": {
    "B": {
     "name": "both fields, named; every default as it is",
     "option": "B",
-    "rebuild_count": 12,
+    "rebuild_count": 13,
     "steps": [
      {
       "kind": "owner_decision_entry",
@@ -325,6 +326,7 @@
        "seed521-anchor-cause",
        "seed521-blast-radius",
        "seed521-decision-consequence",
+       "seed521-execution-readiness",
        "seed521-lineage",
        "seed521-migration",
        "seed521-overlay",
@@ -335,7 +337,7 @@
        "seed521-remediation"
       ],
       "step": 11,
-      "what": "rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-decision-consequence or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)"
+      "what": "rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-decision-consequence or make seed521-execution-readiness or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)"
      },
      {
       "artifact": "migration/revenue_field_draft/DECISION_PACKAGE.json",
@@ -388,8 +390,15 @@
       "what": "rebuild results/revenue_field_deepening/deepening.json (make revenue-field-deepening)"
      },
      {
-      "kind": "replace_no_adoption_package",
+      "artifact": "results/owner_decision_execution_dossier/DOSSIER.json",
+      "kind": "rebuild_artifact",
+      "make_targets": [],
       "step": 18,
+      "what": "rebuild results/owner_decision_execution_dossier/DOSSIER.json (no make target names it: rebuilt by the script that writes it)"
+     },
+     {
+      "kind": "replace_no_adoption_package",
+      "step": 19,
       "what": "the D197 package refuses every tree on which a draft file is applied: it is replaced by a new package in the same entry, not edited"
      }
     ]
@@ -397,7 +406,7 @@
    "C": {
     "name": "the post-injection field prices everywhere",
     "option": "C",
-    "rebuild_count": 12,
+    "rebuild_count": 13,
     "steps": [
      {
       "kind": "owner_decision_entry",
@@ -478,6 +487,7 @@
        "seed521-anchor-cause",
        "seed521-blast-radius",
        "seed521-decision-consequence",
+       "seed521-execution-readiness",
        "seed521-lineage",
        "seed521-migration",
        "seed521-overlay",
@@ -488,7 +498,7 @@
        "seed521-remediation"
       ],
       "step": 12,
-      "what": "rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-decision-consequence or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)"
+      "what": "rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-decision-consequence or make seed521-execution-readiness or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)"
      },
      {
       "artifact": "migration/revenue_field_draft/DECISION_PACKAGE.json",
@@ -541,8 +551,15 @@
       "what": "rebuild results/revenue_field_deepening/deepening.json (make revenue-field-deepening)"
      },
      {
-      "kind": "replace_no_adoption_package",
+      "artifact": "results/owner_decision_execution_dossier/DOSSIER.json",
+      "kind": "rebuild_artifact",
+      "make_targets": [],
       "step": 19,
+      "what": "rebuild results/owner_decision_execution_dossier/DOSSIER.json (no make target names it: rebuilt by the script that writes it)"
+     },
+     {
+      "kind": "replace_no_adoption_package",
+      "step": 20,
       "what": "the D197 package refuses every tree on which a draft file is applied: it is replaced by a new package in the same entry, not edited"
      }
     ]
@@ -550,7 +567,7 @@
    "W": {
     "name": "the pre-injection field prices everywhere",
     "option": "W",
-    "rebuild_count": 12,
+    "rebuild_count": 13,
     "steps": [
      {
       "kind": "owner_decision_entry",
@@ -631,6 +648,7 @@
        "seed521-anchor-cause",
        "seed521-blast-radius",
        "seed521-decision-consequence",
+       "seed521-execution-readiness",
        "seed521-lineage",
        "seed521-migration",
        "seed521-overlay",
@@ -641,7 +659,7 @@
        "seed521-remediation"
       ],
       "step": 12,
-      "what": "rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-decision-consequence or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)"
+      "what": "rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-decision-consequence or make seed521-execution-readiness or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)"
      },
      {
       "artifact": "migration/revenue_field_draft/DECISION_PACKAGE.json",
@@ -694,8 +712,15 @@
       "what": "rebuild results/revenue_field_deepening/deepening.json (make revenue-field-deepening)"
      },
      {
-      "kind": "replace_no_adoption_package",
+      "artifact": "results/owner_decision_execution_dossier/DOSSIER.json",
+      "kind": "rebuild_artifact",
+      "make_targets": [],
       "step": 19,
+      "what": "rebuild results/owner_decision_execution_dossier/DOSSIER.json (no make target names it: rebuilt by the script that writes it)"
+     },
+     {
+      "kind": "replace_no_adoption_package",
+      "step": 20,
       "what": "the D197 package refuses every tree on which a draft file is applied: it is replaced by a new package in the same entry, not edited"
      }
     ]
@@ -729,6 +754,10 @@
     {
      "file": "release/hf-v2.2/SHA256SUMS",
      "hash_kind": "full"
+    },
+    {
+     "file": "results/owner_decision_execution_dossier/DOSSIER.json",
+     "hash_kind": "short12"
     },
     {
      "file": "results/revenue_field_deepening/deepening.json",
@@ -765,6 +794,10 @@
      "hash_kind": "full"
     },
     {
+     "file": "results/owner_decision_execution_dossier/DOSSIER.json",
+     "hash_kind": "short12"
+    },
+    {
      "file": "results/revenue_field_deepening/deepening.json",
      "hash_kind": "full"
     },
@@ -799,6 +832,10 @@
      "hash_kind": "full"
     },
     {
+     "file": "results/owner_decision_execution_dossier/DOSSIER.json",
+     "hash_kind": "short12"
+    },
+    {
      "file": "results/revenue_field_deepening/deepening.json",
      "hash_kind": "full"
     },
@@ -822,6 +859,7 @@
    "migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json",
    "release/hf-v2.2/MANIFEST.json",
    "release/hf-v2.2/SHA256SUMS",
+   "results/owner_decision_execution_dossier/DOSSIER.json",
    "results/revenue_field_deepening/deepening.json",
    "results/v22/posthoc_art12/art12_reading.json",
    "results/v22/posthoc_revenue_base/revenue_base.json",
@@ -925,8 +963,8 @@
  "inputs_sha256": {
   "migration/revenue_field_draft/DECISION_PACKAGE.json": "81563497cc51702be1b577f242f3467f4892d3a48725df25860cae81189bf35a",
   "migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json": "9b5e64196bac61d60d7952821d19bda746311a2c55dc84f48fd3e095f10bf37c",
-  "results/audit/h5_first_read_wording/wording.json": "40899bda59219d8ccc041a0b70abf9d137d15eeff94a7364633f205ed1459ddb",
-  "results/revenue_field_deepening/deepening.json": "05f6e700e2b062d8e4a4d5158d6747bdc9d89616e9a0452a8428fcac9b6736f0",
+  "results/audit/h5_first_read_wording/wording.json": "49af78df9b6387d345104760fdfb1c1646d834e51516e7c2c12b7af000ad64c2",
+  "results/revenue_field_deepening/deepening.json": "0e7830899de951bf2f8d0a1baf1d5c9db905b02946e8a20498f8af70d62ab6f9",
   "results/v22/h5_decomposition.json": "c650e75bbb0ee2c78c2d1e11efd9981dbfbe3c46c621b194b48d65c5a909c3c0",
   "results/v22_revenue_field/revenue_field.json": "9d2c08f7e6e3ffa1b0e1925b142211257c74bfaff456b50bc1df6cbc3cba8480"
  },
@@ -940,9 +978,11 @@
    "scripts/hf_readiness.py",
    "scripts/hf_remote_compare.py",
    "scripts/hf_viewer_loadability.py",
+   "scripts/owner_decision_execution_dossier.py",
    "scripts/paper_preflight.py",
    "scripts/prereg_v3_proof.py",
-   "scripts/release_ordering.py"
+   "scripts/release_ordering.py",
+   "scripts/w16_adversarial_audit.py"
   ],
   "release/hf-v2.2/SHA256SUMS": [
    "scripts/build_hf_artifacts.py",
@@ -951,7 +991,12 @@
    "scripts/hf_readiness.py",
    "scripts/hf_remote_compare.py",
    "scripts/hf_viewer_loadability.py",
-   "scripts/prereg_v3_proof.py"
+   "scripts/owner_decision_execution_dossier.py",
+   "scripts/prereg_v3_proof.py",
+   "scripts/w16_adversarial_audit.py"
+  ],
+  "results/owner_decision_execution_dossier/DOSSIER.json": [
+   "scripts/owner_decision_execution_dossier.py"
   ],
   "results/v22/posthoc_art12/art12_reading.json": [
    "scripts/posthoc_art12_reading.py",
@@ -973,6 +1018,7 @@
   ],
   "release/hf-v2.2/MANIFEST.json": [],
   "release/hf-v2.2/SHA256SUMS": [],
+  "results/owner_decision_execution_dossier/DOSSIER.json": [],
   "results/revenue_field_deepening/deepening.json": [
    "revenue-field-deepening"
   ],
@@ -992,6 +1038,7 @@
    "seed521-anchor-cause",
    "seed521-blast-radius",
    "seed521-decision-consequence",
+   "seed521-execution-readiness",
    "seed521-lineage",
    "seed521-migration",
    "seed521-overlay",

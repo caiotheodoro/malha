@@ -122,7 +122,8 @@
      "results/v3x_seed521/ADOPTION_LINEAGE.json",
      "migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json",
      "release/hf-v2.2/SHA256SUMS",
-     "results/revenue_field_deepening/deepening.json"
+     "results/revenue_field_deepening/deepening.json",
+     "results/owner_decision_execution_dossier/DOSSIER.json"
     ],
     "forward_patch_application_in_scratch": {
      "every_forward_applied": true,
@@ -207,7 +208,8 @@
      "results/v3x_seed521/ADOPTION_LINEAGE.json",
      "migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json",
      "release/hf-v2.2/SHA256SUMS",
-     "results/revenue_field_deepening/deepening.json"
+     "results/revenue_field_deepening/deepening.json",
+     "results/owner_decision_execution_dossier/DOSSIER.json"
     ],
     "forward_patch_application_in_scratch": {
      "every_forward_applied": true,
@@ -336,7 +338,8 @@
      "results/v3x_seed521/ADOPTION_LINEAGE.json",
      "migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json",
      "release/hf-v2.2/SHA256SUMS",
-     "results/revenue_field_deepening/deepening.json"
+     "results/revenue_field_deepening/deepening.json",
+     "results/owner_decision_execution_dossier/DOSSIER.json"
     ],
     "forward_patch_application_in_scratch": {
      "every_forward_applied": true,

@@ -17697,3 +17697,142 @@ the archive commit makes wave 15 the open wave again (D190's clause).
 Reverting the renumbering repair does not change any lane's content but
 restores the collision it repaired. Any reversal changes files outside
 `results/ci/` and so restarts the D107 order.
+
+
+## D233 (wave-17 lane `h5-semantic-statistical-deepening-retry`) — POST HOC: the H5 decomposition is read under interval-method, interval-level, bootstrap-seed and leave-one-world-out sensitivity; the semantic and format components are compared directly in money; the false-positive cost is given an accounting break-even frame; the post hoc comparisons are put in one named multiplicity family; and every wording control is generated from the artifact and put under mutation (2026-12-06)
+
+Post-freeze entry, exploratory, continuing D058, D065, D086, D126, D150,
+D159 and the interaction build. No frozen file is edited: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. Nothing under `results/v22/` is
+written. The committed episode rows, the D065 rows and the committed H5
+artifacts are read and hashed, not changed. No episode was run, rerun,
+dropped or rescored, no world was read, and no agent, model, provider or API
+was called. The registered H5 contrast, its interval, its decision, its
+significance frame and every earlier post hoc artifact are unchanged. Every
+reading below is a field of `results/v22_h5_statistical/h5_statistical.json`,
+rendered in `results/v22_h5_statistical/SUMMARY.md` by
+`scripts/posthoc_h5_statistical.py`; this entry cites the artifact and types
+no result figure. If integration renumbers the entry, the lane name in the
+heading identifies it.
+
+- **Why.** The wave-16 lane `h5-semantic-statistical-deepening` produced no
+  branch or checkpoint evidence and nothing of it is merged (D232). The
+  question is retried here from committed artifacts only. The decomposition
+  already had a parser term, a semantic reference level and a defect ledger;
+  what was not in one machine-checked account was whether the readings depend
+  on the interval recipe or one world, what the money decomposition means
+  beside false-positive rework, how raw post hoc p-values read inside a named
+  family, and which sentences a reader may write without turning arithmetic
+  into a measurement.
+- **What was added.** `scripts/posthoc_h5_statistical.py` rebuilds the H5
+  cell from the committed rows and asserts the ledger and the relevant D150
+  and interaction terms before reading anything else. It writes
+  `results/v22_h5_statistical/h5_statistical.json` and its generated summary.
+  `tests/test_posthoc_h5_statistical.py` reads the committed artifact,
+  recomputes the wording controls, guards and mutations, and holds this entry
+  to the build. Makefile targets: `h5-statistical` and
+  `h5-statistical-check`. `docs/HANDOFF.md` points the reader at the summary.
+- **Semantic versus format, in money.** The exact world-level accounting is
+  registered margin equals gross exposure-weighted recall plus the
+  false-positive term. The measured date-format component and the assumed
+  semantic reference-level component both have positive percentile intervals.
+  Their direct world-by-world difference is not resolved, so the artifact
+  does not license a sentence that either component is the larger one. The
+  semantic reference level remains arithmetic under an assumption: it is not an arm.
+  The agent-minus-floor semantic exposure recovery is positive in money,
+  not only in defect counts, while the classes not reworded contribute a
+  negative exposure term.
+- **Cost-weighted false-positive interpretation.** The agent has more false
+  positives than the floor, so the false-positive term is negative. It does
+  not erase the mean margin at the primary rework price in this accounting
+  identity. The artifact reports a break-even ratio in money per excess false
+  positive on the same bootstrap worlds; the interval of that ratio is above
+  the primary price. This is explicitly an accounting sensitivity holding
+  recall recovery fixed, not a causal price of a false positive and not a
+  statutory quantity.
+- **Interval and world sensitivity.** Percentile, BCa and stratified
+  intervals agree on the readings the entry uses. Auxiliary shorter streams
+  vary the bootstrap seed and delete one world at a time. No single-world
+  deletion changes the zero reading of the registered margin, the parser
+  term, the semantic reference-level component, the direct component
+  difference or the semantic net-recall term. The negative term for classes
+  not reworded does move for some deletions and is therefore not written as a
+  stable standalone finding. The auxiliary streams are sensitivity
+  measurements, not replacement intervals.
+- **Intervals, permutation tests and sign tests are not interchangeable.**
+  The artifact puts the interval zero reading, the sign-flip permutation
+  p-value and the sign-test p-value beside one another. For the registered
+  margin the mean interval and permutation reading are positive while the
+  sign test is not below alpha; for the classes not reworded the percentile
+  interval is below zero while neither the permutation nor the sign test is
+  below alpha. These statistics answer different questions. The registered
+  decision rule is not rechosen, and no result figure is repeated here.
+- **Multiple-comparison framing.** One post hoc family is named in the
+  artifact. The registered margin is excluded because it is the registered
+  endpoint, not a post hoc comparison. The family contains overlapping
+  arithmetic decomposition terms of the same worlds, so the adjustment is a
+  frame rather than independence evidence. Holm is reported because it needs
+  no independence assumption, with Benjamini-Hochberg beside it as a second
+  frame. The semantic net-recall term and the negative false-positive term
+  remain below alpha after Holm control; the direct component difference does
+  not. Nothing in the family is confirmatory.
+- **Generated wording controls.** Each claim has a computed status and a
+  generated safe wording in `generated_wording_controls`:
+  `both_parser_and_semantic_components_are_positive` is licensed only as post
+  hoc wording; `the_larger_component_is_resolved` is not resolved;
+  `semantic_gain_survives_cost_weighting` is licensed only as post hoc
+  wording; `false_positive_cost_erases_the_margin`,
+  `the_margin_is_format_rather_than_semantic`,
+  `the_margin_is_semantic_rather_than_format`,
+  `interval_choice_moves_the_semantic_reading`,
+  `one_world_moves_the_registered_reading`,
+  `multiple_comparison_control_removes_the_semantic_reading` and
+  `interval_permutation_and_sign_tests_are_interchangeable` are contradicted
+  by the fields named there; `break_even_false_positive_price_is_causal` and
+  `agent_beats_a_semantically_repaired_floor` are not measured; and
+  `posthoc_comparisons_are_confirmatory` is forbidden. A licensed sentence is
+  not confirmation and carries the artifact's limits.
+- **Guards and mutation controls.** The build refuses to write when a guard
+  fails: `accounting_identity_exact`, `parser_component_positive`,
+  `semantic_component_positive`, `larger_component_not_resolved`,
+  `semantic_net_recall_survives_holm`,
+  `false_positive_term_negative_after_holm`,
+  `break_even_fp_price_interval_above_primary`,
+  `registered_margin_not_in_posthoc_family`,
+  `interval_methods_agree_for_semantic_net_recall`,
+  `loo_registered_margin_reading_stable`,
+  `mean_permutation_and_sign_test_discrepancy_visible` and
+  `framing_statuses_as_declared`. One-field mutations of an in-memory copy
+  stop every guard at least once; a mutation that changes a reading requires rewording,
+  tolerated mutations do not, and a missing cost section is a
+  guard failure rather than a traceback. A guard that fails is a new dated
+  entry, not an edit of prose alone. The mutation expectations were typed
+  after the first build was seen and predict nothing.
+- **Commands.** `make h5-statistical` writes the artifact and summary in
+  under a minute on one core; `make h5-statistical-check` rebuilds both in
+  memory and compares bytes. The focused test file is
+  `tests/test_posthoc_h5_statistical.py`.
+- **Not done here.** No registered reading moves. No floor repaired for the
+  reworded semantics is written or run, so superiority over such a floor is
+  not measured. The paper, README, blog, release metadata and frozen prose
+  are not edited; carrying any wording into them is a separate cascade. The
+  script is not a step of `scripts/rebuild_v22.sh` and the outputs are outside
+  `results/v22/`, so the writers report and the D131 chain are unchanged.
+  Lane-tier placement is wiring only and no scientific evidence.
+- **Limits.** Those of the artifact: post hoc slices chosen after earlier
+  results; one cell, one agent arm and one episode per world; the semantic
+  level is arithmetic under an assumption; the original and reworded pools
+  are different worlds and unpaired; auxiliary resampling streams carry Monte
+  Carlo width; multiplicity adjustment does not make dependent decomposition
+  terms independent; the false-positive break-even ratio is not causal; false
+  positives were not audited by hand (D064, D116).
+
+Reversal clause: delete `scripts/posthoc_h5_statistical.py`,
+`results/v22_h5_statistical/`, `tests/test_posthoc_h5_statistical.py`, the two
+Makefile targets, the lane-tier rows and generated lane-tier rendering if the
+integration adds them, the pointer in `docs/HANDOFF.md` and this entry. No
+registered artifact, frozen file or earlier post hoc artifact depends on the
+new files. If a floor repaired for the reworded semantics is registered and
+run on a new slice, the reference-level arithmetic here is replaced by that
+measurement, not silently strengthened.

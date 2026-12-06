@@ -1,5 +1,5 @@
 {
-  "commit": "e1db796ae304e8fdecaa0d38294f7631a00d4cbf",
+  "commit": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -23,6 +23,7 @@
     "fp-adjudication-execution-validate-csv": "e9f89400c63aa70b59a2c28458cf40d9bc7ad222",
     "fp-adjudication-guard-check": "dc30ea24245adbfed706515c726e99eccbc36a60",
     "fp-adjudication-human-package-check": "dc30ea24245adbfed706515c726e99eccbc36a60",
+    "h5-statistical-check": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
     "revenue-field-cascade-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
     "seed521-decision-consequence-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
     "slot-handover-rehearsal-check": "e1db796ae304e8fdecaa0d38294f7631a00d4cbf",
@@ -1246,6 +1247,19 @@
         "scripts/w15_adversarial_audit.py": "02ee633f19f48c24fe4d6b8647d7bb11310b5a13"
       },
       "target": "w15-adversarial-audit-check"
+    },
+    {
+      "commands": [
+        "scripts/posthoc_h5_statistical.py --check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/posthoc_h5_statistical.py": "bd1e6b8aa7b0e84a6272fa9df3b4e906ccc13e24"
+      },
+      "target": "h5-statistical-check"
     }
   ],
   "what": "each check target's recipe run as `python <program> <args>` under an audit hook that lists the files under results/ci/ opened by that process and by every Python process it started (the hook of D167, scripts/slot_guard.py); not a validation run"

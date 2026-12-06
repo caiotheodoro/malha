@@ -829,10 +829,10 @@ final-head-export-rehearsal:  ## D192: read every stored bundle in a scratch clo
 final-head-export-rehearsal-check:  ## D192: the same rehearsal, writing nothing in the tree; fails unless the committed record is what it gives
 	@uv run python results/ci/final_head_export.py rehearse --check
 
-final-head-export-tracking:  ## D233: write the exact-final-head local-row export/transport tracking record from the append-only bundle store and pinned transport observations; no network, no row, no ref
+final-head-export-tracking:  ## D238: write the exact-final-head local-row export/transport tracking record from the append-only bundle store and pinned transport observations; no network, no row, no ref
 	@uv run python results/ci/final_head_export_tracking.py write
 
-final-head-export-tracking-check:  ## D233: the committed tracking record is current and its open local-row state is shown, not hidden (REQUIRE_LOCAL=1 also refuses while no tracked local row exists); no network
+final-head-export-tracking-check:  ## D238: the committed tracking record is current and its open local-row state is shown, not hidden (REQUIRE_LOCAL=1 also refuses while no tracked local row exists); no network
 	@uv run python results/ci/final_head_export_tracking.py check $(if $(REQUIRE_LOCAL),--require-local,)
 
 .PHONY: slot-handover-plan slot-handover-rehearsal slot-handover-rehearsal-check final-head-carry-out final-head-carry-in final-head-transport-observe final-head-transport-pin final-head-transport-check final-head-transport-scope final-head-transport-scope-check

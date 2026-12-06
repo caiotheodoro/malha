@@ -181,8 +181,8 @@ TABLE = [
         "prints the full-pool container command as a dry-run; judges nothing, writes nothing"),
     row("repro-pool-container-full-receipt", "D216", TOOL, WORKER,
         "regenerates every selected pool world in the container; needs the exact image and minutes"),
-    # D233: the machine-readable evidence matrix of the container route
-    row("repro-pool-evidence-check", "D233", CHECK, RECEIPT,
+    # D237: the machine-readable evidence matrix of the container route
+    row("repro-pool-evidence-check", "D237", CHECK, RECEIPT,
         "recomputes the committed matrix from tracked receipts and git objects; runs no docker, "
         "no Tesseract and no world regeneration; seconds"),
     # D203: the hand-over of the slot

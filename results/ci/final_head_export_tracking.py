@@ -1,4 +1,4 @@
-"""Tracking of exact-final-head local-row exports and their transport evidence (D233).
+"""Tracking of exact-final-head local-row exports and their transport evidence (D238).
 
     uv run python results/ci/final_head_export_tracking.py write
     uv run python results/ci/final_head_export_tracking.py check [--require-local]

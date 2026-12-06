@@ -620,11 +620,11 @@
       "detail": {
         "release/hf-v2.2": {
           "paper_changed_since": [],
-          "source_commit": "766297b28967222b87d2addc4e33c1cc3d283c15"
+          "source_commit": "36078755302b775860791239e5e4d445bdf7fb2b"
         },
         "release/v22-exploratory": {
           "paper_changed_since": [],
-          "source_commit": "766297b28967222b87d2addc4e33c1cc3d283c15"
+          "source_commit": "36078755302b775860791239e5e4d445bdf7fb2b"
         }
       },
       "group": "package",

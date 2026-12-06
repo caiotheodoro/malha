@@ -1,0 +1,49 @@
+uv run python results/ci/closure_fixedpoint.py run --apply --session w20-w17-endgame --wave w17 
+closure fixed point: wave w17, branch `hillclimb/w17-integrated-malha`, HEAD 12434422b230, walk 2, 6 ledger rows, lease held by `w20-w17-endgame`
+  [done] guards
+  [done] ledger
+  [done] report
+  [NEXT] walk
+         - walk 2 is over another source: the source changed, and the next walk opens
+  [done] index  (closure_runbook.py)
+  [done] preflight  (closure_runbook.py)
+  [done] cross_gzip  (closure_runbook.py)
+  [done] offline_proof  (closure_runbook.py)
+  [done] slot  (closure_runbook.py)
+  [open] pushed  (closure_runbook.py)
+  [open] pushed_head_entry
+  [open] entry_pushed
+  [open] local_receipt  (closure_runbook.py)
+  [open] hosted_receipts  (closure_runbook.py)
+  [open] closing_record  (closure_runbook.py)
+  [open] outcome
+  [open] commit_receipts  (closure_runbook.py)
+  [open] release_close  (closure_runbook.py)
+  [open] tail_pushed
+  next: walk
+closure fixed point: wave w17, branch `hillclimb/w17-integrated-malha`, HEAD 175184548f24, walk 3, 7 ledger rows, lease held by `w20-w17-endgame`
+  [done] guards
+  [done] ledger
+  [done] report
+  [done] walk
+  [done] index  (closure_runbook.py)
+  [done] preflight  (closure_runbook.py)
+  [done] cross_gzip  (closure_runbook.py)
+  [done] offline_proof  (closure_runbook.py)
+  [done] slot  (closure_runbook.py)
+  [NEXT] pushed  (closure_runbook.py)
+         - origin has `hillclimb/w17-integrated-malha` at f1caac4fde59, whose contents outside results/ci/ are not HEAD's
+  [open] pushed_head_entry
+  [open] entry_pushed
+  [open] local_receipt  (closure_runbook.py)
+  [open] hosted_receipts  (closure_runbook.py)
+  [open] closing_record  (closure_runbook.py)
+  [open] outcome
+  [open] commit_receipts  (closure_runbook.py)
+  [open] release_close  (closure_runbook.py)
+  [open] tail_pushed
+  next: pushed
+closure fixed point: blocked at `pushed`
+origin has `hillclimb/w17-integrated-malha` at f1caac4fde59, whose contents outside results/ci/ are not HEAD's; push it, or pass --push to let the runbook run `git push origin HEAD:refs/heads/hillclimb/w17-integrated-malha`
+closure fixed point: blocked is not refused: nothing failed and no row is written; call again when what is missing is there
+make: *** [Makefile:683: closure-fixedpoint-run] Error 3

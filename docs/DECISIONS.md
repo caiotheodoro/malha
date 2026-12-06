@@ -20052,3 +20052,53 @@ then unmerge the ten worker branches named above. Reversal restores the
 uncoordinated lane states and the wave-18 generated-artifact red state; it does
 not delete the stored red evidence as evidence, does not validate either open
 wave, and does not perform an owner action.
+
+## D270 — wave-20 lane `wave17-closure-fixedpoint-endgame` — POST HOC: the first lawful wave-17 closure-fixed-point prefix is executed and pinned as an integration handoff; the walk stops before the branch push, with red evidence and unreplaced receipts preserved (2026-12-06)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, no owner decision file was written, and nothing was tagged, uploaded,
+submitted or opened as a pull request. No registered point, interval, decision
+or scientific status changes.
+
+- **Executed prefix.** On a local checkout of the exact wave-17 closing branch,
+  reconciled without rewriting to the repaired wave-19 integrated head, the
+  worker ran the fixed point without `--push`. The run opened the next walk and
+  then stopped at the designed `pushed` block because origin still held the
+  historically red-open wave-17 contents. The fixed-point-produced candidate
+  commit is `175184548f24ce2d6c20fd2497a0d37478bc0ae4`. It differs from the
+  repaired wave-19 base only by the appended wave-17 ledger row. The committed
+  execution log is `results/closure_posthoc/w17_execution_prefix_fixedpoint.log`.
+- **Red evidence preservation.** The earlier wave-17 ledger is a byte prefix of
+  the candidate ledger; no row is rewritten or deleted. The stored wave-17 and
+  wave-18 red evidence files are unchanged. Every slot receipt at the candidate
+  is still the archived wave-16 byte copy, so no archived receipt is represented
+  as wave-17 evidence and no red row is stamped over. There is no
+  `receipts_closed` row, closing record or closing outcome at the candidate.
+- **Handoff artifact.** `scripts/w17_execution_prefix_handoff.py` generates and
+  checks `results/closure_posthoc/w17_execution_prefix_handoff.json` and its
+  Markdown rendering. The artifact distinguishes the fixed-point candidate from
+  the later worker branch tip: the handoff commit itself is source documentation
+  and is not part of the executed walk. Integration is instructed to fast-forward
+  the wave-17 branch only to the named candidate, inspect the fixed-point plan,
+  and only then perform the first branch push that a worker is not authorized to
+  perform. The subsequent entry replacement, receipt replacement, atomic receipt
+  commit, release closure, exact-head validation/export, tail push, hosted
+  observation and closure verification remain integration steps under the fixed
+  point.
+- **Boundary.** This lane did not push `hillclimb/w17-integrated-malha`, did not
+  run the exact-head suite, did not fetch new hosted receipts, did not run
+  `closure-verify`, and does not claim closure. The fixed-point lease and the
+  `.git` copy of the execution log are local operational state only; the committed
+  log and generated handoff are the portable evidence. Wave 17 remains open.
+
+Reversal clause: revert this entry, `scripts/w17_execution_prefix_handoff.py`,
+`tests/test_w17_execution_prefix_handoff.py`,
+`results/closure_posthoc/w17_execution_prefix_fixedpoint.log`,
+`results/closure_posthoc/w17_execution_prefix_handoff.json` and `.md`, and the
+fixed-point-produced ledger commit `175184548f24ce2d6c20fd2497a0d37478bc0ae4` when
+it is still only the handoff prefix. Reversal removes the executed walk-opening
+row and handoff evidence; it does not make wave 17 green or closed, does not
+restore any deleted red evidence because none was deleted, and does not perform
+an owner action.

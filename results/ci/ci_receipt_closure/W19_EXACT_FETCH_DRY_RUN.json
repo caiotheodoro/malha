@@ -1,0 +1,103 @@
+{
+ "boundary": "the artifacts were downloaded and validated in memory; no slot byte, local receipt, closing record or ledger row was written, and this observation is not wave-closure evidence",
+ "branch": "hillclimb/w19-integrated-malha",
+ "closure_evidence": false,
+ "decision": "D270",
+ "observed_at_utc": "2026-12-06T17:29:20Z",
+ "receipt_bytes_committed_here": false,
+ "receipt_bytes_written": false,
+ "result": {
+  "branch": "hillclimb/w19-integrated-malha",
+  "candidate_rejections": [],
+  "candidate_runs": [
+   47668661655
+  ],
+  "exact_head_bound": true,
+  "local_head": "12434422b230c4c2fd244ee0775c91ddc9e9e42e",
+  "problems": [],
+  "remote_head": "12434422b230c4c2fd244ee0775c91ddc9e9e42e",
+  "run_id": 47668661655,
+  "schema": "malha-exact-ci-receipt-fetch/1",
+  "slot_actions": [
+   {
+    "action": "replace_stale_or_moved",
+    "path": "results/ci/github_actions_receipt.json",
+    "problems": [],
+    "replaced": {
+     "codes": [
+      "byte_identical_to_stored_receipt",
+      "run_before_last_archive"
+     ],
+     "stale_content": true,
+     "status": "moved_archived_receipt",
+     "stored_sources": [
+      "results/ci/w16/github_actions_receipt.json"
+     ]
+    },
+    "write": true
+   },
+   {
+    "action": "replace_stale_or_moved",
+    "path": "results/ci/github_actions_full_receipt.json",
+    "problems": [],
+    "replaced": {
+     "codes": [
+      "byte_identical_to_stored_receipt",
+      "run_before_last_archive"
+     ],
+     "stale_content": true,
+     "status": "moved_archived_receipt",
+     "stored_sources": [
+      "results/ci/w16/github_actions_full_receipt.json"
+     ]
+    },
+    "write": true
+   }
+  ],
+  "stored": [
+   {
+    "artifact": "validation-receipt-12434422b230c4c2fd244ee0775c91ddc9e9e42e",
+    "artifact_zip_digest": "sha256:e812bfcc8d9884a89a0cf96bba98b11428ed522c33bb36fff259c1a29451efdb",
+    "disposition": "would_replace_stale_or_moved",
+    "path": "results/ci/github_actions_receipt.json",
+    "run_id": 47668661655,
+    "sha256": "a889ec5f88071221b7f12a047464a08098c2e11a9b60d6c5d469fcbbacfb6112"
+   },
+   {
+    "artifact": "validation-receipt-full-12434422b230c4c2fd244ee0775c91ddc9e9e42e",
+    "artifact_zip_digest": "sha256:24421311e8eb2b12e214d01c7dfa3c155c3fa256df13ccfb0e7030c67b63bca8",
+    "disposition": "would_replace_stale_or_moved",
+    "path": "results/ci/github_actions_full_receipt.json",
+    "run_id": 47668661655,
+    "sha256": "9a29c44bf21e916d602ca1a5e1f82b8439076ec130866db46f4eac10ce9847fa"
+   }
+  ],
+  "tiers": {
+   "extended": {
+    "artifact": "validation-receipt-12434422b230c4c2fd244ee0775c91ddc9e9e42e",
+    "artifact_id": 15997037948,
+    "artifact_zip_digest": "sha256:e812bfcc8d9884a89a0cf96bba98b11428ed522c33bb36fff259c1a29451efdb",
+    "artifact_zip_sha256": "e812bfcc8d9884a89a0cf96bba98b11428ed522c33bb36fff259c1a29451efdb",
+    "job": "fresh-clone",
+    "path": "results/ci/github_actions_receipt.json",
+    "receipt_problems": [],
+    "receipt_sha256": "a889ec5f88071221b7f12a047464a08098c2e11a9b60d6c5d469fcbbacfb6112"
+   },
+   "full": {
+    "artifact": "validation-receipt-full-12434422b230c4c2fd244ee0775c91ddc9e9e42e",
+    "artifact_id": 15998371373,
+    "artifact_zip_digest": "sha256:24421311e8eb2b12e214d01c7dfa3c155c3fa256df13ccfb0e7030c67b63bca8",
+    "artifact_zip_sha256": "24421311e8eb2b12e214d01c7dfa3c155c3fa256df13ccfb0e7030c67b63bca8",
+    "job": "fresh-clone-tex",
+    "path": "results/ci/github_actions_full_receipt.json",
+    "receipt_problems": [],
+    "receipt_sha256": "9a29c44bf21e916d602ca1a5e1f82b8439076ec130866db46f4eac10ce9847fa"
+   }
+  },
+  "workflow_path": ".github/workflows/repro.yml",
+  "write": false
+ },
+ "schema": "malha-ci-receipt-closure-dry-run/1",
+ "what": "a network dry run of the exact closure fetch; validation metadata only, not a receipt",
+ "write": false
+}

@@ -123,10 +123,19 @@ between steps; it prints the next command.
    from S, the audited folder was found identical to the committed index, and the
    receipt's own check passes with the builders HEAD has. The later steps keep their
    numbers.
-4. **CI receipts.** Push. `make ci-receipt CI_TIER=full` on a machine with TeX; wait for
-   both jobs of the workflow at the pushed head; `make ci-fetch`. Commit `results/ci/`
-   alone (`docs/CI-COVERAGE.md`, "Closing a branch head"). `make release-order` now
-   says `closed`.
+4. **CI receipts.** Push. `make ci-receipt CI_TIER=full` on a machine with TeX (in the
+   fixed-point order this is `make fresh-receipt CI_TIER=full` at the exact pushed-head
+   entry); wait for both jobs of the workflow at the pushed head; `make ci-fetch`.
+   Since D270 the fetch is exact and transactional: one completed successful run of
+   `.github/workflows/repro.yml` at the exact local HEAD must supply both
+   commit-suffixed artifacts, `fresh-clone` for the extended tier and
+   `fresh-clone-tex` for the full tier; each API artifact zip digest
+   must match the downloaded zip bytes; each extracted receipt must be green, clean, for
+   that commit and for this content hash; and every download and validation succeeds
+   before any slot byte is written. Only absent, stale or moved slot bytes are replaced;
+   current red evidence is never overwritten, and no hosted artifact writes the local
+   receipt. Commit `results/ci/` alone (`docs/CI-COVERAGE.md`, "Closing a branch head").
+   `make release-order` now says `closed`.
 5. **Closure record.** `make release-close`. It rebuilds the folder from S with S's own
    builder, requires it to equal the committed index byte for byte (D079), reads the
    dataset repository and the source repository without a token, runs the planned

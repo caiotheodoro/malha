@@ -107,8 +107,9 @@ def test_content_hash_is_the_one_the_ci_receipts_name():
 def test_each_derived_path_is_in_exactly_one_layer_and_this_branch_keeps_the_invariants():
     assert ro.invariants() == []
     assert [ro.layer_of(p) for p in ("src/malha/x.py", "docs/DECISIONS.md", "results/v22/a",
-                                     "results/release/other.json", "paper/arxiv/MANIFEST.json")] \
-        == [None] * 5
+                                     "results/release/other.json", "paper/arxiv/MANIFEST.json",
+                                     "docs/LANE_CHECK_TIER.md",
+                                     "results/lane_check_tier/PROBE.json")] == [None] * 7
     assert ro.layer_of(ro.CLOSURE) == "ci" and all(ro.layer_of(p) == "index" for p in ro.PUBLICATION)
     assert ro.LAYER_NAMES == ("index", "preflight", "cross_gzip", "offline_proof", "ci")
 
@@ -156,6 +157,26 @@ def test_redoing_a_layer_reopens_the_receipts_written_after_it(closed, redo):
                         "offline_proof": True, "ci": False}
     step_ci(repo, src)
     assert ro.status(repo)["verdict"] == "closed"
+
+
+def test_release_derived_evidence_is_visible_but_is_not_source_movement(closed, tmp_path):
+    """D281: the downstream evidence exclusion must not hide a path, and must not become
+    a way to keep a closed verdict after content the CI receipts hash has moved."""
+    repo, _src = closed
+    rel = ro.PROOF_DOWNSTREAM[0]
+    write(repo, rel, {"regenerated": "after the proof layer"})
+    commit(repo, "release-derived evidence regenerated")
+    s = ro.status(repo)
+    assert s["source_paths_changed_since"] == []
+    assert s["downstream_evidence_paths_changed_since"] == [rel]
+    assert "not source movement" in s["downstream_evidence_semantics"]
+    assert s["verdict"] == "open" and holds(s)["ci"] is False
+    assert "release-derived evidence path" in ro.render_status(s)
+    f = ro.fresh(repo, env=no_credential(tmp_path))
+    assert f["answer"] == "current" and f["authority"]["verdict"] == "open"
+    assert f["downstream_evidence_paths_changed_since"] == [rel]
+    assert f["strict_d095"]["downstream_evidence_paths_it_counts"] == [rel]
+    assert f["strict_d095"]["fresh"] is False
 
 
 def test_an_index_rebuilt_from_a_later_commit_is_not_covered_by_the_older_receipts(closed):
@@ -392,6 +413,9 @@ def test_makefile_publishes_through_the_closure_check_and_validate_is_untouched(
     assert "validate: lint test privacy-gate provenance-gate" in mk
     fresh = mk[mk.index("\nhf-fresh:"):].split("\n\n")[0]    # D113: D095's question, read by layers
     assert "scripts/release_ordering.py fresh" in fresh and "build_hf_artifacts.py" not in fresh
+    refresh = mk[mk.index("\nrelease-refresh:"):].split("\n\n")[0]
+    assert "scripts/lane_check_tier.py --check" in refresh
+    assert refresh.index("scripts/lane_check_tier.py --check") < refresh.index("release-index")
 
 
 def test_this_branch_has_a_verdict_and_a_committed_record_is_never_taken_on_trust():

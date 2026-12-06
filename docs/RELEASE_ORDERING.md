@@ -70,7 +70,22 @@ a layer in D156):
 | offline_proof | `results/release/hf_offline_proof.json`, `docs/HF_OFFLINE_PROOF.md` | `make hf-offline-proof` | the source commit and the hashes of the builder scripts |
 | ci | `results/ci/` | `make ci-receipt`, `make ci-fetch`, `make release-close` | the hash of the tree without `results/ci/` |
 
-Every other tracked path is *source*. D098 recorded that at the wave-4 head no two of
+Every other tracked path is *source*, with one exactly named kind of exception. The
+owner/publication evidence files listed as `PROOF_DOWNSTREAM` in
+`scripts/release_ordering.py` are *release-derived evidence*: they are renderings or
+bindings of the release/proof evidence, are regenerated after the proof layer and
+before the CI receipts, and are checked by their own byte gates. They are not a D107
+layer, because no closure receipt is what writes them, and they are not source,
+because treating their regeneration as source movement makes the order circular.
+`make release-order` reports them separately as release-derived evidence. They are
+outside `results/ci/`, so the CI content hash and the closure record still cover
+them: moving one after the receipts reopens the `ci` layer even though it never
+makes the index `stale`. This exception is closed. The lane-tier probe and its
+renderings are not in it; they remain source evidence and must be current before
+the source commit is chosen.
+
+Apart from that named exception, every other tracked path is *source*. D098 recorded
+that at the wave-4 head no two of
 the checks on these files held together: `make hf-fresh` (D095) counts every path
 outside `release/` and the preflight, so the cross-gzip receipt and the CI receipts,
 which must be committed after the index, made the index read as stale; and
@@ -84,7 +99,7 @@ at one commit. `make release-order` says whether they do:
 
 | verdict | meaning | what to do |
 |---|---|---|
-| `closed` | both indexes name one commit S that HEAD descends from; HEAD differs from S only in layer paths; the preflight quotes S; the cross-gzip receipt was measured from S with the builders HEAD has; the three CI receipts are green and about the contents of HEAD | step 5, then publish |
+| `closed` | both indexes name one commit S that HEAD descends from; HEAD differs from S only in layer paths and the exactly named release-derived evidence paths; the preflight quotes S; the cross-gzip receipt was measured from S with the builders HEAD has; the three CI receipts are green and about the contents of HEAD | step 5, then publish |
 | `open` | no source path changed since S, and a layer does not hold | run the command printed after `next:` |
 | `stale` | a source path changed since S | start again at step 1 |
 | `broken` | the indexes name different commits, or a commit that is not in the history of HEAD (a shallow clone reads as this) | step 1, in a full clone |
@@ -106,13 +121,21 @@ between steps; it prints the next command.
    `uv run python scripts/arxiv_manifest_fixedpoint.py refresh` rebuilds the two PDFs
    and then the independent arXiv package manifest; those downstream bytes are the next
    source commit, and `uv run python scripts/arxiv_manifest_fixedpoint.py build-report`
-   records the mutation rehearsal. `make lint`, the privacy gate and the provenance gate pass; the
+   records the mutation rehearsal. The lane-tier evidence is source evidence in the
+   same sense: when a row or entry program changes, refresh the probe/build products
+   as `make lane-check-tier-check` directs and commit them before choosing S. If
+   `docs/LANE_CHECK_TIER.md` or `results/lane_check_tier/PROBE.json` lands after S,
+   the verdict is correctly `stale` and the order starts again here; those files are
+   not release-derived evidence. `make lint`, the privacy gate and the provenance gate pass; the
    test suite may fail here only in tests that read a layer file steps 1 to 3 rewrite
    (a new decision entry, for one, makes the committed preflight's decision-range row
    stale), and step 4 is where the whole suite is run and recorded. Push: the upload
    plan blocks on a source commit that no branch or tag of the public source repository
    reaches. Call the last source commit S.
-1. **Index.** `make release-refresh` at S. Commit `release/` alone.
+1. **Index.** `make release-refresh` at S. The target first runs the static
+   lane-check-tier gate and refuses to choose S while that generated source evidence
+   is stale; repair that evidence back at step 0 rather than indexing around it.
+   Commit `release/` alone.
 2. **Preflight.** `make paper-preflight` (needs TeX). Commit the two preflight files.
 3. **Cross-gzip receipt.** `make hf-cross-gzip`. Commit the receipt and its note.
 
@@ -123,6 +146,15 @@ between steps; it prints the next command.
    from S, the audited folder was found identical to the committed index, and the
    receipt's own check passes with the builders HEAD has. The later steps keep their
    numbers.
+
+   3c. **Release-derived evidence (not a D107 layer).** Run
+   `make publication-evidence-package` and `make owner-decision-dossier`, then commit
+   the generated owner/publication evidence files named in `PROOF_DOWNSTREAM`.
+   This ordering is required because their contents are outside `results/ci/` and
+   therefore inside the content hash the step-4 receipts name. Their own byte gates
+   decide whether they are current; `make release-order` reports their paths
+   separately and never mistakes them for source movement. Do not put lane-tier
+   probe files in this step: they are source evidence and belong to step 0.
 4. **CI receipts.** Push. `make ci-receipt CI_TIER=full` on a machine with TeX (in the
    fixed-point order this is `make fresh-receipt CI_TIER=full` at the exact pushed-head
    entry); wait for both jobs of the workflow at the pushed head; `make ci-fetch`.

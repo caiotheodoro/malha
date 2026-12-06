@@ -165,6 +165,18 @@ def build_report() -> dict:
     workflow = workflow_facts()
     harness = harness_facts()
     reference_v = harness["reference_commit_harness_version"]
+    current_sample_files = [
+        row["file"].removeprefix("results/repro/pool_env/")
+        for row in rows
+        if row["outcome"] == "reproduced_sample" and row["inputs_current_at_reference"]
+    ]
+    current_sample_text = (
+        "The current-input sample receipts (" + ", ".join(current_sample_files) + ") are "
+        "current-input evidence at that reference only because none of the pool input paths "
+        "differs; they are not exact-reference execution."
+        if current_sample_files else
+        "No tracked sample receipt is current-input evidence at that reference."
+    )
     statuses = {
         "local_sample_container_at_reference": (
             "current_input_evidence_not_exact" if current_sample and not exact_sample else
@@ -215,7 +227,7 @@ def build_report() -> dict:
         "status": statuses,
         "reading": [
             "No tracked container receipt is an exact-reference run of the wave-17 integrated head.",
-            "The wave-16 and wave-17 sample receipts are current-input evidence at that reference only because none of the pool input paths differs; they are not exact-reference execution.",
+            current_sample_text,
             "A manual hosted workflow and harness support are procedure readiness, not hosted evidence. The workflow was not run by writing this artifact.",
             "Full-pool container execution is implemented but absent from tracked receipts; sample rows never count as full-pool reproduction.",
             "A GitHub-hosted run is self-reported hosted evidence only after a valid receipt exists, and it is never third-party confirmation by itself.",

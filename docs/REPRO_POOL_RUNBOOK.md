@@ -97,6 +97,8 @@ hosted run. It runs no Tesseract and contacts nothing.
 | `results/repro/pool_env/container_evidence_matrix_w17.json` | generated from the same rules against the wave-17 integrated head (D252) | the wave-16-head sample receipt is current-input evidence there, not exact-reference execution; full-pool/hosted/third-party evidence remain absent |
 | `results/repro/pool_env/container_evidence_readiness_w17.json` / `.md` | generated readiness report (D252) | procedure wiring is separated from evidence: full-pool and manual hosted routes are ready-but-not-run; no third-party submission exists |
 | `results/repro/pool_env/execution_packet_w18/` | none: generated preparation, not a run (D264) | executable exact wave-18-head sample/full manual-hosted dispatch and intake wiring, typed `prepared_not_executed`; no receipt is included |
+| `results/repro/pool_env/container_receipt_w18_operator_sample.json` | local, in the exact inspected docker image without network (D270) | the sample at the exact wave-18 integrated head; never full-pool, hosted or third-party evidence |
+| `results/repro/pool_env/operator_execution_w18/` | generated operator execution report and local binding (D270) | binds the one-command execution, packet and receipt bytes; validates scope without promoting it |
 
 The fourth row is the receipt of the machine this note was first written on. Its
 outcome is `refused_environment`: the binary on `PATH` there is outside 5.x,
@@ -233,12 +235,12 @@ tracked container receipt as exact-reference, same-input or historical and
 separately records sample/full scope, local runner status, the input paths
 that changed, the full-pool bit and explicit absences.
 `results/repro/pool_env/container_evidence_matrix_w17.json` applies the same
-rules to the wave-17 integrated head. There the wave-16 and wave-17 sample
-receipts are same-input rows, not exact-reference execution: no input path of
-the pool run differs, but no container was built or run at the wave-17 head
-itself. `make repro-pool-evidence-check` recomputes every tracked matrix from
+rules to the wave-17 integrated head. There the wave-16, wave-17 and wave-18
+sample receipts are same-input rows, not exact-reference execution: no input
+path of the pool run differs, but no container was built or run at the
+wave-17 head itself. `make repro-pool-evidence-check` recomputes every tracked matrix from
 the tracked receipts and git objects and rejects edited or stale bytes. The
-full-pool container run was not executed in either worker phase: regenerating
+full-pool container run was not executed in any worker phase: regenerating
 every selected world is beyond the worker-phase resource envelope, so no full-pool container reproduction is claimed. That absence is not repaired by
 any sample receipt; it remains visible in each receipt's `claim`, in the
 matrix's `tracked_container_evidence_absent_at_reference`, and in
@@ -295,7 +297,29 @@ workflow it is GitHub-observed hosted evidence of that exact commit and scope,
 still not third-party execution and still not tracked until separately
 preserved. Neither writing nor checking the packet dispatches a
 workflow, downloads an artifact, builds an image, starts a container or
-regenerates a world. No such execution was run in this worker phase.
+regenerates a world. No such execution was run in the D264 worker phase.
+
+**One-command operator execution and binding (D270).**
+`scripts/repro_pool_operator_execution.py` turns the packet into explicit
+operator commands. `make repro-pool-operator-execution-plan` prints them and
+contacts nothing. The local sample command is also available as
+`make repro-pool-operator-local-sample`; it creates a scratch exact-checkout
+clone, uses the ultimate object-source repository rather than a nested
+shared-clone alternates chain, builds the exact image only if it is absent,
+runs only the sample scope in the inspected image with `--network none`,
+installs `results/repro/pool_env/container_receipt_w18_operator_sample.json`,
+and writes `results/repro/pool_env/operator_execution_w18/`. The hosted
+command remains an explicit manual operator action: it verifies the pinned
+dispatch ref, dispatches the workflow only with `--execute`, discovers and
+watches the exact-head run, downloads exactly the packet artifact, observes
+the Actions run and writes the D264 binding. The full hosted scope still
+requires the literal confirmation; no full-pool execution is part of this
+lane. In this worker phase the local sample command was executed at the
+wave-18 packet commit and the committed report/binding/receipt are the only
+record of that run. They are local, self-reported, exact-commit sample
+evidence, never full-pool, hosted or third-party evidence. `make
+repro-pool-operator-execution-check` validates those byte relationships
+offline.
 
 What is pinned in the image: the base by digest, uv by version, micromamba by
 SHA-256, the Tesseract packages by the lock, the Python packages by `uv.lock`.
@@ -359,14 +383,21 @@ holds the D264 packet controls offline: deterministic bytes, shell parsing,
 dry-run behaviour, evidence relabelling, moved dispatch refs, scope/outcome or
 runner substitution, wrong run ids and inconsistent Actions observations are
 rejected without dispatching a workflow, contacting GitHub, starting docker or
-regenerating a world.
+regenerating a world. `tests/test_repro_pool_operator_execution.py` holds the
+D270 operator controls offline: the one-command dry runs create nothing, a
+synthetic local receipt binds only as local exact-commit sample evidence,
+runner/scope/network/image/full-pool substitutions are rejected, the hosted
+full scope refuses dispatch without the literal confirmation, and the
+committed report/binding/receipt byte relationships are checked without
+starting docker or regenerating a world.
 
 ## What this does not settle
 
-- The pool check was not run on the machine that wrote this note, in the
-  sample or in full. Finding 6 of the wave-12 verifier report stays true of
-  that VM; what changed is that the refusal is named, has its own exit code
-  and has a receipt that cannot be read as a pass.
+- The exact wave-18-head local container sample has now been run and is the
+  bounded D270 receipt named above. That does not make it an exact run of the
+  wave-19 or any later head, and finding 6 of the wave-12 verifier report
+  remains true of the machine and tree it described. No full-pool container
+  run has been executed.
 - The hosted workflow does not call `repro-pool-receipt`. Hosted evidence of
   the pool sample is still the `repro_pool_sample` step of the
   `scripts/ci_validate.py` receipt.
@@ -385,10 +416,10 @@ regenerating a world.
   printable, but unless a tracked receipt has outcome `reproduced_full`, no full-pool container reproduction is claimed. The D252 readiness artifact
   keeps the same absences visible at the wave-17 integration head while
   recording that the manual hosted and full-pool procedures are wired but
-  unexecuted. The D264 packet is executable preparation at the wave-18 head,
-  not the missing execution: it remains `prepared_not_executed`, contains no
-  receipt, and leaves the same full-pool/hosted/third-party absences standing
-  until a later artifact is preserved, bound and classified.
+  unexecuted. The D264 packet itself remains `prepared_not_executed` and
+  contains no receipt. D270 has since preserved one local sample artifact
+  bound to that packet; the full-pool, hosted and third-party absences still
+  stand because that artifact is local sample evidence only.
 - The D193 probe does not read Pillow's text layout, so a machine without
   FriBiDi is not refused by `make repro-pool`; it gets a mismatch on every
   world. Only the container harness reads it.

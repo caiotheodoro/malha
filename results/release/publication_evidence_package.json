@@ -1,0 +1,555 @@
+{
+ "checksum_binding": {
+  "algorithm": "sha256",
+  "github_release": {
+   "asset_aggregate_sha256": "ad3eb159408b6337a2c3977f76797554aa28c4543dd7ae6977498c9f31509a76",
+   "asset_count": 11,
+   "assets": [
+    {
+     "bytes": 5620886,
+     "checksum_provenance": "release/v22-exploratory/SHA256SUMS",
+     "n_files": 5274,
+     "n_symlinks": 2,
+     "path": "bundles/malha-v22-exploratory-results-v22.tar.gz",
+     "role": "bundle",
+     "sha256": "f9d924414ee26e8c8c418ba60b5eb12fde878177d04f0be72a87a4345dd70af3",
+     "tar_sha256": "d4280337b283f4d95354b7c7f84e4a87695f18f7b06a3340476679477db217a1"
+    },
+    {
+     "bytes": 1457550,
+     "checksum_provenance": "release/v22-exploratory/SHA256SUMS",
+     "n_files": 1231,
+     "n_symlinks": 0,
+     "path": "bundles/malha-v22-exploratory-results-v2.tar.gz",
+     "role": "bundle",
+     "sha256": "9fbe834b0a85cdd9994b9f42af6f39da9dc4bc5f52503af047e59896a0e63dd8",
+     "tar_sha256": "74d252e785b462004c8a2919358ca6c0a6ef474ffe13a52e000b5574960ec37d"
+    },
+    {
+     "bytes": 2793564,
+     "checksum_provenance": "release/v22-exploratory/SHA256SUMS",
+     "n_files": 513,
+     "n_symlinks": 0,
+     "path": "bundles/malha-v22-exploratory-results-v1.tar.gz",
+     "role": "bundle",
+     "sha256": "481156d89a7443cca7b34ade961e67a75ebd7b2b6e650b63ae5bd82c9175809f",
+     "tar_sha256": "a3d838ae960edfd7d3fd14711ea02517bd9414081b9ae03765748efef62381df"
+    },
+    {
+     "bytes": 2339630,
+     "checksum_provenance": "release/v22-exploratory/SHA256SUMS",
+     "n_files": 73,
+     "n_symlinks": 0,
+     "path": "bundles/malha-v22-exploratory-paper.tar.gz",
+     "role": "bundle",
+     "sha256": "280bfb762ff4f0a7a409152c514d08d5488272f429f43057a4d5d6a5a7050f93",
+     "tar_sha256": "0ba90d23fc98792b04424e26112f5ad737de101a2bc4dda9df99dae304969f45"
+    },
+    {
+     "bytes": 11928,
+     "checksum_provenance": "release/v22-exploratory/SHA256SUMS",
+     "n_files": 11,
+     "n_symlinks": 0,
+     "path": "bundles/malha-v22-exploratory-training.tar.gz",
+     "role": "bundle",
+     "sha256": "edcd3cde319c67f417ad57e6bc1f1ee5e604a4414794b76895b8f63f74ca436d",
+     "tar_sha256": "bec21ab293b8fa542567dcbdd8db34f6ccdffb0ae5fdce510522973388870e5a"
+    },
+    {
+     "bytes": 8958963,
+     "checksum_provenance": "release/v22-exploratory/SHA256SUMS",
+     "n_files": 564,
+     "n_symlinks": 0,
+     "path": "bundles/malha-v22-exploratory-source.tar.gz",
+     "role": "bundle",
+     "sha256": "7c5ccbc9f5e08e51ad42aea5a1e21c7d48ba05a2cd763ec06e6fccc84fc83056",
+     "tar_sha256": "ea51b7f424afaeee3afca33e5eceb2db286de8b6f0265f32eaf6a3ea682b942e"
+    },
+    {
+     "bytes": 16713279,
+     "checksum_provenance": "release/v22-exploratory/SHA256SUMS",
+     "n_files": 3533,
+     "n_symlinks": 1,
+     "path": "snapshot/malha-v22-exploratory-slim.tar.gz",
+     "role": "snapshot_archive",
+     "sha256": "6888690f14816ac7b8cb60e38ddc4c99bd3fbbdb7180c5177c12a8a924d5c259",
+     "tar_sha256": "1a9ead2b6dc8c93b17b252821250d74a5507e0722ec4f86f39dd2e0f079b82b1"
+    },
+    {
+     "bytes": 1752597,
+     "checksum_provenance": "release/v22-exploratory/SHA256SUMS",
+     "path": "snapshot/malha-v22-exploratory-slim.manifest.json",
+     "role": "snapshot_manifest",
+     "sha256": "2dd9630bba4e3b1f3eea2c643b9e5c8e6f7963d7687c7f4f105ab0aeeb7ba902"
+    },
+    {
+     "bytes": 1202435,
+     "checksum_provenance": "release/v22-exploratory/SHA256SUMS",
+     "path": "FILES.sha256",
+     "role": "file_checksum_listing",
+     "sha256": "c0344c3fa92665935cb8a4a1b046c927024b462cd025e564339559899a2f24e8"
+    },
+    {
+     "checksum_provenance": "release/v22-exploratory/SHA256SUMS",
+     "path": "RELEASE.json",
+     "role": "release_manifest",
+     "sha256": "d47074f754ef369c6dd6dcbd886feca1b7906651abb85fdd23b27390c55e5c86"
+    },
+    {
+     "bytes": 1057,
+     "checksum_provenance": "the committed index copy; a checksum file cannot list its own digest inside itself",
+     "path": "SHA256SUMS",
+     "role": "release_checksums",
+     "sha256": "3af35c3c07dbe9677da41c0df688aa119cd56aaedbf0992055020ec3457c6f27"
+    }
+   ],
+   "files_listing_sha256": "c0344c3fa92665935cb8a4a1b046c927024b462cd025e564339559899a2f24e8",
+   "index_release_json_sha256": "d47074f754ef369c6dd6dcbd886feca1b7906651abb85fdd23b27390c55e5c86",
+   "index_sha256sums_sha256": "3af35c3c07dbe9677da41c0df688aa119cd56aaedbf0992055020ec3457c6f27",
+   "manifest_crosscheck": {
+    "bundles_match_sha256sums": true,
+    "release_json_matches_sha256sums": true,
+    "snapshot_matches_sha256sums": true
+   }
+  },
+  "huggingface_dataset": {
+   "commit_invariant_sha256": "cad406755b1b675f87b7bb1c07ef77d6cb12d7ed271f44148370abebe01a3e13",
+   "manifest_sha256": "21bd55253366bdb3e3e6927c25d87557544703895972b3401bafb3eac7213c92",
+   "plan_manifest_sha256": "21bd55253366bdb3e3e6927c25d87557544703895972b3401bafb3eac7213c92",
+   "plan_sha256sums_sha256": "2b7fa539ba4854ea2028b4af366d5e9f8470060547590976b36f34e82abfe228",
+   "planned_bytes": 67404891,
+   "planned_file_count": 442,
+   "remote_observation_binding": {
+    "exists": true,
+    "is_a_committed_observation_not_a_live_read": true,
+    "listing_check": {
+     "head_at_info": "f862c83141bb74d348ee811998b80ab2331444e1",
+     "head_at_refs": "f862c83141bb74d348ee811998b80ab2331444e1",
+     "head_unchanged": true,
+     "info_files": 5114,
+     "same_files": true,
+     "tree_files": 5114
+    },
+    "n_files": 5114,
+    "observed_at": "2026-12-06T15:36:09Z",
+    "private": false,
+    "sha": "f862c83141bb74d348ee811998b80ab2331444e1",
+    "tags": []
+   },
+   "root_file_aggregate_sha256": "252dd6e49143b115009c937a326708f5799ba78ab51b7edf03a0c7774faff032",
+   "root_files": [
+    {
+     "bytes": 10563,
+     "checksum_provenance": "committed release/hf-v2.2/README.md",
+     "path": "README.md",
+     "sha256": "4db507d2cb63fed9299223237a2ef0b57d6343b967c224085398a1c0a3ed6a90"
+    },
+    {
+     "bytes": 777,
+     "checksum_provenance": "committed release/hf-v2.2/VERSIONS.json",
+     "path": "VERSIONS.json",
+     "sha256": "d47d392f4be5578b3ca75bac719c33161b0d9533cad2c567eac68606ff1c6dd6"
+    },
+    {
+     "bytes": 147053,
+     "checksum_provenance": "committed release/hf-v2.2/MANIFEST.json",
+     "path": "MANIFEST.json",
+     "sha256": "21bd55253366bdb3e3e6927c25d87557544703895972b3401bafb3eac7213c92"
+    },
+    {
+     "bytes": 53778,
+     "checksum_provenance": "committed release/hf-v2.2/SHA256SUMS",
+     "path": "SHA256SUMS",
+     "sha256": "2b7fa539ba4854ea2028b4af366d5e9f8470060547590976b36f34e82abfe228"
+    }
+   ],
+   "sha256sums_sha256": "2b7fa539ba4854ea2028b4af366d5e9f8470060547590976b36f34e82abfe228"
+  }
+ },
+ "credential_contract": {
+  "common": {
+   "credential_scope_can_be_verified_only_by_the_service_at_execution": true,
+   "credentials_are_operator_supplied_outside_the_repository": true,
+   "never_place_a_token_on_a_command_line": true,
+   "never_write_a_token_to_the_repository": true,
+   "package_contains_marked_noncredential_only": true
+  },
+  "github_release": {
+   "accepted_environment_variables": [
+    "GH_TOKEN",
+    "GITHUB_TOKEN"
+   ],
+   "materialize_commands": [
+    "uv run python scripts/build_release.py build --ref 8798b700fc193045fe64b394b8b9f308fa6a7103 --out dist/release",
+    "uv run python scripts/build_release.py verify --dir dist/release --index release/v22-exploratory"
+   ],
+   "operator_command_argv_template": [
+    "gh",
+    "release",
+    "create",
+    "<OWNER-CHOSEN-TAG>",
+    "--repo",
+    "caiotheodoro/malha",
+    "--target",
+    "8798b700fc193045fe64b394b8b9f308fa6a7103",
+    "--title",
+    "malha v22-exploratory",
+    "--notes-file",
+    "README.md",
+    "bundles/malha-v22-exploratory-results-v22.tar.gz",
+    "bundles/malha-v22-exploratory-results-v2.tar.gz",
+    "bundles/malha-v22-exploratory-results-v1.tar.gz",
+    "bundles/malha-v22-exploratory-paper.tar.gz",
+    "bundles/malha-v22-exploratory-training.tar.gz",
+    "bundles/malha-v22-exploratory-source.tar.gz",
+    "snapshot/malha-v22-exploratory-slim.tar.gz",
+    "snapshot/malha-v22-exploratory-slim.manifest.json",
+    "FILES.sha256",
+    "RELEASE.json",
+    "SHA256SUMS"
+   ],
+   "operator_command_shell_template": "gh release create '<OWNER-CHOSEN-TAG>' --repo caiotheodoro/malha --target 8798b700fc193045fe64b394b8b9f308fa6a7103 --title 'malha v22-exploratory' --notes-file README.md bundles/malha-v22-exploratory-results-v22.tar.gz bundles/malha-v22-exploratory-results-v2.tar.gz bundles/malha-v22-exploratory-results-v1.tar.gz bundles/malha-v22-exploratory-paper.tar.gz bundles/malha-v22-exploratory-training.tar.gz bundles/malha-v22-exploratory-source.tar.gz snapshot/malha-v22-exploratory-slim.tar.gz snapshot/malha-v22-exploratory-slim.manifest.json FILES.sha256 RELEASE.json SHA256SUMS",
+   "owner_must_first_choose": [
+    "the release tag, replacing <OWNER-CHOSEN-TAG>",
+    "whether to proceed at all",
+    "that the release source commit is the intended commit"
+   ],
+   "post_execution_verification": [
+    "download every release asset into an empty directory",
+    "run sha256sum -c SHA256SUMS there",
+    "compare RELEASE.json and the asset list with this package's checksum binding"
+   ],
+   "recommended_token_shape": "a credential limited to contents/release write on caiotheodoro/malha",
+   "required_capability": "create one release and upload its assets in caiotheodoro/malha",
+   "working_directory": "the built release directory holding README.md, RELEASE.json, SHA256SUMS, bundles/ and snapshot/; not the repository root"
+  },
+  "huggingface_dataset": {
+   "accepted_sources_without_reading_values": [
+    "HF_TOKEN",
+    "HUGGING_FACE_HUB_TOKEN",
+    "the Hugging Face CLI token file"
+   ],
+   "one_command_after_owner_decision": "make hf-publish",
+   "owner_runbook": "docs/HF_UPLOAD_RUNBOOK.md",
+   "planned_steps": [
+    {
+     "command": "uvx --from huggingface_hub==2.5.0 hf auth whoami",
+     "credential_needed": "any valid Hugging Face token; identifies the account",
+     "index": 0,
+     "owner_execution_only": true,
+     "what": "confirm the account that will write",
+     "writes_remote": false
+    },
+    {
+     "command": "uvx --from huggingface_hub==2.5.0 hf repos tag create caiotheodoro/malha-benchmark v2.1 --repo-type dataset --revision f862c83141bb74d348ee811998b80ab2331444e1 -m 'v2.1 artifacts, stale since v2.2'",
+     "credential_needed": "a token with write scope on caiotheodoro/malha-benchmark only, preferably fine-grained",
+     "index": 1,
+     "owner_execution_only": true,
+     "what": "freeze the present v2.1 head as tag v2.1 (its card stays readable there)",
+     "writes_remote": true
+    },
+    {
+     "command": "uvx --from huggingface_hub==2.5.0 hf upload caiotheodoro/malha-benchmark . . --repo-type dataset --commit-message 'v2.2 exploratory artifacts from malha@8798b700fc19'",
+     "credential_needed": "a token with write scope on caiotheodoro/malha-benchmark only, preferably fine-grained",
+     "index": 2,
+     "owner_execution_only": true,
+     "what": "add v2.2/ and replace the root index files; no remote path is deleted",
+     "writes_remote": true
+    },
+    {
+     "command": "uvx --from huggingface_hub==2.5.0 hf repos tag create caiotheodoro/malha-benchmark v2.2-exploratory --repo-type dataset -m 'malha v2.2 exploratory artifacts, source commit 8798b700fc193045fe64b394b8b9f308fa6a7103'",
+     "credential_needed": "a token with write scope on caiotheodoro/malha-benchmark only, preferably fine-grained",
+     "index": 3,
+     "owner_execution_only": true,
+     "what": "tag the new head",
+     "writes_remote": true
+    },
+    {
+     "command": "rm -rf ../hf-roundtrip && uvx --from huggingface_hub==2.5.0 hf download caiotheodoro/malha-benchmark --repo-type dataset --revision v2.2-exploratory --include 'v2.2/*' --include README.md --include VERSIONS.json --include MANIFEST.json --include SHA256SUMS --local-dir ../hf-roundtrip && cmp SHA256SUMS ../hf-roundtrip/SHA256SUMS && (cd ../hf-roundtrip && sha256sum -c --quiet SHA256SUMS)",
+     "credential_needed": "no credential for the public download round trip",
+     "index": 4,
+     "owner_execution_only": true,
+     "what": "download what was published and check it against the local checksums",
+     "writes_remote": false
+    }
+   ],
+   "refusal_without_credential_exit": 3,
+   "required_capability": "write caiotheodoro/malha-benchmark, preferably as a fine-grained token limited to that dataset repository"
+  }
+ },
+ "decision": "D270",
+ "generated_artifact": true,
+ "generated_by": "scripts/publication_evidence_package.py",
+ "input_pinning": {
+  "byte_pinned": [
+   "scripts/publication_evidence_package.py",
+   "release/v22-exploratory/RELEASE.json",
+   "release/v22-exploratory/SHA256SUMS",
+   "release/v22-exploratory/README.md",
+   "release/v22-exploratory/BUILDINFO.json",
+   "release/hf-v2.2/MANIFEST.json",
+   "release/hf-v2.2/VERSIONS.json",
+   "release/hf-v2.2/UPLOAD_PLAN.json",
+   "release/hf-v2.2/UPLOAD_PLAN.md",
+   "release/hf-v2.2/REMOTE_STATE.json",
+   "release/hf-v2.2/SHA256SUMS",
+   "release/hf-v2.2/README.md",
+   "release/hf-v2.2/BUILDINFO.json"
+  ],
+  "semantic_not_byte_pinned": [
+   "Makefile",
+   "docs/HF_UPLOAD_RUNBOOK.md",
+   "docs/RELEASE_ORDERING.md",
+   "results/release/hf_offline_proof.json",
+   "results/release/hf_cross_gzip.json",
+   "results/release/hf_builder_cascade.json",
+   "results/release/hf_viewer_loadability.json",
+   "docs/HF_OFFLINE_PROOF.md",
+   "docs/HF_CROSS_GZIP.md",
+   "docs/HF_BUILDER_CASCADE.md",
+   "docs/HF_VIEWER_LOADABILITY.md"
+  ],
+  "why": "the release indexes are the object of this snapshot; closure-phase evidence is validated semantically without carrying its bytes forward into a source-path artifact; byte-pinning those followers would recreate the fixed-point defect"
+ },
+ "inputs_sha256": {
+  "release/hf-v2.2/BUILDINFO.json": "d97d58e4da30df2d2504002a038b649ef669bec28a77529a2024ec7bac4fedca",
+  "release/hf-v2.2/MANIFEST.json": "21bd55253366bdb3e3e6927c25d87557544703895972b3401bafb3eac7213c92",
+  "release/hf-v2.2/README.md": "4db507d2cb63fed9299223237a2ef0b57d6343b967c224085398a1c0a3ed6a90",
+  "release/hf-v2.2/REMOTE_STATE.json": "0b9504e91a2b38ebec5d6e1617c5386feef52966a0843fa59c07308d1ec4e8bf",
+  "release/hf-v2.2/SHA256SUMS": "2b7fa539ba4854ea2028b4af366d5e9f8470060547590976b36f34e82abfe228",
+  "release/hf-v2.2/UPLOAD_PLAN.json": "ade055e2be9f7595ad994ca390a3522cf38425440bd75a21d059f15fdcf931b8",
+  "release/hf-v2.2/UPLOAD_PLAN.md": "ff1beb7099afa44ce8d0070b23b955d9393c04091ac3df4ed879f8a479b4f237",
+  "release/hf-v2.2/VERSIONS.json": "d47d392f4be5578b3ca75bac719c33161b0d9533cad2c567eac68606ff1c6dd6",
+  "release/v22-exploratory/BUILDINFO.json": "d97d58e4da30df2d2504002a038b649ef669bec28a77529a2024ec7bac4fedca",
+  "release/v22-exploratory/README.md": "00d528efa06ed24ab291aea507b94182d0c90045d058e84cac50049be2fb89a5",
+  "release/v22-exploratory/RELEASE.json": "d47074f754ef369c6dd6dcbd886feca1b7906651abb85fdd23b27390c55e5c86",
+  "release/v22-exploratory/SHA256SUMS": "3af35c3c07dbe9677da41c0df688aa119cd56aaedbf0992055020ec3457c6f27",
+  "scripts/publication_evidence_package.py": "cf4a634f64f28d36e68a805e405dec7ca8e0ac6a9d4f91cb23a6bb8a07ebc2d1"
+ },
+ "limits": [
+  "No release or upload has been performed; the public HF dataset remains as separately observed.",
+  "The GitHub loopback probe does not show that GitHub accepts the command, the tag or the token scope.",
+  "The HF CLI syntax check and dry-run replay do not show that the hub accepts the upload.",
+  "Checksum bindings prove what the committed release index names, not that a remote copy is intact until post-publication download verification.",
+  "The two residual HF attack rows remain not caught by the offline proof and require human inspection.",
+  "This source-path snapshot is not a D107 closure layer: at a future release head it must be reread as release evidence, not treated as proof that the close fixed point is current.",
+  "This package does not close the release ordering, make an owner decision, or replace make release-order."
+ ],
+ "offline_and_dry_run_evidence": {
+  "github": {
+   "cli_probe": {
+    "arguments_accepted_before_release_lookup": true,
+    "argv": [
+     "gh",
+     "release",
+     "create",
+     "w20-evidence-dry-run-not-a-release",
+     "--repo",
+     "caiotheodoro/malha",
+     "--target",
+     "8798b700fc193045fe64b394b8b9f308fa6a7103",
+     "--title",
+     "malha v22-exploratory",
+     "--notes-file",
+     "README.md",
+     "bundles/malha-v22-exploratory-results-v22.tar.gz",
+     "bundles/malha-v22-exploratory-results-v2.tar.gz",
+     "bundles/malha-v22-exploratory-results-v1.tar.gz",
+     "bundles/malha-v22-exploratory-paper.tar.gz",
+     "bundles/malha-v22-exploratory-training.tar.gz",
+     "bundles/malha-v22-exploratory-source.tar.gz",
+     "snapshot/malha-v22-exploratory-slim.tar.gz",
+     "snapshot/malha-v22-exploratory-slim.manifest.json",
+     "FILES.sha256",
+     "RELEASE.json",
+     "SHA256SUMS"
+    ],
+    "asset_files_were_zero_length_placeholders": true,
+    "asset_uploaded": false,
+    "cli_version": "gh version 2.78.0-4-g4fdaf6b25 (2025-08-24)",
+    "connection_refused_at_loopback": true,
+    "does_not_show": "GitHub acceptance, tag availability, real asset readability or token scope; the probe stopped at a refused loopback connection",
+    "endpoint": "https://127.0.0.1:9",
+    "exit": 1,
+    "external_network": false,
+    "loopback_only": true,
+    "marked_token_in_output": false,
+    "measured": true,
+    "probe_tag": "w20-evidence-dry-run-not-a-release",
+    "probe_tag_is_a_release_tag_choice": false,
+    "release_created": false,
+    "stderr_first_line": "error checking for existing release: Head \"https://127.0.0.1:9/api/v3/repos/caiotheodoro/malha/releases/tags/w20-evidence-dry-run-not-a-release\": dial tcp 127.0.0.1:9: connect: connection refused",
+    "uploaded": false
+   },
+   "no_github_upload_or_release_dry_run_against_github": true,
+   "offline_checksum_binding_only_before_owner_execution": true
+  },
+  "huggingface": {
+   "against_committed_index": {
+    "archives_whose_tar_stream_differs": [],
+    "commit_invariant_equal": true,
+    "differing": [],
+    "differing_not_declared_gzip_dependent": [],
+    "n_compared": 4,
+    "n_differing": 0,
+    "only_in_first": [],
+    "only_in_second": [],
+    "scope": "the four root index files",
+    "verdict": "identical"
+   },
+   "attack_summary": {
+    "all_hold": true,
+    "by_class": {
+     "caught_after_write": 3,
+     "caught_before_write": 21,
+     "control": 6,
+     "not_caught": 2
+    },
+    "n_rows": 32,
+    "n_rows_that_hold": 32,
+    "not_caught": [
+     "listing_short_in_both_reads",
+     "v21_tag_made_after_the_head_moved"
+    ],
+    "rows_with_the_marked_token": 0
+   },
+   "audit": {
+    "compared_with_git": true,
+    "n_checks": 16,
+    "n_failed": 0,
+    "ok": true
+   },
+   "builder_cascade": {
+    "fixed_point": true,
+    "manual_hash_edits": 0,
+    "uploaded": false
+   },
+   "cross_gzip_summary": {
+    "builds_with_identical_archives": [
+     "release-call"
+    ],
+    "n_builds": 5,
+    "n_builds_with_other_archive_bytes": 4,
+    "n_rows_not_holding": 0,
+    "statement_holds_on_every_build": true
+   },
+   "dry_run_replay": {
+    "hub_changed": false,
+    "listing_equals_the_committed_observation": true,
+    "marked_token_in_output_or_files": false,
+    "requests": {
+     "hosts": [
+      "huggingface.co"
+     ],
+     "methods": [
+      "GET"
+     ],
+     "n": 8,
+     "with_authorization": 0,
+     "with_body": 0
+    },
+    "steps_equal_the_committed_plan": true,
+    "syntax_calls": 6,
+    "token_in_syntax_env": false
+   },
+   "offline_proof_receipt": "results/release/hf_offline_proof.json",
+   "offline_proof_uploaded_field": false,
+   "rebuild_elsewhere": {
+    "commit_invariant_equal": true,
+    "n_compared": 442,
+    "verdict": "identical"
+   },
+   "viewer_loadability": {
+    "controls_hold": true,
+    "every_measured_version_loads_every_config": false,
+    "runs_completed": 7
+   }
+  }
+ },
+ "operator_sequence": {
+  "common_preflight_commands": [
+   "make release-order",
+   "make release-closure-check",
+   "make hf-readiness",
+   "make hf-readiness-attacks",
+   "make hf-offline-proof-check",
+   "make hf-cross-gzip-check",
+   "make hf-upload-gate"
+  ],
+  "does_not_execute_any_step": true,
+  "github_release_commands_are_templates_until_owner_tag_choice": true,
+  "huggingface_commands_are_the_committed_plan": true,
+  "operator_freshness_command": "uv run python scripts/publication_evidence_package.py check --current",
+  "stop_conditions": [
+   "any release-order, readiness, checksum, attack or proof check fails",
+   "the live remote differs from the committed observation",
+   "the owner has not chosen the GitHub tag or whether to proceed",
+   "a credential is absent, overbroad, in a command line, or would be written to the repository",
+   "any output or artifact contains credential-shaped material"
+  ]
+ },
+ "owner_authorization_path": {
+  "decision_record_written": false,
+  "nulls_mean_not_decided": true,
+  "required_before_any_execution": [
+   "the owner chooses whether each target is published at all",
+   "the owner chooses the GitHub release tag",
+   "the owner attests the credential scope outside this repository",
+   "the release-order and readiness preflight commands pass at the intended head"
+  ],
+  "template_not_a_decision": {
+   "credential_scope_attested_by_operator": null,
+   "github_release_tag": null,
+   "operator_identity": null,
+   "publish_github_release": null,
+   "publish_huggingface_dataset": null
+  }
+ },
+ "publication_state": {
+  "credential_embedded": false,
+  "credential_value_read": false,
+  "fixed_point_safe_check_is_integrity_not_freshness": true,
+  "github_release_created": false,
+  "huggingface_uploaded": false,
+  "input_hashes_current_when_written": true,
+  "owner_decision_made": false,
+  "package_is_authorization": false,
+  "upload_performed": false
+ },
+ "schema": "malha-publication-evidence-package/1",
+ "scope": {
+  "excluded_targets": [
+   "arXiv",
+   "Zenodo",
+   "pull requests",
+   "branch or tag mutation of the source repository",
+   "any target not named in targets"
+  ],
+  "github_and_huggingface_only": true,
+  "no_arxiv_submission": true,
+  "targets": [
+   {
+    "kind": "github_release",
+    "label": "v22-exploratory",
+    "owner_action_required": true,
+    "repository": "caiotheodoro/malha"
+   },
+   {
+    "kind": "huggingface_dataset",
+    "owner_action_required": true,
+    "repo_type": "dataset",
+    "repository": "caiotheodoro/malha-benchmark"
+   }
+  ]
+ },
+ "source_provenance": {
+  "commit_time_epoch": 1796571119,
+  "finding_10_clarification": "the release/HF artifacts intentionally name an ancestor source commit; this package does not redescribe that as an exact-final-head upload plan",
+  "generation_head_descends_from_source_commit": true,
+  "hf_manifest_names_same_commit": true,
+  "hf_plan_names_same_commit": true,
+  "release_source_commit": "8798b700fc193045fe64b394b8b9f308fa6a7103",
+  "release_source_tree": "c7204183e43dd2d2553794935a63679644c5f1b5",
+  "source_commit_is_the_release_input_not_necessarily_the_package_commit": true
+ }
+}

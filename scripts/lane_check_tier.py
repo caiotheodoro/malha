@@ -475,6 +475,13 @@ TABLE = [
     row("lane-closedwave-experiment", "D270", BUILDER, WORKER,
         "when a validated closed-wave pair exists, writes the D202 experiment shard for exactly the ready "
         "current-byte debt targets; refuses stale bytes and false promotions and never edits placements"),
+    # D270: the credential-bound GitHub/HF publication evidence package
+    row("publication-evidence-package-check", "D270", CHECK, RECEIPT,
+        "read-only, seconds: fixed-point-safe integrity validation of the committed "
+        "checksum/provenance/dry-run snapshot, not a freshness proof; opens nothing under results/ci/, "
+        "contacts no remote and reads no credential"),
+    row("publication-evidence-package", "D270", BUILDER, WORKER,
+        "writes the evidence package and runs the loopback GitHub CLI probe with a marked non-credential"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
                "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",
@@ -588,6 +595,7 @@ WORKER_JUSTIFICATIONS = {
     "lane-closedwave-readiness-scan": {"kind": TOOL_OPERATOR_CONVENIENCE},
     "lane-closedwave-experiment-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
     "lane-closedwave-experiment": {"kind": BUILDER_WRITES},
+    "publication-evidence-package": {"kind": BUILDER_WRITES},
 }
 
 

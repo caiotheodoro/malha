@@ -366,6 +366,12 @@ TABLE = [
         test="tests/test_final_head_export_tracking.py::test_committed_wave16_tracking_record_is_current_and_the_negative_is_visible"),
     row("final-head-export-tracking", "D238", BUILDER, WORKER,
         "writes the tracking record and its Markdown rendering"),
+    # D241: the consolidated owner-decision execution dossier
+    row("owner-decision-dossier-check", "D241", CHECK, RECEIPT,
+        "read-only, seconds: regenerates the dossier in memory, byte-checks both outputs, resolves artifact "
+        "hashes outside results/ci/ and refuses a hidden decision or weakened guarded close"),
+    row("owner-decision-dossier", "D241", BUILDER, WORKER,
+        "writes the consolidated dossier and its rendering"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
                "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",
@@ -455,6 +461,7 @@ WORKER_JUSTIFICATIONS = {
     "w15-adversarial-audit": {"kind": BUILDER_WRITES},
     "w16-adversarial-audit": {"kind": BUILDER_WRITES},
     "final-head-export-tracking": {"kind": BUILDER_WRITES},
+    "owner-decision-dossier": {"kind": BUILDER_WRITES},
 }
 
 

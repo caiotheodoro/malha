@@ -86,7 +86,8 @@
         prereg-v3-owner-package prereg-v3-owner-check prereg-v3-preflight prereg-v3-postflight \
         prereg-v3-execution-pack prereg-v3-execution-check prereg-v3-verify-object prereg-v3-stage \
         prereg-v3-certificate prereg-v3-certificate-check prereg-v3-certificate-gate prereg-v3-observe \
-        prereg-v3-packet prereg-v3-packet-check prereg-v3-packet-gate
+        prereg-v3-packet prereg-v3-packet-check prereg-v3-packet-gate \
+        owner-decision-dossier owner-decision-dossier-check
 
 # A Tesseract 5 installed by scripts/install_tesseract5.sh is used unless the
 # caller already chose a binary. Without either, the binary on PATH is used.
@@ -1128,6 +1129,12 @@ fp-adjudication-owner-cascade-agenda:  ## D240: print the exact operator agenda:
 
 fp-adjudication-owner-cascade-drills:  ## D240: rerun the artifact-appearance and rollback cascade drills on temporary placeholder files; writes nothing in the repository
 	uv run python scripts/fp_adjudication_owner_cascade.py drills
+
+owner-decision-dossier:  ## D241: write the consolidated owner-decision execution dossier across prereg-v3, Hugging Face, arXiv, human FP adjudication, revenue field, seed-521 and the guarded close; makes no decision
+	uv run python scripts/owner_decision_execution_dossier.py
+
+owner-decision-dossier-check:  ## D241: regenerate in memory and byte-check the dossier and rendering; verify exact artifacts, consequences, rollback, commands, open states and no owner decision
+	uv run python scripts/owner_decision_execution_dossier.py --check
 
 fp-status:   ## D082: progress of the hand audit per filed sheet (counts only, no code)
 	uv run python scripts/fp_review.py status

@@ -18826,3 +18826,42 @@ mutation tests in `tests/test_skip_reconciliation.py`, rebuild the two skip
 reconciliation files, and delete this entry. Reversal restores the verifier's
 undeclared-site failure and the hidden-mutation blind spots; it does not weaken
 any other skip gate, change a receipt, or alter frozen or scientific inputs.
+
+## D244 (wave-18 lane `w16-metadata-test-whitespace-repair`) — POST HOC: the wave-16 metadata audit reads `CITATION.cff` whitespace-insensitively, matching its own scanner and YAML folding, while a mutation control refuses a directional return in either direction (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. `CITATION.cff` is not edited and its direction-neutral
+wording is unchanged. No agent episode was run or rescored, no provider was
+called, no full test tier or pool reproduction was run, and no registered
+point, interval, decision or status changes. Nothing was tagged, uploaded,
+submitted or opened as a pull request.
+
+- **Finding answered.** The wave-17 independent verifier found that
+  `tests/test_w16_adversarial_audit.py` searched for the contiguous bytes of
+  the direction-neutral phrase while `CITATION.cff` is a folded YAML scalar
+  whose line break folds to a space. The audit program's own wording scanner
+  already normalizes whitespace; the direct assertion did not. That was a
+  test integration defect, not a scientific wording defect.
+- **Repair.** The assertion now reads the citation text through the audit
+  program's whitespace-normalizing reader before testing the phrase. The
+  scientific sentence remains `not resolved in either direction`; neither a
+  directional nor a reverse-directional claim is introduced.
+- **Regression control.** A parametrized mutation in the same focused test
+  file replaces that phrase in memory with each refused directional wording,
+  folds the inserted wording across a line break, and requires the audit
+  scanner to count the mutation in `CITATION.cff`. A scanner that again
+  required contiguous bytes fails the control. This is a control on
+  detection, not a newly measured result, and it does not mutate the
+  committed citation file.
+- **Boundary.** This entry repairs only the whitespace-sensitive assertion
+  and adds its control. It does not close the other wave-17 verifier
+  findings, refresh any stale generated artifact, declare a skip site, close
+  the wave, or make hosted continuous-integration evidence green.
+
+Reversal clause: revert the test-file change and this entry. Reversal
+restores the verifier's exact failing assertion but does not change the
+citation metadata, any scientific wording, any frozen file or any sealed
+input. If a later entry chooses to repair the YAML layout instead, it must
+preserve the same direction-neutral sentence and keep a mutation control for
+both directions.

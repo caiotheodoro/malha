@@ -1,0 +1,114 @@
+{
+  "decision": "D244",
+  "integrated_head": {
+    "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+    "subject": "results/ci: closing order of wave w17 as a fixed point, the pushed-head entry of walk 2 (e44338c7d63a, the commit origin held after step 3): changes results/ci/ only (results/ci/closure_fixedpoint.py)"
+  },
+  "lane": "lane-check-closedwave-experiment-completion",
+  "limits": [
+    "This is pinned historical evidence. It does not say wave 17 never closes later.",
+    "Only recipes and entry-program blobs are compared; imported modules are outside the comparison, as in D202.",
+    "The record runs neither target and is not a validation run of the pinned head.",
+    "A future experiment may use a different closed wave if the entry-program bytes are unchanged there."
+  ],
+  "reading": {
+    "applicable_current_byte_experiment_missing_at_pin": true,
+    "closed_wave_pair_missing_at_pin": true,
+    "false_promotion_refused": "neither target is promoted; both remain worker-only until an experiment record applicable to their current recipe and entry-program bytes says holds_at_both",
+    "future_evidence": "once a wave containing the unchanged entry-program bytes has closed, run `make lane-check-tier-experiment RECEIPT_COMMIT=<that wave's receipt commit> CLOSED_HEAD=<that wave's closed head> ONLY=\"slot-handover-rehearsal-check revenue-field-cascade-check\" MERGE=1`, refresh the lane-tier build, and only then let the static promotion rule act",
+    "kind": "principled_non_applicability",
+    "statement": "The D202 experiment is defined on the receipt commit and closed head of one closed wave. At the pinned wave-17 integrated head, wave 17 had no receipts_closed ledger event and no closing record, while the committed holds-at-both rows for these targets were not applicable to the entry-program bytes at that head. Re-running the wave-16 pair would measure superseded programs, so no focused closed-head experiment could honestly be recorded from this state."
+  },
+  "schema": "malha-lane-closedwave-debt/1",
+  "targets": [
+    {
+      "applicable_holds_at_both_at_pin": [],
+      "committed_experiment_rows_at_pin": [
+        {
+          "applicable_to_pin_entry_bytes": false,
+          "closed_head": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+          "not_applicable_because": [
+            "entry_program_blob_differs"
+          ],
+          "program_bytes": [
+            {
+              "experiment_receipt_blob": "e378d1ae1dcabaeff790b2b0f09d6eb28ca4f9f6",
+              "path": "results/ci/slot_handover.py",
+              "pin_blob": "cd1f2cfd0074edb25456ff8d90720818320ed9c3",
+              "same_bytes": false
+            }
+          ],
+          "receipt_commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+          "recipe_same_as_pin": true,
+          "record": "results/lane_check_tier/experiment_0d78a2977afa_b88177841097.json",
+          "record_sha256": "d6a5dbbe98f67fcbaaf9739927af083894463d3a25d089499dfed834b3da4777",
+          "verdict": "holds_at_both"
+        }
+      ],
+      "conclusion": "no_current_byte_closed_wave_experiment_at_pin",
+      "entry_programs_at_pin": [
+        {
+          "git_blob": "cd1f2cfd0074edb25456ff8d90720818320ed9c3",
+          "path": "results/ci/slot_handover.py"
+        }
+      ],
+      "recipe_at_pin": [
+        "results/ci/slot_handover.py rehearse --check"
+      ],
+      "recipe_problem_at_pin": null,
+      "required_future_evidence": "after a wave containing these entry-program bytes closes, run the D202 two-commit experiment for this target at that wave's receipt commit and closed head; a wave-16 rerun would measure the superseded bytes again",
+      "target": "slot-handover-rehearsal-check"
+    },
+    {
+      "applicable_holds_at_both_at_pin": [],
+      "committed_experiment_rows_at_pin": [
+        {
+          "applicable_to_pin_entry_bytes": false,
+          "closed_head": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+          "not_applicable_because": [
+            "entry_program_blob_differs"
+          ],
+          "program_bytes": [
+            {
+              "experiment_receipt_blob": "aa60fe307da5ac5ece8bdfabe564cc3a34ac5e6c",
+              "path": "scripts/revenue_field_execution_deepening.py",
+              "pin_blob": "383ac359a407e223a0494343c096e33b84243fa7",
+              "same_bytes": false
+            }
+          ],
+          "receipt_commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+          "recipe_same_as_pin": true,
+          "record": "results/lane_check_tier/experiment_0d78a2977afa_b88177841097.json",
+          "record_sha256": "d6a5dbbe98f67fcbaaf9739927af083894463d3a25d089499dfed834b3da4777",
+          "verdict": "holds_at_both"
+        }
+      ],
+      "conclusion": "no_current_byte_closed_wave_experiment_at_pin",
+      "entry_programs_at_pin": [
+        {
+          "git_blob": "383ac359a407e223a0494343c096e33b84243fa7",
+          "path": "scripts/revenue_field_execution_deepening.py"
+        }
+      ],
+      "recipe_at_pin": [
+        "scripts/revenue_field_execution_deepening.py cascade-check"
+      ],
+      "recipe_problem_at_pin": null,
+      "required_future_evidence": "after a wave containing these entry-program bytes closes, run the D202 two-commit experiment for this target at that wave's receipt commit and closed head; a wave-16 rerun would measure the superseded bytes again",
+      "target": "revenue-field-cascade-check"
+    }
+  ],
+  "wave": "w17",
+  "wave17_closure_at_pin": {
+    "closed_wave_pair_available_at_pin": false,
+    "closing_outcome_present": false,
+    "closing_record_present": false,
+    "ledger_path": "results/ci/walks/w17.jsonl",
+    "ledger_row_count": 6,
+    "ledger_sha256": "082321636770a9409fb52e4137b460f294f9f669f4630349d33de9adeb31f314",
+    "receipts_closed_events": 0,
+    "terminal_event": "pushed_head_entry",
+    "terminal_seq": 6
+  },
+  "what": "a pinned historical record that, at the wave-17 pushed integrated head, no closed-wave lane-check experiment of the current entry-program bytes existed for the two targets left worker-only by D243; it is evidence about that commit, not a live closure gate"
+}

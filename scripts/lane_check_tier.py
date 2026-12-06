@@ -189,7 +189,9 @@ TABLE = [
     row("slot-handover-rehearsal-check", "D203", CHECK, WORKER,
         "reads and rehearses on results/ci/, so no receipt covers it. The wave-16 experiment is of "
         "entry-program bytes before the wave-17 hand-over pin was typed and is superseded under the "
-        "byte-applicability rule; a closed-wave experiment of the current bytes is still owed",
+        "byte-applicability rule. D244 pins why no current-byte experiment could exist at the wave-17 "
+        "post-integration state (results/lane_check_tier/W17_CLOSEDWAVE_DEBT.md); a closed-wave "
+        "experiment of the current bytes is still owed",
         wanted=CLOSED),
     row("slot-handover-rehearsal", "D203", BUILDER, WORKER, "writes the rehearsal record"),
     row("slot-handover-plan", "D203", TOOL, WORKER, "prints the steps of the hand-over; judges nothing, writes nothing"),
@@ -303,8 +305,10 @@ TABLE = [
     row("revenue-field-cascade-check", "D229", CHECK, WORKER,
         "merge-maintenance across artifacts whose strong rebuilds are worker-only; its cheap freshness "
         "checks scan the closing slot without counting it, so no receipt covers it. The wave-16 experiment "
-        "is of pre-hardening entry-program bytes and is superseded under the byte-applicability rule; a "
-        "closed-wave experiment of the hardened bytes is still owed",
+        "is of pre-hardening entry-program bytes and is superseded under the byte-applicability rule. "
+        "D244 pins why no current-byte experiment could exist at the wave-17 post-integration state "
+        "(results/lane_check_tier/W17_CLOSEDWAVE_DEBT.md); a closed-wave experiment of the hardened "
+        "bytes is still owed",
         wanted=CLOSED),
     row("revenue-field-cascade", "D229", BUILDER, WORKER, "writes the cascade report"),
     # D221: the audit of the wave-14 head

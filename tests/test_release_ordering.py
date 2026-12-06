@@ -177,6 +177,10 @@ def test_release_derived_evidence_is_visible_but_is_not_source_movement(closed, 
     assert f["downstream_evidence_paths_changed_since"] == [rel]
     assert f["strict_d095"]["downstream_evidence_paths_it_counts"] == [rel]
     assert f["strict_d095"]["fresh"] is False
+    rec = ro.determined(repo, s)
+    assert rec["paths_that_differ_from_the_published_commit"][ro.DOWNSTREAM_EVIDENCE] == [rel]
+    rec["publish_dry_run"] = {"observed": False, "why": "a rendering control, not a publish run"}
+    assert "Release-derived evidence is not a D107 layer" in ro.render_record(rec)
 
 
 def test_an_index_rebuilt_from_a_later_commit_is_not_covered_by_the_older_receipts(closed):

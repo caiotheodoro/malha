@@ -11,7 +11,8 @@ with a tree that included the files written after it.
 This script fixes the layers and what each may name, so that every check is a
 comparison of contents and all of them hold at one commit:
 
-    source      every tracked path that is in no layer below
+    source      every tracked path that is in no layer below and is not the
+                exactly named release-derived evidence of PROOF_DOWNSTREAM
     index       release/                       names the source commit S
     preflight   the paper preflight report     quotes S for each index
     cross_gzip  the D089 receipt and its note  was measured from S
@@ -22,7 +23,8 @@ A layer file names S, or a hash of the tree without its own layer and the ones
 after it. It never names the commit that carries it. HEAD is `closed` when
 
   - both indexes name one commit S that HEAD descends from,
-  - HEAD differs from S only in layer paths (equal source digests),
+  - HEAD differs from S only in layer paths and the exactly named release-derived
+    evidence paths (equal source digests),
   - the preflight quotes S, the cross-gzip receipt and the package section of
     the offline proof were measured from S with the builders HEAD has, and
   - the three CI receipts are green, about the contents of HEAD, and not stored or
@@ -32,6 +34,11 @@ Every check reads contents, so the order is enforced by the checks: redoing a
 layer changes what the later ones are about, and they stop holding until they
 are redone. `stale` means a source path changed since S (start again at the
 index); `open` names the first layer that does not hold and its command.
+Release-derived evidence is reported separately: regenerating it after the proof
+layer is not source movement, but because it is outside results/ci/ its bytes are
+inside the content hash the CI receipts and the closure record cover. Lane-tier
+probe products are not in that closed exception; they are source evidence and
+must be current before S is chosen.
 
     uv run python scripts/release_ordering.py status      # verdict for HEAD; exit 0 only when closed
     uv run python scripts/release_ordering.py invariants  # what must hold on any branch (in the test suite)

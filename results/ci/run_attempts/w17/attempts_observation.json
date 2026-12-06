@@ -1,0 +1,327 @@
+{
+ "what": "every attempt of one GitHub Actions run as returned by the REST API: the run, each attempt, the jobs of each attempt with their steps and annotations, and the artifacts of the run; trimmed to the keys read by results/ci/run_attempts.py; no actor is stored",
+ "decision": "D204",
+ "repository": "caiotheodoro/malha",
+ "workflow_file": ".github/workflows/repro.yml",
+ "observed_at_utc": "2026-12-06T07:13:09Z",
+ "wave": "w17",
+ "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+ "branch": "hillclimb/w17-integrated-malha",
+ "remote_head_of_branch_at_observation": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+ "run_id": 47609288235,
+ "run": {
+  "id": 47609288235,
+  "run_attempt": 1,
+  "event": "push",
+  "path": ".github/workflows/repro.yml",
+  "status": "completed",
+  "conclusion": "failure",
+  "head_branch": "hillclimb/w17-integrated-malha",
+  "head_sha": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+  "created_at": "2026-12-06T04:39:37Z",
+  "updated_at": "2026-12-06T05:21:55Z",
+  "run_started_at": "2026-12-06T04:39:37Z",
+  "html_url": "https://github.com/caiotheodoro/malha/actions/runs/47609288235"
+ },
+ "attempts": [
+  {
+   "id": 47609288235,
+   "run_attempt": 1,
+   "event": "push",
+   "path": ".github/workflows/repro.yml",
+   "status": "completed",
+   "conclusion": "failure",
+   "head_branch": "hillclimb/w17-integrated-malha",
+   "head_sha": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+   "created_at": "2026-12-06T04:39:37Z",
+   "updated_at": "2026-12-06T05:21:55Z",
+   "run_started_at": "2026-12-06T04:39:37Z",
+   "jobs": [
+    {
+     "id": 145955064826,
+     "name": "fresh-clone-tex",
+     "run_attempt": 1,
+     "head_sha": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+     "status": "completed",
+     "conclusion": "failure",
+     "created_at": "2026-12-06T04:39:49Z",
+     "started_at": "2026-12-06T04:39:51Z",
+     "completed_at": "2026-12-06T05:21:54Z",
+     "runner_id": 1000006034,
+     "runner_os_label": "ubuntu-22.04",
+     "steps": [
+      {
+       "number": 1,
+       "name": "Set up job",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T04:39:52Z",
+       "completed_at": "2026-12-06T04:39:53Z"
+      },
+      {
+       "number": 2,
+       "name": "Run actions/checkout@v4",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T04:39:53Z",
+       "completed_at": "2026-12-06T04:40:08Z"
+      },
+      {
+       "number": 3,
+       "name": "Run astral-sh/setup-uv@v6",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T04:40:08Z",
+       "completed_at": "2026-12-06T04:40:10Z"
+      },
+      {
+       "number": 4,
+       "name": "TeX Live and poppler from the distribution (no recommends, as on the machine that wrote the manifest)",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T04:40:10Z",
+       "completed_at": "2026-12-06T04:41:11Z"
+      },
+      {
+       "number": 5,
+       "name": "Bootstrap (locked env + pinned Tesseract 5)",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T04:41:11Z",
+       "completed_at": "2026-12-06T04:41:17Z"
+      },
+      {
+       "number": 6,
+       "name": "every step of the extended tier, then arxiv-check and paper-preflight-check",
+       "status": "completed",
+       "conclusion": "failure",
+       "started_at": "2026-12-06T04:41:17Z",
+       "completed_at": "2026-12-06T05:21:52Z"
+      },
+      {
+       "number": 7,
+       "name": "Job summary (step table, failing and skipped tests by name)",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T05:21:52Z",
+       "completed_at": "2026-12-06T05:21:52Z"
+      },
+      {
+       "number": 8,
+       "name": "Upload receipt, JUnit report and step logs",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T05:21:52Z",
+       "completed_at": "2026-12-06T05:21:53Z"
+      },
+      {
+       "number": 15,
+       "name": "Post Run astral-sh/setup-uv@v6",
+       "status": "completed",
+       "conclusion": "skipped",
+       "started_at": "2026-12-06T05:21:53Z",
+       "completed_at": "2026-12-06T05:21:53Z"
+      },
+      {
+       "number": 16,
+       "name": "Post Run actions/checkout@v4",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T05:21:53Z",
+       "completed_at": "2026-12-06T05:21:53Z"
+      },
+      {
+       "number": 17,
+       "name": "Complete job",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T05:21:53Z",
+       "completed_at": "2026-12-06T05:21:53Z"
+      }
+     ],
+     "annotations": [
+      {
+       "annotation_level": "warning",
+       "message": "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4, astral-sh/setup-uv@v6. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+      },
+      {
+       "annotation_level": "failure",
+       "message": "Process completed with exit code 1."
+      }
+     ]
+    },
+    {
+     "id": 145955064988,
+     "name": "fresh-clone",
+     "run_attempt": 1,
+     "head_sha": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+     "status": "completed",
+     "conclusion": "failure",
+     "created_at": "2026-12-06T04:39:49Z",
+     "started_at": "2026-12-06T04:39:52Z",
+     "completed_at": "2026-12-06T05:14:44Z",
+     "runner_id": 1000006033,
+     "runner_os_label": "ubuntu-24.04",
+     "steps": [
+      {
+       "number": 1,
+       "name": "Set up job",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T04:39:53Z",
+       "completed_at": "2026-12-06T04:39:55Z"
+      },
+      {
+       "number": 2,
+       "name": "Run actions/checkout@v4",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T04:39:55Z",
+       "completed_at": "2026-12-06T04:40:17Z"
+      },
+      {
+       "number": 3,
+       "name": "Run astral-sh/setup-uv@v6",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T04:40:17Z",
+       "completed_at": "2026-12-06T04:40:20Z"
+      },
+      {
+       "number": 4,
+       "name": "Bootstrap (locked env + pinned Tesseract 5)",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T04:40:20Z",
+       "completed_at": "2026-12-06T04:40:25Z"
+      },
+      {
+       "number": 5,
+       "name": "lint, tests, privacy, provenance, frozen gate, rebuild byte-identity, pool sample, export/realism/missing-cells checks",
+       "status": "completed",
+       "conclusion": "failure",
+       "started_at": "2026-12-06T04:40:25Z",
+       "completed_at": "2026-12-06T05:14:40Z"
+      },
+      {
+       "number": 6,
+       "name": "Job summary (step table, failing and skipped tests by name)",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T05:14:40Z",
+       "completed_at": "2026-12-06T05:14:40Z"
+      },
+      {
+       "number": 7,
+       "name": "Upload receipt, JUnit report and step logs",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T05:14:40Z",
+       "completed_at": "2026-12-06T05:14:42Z"
+      },
+      {
+       "number": 13,
+       "name": "Post Run astral-sh/setup-uv@v6",
+       "status": "completed",
+       "conclusion": "skipped",
+       "started_at": "2026-12-06T05:14:42Z",
+       "completed_at": "2026-12-06T05:14:42Z"
+      },
+      {
+       "number": 14,
+       "name": "Post Run actions/checkout@v4",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T05:14:42Z",
+       "completed_at": "2026-12-06T05:14:42Z"
+      },
+      {
+       "number": 15,
+       "name": "Complete job",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-06T05:14:42Z",
+       "completed_at": "2026-12-06T05:14:42Z"
+      }
+     ],
+     "annotations": [
+      {
+       "annotation_level": "warning",
+       "message": "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4, astral-sh/setup-uv@v6. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+      },
+      {
+       "annotation_level": "failure",
+       "message": "Process completed with exit code 1."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "artifacts": [
+  {
+   "id": 15971469937,
+   "name": "validation-receipt-full-f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+   "size_in_bytes": 143382,
+   "expired": false,
+   "digest": "sha256:816b0c074c171fb9b3a7e1188049e05191632958c1ced318495d68ece98cf739",
+   "created_at": "2026-12-06T05:21:53Z",
+   "zip_sha256": "816b0c074c171fb9b3a7e1188049e05191632958c1ced318495d68ece98cf739",
+   "members": [
+    "logs/arxiv_check.log",
+    "logs/ci_final_head_check.log",
+    "logs/export_check.log",
+    "logs/frozen_gate.log",
+    "logs/junit.xml",
+    "logs/lane_check_tier.log",
+    "logs/lint.log",
+    "logs/missing_cells_backtest_check.log",
+    "logs/missing_cells_plan_check.log",
+    "logs/paper_preflight_check.log",
+    "logs/privacy_gate.log",
+    "logs/provenance_gate.log",
+    "logs/realism_check.log",
+    "logs/repro_pool_sample.log",
+    "logs/repro_v22.log",
+    "logs/test.log",
+    "validation_receipt.json"
+   ],
+   "receipt": {
+    "member": "validation_receipt.json",
+    "sha256": "3610051097ffdcdbca713ed8e5eadf495988935eee5521c3968805832d401e44",
+    "stored_as": "results/ci/run_attempts/w17/receipts/15971469937.json"
+   }
+  },
+  {
+   "id": 15971951840,
+   "name": "validation-receipt-f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+   "size_in_bytes": 141621,
+   "expired": false,
+   "digest": "sha256:c3f3e2416730d0c8b2c8f91b0b10d155022913374f5846422afb61f4d8f1e6b8",
+   "created_at": "2026-12-06T05:14:42Z",
+   "zip_sha256": "c3f3e2416730d0c8b2c8f91b0b10d155022913374f5846422afb61f4d8f1e6b8",
+   "members": [
+    "logs/ci_final_head_check.log",
+    "logs/export_check.log",
+    "logs/frozen_gate.log",
+    "logs/junit.xml",
+    "logs/lane_check_tier.log",
+    "logs/lint.log",
+    "logs/missing_cells_backtest_check.log",
+    "logs/missing_cells_plan_check.log",
+    "logs/privacy_gate.log",
+    "logs/provenance_gate.log",
+    "logs/realism_check.log",
+    "logs/repro_pool_sample.log",
+    "logs/repro_v22.log",
+    "logs/test.log",
+    "validation_receipt.json"
+   ],
+   "receipt": {
+    "member": "validation_receipt.json",
+    "sha256": "54878bb0c9198d23d06b75175246b7a08e5513c309c1bc6fdb0bfc45df2801ca",
+    "stored_as": "results/ci/run_attempts/w17/receipts/15971951840.json"
+   }
+  }
+ ]
+}

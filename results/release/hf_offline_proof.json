@@ -1366,7 +1366,7 @@
     {
      "check": "bundle members have one mtime and no owner",
      "member_mtime": [
-      1796594137
+      1796595443
      ],
      "ok": true
     },
@@ -1383,7 +1383,7 @@
     },
     {
      "check": "the bundles hold the tree of the source commit, blob for blob and mode for mode",
-     "commit": "c2c5a1bfe108ea099277d00cdc03464186c4cc38",
+     "commit": "a664d5496e39c4bda4313d168e3b668ed3441de7",
      "differing": [],
      "excluded_prefix": "release/",
      "extra": [],
@@ -1411,13 +1411,13 @@
      "ok": true
     }
    ],
-   "commit": "c2c5a1bfe108ea099277d00cdc03464186c4cc38",
+   "commit": "a664d5496e39c4bda4313d168e3b668ed3441de7",
    "compared_with_git": true,
    "n_checks": 16,
    "n_failed": 0,
    "ok": true
   },
-  "commit_invariant_sha256": "1a12808029ed7de5cda4cc9f8310ae7adcb1ef056f1a17668616e15537974116",
+  "commit_invariant_sha256": "12b0a8c0fef321b374239f4d0ab4907c59eb58a3bf573152bf2a7b65db519be9",
   "dry_run_replay": {
    "cli_calls": [],
    "exits": [
@@ -1463,7 +1463,7 @@
   "index": "release/hf-v2.2",
   "n_files": 442,
   "rebuild_audit": {
-   "commit": "c2c5a1bfe108ea099277d00cdc03464186c4cc38",
+   "commit": "a664d5496e39c4bda4313d168e3b668ed3441de7",
    "compared_with_git": true,
    "n_checks": 16,
    "n_failed": 0,
@@ -1493,10 +1493,10 @@
    "verdict": "identical"
   },
   "source": {
-   "commit": "c2c5a1bfe108ea099277d00cdc03464186c4cc38",
-   "commit_time": 1796594137,
+   "commit": "a664d5496e39c4bda4313d168e3b668ed3441de7",
+   "commit_time": 1796595443,
    "repository": "https://github.com/caiotheodoro/malha",
-   "tree": "9f635b9cdadd56cfe3fb80c71476381971ed4838"
+   "tree": "4575ac2f32fd15a3f77a9ee92618502e372567af"
   }
  },
  "schema": "malha-hf-offline-proof/1",

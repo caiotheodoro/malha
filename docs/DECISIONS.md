@@ -17697,3 +17697,79 @@ the archive commit makes wave 15 the open wave again (D190's clause).
 Reverting the renumbering repair does not change any lane's content but
 restores the collision it repaired. Any reversal changes files outside
 `results/ci/` and so restarts the D107 order.
+
+## D233 (wave-17 lane `container-final-head-full-pool-evidence-deepening`) — POST HOC: exact-image local sample container evidence is refreshed at the wave-16 integrated final head, a generated machine-readable matrix separates exact-reference, same-input and historical container rows, and the full-pool/hosted/third-party absences remain explicit rather than being filled by the sample (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v22/` or `results/ci/` is changed.
+The worlds regenerated here were scratch inside a container and were removed
+with it; no provider was called and no registered number, interval, decision
+or reading changes. Nothing was tagged, uploaded, deposited, submitted or
+opened as a pull request, and no image was pushed to a registry.
+
+- **Finding answered.** The wave-16 independent verifier's first non-blocking
+  finding: full-pool, hosted/third-party and exact-final-head container
+  evidence remained absent. D224 had made the wave-15 integrated head current
+  input evidence, but had not built or run the container at the wave-16 final
+  head itself.
+- **What was run.** Before any lane edit, Docker built an image from
+  `b881778410975b6e172cf2c6d17b8ab668ac1cb4` by `git archive` through the D201
+  harness. The sample pool check then ran inside the exact inspected image id
+  with no network, two container CPUs and two pool workers.
+  `results/repro/pool_env/container_receipt_w17.json` is the receipt. Its
+  outcome, versions, image id, in-container git comparison, Pillow layout
+  reading, counts and inner D193 receipt are fields of that file and are not
+  typed here. No full-pool world was regenerated.
+- **What the receipt closes and what it does not.** The receipt is exact-head
+  local sample container evidence for the wave-16 integrated final head. It is
+  not exact evidence for the wave-17 lane head that commits it, because that
+  later commit is a different commit. It is not a full-pool reproduction, not
+  a hosted run, not third-party evidence and not evidence on another machine.
+  The full-pool container command remains implemented and dry-run printable,
+  but the all-world regeneration was not executed in this worker phase under
+  the wave resource limits. That absence is therefore still a result-shaped
+  absence, not a gap papered over by the sample.
+- **Machine-readable deepening.** `scripts/repro_pool_evidence.py` writes and
+  checks `results/repro/pool_env/container_evidence_matrix_w16.json`. The
+  matrix is deterministic and timestamp-free. Against the wave-16 reference
+  commit it classifies every tracked container receipt as exact-reference,
+  same-input or historical; records the differing input paths; separates the
+  sample/full bit from input currency and commit exactness; and lists the
+  full-pool, hosted and third-party container evidence absent from the tracked
+  container receipts. The check recomputes the matrix from the receipts and
+  git objects and rejects stale or edited bytes. Semantic controls reject a
+  sample row promoted to full-pool evidence, a non-exact row labelled exact,
+  a local row that omits its hosted/third-party exclusion, and an aggregate
+  full-pool claim unsupported by a full row. A same-input receipt remains
+  current-input evidence only; it is never exact-reference execution.
+- **Harness bookkeeping.** The pool-input path list used to judge input
+  staleness is now a named constant of `scripts/repro_pool_container.py`, so
+  the receipt checker and the matrix read the same list. No harness verdict,
+  refusal, exact-image rule, scope rule or test oracle is weakened.
+  `repro-pool-evidence-check` is a receipt-tier lane-check row because it is
+  read-only, opens nothing under `results/ci/`, runs no docker or Tesseract
+  and regenerates no world; its probe and generated lane-tier coverage were
+  refreshed for that row alone. Following the worker-lane boundary of earlier
+  waves, the decision-range macro, tag statement, paper PDFs and arXiv
+  package are not rebuilt here; that cascade belongs to integration once the
+  wave's entries are renumbered.
+- **Hosted and third-party boundary.** The hosted workflow remains route C
+  for the pool sample outside a container, and exact-final-head hosted suite
+  evidence is a separate final-head evidence problem. This lane neither
+  retroactively creates a container workflow run of the wave-16 head nor
+  treats the ordinary hosted workflow as a container reproduction. The matrix
+  therefore says only what the tracked container receipts show: no hosted or
+  third-party container reproduction is present there.
+
+Reversal clause: remove `results/repro/pool_env/container_receipt_w17.json`,
+`results/repro/pool_env/container_evidence_matrix_w16.json`,
+`scripts/repro_pool_evidence.py`, `tests/test_repro_pool_evidence.py`, the
+wave-17 receipt test and runbook paragraphs, the `repro-pool-evidence-check`
+Makefile target and lane-check row, the probe and coverage rows generated for
+it, the input-path constant extraction in `scripts/repro_pool_container.py`,
+and this entry. The state is then again D224's: current-input local sample
+container evidence at the wave-15 integrated head, with no exact-wave-16-head
+container receipt and with the full-pool/hosted/third-party container debts
+standing. Reverting this entry does not alter the frozen files, the committed
+pool manifests, any image or any remote ref.

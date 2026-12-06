@@ -1,12 +1,12 @@
 {
-  "aggregate_or_suite_targets": 29,
+  "aggregate_or_suite_targets": 30,
   "base": "62cec51bc672fddd502334ccdcef64a147e90898",
   "decision": "D223",
   "extends": "D202",
   "placements": {
     "closed_head_tier": 4,
     "existing_gate": 1,
-    "receipt_tier": 19,
+    "receipt_tier": 20,
     "suite": 5,
     "worker_only": 60
   },
@@ -16,7 +16,7 @@
     "the coverage denominator is targets, not checks: most worker-only rows write or operate artifacts"
   ],
   "schema": "malha-lane-check-aggregate-coverage/1",
-  "targets": 89,
+  "targets": 90,
   "what": "the aggregate-coverage reading of the lane-check table: which rows run in the receipt or closed-head tier, an existing gate or the suite, and why each worker-only row is outside; derived from scripts/lane_check_tier.py, with no typed count",
   "worker_only": {
     "by_kind": {

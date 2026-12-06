@@ -11,7 +11,7 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 
 ## Aggregate coverage reading (D223)
 
-- `29` of `89` rows are in the receipt tier, the closed-head tier, an existing gate or the suite. The rest are not a pile of unaggregated checks: `48` of `60` worker-only rows are builders or tools, and `12` are checks.
+- `30` of `90` rows are in the receipt tier, the closed-head tier, an existing gate or the suite. The rest are not a pile of unaggregated checks: `48` of `60` worker-only rows are builders or tools, and `12` are checks.
 - Worker-only rows by machine-checked justification: `awaiting_closed_experiment` 8, `builder_writes_artifacts` 20, `covered_strong_check` 3, `receipt_blocked_by_results_ci` 1, `tool_clone_state` 2, `tool_host_or_network` 10, `tool_needs_argument` 6, `tool_operator_convenience` 9, `tool_superseded_aggregate` 1.
 - A `covered_strong_check` stays runnable by hand and names the aggregate check covering the same artifact; an `awaiting_closed_experiment` row names the closed-head tier and is refused once an experiment saw it hold at both commits; `receipt_blocked_by_results_ci` is the one recorded receipt-tier exception.
 - Worker-only checks: `revenue-field-deepening-check` (receipt_blocked_by_results_ci, wants `receipt_tier`); `seed521-blast-radius-build-check` (covered_strong_check, covered by `seed521-blast-radius-check`); `slot-handover-rehearsal-check` (awaiting_closed_experiment, wants `closed_head_tier`); `run-attempts-check` (awaiting_closed_experiment, wants `closed_head_tier`); `seed521-owner-readiness-build-check` (covered_strong_check, covered by `seed521-owner-readiness-check`); `w13-adversarial-audit-check` (awaiting_closed_experiment, wants `closed_head_tier`); `fp-adjudication-execution-automation-check` (covered_strong_check, covered by `fp-adjudication-execution-automation-verify`); `revenue-field-cascade-check` (awaiting_closed_experiment, wants `closed_head_tier`); `w14-adversarial-audit-check` (awaiting_closed_experiment, wants `closed_head_tier`); `final-head-transport-check` (awaiting_closed_experiment, wants `closed_head_tier`); `final-head-transport-scope-check` (awaiting_closed_experiment, wants `closed_head_tier`); `w15-adversarial-audit-check` (awaiting_closed_experiment, wants `closed_head_tier`).
@@ -53,6 +53,7 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 | `repro-pool-full-receipt` | D216 | tool | worker_only |  | not probed | not run | tool_host_or_network | regenerates every selected pool world on the host; needs the pinned Tesseract and minutes |
 | `repro-pool-container-full-plan` | D216 | tool | worker_only |  | not probed | not run | tool_operator_convenience | prints the full-pool container command as a dry-run; judges nothing, writes nothing |
 | `repro-pool-container-full-receipt` | D216 | tool | worker_only |  | not probed | not run | tool_host_or_network | regenerates every selected pool world in the container; needs the exact image and minutes |
+| `repro-pool-evidence-check` | D233 | check | receipt_tier | 0 | nothing | not run |  | recomputes the committed matrix from tracked receipts and git objects; runs no docker, no Tesseract and no world regeneration; seconds |
 | `slot-handover-rehearsal-check` | D203 | check | worker_only (wants closed_head_tier) | 0 | 6 generated_directory, 1 program | not run | awaiting_closed_experiment | reads and rehearses on results/ci/, so no receipt covers it; and no experiment record holds it at a receipt commit and at the closed head of one wave, which the closed-head tier asks for: the program did not exist at a closed wave. Run by hand at the hand-over and at the final head |
 | `slot-handover-rehearsal` | D203 | builder | worker_only |  | not probed | not run | builder_writes_artifacts | writes the rehearsal record |
 | `slot-handover-plan` | D203 | tool | worker_only |  | not probed | not run | tool_operator_convenience | prints the steps of the hand-over; judges nothing, writes nothing |
@@ -111,7 +112,7 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 ## The records
 
 - `results/lane_check_tier/COVERAGE.json`: the machine-readable form of the coverage reading above (`12` worker-only checks, `48` worker-only builders/tools).
-- `results/lane_check_tier/PROBE.json`: probed at `e1db796ae304`; 17 of 41 programs opened a file under `results/ci/`.
+- `results/lane_check_tier/PROBE.json`: probed at `b88177841097`; 17 of 42 programs opened a file under `results/ci/`.
 - `results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json`: receipt commit `2f202d1a5328`, closed head `d1f32ae39017`, same contents outside `results/ci/`: yes; flips_to_fail 1, flips_to_hold 1, holds_at_both 12. Flipped to fail: `revenue-field-deepening-check`.
 
 ## What the gate holds (`make lane-check-tier-check`, also in the suite)

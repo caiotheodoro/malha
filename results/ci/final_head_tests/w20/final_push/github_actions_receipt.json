@@ -1,0 +1,368 @@
+{
+ "what": "every validation step run separately at one commit; see scripts/ci_validate.py",
+ "decision": "D080",
+ "tier": "extended",
+ "commit": "d05f21e5daa9a988e6922c06ee51b2946735e984",
+ "validation_run_id": "ci-2435-406edadf7616",
+ "content_tree_sha256": "1d9bf1616dc06f4d4ec3f6fef0da6034a651b17efeb715b62374fb2619f2bb52",
+ "content_tree_excludes": "results/ci/",
+ "tree_clean_before": true,
+ "tree_clean_after": true,
+ "changed_by_validation": [],
+ "runner": "github-actions",
+ "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+ "cpu_count": 4,
+ "tmpdir": "inherited",
+ "omp_thread_limit": null,
+ "tools": {
+  "uv": "uv 0.13.13 (x86_64-unknown-linux-gnu)",
+  "python": "Python 3.12.3",
+  "tesseract": "tesseract 5.5.5",
+  "pdflatex": null,
+  "tectonic": null
+ },
+ "frozen_base": {
+  "ref": "hillclimb/w19-integrated-malha",
+  "commit": "12434422b230c4c2fd244ee0775c91ddc9e9e42e",
+  "role": "previous_integrated_head",
+  "source": "results/provenance/frozen_bases.json",
+  "source_sha256": "643481b921bb2ee31d8c9c41b4e846f7ca0610886302e7b343b561851e60c477",
+  "chain": [
+   {
+    "ref": "v22-exploratory-snapshot",
+    "wave": null,
+    "commit": "a2895a5a8d86ccd5c31f25150dc505c08bf1b916"
+   },
+   {
+    "ref": "hillclimb/w1-integrated-malha",
+    "wave": 1,
+    "commit": "3b2df2f7225ff9fdfdcab2ee9b226ca0f9f42f3d"
+   },
+   {
+    "ref": "hillclimb/w2-integrated-malha",
+    "wave": 2,
+    "commit": "228bb9ba1f6188eb448eed162196e152d4835141"
+   },
+   {
+    "ref": "hillclimb/w3-integrated-malha",
+    "wave": 3,
+    "commit": "556a5f2300a080e75dabcd0ddef6829dfb1ccc2b"
+   },
+   {
+    "ref": "hillclimb/w4-integrated-malha",
+    "wave": 4,
+    "commit": "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110"
+   },
+   {
+    "ref": "hillclimb/w5-integrated-malha",
+    "wave": 5,
+    "commit": "63b2218015b03542151aa6bbfb99f6e7f34398f3"
+   },
+   {
+    "ref": "hillclimb/w6-integrated-malha",
+    "wave": 6,
+    "commit": "771203d0e14e71ac3329ca29db19bd8dd5f75b2d"
+   },
+   {
+    "ref": "hillclimb/w7-integrated-malha",
+    "wave": 7,
+    "commit": "89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a"
+   },
+   {
+    "ref": "hillclimb/w8-integrated-malha",
+    "wave": 8,
+    "commit": "105bd1d23a34f2f1c70e3432e164fea6f81a737d"
+   },
+   {
+    "ref": "hillclimb/w9-integrated-malha",
+    "wave": 9,
+    "commit": "5cb5770d2aeb0003cd34e9c4257e9428d1a2300d"
+   },
+   {
+    "ref": "hillclimb/w10-integrated-malha",
+    "wave": 10,
+    "commit": "4a2db80b694dd805957937721182a8b0f09c7719"
+   },
+   {
+    "ref": "hillclimb/w11-integrated-malha",
+    "wave": 11,
+    "commit": "bdb6ac6ef2b273ad3c5ab32e63bef57b4aecd80c"
+   },
+   {
+    "ref": "hillclimb/w12-integrated-malha",
+    "wave": 12,
+    "commit": "62cec51bc672fddd502334ccdcef64a147e90898"
+   },
+   {
+    "ref": "hillclimb/w13-integrated-malha",
+    "wave": 13,
+    "commit": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8"
+   },
+   {
+    "ref": "hillclimb/w14-integrated-malha",
+    "wave": 14,
+    "commit": "fb33f4917dcae57e57dde80903ae62dcb063365a"
+   },
+   {
+    "ref": "hillclimb/w15-integrated-malha",
+    "wave": 15,
+    "commit": "00df87dc626cf1664900e883d12614b96ff67a0e"
+   },
+   {
+    "ref": "hillclimb/w16-integrated-malha",
+    "wave": 16,
+    "commit": "b881778410975b6e172cf2c6d17b8ab668ac1cb4"
+   },
+   {
+    "ref": "hillclimb/w17-integrated-malha",
+    "wave": 17,
+    "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495"
+   },
+   {
+    "ref": "hillclimb/w18-integrated-malha",
+    "wave": 18,
+    "commit": "911a404e1a251889a5eb555436d31235933eef99"
+   },
+   {
+    "ref": "hillclimb/w19-integrated-malha",
+    "wave": 19,
+    "commit": "12434422b230c4c2fd244ee0775c91ddc9e9e42e"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "step": "lint",
+   "command": "make lint",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "test",
+   "command": "uv run pytest --junitxml=results/generated/ci/logs/junit.xml",
+   "status": "failed",
+   "exit_code": 1,
+   "seconds": 1319,
+   "log_tail": [
+    "  - []",
+    "  + [",
+    "  +     'results/provenance/frozen_bases.json changed since the report was built',",
+    "  +     'the pin-holder census changed since the report was built',",
+    "  + ]",
+    "FAILED tests/test_v3x_seed521_owner_readiness.py::test_check_passes_on_the_committed_files - AssertionError: assert ['the pins, s...port records'] == []",
+    "  ",
+    "  Left contains one more item: 'the pins, searched again now, are not what the report records'",
+    "  ",
+    "  Full diff: (-: missing in left side, +: extra in left side)",
+    "  - []",
+    "  + [",
+    "  +     'the pins, searched again now, are not what the report records',",
+    "  + ]",
+    "24 failed, 2952 passed, 2 skipped in 1318.05s (0:21:58)"
+   ],
+   "tests": {
+    "collected": 2978,
+    "passed": 2952,
+    "failed": [
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[0]",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[1]",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[2]",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[3]",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[4]",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[5]",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[6]",
+     "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[W14_CLOSING.md]",
+     "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[docs/results/ci/W14_CLOSING.md]",
+     "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/CI/W14_CLOSING.md]",
+     "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/ci.md]",
+     "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/ci_notes/W14_CLOSING.md]",
+     "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/release/W14_CLOSING.md]",
+     "tests.test_revenue_field_decision_deepening::test_no_rebuild_and_no_edit_of_the_report_makes_such_a_record_pass",
+     "tests.test_revenue_field_decision_deepening::test_programs_under_the_slot_are_still_read",
+     "tests.test_revenue_field_decision_deepening::test_records_of_later_closing_orders_do_not_move_the_census",
+     "tests.test_revenue_field_decision_deepening::test_the_census_does_not_depend_on_the_order_files_are_listed_or_added",
+     "tests.test_revenue_field_decision_deepening::test_the_census_of_the_report_is_this_trees",
+     "tests.test_revenue_field_decision_deepening::test_the_closing_order_of_wave_13_did_not_move_the_census",
+     "tests.test_revenue_field_decision_deepening::test_the_committed_files_are_the_renderings_and_the_inputs_are_unchanged",
+     "tests.test_revenue_field_execution_deepening::test_the_cascade_report_is_what_the_script_writes_now",
+     "tests.test_revenue_field_execution_deepening::test_the_committed_files_are_what_the_script_writes_now",
+     "tests.test_revenue_field_migration_rehearsal::test_the_committed_files_are_the_renderings_and_the_inputs_are_unchanged",
+     "tests.test_v3x_seed521_owner_readiness::test_check_passes_on_the_committed_files"
+    ],
+    "errors": [],
+    "skipped": [
+     {
+      "test": "tests.test_h5_wording_qualification::test_negative_control_a_pdf_phrase_that_is_not_in_the_pdf_is_reported",
+      "reason": "pdftotext is not on this machine"
+     },
+     {
+      "test": "tests.test_h5_wording_qualification::test_the_committed_pdf_carries_the_qualification",
+      "reason": "pdftotext is not on this machine: the PDF is not read here; make arxiv-check compares the committed PDF with the source"
+     }
+    ],
+    "messages": {
+     "tests.test_revenue_field_decision_deepening::test_the_committed_files_are_the_renderings_and_the_inputs_are_unchanged": "assert ['the census ...on this tree'] == []\n  \n  Left contains 3 more items, first extra item: \"the census of results/revenue_field_deepening/deepening.json is not this tree's (rebuild: make revenue-field-deepening): readers.python_files_read: 411 in the report, 432 on this tree\"\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'the census of results/revenue_fi",
+     "tests.test_revenue_field_decision_deepening::test_the_census_of_the_report_is_this_trees": "assert ['the census ...on this tree'] == []\n  \n  Left contains 3 more items, first extra item: \"the census of results/revenue_field_deepening/deepening.json is not this tree's (rebuild: make revenue-field-deepening): readers.python_files_read: 411 in the report, 432 on this tree\"\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'the census of results/revenue_fi",
+     "tests.test_revenue_field_decision_deepening::test_programs_under_the_slot_are_still_read": "AssertionError: assert 411 == 432\n +  where 432 = len(['data/spec/src/ecd_registros.py', 'data/spec/src/efd_contrib_registros.py', 'docs/article/fig14.py', 'docs/article/fig2.py', 'docs/article/fig3.py', 'docs/article/fig4fix.py', ...])",
+     "tests.test_revenue_field_decision_deepening::test_the_closing_order_of_wave_13_did_not_move_the_census": "AssertionError: assert {'suffixes': ...s', ...}, ...} == {'suffixes': ...s', ...}, ...}\n  \n  Omitting 5 identical items, use -vv to show\n  Differing items:\n[+392 more lines; full report in element text]",
+     "tests.test_revenue_field_decision_deepening::test_records_of_later_closing_orders_do_not_move_the_census": "AssertionError: assert {'suffixes': ...s', ...}, ...} == {'suffixes': ...s', ...}, ...}\n  \n  Omitting 5 identical items, use -vv to show\n  Differing items:\n[+392 more lines; full report in element text]",
+     "tests.test_revenue_field_decision_deepening::test_the_census_does_not_depend_on_the_order_files_are_listed_or_added": "AssertionError: assert 556 == (544 + 1)\n +  where 1 = len({'docs/W14_A_LANE_DOCUMENT.md': '# a record\\n\\nNothing here is about the two figures.\\n'})",
+     "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/ci.md]": "assert 556 == (544 + 1)",
+     "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/ci_notes/W14_CLOSING.md]": "assert 556 == (544 + 1)",
+     "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[docs/results/ci/W14_CLOSING.md]": "assert 556 == (544 + 1)",
+     "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/CI/W14_CLOSING.md]": "assert 556 == (544 + 1)",
+     "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/release/W14_CLOSING.md]": "assert 556 == (544 + 1)",
+     "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[W14_CLOSING.md]": "assert 556 == (544 + 1)",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[0]": "AssertionError: assert {'suffixes': ...s', ...}, ...} == {'suffixes': ...s', ...}, ...}\n  \n  Omitting 5 identical items, use -vv to show\n  Differing items:\n[+392 more lines; full report in element text]",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[1]": "AssertionError: assert {'suffixes': ...s', ...}, ...} == {'suffixes': ...s', ...}, ...}\n  \n  Omitting 5 identical items, use -vv to show\n  Differing items:\n[+392 more lines; full report in element text]",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[2]": "AssertionError: assert {'suffixes': ...s', ...}, ...} == {'suffixes': ...s', ...}, ...}\n  \n  Omitting 5 identical items, use -vv to show\n  Differing items:\n[+392 more lines; full report in element text]",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[3]": "AssertionError: assert {'suffixes': ...s', ...}, ...} == {'suffixes': ...s', ...}, ...}\n  \n  Omitting 5 identical items, use -vv to show\n  Differing items:\n[+392 more lines; full report in element text]",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[4]": "AssertionError: assert {'suffixes': ...s', ...}, ...} == {'suffixes': ...s', ...}, ...}\n  \n  Omitting 5 identical items, use -vv to show\n  Differing items:\n[+392 more lines; full report in element text]",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[5]": "AssertionError: assert {'suffixes': ...s', ...}, ...} == {'suffixes': ...s', ...}, ...}\n  \n  Omitting 5 identical items, use -vv to show\n  Differing items:\n[+392 more lines; full report in element text]",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[6]": "AssertionError: assert {'suffixes': ...s', ...}, ...} == {'suffixes': ...s', ...}, ...}\n  \n  Omitting 5 identical items, use -vv to show\n  Differing items:\n[+392 more lines; full report in element text]",
+     "tests.test_revenue_field_decision_deepening::test_no_rebuild_and_no_edit_of_the_report_makes_such_a_record_pass": "assert ['results/ci/...on this tree'] == ['results/ci/...es not count']\n  \n  Left contains 3 more items, first extra item: \"the census of results/revenue_field_deepening/deepening.json is not this tree's (rebuild: make revenue-field-deepening): readers.python_files_read: 411 in the report, 432 on this tree\"\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    [\n        'results/ci/",
+     "tests.test_revenue_field_execution_deepening::test_the_committed_files_are_what_the_script_writes_now": "AssertionError: assert ['results/rev...t writes now'] == []\n  \n  Left contains 2 more items, first extra item: 'results/revenue_field_execution/execution.json is not what the script writes now'\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'results/revenue_field_execution/execution.json is not what the script '\n  +     'writes now',\n  +     'docs/REVENUE_FIE",
+     "tests.test_revenue_field_execution_deepening::test_the_cascade_report_is_what_the_script_writes_now": "AssertionError: assert ['results/rev...g, execution'] == []\n  \n  Left contains 2 more items, first extra item: 'results/revenue_field_cascade/cascade.json is not what the script writes now'\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'results/revenue_field_cascade/cascade.json is not what the script writes '\n  +     'now',\n  +     'cascade artifacts requir",
+     "tests.test_revenue_field_migration_rehearsal::test_the_committed_files_are_the_renderings_and_the_inputs_are_unchanged": "AssertionError: assert ['results/pro...rt was built'] == []\n  \n  Left contains 2 more items, first extra item: 'results/provenance/frozen_bases.json changed since the report was built'\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'results/provenance/frozen_bases.json changed since the report was built',\n  +     'the pin-holder census changed since the repor",
+     "tests.test_v3x_seed521_owner_readiness::test_check_passes_on_the_committed_files": "AssertionError: assert ['the pins, s...port records'] == []\n  \n  Left contains one more item: 'the pins, searched again now, are not what the report records'\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'the pins, searched again now, are not what the report records',\n  + ]"
+    }
+   }
+  },
+  {
+   "step": "privacy_gate",
+   "command": "make privacy-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 24
+  },
+  {
+   "step": "provenance_gate",
+   "command": "make provenance-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 20
+  },
+  {
+   "step": "frozen_gate",
+   "command": "make frozen-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 3
+  },
+  {
+   "step": "repro_v22",
+   "command": "make repro-v22",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 396
+  },
+  {
+   "step": "repro_pool_sample",
+   "command": "make repro-pool",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 23
+  },
+  {
+   "step": "export_check",
+   "command": "make export-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 26
+  },
+  {
+   "step": "realism_check",
+   "command": "make realism-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 207
+  },
+  {
+   "step": "missing_cells_plan_check",
+   "command": "uv run python scripts/v22_missing_cells.py plan --check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "missing_cells_backtest_check",
+   "command": "uv run python scripts/v22_missing_cells_backtest.py --check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "ci_final_head_check",
+   "command": "make ci-final-head-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "lane_check_tier",
+   "command": "make lane-check-tier",
+   "status": "failed",
+   "exit_code": 2,
+   "seconds": 64,
+   "log_tail": [
+    "seed521-decision-consequence-check: 0 problem(s)",
+    "lane check tier: ok     `make seed521-decision-consequence-check` exit 0, expected 0",
+    "seed521 execution readiness: 0 problem(s)",
+    "lane check tier: ok     `make seed521-execution-readiness-check` exit 0, expected 0",
+    "w16 adversarial audit: ok (record current, rendering current, hosted evidence consistent, wording correction held)",
+    "lane check tier: ok     `make w16-adversarial-audit-check` exit 0, expected 0",
+    "owner decision dossier (D241): current; seven owner items exact; no decision made",
+    "operator-evidence-packet: ok",
+    "lane check tier: ok     `make owner-decision-dossier-check` exit 0, expected 0",
+    "posthoc h5 statistical deepening: committed outputs are current",
+    "lane check tier: ok     `make h5-statistical-check` exit 0, expected 0",
+    "publication evidence package: integrity ok \u2014 GitHub/HF only; no upload, credential or owner decision",
+    "lane check tier: ok     `make publication-evidence-package-check` exit 0, expected 0",
+    "lane check tier: receipt: RED at d05f21e5daa9: 1 of 33 members: seed521-owner-readiness-check",
+    "make: *** [Makefile:854: lane-check-tier] Error 1"
+   ]
+  }
+ ],
+ "failing_tests": [
+  "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[0]",
+  "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[1]",
+  "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[2]",
+  "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[3]",
+  "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[4]",
+  "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[5]",
+  "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[6]",
+  "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[W14_CLOSING.md]",
+  "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[docs/results/ci/W14_CLOSING.md]",
+  "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/CI/W14_CLOSING.md]",
+  "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/ci.md]",
+  "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/ci_notes/W14_CLOSING.md]",
+  "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/release/W14_CLOSING.md]",
+  "tests.test_revenue_field_decision_deepening::test_no_rebuild_and_no_edit_of_the_report_makes_such_a_record_pass",
+  "tests.test_revenue_field_decision_deepening::test_programs_under_the_slot_are_still_read",
+  "tests.test_revenue_field_decision_deepening::test_records_of_later_closing_orders_do_not_move_the_census",
+  "tests.test_revenue_field_decision_deepening::test_the_census_does_not_depend_on_the_order_files_are_listed_or_added",
+  "tests.test_revenue_field_decision_deepening::test_the_census_of_the_report_is_this_trees",
+  "tests.test_revenue_field_decision_deepening::test_the_closing_order_of_wave_13_did_not_move_the_census",
+  "tests.test_revenue_field_decision_deepening::test_the_committed_files_are_the_renderings_and_the_inputs_are_unchanged",
+  "tests.test_revenue_field_execution_deepening::test_the_cascade_report_is_what_the_script_writes_now",
+  "tests.test_revenue_field_execution_deepening::test_the_committed_files_are_what_the_script_writes_now",
+  "tests.test_revenue_field_migration_rehearsal::test_the_committed_files_are_the_renderings_and_the_inputs_are_unchanged",
+  "tests.test_v3x_seed521_owner_readiness::test_check_passes_on_the_committed_files"
+ ],
+ "skipped_tests": [
+  {
+   "test": "tests.test_h5_wording_qualification::test_negative_control_a_pdf_phrase_that_is_not_in_the_pdf_is_reported",
+   "reason": "pdftotext is not on this machine"
+  },
+  {
+   "test": "tests.test_h5_wording_qualification::test_the_committed_pdf_carries_the_qualification",
+   "reason": "pdftotext is not on this machine: the PDF is not read here; make arxiv-check compares the committed PDF with the source"
+  }
+ ],
+ "steps_not_passed": [
+  "test",
+  "lane_check_tier"
+ ],
+ "all_steps_passed": false
+}

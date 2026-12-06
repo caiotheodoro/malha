@@ -284,8 +284,12 @@ def volatile_artifact_phase(rel: str) -> str | None:
         # not look like source movement. Their own byte checks remain separate.
         "results/release/publication_evidence_package.json": "offline_proof",
         "docs/PUBLICATION_EVIDENCE_PACKAGE.md": "offline_proof",
+        "results/owner_decision_execution_dossier/DOSSIER.json": "offline_proof",
         "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json": "offline_proof",
         "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.md": "offline_proof",
+        "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json": "offline_proof",
+        "docs/OWNER_DECISION_EXECUTION_DOSSIER.md": "offline_proof",
+        "docs/OWNER_OPERATOR_EVIDENCE_PACKET.md": "offline_proof",
         HF_CROSS_GZIP: "cross_gzip",
         "docs/HF_CROSS_GZIP.md": "cross_gzip",
         ARXIV_PREFLIGHT: "preflight",

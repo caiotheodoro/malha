@@ -120,8 +120,12 @@ CASCADE_PROOF_NOTE = "docs/HF_BUILDER_CASCADE.md"
 PROOF_DOWNSTREAM = (
     "results/release/publication_evidence_package.json",
     "docs/PUBLICATION_EVIDENCE_PACKAGE.md",
+    "results/owner_decision_execution_dossier/DOSSIER.json",
     "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json",
     "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.md",
+    "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+    "docs/OWNER_DECISION_EXECUTION_DOSSIER.md",
+    "docs/OWNER_OPERATOR_EVIDENCE_PACKET.md",
 )
 
 # name, path prefixes, exact paths, the command that writes it, what its files may name

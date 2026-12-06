@@ -1,7 +1,7 @@
 # The pool check and its Tesseract: what a machine can say, and how to make it say more
 
 Post hoc (`docs/DECISIONS.md` D193; the exact-image and scope work is D216,
-the exact wave-16-head refresh and evidence matrix D233).
+the exact wave-16-head refresh and evidence matrix D237).
 This note changes no registered file, result or reading. It is about one
 command, `make repro-pool` (tier 3 of `docs/REPRODUCTION.md`), and the one
 thing outside the repository that it depends on.
@@ -92,8 +92,8 @@ hosted run. It runs no Tesseract and contacts nothing.
 | `results/repro/pool_env/container_receipt.json` | local, in a docker container without network (D201) | the sample, at the earlier commit the receipt names; never the whole pool |
 | `results/repro/pool_env/container_receipt_w15.json` | local, in a docker container without network (D216) | as the receipt says; a sample is never the whole pool, and no receipt extends to a later commit |
 | `results/repro/pool_env/container_receipt_w16.json` | local, in a docker container without network (D224) | the sample at the wave-15 integrated head; current-input evidence there, not exact evidence of the wave-16 final head |
-| `results/repro/pool_env/container_receipt_w17.json` | local, in a docker container without network (D233) | the sample at the exact wave-16 integrated final head; never the whole pool |
-| `results/repro/pool_env/container_evidence_matrix_w16.json` | generated from the tracked container receipts and git objects (D233) | machine-readable separation of exact-reference, same-input and historical rows; no sample row is full-pool evidence |
+| `results/repro/pool_env/container_receipt_w17.json` | local, in a docker container without network (D237) | the sample at the exact wave-16 integrated final head; never the whole pool |
+| `results/repro/pool_env/container_evidence_matrix_w16.json` | generated from the tracked container receipts and git objects (D237) | machine-readable separation of exact-reference, same-input and historical rows; no sample row is full-pool evidence |
 
 The fourth row is the receipt of the machine this note was first written on. Its
 outcome is `refused_environment`: the binary on `PATH` there is outside 5.x,

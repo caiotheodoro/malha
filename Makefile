@@ -161,7 +161,7 @@ repro-pool-container-check:  ## D201/D216: every tracked container receipt reads
 repro-pool-container-controls:  ## D201/D216: offline negative controls -- fake docker programs, exact-image and scope tamperings; a refused host must start no container
 	uv run python scripts/repro_pool_container.py controls
 
-repro-pool-evidence-check:  ## D233: the container-evidence matrix is the deterministic rendering of the tracked receipts at its reference commit; sample is never promoted to full-pool evidence
+repro-pool-evidence-check:  ## D237: the container-evidence matrix is the deterministic rendering of the tracked receipts at its reference commit; sample is never promoted to full-pool evidence
 	uv run python scripts/repro_pool_evidence.py check
 
 realism-audit:  ## D068: rebuild the generator texture audit and the v3 overlay diagnostics (minutes; no API)

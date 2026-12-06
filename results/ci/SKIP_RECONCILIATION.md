@@ -456,6 +456,128 @@ Commits: `00df87dc626c`, `57c2f6fb82a3`. Skip counts differ: yes. Skips the cont
 | `results/ci/w15/github_actions_receipt.json` | no | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
 | `results/ci/w15/validation_receipt.json` | yes | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
 
+## Content `c5f4bb236b8f`
+
+Commits: `0d78a2977afa`, `b88177841097`. Skip counts differ: yes. Skips the content decides are the same in every receipt: yes. Every difference explained: yes.
+
+| receipt | runner | tier | run on | clone | collected | passed | skipped | `content` | `ci_layer` | `clone` | `machine` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `results/ci/final_head/w16/final_push/github_actions_full_receipt.json` | github-actions | full | `b88177841097` | `hosted` | 2691 | 2691 | 0 | 0 | 0 | 0 | 0 |
+| `results/ci/final_head/w16/final_push/github_actions_receipt.json` | github-actions | extended | `b88177841097` | `hosted` | 2691 | 2689 | 2 | 0 | 0 | 0 | 2 |
+| `results/ci/w16/final_push/github_actions_full_receipt.json` | github-actions | full | `b88177841097` | `hosted` | 2691 | 2691 | 0 | 0 | 0 | 0 | 0 |
+| `results/ci/w16/final_push/github_actions_receipt.json` | github-actions | extended | `b88177841097` | `hosted` | 2691 | 2689 | 2 | 0 | 0 | 0 | 2 |
+| `results/ci/w16/github_actions_full_receipt.json` | github-actions | full | `0d78a2977afa` | `hosted` | 2691 | 2691 | 0 | 0 | 0 | 0 | 0 |
+| `results/ci/w16/github_actions_receipt.json` | github-actions | extended | `0d78a2977afa` | `hosted` | 2691 | 2689 | 2 | 0 | 0 | 0 | 2 |
+| `results/ci/w16/validation_receipt.json` | local | full | `0d78a2977afa` | `local_fresh_clone` | 2691 | 2684 | 7 | 0 | 0 | 7 | 0 |
+
+**`tests.test_h5_wording_qualification::test_negative_control_a_pdf_phrase_that_is_not_in_the_pdf_is_reported`**: cause `pdftotext_absent`, axis `machine`, `explained_by_declared_cause`.
+
+| receipt | skipped | git says it should skip | because |
+|---|---|---|---|
+| `results/ci/final_head/w16/final_push/github_actions_full_receipt.json` | no | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+| `results/ci/final_head/w16/final_push/github_actions_receipt.json` | yes | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+| `results/ci/w16/final_push/github_actions_full_receipt.json` | no | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+| `results/ci/w16/final_push/github_actions_receipt.json` | yes | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+| `results/ci/w16/github_actions_full_receipt.json` | no | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+| `results/ci/w16/github_actions_receipt.json` | yes | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+| `results/ci/w16/validation_receipt.json` | no | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+
+**`tests.test_h5_wording_qualification::test_the_committed_pdf_carries_the_qualification`**: cause `pdftotext_absent`, axis `machine`, `explained_by_declared_cause`.
+
+| receipt | skipped | git says it should skip | because |
+|---|---|---|---|
+| `results/ci/final_head/w16/final_push/github_actions_full_receipt.json` | no | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+| `results/ci/final_head/w16/final_push/github_actions_receipt.json` | yes | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+| `results/ci/w16/final_push/github_actions_full_receipt.json` | no | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+| `results/ci/w16/final_push/github_actions_receipt.json` | yes | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+| `results/ci/w16/github_actions_full_receipt.json` | no | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+| `results/ci/w16/github_actions_receipt.json` | yes | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+| `results/ci/w16/validation_receipt.json` | no | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+
+**`tests.test_prereg_v3_closure::test_dropping_a_finding_is_caught_when_the_file_is_resolvable`**: cause `closure_object_not_fetched`, axis `clone`, `explained_and_every_receipt_agrees_with_git`.
+
+| receipt | skipped | git says it should skip | because |
+|---|---|---|---|
+| `results/ci/final_head/w16/final_push/github_actions_full_receipt.json` | no | no | `b88177841097:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/final_head/w16/final_push/github_actions_receipt.json` | no | no | `b88177841097:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/final_push/github_actions_full_receipt.json` | no | no | `b88177841097:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/final_push/github_actions_receipt.json` | no | no | `b88177841097:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/github_actions_full_receipt.json` | no | no | `0d78a2977afa:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/github_actions_receipt.json` | no | no | `0d78a2977afa:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/validation_receipt.json` | yes | yes | the fresh clone fetched `0d78a2977afa`, the frozen base `00df87dc626c` and the tags; the holding commit is an ancestor of neither |
+
+**`tests.test_prereg_v3_execution_pack::test_guarded_push_and_rollback_against_a_scratch_remote`**: cause `closure_object_not_fetched`, axis `clone`, `explained_and_every_receipt_agrees_with_git`.
+
+| receipt | skipped | git says it should skip | because |
+|---|---|---|---|
+| `results/ci/final_head/w16/final_push/github_actions_full_receipt.json` | no | no | `b88177841097:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/final_head/w16/final_push/github_actions_receipt.json` | no | no | `b88177841097:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/final_push/github_actions_full_receipt.json` | no | no | `b88177841097:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/final_push/github_actions_receipt.json` | no | no | `b88177841097:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/github_actions_full_receipt.json` | no | no | `0d78a2977afa:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/github_actions_receipt.json` | no | no | `0d78a2977afa:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/validation_receipt.json` | yes | yes | the fresh clone fetched `0d78a2977afa`, the frozen base `00df87dc626c` and the tags; the holding commit is an ancestor of neither |
+
+**`tests.test_prereg_v3_owner_package::test_postflight_after_a_push_to_a_scratch_remote`**: cause `closure_object_not_fetched`, axis `clone`, `explained_and_every_receipt_agrees_with_git`.
+
+| receipt | skipped | git says it should skip | because |
+|---|---|---|---|
+| `results/ci/final_head/w16/final_push/github_actions_full_receipt.json` | no | no | `b88177841097:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/final_head/w16/final_push/github_actions_receipt.json` | no | no | `b88177841097:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/final_push/github_actions_full_receipt.json` | no | no | `b88177841097:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/final_push/github_actions_receipt.json` | no | no | `b88177841097:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/github_actions_full_receipt.json` | no | no | `0d78a2977afa:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/github_actions_receipt.json` | no | no | `0d78a2977afa:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/validation_receipt.json` | yes | yes | the fresh clone fetched `0d78a2977afa`, the frozen base `00df87dc626c` and the tags; the holding commit is an ancestor of neither |
+
+**`tests.test_prereg_v3_owner_package::test_preflight_is_no_go_without_a_decision_and_go_with_one`**: cause `closure_object_not_fetched`, axis `clone`, `explained_and_every_receipt_agrees_with_git`.
+
+| receipt | skipped | git says it should skip | because |
+|---|---|---|---|
+| `results/ci/final_head/w16/final_push/github_actions_full_receipt.json` | no | no | `b88177841097:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/final_head/w16/final_push/github_actions_receipt.json` | no | no | `b88177841097:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/final_push/github_actions_full_receipt.json` | no | no | `b88177841097:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/final_push/github_actions_receipt.json` | no | no | `b88177841097:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/github_actions_full_receipt.json` | no | no | `0d78a2977afa:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/github_actions_receipt.json` | no | no | `0d78a2977afa:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/validation_receipt.json` | yes | yes | the fresh clone fetched `0d78a2977afa`, the frozen base `00df87dc626c` and the tags; the holding commit is an ancestor of neither |
+
+**`tests.test_prereg_v3_owner_package::test_preflight_refuses_a_set_date_a_tag_already_there_and_a_finding_no_longer_public`**: cause `closure_object_not_fetched`, axis `clone`, `explained_and_every_receipt_agrees_with_git`.
+
+| receipt | skipped | git says it should skip | because |
+|---|---|---|---|
+| `results/ci/final_head/w16/final_push/github_actions_full_receipt.json` | no | no | `b88177841097:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/final_head/w16/final_push/github_actions_receipt.json` | no | no | `b88177841097:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/final_push/github_actions_full_receipt.json` | no | no | `b88177841097:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/final_push/github_actions_receipt.json` | no | no | `b88177841097:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/github_actions_full_receipt.json` | no | no | `0d78a2977afa:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/github_actions_receipt.json` | no | no | `0d78a2977afa:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/validation_receipt.json` | yes | yes | the fresh clone fetched `0d78a2977afa`, the frozen base `00df87dc626c` and the tags; the holding commit is an ancestor of neither |
+
+**`tests.test_prereg_v3_owner_package::test_preflight_refuses_a_source_whose_tag_is_another_object`**: cause `closure_object_not_fetched`, axis `clone`, `explained_and_every_receipt_agrees_with_git`.
+
+| receipt | skipped | git says it should skip | because |
+|---|---|---|---|
+| `results/ci/final_head/w16/final_push/github_actions_full_receipt.json` | no | no | `b88177841097:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/final_head/w16/final_push/github_actions_receipt.json` | no | no | `b88177841097:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/final_push/github_actions_full_receipt.json` | no | no | `b88177841097:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/final_push/github_actions_receipt.json` | no | no | `b88177841097:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/github_actions_full_receipt.json` | no | no | `0d78a2977afa:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/github_actions_receipt.json` | no | no | `0d78a2977afa:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
+| `results/ci/w16/validation_receipt.json` | yes | yes | the fresh clone fetched `0d78a2977afa`, the frozen base `00df87dc626c` and the tags; the holding commit is an ancestor of neither |
+
+**`tests.test_v22_fp_adjudication_absence::test_nothing_of_d116_d163_d172_or_d181_is_edited`**: cause `history_absent`, axis `clone`, `explained_by_declared_cause`.
+
+| receipt | skipped | git says it should skip | because |
+|---|---|---|---|
+| `results/ci/final_head/w16/final_push/github_actions_full_receipt.json` | no | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+| `results/ci/final_head/w16/final_push/github_actions_receipt.json` | no | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+| `results/ci/w16/final_push/github_actions_full_receipt.json` | no | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+| `results/ci/w16/final_push/github_actions_receipt.json` | no | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+| `results/ci/w16/github_actions_full_receipt.json` | no | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+| `results/ci/w16/github_actions_receipt.json` | no | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+| `results/ci/w16/validation_receipt.json` | yes | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+
 ## Content `d89f0173ee60`
 
 Commits: `029239cb5d84`, `105bd1d23a34`. Skip counts differ: yes. Skips the content decides are the same in every receipt: yes. Every difference explained: yes.

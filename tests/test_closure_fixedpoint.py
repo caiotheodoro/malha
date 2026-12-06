@@ -32,13 +32,13 @@ fx = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(fx)
 
 rb, ci, CI = fx.rb, fx.ci, fx.CI
-WAVE, BRANCH, ME = "w16", "main", "integrator-a"
+WAVE, BRANCH, ME = "w17", "main", "integrator-a"
 LEDGER, OUTCOME, REPORT = fx.ledger_path(WAVE), fx.outcome_path(WAVE), fx.report_path(WAVE)
 REGISTRY_TEXT = '"""a stand-in for closing_record.py"""\nPUSHED_HEAD: dict[str, str] = {}\nX = 1\n'
 PUSH = "push origin HEAD:refs/heads/main"
 CALLS = ["make release-refresh", "make paper-preflight", "make hf-cross-gzip", "make hf-offline-proof",
          PUSH, PUSH,
-         "make fresh-receipt", "make ci-fetch", "results/ci/closing_record.py --wave w16",
+         "make fresh-receipt", "make ci-fetch", "results/ci/closing_record.py --wave w17",
          "make release-close", PUSH]
 
 
@@ -284,7 +284,7 @@ def test_a_failed_local_run_is_failed_evidence_and_the_next_walk_closes_beside_i
     assert fail["completion_evidence"] == "red_receipt_evidence"
     [ev] = fail["evidence"]
     copy = repo / ev["copy"]
-    assert ev["path"] == ci.RECEIPT and ev["copy"].startswith(f"{CI}walks/w16/walk-1/failed-local_receipt/")
+    assert ev["path"] == ci.RECEIPT and ev["copy"].startswith(f"{CI}walks/w17/walk-1/failed-local_receipt/")
     assert copy.read_bytes() == (repo / ci.RECEIPT).read_bytes() and fx.sha256(copy.read_bytes()) == ev["sha256"]
     # the copy and the row are committed; the red receipt is not committed in the slot
     assert rb.committed(repo, ev["copy"]) == copy.read_bytes() and rb.committed(repo, ci.RECEIPT) is None
@@ -400,10 +400,10 @@ def test_the_entry_is_made_once_and_is_pushed_before_any_receipt_is_run(world):
 
 
 @pytest.mark.parametrize("literal,said", [
-    ('{{"w16": "{}", "w16": "{}"}}'.format("a" * 40, "b" * 40), "holds wave w16 2 times"),
-    ('{{"w7": "{}", "w16": "{}"}}'.format("a" * 40, "a" * 40), "name one commit"),
-    ('{"w16": "abc"}', "not a full commit id"),
-    ("dict(w16=1)", "not exactly one one-line literal"),
+    ('{{"w17": "{}", "w17": "{}"}}'.format("a" * 40, "b" * 40), "holds wave w17 2 times"),
+    ('{{"w7": "{}", "w17": "{}"}}'.format("a" * 40, "a" * 40), "name one commit"),
+    ('{"w17": "abc"}', "not a full commit id"),
+    ("dict(w17=1)", "not exactly one one-line literal"),
 ])
 def test_negative_control_a_registry_with_a_duplicate_or_a_malformed_entry_is_refused(world, literal, said):
     write(world.repo, fx.REGISTRY, REGISTRY_TEXT.replace("{}", literal))

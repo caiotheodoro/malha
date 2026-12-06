@@ -1,4 +1,4 @@
-"""Container-evidence readiness at the wave-17 integration head (D244).
+"""Container-evidence readiness at the wave-17 integration head (D252).
 
 Offline tests: no docker, no Tesseract, no hosted API and no world regeneration.
 """

@@ -1,4 +1,4 @@
-"""The safe endgame order for closing a wave whose first pushed head is red, rehearsed (D244).
+"""The safe endgame order for closing a wave whose first pushed head is red, rehearsed (D249).
 
     uv run python results/ci/closure_endgame.py plan --wave w17       # print the ordering; writes nothing
     uv run python results/ci/closure_endgame.py write --wave w17      # write results/ci/closure_endgame/w17/
@@ -54,7 +54,7 @@ ra = _load("run_attempts")
 rb, ro, ci, fc = fx.rb, fx.ro, fx.ci, fx.fc
 
 SCHEMA = "malha-closure-endgame/1"
-DECISION = "D244"
+DECISION = "D249"
 OUT = HERE / "closure_endgame"
 OK, OPEN, REFUSED = 0, 1, 2
 

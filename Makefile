@@ -169,13 +169,13 @@ repro-pool-container-check:  ## D201/D216: every tracked container receipt reads
 repro-pool-container-controls:  ## D201/D216: offline negative controls -- fake docker programs, exact-image and scope tamperings; a refused host must start no container
 	uv run python scripts/repro_pool_container.py controls
 
-repro-pool-evidence-check:  ## D237/D244: every tracked container-evidence matrix is the deterministic rendering of the tracked receipts at its reference commit; sample is never promoted to full-pool evidence
+repro-pool-evidence-check:  ## D237/D252: every tracked container-evidence matrix is the deterministic rendering of the tracked receipts at its reference commit; sample is never promoted to full-pool evidence
 	uv run python scripts/repro_pool_evidence.py check
 
-repro-pool-container-readiness:  ## D244: write the wave-17-head container evidence/readiness JSON and Markdown; runs no docker, no Tesseract and no world regeneration
+repro-pool-container-readiness:  ## D252: write the wave-17-head container evidence/readiness JSON and Markdown; runs no docker, no Tesseract and no world regeneration
 	uv run python scripts/repro_pool_container_readiness.py write
 
-repro-pool-container-readiness-check:  ## D244: the wave-17-head readiness artifacts are the deterministic rendering; procedure is never read as execution evidence
+repro-pool-container-readiness-check:  ## D252: the wave-17-head readiness artifacts are the deterministic rendering; procedure is never read as execution evidence
 	uv run python scripts/repro_pool_container_readiness.py check
 
 realism-audit:  ## D068: rebuild the generator texture audit and the v3 overlay diagnostics (minutes; no API)
@@ -332,10 +332,10 @@ revenue-field-execution:  ## lane revenue-field-owner-decision-package-deepening
 revenue-field-execution-check:  ## same build; write nothing; fail unless the committed report and document are what the script writes now, no draft file is applied and the decision in force on this tree is no adoption
 	@uv run python scripts/revenue_field_execution_deepening.py check
 
-revenue-field-cascade:  ## D229/D244: rebuild results/revenue_field_cascade/cascade.json (which lineage/rehearsal/deepening/execution and seed-521 consequence/execution-readiness artifacts are stale after the current tree's merges, the conservative rebuild order, and scratch ordering rehearsals; seconds; no artifact builder, no pool, no API, no network)
+revenue-field-cascade:  ## D229/D246: rebuild results/revenue_field_cascade/cascade.json (which lineage/rehearsal/deepening/execution and seed-521 consequence/execution-readiness artifacts are stale after the current tree's merges, the conservative rebuild order, and scratch ordering rehearsals; seconds; no artifact builder, no pool, no API, no network)
 	@uv run python scripts/revenue_field_execution_deepening.py cascade-build
 
-revenue-field-cascade-check:  ## D229/D244: same detector, write nothing; fail when a cascade artifact needs rebuild, the committed report is not current, or an ordering/self-reference control fails
+revenue-field-cascade-check:  ## D229/D246: same detector, write nothing; fail when a cascade artifact needs rebuild, the committed report is not current, or an ordering/self-reference control fails
 	@uv run python scripts/revenue_field_execution_deepening.py cascade-check
 
 coverage-design-check:  ## D094: fail unless results/v3_design/coverage_sweep.json is what the script writes now
@@ -685,13 +685,13 @@ closure-step-semantics:  ## D226, POST HOC: write the machine-readable migration
 closure-step-semantics-check:  ## D226, POST HOC: fail unless the committed step-failure semantics artifacts are recomputed from the ledger and evidence; a bare step_failed row or exit code is never completed-red evidence
 	@uv run python scripts/closure_step_semantics.py check --wave w15
 
-closure-endgame-plan:  ## D244: print the safe closure-endgame ordering from the red open wave state, recomputed from git; runs no close and writes nothing
+closure-endgame-plan:  ## D249: print the safe closure-endgame ordering from the red open wave state, recomputed from git; runs no close and writes nothing
 	@uv run python results/ci/closure_endgame.py plan --wave w17
 
-closure-endgame-build:  ## D244: write results/ci/closure_endgame/w17/ (the ordering artifact and operator commands); refuses while the red-open start state or rehearsal is not as expected
+closure-endgame-build:  ## D249: write results/ci/closure_endgame/w17/ (the ordering artifact and operator commands); refuses while the red-open start state or rehearsal is not as expected
 	uv run python results/ci/closure_endgame.py write --wave w17
 
-closure-endgame-check:  ## D244: fail unless the committed endgame ordering artifacts are what the script writes now, the red-run pin is present, and every rehearsal control is as expected; no network, no close (also in the test suite)
+closure-endgame-check:  ## D249: fail unless the committed endgame ordering artifacts are what the script writes now, the red-run pin is present, and every rehearsal control is as expected; no network, no close (also in the test suite)
 	@uv run python results/ci/closure_endgame.py check --wave w17
 
 HF_OTHER_PYTHON ?=
@@ -780,10 +780,10 @@ w16-adversarial-audit:  ## D236: rebuild the audit of the wave-16 integrated hea
 w16-adversarial-audit-check:  ## D236: write nothing; fails when the final hosted observation is not green exact-head evidence with matching artifact digests, when transport pins moved in the committed reading, when release metadata again carries directional unresolved-H5 wording, or when the record is not its rendering (also in the test suite)
 	@uv run python scripts/w16_adversarial_audit.py check
 
-w17-adversarial-audit:  ## D244: rebuild the audit of the wave-17 integrated head from git, the stored red final-head evidence and committed artifacts (hosted-red causality, stale generated evidence, skip/test integration, closure openness, lane coverage, container limits, H5 post hoc framing and owner evidence); writes results/audit/w17_adversarial/AUDIT.json and AUDIT.md, no network
+w17-adversarial-audit:  ## D254: rebuild the audit of the wave-17 integrated head from git, the stored red final-head evidence and committed artifacts (hosted-red causality, stale generated evidence, skip/test integration, closure openness, lane coverage, container limits, H5 post hoc framing and owner evidence); writes results/audit/w17_adversarial/AUDIT.json and AUDIT.md, no network
 	@uv run python scripts/w17_adversarial_audit.py build --write
 
-w17-adversarial-audit-check:  ## D244: write nothing; fails when the stored wave-17 final-head evidence is not exact-head red logical-test evidence, when an ENOSPC explanation is invented, when the owner-dossier dependency defect is hidden, when the small seed/skip/whitespace repairs regress, or when the record is not its rendering (also in the test suite)
+w17-adversarial-audit-check:  ## D254: write nothing; fails when the stored wave-17 final-head evidence is not exact-head red logical-test evidence, when an ENOSPC explanation is invented, when the owner-dossier dependency defect is hidden, when the small seed/skip/whitespace repairs regress, or when the record is not its rendering (also in the test suite)
 	@uv run python scripts/w17_adversarial_audit.py check
 
 release-records-status:  ## D171: print the ledger rows and the owner's choices; writes nothing

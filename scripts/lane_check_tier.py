@@ -188,17 +188,17 @@ TABLE = [
     row("repro-pool-evidence-check", "D237", CHECK, RECEIPT,
         "recomputes the committed matrix from tracked receipts and git objects; runs no docker, "
         "no Tesseract and no world regeneration; seconds"),
-    # D244: hosted/full-pool container-evidence readiness without execution
-    row("repro-pool-container-readiness-check", "D244", CHECK, RECEIPT,
+    # D252: hosted/full-pool container-evidence readiness without execution
+    row("repro-pool-container-readiness-check", "D252", CHECK, RECEIPT,
         "recomputes the wave-17-head readiness JSON and Markdown from tracked receipts, git objects "
         "and static workflow wiring; runs no docker, no Tesseract, no hosted API and no world regeneration; seconds"),
-    row("repro-pool-container-readiness", "D244", BUILDER, WORKER,
+    row("repro-pool-container-readiness", "D252", BUILDER, WORKER,
         "writes the readiness JSON and Markdown"),
     # D203: the hand-over of the slot
     row("slot-handover-rehearsal-check", "D203", CHECK, WORKER,
         "reads and rehearses on results/ci/, so no receipt covers it. The wave-16 experiment is of "
         "entry-program bytes before the wave-17 hand-over pin was typed and is superseded under the "
-        "byte-applicability rule. D244 pins why no current-byte experiment could exist at the wave-17 "
+        "byte-applicability rule. D253 pins why no current-byte experiment could exist at the wave-17 "
         "post-integration state (results/lane_check_tier/W17_CLOSEDWAVE_DEBT.md); a closed-wave "
         "experiment of the current bytes is still owed",
         wanted=CLOSED),
@@ -210,7 +210,7 @@ TABLE = [
         "fetches them from origin without moving a branch"),
     # D204: every attempt of a stored hosted run
     row("run-attempts-check", "D204", CHECK, WORKER,
-        "its records are under results/ci/run_attempts/, so no receipt covers it. D244 changes the entry "
+        "its records are under results/ci/run_attempts/, so no receipt covers it. D249 changes the entry "
         "program by pinning the red wave-17 attempt, so the wave-16 closed-head experiment is of other bytes; "
         "a closed-wave experiment of the current bytes is owed", wanted=CLOSED),
     row("run-attempts", "D204", TOOL, WORKER, "needs GITHUB_TOKEN and the network; writes the stored attempts"),
@@ -311,7 +311,7 @@ TABLE = [
         "check repair commit handles in the suite (`make revenue-field-execution`, seconds)",
         test="tests/test_revenue_field_execution_deepening.py::test_the_committed_files_are_what_the_script_writes_now"),
     row("revenue-field-execution", "D220", BUILDER, WORKER, "writes the report and its document"),
-    # D229: the cascade freshness detector and ordering rehearsal; D244 adds the seed-521 chain
+    # D229: the cascade freshness detector and ordering rehearsal; D246 adds the seed-521 chain
     row("revenue-field-cascade-check", "D229", CHECK, WORKER,
         "merge-maintenance across revenue artifacts and the seed-521 consequence chain whose strong "
         "rebuilds are worker-only; its cheap freshness checks scan the closing slot without counting it, "
@@ -377,13 +377,13 @@ TABLE = [
         "the moving results/ci/ slot; its probe opens nothing under results/ci/, and the suite reads the "
         "committed record too"),
     row("w16-adversarial-audit", "D236", BUILDER, WORKER, "writes the audit record"),
-    # D244: the audit of the wave-17 head
-    row("w17-adversarial-audit-check", "D244", CHECK, SUITE,
+    # D254: the audit of the wave-17 head
+    row("w17-adversarial-audit-check", "D254", CHECK, SUITE,
         "the suite runs the same read-only check on the committed audit; it reads stored red final-head "
         "evidence under results/ci/, so it is not a receipt-tier member, and the target would repeat the "
         "suite test",
         test="tests/test_w17_adversarial_audit.py::test_the_committed_record_is_current_and_is_its_rendering"),
-    row("w17-adversarial-audit", "D244", BUILDER, WORKER, "writes the audit record"),
+    row("w17-adversarial-audit", "D254", BUILDER, WORKER, "writes the audit record"),
     # D238: exact-final-head local-row export tracking
     row("final-head-export-tracking-check", "D238", CHECK, SUITE,
         "the suite runs the same read-only check on the committed tracking record; it reads the "
@@ -404,15 +404,15 @@ TABLE = [
         "offline, under a minute: rebuilds the committed artifact and summary in memory and compares bytes; "
         "its probe opens nothing under results/ci/"),
     row("h5-statistical", "D242", BUILDER, WORKER, "writes the statistical-deepening artifact and summary"),
-    # D244: the safe endgame order from the red open wave-17 state
-    row("closure-endgame-check", "D244", CHECK, SUITE,
+    # D249: the safe endgame order from the red open wave-17 state
+    row("closure-endgame-check", "D249", CHECK, SUITE,
         "the suite byte-checks the committed ordering artifact and exercises the rehearsal; it reads the "
         "closure ledger, slot and run-attempt pin under results/ci/, so it is not a receipt-tier member, "
         "and the target would repeat the suite test",
         test="tests/test_closure_endgame.py::test_the_committed_endgame_artifacts_are_what_the_script_writes"),
-    row("closure-endgame-build", "D244", BUILDER, WORKER,
+    row("closure-endgame-build", "D249", BUILDER, WORKER,
         "writes the ordering artifact, its rendering and the operator commands"),
-    row("closure-endgame-plan", "D244", TOOL, WORKER,
+    row("closure-endgame-plan", "D249", TOOL, WORKER,
         "prints the ordering for the operator; judges nothing and writes nothing"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",

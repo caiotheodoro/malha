@@ -145,7 +145,7 @@ def test_the_coverage_artifact_distinguishes_worker_checks_from_builders_and_too
     # execution-automation rehearsal runs as itself in the receipt tier. The checks left
     # worker-only are the minutes-long recomputations covered by read-only members and the
     # checks whose wave-16 experiments are superseded by integration-edited entry-program bytes;
-    # D244's red-run pin is such an edit of run_attempts.py, so run-attempts-check awaits a
+    # D249's red-run pin is such an edit of run_attempts.py, so run-attempts-check awaits a
     # closed-wave experiment of the bytes it has now.
     assert {"w13-adversarial-audit-check",
             "w14-adversarial-audit-check", "w15-adversarial-audit-check",

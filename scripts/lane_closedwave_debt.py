@@ -1,4 +1,4 @@
-"""The wave-17 post-integration closed-wave lane-check experiment debt (D244).
+"""The wave-17 post-integration closed-wave lane-check experiment debt (D253).
 
     uv run python scripts/lane_closedwave_debt.py build   # write the pinned historical record
     uv run python scripts/lane_closedwave_debt.py check   # recompute it from git objects; write nothing
@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D244"
+DECISION = "D253"
 LANE = "lane-check-closedwave-experiment-completion"
 WAVE = "w17"
 INTEGRATED_HEAD = "f1caac4fde598019c4f8f1ccfe5b17b289c3f495"

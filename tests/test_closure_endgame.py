@@ -1,4 +1,4 @@
-"""The red-open closure endgame design and rehearsal (results/ci/closure_endgame.py, D244).
+"""The red-open closure endgame design and rehearsal (results/ci/closure_endgame.py, D249).
 
 The committed artifact is compared byte for byte with what the program writes. The
 state-machine rehearsal is exercised here as a control of the ordering design. No

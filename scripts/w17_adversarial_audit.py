@@ -1,4 +1,4 @@
-"""The wave-17 integrated head read hostilely against its verifier's report (D244, post hoc).
+"""The wave-17 integrated head read hostilely against its verifier's report (D254, post hoc).
 
     uv run python scripts/w17_adversarial_audit.py build --write   # record + rendering
     uv run python scripts/w17_adversarial_audit.py check           # write nothing
@@ -33,7 +33,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D244"
+DECISION = "D254"
 LANE = "adversarial-w17-closure-verifier-audit"
 AUDITED_HEAD = "f1caac4fde598019c4f8f1ccfe5b17b289c3f495"
 BRANCH = "hillclimb/w17-integrated-malha"

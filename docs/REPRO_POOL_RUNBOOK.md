@@ -1,7 +1,7 @@
 # The pool check and its Tesseract: what a machine can say, and how to make it say more
 
 Post hoc (`docs/DECISIONS.md` D193; the exact-image and scope work is D216,
-the exact wave-16-head refresh and evidence matrix D237, the hosted-runner readiness work D244).
+the exact wave-16-head refresh and evidence matrix D237, the hosted-runner readiness work D252).
 This note changes no registered file, result or reading. It is about one
 command, `make repro-pool` (tier 3 of `docs/REPRODUCTION.md`), and the one
 thing outside the repository that it depends on.
@@ -94,8 +94,8 @@ hosted run. It runs no Tesseract and contacts nothing.
 | `results/repro/pool_env/container_receipt_w16.json` | local, in a docker container without network (D224) | the sample at the wave-15 integrated head; current-input evidence there, not exact evidence of the wave-16 final head |
 | `results/repro/pool_env/container_receipt_w17.json` | local, in a docker container without network (D237) | the sample at the exact wave-16 integrated final head; never the whole pool |
 | `results/repro/pool_env/container_evidence_matrix_w16.json` | generated from the tracked container receipts and git objects (D237) | machine-readable separation of exact-reference, same-input and historical rows; no sample row is full-pool evidence |
-| `results/repro/pool_env/container_evidence_matrix_w17.json` | generated from the same rules against the wave-17 integrated head (D244) | the wave-16-head sample receipt is current-input evidence there, not exact-reference execution; full-pool/hosted/third-party evidence remain absent |
-| `results/repro/pool_env/container_evidence_readiness_w17.json` / `.md` | generated readiness report (D244) | procedure wiring is separated from evidence: full-pool and manual hosted routes are ready-but-not-run; no third-party submission exists |
+| `results/repro/pool_env/container_evidence_matrix_w17.json` | generated from the same rules against the wave-17 integrated head (D252) | the wave-16-head sample receipt is current-input evidence there, not exact-reference execution; full-pool/hosted/third-party evidence remain absent |
+| `results/repro/pool_env/container_evidence_readiness_w17.json` / `.md` | generated readiness report (D252) | procedure wiring is separated from evidence: full-pool and manual hosted routes are ready-but-not-run; no third-party submission exists |
 
 The fourth row is the receipt of the machine this note was first written on. Its
 outcome is `refused_environment`: the binary on `PATH` there is outside 5.x,
@@ -212,7 +212,7 @@ inspected image id. That closes exact-final-head local sample container
 evidence for that commit only; it is still not full-pool reproduction,
 not hosted evidence and not third-party evidence.
 
-Harness v3 (D244) changes what a **new** receipt can say about the machine
+Harness v3 (D252) changes what a **new** receipt can say about the machine
 without rewriting the historical v1/v2 receipts. The outer harness reads the
 same GitHub runner variables as `scripts/repro_pool_env.py`; a v3 receipt may
 therefore carry `runner.kind: github-actions` with the run id, attempt,
@@ -244,7 +244,7 @@ matrix's `tracked_container_evidence_absent_at_reference`, and in
 `make repro-pool-status --json`.
 
 `results/repro/pool_env/container_evidence_readiness_w17.json` and its Markdown
-rendering are the D244 readiness report at the wave-17 integration head. They
+rendering are the D252 readiness report at the wave-17 integration head. They
 separate evidence from procedure. The local full-pool procedure is implemented
 and priced as every committed pool world, but is `procedure_ready_not_executed`;
 the manual hosted workflow is `procedure_ready_not_run`; the wave-17 reference
@@ -324,7 +324,7 @@ No image is built and no container started. `tests/test_repro_pool_container.py`
 holds those cases and the tamperings of a container reproduction (network left
 on, another commit inside, changed or extra files inside, Pillow without Raqm,
 a Tesseract from `PATH`, a hosted label, a sample presented as the whole pool,
-and a rewritten claim boundary). The D244 controls and tests additionally accept a
+and a rewritten claim boundary). The D252 controls and tests additionally accept a
 self-consistent v3 GitHub-hosted runner block while rejecting missing run ids,
 a mismatched hosted claim, a hosted relabelling of v1/v2 receipts and a local
 runner carrying GitHub metadata.
@@ -350,7 +350,7 @@ runner carrying GitHub metadata.
   same rules at the wave-17 integration head, where the sample evidence is
   current-input but not exact-reference. The image is on one machine and in
   no registry. The full-pool container path is implemented and dry-run
-  printable, but unless a tracked receipt has outcome `reproduced_full`, no full-pool container reproduction is claimed. The D244 readiness artifact
+  printable, but unless a tracked receipt has outcome `reproduced_full`, no full-pool container reproduction is claimed. The D252 readiness artifact
   keeps the same absences visible at the wave-17 integration head while
   recording that the manual hosted and full-pool procedures are wired but
   unexecuted.

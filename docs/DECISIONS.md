@@ -18705,7 +18705,7 @@ the stale-record refusal of the frozen gate at every wave-18 descendant; it
 does not close or open any wave, edit a frozen path, or alter the dossier
 dependency repair of D244.
 
-## D244 (wave-18 lane `seed521-decision-consequence-refresh-cascade`) — POST HOC: the seed-521 decision-consequence and execution-readiness artifacts are refreshed in dependency order from the D239 readiness bytes, and the freshness cascade now watches that chain with a mutation rehearsal; nothing is adopted, decided or applied (2026-12-06)
+## D246 (wave-18 lane `seed521-decision-consequence-refresh-cascade`) — POST HOC: the seed-521 decision-consequence and execution-readiness artifacts are refreshed in dependency order from the D239 readiness bytes, and the freshness cascade now watches that chain with a mutation rehearsal; nothing is adopted, decided or applied (2026-12-06)
 
 Post-freeze entry, exploratory. No frozen file is edited: nothing under
 `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
@@ -18785,7 +18785,7 @@ frozen file, sealed input, owner decision, agent episode or registered result
 is altered by this entry, so there is nothing of those kinds to restore; the
 wave-17 stale-artifact state is not represented as current evidence.
 
-## D244 — wave-16 audit skip declaration repaired, and hidden-skip mutations are refused (2026-12-06)
+## D247 — wave-16 audit skip declaration repaired, and hidden-skip mutations are refused (2026-12-06)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -18827,7 +18827,7 @@ reconciliation files, and delete this entry. Reversal restores the verifier's
 undeclared-site failure and the hidden-mutation blind spots; it does not weaken
 any other skip gate, change a receipt, or alter frozen or scientific inputs.
 
-## D244 (wave-18 lane `w16-metadata-test-whitespace-repair`) — POST HOC: the wave-16 metadata audit reads `CITATION.cff` whitespace-insensitively, matching its own scanner and YAML folding, while a mutation control refuses a directional return in either direction (2026-12-06)
+## D248 (wave-18 lane `w16-metadata-test-whitespace-repair`) — POST HOC: the wave-16 metadata audit reads `CITATION.cff` whitespace-insensitively, matching its own scanner and YAML folding, while a mutation control refuses a directional return in either direction (2026-12-06)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -18866,7 +18866,7 @@ input. If a later entry chooses to repair the YAML layout instead, it must
 preserve the same direction-neutral sentence and keep a mutation control for
 both directions.
 
-## D244 (2026-12-06, POST HOC): the wave-17 closure endgame is designed and rehearsed from the red open state; no close is executed here
+## D249 — POST HOC: the wave-17 closure endgame is designed and rehearsed from the red open state; no close is executed here (2026-12-06)
 
 Wave 17 remained open at `f1caac4fde598019c4f8f1ccfe5b17b289c3f495`: the committed
 ledger ended at a `pushed_head_entry`, no closing record or outcome existed, hosted run
@@ -18917,7 +18917,7 @@ artifact, targets, lane rows and wave-17 red-run pin. It does not make wave 17 c
 make the red run green, and does not restore the stale wave-16 `run-attempts-check` experiment
 as evidence about the bytes it did not run.
 
-## D244 — wave-18 lane `stale-receipt-slot-atomicity-hardening` — POST HOC: receipt-slot provenance is machine-classified, cross-wave reuse is refused by the receipt, release, slot and atomicity layers, and the wave-16-in-wave-17 substitution is a negative control; red, stale and moved rows remain visible (2026-12-06)
+## D250 — wave-18 lane `stale-receipt-slot-atomicity-hardening` — POST HOC: receipt-slot provenance is machine-classified, cross-wave reuse is refused by the receipt, release, slot and atomicity layers, and the wave-16-in-wave-17 substitution is a negative control; red, stale and moved rows remain visible (2026-12-06)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -19008,7 +19008,7 @@ reversal weakens provenance enforcement and is justified only if a stronger
 signed or otherwise independently bound receipt format replaces it. Any
 reversal changes files outside `results/ci/` and so restarts the D107 order.
 
-## D245 — wave-18 lane `stale-receipt-slot-atomicity-hardening` — POST HOC: the frozen-base record appends the wave-17 integrated head as provenance bookkeeping for lanes descending from it; the append neither closes nor validates wave 17 (2026-12-06)
+## D251 — wave-18 lane `stale-receipt-slot-atomicity-hardening` — POST HOC: the frozen-base record appends the wave-17 integrated head as provenance bookkeeping for lanes descending from it; the append neither closes nor validates wave 17 (2026-12-06)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -19030,11 +19030,11 @@ called, and no registered point, interval, decision or status changes.
   receipts, repair its hosted-CI failure, advance its closure, alter a frozen
   file or sealed input, move a remote ref, or decide any owner item. The red
   and stale rows of wave 17 remain visible and are not evidence of wave 18.
-- **Relation to D244.** This bookkeeping commit is separate from the
+- **Relation to D250.** This bookkeeping commit is separate from the
   provenance-hardening mechanism so the gate failure that motivated it remains
   reconstructible: before the append, `make frozen-gate` failed only because
   the record ended at wave 16; after the append, the same frozen paths compare
-  identical to every recorded base. No result of D244 depends on this append.
+  identical to every recorded base. No result of D250 depends on this append.
 
 Reversal clause: revert the commit of this entry. The appended base row and
 this entry are removed together; descendants of the wave-17 integrated head
@@ -19044,7 +19044,7 @@ does not make wave 17 open or closed, and does not restore any frozen file or
 sealed input because none was changed. Any reversal changes files outside
 `results/ci/` and so restarts the D107 order.
 
-## D244 (wave-18 lane `full-pool-hosted-container-evidence-deepening`) — POST HOC: container evidence at the wave-17 integration head is typed as current-input sample rather than exact, new receipts can carry bounded GitHub-hosted runner metadata, and manual hosted/full-pool procedures are ready but unexecuted; no hosted, third-party or full-pool reproduction is claimed (2026-12-06)
+## D252 (wave-18 lane `full-pool-hosted-container-evidence-deepening`) — POST HOC: container evidence at the wave-17 integration head is typed as current-input sample rather than exact, new receipts can carry bounded GitHub-hosted runner metadata, and manual hosted/full-pool procedures are ready but unexecuted; no hosted, third-party or full-pool reproduction is claimed (2026-12-06)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -19134,7 +19134,7 @@ semantics, and the full-pool/hosted/third-party container debts standing.
 Reverting this entry does not alter frozen files, committed pool manifests,
 any image, any remote ref or any registered result.
 
-## D244 — wave-18 lane `lane-check-closedwave-experiment-completion`: the two remaining closed-wave lane-check experiments are recorded as principally non-applicable at the pinned wave-17 post-integration state, with no promotion (2026-12-06)
+## D253 — wave-18 lane `lane-check-closedwave-experiment-completion`: the two remaining closed-wave lane-check experiments are recorded as principally non-applicable at the pinned wave-17 post-integration state, with no promotion (2026-12-06)
 
 Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
 under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
@@ -19169,7 +19169,7 @@ no honest experiment of the required kind existed to run.
   is historical evidence about the pinned state, not a live closure gate.
 - **No false promotion.** The lane-tier table still places both checks in
   `worker_only` with `closed_head_tier` as the tier they await. Only their
-  explanatory rows now point at the D244 record; no placement, expected exit,
+  explanatory rows now point at the D253 record; no placement, expected exit,
   experiment verdict, worker-only justification, test oracle, gate or refusal
   is weakened. `tests/test_lane_closedwave_debt.py` holds the generated record
   to the script, holds the non-applicability reading, and holds the continued
@@ -19196,7 +19196,7 @@ references and this entry are removed; the two checks remain exactly as D243
 left them, worker-only and unpromoted. No frozen file, sealed input,
 registered result, owner decision or scientific claim depends on this entry.
 
-## D244 — hostile audit of the wave-17 closure verifier findings: exact-head red evidence stored, the seed-521 consequence refreshed, the w16 skip and whitespace defects repaired narrowly, and the owner-dossier fixed-point defect left visible (2026-12-06)
+## D254 — hostile audit of the wave-17 closure verifier findings: exact-head red evidence stored, the seed-521 consequence refreshed, the w16 skip and whitespace defects repaired narrowly, and the owner-dossier fixed-point defect left visible (2026-12-06)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -19260,3 +19260,53 @@ seed-521 consequence outputs, and this entry. Reversal restores the stale
 seed-521 artifact, the missing skip declaration and the whitespace-brittle
 test oracle; it does not make the wave-17 head green, close the wave, repair
 the owner dossier, or create any owner decision.
+
+## D255 — wave-18 integration: nine lanes merged, the colliding wave-18 entries renumbered in merge order, the verifier's five logical repairs carried together, and the redundant hosted-failure lane left unmerged as superseded; closure remains open and no owner action is taken (2026-12-06)
+
+Post-freeze integration entry. No frozen file is edited: nothing under `src/`,
+no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, no owner decision file was written, and nothing was tagged, uploaded,
+submitted or opened as a pull request. The revenue-field, seed-521,
+false-positive, prereg-v3, Hugging Face, arXiv and guarded-close questions
+remain owner decisions exactly as their packets state.
+
+- **Merge order and renumbering.** The accepted lanes are merged in this order:
+  owner-dossier fixed-point dependency redesign; seed-521 decision-consequence
+  refresh cascade; wave-16 audit skip declaration; wave-16 metadata whitespace
+  repair; closure-endgame ordering design; stale-receipt slot atomicity
+  hardening; container-evidence readiness deepening; closed-wave lane-check debt
+  recording; and the hostile wave-17 closure verifier audit. Their colliding
+  post-freeze entries are renumbered in that order: the owner-dossier repair and
+  its frozen-base bookkeeping remain D244/D245; the seed-521 cascade is D246;
+  skip reconciliation D247; metadata whitespace D248; closure endgame D249;
+  receipt-slot hardening D250 and its frozen-base bookkeeping D251; container
+  readiness D252; closed-wave debt D253; and the hostile audit D254. No lane's
+  scientific content is rewritten by the renumbering.
+- **Verifier blocking findings.** B2 is carried by the owner-dossier dependency
+  redesign rather than by another blind byte-pinning regeneration; B3 by the
+  seed-521 consequence/readiness cascade; B4 by the hardened skip declaration;
+  and B5 by whitespace-normalized citation reading. The hostile audit stores the
+  red exact-head evidence of run 47609288235 rather than explaining it away, and
+  the closure-endgame lane rehearse-pins the order in which a later real close
+  must disclose and repair it. This entry does not claim that the close has been
+  walked or that hosted CI of this integration head is green.
+- **Rejected overlapping checkpoint.** `malha-hosted-red-nine-test-logical-repair`
+  is not merged. Its skip, whitespace and seed-consequence repairs are already
+  carried by the narrower lanes above, while its owner-dossier ordering design
+  returns volatile closure artifacts to byte pins and places dossier regeneration
+  last; that is the fixed-point fragility D244 repairs. Rejecting the overlapping
+  branch is therefore not a rejection of the nine hosted failures, which remain
+  repaired by the accepted lanes.
+- **Boundary.** The integration still owes the real closure execution: storage
+  and disclosure of every attempt of the red wave-17 head, exact-head validation,
+  receipt replacement at the current pushed-head entry, hosted observation, and
+  only then closure verification. This entry types no test count and no result
+  figure. Generated artifacts rebuilt after the merge are evidence of their own
+  checks, not owner decisions or scientific results.
+
+Reversal clause: revert this entry and the merge commits of the accepted lanes in
+reverse order, restoring the wave-17 integrated head. Reverting only the
+renumbering restores the colliding D244/D245 headings and the gate failure they
+caused; it does not alter any lane's evidence. The rejected overlapping branch
+remains fetched and inspectable either way.

@@ -164,7 +164,7 @@ CASCADE_STAGES = {
             "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
         ],
     },
-    # D244: the seed-521 owner-decision chain is part of the same revenue-field
+    # D246: the seed-521 owner-decision chain is part of the same revenue-field
     # consequence surface. The first stage pins its inputs by repository path
     # already. The second keeps its original logical input names for the D239
     # reader and, for this detector, also publishes the same pins by path.

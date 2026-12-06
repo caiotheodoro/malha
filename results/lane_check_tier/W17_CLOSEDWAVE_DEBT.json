@@ -1,5 +1,5 @@
 {
-  "decision": "D244",
+  "decision": "D253",
   "integrated_head": {
     "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "subject": "results/ci: closing order of wave w17 as a fixed point, the pushed-head entry of walk 2 (e44338c7d63a, the commit origin held after step 3): changes results/ci/ only (results/ci/closure_fixedpoint.py)"

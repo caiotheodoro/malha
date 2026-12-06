@@ -23,9 +23,10 @@ First-order pinners (full hash) and short-hash mentions, and the make target tha
 | `docs/REVENUE_FIELD_DECISION_DEEPENING.md` | short12 | `make revenue-field-deepening` |
 | `migration/revenue_field_draft/DECISION_PACKAGE.json` | full | `make revenue-field-owner` |
 | `migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json` | full | `make revenue-field-deepening` |
-| `release/hf-v2.2/MANIFEST.json` | full | no make target names it; named by `scripts/build_hf_artifacts.py`, `scripts/hf_builder_cascade.py`, `scripts/hf_cross_gzip.py`, `scripts/hf_offline_proof.py`, `scripts/hf_readiness.py`, `scripts/hf_remote_compare.py`, `scripts/hf_viewer_loadability.py`, `scripts/owner_decision_execution_dossier.py`, `scripts/paper_preflight.py`, `scripts/prereg_v3_proof.py`, `scripts/release_ordering.py`, `scripts/w16_adversarial_audit.py`, `scripts/w17_adversarial_audit.py`, `scripts/w18_adversarial_audit.py` |
-| `release/hf-v2.2/SHA256SUMS` | full | no make target names it; named by `scripts/build_hf_artifacts.py`, `scripts/hf_builder_cascade.py`, `scripts/hf_cross_gzip.py`, `scripts/hf_offline_proof.py`, `scripts/hf_readiness.py`, `scripts/hf_remote_compare.py`, `scripts/hf_viewer_loadability.py`, `scripts/owner_decision_execution_dossier.py`, `scripts/prereg_v3_proof.py`, `scripts/w16_adversarial_audit.py`, `scripts/w17_adversarial_audit.py`, `scripts/w18_adversarial_audit.py` |
-| `results/owner_decision_execution_dossier/DOSSIER.json` | short12 | no make target names it; named by `scripts/lane_check_tier.py`, `scripts/owner_decision_execution_dossier.py`, `scripts/w17_adversarial_audit.py`, `scripts/w18_adversarial_audit.py` |
+| `release/hf-v2.2/MANIFEST.json` | full | no make target names it; named by `scripts/build_hf_artifacts.py`, `scripts/hf_builder_cascade.py`, `scripts/hf_cross_gzip.py`, `scripts/hf_offline_proof.py`, `scripts/hf_readiness.py`, `scripts/hf_remote_compare.py`, `scripts/hf_viewer_loadability.py`, `scripts/owner_decision_execution_dossier.py`, `scripts/paper_preflight.py`, `scripts/prereg_v3_proof.py`, `scripts/publication_evidence_package.py`, `scripts/release_ordering.py`, `scripts/w16_adversarial_audit.py`, `scripts/w17_adversarial_audit.py`, `scripts/w17_execution_prefix_handoff.py`, `scripts/w18_adversarial_audit.py`, `scripts/w19_ready_verifier_audit.py` |
+| `release/hf-v2.2/SHA256SUMS` | full | no make target names it; named by `scripts/build_hf_artifacts.py`, `scripts/hf_builder_cascade.py`, `scripts/hf_cross_gzip.py`, `scripts/hf_offline_proof.py`, `scripts/hf_readiness.py`, `scripts/hf_remote_compare.py`, `scripts/hf_viewer_loadability.py`, `scripts/owner_decision_execution_dossier.py`, `scripts/prereg_v3_proof.py`, `scripts/publication_evidence_package.py`, `scripts/w16_adversarial_audit.py`, `scripts/w17_adversarial_audit.py`, `scripts/w17_execution_prefix_handoff.py`, `scripts/w18_adversarial_audit.py`, `scripts/w19_ready_verifier_audit.py` |
+| `results/owner_decision_execution_dossier/DOSSIER.json` | short12 | no make target names it; named by `scripts/lane_check_tier.py`, `scripts/owner_decision_execution_dossier.py`, `scripts/owner_operator_evidence_packet.py`, `scripts/release_ordering.py`, `scripts/w17_adversarial_audit.py`, `scripts/w18_adversarial_audit.py`, `scripts/w19_ready_verifier_audit.py` |
+| `results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json` | short12 | no make target names it; named by `scripts/lane_check_tier.py`, `scripts/owner_decision_execution_dossier.py`, `scripts/owner_operator_evidence_packet.py`, `scripts/release_ordering.py`, `scripts/w17_adversarial_audit.py`, `scripts/w18_adversarial_audit.py`, `scripts/w19_ready_verifier_audit.py` |
 | `results/revenue_field_deepening/deepening.json` | full | `make revenue-field-deepening` |
 | `results/v22/posthoc_art12/art12_reading.json` | full | no make target names it; named by `scripts/posthoc_art12_reading.py`, `scripts/revenue_field_lineage.py` |
 | `results/v22/posthoc_revenue_base/revenue_base.json` | full | `make revenue-base` |
@@ -44,16 +45,21 @@ Short-hash mentions (the first twelve characters, as prose prints them; mentions
 
 - `docs/REVENUE_FIELD_DECISION_DEEPENING.md` mentions `src/malha/cli.py`
 - `results/owner_decision_execution_dossier/DOSSIER.json` mentions `src/malha/cli.py`
+- `results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json` mentions `src/malha/cli.py`
 - `docs/REVENUE_FIELD_DECISION_DEEPENING.md` mentions `scripts/run_v2_ablation.py`
 - `results/owner_decision_execution_dossier/DOSSIER.json` mentions `scripts/run_v2_ablation.py`
+- `results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json` mentions `scripts/run_v2_ablation.py`
 - `docs/REVENUE_FIELD_DECISION_DEEPENING.md` mentions `CONTRACTS.md`
 - `results/owner_decision_execution_dossier/DOSSIER.json` mentions `CONTRACTS.md`
+- `results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json` mentions `CONTRACTS.md`
 
-Second-order dependents (tracked files that pin a first-order pinner): 8. The closure is computed to two levels and no deeper; a deeper level, if one exists, is not claimed.
+Second-order dependents (tracked files that pin a first-order pinner): 10. The closure is computed to two levels and no deeper; a deeper level, if one exists, is not claimed.
+- `docs/PUBLICATION_EVIDENCE_PACKAGE.md`
 - `docs/V3X_SEED521_DECISION_CONSEQUENCE.md`
 - `release/hf-v2.2/UPLOAD_PLAN.json`
 - `release/hf-v2.2/UPLOAD_PLAN.md`
 - `results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json`
+- `results/release/publication_evidence_package.json`
 - `results/v3x_seed521/ADOPTION_POSTANCHOR.json`
 - `results/v3x_seed521/OWNER_PACKAGE.json`
 - `results/v3x_seed521/OWNER_REHEARSAL.json`
@@ -86,7 +92,7 @@ Rows whose loss moves on the other field: in pool(s) ['v22'], arm(s) ['file_as_i
 
 ## 5. The implementation transcripts
 
-Generated, not executed. The artifact rebuild order (an artifact is never rebuilt before an artifact it pins): 13 artifacts.
+Generated, not executed. The artifact rebuild order (an artifact is never rebuilt before an artifact it pins): 14 artifacts.
 
 1. `docs/REVENUE_FIELD_DECISION_DEEPENING.md`
 2. `results/v22/posthoc_art12/art12_reading.json`
@@ -101,8 +107,9 @@ Generated, not executed. The artifact rebuild order (an artifact is never rebuil
 11. `release/hf-v2.2/SHA256SUMS`
 12. `results/revenue_field_deepening/deepening.json`
 13. `results/owner_decision_execution_dossier/DOSSIER.json`
+14. `results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json`
 
-### Option B — both fields, named; every default as it is (19 steps)
+### Option B — both fields, named; every default as it is (20 steps)
 
 1. *owner_decision_entry*: a dated DECISIONS entry by the owner authorising the edit of the frozen files, and a filled-in migration/revenue_field_draft/OWNER_DECISION.json written by a person
 2. *frozen_gate_authorization*: the frozen gate must learn of the authorised edit; D173 records that listing the migrated head does not make it pass
@@ -122,9 +129,10 @@ Generated, not executed. The artifact rebuild order (an artifact is never rebuil
 16. *rebuild_artifact*: rebuild release/hf-v2.2/SHA256SUMS (no make target names it: rebuilt by the script that writes it)
 17. *rebuild_artifact*: rebuild results/revenue_field_deepening/deepening.json (make revenue-field-deepening)
 18. *rebuild_artifact*: rebuild results/owner_decision_execution_dossier/DOSSIER.json (no make target names it: rebuilt by the script that writes it)
-19. *replace_no_adoption_package*: the D197 package refuses every tree on which a draft file is applied: it is replaced by a new package in the same entry, not edited
+19. *rebuild_artifact*: rebuild results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json (no make target names it: rebuilt by the script that writes it)
+20. *replace_no_adoption_package*: the D197 package refuses every tree on which a draft file is applied: it is replaced by a new package in the same entry, not edited
 
-### Option C — the post-injection field prices everywhere (20 steps)
+### Option C — the post-injection field prices everywhere (21 steps)
 
 1. *owner_decision_entry*: a dated DECISIONS entry by the owner authorising the edit of the frozen files, and a filled-in migration/revenue_field_draft/OWNER_DECISION.json written by a person
 2. *frozen_gate_authorization*: the frozen gate must learn of the authorised edit; D173 records that listing the migrated head does not make it pass
@@ -145,9 +153,10 @@ Generated, not executed. The artifact rebuild order (an artifact is never rebuil
 17. *rebuild_artifact*: rebuild release/hf-v2.2/SHA256SUMS (no make target names it: rebuilt by the script that writes it)
 18. *rebuild_artifact*: rebuild results/revenue_field_deepening/deepening.json (make revenue-field-deepening)
 19. *rebuild_artifact*: rebuild results/owner_decision_execution_dossier/DOSSIER.json (no make target names it: rebuilt by the script that writes it)
-20. *replace_no_adoption_package*: the D197 package refuses every tree on which a draft file is applied: it is replaced by a new package in the same entry, not edited
+20. *rebuild_artifact*: rebuild results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json (no make target names it: rebuilt by the script that writes it)
+21. *replace_no_adoption_package*: the D197 package refuses every tree on which a draft file is applied: it is replaced by a new package in the same entry, not edited
 
-### Option W — the pre-injection field prices everywhere (20 steps)
+### Option W — the pre-injection field prices everywhere (21 steps)
 
 1. *owner_decision_entry*: a dated DECISIONS entry by the owner authorising the edit of the frozen files, and a filled-in migration/revenue_field_draft/OWNER_DECISION.json written by a person
 2. *frozen_gate_authorization*: the frozen gate must learn of the authorised edit; D173 records that listing the migrated head does not make it pass
@@ -168,7 +177,8 @@ Generated, not executed. The artifact rebuild order (an artifact is never rebuil
 17. *rebuild_artifact*: rebuild release/hf-v2.2/SHA256SUMS (no make target names it: rebuilt by the script that writes it)
 18. *rebuild_artifact*: rebuild results/revenue_field_deepening/deepening.json (make revenue-field-deepening)
 19. *rebuild_artifact*: rebuild results/owner_decision_execution_dossier/DOSSIER.json (no make target names it: rebuilt by the script that writes it)
-20. *replace_no_adoption_package*: the D197 package refuses every tree on which a draft file is applied: it is replaced by a new package in the same entry, not edited
+20. *rebuild_artifact*: rebuild results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json (no make target names it: rebuilt by the script that writes it)
+21. *replace_no_adoption_package*: the D197 package refuses every tree on which a draft file is applied: it is replaced by a new package in the same entry, not edited
 
 Option K has no transcript: it is the state of the tree and nothing is applied or rebuilt.
 

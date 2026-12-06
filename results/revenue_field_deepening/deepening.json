@@ -23,7 +23,7 @@
   "migration/revenue_field_draft/test_revenue_entry_points.py": "4162410641573cb70fd3949e0c1c525c633c1060c9db025abae2b8bd96c58352",
   "results/revenue_field_decision/decision_analysis.json": "44feadb4a6ecbdeb2803cc3af5c01ec7d806f2cabda294035230d7137dd5cdd9",
   "results/revenue_field_lineage/lineage.json": "822e3df3447318e0060c00dfe858470733b668ff127b0a30eb96cb6806d0a2de",
-  "results/revenue_field_rehearsal/rehearsal.json": "ccde19ce39f0ae38e6a17b2ae9a8529ab98b2864b5a052528c76ca97505e62a3",
+  "results/revenue_field_rehearsal/rehearsal.json": "96a0f995866b932315f9704963b2f86f0ee695d343c711fc02d42a3f806d8012",
   "results/v22/design/confirmatory_601_660.json": "f6e98b80ca744ab2615a36fbb101814e13dcbb1045cab6fc73f7f9552601f71f",
   "results/v22/design/subtle_701_730.json": "e3e88fed262465f9d204d598e82597d2b0a6bdbfa74c45dcb5d8863552484e3d",
   "results/v22/episodes_frontier.jsonl": "c20b8599345d4b544b1a105e0ee43e931788c3bdce9ba46ffeb3bae7c94daecf",
@@ -56,7 +56,7 @@
  },
  "consequences": {
   "readers": {
-   "python_files_read": 411,
+   "python_files_read": 434,
    "files_that_read_a_field": 23,
    "by_root": {
     "scripts": 16,
@@ -157,7 +157,7 @@
     ".txt",
     ".cff"
    ],
-   "prose_files_read": 544,
+   "prose_files_read": 555,
    "not_read": [
     "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
     "migration/revenue_field_no_adoption/"
@@ -169,7 +169,7 @@
     "still_read_by": "the same expressions and the same renderings (`slot_findings`); a line there that names the revenue, or an amount printed there, fails `check` in both tiers and is listed, and a rebuild does not make it pass",
     "how_many": "not stored: it changes with every closing order; `check` prints it for the tree it runs on"
    },
-   "files_with_a_line_that_names_the_revenue": 28,
+   "files_with_a_line_that_names_the_revenue": 29,
    "by_kind": {
     "decisions log (append-only)": {
      "files": 1,
@@ -180,8 +180,8 @@
      "lines_that_name_the_revenue": 5
     },
     "generated": {
-     "files": 7,
-     "lines_that_name_the_revenue": 15
+     "files": 8,
+     "lines_that_name_the_revenue": 19
     },
     "hand-written": {
      "files": 9,
@@ -245,6 +245,16 @@
      "names the company.json field": 0,
      "names a revenue field without saying which": 0,
      "names the flag of the draft": 0,
+     "says receita bruta in words": 1
+    },
+    {
+     "file": "docs/OWNER_OPERATOR_EVIDENCE_PACKET.md",
+     "kind": "generated",
+     "lines_that_name_the_revenue": 4,
+     "names the world.json field": 1,
+     "names the company.json field": 1,
+     "names a revenue field without saying which": 1,
+     "names the flag of the draft": 2,
      "says receita bruta in words": 1
     },
     {
@@ -534,7 +544,7 @@
     "2 decimals, dot groups and decimal comma",
     "2 decimals, plain"
    ],
-   "prose_files_searched": 534,
+   "prose_files_searched": 545,
    "excluded": "the documents of the revenue-field lanes, which print both figures by construction, and this lane's own document and package",
    "not_counted_prefix": "results/ci/",
    "places_an_amount_is_printed": 70,

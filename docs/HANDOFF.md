@@ -68,6 +68,13 @@
 >   scripts/posthoc_h5_semantic_utility.py --check`): reference-component share is not
 >   observed utility, neither ratio is a causal margin share, and the robustness ledger
 >   is mixed rather than a blanket semantic result.
+>   The false-positive consequence boundary of that account is deepened in
+>   `results/v22_h5_fp_consequences/SUMMARY.md` (post hoc, lane
+>   `h5-falsepositive-scientific-deepening`, check with `uv run python
+>   scripts/posthoc_h5_fp_consequences.py --check`): no mechanical-category
+>   forgiveness vertex or partial selection can reverse H5 inside the one-sided
+>   frame, the semantic/format recall split is invariant to rework-only forgiveness,
+>   and the audit sample still supplies design scale rather than an uphold rate.
 >   The H1 mean and the H5 reading also depend on a price that is not statutory
 >   (post hoc, D097, `results/v22/posthoc_tax_base/SUMMARY.md`): the substantive
 >   term of the loss takes the document value as the principal where `CONTRACTS.md`

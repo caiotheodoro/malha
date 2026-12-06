@@ -19344,3 +19344,30 @@ Reversal clause: revert this entry, the relation repair in
 between the red-evidence store and the attempt record, not any validation evidence;
 the stored run artifacts remain in the tree until the closure lane's own reversal
 rules are applied.
+
+## D257 — wave-18 integration repair: the closure-endgame and lane-tier tests type the integration state after red-evidence storage and slot-provenance hardening (2026-12-06)
+
+Post-freeze integration repair. No frozen file is edited: nothing under `src/`,
+no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No validation count is invented, no failed artifact becomes
+green, no owner decision is made and no scientific result changes.
+
+- **Closure-endgame state.** The D249 lane test was written before integration
+  executed the first operator step and therefore expected the wave-17 red run to
+  be merely a typed pin. Integration has now stored every attempt of run
+  47609288235 as red evidence. The test is repaired to require exactly that
+  state: verdict `not_success`, no counted validation attempt or artifact, the observation
+  present, and the endgame artifact still saying that the fetch belonged to the
+  real close rather than to the design lane. This is a test correction following
+  committed evidence, not a reinterpretation of the red run.
+- **Lane-tier state.** The exact worker-only census now includes
+  `slot-transition-check`: D250 edited the slot-transition entry program after
+  its wave-16 experiment, so that experiment is superseded under the same
+  byte-applicability rule already used for `run-attempts-check`. The test and
+  comment are repaired to name both debts. Neither check is promoted; both remain
+  worker-only until a closed-wave experiment of current bytes exists.
+
+Reversal clause: revert this entry and the two test corrections. The reversal
+restores tests that deny the committed red-evidence store and omit the
+slot-transition byte debt; it does not remove evidence, promote a check or close
+the wave.

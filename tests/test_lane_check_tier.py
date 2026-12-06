@@ -144,24 +144,25 @@ def test_the_coverage_artifact_distinguishes_worker_checks_from_builders_and_too
     # wave-16 experiments are still of current bytes are now in that tier, and the offline
     # execution-automation rehearsal runs as itself in the receipt tier. The checks left
     # worker-only are the minutes-long recomputations covered by read-only members and the
-    # checks whose wave-16 experiments are superseded by integration-edited entry-program bytes;
-    # D249's red-run pin is such an edit of run_attempts.py, so run-attempts-check awaits a
-    # closed-wave experiment of the bytes it has now.
+    # checks whose wave-16 experiments are superseded by integration-edited entry-program bytes.
+    # D250 hardened the slot-transition entry program, and D249/D256 changed run_attempts.py,
+    # so both checks await a closed-wave experiment of the bytes they have now.
     assert {"w13-adversarial-audit-check",
             "w14-adversarial-audit-check", "w15-adversarial-audit-check",
             "final-head-transport-check", "final-head-transport-scope-check",
             "revenue-field-deepening-check"} <= {r["target"] for r in lt.members(lt.CLOSED)}
     assert "fp-adjudication-execution-automation-check" in {r["target"] for r in lt.members(lt.RECEIPT)}
     assert {r["target"] for r in worker["check_rows"]} == {
-        "slot-handover-rehearsal-check", "run-attempts-check", "seed521-blast-radius-build-check",
-        "seed521-owner-readiness-build-check", "fp-adjudication-owner-cascade-check",
-        "revenue-field-cascade-check"}
+        "slot-transition-check", "slot-handover-rehearsal-check", "run-attempts-check",
+        "seed521-blast-radius-build-check", "seed521-owner-readiness-build-check",
+        "fp-adjudication-owner-cascade-check", "revenue-field-cascade-check"}
     assert {r["target"] for r in worker["check_rows"] if r["kind"] == lt.COVERED_STRONG_CHECK} == {
         "seed521-blast-radius-build-check", "seed521-owner-readiness-build-check",
         "fp-adjudication-owner-cascade-check"}
     awaiting = [r for r in worker["check_rows"] if r["kind"] == lt.AWAITING_CLOSED_EXPERIMENT]
     assert [r["target"] for r in awaiting] == [
-        "slot-handover-rehearsal-check", "run-attempts-check", "revenue-field-cascade-check"]
+        "slot-transition-check", "slot-handover-rehearsal-check", "run-attempts-check",
+        "revenue-field-cascade-check"]
     assert all(r["wanted"] == lt.CLOSED for r in awaiting)
 
 

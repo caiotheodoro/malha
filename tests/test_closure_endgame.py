@@ -109,13 +109,16 @@ def test_direct_negative_controls_tail_push_red_disclosure_and_receipt_replaceme
     assert changed is before_entry and bad["control"] == "receipt_replacement_after_entry"
 
 
-def test_the_red_run_is_a_typed_run_attempts_pin_and_is_not_yet_stored_evidence():
+def test_the_red_run_is_a_typed_pin_and_integration_stored_it_as_red_evidence():
     assert ra.PINNED[WAVE] == {"branch": PIN["branch"], "commit": PIN["red_open_head"],
                               "run_id": PIN["red_run_id"]}
     rec = ra.record(WAVE)
-    assert rec["verdict"] == "not_stored"
-    assert "attempts were not stored" in rec["problems"][0]
-    assert not (CI / ra.STORE / WAVE / ra.OBS).exists()
+    # D256: integration has executed the first endgame step. The stored run is failure
+    # evidence, never a counted validation receipt.
+    assert rec["verdict"] == "not_success"
+    assert rec["attempts_counted_as_validation_runs"] == []
+    assert all(not x.get("counted") for x in rec["artifacts"])
+    assert (CI / ra.STORE / WAVE / ra.OBS).exists()
     artifact = json.loads((CI / "closure_endgame" / WAVE / "ENDGAME.json").read_text())
     assert artifact["red_run_disclosure_control"]["run_attempts_pin_present"] is True
     assert artifact["red_run_disclosure_control"]["fetch_is_part_of_real_close_not_of_this_lane"] is True

@@ -1,7 +1,5 @@
 {
- "blockers": [
-  "source commit 6cc6da38b0ef is not reachable from any branch or tag of https://github.com/caiotheodoro/malha.git that this clone holds; push it first, the card links to it"
- ],
+ "blockers": [],
  "cli_check": {
   "all_accepted": true,
   "checked": true,
@@ -51,11 +49,13 @@
   "remote_paths_left_untouched": 5113
  },
  "github": {
-  "n_branches": 223,
+  "n_branches": 224,
   "observed": true,
   "refs_not_in_this_clone": [],
   "source_commit": "6cc6da38b0ef0b49577113230519764770351996",
-  "source_commit_reachable_from": [],
+  "source_commit_reachable_from": [
+   "refs/heads/hillclimb/w20-integrated-malha"
+  ],
   "tags": [
    "prereg-v1",
    "prereg-v2",
@@ -82,7 +82,7 @@
   },
   "n_files": 5114,
   "observed": true,
-  "observed_at": "2026-12-06T18:03:13Z",
+  "observed_at": "2026-12-06T18:12:54Z",
   "private": false,
   "repo_id": "caiotheodoro/malha-benchmark",
   "repo_type": "dataset",
@@ -103,7 +103,7 @@
   }
  },
  "remote_observed": true,
- "remote_state": "blocked",
+ "remote_state": "not_started",
  "run_from": "the built folder (the directory that holds MANIFEST.json)",
  "schema": "malha-hf-upload-plan/2",
  "sha256sums_sha256": "468894b79b3b6e4d7219ac6bf13f64648441055cb867952c27887db0e9e702d2",

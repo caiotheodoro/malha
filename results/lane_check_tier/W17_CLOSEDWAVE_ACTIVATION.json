@@ -155,7 +155,13 @@
         "w16"
       ],
       "validation_problems": [],
-      "wave_label_from_candidate_generator": "w16"
+      "wave_label_from_candidate_generator": "w16",
+      "wave_validation_attempts": [
+        {
+          "valid": true,
+          "wave": "w16"
+        }
+      ]
     },
     {
       "candidate_pair_facts": {
@@ -207,7 +213,13 @@
         "w15"
       ],
       "validation_problems": [],
-      "wave_label_from_candidate_generator": "w15"
+      "wave_label_from_candidate_generator": "w15",
+      "wave_validation_attempts": [
+        {
+          "valid": true,
+          "wave": "w15"
+        }
+      ]
     },
     {
       "candidate_pair_facts": {
@@ -259,7 +271,13 @@
         "w14"
       ],
       "validation_problems": [],
-      "wave_label_from_candidate_generator": "w14"
+      "wave_label_from_candidate_generator": "w14",
+      "wave_validation_attempts": [
+        {
+          "valid": true,
+          "wave": "w14"
+        }
+      ]
     },
     {
       "candidate_pair_facts": {
@@ -311,7 +329,13 @@
         "w14"
       ],
       "validation_problems": [],
-      "wave_label_from_candidate_generator": "w14"
+      "wave_label_from_candidate_generator": "w14",
+      "wave_validation_attempts": [
+        {
+          "valid": true,
+          "wave": "w14"
+        }
+      ]
     },
     {
       "candidate_pair_facts": {
@@ -373,7 +397,13 @@
         "w13"
       ],
       "validation_problems": [],
-      "wave_label_from_candidate_generator": "w13"
+      "wave_label_from_candidate_generator": "w13",
+      "wave_validation_attempts": [
+        {
+          "valid": true,
+          "wave": "w13"
+        }
+      ]
     },
     {
       "candidate_pair_facts": {
@@ -425,7 +455,13 @@
         "w11"
       ],
       "validation_problems": [],
-      "wave_label_from_candidate_generator": "w11"
+      "wave_label_from_candidate_generator": "w11",
+      "wave_validation_attempts": [
+        {
+          "valid": true,
+          "wave": "w11"
+        }
+      ]
     },
     {
       "candidate_pair_facts": {
@@ -477,7 +513,13 @@
         "w10"
       ],
       "validation_problems": [],
-      "wave_label_from_candidate_generator": "w10"
+      "wave_label_from_candidate_generator": "w10",
+      "wave_validation_attempts": [
+        {
+          "valid": true,
+          "wave": "w10"
+        }
+      ]
     },
     {
       "candidate_pair_facts": {
@@ -529,7 +571,13 @@
         "w9"
       ],
       "validation_problems": [],
-      "wave_label_from_candidate_generator": "w9"
+      "wave_label_from_candidate_generator": "w9",
+      "wave_validation_attempts": [
+        {
+          "valid": true,
+          "wave": "w9"
+        }
+      ]
     },
     {
       "candidate_pair_facts": {
@@ -585,7 +633,13 @@
         "results/ci/W8_CLOSING_OUTCOME.md is absent at the candidate closed head",
         "the release closure does not name the wave outcome bytes at the candidate closed head"
       ],
-      "wave_label_from_candidate_generator": "w8"
+      "wave_label_from_candidate_generator": "w8",
+      "wave_validation_attempts": [
+        {
+          "valid": false,
+          "wave": "w8"
+        }
+      ]
     }
   ],
   "lane": "closedwave-experiment-lawful-activation",

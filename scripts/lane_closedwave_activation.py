@@ -331,6 +331,32 @@ def evaluation_failure_fields(problems: list[str]) -> dict:
     }
 
 
+def validate_with_wave_candidates(preferred_wave: str, receipt_commit: str, closed_head: str,
+                                  root: Path = ROOT) -> tuple[str | None, dict, list[dict]]:
+    """Validate a pair without trusting the subject-supplied wave label.
+
+    The preferred label is tried first because it is usually correct and saves work. Closing
+    outcome names at the candidate closed head are the independent fallback set. Only a
+    successful D263 validation selects the evaluation wave.
+    """
+    waves = []
+    for wave in [preferred_wave, *closing_waves_at(closed_head, root)]:
+        if wave and wave not in waves:
+            waves.append(wave)
+    attempts = []
+    first_pair = None
+    for wave in waves:
+        pair = cr.validate_candidate_pair(wave, receipt_commit, closed_head, root)
+        attempts.append({"wave": wave, "valid": bool(pair.get("valid"))})
+        if first_pair is None:
+            first_pair = pair
+        if pair.get("valid"):
+            return wave, pair, attempts
+    if first_pair is None:
+        first_pair = {"valid": False, "problems": ["no closing-wave candidate is visible at the closed head"]}
+    return None, first_pair, attempts
+
+
 def release_close_pair_assessments(root: Path = ROOT) -> list[dict]:
     """Validate every release-close candidate reachable from HEAD, without running a check."""
     rows = []
@@ -360,14 +386,16 @@ def release_close_pair_assessments(root: Path = ROOT) -> list[dict]:
                 "the validation receipt at the candidate closed head does not parse or name a commit"]
             out.update(evaluation_failure_fields(out["validation_problems"]))
         else:
-            pair = cr.validate_candidate_pair(wave, receipt_commit, closed_head, root)
-            out["validated_as_closed_wave_of"] = [wave] if pair.get("valid") else []
+            validated_wave, pair, attempts = validate_with_wave_candidates(
+                wave, receipt_commit, closed_head, root)
+            out["wave_validation_attempts"] = attempts
+            out["validated_as_closed_wave_of"] = [validated_wave] if validated_wave else []
             out["candidate_pair_valid"] = bool(pair.get("valid"))
             out["validation_problems"] = list(pair.get("problems") or [])
             out["candidate_pair_facts"] = pair_summary(pair)
-            if pair.get("valid"):
-                plan = ce.evaluate(wave, receipt_commit, closed_head, root)
-                out["evaluation_wave"] = wave
+            if pair.get("valid") and validated_wave:
+                plan = ce.evaluate(validated_wave, receipt_commit, closed_head, root)
+                out["evaluation_wave"] = validated_wave
                 out.update(compact_plan_observation(plan))
             else:
                 out.update(evaluation_failure_fields(out["validation_problems"]))
@@ -457,7 +485,7 @@ def historical_pair_assessments(root: Path = ROOT) -> list[dict]:
     both scopes see it; validation and the D274 current-byte plan decide its meaning.
     """
     release_rows = release_close_pair_assessments(root)
-    release_keys = {_pair_key(row) for row in release_rows}
+    release_keys = {_pair_key(row) for row in release_rows if row.get("candidate_pair_valid")}
     experiment_rows = experiment_record_pair_assessments(root, release_keys)
     rows: list[dict] = []
     index: dict[tuple[str | None, str | None], int] = {}

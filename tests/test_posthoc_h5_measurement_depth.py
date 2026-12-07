@@ -278,7 +278,7 @@ def test_summary_is_generated_and_carries_claim_boundaries(committed):
 
 def test_decision_entry_records_posthoc_addition_and_reversal():
     text = (REPO / "docs/DECISIONS.md").read_text()
-    start = text.index("## D304")
+    start = text.index("## D306")
     end = text.find("\n## D", start + 1)
     entry = text[start:] if end < 0 else text[start:end]
     assert "scientific-measurement-depth-continuation" in entry

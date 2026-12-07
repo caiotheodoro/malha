@@ -1,15 +1,15 @@
 {
  "schema": "malha.hosted_container_dispatch_intake/1",
- "decision": "D304",
+ "decision": "D311",
  "lane": "hosted-container-replication-workflow-readiness",
  "what": "pinned intake evidence for manual/hosted container replication workflow readiness; a readiness and blockage report, never a hosted container execution or pool reproduction",
  "generator": {
   "path": "scripts/hosted_container_dispatch_intake.py",
-  "sha256": "7289362770c810c2c07c34aa9b688f092feedbd7cdbeda996abc01a9dca6ffb9"
+  "sha256": "381a01f2b8b5ecc64f09c9f133d8fe00eee207367c77f489e30c620871d85d49"
  },
  "observation": {
   "path": "results/repro/pool_env/hosted_container_dispatch_intake_w22/REMOTE_INTAKE_OBSERVATION.json",
-  "sha256": "3ac013de0da3b198af42d5028bff3c926e7201d84e851e5e65079d21090d295e",
+  "sha256": "d8cd3a13796c28f17b2b0c91934d675f3b39d82b5a2d86e597e571dece3e2351",
   "observed_at_utc": "2026-12-07T06:31:31Z",
   "mutable_remote_point_in_time": true
  },

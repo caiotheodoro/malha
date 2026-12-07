@@ -230,13 +230,13 @@ TABLE = [
     row("repro-pool-w21-currenthead-evidence-build", "D298", BUILDER, WORKER,
         "writes only the static execution packet and wave-21 evidence matrix, never the execution report "
         "or receipt"),
-    # D304: pinned hosted/manual dispatch intake evidence, still no hosted execution
-    row("hosted-container-dispatch-intake-check", "D304", CHECK, RECEIPT,
+    # D311: pinned hosted/manual dispatch intake evidence, still no hosted execution
+    row("hosted-container-dispatch-intake-check", "D311", CHECK, RECEIPT,
         "recomputes the pinned intake report from the committed read-only observation and git objects; "
         "runs no network, docker, workflow dispatch, Tesseract or world regeneration; seconds"),
-    row("hosted-container-dispatch-intake", "D304", BUILDER, WORKER,
+    row("hosted-container-dispatch-intake", "D311", BUILDER, WORKER,
         "writes the deterministic dispatch-intake report from the pinned observation; contacts nothing"),
-    row("hosted-container-dispatch-intake-observe", "D304", TOOL, WORKER,
+    row("hosted-container-dispatch-intake-observe", "D311", TOOL, WORKER,
         "read-only GitHub API/git-ls-remote observation of mutable hosted intake state; never dispatches "
         "or writes a remote ref, but contacts the network and rewrites the pinned observation"),
     row("thirdparty-w21-readiness-check", "D298", CHECK, RECEIPT,
@@ -245,23 +245,23 @@ TABLE = [
         "or world regeneration; seconds"),
     row("thirdparty-w21-readiness", "D298", BUILDER, WORKER,
         "writes only the exact wave-21 third-party readiness packet"),
-    # D304: exact wave-22-head bounded local full-pool execution evidence
-    row("repro-pool-w22-currenthead-evidence-check", "D304", CHECK, RECEIPT,
+    # D310: exact wave-22-head bounded local full-pool execution evidence
+    row("repro-pool-w22-currenthead-evidence-check", "D310", CHECK, RECEIPT,
         "recomputes the wave-22 packet, prior-sample harvest and matrix, validates the exact local full "
         "report/binding/receipt and keeps hosted/third-party evidence absent; runs no docker, no GitHub API, "
         "no Tesseract and no world regeneration; seconds"),
-    row("repro-pool-w22-currenthead-evidence-build", "D304", BUILDER, WORKER,
+    row("repro-pool-w22-currenthead-evidence-build", "D310", BUILDER, WORKER,
         "writes only the static execution packet, prior-sample harvest and wave-22 evidence matrix, never "
         "the execution report or receipt"),
-    row("repro-pool-w22-currenthead-local-full", "D304", TOOL, WORKER,
+    row("repro-pool-w22-currenthead-local-full", "D310", TOOL, WORKER,
         "executes the exact wave-22-head full pool in Docker bounded to two CPUs/workers and installs a receipt; "
         "needs the exact image or one network-using image build, starts a container and regenerates every selected world"),
-    # D304: the synthetic scratch execution-proof contract of that packet
-    row("thirdparty-execution-proof-check", "D304", CHECK, RECEIPT,
+    # D312: the synthetic scratch execution-proof contract of that packet
+    row("thirdparty-execution-proof-check", "D312", CHECK, RECEIPT,
         "recomputes the execution-proof contract and keeps capture/intake rehearsal, synthetic schema fixture, "
         "attestation and third-party evidence boundaries distinct; clones nothing, runs no rehearsal, docker, "
         "validation tier or world regeneration; seconds"),
-    row("thirdparty-execution-proof", "D304", BUILDER, WORKER,
+    row("thirdparty-execution-proof", "D312", BUILDER, WORKER,
         "writes only the execution-proof contract, never the scratch rehearsal or a schema fixture"),
     # D203: the hand-over of the slot
     row("slot-handover-rehearsal-check", "D203", CHECK, WORKER,
@@ -382,20 +382,20 @@ TABLE = [
         "needs SHEET=<issued csv>, SOURCE_PACKET=<verified first packet> and OUT=<new dir>; writes a local adjudicator packet"),
     row("fp-adjudication-packet-verify", "D276", TOOL, WORKER,
         "needs PACKET=<dir>; verifies a local adjudicator packet"),
-    # D304: executable blind-labeling workflow operationalization
-    row("fp-adjudication-blind-workflow-verify", "D304", CHECK, RECEIPT,
+    # D309: executable blind-labeling workflow operationalization
+    row("fp-adjudication-blind-workflow-verify", "D309", CHECK, RECEIPT,
         "read-only, seconds: committed workflow artifacts are current, the scratch interface rehearsal holds and no item id or fixture value is copied"),
-    row("fp-adjudication-blind-workflow-check", "D304", CHECK, WORKER,
+    row("fp-adjudication-blind-workflow-check", "D309", CHECK, WORKER,
         "recomputes the same scratch interface rehearsal and compares bytes; the verify target is the tier member"),
-    row("fp-adjudication-blind-workflow", "D304", BUILDER, WORKER,
+    row("fp-adjudication-blind-workflow", "D309", BUILDER, WORKER,
         "writes the executable workflow, import/lock/cascade contracts, owner packet and rehearsal artifacts"),
-    row("fp-adjudication-blind-workflow-validate-rater-archive", "D304", TOOL, WORKER,
+    row("fp-adjudication-blind-workflow-validate-rater-archive", "D309", TOOL, WORKER,
         "needs ARCHIVE=<tar>, ROLE=<first|second> and AUDITOR=<id>; non-writing operator validation"),
-    row("fp-adjudication-blind-workflow-validate-adjudication-csv", "D304", TOOL, WORKER,
+    row("fp-adjudication-blind-workflow-validate-adjudication-csv", "D309", TOOL, WORKER,
         "needs SHEET=<issued csv> and FILLED=<returned csv>; non-writing operator validation"),
-    row("fp-adjudication-blind-workflow-cascade-preview", "D304", TOOL, WORKER,
+    row("fp-adjudication-blind-workflow-cascade-preview", "D309", TOOL, WORKER,
         "prints the current read-only consequence preview; depends on the review state and is for the operator"),
-    row("fp-adjudication-blind-workflow-owner-packet", "D304", TOOL, WORKER,
+    row("fp-adjudication-blind-workflow-owner-packet", "D309", TOOL, WORKER,
         "needs PACKET_OUT=<new dir>; writes a local owner packet copy"),
     # D220: the execution package of the revenue-field choice, deepened
     row("revenue-field-execution-check", "D220", CHECK, SUITE,
@@ -911,7 +911,6 @@ def _own_path(rel: str) -> bool:
                             "results/repro/pool_env/execution_packet_w22/",
                             "results/repro/pool_env/operator_execution_w22_full/",
                             "results/repro/pool_env/hosted_container_dispatch_intake_w22/",
-                            "results/repro/thirdparty_readiness_w21/"))
                             "results/repro/thirdparty_readiness_w21/",
                             "results/repro/thirdparty_execution_proof/"))
             or rel in (DOC, "scripts/lane_check_tier.py", "tests/test_lane_check_tier.py",

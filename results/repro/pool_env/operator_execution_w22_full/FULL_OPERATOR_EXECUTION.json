@@ -1,6 +1,6 @@
 {
  "schema": "malha.repro_pool_w22_full_container_execution/1",
- "decision": "D304",
+ "decision": "D310",
  "lane": "container-fullpool-currenthead-evidence",
  "what": "bounded local operator execution report for exact wave-22-head full-pool container reproduction; the receipt and binding carry the measurement",
  "mode": "local_full",
@@ -50,7 +50,7 @@
   },
   "prior_sample_harvest": {
    "path": "results/repro/pool_env/operator_execution_w22_full/PRIOR_SAMPLE_HARVEST.json",
-   "sha256": "d15444432a2c03ea2e1d7818e2f817d19df668f37a43d3c2982d5166fb086e56"
+   "sha256": "4d6cff216ba55822f2ce89f11b60c7a3d4d8d69e253055dbac2ac14e5c4c282e"
   }
  },
  "result": {

@@ -1,6 +1,6 @@
 # Wave 23, lane `fp-adjudication-operationalization-blindworkflow` — report
 
-Decision entry: D304 (the number is the integration's to settle). Branch:
+Decision entry: D309 (the number is the integration's to settle). Branch:
 `hillclimb/w23/malha-fp-adjudication-operationalization-blindworkflow`, from
 `hillclimb/w22-integrated-malha`. No human verdict, origin guess, adjudication answer,
 owner decision or model verdict was created. Fixture values existed only in temporary
@@ -19,8 +19,8 @@ workflow layer.
 | `results/v23_fp_adjudication_blind_workflow/` | generated workflow, import-validation, reconciliation-lock, consequence-cascade, owner-packet and rehearsal artifacts |
 | `tests/test_fp_adjudication_blind_workflow.py` | new focused offline tests |
 | `Makefile` | builder/check/verify, validation, cascade-preview and owner-packet convenience targets |
-| `scripts/lane_check_tier.py`, `docs/LANE_CHECK_TIER.md`, `results/lane_check_tier/` | D304 rows; the verify target is receipt-tier after a focused probe showed no `results/ci/` reads |
-| `docs/DECISIONS.md` | D304, appended |
+| `scripts/lane_check_tier.py`, `docs/LANE_CHECK_TIER.md`, `results/lane_check_tier/` | D309 rows; the verify target is receipt-tier after a focused probe showed no `results/ci/` reads |
+| `docs/DECISIONS.md` | D309, appended |
 | `results/provenance/frozen_bases.json` | wave-22 integrated head appended as the lane's previous integrated head |
 
 Not changed: `src/`, `taxonomy.json`, `CONTRACTS.md`, `AGENTS.md`, any pre-registration,

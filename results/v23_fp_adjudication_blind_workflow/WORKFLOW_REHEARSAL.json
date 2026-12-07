@@ -1,5 +1,5 @@
 {
- "decision": "D304",
+ "decision": "D309",
  "evidential_status": "temporary fixture interface evidence; no person judged, no label or adjudication answer exists, and no fixture value is copied into this record",
  "fixture_boundary": {
   "ids_used_only_in_temporary_scratch": true,

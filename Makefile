@@ -224,13 +224,13 @@ repro-pool-w21-currenthead-evidence-build:  ## D298: write the exact wave-21-hea
 repro-pool-w21-currenthead-evidence-check:  ## D298: exact wave-21-head local sample evidence is bound and full-pool/hosted/third-party evidence stays absent; runs no docker, no API and no world regeneration
 	uv run python scripts/repro_pool_w21_currenthead_evidence.py check
 
-hosted-container-dispatch-intake-observe:  ## D304: read-only pinned observation of GitHub workflow registration and remote heads; never dispatches, writes a remote ref or starts a container
+hosted-container-dispatch-intake-observe:  ## D311: read-only pinned observation of GitHub workflow registration and remote heads; never dispatches, writes a remote ref or starts a container
 	uv run python scripts/hosted_container_dispatch_intake.py observe
 
-hosted-container-dispatch-intake:  ## D304: write the deterministic hosted/manual container dispatch intake report from the pinned observation; no network, docker or world regeneration
+hosted-container-dispatch-intake:  ## D311: write the deterministic hosted/manual container dispatch intake report from the pinned observation; no network, docker or world regeneration
 	uv run python scripts/hosted_container_dispatch_intake.py write
 
-hosted-container-dispatch-intake-check:  ## D304: intake artifacts are the deterministic readiness-only rendering; no hosted container execution or pool reproduction is claimed
+hosted-container-dispatch-intake-check:  ## D311: intake artifacts are the deterministic readiness-only rendering; no hosted container execution or pool reproduction is claimed
 	uv run python scripts/hosted_container_dispatch_intake.py check
 
 thirdparty-w21-readiness:  ## D298: write the exact wave-21-head third-party replication readiness packet only; clones nothing, runs no validation, docker, container or world
@@ -239,19 +239,19 @@ thirdparty-w21-readiness:  ## D298: write the exact wave-21-head third-party rep
 thirdparty-w21-readiness-check:  ## D298: exact wave-21-head third-party readiness is the deterministic readiness-only packet; no execution, attestation or third-party evidence is claimed
 	uv run python scripts/thirdparty_w21_readiness.py check
 
-repro-pool-w22-currenthead-evidence-build:  ## D304: write the exact wave-22-head execution packet, prior-sample harvest and evidence matrix only; runs no docker, no API and no world regeneration
+repro-pool-w22-currenthead-evidence-build:  ## D310: write the exact wave-22-head execution packet, prior-sample harvest and evidence matrix only; runs no docker, no API and no world regeneration
 	uv run python scripts/repro_pool_w22_currenthead_evidence.py write-static-inputs
 
-repro-pool-w22-currenthead-evidence-check:  ## D304: exact wave-22-head bounded local full-pool evidence is bound; prior sample is never promoted and hosted/third-party evidence stays absent; runs no docker, no API and no world regeneration
+repro-pool-w22-currenthead-evidence-check:  ## D310: exact wave-22-head bounded local full-pool evidence is bound; prior sample is never promoted and hosted/third-party evidence stays absent; runs no docker, no API and no world regeneration
 	uv run python scripts/repro_pool_w22_currenthead_evidence.py check
 
-repro-pool-w22-currenthead-local-full:  ## D304: execute the exact wave-22-head bounded local full-pool container measurement (heavy; explicit; CPUS/WORKERS capped at 2 in the lane wrapper)
+repro-pool-w22-currenthead-local-full:  ## D310: execute the exact wave-22-head bounded local full-pool container measurement (heavy; explicit; CPUS/WORKERS capped at 2 in the lane wrapper)
 	uv run python scripts/repro_pool_w22_currenthead_evidence.py local-full --execute --cpus $${CPUS:-2} --workers $${WORKERS:-2}
 
-thirdparty-execution-proof:  ## D304: write the third-party packet execution-proof contract only; clones nothing, runs no validation, docker, container, world or rehearsal
+thirdparty-execution-proof:  ## D312: write the third-party packet execution-proof contract only; clones nothing, runs no validation, docker, container, world or rehearsal
 	uv run python scripts/thirdparty_execution_proof.py write
 
-thirdparty-execution-proof-check:  ## D304: the execution-proof contract is deterministic and keeps synthetic rehearsal, attestation and third-party evidence boundaries distinct; runs no rehearsal or container
+thirdparty-execution-proof-check:  ## D312: the execution-proof contract is deterministic and keeps synthetic rehearsal, attestation and third-party evidence boundaries distinct; runs no rehearsal or container
 	uv run python scripts/thirdparty_execution_proof.py check
 
 realism-audit:  ## D068: rebuild the generator texture audit and the v3 overlay diagnostics (minutes; no API)
@@ -1303,25 +1303,25 @@ fp-adjudication-packet:  ## D276: SHEET=<issued csv> SOURCE_PACKET=<verified fir
 fp-adjudication-packet-verify:  ## D276: PACKET=<dir>: verify a local blind adjudicator packet; writes nothing
 	uv run python scripts/fp_adjudication_execution_packet.py packet-verify --packet "$(PACKET)"
 
-fp-adjudication-blind-workflow:  ## D304: write the executable blinded-labeling workflow, import contract, lock contract, cascade preview, owner packet and scratch rehearsal
+fp-adjudication-blind-workflow:  ## D309: write the executable blinded-labeling workflow, import contract, lock contract, cascade preview, owner packet and scratch rehearsal
 	uv run python scripts/fp_adjudication_blind_workflow.py
 
-fp-adjudication-blind-workflow-check:  ## D304: the same run; fails unless committed files are what it produces and every rehearsal row holds
+fp-adjudication-blind-workflow-check:  ## D309: the same run; fails unless committed files are what it produces and every rehearsal row holds
 	uv run python scripts/fp_adjudication_blind_workflow.py --check
 
-fp-adjudication-blind-workflow-verify:  ## D304: read-only, seconds: committed workflow artifacts current, scratch interface rows coherent, no item id or fixture value copied
+fp-adjudication-blind-workflow-verify:  ## D309: read-only, seconds: committed workflow artifacts current, scratch interface rows coherent, no item id or fixture value copied
 	uv run python scripts/fp_adjudication_blind_workflow.py verify
 
-fp-adjudication-blind-workflow-validate-rater-archive:  ## D304: ARCHIVE=<tar> ROLE=<first|second> AUDITOR=<id> [SHA256=<hex>]: non-writing rater-return validation
+fp-adjudication-blind-workflow-validate-rater-archive:  ## D309: ARCHIVE=<tar> ROLE=<first|second> AUDITOR=<id> [SHA256=<hex>]: non-writing rater-return validation
 	uv run python scripts/fp_adjudication_blind_workflow.py validate-rater-archive --archive "$(ARCHIVE)" --role "$(ROLE)" --auditor "$(AUDITOR)" $(if $(SHA256),--sha256 "$(SHA256)",)
 
-fp-adjudication-blind-workflow-validate-adjudication-csv:  ## D304: SHEET=<issued csv> FILLED=<returned csv>: non-writing adjudication CSV validation
+fp-adjudication-blind-workflow-validate-adjudication-csv:  ## D309: SHEET=<issued csv> FILLED=<returned csv>: non-writing adjudication CSV validation
 	uv run python scripts/fp_adjudication_blind_workflow.py validate-adjudication-csv --sheet "$(SHEET)" --filled "$(FILLED)"
 
-fp-adjudication-blind-workflow-cascade-preview:  ## D304: read-only current consequence cascade preview; writes nothing
+fp-adjudication-blind-workflow-cascade-preview:  ## D309: read-only current consequence cascade preview; writes nothing
 	uv run python scripts/fp_adjudication_blind_workflow.py cascade-preview
 
-fp-adjudication-blind-workflow-owner-packet:  ## D304: PACKET_OUT=<new dir>: write a local owner packet copy; makes no decision and writes no review file
+fp-adjudication-blind-workflow-owner-packet:  ## D309: PACKET_OUT=<new dir>: write a local owner packet copy; makes no decision and writes no review file
 	uv run python scripts/fp_adjudication_blind_workflow.py owner-packet --out "$(PACKET_OUT)"
 
 owner-decision-dossier:  ## D241/D244/D262/D275: write the consolidated owner-decision execution dossier across prereg-v3, Hugging Face, arXiv, human FP adjudication, revenue field, seed-521 and the guarded close, plus the scratch fixed-point rehearsal and operator external-evidence packet; makes no decision

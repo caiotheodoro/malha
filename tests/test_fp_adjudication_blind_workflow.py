@@ -1,4 +1,4 @@
-"""Executable blinded-labeling workflow layer (D304).
+"""Executable blinded-labeling workflow layer (D309).
 
 These tests use fixture ids and placeholder values only in temporary directories. They create
 no verdict, origin guess, adjudication answer or human label in the repository.

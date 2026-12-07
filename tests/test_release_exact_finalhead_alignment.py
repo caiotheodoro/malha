@@ -1,4 +1,4 @@
-"""D304: exact-final-head alignment evidence for the release/HF artifacts.
+"""D308: exact-final-head alignment evidence for the release/HF artifacts.
 
 The tests read and mutate committed evidence in memory. They do not rebuild a
 release, contact a network, read a credential, upload anything or make an owner
@@ -27,7 +27,7 @@ def test_committed_alignment_is_current_generated_and_rendered():
     assert aln.build(HEAD) == REPORT
     assert aln.render(REPORT) == DOC
     assert REPORT["schema"] == aln.SCHEMA
-    assert REPORT["decision"] == "D304"
+    assert REPORT["decision"] == "D308"
     assert REPORT["generated_artifact"] is True
     assert REPORT["post_hoc"] is True
 

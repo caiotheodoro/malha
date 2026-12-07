@@ -5,7 +5,7 @@
         --workdir results/generated/repro_pool_w22_full
     uv run python scripts/repro_pool_w22_currenthead_evidence.py check
 
-D304 first harvests the wave-22 lane's exact wave-21-head local sample evidence as
+D310 first harvests the wave-22 lane's exact wave-21-head local sample evidence as
 what it is: exact evidence of the wave-21 reference and, only because the pool inputs
 are unchanged, current-input sample evidence at the wave-22 reference. It is never
 exact wave-22 execution and is never generalized from sample scope to the full pool.
@@ -38,7 +38,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D304"
+DECISION = "D310"
 LANE = "container-fullpool-currenthead-evidence"
 W22_INTEGRATED_HEAD = "76a3876505b24e3b76c41c9696735d62ab21eb9f"
 W22_LABEL = "wave-22 integrated head"

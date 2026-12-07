@@ -27,7 +27,7 @@
   "scan_reads_file_names_only": true,
   "state_label": "no_human_review_started"
  },
- "decision": "D304",
+ "decision": "D309",
  "evidential_status": "executable operational workflow contract; it is not a review, holds no label and does not start or decide the owner item",
  "generated_by": "scripts/fp_adjudication_blind_workflow.py",
  "hard_boundaries": [

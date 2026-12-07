@@ -1,6 +1,6 @@
 {
  "schema": "malha.repro_pool_w22_prior_sample_harvest/1",
- "decision": "D304",
+ "decision": "D310",
  "what": "the prior wave-22 exact wave-21-head local sample evidence harvested before the wave-22 full-pool run; classified, never generalized",
  "reference": {
   "label": "wave-22 integrated head",

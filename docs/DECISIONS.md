@@ -22439,6 +22439,7 @@ green evidence as evidence, close or validate any wave, execute reproduction or
 an experiment, adjudicate a false positive, make an owner decision, or perform a
 release, tag, upload, publication or pull-request action.
 
+
 ## D304 — wave-23 lane `wave17-closure-lawful-endgame` — POST HOC: reobservation keeps wave 17 blocked before the first reviewed candidate push, and the machine-visible blocker now excludes worker-head or wave-22-descendant substitution (2026-12-07)
 
 Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
@@ -22515,7 +22516,663 @@ interrupted evidence, validate or close a wave, replace a receipt, use wave-13
 or wave-16 archive bytes as current-byte evidence, move a remote ref or perform
 an owner action.
 
-## D304 — wave-23 lane `thirdparty-replication-packet-execution-proof` — POST HOC: the wave-21 third-party packet gets a machine-checked capture/intake/attestation-boundary proof contract and a synthetic scratch rehearsal; no external party, attestation or replication evidence exists (2026-12-07)
+
+## D305 — wave-23 lane `release-ci-openlayer-receipt-repair` — POST HOC: exact-head evidence is scope-bound, slot receipt credit is five-axis, and probe-visible preservation/admission no longer suffices for slot transfer; release ordering remains open with no slot transfer or closure claim (2026-12-07)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no hosted run was
+contacted or fetched, no owner decision was made, and nothing was tagged,
+uploaded, released, submitted or opened as a pull request. No registered point,
+interval, decision or scientific status changes.
+
+- **Frozen-base bookkeeping.** `results/provenance/frozen_bases.json` appends
+  the wave-22 integrated head `76a3876505b24e3b76c41c9696735d62ab21eb9f` as the
+  previous integrated head for wave-23 work. This is append-only provenance
+  bookkeeping required by D111 once a lane descends from that head; it does not
+  validate the wave-22 head as a wave closure, erase its worker/integration
+  boundaries, or edit a frozen file or sealed input.
+- **Verifier finding addressed without closure.** This lane answers the
+  wave-22 verifier's nonblocking finding 1 by deepening the open-layer receipt
+  semantics; it also sharpens the portability distinction behind finding 8.
+  It does not close the finding by making the CI layer hold: the layer remains
+  lawfully open, and the repair is semantic/evidentiary only.
+- **Semantic defect repaired.** The D295 model already said exact-head green
+  evidence did not close the release ordering, but its graph used one
+  unscoped exact-evidence node both for integration evidence and for the
+  wave-17 tail obligation. Its live action evaluator also treated the
+  overwrite guard plus wave-17 admission as enough for `transfer_active_slot`,
+  even though the model itself listed the owning fixed-point slot step as a
+  third precondition. Those shapes invited precisely the misreading the
+  wave-22 verifier preserved: exact-head green can appear to transfer into an
+  open receipt slot or into wave-17 tail evidence when it does neither.
+- **Exact scope separation.** `results/ci/release_ci_openlayer_model.py` now
+  emits schema version 2 of the committed model and probe. The graph separates
+  `wave17_exact_head_validation_evidence` from
+  `integration_exact_head_validation_evidence`; adds machine-readable
+  non-substitution rules in both directions; and states that exact-head rows
+  are scoped to the exact commit and tree they name. A local row is labelled
+  machine-local/self-reported; a hosted row is labelled as naming a hosted run
+  that can be read again. Neither kind writes a slot receipt, becomes a wave
+  record, or closes the release ordering.
+- **Five-axis receipt credit.** The model and live probe now decompose slot
+  receipt credit into independent machine-readable axes: content freshness for
+  the current contents, green/clean/completeness of the recorded run,
+  open-wave provenance, not running before the last archive, and not being
+  byte-identical to stored evidence. Overwrite permission is explicitly not
+  one of those credit axes. Thus an archived byte copy can be safe to replace
+  while still earning no CI-layer credit, and a green old run can remain stale
+  or provenance-disqualified.
+- **Probe cannot authorize mutation.** `evaluate_actions` now requires all
+  three transfer preconditions: the overwrite guard, wave-17 fixed-point
+  admission and execution as the owning fixed-point slot step. The read-only
+  probe passes no such execution context, so it cannot manufacture permission
+  even hypothetically; the conditional evaluator remains testable only when a
+  test explicitly supplies that context. This strengthens rather than relaxes
+  the D190/D133 boundary.
+- **Lawful evidence advancement.** Collecting exact-head validation remains
+  lawful evidence advancement only: it writes no active receipt slot and no
+  `RELEASE_CLOSURE.json`, requires no slot transfer, and has no closure effect.
+  The probe classifies any rows already present in the clone's git directory by
+  exact scope and portability without treating malformed rows as evidence. In
+  this fresh worker clone the probe found no exact-head row for HEAD; nothing
+  was run to create one because the lane is semantics repair, not broad exact-head
+  validation.
+- **Open state preserved.** The live probe after regeneration still reads the
+  release ordering as OPEN at the CI layer. The three active receipt rows earn
+  no slot-layer credit under the five-axis decomposition, while their bytes
+  remain preserved historical evidence. `transfer_active_slot` remains
+  non-lawful in the probe because both wave-17 admission and the owning
+  fixed-point slot-step context are absent. Wave 17, wave 21, wave 22 and the
+  release head are all unclosed by this lane.
+- **Checks.** Focused validation in this lane: the regenerated artifact's own
+  `check` exits 0; `results/ci/receipt_index.py --check` exits 0; the focused
+  `tests/test_release_ci_openlayer_model.py` file passes; Ruff passes on
+  the model script and its test; the frozen-base, append-only, decision-metadata,
+  key-shape, provider-id and privacy gates pass. Negative controls cover removal of the exact
+  scope-separation edge, weakening the exact-evidence non-transfer rule,
+  letting the probe authorize slot transfer, dropping the owning fixed-point
+  precondition, removing the preservation precondition, permitting a wave-21
+  closure claim, substituting wave-17 for wave-21, dependency cycles, malformed
+  or absent exact-row states, and the five-axis receipt-credit decomposition.
+  No broad suite, hosted validation, full reproduction or multi-clone check is
+  claimed by this entry.
+- **Boundary.** This lane does not close release ordering, wave 17, wave 21 or
+  wave 22; does not push the wave-17 branch; does not copy, replace, archive or
+  delete any active receipt; does not treat archived wave-16 bytes as current;
+  does not validate the current tree; does not contact GitHub or Hugging Face;
+  does not read a credential; does not upload; and does not make an owner
+  decision. The D285 wave-17 admission artifact remains pinned starting-state
+  evidence, not a live branch monitor.
+
+Reversal clause: revert this entry; restore
+`results/ci/release_ci_openlayer_model.py`,
+`results/ci/release_ci_openlayer/MODEL.json`,
+`results/ci/release_ci_openlayer/README.md` and
+`tests/test_release_ci_openlayer_model.py` to their D295 form; and remove the
+wave-22 append from `results/provenance/frozen_bases.json`. Reversal removes
+only this semantic repair and lane bookkeeping; it does not alter a frozen
+file, sealed input, scientific result, historical receipt, exact-head evidence
+row, wave closure, owner decision, upload, tag, submission or pull request.
+
+
+## D306 — wave-23 lane `scientific-measurement-depth-continuation` — POST HOC: machine-only H5 measurement depth decomposes semantic exposure into count, class composition and selection, and ties revenue sensitivity to statutory cap arithmetic; no registered reading moves (2026-12-07)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run, no provider or model was called, no human
+false-positive verdict was written or inferred, no owner decision was made, and
+nothing was tagged, uploaded, submitted or opened as a pull request. Committed
+rows are rescored only inside deterministic post hoc stress arithmetic; no
+registered or replacement scoring artifact is written. No registered point,
+interval, decision or scientific status changes. This is post hoc and not a
+registered sensitivity analysis.
+
+- **Frozen-base bookkeeping.** This lane descends from the wave-22 integrated
+  head `76a3876505b24e3b76c41c9696735d62ab21eb9f`. Before the lane's first
+  commit, `scripts/frozen_base.py advance --ref
+  origin/hillclimb/w22-integrated-malha` appended that exact commit to
+  `results/provenance/frozen_bases.json` by the mechanism the record names.
+  The append is provenance bookkeeping only: it does not close or validate
+  wave 22, does not alter a frozen file or sealed input, and does not move a
+  remote ref.
+- **Gap.** D302 joined the H5 companion oracle sensitivity, exact revenue-field
+  scorer-credit mechanism, semantic/format robustness and negative-result
+  treatment. Two scientific mechanism questions remained inside committed
+  evidence. First, the positive semantic exposure term could still be misread
+  as selective recovery of high-exposure defects rather than count and
+  class-composition arithmetic. Second, the revenue artifacts separated the two
+  committed fields, but did not measure how the H5 margin responds to the scale
+  of the revenue input or why any response appears.
+- **Addition.** `scripts/posthoc_h5_measurement_depth.py` reads only committed
+  rows and committed artifacts named in its input hash table. It writes
+  `results/v23_h5_measurement_depth/measurement_depth.json` and
+  `results/v23_h5_measurement_depth/SUMMARY.md`. It builds no world, runs no
+  episode and is not a step of `scripts/rebuild_v22.sh`.
+- **Semantic/format mechanism stress.** The artifact exactly decomposes the
+  agent-only semantic exposure into a class-agnostic count benchmark, a
+  class-composition adjustment and a within-class selection adjustment. It then
+  enumerates every independent uniform fixed-count subset combination within
+  the semantic classes as a measurement reference. The observed within-class
+  selection adjustment is negative, so selective high-value targeting is not
+  the arithmetic mechanism of the positive semantic term in these rows. The
+  same enumeration does not place that negative adjustment in the extreme lower
+  tail at the declared boundary, so adverse selection is not established. The
+  positive semantic term remains. In the surface-form comparison every defect
+  of the class is agent-only in the committed cell, so the surface-form term
+  has no within-class selection component in this frame; that is a mechanism
+  boundary, not a claim that the surface term is small or causally unimportant.
+- **Revenue sensitivity.** The artifact counterfactually scales only the
+  committed per-row revenue input, recomputes the registered H5 primary and
+  companion contrasts, and independently reproduces every contrast point from
+  defect-level exposure accounting. The scale-1 control reproduces the
+  committed registered point and interval. The tested upper plateau is exactly
+  invariant in these rows, but extreme down-scaling moves both halves. The
+  mechanism is explicit: neither H5 half has nonzero presentation-priced
+  differential exposure in the committed rows, and the movement comes only
+  through `scan_value_alteration` operation-cap arithmetic. No tested scale
+  reverses the primary decision or breaks the companion point condition. The
+  scaling is stress arithmetic, not alternative law, a new company population
+  or a decision between the two committed revenue fields.
+- **Negative-result treatment and claim boundary.** The artifact carries a
+  ledger separating a negative mechanism result, an unresolved selection
+  question, a surface-form mechanism boundary and bounded revenue robustness.
+  Generated wording controls forbid turning the machine-only analysis into a
+  confirmatory result, universal revenue invariance, a revenue-field owner
+  decision, proof of adverse selection, erasure of the positive semantic term
+  or omission of the negative rows.
+- **Controls.** Input hashes pin the committed episodes, registered analysis
+  and contrast list, H5 depth artifact, semantic-utility artifact,
+  revenue-field artifact, frozen loss and scorer sources, and the analysis
+  builder sources. Guards require exact semantic decomposition, complete
+  fixed-count enumeration, the surface-form selection boundary, exact scale-1
+  reproduction of both registered H5 halves, defect-level reproduction of every
+  tested revenue-scale point, presentation-free H5 differential exposure, the
+  machine-only execution boundary and framing consistency.
+  `tests/test_posthoc_h5_measurement_depth.py` rebuilds the outputs in memory
+  and mutates the artifact in memory to show that the wording and guards move.
+  A guard failure requires a new dated entry and rewording, not silent prose
+  repair.
+- **Focused evidence.** Ruff passes on
+  `scripts/posthoc_h5_measurement_depth.py` and
+  `tests/test_posthoc_h5_measurement_depth.py`; the focused pytest file passes
+  with 12 tests; `uv run python scripts/posthoc_h5_measurement_depth.py
+  --check` passes with the committed artifact; `make frozen-gate` passes
+  against 23 bases including the exact wave-22 head; and `make privacy-gate`
+  passes with zero findings. No full suite, broad validation, multi-clone
+  reproduction, world build, provider call or hosted action was run in this
+  worker phase.
+- **Not done here.** No human adjudication, owner decision, revenue migration,
+  fresh world, fresh episode, model or provider call, registered rescoring,
+  paper or README edit, tag, upload, publication or pull request was performed.
+  The artifact does not measure truth outside the scorer's injected-defect
+  frame, does not decide which revenue field the statute or contract means,
+  does not make the subset enumeration a causal randomization model and does
+  not turn bounded robustness into universal invariance.
+
+Reversal clause: delete `scripts/posthoc_h5_measurement_depth.py`,
+`results/v23_h5_measurement_depth/`,
+`tests/test_posthoc_h5_measurement_depth.py`, the pointer in `docs/HANDOFF.md`,
+the final wave-22 entry of `results/provenance/frozen_bases.json` when this
+lane's bookkeeping is reversed, and this entry. Reversal removes only this post
+hoc measurement-depth artifact and lane bookkeeping; it does not alter a frozen
+file, sealed input, registered result, human verdict, owner decision, upload,
+tag, submission or pull request.
+
+
+## D307 (wave-23 lane `wave16-exacthead-localrow-provenance-recovery`) — POST HOC: the original wave-16 exact-head local row is closed as unrecoverable non-evidence after a bounded provenance search; no row is backfilled and exact-head local evidence remains absent (2026-12-07)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no test suite was
+run for this lane beyond focused tests, no owner decision, human adjudication,
+attestation, external-evidence slot, tag, upload, publication, arXiv submission
+or pull request was made, and no registered point, interval, decision or
+scientific status changes. The only network reads were ordinary git transport
+reads made by `final_head_transport.py observe`; no transport ref, branch or
+other remote object was written.
+
+- **Recovery question.** The wave-22 independent verifier report preserves the
+  wave-16 nonblocking finding that the original exact-final-head local row of
+  `b881778410975b6e172cf2c6d17b8ab668ac1cb4` remained absent and only openly
+  tracked. This lane investigated whether that row's provenance could still be
+  reconstructed lawfully. It did not fabricate a row, a JUnit report, a timestamp,
+  a duration, a test count or a chain of custody.
+- **Evidence inputs.** Redacted excerpts of the contemporaneous wave-16
+  integrator and independent verifier reports are committed under
+  `results/ci/final_head_export_tracking/provenance/` as secondary witness
+  statements. They say that a local row was present in the original integrator
+  clone and was internally consistent when harvested, but they are not the row.
+  Neither excerpt records a byte hash of the row or its sibling JUnit file, so a
+  file appearing later cannot be authenticated as the original bytes rather than
+  a reconstruction. One machine-local recovery scan is committed beside them.
+  It records that the original wave-16 shared-work checkouts were not present,
+  that canonical row/JUnit/export pathnames and local transport-ref pathnames
+  had no matches in the searched locations, that scoped exact-head content
+  candidates were hosted-only, and that the scanned shared object database held
+  no object containing both the exact head and a local-source marker. The scan
+  is labelled machine-local and non-portable; it is not proof that the row never
+  existed or that every byte of the machine was read.
+- **Fresh transport observation.** `results/ci/final_head_transport/observations/0bd8fb03f46aabee.json`
+  pins the remote transport namespace as read in this lane. It contains no
+  advertised ref for the wave-16 final head. As with every transport pin, this
+  is evidence of that reading only, not proof that a ref never existed or was
+  never moved back.
+- **Not a substitute.** The archived wave-16 local fresh-clone receipt is
+  recomputed as a run of the receipt commit, not the exact final head. Its
+  content equality with the final head outside `results/ci/` is preserved as a
+  fact and explicitly refused as a substitute for an exact-final-head local row.
+  The already tracked hosted exact-head row remains real hosted evidence and
+  remains not a local row.
+- **Closure semantics.** `results/ci/final_head_export_tracking.py` now derives
+  schema `malha-final-head-export-tracking/2`, with a three-way finding state.
+  `closed` remains reserved for a consistent tracked
+  local row. `closed_as_non_evidence` means the recovery investigation is closed
+  negatively: the original row is not portable evidence and cannot lawfully be
+  reconstructed or authenticated. It does not satisfy the exact-head local
+  evidence requirement. The generated `W16_EXPORT_TRACKING` record therefore
+  shows the finding closed as non-evidence while exact-head local evidence is
+  still absent. `REQUIRE_LOCAL=1` continues to refuse. Red rows, hosted rows and
+  rows with problems remain counted rather than hidden.
+- **Controls.** `tests/test_final_head_export_tracking.py` holds the current
+  generated record, the non-substitution rules, the redaction boundary, the
+  absence of row bytes in the witness inputs, the strict-gate refusal and
+  negative controls showing that the non-evidence closure opens again when its
+  machine-scan input is absent or when the witness byte-hash gap is removed. The
+  lane-check table and rendering were refreshed
+  by `scripts/lane_check_tier.py`; `docs/CI-COVERAGE.md` now states the boundary
+  of the new provenance inputs.
+
+**What this does not show.** It does not show that the original local run did or
+did not occur, that the witness reports were false, or that no copy exists on an
+inaccessible or deleted filesystem. It does not validate the current head, close
+wave 17, repair release ordering, substitute for exact-head local evidence, or
+weaken the export, transport or strict local-row gates. It closes only the
+provenance-recovery question for the original wave-16 row, negatively.
+
+Reversal clause: revert the commits of this entry. The provenance inputs, fresh
+transport pin, tracking-program changes, regenerated tracking record, lane-check
+rendering, CI-coverage paragraph, tests and this entry go with it. Reversal does
+not recreate the missing original row or its JUnit report, does not make the
+witness excerpts primary evidence, does not alter the remote transport namespace,
+and does not change any frozen file, sealed input, registered result or owner
+decision.
+
+
+## D308 — wave-23 lane `release-hf-exactfinalhead-artifact-alignment` — POST HOC: exact-final-head alignment evidence separates D107 source alignment from byte-exact publication evidence; nothing is rebuilt, uploaded or decided (2026-12-07)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider or model
+was called, no human verdict was written or inferred, no owner decision was
+made, and nothing was tagged, uploaded, submitted or opened as a pull request.
+No registered point, interval, decision or scientific status changes.
+
+- **Frozen-base bookkeeping.** This lane descends from the wave-22 integrated
+  head `76a3876505b24e3b76c41c9696735d62ab21eb9f`. Before the lane's first
+  commit, `scripts/frozen_base.py advance --ref
+  origin/hillclimb/w22-integrated-malha` appended that exact commit to
+  `results/provenance/frozen_bases.json` by the mechanism the record names.
+  The append is provenance bookkeeping only: it does not close or validate
+  wave 22, does not alter a frozen file or sealed input, and does not move a
+  remote ref.
+- **Gap.** The wave-22 independent verifier kept the release-source boundary
+  open in substance: the GitHub and Hugging Face indexes intentionally name an
+  ancestor source commit, and the existing package correctly refused to call
+  that an exact-final-head upload plan. What was still missing was one
+  machine-checked artifact that said precisely how the ancestor source commit
+  relates to the exact final head under the D107 release order, while also
+  separating that source alignment from byte-exact publication evidence.
+- **Addition.** `scripts/release_exact_finalhead_alignment.py` reads immutable
+  git objects, never the moving working-tree index, and writes
+  `results/release/exact_finalhead_alignment.json` and
+  `docs/EXACT_FINALHEAD_ALIGNMENT.md`. For the exact wave-22 final head it
+  reads the source commit named by both release indexes at that head, checks
+  ancestry, lists the commits and changed paths between source and head,
+  computes the D107 source digest at both commits, computes the packaged-tree
+  digest of the tracked non-`release/` input at both commits, classifies every
+  changed path by release-order layer or downstream-evidence status, and maps
+  packaged changes to the release bundle they would affect. It contacts no
+  network, rebuilds no artifact and reads no credential.
+- **Measured boundary.** The generated artifact, not this prose, carries the
+  counts and hashes. Its verdict is
+  `d107_source_aligned_but_not_exact_final_head_bytes`: both indexes at the
+  exact final head name the same ancestor source commit, the head descends
+  from it, no source path moved under the D107 source definition, and every
+  changed path is release-order layer or downstream evidence. The packaged
+  input trees nevertheless differ because regenerated proof and downstream
+  evidence files are themselves inside the release payload. Therefore the
+  ancestor-source label is explained by the fixed-point design and is not a
+  defect by itself under D107, while the committed artifacts remain neither
+  exact-final-head publication evidence nor byte-exact artifacts of the final
+  head. Those two statements are held together rather than allowing one to
+  erase the other.
+- **Controls.** The builder validates the report before writing it; the
+  check command rebuilds the deterministic JSON and rendering read-only and
+  refuses publication-evidence, validation, closure, upload, owner-action,
+  credential or scope overclaims. `tests/test_release_exact_finalhead_alignment.py`
+  recomputes the artifact, holds the exact-head/source separation, the layer
+  classification, the packaged-byte boundary and the no-owner-action boundary,
+  and mutates copies in memory to show that inconsistent source-movement
+  accounting, digest equality substitution, count substitution and overclaims
+  fail while a consistently represented negative alignment remains reportable.
+  The two generated
+  output paths are added to `PROOF_DOWNSTREAM` in
+  `scripts/release_ordering.py` because they are release-derived followers,
+  not source inputs; they remain visible as downstream evidence and inside
+  the content hash CI receipts cover. No Makefile target is added in this
+  worker lane; lane-tier wiring is an integration decision. The direct commands
+  are `uv run python scripts/release_exact_finalhead_alignment.py build` and
+  `uv run python scripts/release_exact_finalhead_alignment.py check`.
+- **Generated provenance consequence.** Adding this entry moved the generated
+  decision-log endpoint used by the provenance cascade.
+  `scripts/provenance_consistency.py build` therefore regenerated
+  `results/provenance/tag_statement.json` and
+  `paper/tables/provenance_macros.tex` by their owning program. That update is
+  provenance bookkeeping only: it does not move a tag, change a registration
+  state, or validate this lane.
+- **Operator design, not execution.** The artifact states the only lawful use
+  of the alignment result: choose an intended exact final head outside the
+  artifact, use `make release-order` and `make release-closure-check` as the
+  release-order authorities, inspect both source and packaged-tree alignment,
+  and if byte-exact final-head publication artifacts are required rebuild the
+  release/HF artifacts with their owning builders and redo every dependent
+  proof, CI and closure layer. That procedure is not executed here and is not
+  authorization. Owner choice, tag choice, scoped credentials and any upload
+  remain outside the repository.
+- **Not done here.** No release or Hugging Face artifact was rebuilt, no
+  release-order or CI debt was closed, no final head was validated by this
+  lane, no live remote was read, no credential was present in or read by the
+  artifact, no GitHub release or tag was created, no Hugging Face upload or
+  tag was created, no arXiv package was prepared or submitted, and no pull
+  request was opened. The artifact is historical alignment evidence about the
+  wave-22 final head; it is not a publication receipt and not a substitute for
+  exact-head validation evidence.
+
+Reversal clause: revert this entry,
+`scripts/release_exact_finalhead_alignment.py`,
+`tests/test_release_exact_finalhead_alignment.py`,
+`results/release/exact_finalhead_alignment.json`,
+`docs/EXACT_FINALHEAD_ALIGNMENT.md`, the two D308 paths added to
+`PROOF_DOWNSTREAM` in `scripts/release_ordering.py`, the D308 provenance
+regeneration of `results/provenance/tag_statement.json` and
+`paper/tables/provenance_macros.tex`, and the wave-22 append to
+`results/provenance/frozen_bases.json` when this lane's bookkeeping is
+reversed. Reversal removes only this post hoc alignment evidence and lane
+bookkeeping; it does not alter a frozen file, sealed input, registered result,
+existing release gate, owner decision, upload, tag, submission or pull
+request, and it does not make the release artifacts exact-final-head
+publication evidence.
+
+
+## D309 — wave-23 lane `fp-adjudication-operationalization-blindworkflow` — POST HOC: the D299 pre-label adjudication contract is operationalized as an executable blind-labeling workflow with non-writing import validation, lock rehearsal, consequence preview and an owner packet; no human label exists or is created (2026-12-07)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no owner decision
+file was written, no human false-positive adjudication or attestation was made,
+and nothing was tagged, uploaded, submitted or opened as a pull request. No
+registered point, interval, decision or scientific status changes.
+
+- **Frozen-base bookkeeping.** This lane descends from the wave-22 integrated
+  head `76a3876505b24e3b76c41c9696735d62ab21eb9f`.
+  `results/provenance/frozen_bases.json` appends that head as the previous
+  integrated head for wave-23 work. This is append-only provenance bookkeeping
+  required by D111 once a lane descends from that head; it does not validate
+  the wave-22 head or edit a frozen file or a sealed input.
+- **Gap.** D299 pinned the pre-label contract, but the executable sequence was
+  still distributed across the D116 protocol, D172 adjudication tools,
+  D208-D240 guarded execution cascade and D276 packet machinery. In particular,
+  the coordinator had no separate non-writing command that validated a rater's
+  return archive with the importer's checks and was guaranteed not to place it:
+  `fp_execution.py return-import` both validates and, on success, imports. The
+  owner-facing sequence also did not expose the D299 states as one
+  machine-readable blind-labeling workflow.
+- **Executable workflow.** `scripts/fp_adjudication_blind_workflow.py` writes
+  `results/v23_fp_adjudication_blind_workflow/BLIND_WORKFLOW.json` and `.md`.
+  The stage machine runs from the current no-review state through owner
+  decision, packet issue and verification, independent blind labeling,
+  non-writing return validation, guarded import, reconciliation lock/open/check,
+  the adjudication branch only if needed, closure/seals and consequence refresh.
+  Each semicolon-separated command is also exposed as machine-readable
+  `command_steps` with read-only, dry-run, write-after-gate or human/manual
+  mode. Human steps remain human; the workflow neither impersonates the owner
+  nor supplies a rater or adjudicator.
+- **Import validation.** `IMPORT_VALIDATION.json` and `.md` fix the validation
+  contract. `validate-rater-archive` unpacks a return archive only into
+  temporary scratch and applies the archive shape, manifest hash, protocol/pin,
+  sheet-schema, attestation, session-log and origin-guess checks without placing
+  a file. It reports hashes, counts and refusal codes, never an answered value.
+  The real `fp_execution.py return-import` remains the only import action.
+  `validate-adjudication-csv` re-exposes the D228 non-writing returned-file
+  validation inside the same boundary.
+- **Reconciliation locks.** `RECONCILIATION_LOCKS.json` and `.md` bind the
+  operational lock/open/check commands, required lock fields, files frozen at
+  lock, worksheet columns, writable resolution fields and immutable issued
+  fields. The scratch rehearsal in `WORKFLOW_REHEARSAL.json` uses fixture ids
+  and placeholder values only in temporary directories. It shows that a
+  well-formed fixture archive passes validation, a member whose bytes differ
+  from its manifest is refused, a lock freezes the independent files, the
+  worksheet is derived after the lock, a lock is not rewritten, post-lock
+  mutation is detected and restoration leaves the lock state clean. The
+  committed record keeps counts, hashes, refusal codes and outcomes only; it
+  copies no item id, placeholder value, verdict, origin guess or adjudication
+  answer.
+- **Consequence cascade and owner packet.** `CONSEQUENCE_CASCADE.json` and
+  `.md` provide a read-only preview joining the D240 trigger/refresh cascade to
+  the D299 scientific non-movement boundary. `OWNER_PACKET.json`, `.md` and
+  `.sh` give the owner/operator the exact stage sequence, validation commands,
+  refresh rule and explicit non-actions. The packet does not fill the owner
+  decision, start a review, label an item, adjudicate a disagreement or execute
+  a write step.
+- **Checks.** Focused checks only were run in the worker phase:
+  `scripts/fp_adjudication_blind_workflow.py`, the same script with `--check`
+  and `verify`, `python -m pytest -q tests/test_fp_adjudication_blind_workflow.py`
+  in the existing development environment, and ruff on the new script and test
+  file. No broad validation, dataset mutation, reproduction pool, model,
+  provider or heavyweight experiment was run. The lane-check table was probed
+  only for the new receipt-tier verify target, rebuilt and statically checked;
+  no tier member suite was run.
+- **Boundary.** This lane builds workflow infrastructure only. It does not
+  adjudicate, invent, import, infer or inspect a human label; does not start an
+  owner review; does not make an owner decision; does not move H5 or any other
+  registered result; does not close the release-order CI layer, wave-17 closure
+  debt, container-reproduction debt or lane-aggregation debt; and does not
+  publish or prepare publication. The fixture rehearsal is interface evidence
+  only and is not a pilot label.
+
+Reversal clause: delete `scripts/fp_adjudication_blind_workflow.py`,
+`tests/test_fp_adjudication_blind_workflow.py`,
+`results/v23_fp_adjudication_blind_workflow/`,
+`docs/W23_FP_ADJUDICATION_BLIND_WORKFLOW_REPORT.md`, the D309 Makefile targets,
+the D309 rows and generated lane-check-table entries, and this entry. The
+append-only frozen-base record remains what it is: a record that this lane
+descended from the wave-22 head. Reversal removes only this workflow layer; it
+does not alter a frozen file, sealed input, registered result, human verdict,
+owner decision, upload, tag, submission or pull request.
+
+
+## D310 — wave-23 lane `container-fullpool-currenthead-evidence` — POST HOC: exact wave-22-head bounded local full-pool container evidence is executed and bound after harvesting the wave-21 sample without promotion; hosted and third-party reproduction remain absent (2026-12-07)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/`, `results/v22/` or
+`results/ci/` is changed. No agent episode was run or rescored, no provider was
+called, no owner decision file was written, and nothing was tagged, uploaded,
+deposited, submitted or opened as a pull request. No GitHub workflow was
+dispatched and no GitHub Actions API object was read for this entry. Docker was
+used locally; the exact image build used the network once, while the full-pool
+container ran with network none. No image was pushed to a registry. No
+registered point, interval, decision or scientific status changes.
+
+- **Finding answered.** The wave-22 independent verifier's nonblocking finding
+  3 preserved substantial container reproduction debt: no full-pool execution,
+  no hosted container execution, no third-party reproduction, no other-machine
+  evidence, and no evidence claim beyond exact wave-21-head local sample scope.
+  This lane repairs only the bounded exact-current-head local full-pool slot
+  for the wave-22 integrated head
+  `76a3876505b24e3b76c41c9696735d62ab21eb9f`. It does not close hosted,
+  third-party, other-machine or later-commit reproduction debt.
+- **Frozen-base bookkeeping.** `results/provenance/frozen_bases.json` appends
+  the wave-22 integrated head as the previous integrated head for wave-23
+  work, as D111 requires of a lane descending from it. This is append-only
+  provenance bookkeeping; it does not validate the wave-22 head beyond the
+  evidence already cited there and does not edit a frozen file.
+- **Prior sample harvested first.** Before the full-pool result is installed,
+  `results/repro/pool_env/operator_execution_w22_full/PRIOR_SAMPLE_HARVEST.json`
+  binds hashes and scope fields of the D298 wave-21 sample receipt and report.
+  At the wave-22 reference that row is current-input sample evidence only when
+  the generated input comparison is empty. It is not exact wave-22 execution,
+  is not full-pool evidence, and is never generalized from sample scope to the
+  full pool. The harvest is deterministic and checked byte-for-byte.
+- **Executed exact-head full-pool evidence.** The generated packet at
+  `results/repro/pool_env/execution_packet_w22/` targets the wave-22 integrated
+  head and dispatch ref `hillclimb/w22-integrated-malha`. A scratch exact-
+  checkout clone at that commit was created in gitignored worker scratch; the
+  exact labelled image was built because it was absent; and the container was
+  run explicitly at full scope with network none, bounded to two Docker CPUs
+  and two pool workers because sibling workers shared the machine. The preserved
+  receipt is `results/repro/pool_env/container_receipt_w22_operator_full.json`;
+  the binding, harvest and report are under
+  `results/repro/pool_env/operator_execution_w22_full/`. The outcome, world
+  counts, exact inspected image id, in-container git equality and networkless
+  run are read from those artifacts rather than transcribed here. They are one
+  local machine's exact-commit full-pool container evidence only. They are not
+  evidence of the later commit that contains them, not hosted evidence, not
+  third-party evidence, and not evidence for another machine.
+- **Evidence matrix cascade.** `results/repro/pool_env/container_evidence_matrix_w22.json`
+  classifies the new row as exact-reference local full-pool container evidence
+  at the wave-22 reference while keeping hosted and third-party container
+  evidence absent. Because a new tracked receipt exists, the wave-16, wave-17,
+  wave-20 and wave-21 matrices and the wave-17 readiness JSON/Markdown are
+  regenerated by their owning programs. At those earlier references the new row
+  is current-input or historical evidence as those matrices compute, never
+  exact-reference execution of those heads. Because the wave-21 matrix is one
+  of the comparison artifacts bound by the D299 third-party-readiness packet,
+  that readiness packet is regenerated by its owning program as stale generated
+  evidence only; no third-party execution is added. The wave-17 readiness renderer's
+  reading is corrected in the same cascade: full-pool evidence of a later
+  commit is not exact wave-17 evidence, while sample rows still never count as
+  full-pool reproduction. Its negative-control test now mutates a row known to
+  be sample scope rather than assuming the last matrix row is a sample. The
+  wave-20 and wave-21 lane check output is qualified as exact-reference
+  full-pool absence, separate from hosted and third-party execution absence,
+  rather than suggesting that no current-input full-pool row exists anywhere.
+- **Checks and aggregation.** `scripts/repro_pool_w22_currenthead_evidence.py`
+  is the offline evidence gate. It recomputes the packet, prior-sample harvest
+  and wave-22 matrix byte-for-byte, validates the full receipt/binding/report
+  relationships, requires exact-reference local full-pool classification, and
+  requires hosted and third-party evidence to remain absent. Its explicit
+  `local-full` path is bounded to at most two CPUs and two workers in this
+  worker-lane wrapper; the heavier measurement is not part of any offline gate.
+  The Makefile exposes builder, check and explicit heavy local-full targets;
+  the check target is receipt-tier in `scripts/lane_check_tier.py`, while the
+  builder and heavy executor remain worker-only. Focused testing is recorded in
+  the worker result rather than transcribed here. No full test suite, broad
+  validation, hosted dispatch or third-party execution is run in this worker
+  phase beyond the single lane-subject container measurement named above.
+
+Reversal clause: revert this entry, the wave-22 append to
+`results/provenance/frozen_bases.json`, the D310 Makefile targets and lane-tier
+rows/justifications, the D310 runbook paragraphs and table rows,
+the D310 readiness-renderer wording correction in
+`scripts/repro_pool_container_readiness.py` and its row-selection repair in
+`tests/test_repro_pool_container_readiness.py`, the full-pool aggregate
+expectation updates in `tests/test_repro_pool_evidence.py`,
+`tests/test_repro_pool_w20_currenthead_evidence.py` and
+`tests/test_repro_pool_w21_currenthead_evidence.py`, and the output-precision
+updates in `scripts/repro_pool_w20_currenthead_evidence.py` and
+`scripts/repro_pool_w21_currenthead_evidence.py`,
+`scripts/repro_pool_w22_currenthead_evidence.py`,
+`tests/test_repro_pool_w22_currenthead_evidence.py`,
+`results/repro/pool_env/execution_packet_w22/`,
+`results/repro/pool_env/container_receipt_w22_operator_full.json`,
+`results/repro/pool_env/operator_execution_w22_full/`,
+`results/repro/pool_env/container_evidence_matrix_w22.json` and the regenerated
+D299 third-party-readiness artifacts; then rerun the
+matrix/readiness builders to restore their D303 renderings and rebuild the
+lane-tier probe/coverage renderings. Reversal removes only this exact wave-22
+full-pool evidence and its gates. It does not alter frozen files, sealed inputs,
+any hosted run, any image registry, any owner decision or any registered result.
+
+
+## D311 — wave-23 lane `hosted-container-replication-workflow-readiness` — POST HOC: pinned read-only GitHub intake evidence separates static manual-container workflow wiring from registration, finds no lawful existing hosted container machinery in the worker's control, and still claims no hosted execution (2026-12-07)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no owner decision,
+human adjudication, attestation, external-evidence slot, tag, upload,
+publication, arXiv submission or pull request was made, and no registered point,
+interval, decision or scientific status changes. No workflow was dispatched, no
+remote ref was written, no artifact was downloaded, no image was built, no
+container was started and no pool world was regenerated.
+
+- **Finding answered.** The wave-22 verifier's third non-blocking finding kept
+  container reproduction debt open because there was no full-pool execution, no
+  hosted container execution, no third-party reproduction and no other-machine
+  evidence. This lane answers only the hosted/manual workflow-readiness part.
+  It does not close that finding and does not create hosted execution.
+- **Pinned intake observation.** `scripts/hosted_container_dispatch_intake.py observe`
+  performs read-only GitHub API workflow-list/workflow-lookup reads and
+  `git ls-remote` branch-head reads, then writes
+  `results/repro/pool_env/hosted_container_dispatch_intake_w22/REMOTE_INTAKE_OBSERVATION.json`.
+  The pinned observation records the manual container workflow lookup as absent,
+  no `repro-pool-container` row in the registered workflow list, a positive-control
+  lookup of the registered validation workflow, and exact advertised heads for
+  the wave-17, wave-18, wave-21 and wave-22 integrated refs. It is a
+  mutable-remote observation at one time, not proof of a future remote state.
+- **Deterministic readiness report.** `write` and `check` use only the pinned
+  observation and git objects. The generated JSON and Markdown compare the
+  default-branch bytes with the exact target trees: the pinned default-branch
+  tree has no manual container workflow file, while the wave-18, wave-21 and
+  wave-22 integrated trees carry the manual-only workflow and v3 harness. The
+  registered `repro` workflow is push-triggered validation machinery in the
+  inspected wave-22 tree and does not invoke the container harness. The report
+  therefore types the manual container route as statically wired but
+  registration-blocked at the pinned observation, and execution as not
+  executed. No new push-triggered container workflow was authored or executed;
+  the ability to author one later is not existing machinery.
+- **Boundary.** The artifact's evidence bits are negative by construction: it
+  is not hosted container execution, not container pool reproduction, not
+  full-pool reproduction, not third-party execution, not workflow dispatch, and
+  not an owner action or default-branch change. It does not prove registration
+  impossible after its pinned observation. Even a later valid hosted receipt
+  would be exact-scope GitHub-hosted evidence only after preservation and
+  binding, never third-party evidence by itself.
+- **Controls.** `tests/test_hosted_container_dispatch_intake.py` rebuilds the
+  report in memory, holds registration/readiness/execution apart, checks the
+  default-branch and exact-target facts, rejects execution or machinery
+  overclaiming, rejects an observation that claims dispatch or remote write,
+  and rejects stale generated bytes. `make hosted-container-dispatch-intake-check`
+  is a receipt-tier lane check. Its focused lane-tier probe ran only that check,
+  opened no file under `results/ci/`, and the static lane-tier gate accepts the
+  added rows. No broad validation, full suite, docker run, workflow dispatch or
+  pool regeneration was run in this worker phase.
+- **Files.** The lane adds the intake script, focused test, generated
+  observation/report artifacts, Makefile targets, lane-tier rows/probe/coverage
+  rendering, and the runbook explanation. It does not alter the pre-existing
+  manual workflow, execution packets, local container receipts, validation
+  receipts or release/closure machinery.
+
+Reversal clause: delete `scripts/hosted_container_dispatch_intake.py`,
+`tests/test_hosted_container_dispatch_intake.py`,
+`results/repro/pool_env/hosted_container_dispatch_intake_w22/`, the three
+Makefile targets and `.PHONY` entries, the lane-tier rows, probe row and worker
+justifications added for them, the regenerated lane-tier coverage/rendering rows
+that depend on them, the D311 runbook rows and paragraphs, and this entry.
+Reversal restores the prior state in which manual hosted container wiring was
+described without this pinned registration-intake evidence. It does not create
+or erase any hosted execution, alter frozen files or sealed inputs, move a
+remote ref, close reproduction debt, make an owner decision or perform a
+release, tag, upload, publication or pull-request action.
+
+
+## D312 — wave-23 lane `thirdparty-replication-packet-execution-proof` — POST HOC: the wave-21 third-party packet gets a machine-checked capture/intake/attestation-boundary proof contract and a synthetic scratch rehearsal; no external party, attestation or replication evidence exists (2026-12-07)
 
 Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -22617,8 +23274,8 @@ or scientific status changes.
 
 Reversal clause: delete this entry, `scripts/thirdparty_execution_proof.py`,
 `tests/test_thirdparty_execution_proof.py`,
-`results/repro/thirdparty_execution_proof/`, the D304 Makefile targets and
-lane-tier rows/justifications/ownership entries, the D304 paragraphs of
+`results/repro/thirdparty_execution_proof/`, the D312 Makefile targets and
+lane-tier rows/justifications/ownership entries, the D312 paragraphs of
 `docs/REPRO_POOL_RUNBOOK.md`, the wave-22 append to
 `results/provenance/frozen_bases.json` when no other retained wave-23 work
 requires that bookkeeping, and regenerate the lane-tier probe/coverage
@@ -22628,7 +23285,8 @@ registered results, external attestations or owner decisions, does not close
 reproduction debt, and does not create or erase any third-party execution
 evidence, because this lane created none.
 
-## D304 — wave-23 lane `lane-aggregation-lawful-experiment-reduction` — POST HOC: suite-covered lane checks leave closed-wave debt, the live debt scan no longer freezes a pinned census, and the exact pair search still permits no experiment (2026-12-07)
+
+## D313 — wave-23 lane `lane-aggregation-lawful-experiment-reduction` — POST HOC: suite-covered lane checks leave closed-wave debt, the live debt scan no longer freezes a pinned census, and the exact pair search still permits no experiment (2026-12-07)
 
 Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
 under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
@@ -22698,3 +23356,62 @@ Reversal clause: delete this entry; restore the wave-22 versions of
 restores the prior worker-only classification debt but writes no experiment
 evidence and does not edit frozen files, hide red evidence, close a wave,
 promote a check or make an owner decision.
+
+## D314 — wave-23 integration — POST HOC: ten evidence-engineering checkpoints are integrated, colliding lane entries are renumbered D304-D313, generated lane-tier consequences are rebuilt by their owning programs, and no wave, release, reproduction, owner or adjudication debt is closed (2026-12-07)
+
+Post-freeze integration entry. No frozen file is edited: nothing under `src/`,
+no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no owner decision,
+human adjudication, attestation, external-evidence slot, tag, upload,
+publication, arXiv submission or pull request was made, and no registered point,
+interval, decision or scientific status changes. This integration does not push
+or otherwise move `hillclimb/w17-integrated-malha`, does not transfer a receipt
+slot, does not close release ordering, and does not manufacture hosted,
+third-party, other-machine or exact-current-head reproduction evidence.
+
+- **Accepted checkpoints.** Ten wave-23 worker heads are merged as checkpoint
+  evidence: wave-17 lawful-endgame reobservation; release-CI open-layer receipt
+  semantics; post-hoc H5 measurement depth; wave-16 exact-head local-row
+  provenance closure as non-evidence; release/HF exact-final-head alignment;
+  blind false-positive adjudication workflow operationalization; exact
+  wave-22-head bounded local full-pool container evidence; hosted/manual
+  container dispatch-intake readiness; third-party packet execution-proof
+  machinery; and lane-aggregation lawful-experiment reduction. Their worker
+  branches were inspected for frozen-file compliance, scientific boundaries,
+  focused evidence and gate risk before merger. Each is evidence engineering or
+  post-hoc analysis, not a new registered measurement.
+- **Collision repair.** Every worker wrote its lane entry as D304. The entries
+  are retained and renumbered in integration merge order: D304 wave-17
+  endgame, D305 release-CI open layer, D306 H5 measurement depth, D307 wave-16
+  provenance recovery, D308 release/HF alignment, D309 blind adjudication
+  workflow, D310 wave-22 full-pool container evidence, D311 hosted dispatch
+  intake, D312 third-party execution proof, and D313 lane aggregation. The
+  renumbering changes no finding and is the integration numbering repair
+  contemplated by D067/D170.
+- **Conflict handling.** Overlapping generated lane-tier artifacts are not
+  hand-edited evidence: they are rebuilt or checked by
+  `scripts/lane_check_tier.py` after the union of Makefile rows, lane-table
+  rows, worker justifications and ownership paths is restored. The probe record
+  is a union of row evidence produced by the workers; it is not represented as
+  a fresh full probe of the integration head. Reproduction runbook rows are
+  additive. No red or green validation evidence is rewritten, and the wave-21
+  red row remains red evidence.
+- **Boundaries preserved.** The wave-22 exact hosted green evidence remains
+  exact only for commit `76a3876505b24e3b76c41c9696735d62ab21eb9f`; it does not
+  validate this integration head. The wave-22 local full-pool container receipt
+  likewise remains evidence only for that exact reference. Wave 17 remains
+  blocked before the first reviewed candidate push. Release ordering remains
+  open. No human false-positive adjudication, owner decision, external
+  attestation, hosted container execution or third-party replication exists by
+  virtue of this integration.
+- **Validation boundary.** Focused static gates and targeted checks are run at
+  the integration head as time and the shared machine permit. If broad
+  validation cannot be completed lawfully in the integration phase, that absence
+  is disclosed rather than replaced by worker-phase focused evidence.
+
+Reversal clause: revert this integration merge series and this entry, restoring
+the wave-22 integrated head. Reversal does not erase or rewrite stored red or
+green evidence as evidence, close or validate any wave, execute reproduction or
+an experiment, adjudicate a false positive, make an owner decision, or perform a
+release, tag, upload, publication or pull-request action.

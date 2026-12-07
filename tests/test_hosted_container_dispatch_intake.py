@@ -1,4 +1,4 @@
-"""Hosted/manual container dispatch intake evidence (D304).
+"""Hosted/manual container dispatch intake evidence (D311).
 
 Offline tests: no docker, no GitHub API, no dispatch, no Tesseract and no world
 regeneration.
@@ -34,7 +34,7 @@ def test_the_committed_intake_artifacts_are_the_deterministic_rendering():
     assert report == H.build_report(observation)
     assert H.OUT_MD.read_text() == H.render_md(report)
     assert report["schema"] == H.SCHEMA_REPORT
-    assert report["decision"] == "D304"
+    assert report["decision"] == "D311"
     assert report["observation"]["sha256"] == H.observation_sha256()
 
 

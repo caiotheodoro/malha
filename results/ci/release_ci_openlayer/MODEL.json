@@ -40,7 +40,7 @@
    ]
   }
  },
- "decision": "D304",
+ "decision": "D305",
  "dependency_model": {
   "edges": [
    {
@@ -503,7 +503,7 @@
  "generated_artifact": true,
  "generated_by": {
   "path": "results/ci/release_ci_openlayer_model.py",
-  "sha256": "877e3b032d8a84e741a7ff888c2f0a6f8012a9412a76e767b5f2be08b409c0a3"
+  "sha256": "88ef1f4330326e670db90a01cb3ebc940ff80dec98941d5a77b3c6fea92efcb4"
  },
  "lane": "release-ci-openlayer-receipt-repair",
  "lawful_integration_moves": [
@@ -798,7 +798,9 @@
    "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
    "docs/OWNER_DECISION_EXECUTION_DOSSIER.md",
    "docs/OWNER_OPERATOR_EVIDENCE_PACKET.md",
-   "docs/OWNER_EXTERNAL_EVIDENCE_DEEPENING.md"
+   "docs/OWNER_EXTERNAL_EVIDENCE_DEEPENING.md",
+   "results/release/exact_finalhead_alignment.json",
+   "docs/EXACT_FINALHEAD_ALIGNMENT.md"
   ],
   "downstream_evidence_semantics": "not source and not a D107 layer; regenerate after the proof layer and before CI receipts because the receipt content hash covers it",
   "layers": [
@@ -864,9 +866,9 @@
   "results/ci/final_head_export.py": "f726e16e074cb37ab1b1950b7d8b6386f81cc8eab046fe63feefdd11aa9c49dc",
   "results/ci/final_head_tests.py": "b7f834f9fe46e1583224fb197c6d9e258f9d3891dc560647d4599b908efab198",
   "results/ci/slot_transition.py": "3077f0968717ae726c30086b8a55607a3e0a6da30fd4b56ddf3b06010c616d89",
-  "results/closure_posthoc/w17_execution_resume_admission.json": "9f60d74a6ee3a0a29682d4f97ae43e8de1f4ee7e72d5fc5524d2bd511b338538",
+  "results/closure_posthoc/w17_execution_resume_admission.json": "3362be55265f8763aebe020be85886966d6d87b5d3e6f2b880f57113408cde1c",
   "scripts/ci_validate.py": "33e4fcc17b4241544a5f93f0ea044dddf19d775f975c12f85d6620b84b7ef213",
-  "scripts/release_ordering.py": "39b991b519afb004464ca6d1294a46926b08246bea7cd910d2b5713388769f63"
+  "scripts/release_ordering.py": "2648168855fc0e6ee3d1f2eb9e5248af91bda19577e3f62a580d1c612a3a89e8"
  },
  "wave17_evidence": {
   "admission": {
@@ -881,7 +883,7 @@
    "verdict": "blocked_before_first_candidate_push"
   },
   "artifact": "results/closure_posthoc/w17_execution_resume_admission.json",
-  "artifact_sha256": "9f60d74a6ee3a0a29682d4f97ae43e8de1f4ee7e72d5fc5524d2bd511b338538",
+  "artifact_sha256": "3362be55265f8763aebe020be85886966d6d87b5d3e6f2b880f57113408cde1c",
   "candidate_commit": "5afbd59db9a6447e36a65735417397c73a844b92",
   "downstream_closure_completion_evidence": {
    "closing_record_and_outcome_at_candidate": {

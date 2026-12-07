@@ -1,4 +1,4 @@
-"""Scratch execution-proof contract for the third-party replication packet (D304).
+"""Scratch execution-proof contract for the third-party replication packet (D312).
 
 Focused offline tests. One test runs the synthetic scratch rehearsal: it copies the
 wave-21 target-contained capture/intake bytes, executes a Python one-liner, and
@@ -32,7 +32,7 @@ def test_committed_proof_contract_is_deterministic_and_never_execution_evidence(
     assert P.artifact_problems() == []
     idx = json.loads((P.OUT_ROOT / P.INDEX_FILE).read_text())
     assert idx["schema"] == P.SCHEMA_INDEX
-    assert idx["decision"] == "D304"
+    assert idx["decision"] == "D312"
     assert idx["lane"] == "thirdparty-replication-packet-execution-proof"
     assert idx["reference"]["commit"] == P.W.W21_INTEGRATED_HEAD
     assert idx["reference"]["tree"] == P.target_tree()

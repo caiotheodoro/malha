@@ -256,7 +256,7 @@
    "status": "supported"
   }
  },
- "decision": "D304",
+ "decision": "D308",
  "evidence_meaning": {
   "alignment_state": "d107_source_aligned_but_not_exact_final_head_bytes",
   "does_not_support": [
@@ -365,7 +365,7 @@
  "schema": "malha-release-exact-finalhead-alignment/1",
  "semantic_inputs_sha256": {
   "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
-  "scripts/release_exact_finalhead_alignment.py": "d3f595380f9dcd00f4421f0f3fbd15b6735f5866f3dd2890c2796c8a32f8180c",
-  "scripts/release_ordering.py": "6e782ba8f7967bff80fb5bece9662bd7c0b75583829868be80836ea59910eaff"
+  "scripts/release_exact_finalhead_alignment.py": "97e5a7d660df5a630e2bc6437e03c616a843276f43d22e82f53b051c04065d0a",
+  "scripts/release_ordering.py": "2648168855fc0e6ee3d1f2eb9e5248af91bda19577e3f62a580d1c612a3a89e8"
  }
 }

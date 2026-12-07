@@ -1,6 +1,6 @@
 {
  "schema": "malha.hosted_container_remote_intake_observation/1",
- "decision": "D304",
+ "decision": "D311",
  "what": "one pinned read-only observation of GitHub workflow intake state and remote branch heads; not a dispatch and mutable after its timestamp",
  "repository": {
   "name": "caiotheodoro/malha",

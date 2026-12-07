@@ -1,14 +1,14 @@
 {
-  "aggregate_or_suite_targets": 62,
+  "aggregate_or_suite_targets": 66,
   "base": "62cec51bc672fddd502334ccdcef64a147e90898",
   "decision": "D233",
   "extends": "D202",
   "placements": {
     "closed_head_tier": 9,
     "existing_gate": 1,
-    "receipt_tier": 36,
+    "receipt_tier": 40,
     "suite": 16,
-    "worker_only": 84
+    "worker_only": 95
   },
   "reading": [
     "a builder or tool outside the tiers is not an unaggregated check",
@@ -17,23 +17,23 @@
     "the tiers run leaf recipes in table order and never themselves; the closed-head tier is ordered before the suite gates, and the negative controls cover recursion, ordering, worker-only promotion, experiment sharding and superseded program bytes"
   ],
   "schema": "malha-lane-check-aggregate-coverage/1",
-  "targets": 146,
+  "targets": 161,
   "what": "the aggregate-coverage reading of the lane-check table: which rows run in the receipt or closed-head tier, an existing gate or the suite, and why each worker-only row is outside; derived from scripts/lane_check_tier.py, with no typed count",
   "worker_only": {
     "by_kind": {
       "awaiting_closed_experiment": 1,
-      "builder_writes_artifacts": 41,
-      "covered_strong_check": 3,
+      "builder_writes_artifacts": 45,
+      "covered_strong_check": 4,
       "tool_clone_state": 2,
-      "tool_host_or_network": 12,
-      "tool_needs_argument": 8,
-      "tool_operator_convenience": 16,
+      "tool_host_or_network": 14,
+      "tool_needs_argument": 11,
+      "tool_operator_convenience": 17,
       "tool_superseded_aggregate": 1
     },
     "by_role": {
-      "builder": 41,
-      "check": 4,
-      "tool": 39
+      "builder": 45,
+      "check": 5,
+      "tool": 45
     },
     "check_rows": [
       {
@@ -62,10 +62,17 @@
         "kind": "covered_strong_check",
         "target": "fp-adjudication-owner-cascade-check",
         "wanted": null
+      },
+      {
+        "covered_by": "fp-adjudication-blind-workflow-verify",
+        "decision": "D309",
+        "kind": "covered_strong_check",
+        "target": "fp-adjudication-blind-workflow-check",
+        "wanted": null
       }
     ],
-    "checks": 4,
-    "non_checks": 80,
-    "total": 84
+    "checks": 5,
+    "non_checks": 90,
+    "total": 95
   }
 }

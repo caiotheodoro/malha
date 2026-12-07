@@ -1,6 +1,6 @@
 {
  "schema": "malha.thirdparty_execution_proof/1",
- "decision": "D304",
+ "decision": "D312",
  "lane": "thirdparty-replication-packet-execution-proof",
  "what": "a proof contract and scratch-rehearsal harness for the third-party replication packet's capture, intake and attestation boundary; not execution evidence",
  "reference": {
@@ -10,7 +10,7 @@
  },
  "generator": {
   "path": "scripts/thirdparty_execution_proof.py",
-  "sha256": "323ac053248c1cbf4d4618d30da9c006b0e15f3096a8da154874026a3c6b6723"
+  "sha256": "9581bbc6eafa9ecc73057ef1af7138f0e60629e5bc6db5862b5670d332ae2115"
  },
  "target_contained_tooling": {
   "scripts/thirdparty_capture.py": {
@@ -26,7 +26,7 @@
   "path": "results/repro/thirdparty_readiness_w21/THIRD_PARTY_REPLICATION_READINESS.json",
   "decision": "D298",
   "execution_state": "readiness_only_not_executed",
-  "sha256": "46df2f2b72e88180e3998ad52028d0dcae4ec5b6b03ff81f4794f9a6d346c28b"
+  "sha256": "a912fc8dda77a24f708df45c1b055f091fbd21dc005485ff3926e3aba71f3744"
  },
  "proof_obligations": [
   {

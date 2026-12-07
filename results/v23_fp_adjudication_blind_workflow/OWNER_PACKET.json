@@ -1,6 +1,6 @@
 {
  "current_state": "no_human_review_started",
- "decision": "D304",
+ "decision": "D309",
  "evidential_status": "owner/operator instruction packet; it does not make the owner decision, supply a person, label an item or adjudicate a disagreement",
  "explicit_non_actions": [
   "do not paste a model output into a rater or adjudicator sheet",

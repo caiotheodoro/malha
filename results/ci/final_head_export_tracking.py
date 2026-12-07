@@ -14,7 +14,7 @@ of a run merely because a later file says so. It tracks what can be recomputed n
 - whether the exact local-row evidence needed for the verifier finding is present.
 
 A hosted row is real hosted evidence, but it is not a local row. A tracking record that
-says `open` is a correct negative result, not a failed rendering. D304 adds a second
+says `open` is a correct negative result, not a failed rendering. D307 adds a second
 negative state: `closed_as_non_evidence` closes only the provenance-recovery question for
 the original wave-16 row while exact-head local evidence remains absent. Neither negative
 state satisfies `--require-local`. `check` fails when the committed record is stale or
@@ -58,7 +58,7 @@ TRACKED_FINAL_HEADS = {
             "finding": "wave-16 verifier nonblocking finding 4"},
 }
 
-# D304: provenance-recovery inputs for the wave-16 row. The scan is machine-local
+# D307: provenance-recovery inputs for the wave-16 row. The scan is machine-local
 # evidence and the witness files are redacted excerpts of contemporaneous workflow
 # reports. Neither is primary row evidence; this reporting layer reads them and never
 # manufactures the missing row.

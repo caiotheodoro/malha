@@ -1,4 +1,4 @@
-"""Machine-readable dependency model for an open release-order CI layer (D295, repaired in D304).
+"""Machine-readable dependency model for an open release-order CI layer (D295, repaired in D305).
 
     uv run python results/ci/release_ci_openlayer_model.py write   # committed model + rendering
     uv run python results/ci/release_ci_openlayer_model.py check   # byte and semantic check
@@ -11,7 +11,7 @@ the one open wave whose fixed-point resume is blocked before its first candidate
 That state is easy to mishandle in four ways: copy or overwrite receipt bytes as if
 they were current validation, treat exact-head evidence as closure, transfer exact-head
 evidence across a commit/tree/wave scope it does not have, or treat work on the blocked
-wave-17 branch as closure of a later integration wave. D304 additionally separates the
+wave-17 branch as closure of a later integration wave. D305 additionally separates the
 overwrite guard from receipt credit and prevents the probe itself from authorizing a
 slot mutation.
 
@@ -53,7 +53,7 @@ MODEL_PATH = OUT_DIR / "MODEL.json"
 README_PATH = OUT_DIR / "README.md"
 SCHEMA = "malha-release-ci-openlayer-dependency-model/2"
 PROBE_SCHEMA = "malha-release-ci-openlayer-probe/2"
-DECISION = "D304"
+DECISION = "D305"
 LANE = "release-ci-openlayer-receipt-repair"
 W17_ADMISSION = "results/closure_posthoc/w17_execution_resume_admission.json"
 SLOT_FILES = tuple(f"{ci.CI_DIR}/{Path(p).name}" for p in cf.SLOT_FILES)

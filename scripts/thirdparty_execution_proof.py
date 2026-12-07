@@ -1,4 +1,4 @@
-"""Synthetic scratch rehearsal proof for the third-party replication packet (D304).
+"""Synthetic scratch rehearsal proof for the third-party replication packet (D312).
 
     uv run python scripts/thirdparty_execution_proof.py write
     uv run python scripts/thirdparty_execution_proof.py check
@@ -30,7 +30,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D304"
+DECISION = "D312"
 LANE = "thirdparty-replication-packet-execution-proof"
 OUT_ROOT = ROOT / "results" / "repro" / "thirdparty_execution_proof"
 INDEX_FILE = "THIRD_PARTY_EXECUTION_PROOF.json"

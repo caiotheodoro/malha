@@ -33,7 +33,7 @@
   "scan_reads_file_names_only": true,
   "state_label": "no_human_review_started"
  },
- "decision": "D304",
+ "decision": "D309",
  "evidential_status": "executable lock contract; no lock or independent label exists in this tree",
  "fill_fields_after_open": [
   "resolved_verdict",

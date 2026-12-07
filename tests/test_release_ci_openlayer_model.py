@@ -1,4 +1,4 @@
-"""Focused checks for the release-CI open-layer dependency model (D295, repaired in D304)."""
+"""Focused checks for the release-CI open-layer dependency model (D295, repaired in D305)."""
 from __future__ import annotations
 
 import copy

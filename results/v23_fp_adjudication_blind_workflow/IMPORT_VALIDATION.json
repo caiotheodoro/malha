@@ -41,7 +41,7 @@
   "validator_command": "uv run python scripts/fp_adjudication_blind_workflow.py validate-adjudication-csv --sheet <issued.csv> --filled <returned.csv>",
   "writes_nothing": true
  },
- "decision": "D304",
+ "decision": "D309",
  "evidential_status": "machine-readable validation contract; it contains no returned label",
  "generated_by": "scripts/fp_adjudication_blind_workflow.py",
  "kind": "blind_workflow_import_validation_contract",

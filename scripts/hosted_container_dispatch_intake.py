@@ -30,7 +30,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_OBSERVATION = "malha.hosted_container_remote_intake_observation/1"
 SCHEMA_REPORT = "malha.hosted_container_dispatch_intake/1"
-DECISION = "D304"
+DECISION = "D311"
 LANE = "hosted-container-replication-workflow-readiness"
 OUT_DIR = ROOT / "results" / "repro" / "pool_env" / "hosted_container_dispatch_intake_w22"
 OBSERVATION = OUT_DIR / "REMOTE_INTAKE_OBSERVATION.json"

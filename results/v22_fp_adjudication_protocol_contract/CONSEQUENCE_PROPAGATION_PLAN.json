@@ -1,0 +1,228 @@
+{
+ "current_tree_boundary": {
+  "any_owner_or_human_review_file_present": false,
+  "counts": {
+   "adjudication_files": 0,
+   "attestation_files": 0,
+   "closure_files": 0,
+   "origin_guess_files": 0,
+   "owner_decision_files": 0,
+   "reconciliation_lock_files": 0,
+   "reconciliation_worksheet_files": 0,
+   "session_log_files": 0,
+   "verdict_csv_files": 0
+  },
+  "names": {
+   "adjudication_files": [],
+   "attestation_files": [],
+   "closure_files": [],
+   "origin_guess_files": [],
+   "owner_decision_files": [],
+   "reconciliation_lock_files": [],
+   "reconciliation_worksheet_files": [],
+   "session_log_files": [],
+   "verdict_csv_files": []
+  },
+  "pre_label_state": true,
+  "scan_reads_file_names_only": true,
+  "state_label": "no_human_review_started"
+ },
+ "decision": "D292",
+ "evidential_status": "a propagation plan over future review states; it adjudicates nothing, predicts no human answer and moves no registered result",
+ "generated_by": "scripts/fp_adjudication_protocol_contract.py",
+ "global_rules": [
+  "independent labels remain primary for agreement and the audit estimate",
+  "resolved or adjudicated labels are a second discussed reading unless a dated decision says otherwise",
+  "no human-label file is created, edited, imported or interpreted by this contract",
+  "no generated downstream artifact may be hand-edited to look current",
+  "owner decisions, attestations and external evidence remain owner actions"
+ ],
+ "kind": "false_positive_adjudication_consequence_propagation_plan",
+ "outcomes": [
+  {
+   "current": true,
+   "may_move": [
+    "nothing"
+   ],
+   "must_not_move": [
+    "H5",
+    "any registered estimate",
+    "semantic/format recall accounting"
+   ],
+   "required_regeneration": [
+    "scripts/fp_adjudication_human_package.py",
+    "scripts/fp_adjudication_execution_automation.py",
+    "scripts/fp_adjudication_owner_cascade.py",
+    "scripts/fp_adjudication_execution_packet.py",
+    "scripts/fp_adjudication_protocol_contract.py"
+   ],
+   "state": "no_human_review_started",
+   "trigger": "present tree: no owner decision, rater fileset, lock or adjudication file"
+  },
+  {
+   "current": false,
+   "may_move": [
+    "operational readiness state only"
+   ],
+   "must_not_move": [
+    "H5",
+    "any estimate",
+    "any scientific verdict"
+   ],
+   "required_regeneration": [
+    "scripts/fp_adjudication_human_package.py",
+    "scripts/fp_adjudication_execution_automation.py",
+    "scripts/fp_adjudication_owner_cascade.py",
+    "scripts/fp_adjudication_execution_packet.py",
+    "scripts/fp_adjudication_protocol_contract.py"
+   ],
+   "state": "owner_decision_written",
+   "trigger": "a valid OWNER_DECISION.json appears"
+  },
+  {
+   "current": false,
+   "may_move": [
+    "post-hoc human-label audit state",
+    "inter-rater/descriptive agreement evidence after its owning checks run"
+   ],
+   "must_not_move": [
+    "independent CSV bytes after lock",
+    "registered H5 without its registered decision procedure",
+    "origin guesses after lock"
+   ],
+   "required_regeneration": [
+    "the false-positive audit estimate by its owning builder only",
+    "scripts/fp_adjudication_human_package.py",
+    "scripts/fp_adjudication_execution_automation.py",
+    "scripts/fp_adjudication_owner_cascade.py",
+    "scripts/fp_adjudication_execution_packet.py",
+    "scripts/fp_adjudication_protocol_contract.py"
+   ],
+   "state": "independent_labels_locked",
+   "trigger": "reconcile lock succeeds"
+  },
+  {
+   "current": false,
+   "may_move": [
+    "adjudication need: no adjudicator packet is needed"
+   ],
+   "must_not_move": [
+    "truth by unanimity",
+    "H5 by implication"
+   ],
+   "required_regeneration": [
+    "the owning analysis and cascade artifacts",
+    "scripts/fp_adjudication_protocol_contract.py"
+   ],
+   "state": "no_across_boundary_disagreement",
+   "trigger": "locked labels leave no unresolved pair across the defensible boundary"
+  },
+  {
+   "current": false,
+   "may_move": [
+    "the adjudicator may receive exactly the derived blinded rows"
+   ],
+   "must_not_move": [
+    "the row set beyond the lock-derived scope",
+    "side assignment outside the sealed seed rule",
+    "any label before a person writes one"
+   ],
+   "required_regeneration": [
+    "the operational adjudication sheet through adj-issue only",
+    "the D276 adjudicator packet through its packet builder only",
+    "cascade, operator-next and precondition artifacts",
+    "scripts/fp_adjudication_protocol_contract.py"
+   ],
+   "state": "adjudication_required",
+   "trigger": "unresolved across-boundary rows exist after reconciliation"
+  },
+  {
+   "current": false,
+   "may_move": [
+    "missing-data and rollback state"
+   ],
+   "must_not_move": [
+    "empty answers by imputation",
+    "a late file into a closed review",
+    "a malformed CSV into the worksheet"
+   ],
+   "required_regeneration": [
+    "missing-data audit",
+    "owner cascade",
+    "rollback/withdrawal evidence",
+    "scripts/fp_adjudication_protocol_contract.py"
+   ],
+   "state": "partial_or_malformed_return",
+   "trigger": "an adjudication return is partial, malformed, withdrawn or late"
+  },
+  {
+   "current": false,
+   "may_move": [
+    "post-hoc sensitivity readings that a dated decision entry explicitly licenses",
+    "the human-audit status from not_done"
+   ],
+   "must_not_move": [
+    "registered H5 automatically",
+    "semantic/format recall accounting",
+    "the independent labels used for agreement statistics",
+    "README, paper, release or preregistration wording automatically"
+   ],
+   "required_regeneration": [
+    "the owning estimate builder and every downstream cascade artifact in dependency order",
+    "H5 consequence/post-hoc artifacts if their inputs move",
+    "README/paper/prose gates only after their owning artifacts move lawfully",
+    "scripts/fp_adjudication_protocol_contract.py"
+   ],
+   "state": "closure_completed",
+   "trigger": "all protocol closure gates pass"
+  }
+ ],
+ "propagation_matrix": {
+  "human_state_changes_make_this_contract_stale": true,
+  "registered_inputs_never_written_by_this_contract": [
+   "results/v22/registered_analysis.json",
+   "results/v22/episodes_v22.jsonl",
+   "results/v22/fp_audit/fp_population.jsonl",
+   "results/v22/fp_audit/sheets/key.csv",
+   "README.md",
+   "PRE-REGISTRATION.md",
+   "PRE-REGISTRATION-V2.md",
+   "PRE-REGISTRATION-V3.md"
+  ]
+ },
+ "schema": "malha-v22-fp-adjudication-protocol-contract-1",
+ "scientific_frame": {
+  "false_positive_forgiveness_moves_rework_not_recall": true,
+  "h5_fp_consequences_schema": "malha-v22-posthoc-h5-fp-consequences-1",
+  "lattice_is_scenario_arithmetic": true,
+  "no_categorical_forgiveness_vertex_reverses_h5": true,
+  "these_are_not_human_verdicts": true
+ },
+ "source_inputs": [
+  {
+   "bytes": 28105,
+   "path": "results/v22_h5_fp_consequences/h5_fp_consequences.json",
+   "role": "post-hoc H5 false-positive consequence lattice",
+   "sha256": "6ab4efac7ac0fbb6a8722a7634b179548e4224117a022cf601cadca9672bb75a"
+  },
+  {
+   "bytes": 29169,
+   "path": "results/v22_fp_adjudication_owner_cascade/DEPENDENCY_CASCADE.json",
+   "role": "existing owner/review dependency cascade",
+   "sha256": "56cbf137322a06122361a742207b24d310dbbe4c80454e9066f136096eb04a15"
+  },
+  {
+   "bytes": 8262,
+   "path": "results/v22_fp_adjudication_execution_packet/EXECUTION_INFRASTRUCTURE.json",
+   "role": "execution-infrastructure conformance evidence",
+   "sha256": "089bc789fa3dfcf9c4d7504be82ca9c36054955799296f573c7bd8f65f3de9b3"
+  },
+  {
+   "bytes": 9385,
+   "path": "results/v22_fp_adjudication_execution_packet/DECISION_CONSEQUENCES.json",
+   "role": "existing adjudication operational outcome map",
+   "sha256": "f4d1383e56a6e95a8c9b38ff57e8d0aaf55ca160263ffdc41c3d347deb98708c"
+  }
+ ],
+ "status": "post_hoc"
+}

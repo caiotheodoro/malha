@@ -21999,3 +21999,97 @@ probe/coverage renderings. Reversal removes only this exact wave-21 sample
 evidence, current-target readiness packet and their gates. It does not alter
 frozen files, sealed inputs, any hosted run, any image registry, any owner
 decision or any registered result.
+
+## D299 — wave-22 lane `h5-falsepositive-adjudication-infrastructure` — POST HOC: an exact pre-label adjudication contract pack binds sample rows, the blank blinded worksheet, the reconciliation state machine and consequence propagation; no human label exists or is created (2026-12-07)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no owner decision
+file was written, no human false-positive adjudication or attestation was made,
+and nothing was tagged, uploaded, submitted or opened as a pull request. No
+registered point, interval, decision or scientific status changes.
+
+- **Frozen-base bookkeeping.** This lane descends from the wave-21 integrated
+  head `16671503b1ac61336ab27584fafa1973010d8dcc`.
+  `results/provenance/frozen_bases.json` appends that head as the previous
+  integrated head for wave-22 work. This is append-only provenance bookkeeping
+  required by D111 once a lane descends from that head; it does not validate
+  the wave-21 head, repair its red hosted evidence, or edit a frozen file or a
+  sealed input.
+- **Gap.** D289 deepened the H5 false-positive consequences as post hoc
+  arithmetic, and the earlier adjudication lanes built strong operational
+  instruments. The pre-label contract was still scattered across those
+  instruments: no single artifact bound every sampled item to the exact hashes
+  of its key row, blind sheet row, evidence JSONL line and evidence sheet; the
+  exact adjudication worksheet schema was embodied in code rather than a
+  pre-label contract artifact; the reconciliation state machine was not
+  condensed into a machine-readable schema; and the propagation from future
+  human-review states into scientific and generated-artifact consequences was
+  split across several cascades.
+- **Exact sample manifest.** `scripts/fp_adjudication_protocol_contract.py`
+  writes `results/v22_fp_adjudication_protocol_contract/SAMPLE_MANIFEST.json`
+  and `.md`. The manifest is coordinator-facing provenance, not rater or
+  adjudicator packet material. For every sampled item it binds the fp id,
+  audit order and reliability membership to SHA-256 hashes of the key row,
+  primary sheet row, reliability sheet row when present, evidence JSONL line
+  and evidence sheet. The key-row hash binds the exact stratum assignment
+  without copying arm, category or stratum metadata onto another row-level
+  artifact. Claim text, citations and answer text are not copied either. The
+  deterministic stratified draw and all three issued sheet byte strings are
+  recomputed from the committed false-positive population and compared by hash,
+  with mismatches failing the artifact's integrity check. The artifact also
+  records that the committed blind sheets' response cells are empty and that
+  the hand audit remains `not_done`.
+- **Blank blinded worksheet.** The pack writes
+  `BLINDED_WORKSHEET_SCHEMA.json`, `BLINDED_WORKSHEET_TEMPLATE.csv` and
+  `BLINDED_WORKSHEET.md`. The CSV is deliberately header-only. Before two
+  people file independent labels and those labels are locked, the disagreement
+  rows needed for an operational adjudication sheet do not exist; writing rows
+  now would invent the adjudication set. The schema fixes the exact columns,
+  the two response fields, the immutable issued fields, the lock-derived order
+  and x/y side-assignment rule, and the fact that the template is not valid for
+  operational import. The schema artifact hash-pins the protocol manifest and
+  operational builder it quotes. Operational issue remains solely with
+  `scripts/fp_adjudication_design.py adj-issue` after a real lock.
+- **Reconciliation schema.** `RECONCILIATION_SCHEMA.json` and `.md` fix the
+  state machine from `not_started` through independent labeling, lock, open
+  worksheet and closure. They name the lock fields, hash-locked inputs,
+  worksheet columns, fields blank at opening, immutable issued fields,
+  resolution rules, forbidden transitions and the owner/coordinator/rater/
+  adjudicator/program separation of duties, with hashes of the operational
+  reconciliation/checker scripts and role handouts recorded as source inputs.
+  Independent sheets remain the primary agreement and estimate inputs;
+  resolutions are a second discussed reading unless a later dated decision
+  explicitly licenses another use.
+- **Consequence propagation plan.** `CONSEQUENCE_PROPAGATION_PLAN.json` and
+  `.md` cover the current no-review state, owner-decision appearance,
+  independent-label locking, absence of across-boundary disagreement,
+  adjudication requirement, partial/malformed return, withdrawal/late-file
+  handling and closure. Each branch states what may move, what must never move
+  automatically, and which owning artifacts must be regenerated. The plan
+  carries forward the D289 boundary that false-positive forgiveness scenarios
+  are arithmetic, move rework rather than recall, and are not human verdicts.
+- **Checks.** Focused checks only were run in the worker phase:
+  `uv run python scripts/fp_adjudication_protocol_contract.py --check`,
+  `python -m pytest -q tests/test_fp_adjudication_protocol_contract.py` run in the existing development environment,
+  and ruff on the new script and test file. No broad validation, dataset
+  mutation, reproduction pool, model, provider or heavyweight experiment was
+  run.
+- **Boundary.** This lane builds protocol infrastructure only. It does not
+  adjudicate, invent, import, infer or inspect a human label; does not start an
+  owner review; does not make an owner decision; does not move H5 or any other
+  registered result; does not close the wave-21 hosted-validation blocker,
+  release-order CI layer, wave-17 closure debt, container-reproduction debt or
+  lane-aggregation debt; and does not publish or prepare publication. The
+  zero-row worksheet is evidence of the absent adjudication set, not a review
+  artifact.
+
+Reversal clause: delete `scripts/fp_adjudication_protocol_contract.py`,
+`tests/test_fp_adjudication_protocol_contract.py`,
+`results/v22_fp_adjudication_protocol_contract/` and this entry, and remove the
+wave-21 append to `results/provenance/frozen_bases.json` if no other retained
+wave-22 work still requires that bookkeeping. Reversal removes only this
+pre-label contract pack and bookkeeping append; it does not alter a frozen
+file, sealed input, registered result, human verdict, owner decision, upload,
+tag, submission or pull request.

@@ -1,0 +1,121 @@
+{
+ "schema": "malha.repro_pool_execution_packet/1",
+ "decision": "D264",
+ "what": "an executable preparation packet for one manual GitHub-hosted container pool run at one exact commit; prepared only, with no execution or evidence claimed",
+ "generator": {
+  "path": "scripts/repro_pool_execution_packet.py",
+  "sha256": "43b53a773cf6b9267004ac7a62f7c2bbfe4c06b1c768a81e2659ae3de8ef123f"
+ },
+ "reference": {
+  "label": "wave-21 integrated head",
+  "commit": "16671503b1ac61336ab27584fafa1973010d8dcc",
+  "tree": "28ce58a76a903a038b35a43b31c09b6016142e5a",
+  "dockerfile": {
+   "path": "tools/repro-pool.Dockerfile",
+   "sha256": "55b933ca3b3ce7173f0a3d433c269e648f2a7e921558acd112c73ca6a894c337"
+  },
+  "tesseract_lock": {
+   "path": "tools/tesseract5-linux-64.lock",
+   "sha256": "e70b65e0353bb5a4131f8bc0b68c3d1c4c17ff60eaba505b50dca0b0e2a3c50e"
+  },
+  "uv_lock": {
+   "path": "uv.lock",
+   "sha256": "942def40aafd6b92730c0fe5d95afb30796b9fe7a99184701896eb1f241820dc"
+  },
+  "workflow": {
+   "path": ".github/workflows/repro-pool-container.yml",
+   "sha256": "afcac50e06f57398ddc972ae89ab4464df694a5669f89b8839fdb43a59124578"
+  },
+  "harness": {
+   "path": "scripts/repro_pool_container.py",
+   "sha256": "94029e65890d0c4af78ae5fe3328c8f725076d7dd6e516daf10e3f294393e55d",
+   "harness_version": 3
+  }
+ },
+ "pool_scope": "sample",
+ "execution_state": "prepared_not_executed",
+ "evidence_boundary": {
+  "is_execution_evidence": false,
+  "is_container_receipt": false,
+  "is_hosted_execution": false,
+  "is_full_pool_reproduction": false,
+  "is_third_party_execution": false,
+  "run_observed": false
+ },
+ "manual_hosted_dispatch": {
+  "workflow_path": ".github/workflows/repro-pool-container.yml",
+  "workflow_name": "repro-pool-container.yml",
+  "dispatch_ref": "hillclimb/w21-integrated-malha",
+  "expected_dispatch_head": "16671503b1ac61336ab27584fafa1973010d8dcc",
+  "dispatch_head_must_equal_target_commit": true,
+  "inputs": {
+   "commit": "16671503b1ac61336ab27584fafa1973010d8dcc",
+   "scope": "sample",
+   "full_pool_confirmation": ""
+  },
+  "command": [
+   "gh",
+   "workflow",
+   "run",
+   "repro-pool-container.yml",
+   "--ref",
+   "hillclimb/w21-integrated-malha",
+   "-f",
+   "commit=16671503b1ac61336ab27584fafa1973010d8dcc",
+   "-f",
+   "scope=sample"
+  ],
+  "command_shell": "gh workflow run repro-pool-container.yml --ref hillclimb/w21-integrated-malha -f commit=16671503b1ac61336ab27584fafa1973010d8dcc -f scope=sample",
+  "artifact_name": "container-pool-receipt-sample-16671503b1ac61336ab27584fafa1973010d8dcc-<run-id>",
+  "uploaded_receipt_name": "hosted_container_receipt.json"
+ },
+ "required_receipt": {
+  "outcome": "reproduced_sample",
+  "git_commit": "16671503b1ac61336ab27584fafa1973010d8dcc",
+  "pool_scope": "sample",
+  "runner_kind": "github-actions",
+  "inner_runner_kind": "local",
+  "network": "none",
+  "image_reference_must_be_inspected_image_id": true
+ },
+ "local_container_route": {
+  "status": "separate_route_not_executed",
+  "public_clone": "https://github.com/caiotheodoro/malha.git",
+  "commands": [
+   "git clone https://github.com/caiotheodoro/malha.git malha-exact-head",
+   "cd malha-exact-head",
+   "git checkout --detach 16671503b1ac61336ab27584fafa1973010d8dcc",
+   "make repro-pool-container-preflight",
+   "make repro-pool-container-build",
+   "make repro-pool-container-receipt"
+  ],
+  "boundary": "the local route needs Docker, a network once for the image build, and minutes for the pool run; these commands are preparation text here"
+ },
+ "intake": {
+  "offline_binding_command": [
+   "uv",
+   "run",
+   "python",
+   "scripts/repro_pool_execution_packet.py",
+   "bind",
+   "--packet",
+   "<packet-directory>",
+   "--receipt",
+   "<downloaded-receipt>",
+   "--run-id",
+   "<github-run-id>",
+   "--out",
+   "<binding-json>"
+  ],
+  "optional_observation_command": "gh api repos/:owner/:repo/actions/runs/<github-run-id> > run.json",
+  "unobserved_receipt_classification": "self_reported_github_hosted_container_receipt_unobserved_not_tracked",
+  "observed_receipt_classification": "github_api_observed_github_hosted_container_receipt_not_tracked",
+  "never_third_party_execution": true
+ },
+ "reading": [
+  "This packet is executable preparation, not execution evidence.",
+  "The dispatch script prints its command unless called with --execute; with --execute it first requires the dispatch ref's remote head to equal the exact target commit.",
+  "A downloaded receipt is not tracked evidence merely because it exists; it must be bound, preserved and classified without turning hosted execution into third-party execution.",
+  "The sample packet can never prepare full-pool evidence. The full packet names every selected world through the harness's full scope but does not run it here."
+ ]
+}

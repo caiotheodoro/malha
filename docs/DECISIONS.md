@@ -21983,8 +21983,8 @@ registered point, interval, decision or scientific status changes.
   worker phase.
 
 Reversal clause: revert this entry, the wave-21 append to
-`results/provenance/frozen_bases.json`, the D292 Makefile targets and lane-tier
-rows/justifications, the D292 runbook paragraphs and table rows,
+`results/provenance/frozen_bases.json`, the D298 Makefile targets and lane-tier
+rows/justifications, the D298 runbook paragraphs and table rows,
 `scripts/repro_pool_w21_currenthead_evidence.py`,
 `scripts/thirdparty_w21_readiness.py`,
 `tests/test_repro_pool_w21_currenthead_evidence.py`,
@@ -22195,7 +22195,7 @@ interval, decision or scientific status changes.
   remain independent after their shared gates; neither successful execution nor
   successful verification of one is evidence for the other.
 
-Reversal clause: revert this entry, the D292 changes to
+Reversal clause: revert this entry, the D300 changes to
 `scripts/publication_evidence_package.py` and
 `tests/test_publication_evidence_package.py`, the wave-21 append to
 `results/provenance/frozen_bases.json`, and regenerate or remove the resulting
@@ -22231,7 +22231,7 @@ a closed-wave experiment from its open ledger.
   fields.
 - **Machine-readable activation evidence.** The assessment schema is now
   `malha-lane-closedwave-activation/2` and the lane-owned decision constant is
-  D292. The JSON carries an `activation_summary`, machine-readable lawful-pair
+  D301. The JSON carries an `activation_summary`, machine-readable lawful-pair
   rows, census counts, invalid-candidate validation problems, discovery kinds,
   supporting experiment-record provenance and semantic checks that refuse a
   false execution/permitted/promotion shape. The Markdown is only a rendering;

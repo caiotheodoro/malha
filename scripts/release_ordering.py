@@ -135,6 +135,11 @@ PROOF_DOWNSTREAM = (
     "docs/OWNER_DECISION_EXECUTION_DOSSIER.md",
     "docs/OWNER_OPERATOR_EVIDENCE_PACKET.md",
     "docs/OWNER_EXTERNAL_EVIDENCE_DEEPENING.md",
+    # D304: exact-final-head alignment is release-derived downstream evidence. It
+    # explains the index/head relation after the proof layer; it is not a source
+    # input, a closure layer, a validation receipt or owner authorization.
+    "results/release/exact_finalhead_alignment.json",
+    "docs/EXACT_FINALHEAD_ALIGNMENT.md",
 )
 # These files are release-derived evidence, not a D107 layer and not source. They
 # are regenerated after the proof layer and before the CI receipts; their own byte

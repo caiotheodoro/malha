@@ -96,14 +96,14 @@
      "scripts/hf_cross_gzip.py": "c58ae7211f06848400d72d00b88900054a43f4e9439928c70061ae306577822d"
     },
     "depends_on": [],
-    "index_source_commit": "c4beb6ad22666bd4377fb2f3a952a8a614ab2984",
-    "measured_source_commit": "c4beb6ad22666bd4377fb2f3a952a8a614ab2984",
+    "index_source_commit": "cc53a855bb9bd58675a3c1ce9643f65ff1a71541",
+    "measured_source_commit": "cc53a855bb9bd58675a3c1ce9643f65ff1a71541",
     "missing_outputs": [],
     "name": "cross_gzip",
     "native_bad": [],
     "outputs_sha256": {
-     "docs/HF_CROSS_GZIP.md": "6d7c4353aff9c714d99fd8914fc0dcbd36bf29401f4018225be05a83879ccda5",
-     "results/release/hf_cross_gzip.json": "07ac0e356f925e4a792285541d29455f7f1d57461957ec73f84ae4cb089c2bfc"
+     "docs/HF_CROSS_GZIP.md": "4a93aa0830a7d12e895655535115b1a272307bf51b7fa7fab7bb6b11a6e30678",
+     "results/release/hf_cross_gzip.json": "0215de54704be99691020c319fdb3edcab3f78ffb46068a34d93bc9cf39eab4a"
     },
     "stale_builders": []
    },
@@ -123,14 +123,14 @@
     "depends_on": [
      "cross_gzip"
     ],
-    "index_source_commit": "c4beb6ad22666bd4377fb2f3a952a8a614ab2984",
-    "measured_source_commit": "c4beb6ad22666bd4377fb2f3a952a8a614ab2984",
+    "index_source_commit": "cc53a855bb9bd58675a3c1ce9643f65ff1a71541",
+    "measured_source_commit": "cc53a855bb9bd58675a3c1ce9643f65ff1a71541",
     "missing_outputs": [],
     "name": "offline_proof",
     "native_bad": [],
     "outputs_sha256": {
-     "docs/HF_OFFLINE_PROOF.md": "638735c33a4538eb1dd5756a2038a720d5061bb8787891ddb549e6e3a981c72d",
-     "results/release/hf_offline_proof.json": "c0901faf0ea8732c3d07a4da092df768d86099849d012f573b7cee0ce6b6f3f7"
+     "docs/HF_OFFLINE_PROOF.md": "19cbe04a50021506fa346d93d23941e2c6fdaa836ae35f8b759e658ed1b2776c",
+     "results/release/hf_offline_proof.json": "ac9a650608076857fdebb53807eaa740b1d9beb40b08f3fa78547e675021af03"
     },
     "stale_builders": []
    }
@@ -202,14 +202,14 @@
      "scripts/hf_cross_gzip.py": "c58ae7211f06848400d72d00b88900054a43f4e9439928c70061ae306577822d"
     },
     "depends_on": [],
-    "index_source_commit": "c4beb6ad22666bd4377fb2f3a952a8a614ab2984",
-    "measured_source_commit": "26fcadc5452a8b605f952f650183b5bce09824b3",
+    "index_source_commit": "cc53a855bb9bd58675a3c1ce9643f65ff1a71541",
+    "measured_source_commit": "c4beb6ad22666bd4377fb2f3a952a8a614ab2984",
     "missing_outputs": [],
     "name": "cross_gzip",
     "native_bad": [],
     "outputs_sha256": {
-     "docs/HF_CROSS_GZIP.md": "297398e8a482455e6f73ab229f63b4eeb399b0c5248c3301a52736ce12eb2d6b",
-     "results/release/hf_cross_gzip.json": "a9909f2e8a9f5934d23a2b463426a44859e1c54cdeb34bb188d0223817d5714b"
+     "docs/HF_CROSS_GZIP.md": "6d7c4353aff9c714d99fd8914fc0dcbd36bf29401f4018225be05a83879ccda5",
+     "results/release/hf_cross_gzip.json": "07ac0e356f925e4a792285541d29455f7f1d57461957ec73f84ae4cb089c2bfc"
     },
     "stale_builders": []
    },
@@ -229,14 +229,14 @@
     "depends_on": [
      "cross_gzip"
     ],
-    "index_source_commit": "c4beb6ad22666bd4377fb2f3a952a8a614ab2984",
-    "measured_source_commit": "26fcadc5452a8b605f952f650183b5bce09824b3",
+    "index_source_commit": "cc53a855bb9bd58675a3c1ce9643f65ff1a71541",
+    "measured_source_commit": "c4beb6ad22666bd4377fb2f3a952a8a614ab2984",
     "missing_outputs": [],
     "name": "offline_proof",
     "native_bad": [],
     "outputs_sha256": {
-     "docs/HF_OFFLINE_PROOF.md": "39499c694120490d086e20a48c7e111df4d1e59fd78f0ff94d612de122d5826f",
-     "results/release/hf_offline_proof.json": "5dc475fa0eed3fb0d892c5eb85f5b9e29dbeb77b6d27805c839c49ca147386e3"
+     "docs/HF_OFFLINE_PROOF.md": "638735c33a4538eb1dd5756a2038a720d5061bb8787891ddb549e6e3a981c72d",
+     "results/release/hf_offline_proof.json": "c0901faf0ea8732c3d07a4da092df768d86099849d012f573b7cee0ce6b6f3f7"
     },
     "stale_builders": []
    }

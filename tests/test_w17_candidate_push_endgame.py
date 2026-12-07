@@ -1,4 +1,4 @@
-"""Focused checks for the wave-17 candidate-push endgame evidence (D296)."""
+"""Focused checks for the wave-17 candidate-push endgame evidence (D304)."""
 from __future__ import annotations
 
 import importlib.util
@@ -46,6 +46,53 @@ def test_machine_visible_blocker_is_exact_and_worker_cannot_push() -> None:
     assert data["boundary"]["pushes_wave17_branch"] is False
     assert data["boundary"]["closes_wave17"] is False
     assert data["inputs"]["d285_admission"]["current_by_owning_script"] is True
+    exactness = blocker["literal_head_push_source_exactness"]
+    assert exactness["this_checkout_head_is_candidate"] is False
+    assert exactness["this_checkout_head_descends_from_candidate"] is True
+    assert exactness["head_command_valid_only_when_reviewed_checkout_head_equals_candidate"] is True
+    assert exactness["worker_checkout_head_command_lawful"] is False
+    assert blocker["certified_descendant_input_present"] is False
+
+
+def test_wave22_descendant_non_substitution_is_machine_visible() -> None:
+    data = artifact()
+    wave22 = data["wave22_reevaluation"]
+    assert wave22["wave22_integrated_head"] == "76a3876505b24e3b76c41c9696735d62ab21eb9f"
+    assert wave22["wave22_integrated_head_is_descendant_of_candidate"] is True
+    assert wave22["wave22_integrated_head_is_ancestor_of_this_worktree"] is True
+    assert wave22["wave17_ledger_bytes_equal_candidate_at_wave22"] is True
+    assert wave22["candidate_to_wave22_diff"]["commits"] == 173
+    assert wave22["candidate_to_wave22_diff"]["file_count"] == 238
+    assert wave22["candidate_to_wave22_diff"]["frozen_or_sealed_paths"] == []
+    control = wave22["fixedpoint_control_surface_changes"]
+    assert control["results_ci_python_files"] is True
+    assert control["changed_count"] == 60
+    assert "scripts/release_ordering.py" in control["changed_paths"]
+    assert "results/ci/final_head_tests.py" in control["changed_paths"]
+    assert "scripts/w17_candidate_push_endgame.py" in control["changed_paths"]
+    assert "tests/test_w17_candidate_push_endgame.py" in control["changed_paths"]
+    assert "Makefile" in control["changed_paths"]
+    assert wave22["certified_descendant_input_filename_candidates"] == []
+    assert wave22["accepted_as_certified_fixedpoint_descendant_by_this_gate"] is False
+    assert wave22["substitutes_for_exact_candidate_push"] is False
+    assert wave22["exact_head_green_evidence_transfers_to_wave17_closure"] is False
+
+
+def test_lawful_action_lattice_leaves_worker_with_evidence_only() -> None:
+    lattice = artifact()["lawful_action_lattice"]
+    renew = lattice["reobserve_remote_refs_and_regenerate_posthoc_evidence"]
+    assert renew["worker_lawful"] is True
+    assert renew["performed_in_this_update"] is True
+    assert renew["closes_wave17"] is False
+    push = lattice["push_fixedpoint_candidate_once_after_manual_integration_review"]
+    assert push["worker_lawful"] is False
+    assert push["integration_lawful_only_after_manual_review"] is True
+    assert push["required_source_commit"] == CANDIDATE
+    assert push["required_checkout_head_exactly_source_commit"] is True
+    assert lattice["push_this_worker_head_to_wave17"]["lawful"] is False
+    assert lattice["resume_fixedpoint"]["lawful_now"] is False
+    assert lattice["resume_fixedpoint"]["requires_wave17_ref"] == CANDIDATE
+    assert lattice["replace_receipts_or_use_archive_bytes"]["lawful"] is False
 
 
 def test_candidate_move_and_rollback_layers_are_machine_priced() -> None:
@@ -97,3 +144,7 @@ def test_rendering_keeps_blocker_overlap_and_negative_evidence_visible() -> None
     assert "may be wave-17 current-byte evidence" in text
     assert "| `results/ci/validation_receipt.json` | True | False | False |" in text
     assert "not a close, not validation, not a push, not a rollback" in text
+    assert "Why the wave-22 descendant does not substitute" in text
+    assert "Lawful action lattice" in text
+    assert "changes\n**60** fixed-point control" in text
+    assert "push this worker head to wave 17: lawful **False**" in text

@@ -27,8 +27,8 @@ OUT_DIR = ROOT / "results" / "closure_posthoc"
 JSON_PATH = OUT_DIR / "w17_candidate_push_endgame.json"
 MD_PATH = OUT_DIR / "w17_candidate_push_endgame.md"
 
-DECISION = "D296"
-SCHEMA = "malha-w17-candidate-push-endgame/1"
+DECISION = "D304"
+SCHEMA = "malha-w17-candidate-push-endgame/2"
 WAVE = "w17"
 WAVE_BRANCH = "hillclimb/w17-integrated-malha"
 WAVE_REF = f"refs/heads/{WAVE_BRANCH}"
@@ -36,6 +36,9 @@ CANDIDATE = "5afbd59db9a6447e36a65735417397c73a844b92"
 RED_OPEN_HEAD = "f1caac4fde598019c4f8f1ccfe5b17b289c3f495"
 BASE = "12434422b230c4c2fd244ee0775c91ddc9e9e42e"
 W21_INTEGRATED_HEAD = "16671503b1ac61336ab27584fafa1973010d8dcc"
+W22_INTEGRATED_HEAD = "76a3876505b24e3b76c41c9696735d62ab21eb9f"
+CONTROL_SURFACE_EXACT = ("Makefile", "docs/DECISIONS.md", "pyproject.toml", "uv.lock")
+CONTROL_SURFACE_PREFIXES = (".github/", "scripts/", "tests/")
 BLOCKING_PUSH_COMMAND = "git push origin HEAD:refs/heads/hillclimb/w17-integrated-malha"
 
 def _load_script(module_name: str, relpath: str):
@@ -243,6 +246,28 @@ def rollback_consequence(target: str, label: str, candidate_ledger: dict) -> dic
     }
 
 
+def control_surface(path: str) -> bool:
+    return (
+        path in CONTROL_SURFACE_EXACT
+        or any(path.startswith(prefix) for prefix in CONTROL_SURFACE_PREFIXES)
+        or (path.startswith("results/ci/") and path.endswith(".py"))
+    )
+
+
+def certification_input_candidates() -> list[str]:
+    """Tracked filenames that should make a human re-read this non-certification record.
+
+    The filename scan is a conservative tripwire, not a positive certification rule:
+    no file matching it is proof that certification cannot exist elsewhere, but a hit
+    means this artifact must not silently keep saying no certification input is visible.
+    """
+    return sorted(
+        path
+        for path in git_text("ls-files").splitlines()
+        if "w17" in path.lower() and "cert" in path.lower()
+    )
+
+
 def collect() -> tuple[dict, list[str]]:
     problems: list[str] = []
     observation, observation_problems = adm.load_observation()
@@ -267,12 +292,19 @@ def collect() -> tuple[dict, list[str]]:
         "red_open_head_present": adm.has_commit(RED_OPEN_HEAD),
         "base_present": adm.has_commit(BASE),
         "wave21_integrated_head_present": adm.has_commit(W21_INTEGRATED_HEAD),
+        "wave22_integrated_head_present": adm.has_commit(W22_INTEGRATED_HEAD),
         "red_open_head_is_ancestor_of_base": is_ancestor(RED_OPEN_HEAD, BASE),
         "red_open_head_is_ancestor_of_candidate": is_ancestor(RED_OPEN_HEAD, CANDIDATE),
         "base_is_ancestor_of_candidate": is_ancestor(BASE, CANDIDATE),
         "candidate_is_fast_forward_from_red_open_head": is_ancestor(RED_OPEN_HEAD, CANDIDATE),
         "wave21_integrated_head_is_ancestor_of_this_worktree": is_ancestor(
             W21_INTEGRATED_HEAD, git_text("rev-parse", "HEAD").strip()
+        ),
+        "wave22_integrated_head_is_ancestor_of_this_worktree": is_ancestor(
+            W22_INTEGRATED_HEAD, git_text("rev-parse", "HEAD").strip()
+        ),
+        "wave22_integrated_head_is_descendant_of_candidate": is_ancestor(
+            CANDIDATE, W22_INTEGRATED_HEAD
         ),
     }
     for key in (
@@ -285,6 +317,9 @@ def collect() -> tuple[dict, list[str]]:
         "base_is_ancestor_of_candidate",
         "candidate_is_fast_forward_from_red_open_head",
         "wave21_integrated_head_is_ancestor_of_this_worktree",
+        "wave22_integrated_head_present",
+        "wave22_integrated_head_is_ancestor_of_this_worktree",
+        "wave22_integrated_head_is_descendant_of_candidate",
     ):
         if not object_facts[key]:
             problems.append(f"{key} is false")
@@ -294,6 +329,20 @@ def collect() -> tuple[dict, list[str]]:
     candidate_tail = diff_summary(BASE, CANDIDATE)
     candidate_ledger = ledger_summary(CANDIDATE)
     red_ledger = ledger_summary(RED_OPEN_HEAD)
+    wave22_ledger = ledger_summary(W22_INTEGRATED_HEAD)
+    wave22_move = diff_summary(CANDIDATE, W22_INTEGRATED_HEAD)
+    control_surface_paths = sorted(
+        x["path"] for x in wave22_move["files"] if control_surface(x["path"])
+    )
+    head = git_text("rev-parse", "HEAD").strip()
+    head_is_candidate = head == CANDIDATE
+    head_descends_from_candidate = is_ancestor(CANDIDATE, head)
+    certification_candidates = certification_input_candidates()
+    if certification_candidates:
+        problems.append(
+            "a tracked filename may be wave-17 descendant certification input: "
+            + ", ".join(certification_candidates)
+        )
     slots = slot_archive_facts()
 
     if full_move["frozen_or_sealed_paths"]:
@@ -378,6 +427,61 @@ def collect() -> tuple[dict, list[str]]:
             "closure_gate_changed_by_wave21_evidence": False,
             "reason_code": "wave17_admission_depends_on_wave17_ref_and_fixedpoint_objects",
         },
+
+        "wave22_reevaluation": {
+            "wave22_integrated_head": W22_INTEGRATED_HEAD,
+            "wave22_integrated_head_is_ancestor_of_this_worktree": object_facts[
+                "wave22_integrated_head_is_ancestor_of_this_worktree"
+            ],
+            "wave22_integrated_head_is_descendant_of_candidate": object_facts[
+                "wave22_integrated_head_is_descendant_of_candidate"
+            ],
+            "wave17_ledger_bytes_equal_candidate_at_wave22": (
+                wave22_ledger["sha256"] == candidate_ledger["sha256"]
+            ),
+            "candidate_to_wave22_diff": compact_diff(wave22_move),
+            "fixedpoint_control_surface_changes": {
+                "exact_paths": list(CONTROL_SURFACE_EXACT),
+                "prefixes": list(CONTROL_SURFACE_PREFIXES),
+                "results_ci_python_files": True,
+                "changed_count": len(control_surface_paths),
+                "changed_paths": control_surface_paths,
+            },
+            "certified_descendant_input_filename_candidates": certification_candidates,
+            "accepted_as_certified_fixedpoint_descendant_by_this_gate": False,
+            "substitutes_for_exact_candidate_push": False,
+            "exact_head_green_evidence_transfers_to_wave17_closure": False,
+            "reason_code": (
+                "candidate_descendant_changes_fixedpoint_control_surfaces_"
+                "and_no_certification_input_exists"
+            ),
+        },
+        "lawful_action_lattice": {
+            "reobserve_remote_refs_and_regenerate_posthoc_evidence": {
+                "worker_lawful": True,
+                "performed_in_this_update": True,
+                "closes_wave17": False,
+            },
+            "push_fixedpoint_candidate_once_after_manual_integration_review": {
+                "worker_lawful": False,
+                "integration_lawful_only_after_manual_review": True,
+                "required_source_commit": CANDIDATE,
+                "required_checkout_head_exactly_source_commit": True,
+            },
+            "push_this_worker_head_to_wave17": {
+                "lawful": False,
+                "reason_code": "worker_head_is_not_the_exact_fixedpoint_candidate",
+            },
+            "resume_fixedpoint": {
+                "lawful_now": False,
+                "requires_wave17_ref": CANDIDATE,
+                "observed_wave17_ref": observed_wave,
+            },
+            "replace_receipts_or_use_archive_bytes": {
+                "lawful": False,
+                "reason_code": "historical_archive_bytes_are_not_wave17_tail_output",
+            },
+        },
         "facts": {
             "frozen_or_sealed_path_basis": {
                 "source": "scripts/release_gate.py FROZEN_PATHS and SEALED_PATHS",
@@ -429,6 +533,17 @@ def collect() -> tuple[dict, list[str]]:
             "worker_executable_next_step": worker_next,
             "integration_executable_next_step": integration_next,
             "worker_reason_code": "worker_branch_push_only_and_no_manual_integration_review",
+            "literal_head_push_source_exactness": {
+                "this_checkout_head_is_candidate": head_is_candidate,
+                "this_checkout_head_descends_from_candidate": head_descends_from_candidate,
+                "head_command_valid_only_when_reviewed_checkout_head_equals_candidate": True,
+                "worker_checkout_head_command_lawful": False,
+                "reason_code": (
+                    "worker_head_is_not_candidate_and_worker_lacks_manual_integration_review"
+                ),
+            },
+            "certified_descendant_input_present": bool(certification_candidates),
+            "certified_descendant_input_filename_candidates": certification_candidates,
         },
         "hypothetical_rollback_consequences": [
             rollback_consequence(RED_OPEN_HEAD, "pre_candidate_red_open_head", candidate_ledger),
@@ -458,6 +573,9 @@ def render_md(data: dict, problems: list[str]) -> str:
         f"{x['may_be_used_as_wave17_current_byte_evidence']} |"
         for x in data["facts"]["slot_archive_bytes_at_candidate"]
     )
+    wave22 = data["wave22_reevaluation"]
+    lattice = data["lawful_action_lattice"]
+    exactness = blocker["literal_head_push_source_exactness"]
     rollback_rows = "\n".join(
         f"| `{x['label']}` | `{x['target']}` | "
         f"{x['hypothetical_reset_consequence']['commits_no_longer_at_branch_tip']} | "
@@ -496,6 +614,36 @@ The blocking push command is recorded but was not run:
 ```sh
 {blocker['blocking_command_not_run']}
 ```
+
+That literal `HEAD` command is valid only inside the manually reviewed integration
+checkout whose head is exactly the candidate. In this worker checkout, `HEAD` exactly
+equals the candidate: **{exactness['this_checkout_head_is_candidate']}**; `HEAD`
+descends from the candidate: **{exactness['this_checkout_head_descends_from_candidate']}**.
+The worker form of the push is therefore not lawful here, even before the separate
+worker-branch permission boundary.
+
+## Why the wave-22 descendant does not substitute
+
+The wave-22 integrated head this lane descends from is a descendant of the fixed-point
+candidate: **{wave22['wave22_integrated_head_is_descendant_of_candidate']}**. The
+wave-17 ledger bytes there still equal the candidate ledger:
+**{wave22['wave17_ledger_bytes_equal_candidate_at_wave22']}**. Neither fact certifies
+it as a fixed-point descendant. The candidate-to-wave-22 move changes
+**{wave22['fixedpoint_control_surface_changes']['changed_count']}** fixed-point control
+or validation surfaces under the artifact's conservative `.github/`, `scripts/`,
+`tests/`, `results/ci/*.py`, `Makefile`, `pyproject.toml`, `uv.lock` and
+decision-file rule, and the certification-input filename tripwire finds
+**{len(wave22['certified_descendant_input_filename_candidates'])}** candidates. Exact-head
+green evidence for a later integration does not transfer into wave-17 closure:
+**{wave22['exact_head_green_evidence_transfers_to_wave17_closure']}**.
+
+## Lawful action lattice
+
+- reobserve remote refs and regenerate this post hoc evidence: worker lawful **{lattice['reobserve_remote_refs_and_regenerate_posthoc_evidence']['worker_lawful']}**; closes wave 17 **{lattice['reobserve_remote_refs_and_regenerate_posthoc_evidence']['closes_wave17']}**
+- push the candidate once after manual integration review: worker lawful **{lattice['push_fixedpoint_candidate_once_after_manual_integration_review']['worker_lawful']}**; required source `{lattice['push_fixedpoint_candidate_once_after_manual_integration_review']['required_source_commit']}`
+- push this worker head to wave 17: lawful **{lattice['push_this_worker_head_to_wave17']['lawful']}**
+- resume the fixed point now: lawful **{lattice['resume_fixedpoint']['lawful_now']}**
+- replace receipts or use archive bytes: lawful **{lattice['replace_receipts_or_use_archive_bytes']['lawful']}**
 
 ## Consequence of the candidate move, if integration later performs it
 

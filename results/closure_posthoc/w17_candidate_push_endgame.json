@@ -11,12 +11,21 @@
   "runs_exact_head_validation": false,
   "uses_wave13_or_wave16_archive_bytes_as_current_byte_evidence": false
  },
- "decision": "D296",
+ "decision": "D304",
  "exact_machine_visible_blocker": {
   "admission_first_unheld_precondition": "wave17_branch_at_fixedpoint_candidate",
   "blocking_command_not_run": "git push origin HEAD:refs/heads/hillclimb/w17-integrated-malha",
+  "certified_descendant_input_filename_candidates": [],
+  "certified_descendant_input_present": false,
   "code": "wave17_branch_not_at_fixedpoint_candidate",
   "integration_executable_next_step": "manual_review_then_merge_ff_only_inspect_plan_and_push_candidate_once",
+  "literal_head_push_source_exactness": {
+   "head_command_valid_only_when_reviewed_checkout_head_equals_candidate": true,
+   "reason_code": "worker_head_is_not_candidate_and_worker_lacks_manual_integration_review",
+   "this_checkout_head_descends_from_candidate": true,
+   "this_checkout_head_is_candidate": false,
+   "worker_checkout_head_command_lawful": false
+  },
   "observed_sha": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
   "ref": "refs/heads/hillclimb/w17-integrated-malha",
   "required_sha_for_fixedpoint_resume": "5afbd59db9a6447e36a65735417397c73a844b92",
@@ -268,7 +277,10 @@
    "red_open_head_is_ancestor_of_candidate": true,
    "red_open_head_present": true,
    "wave21_integrated_head_is_ancestor_of_this_worktree": true,
-   "wave21_integrated_head_present": true
+   "wave21_integrated_head_present": true,
+   "wave22_integrated_head_is_ancestor_of_this_worktree": true,
+   "wave22_integrated_head_is_descendant_of_candidate": true,
+   "wave22_integrated_head_present": true
   },
   "red_open_head_ledger": {
    "chain_problems": [],
@@ -448,12 +460,38 @@
   "d285_admission": {
    "current_by_owning_script": true,
    "path": "results/closure_posthoc/w17_execution_resume_admission.json",
-   "sha256": "9f60d74a6ee3a0a29682d4f97ae43e8de1f4ee7e72d5fc5524d2bd511b338538"
+   "sha256": "3362be55265f8763aebe020be85886966d6d87b5d3e6f2b880f57113408cde1c"
   },
   "remote_observation": {
-   "observed_at_utc": "2026-12-07T00:53:59Z",
+   "observed_at_utc": "2026-12-07T06:13:26Z",
    "path": "results/closure_posthoc/w17_execution_resume_remote_observation.json",
-   "sha256": "9dd8338d6e72a47abafc564d13205fe47671a05635b61b563a76b2488f7156cb"
+   "sha256": "dee49a8d8ebff3cadda114bfeb9e5e6739b2dd8544189f74baecd9f4ada06dd7"
+  }
+ },
+ "lawful_action_lattice": {
+  "push_fixedpoint_candidate_once_after_manual_integration_review": {
+   "integration_lawful_only_after_manual_review": true,
+   "required_checkout_head_exactly_source_commit": true,
+   "required_source_commit": "5afbd59db9a6447e36a65735417397c73a844b92",
+   "worker_lawful": false
+  },
+  "push_this_worker_head_to_wave17": {
+   "lawful": false,
+   "reason_code": "worker_head_is_not_the_exact_fixedpoint_candidate"
+  },
+  "reobserve_remote_refs_and_regenerate_posthoc_evidence": {
+   "closes_wave17": false,
+   "performed_in_this_update": true,
+   "worker_lawful": true
+  },
+  "replace_receipts_or_use_archive_bytes": {
+   "lawful": false,
+   "reason_code": "historical_archive_bytes_are_not_wave17_tail_output"
+  },
+  "resume_fixedpoint": {
+   "lawful_now": false,
+   "observed_wave17_ref": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+   "requires_wave17_ref": "5afbd59db9a6447e36a65735417397c73a844b92"
   }
  },
  "non_claims": [
@@ -464,7 +502,7 @@
   "red, interrupted and refused ledger rows are preservation evidence, not validation",
   "the wave-21 verifier report is context for this reevaluation, not a machine input"
  ],
- "schema": "malha-w17-candidate-push-endgame/1",
+ "schema": "malha-w17-candidate-push-endgame/2",
  "wave": "w17",
  "wave21_reevaluation": {
   "closure_gate_changed_by_wave21_evidence": false,
@@ -472,6 +510,111 @@
   "wave21_integrated_head": "16671503b1ac61336ab27584fafa1973010d8dcc",
   "wave21_integrated_head_is_ancestor_of_this_worktree": true,
   "wave21_verifier_finding_used_as_machine_input": false
+ },
+ "wave22_reevaluation": {
+  "accepted_as_certified_fixedpoint_descendant_by_this_gate": false,
+  "candidate_to_wave22_diff": {
+   "commits": 173,
+   "file_count": 238,
+   "frozen_or_sealed_path_count": 0,
+   "frozen_or_sealed_paths": [],
+   "merge_commits": 29,
+   "name_status_sha256": "ed73a9ead2f56acaa3c3de38ca511ed31d415742d09953ef99b49b0a1906fba5",
+   "top_level_file_counts": {
+    "Makefile": 1,
+    "docs": 26,
+    "paper": 6,
+    "release": 12,
+    "results": 138,
+    "scripts": 28,
+    "tests": 27
+   }
+  },
+  "certified_descendant_input_filename_candidates": [],
+  "exact_head_green_evidence_transfers_to_wave17_closure": false,
+  "fixedpoint_control_surface_changes": {
+   "changed_count": 60,
+   "changed_paths": [
+    "Makefile",
+    "docs/DECISIONS.md",
+    "results/ci/ci_receipt_closure.py",
+    "results/ci/final_head_tests.py",
+    "results/ci/release_ci_openlayer_model.py",
+    "scripts/ci_validate.py",
+    "scripts/fp_adjudication_execution_packet.py",
+    "scripts/fp_adjudication_protocol_contract.py",
+    "scripts/lane_check_tier.py",
+    "scripts/lane_closedwave_activation.py",
+    "scripts/lane_closedwave_experiment.py",
+    "scripts/lane_closedwave_readiness.py",
+    "scripts/owner_decision_execution_dossier.py",
+    "scripts/owner_external_evidence_deepening.py",
+    "scripts/owner_operator_evidence_packet.py",
+    "scripts/posthoc_h5_fp_consequences.py",
+    "scripts/posthoc_h5_semantic_utility.py",
+    "scripts/posthoc_scientific_boundary.py",
+    "scripts/publication_evidence_package.py",
+    "scripts/release_ordering.py",
+    "scripts/repro_pool_container_readiness.py",
+    "scripts/repro_pool_operator_execution.py",
+    "scripts/repro_pool_w20_currenthead_evidence.py",
+    "scripts/repro_pool_w21_currenthead_evidence.py",
+    "scripts/revenue_field_cascade_fixedpoint.py",
+    "scripts/thirdparty_capture.py",
+    "scripts/thirdparty_replication_readiness.py",
+    "scripts/thirdparty_w21_readiness.py",
+    "scripts/w17_candidate_push_endgame.py",
+    "scripts/w17_closure_resume_admission.py",
+    "scripts/w17_execution_prefix_handoff.py",
+    "scripts/w19_ready_verifier_audit.py",
+    "scripts/w21_verifier_integration_audit.py",
+    "tests/test_ci_receipt_closure.py",
+    "tests/test_ci_validate.py",
+    "tests/test_final_head_tests.py",
+    "tests/test_fp_adjudication_protocol_contract.py",
+    "tests/test_lane_closedwave_activation.py",
+    "tests/test_lane_closedwave_experiment.py",
+    "tests/test_lane_closedwave_readiness.py",
+    "tests/test_owner_external_evidence_deepening.py",
+    "tests/test_owner_operator_evidence_packet.py",
+    "tests/test_posthoc_h5_fp_consequences.py",
+    "tests/test_posthoc_h5_semantic_utility.py",
+    "tests/test_posthoc_scientific_boundary.py",
+    "tests/test_publication_evidence_package.py",
+    "tests/test_release_ci_openlayer_model.py",
+    "tests/test_release_ordering.py",
+    "tests/test_repro_pool_operator_execution.py",
+    "tests/test_repro_pool_w20_currenthead_evidence.py",
+    "tests/test_repro_pool_w21_currenthead_evidence.py",
+    "tests/test_revenue_field_cascade_fixedpoint.py",
+    "tests/test_thirdparty_replication_readiness.py",
+    "tests/test_thirdparty_w21_readiness.py",
+    "tests/test_v22_fp_adjudication_execution_packet.py",
+    "tests/test_w17_candidate_push_endgame.py",
+    "tests/test_w17_closure_resume_admission.py",
+    "tests/test_w17_execution_prefix_handoff.py",
+    "tests/test_w19_ready_verifier_audit.py",
+    "tests/test_w21_verifier_integration_audit.py"
+   ],
+   "exact_paths": [
+    "Makefile",
+    "docs/DECISIONS.md",
+    "pyproject.toml",
+    "uv.lock"
+   ],
+   "prefixes": [
+    ".github/",
+    "scripts/",
+    "tests/"
+   ],
+   "results_ci_python_files": true
+  },
+  "reason_code": "candidate_descendant_changes_fixedpoint_control_surfaces_and_no_certification_input_exists",
+  "substitutes_for_exact_candidate_push": false,
+  "wave17_ledger_bytes_equal_candidate_at_wave22": true,
+  "wave22_integrated_head": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
+  "wave22_integrated_head_is_ancestor_of_this_worktree": true,
+  "wave22_integrated_head_is_descendant_of_candidate": true
  },
  "wave_branch": "hillclimb/w17-integrated-malha"
 }

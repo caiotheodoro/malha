@@ -1,0 +1,185 @@
+{
+ "current_tree_boundary": {
+  "committed_human_verdicts": 0,
+  "hand_audit_status": "not_done",
+  "meaning": "the schema is ready; no state transition has occurred",
+  "owner_or_human_review_file_counts": {
+   "adjudication_files": 0,
+   "attestation_files": 0,
+   "closure_files": 0,
+   "origin_guess_files": 0,
+   "owner_decision_files": 0,
+   "reconciliation_lock_files": 0,
+   "reconciliation_worksheet_files": 0,
+   "session_log_files": 0,
+   "verdict_csv_files": 0
+  },
+  "pre_label_state": true,
+  "state_label": "no_human_review_started"
+ },
+ "decision": "D292",
+ "evidential_status": "a machine-readable protocol schema; it contains no human verdict, resolution, origin guess or adjudication label",
+ "forbidden_transitions": [
+  "editing an independent CSV or origin guess after its lock",
+  "opening a disagreement worksheet before a lock exists",
+  "treating a worksheet resolution as an independent label",
+  "feeding resolved labels into the registered estimator without a dated decision entry",
+  "using a model-written worksheet or model output as a human label"
+ ],
+ "generated_by": "scripts/fp_adjudication_protocol_contract.py",
+ "kind": "false_positive_reconciliation_state_machine_schema",
+ "objects": {
+  "independent_verdict_lock": {
+   "file_pattern": "results/v22/fp_audit/reconciliation/<a>__<b>.lock.json",
+   "hash_locked_inputs": [
+    "<a>.csv",
+    "<a>.attest.json",
+    "<b>.csv",
+    "<b>.attest.json",
+    "<a>.origin_guess.csv",
+    "<b>.origin_guess.csv"
+   ],
+   "immutable_after_write": true,
+   "required_fields": [
+    "schema",
+    "kind",
+    "a",
+    "b",
+    "locked_on",
+    "files",
+    "issued_sheets",
+    "n_shared",
+    "n_reliability_items_not_judged_by_both",
+    "shared_ids",
+    "disagree_ids",
+    "origin_guess_files",
+    "locked_without_an_origin_guess_by",
+    "independent_table",
+    "rule"
+   ]
+  },
+  "reconciliation_report": {
+   "counts_only_at_print_time": true,
+   "primary_use": "validate hashes, worksheet shape, resolution completeness and warnings; independent CSVs remain the kappa and primary-estimate inputs",
+   "producer": "scripts/fp_review.py reconcile check"
+  },
+  "reconciliation_worksheet": {
+   "blank_at_open": [
+    "resolved_verdict",
+    "resolved_by",
+    "resolved_on",
+    "resolution_notes"
+   ],
+   "columns": [
+    "fp_id",
+    "audit_order",
+    "world_id",
+    "noise",
+    "claimed_class",
+    "citations",
+    "auditor_a",
+    "verdict_a",
+    "notes_a",
+    "auditor_b",
+    "verdict_b",
+    "notes_b",
+    "resolved_verdict",
+    "resolved_by",
+    "resolved_on",
+    "resolution_notes"
+   ],
+   "file_pattern": "results/v22/fp_audit/reconciliation/<a>__<b>.worksheet.csv",
+   "immutable_issued_fields": [
+    "fp_id",
+    "audit_order",
+    "world_id",
+    "noise",
+    "claimed_class",
+    "citations",
+    "auditor_a",
+    "verdict_a",
+    "notes_a",
+    "auditor_b",
+    "verdict_b",
+    "notes_b"
+   ],
+   "resolution_rules": [
+    "resolved_verdict must be in the verdict codebook when present",
+    "resolved_on must be an ISO date not before the lock",
+    "a resolution requires resolution_notes",
+    "resolved_by must name both raters or a third person, never a model",
+    "an empty resolved_verdict with any other resolution text is malformed"
+   ]
+  }
+ },
+ "role_separation": {
+  "adjudicator": [
+   "is needed only for unresolved disagreements under the owner's chosen design",
+   "sees blinded x/y sides, not rater identities, when the blinded adjudication path is used",
+   "writes only worksheet/adjudication response fields and may leave an item unresolved"
+  ],
+  "coordinator": [
+   "runs instrument checks, packet builds, lock/open/check and closure commands",
+   "edits no verdict, attestation, origin guess or lock",
+   "does not tell one rater what another entered before the lock"
+  ],
+  "owner": [
+   "chooses the review design and participant ids in the owner-decision file",
+   "supplies or withholds owner attestations and external evidence as owner actions",
+   "is never impersonated by this contract or by a program"
+  ],
+  "program": [
+   "builds evidence, checks shape and hashes, recomputes arithmetic and reports gaps",
+   "never judges, resolves, imputes or converts model output into human truth"
+  ],
+  "rater": [
+   "judges independently at a terminal before reconciliation",
+   "files an attestation and origin guess before the lock",
+   "may revise only before the lock through the logging review instrument"
+  ]
+ },
+ "schema": "malha-v22-fp-adjudication-protocol-contract-1",
+ "states": [
+  {
+   "current": true,
+   "enter_when": "no valid owner decision and no rater fileset exists",
+   "state": "not_started",
+   "writes": []
+  },
+  {
+   "current": false,
+   "enter_when": "the owner decision names the design and participants",
+   "state": "independent_labeling",
+   "writes": [
+    "verdicts/<rater>.csv",
+    "verdicts/<rater>.attest.json",
+    "verdicts/<rater>.session.jsonl"
+   ]
+  },
+  {
+   "current": false,
+   "enter_when": "reconcile lock succeeds before raters see each other's codes",
+   "state": "locked",
+   "writes": [
+    "reconciliation/<a>__<b>.lock.json"
+   ]
+  },
+  {
+   "current": false,
+   "enter_when": "reconcile open derives the disagreement worksheet from locked sheets",
+   "state": "worksheet_open",
+   "writes": [
+    "reconciliation/<a>__<b>.worksheet.csv"
+   ]
+  },
+  {
+   "current": false,
+   "enter_when": "the worksheet is filled by the two people or a third adjudicator",
+   "state": "reconciled_or_adjudicated",
+   "writes": [
+    "the same worksheet, then closure evidence"
+   ]
+  }
+ ],
+ "status": "post_hoc"
+}

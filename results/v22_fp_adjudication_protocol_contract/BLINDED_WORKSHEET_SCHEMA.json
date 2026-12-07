@@ -1,0 +1,110 @@
+{
+ "blinding_rule": {
+  "independent_labels_remain_named_only_in_reconciliation": true,
+  "key_file": "the coordinator-only key records x_is per fp_id and no code; it is not shown to the adjudicator before closure",
+  "order": "rows are sorted by sha256(seed, 'order', fp_id)",
+  "seed": "sha256 of canonical JSON containing the adjudication schema, protocol hash, issued pin hash, reconciliation lock hash, rater ids, adjudicator id and scope",
+  "x_side": "x is rater a when the low bit of sha256(seed, 'side', fp_id) is 0, else b"
+ },
+ "columns": [
+  {
+   "name": "adj_order",
+   "role": "blinded presentation order, assigned at issue"
+  },
+  {
+   "name": "fp_id",
+   "role": "sample item identifier"
+  },
+  {
+   "name": "audit_order",
+   "role": "original blind audit order"
+  },
+  {
+   "name": "world_id",
+   "role": "world shown in evidence"
+  },
+  {
+   "name": "noise",
+   "role": "world noise condition shown in evidence"
+  },
+  {
+   "name": "claimed_class",
+   "role": "defect class claimed by the agent"
+  },
+  {
+   "name": "citations",
+   "role": "citations exactly as issued"
+  },
+  {
+   "name": "code_x",
+   "role": "first blinded side's independent code"
+  },
+  {
+   "name": "notes_x",
+   "role": "first blinded side's independent notes"
+  },
+  {
+   "name": "code_y",
+   "role": "second blinded side's independent code"
+  },
+  {
+   "name": "notes_y",
+   "role": "second blinded side's independent notes"
+  },
+  {
+   "name": "resolved_verdict",
+   "role": "adjudicator response field; blank at issue"
+  },
+  {
+   "name": "resolution_notes",
+   "role": "adjudicator response field; blank at issue"
+  }
+ ],
+ "decision": "D292",
+ "evidential_status": "a blank form and machine-readable blinding contract; it holds no rater code, adjudication answer, human label or disagreement row",
+ "generated_by": "scripts/fp_adjudication_protocol_contract.py",
+ "hard_invariants": [
+  "the adjudicator never sees which side is rater a or b",
+  "the sheet is never rewritten after issue",
+  "a returned file must preserve every issued cell outside the two response fields",
+  "a model or program id is not a rater or adjudicator",
+  "no row may be written before a real reconciliation lock exists"
+ ],
+ "kind": "blinded_adjudication_worksheet_contract",
+ "non_editable_fields": [
+  "adj_order",
+  "fp_id",
+  "audit_order",
+  "world_id",
+  "noise",
+  "claimed_class",
+  "citations",
+  "code_x",
+  "notes_x",
+  "code_y",
+  "notes_y"
+ ],
+ "response_fields": [
+  "resolved_verdict",
+  "resolution_notes"
+ ],
+ "row_selection_rule": {
+  "current_committed_item_rows": 0,
+  "include": "only rows unresolved after reconciliation and selected by the explicit scope of scripts/fp_adjudication_design.py adj-issue",
+  "scopes": [
+   "across_boundary",
+   "all_unresolved"
+  ],
+  "source": "the locked two-rater reconciliation worksheet",
+  "why_zero_rows_are_correct": "no owner decision, independent human sheet, reconciliation lock or disagreement set exists in this tree; the operational adjudication rows are not identifiable yet"
+ },
+ "schema": "malha-v22-fp-adjudication-protocol-contract-1",
+ "status": "post_hoc",
+ "template": {
+  "header_only": true,
+  "path": "results/v22_fp_adjudication_protocol_contract/BLINDED_WORKSHEET_TEMPLATE.csv",
+  "reason_not_importable": "it is a pre-label schema artifact, not an issued adjudication sheet; only adj-issue can issue the operational sheet after a real lock",
+  "sha256": "f96be818b95248ae0cfcb85bd0484cefed04bf6410161cafa58ec4b0315c6f34",
+  "valid_for_operational_import": false
+ }
+}

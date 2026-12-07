@@ -22627,3 +22627,74 @@ synthetic rehearsal machinery; it does not alter frozen files, sealed inputs,
 registered results, external attestations or owner decisions, does not close
 reproduction debt, and does not create or erase any third-party execution
 evidence, because this lane created none.
+
+## D304 — wave-23 lane `lane-aggregation-lawful-experiment-reduction` — POST HOC: suite-covered lane checks leave closed-wave debt, the live debt scan no longer freezes a pinned census, and the exact pair search still permits no experiment (2026-12-07)
+
+Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
+under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. Nothing under `results/v2/` or
+`results/v22/` is changed. No agent episode was run or rescored, no provider
+was called, no owner decision file was written, nothing was tagged, uploaded,
+submitted or opened as a pull request, and no registered point, interval,
+decision or status changes. This entry neither closes wave 17 nor manufactures
+closed-wave experiment evidence.
+
+- **Small target repairs.** `slot-transition-check`,
+  `run-attempts-check` and `revenue-field-cascade-check` are now classified
+  where their checks already run in the test suite rather than as worker-only
+  rows awaiting a closed-head experiment. The first was already byte-checked
+  by `tests/test_slot_transition.py`; the third was already byte-checked by
+  `tests/test_revenue_field_execution_deepening.py`. The run-attempts suite
+  coverage was strengthened before classification:
+  `tests/test_run_attempts.py::test_every_pinned_attempt_store_is_what_run_attempts_check_reads`
+  now runs the same all-pinned-waves check as the make target and compares the
+  rendering of every pinned attempt store. The three test files are in the
+  closing-dependent test tier of D167, so a suite placement is stronger and
+  more accurate than a worker-only promise to repeat the same committed-tree
+  check in the closed-head tier. No result, artifact builder, strong check or
+  negative control was removed.
+- **Live debt scan repair.** `scripts/lane_closedwave_readiness.py` no longer
+  treats the pinned wave-18 census as a freeze of every row's present
+  placement. A row lawfully repaired into the suite leaves live closed-wave
+  debt; a row moved into the closed-head tier remains in the scan so missing
+  current-byte evidence is still named as a false promotion. The generated
+  lane coverage artifact and document are the machine-readable consequence:
+  worker-only builders/tools remain disclosed as such, and
+  `slot-handover-rehearsal-check` is the remaining worker-only check awaiting
+  a lawful closed-wave experiment.
+- **Exact lawful pair search, with no execution.** The D301 activation census
+  was rebuilt after the repairs. It again enumerates every release-close
+  commit reachable from HEAD and every unique pair named by committed
+  experiment records, validates those candidates as closed pairs, and finds no
+  pair runnable for the current entry-program bytes. The runner was invoked
+  only in the existing non-writing refusal rehearsal. No lane check experiment
+  started, no experiment record was written, no promotion was automatic and no
+  frozen or sealed input moved. The exact counts and per-pair evidence are in
+  `results/lane_check_tier/W17_CLOSEDWAVE_ACTIVATION.json` and its Markdown
+  rendering rather than transcribed here.
+- **Focused evidence.** `tests/test_run_attempts.py` passed as a focused
+  single-file run; the focused closed-wave readiness, experiment-runner and
+  activation test files passed together; the activation and pinned-readiness
+  byte-checks passed. No full test suite, broad validation, lane-check tier
+  experiment, scratch-clone execution, multi-clone reproduction, world build,
+  provider call or hosted action was run in this worker phase.
+- **Limits.** Suite placement is aggregate coverage under the existing D167
+  rule, not a claim that the standalone checks are useless.
+  `slot-handover-rehearsal-check` remains unpromoted because the suite does
+  not rerun the same rehearsal for the target's current default shape. The
+  pair census is still the defined release-close/experiment-record scope, not
+  every mathematically possible pair, and imported modules remain outside the
+  entry-program byte comparison as in D202. This lane does not repair wave-17
+  closure, release-order CI debt, container reproduction debt, the absent
+  wave-16 local row, owner decisions or human false-positive adjudication.
+
+Reversal clause: delete this entry; restore the wave-22 versions of
+`scripts/lane_check_tier.py`, `scripts/lane_closedwave_readiness.py`,
+`tests/test_run_attempts.py`, `tests/test_lane_check_tier.py`,
+`tests/test_lane_closedwave_readiness.py`,
+`tests/test_lane_closedwave_experiment.py`, `docs/LANE_CHECK_TIER.md`,
+`results/lane_check_tier/COVERAGE.json` and
+`results/lane_check_tier/W17_CLOSEDWAVE_ACTIVATION.json` and `.md`. Reversal
+restores the prior worker-only classification debt but writes no experiment
+evidence and does not edit frozen files, hide red evidence, close a wave,
+promote a check or make an owner decision.

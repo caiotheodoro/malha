@@ -68,28 +68,7 @@
       "placement": "worker_only",
       "promotion_action_taken": "none",
       "state": "waiting_for_validated_closed_wave_pair",
-      "target": "slot-transition-check",
-      "wanted": "closed_head_tier"
-    },
-    {
-      "placement": "worker_only",
-      "promotion_action_taken": "none",
-      "state": "waiting_for_validated_closed_wave_pair",
       "target": "slot-handover-rehearsal-check",
-      "wanted": "closed_head_tier"
-    },
-    {
-      "placement": "worker_only",
-      "promotion_action_taken": "none",
-      "state": "waiting_for_validated_closed_wave_pair",
-      "target": "run-attempts-check",
-      "wanted": "closed_head_tier"
-    },
-    {
-      "placement": "worker_only",
-      "promotion_action_taken": "none",
-      "state": "waiting_for_validated_closed_wave_pair",
-      "target": "revenue-field-cascade-check",
       "wanted": "closed_head_tier"
     }
   ],
@@ -145,10 +124,7 @@
       ],
       "target_states": {
         "blocked_candidate_pair_is_of_other_entry_bytes": [
-          "revenue-field-cascade-check",
-          "run-attempts-check",
-          "slot-handover-rehearsal-check",
-          "slot-transition-check"
+          "slot-handover-rehearsal-check"
         ]
       },
       "validated_as_closed_wave_of": [
@@ -203,10 +179,7 @@
       "supporting_experiment_records": [],
       "target_states": {
         "blocked_candidate_pair_is_of_other_entry_bytes": [
-          "revenue-field-cascade-check",
-          "run-attempts-check",
-          "slot-handover-rehearsal-check",
-          "slot-transition-check"
+          "slot-handover-rehearsal-check"
         ]
       },
       "validated_as_closed_wave_of": [
@@ -261,10 +234,7 @@
       "supporting_experiment_records": [],
       "target_states": {
         "blocked_candidate_pair_is_of_other_entry_bytes": [
-          "revenue-field-cascade-check",
-          "run-attempts-check",
-          "slot-handover-rehearsal-check",
-          "slot-transition-check"
+          "slot-handover-rehearsal-check"
         ]
       },
       "validated_as_closed_wave_of": [
@@ -319,10 +289,7 @@
       "supporting_experiment_records": [],
       "target_states": {
         "blocked_candidate_pair_is_of_other_entry_bytes": [
-          "revenue-field-cascade-check",
-          "run-attempts-check",
-          "slot-handover-rehearsal-check",
-          "slot-transition-check"
+          "slot-handover-rehearsal-check"
         ]
       },
       "validated_as_closed_wave_of": [
@@ -387,10 +354,7 @@
       ],
       "target_states": {
         "blocked_candidate_pair_is_of_other_entry_bytes": [
-          "revenue-field-cascade-check",
-          "run-attempts-check",
-          "slot-handover-rehearsal-check",
-          "slot-transition-check"
+          "slot-handover-rehearsal-check"
         ]
       },
       "validated_as_closed_wave_of": [
@@ -445,10 +409,7 @@
       "supporting_experiment_records": [],
       "target_states": {
         "blocked_candidate_pair_is_of_other_entry_bytes": [
-          "revenue-field-cascade-check",
-          "run-attempts-check",
-          "slot-handover-rehearsal-check",
-          "slot-transition-check"
+          "slot-handover-rehearsal-check"
         ]
       },
       "validated_as_closed_wave_of": [
@@ -503,10 +464,7 @@
       "supporting_experiment_records": [],
       "target_states": {
         "blocked_candidate_pair_is_of_other_entry_bytes": [
-          "revenue-field-cascade-check",
-          "run-attempts-check",
-          "slot-handover-rehearsal-check",
-          "slot-transition-check"
+          "slot-handover-rehearsal-check"
         ]
       },
       "validated_as_closed_wave_of": [
@@ -561,10 +519,7 @@
       "supporting_experiment_records": [],
       "target_states": {
         "blocked_candidate_pair_is_of_other_entry_bytes": [
-          "revenue-field-cascade-check",
-          "run-attempts-check",
-          "slot-handover-rehearsal-check",
-          "slot-transition-check"
+          "slot-handover-rehearsal-check"
         ]
       },
       "validated_as_closed_wave_of": [
@@ -706,10 +661,7 @@
     "scan_ready_targets_before_pair_internal_byte_check": [],
     "target_states": {
       "waiting_for_validated_closed_wave_pair": [
-        "revenue-field-cascade-check",
-        "run-attempts-check",
-        "slot-handover-rehearsal-check",
-        "slot-transition-check"
+        "slot-handover-rehearsal-check"
       ]
     }
   },

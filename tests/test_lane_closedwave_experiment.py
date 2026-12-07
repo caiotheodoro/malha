@@ -90,8 +90,7 @@ def test_the_open_wave17_state_refuses_to_run_and_no_experiment_is_started(monke
     assert plan["runnable"] is False
     assert plan["exact_command"] is None
     assert plan["target_states"] == {"waiting_for_validated_closed_wave_pair": [
-        "revenue-field-cascade-check", "run-attempts-check", "slot-handover-rehearsal-check",
-        "slot-transition-check"]}
+        "slot-handover-rehearsal-check"]}
     assert "no receipt-commit/closed-head pair is visible or supplied" in plan["premise_failures"]
     rec, rc = ce.execute("w17", root=ROOT)
     assert rc == ce.REFUSED and rec["execution"]["ran"] is False
@@ -106,8 +105,7 @@ def test_the_valid_wave16_pair_is_refused_as_evidence_of_other_entry_bytes(monke
     plan = ce.evaluate("w16", W16_RECEIPT, W16_CLOSED, ROOT)
     assert plan["scan"]["candidate_pair"]["valid"] is True
     assert plan["target_states"] == {"blocked_candidate_pair_is_of_other_entry_bytes": [
-        "revenue-field-cascade-check", "run-attempts-check", "slot-handover-rehearsal-check",
-        "slot-transition-check"]}
+        "slot-handover-rehearsal-check"]}
     assert plan["runnable"] is False and plan["exact_command"] is None
     rec, rc = ce.execute("w16", W16_RECEIPT, W16_CLOSED, root=ROOT)
     assert rc == ce.REFUSED and rec["execution"]["ran"] is False
@@ -285,7 +283,8 @@ def test_the_make_targets_and_lane_table_keep_the_runner_operator_invoked_and_un
         assert rows[target]["placement"] == lt.WORKER
         assert rows[target]["wanted"] is None
     assert lt.WORKER_JUSTIFICATIONS["lane-closedwave-experiment"] == {"kind": lt.BUILDER_WRITES}
-    for target in ("slot-transition-check", "slot-handover-rehearsal-check", "run-attempts-check",
-                   "revenue-field-cascade-check"):
-        assert rows[target]["placement"] == lt.WORKER
-        assert lt.WORKER_JUSTIFICATIONS[target]["kind"] == lt.AWAITING_CLOSED_EXPERIMENT
+    assert rows["slot-handover-rehearsal-check"]["placement"] == lt.WORKER
+    assert lt.WORKER_JUSTIFICATIONS["slot-handover-rehearsal-check"]["kind"] == lt.AWAITING_CLOSED_EXPERIMENT
+    for target in ("slot-transition-check", "run-attempts-check", "revenue-field-cascade-check"):
+        assert rows[target]["placement"] == lt.SUITE
+        assert target not in lt.WORKER_JUSTIFICATIONS

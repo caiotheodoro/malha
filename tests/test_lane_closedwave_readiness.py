@@ -62,9 +62,12 @@ def test_the_pinned_record_separates_closedwave_debt_from_covered_strong_checks_
         row = next(t for t in rec["targets_at_pin"] if t["target"] == target)
         assert row["conclusion"] == "no_current_byte_closed_wave_experiment_at_pin"
         assert row["applicable_holds_at_both_at_pin"] == []
-        tier_row = next(r for r in lt.TABLE if r["target"] == target)
-        assert tier_row["placement"] == lt.WORKER and tier_row["wanted"] == lt.CLOSED
-        assert lt.WORKER_JUSTIFICATIONS[target]["kind"] == lt.AWAITING_CLOSED_EXPERIMENT
+    # The pin remains historical evidence of four awaiting rows. In this tree three are
+    # lawfully suite-covered; only the hand-over rehearsal is still live closed-wave debt.
+    assert cr.current_debt_targets(ROOT) == ["slot-handover-rehearsal-check"]
+    tier_row = next(r for r in lt.TABLE if r["target"] == "slot-handover-rehearsal-check")
+    assert tier_row["placement"] == lt.WORKER and tier_row["wanted"] == lt.CLOSED
+    assert lt.WORKER_JUSTIFICATIONS["slot-handover-rehearsal-check"]["kind"] == lt.AWAITING_CLOSED_EXPERIMENT
 
 
 def test_a_changed_or_false_readiness_record_is_refused():
@@ -88,7 +91,7 @@ def test_the_wave16_pair_is_a_valid_closedwave_pair_but_not_current_byte_evidenc
     scan = cr.scan("w16", W16_RECEIPT, W16_CLOSED, ROOT)
     assert scan["candidate_pair"]["valid"] is True
     assert scan["experiment_command"] is None
-    assert scan["states"] == {"blocked_candidate_pair_is_of_other_entry_bytes": 4}
+    assert scan["states"] == {"blocked_candidate_pair_is_of_other_entry_bytes": 1}
     assert all(t["promotion_action_taken"] == "none" for t in scan["targets"])
 
 
@@ -123,7 +126,7 @@ def test_the_live_scan_of_the_open_wave17_state_waits_and_prints_no_experiment_c
     assert scan["scan_input_problems"] == []
     assert scan["candidate_pair"] is None
     assert scan["live_closure_state"]["terminal_event"] == "call_stopped"
-    assert scan["states"] == {"waiting_for_validated_closed_wave_pair": 4}
+    assert scan["states"] == {"waiting_for_validated_closed_wave_pair": 1}
     assert scan["experiment_command"] is None
     assert scan["false_promotions"] == []
     assert all(t["promotion_action_taken"] == "none" for t in scan["targets"])

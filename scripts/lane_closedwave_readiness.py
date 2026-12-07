@@ -369,10 +369,21 @@ def validate_candidate_pair(wave: str, receipt_commit: str, closed_head: str,
 
 
 def current_debt_targets(root: Path = ROOT) -> list[str]:
+    """Live closed-wave debt rows, plus historical rows whose closed placement needs auditing.
+
+    DEBT_TARGETS is the pinned wave-18 census, not a freeze of every row's present placement.
+    A row lawfully repaired into the suite is no longer closed-wave debt. A row moved into the
+    closed-head tier stays in the scan so a missing current-byte hold is named as a false
+    promotion rather than silently dropped.
+    """
     rows = []
     for target in DEBT_TARGETS:
         row = next((r for r in lt.TABLE if r["target"] == target), None)
-        if row is not None:
+        if row is None:
+            continue
+        kind = (lt.WORKER_JUSTIFICATIONS.get(target) or {}).get("kind")
+        if row["placement"] == lt.CLOSED or (row["placement"] == lt.WORKER
+                                             and kind == lt.AWAITING_CLOSED_EXPERIMENT):
             rows.append(target)
     for r in lt.TABLE:
         if (r["target"] not in rows and r["placement"] == lt.WORKER

@@ -37,10 +37,7 @@ A validated historical closed pair is only a candidate. It is lawful activation 
 
 | target | state | placement | wanted tier | promotion action |
 |---|---|---|---|---|
-| `slot-transition-check` | `waiting_for_validated_closed_wave_pair` | `worker_only` | `closed_head_tier` | `none` |
 | `slot-handover-rehearsal-check` | `waiting_for_validated_closed_wave_pair` | `worker_only` | `closed_head_tier` | `none` |
-| `run-attempts-check` | `waiting_for_validated_closed_wave_pair` | `worker_only` | `closed_head_tier` | `none` |
-| `revenue-field-cascade-check` | `waiting_for_validated_closed_wave_pair` | `worker_only` | `closed_head_tier` | `none` |
 
 ## Runner observation
 

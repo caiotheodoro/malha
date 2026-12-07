@@ -102,11 +102,11 @@ TABLE = [
     # D190: the slot changes hands
     row("slot-transition-gate", "D190", CHECK, EXISTING,
         "already a gate of closure-verify (closure_runbook.VERIFY, tests/test_slot_transition.py)"),
-    row("slot-transition-check", "D190", CHECK, WORKER,
-        "reads results/ci/slot_transition/ and the slot from git; seconds. The wave-16 experiment is of "
-        "entry-program bytes before the wave-18 provenance hardening and is superseded under the "
-        "byte-applicability rule; a closed-wave experiment of the current bytes is still owed",
-        wanted=CLOSED),
+    row("slot-transition-check", "D190", CHECK, SUITE,
+        "the suite runs the same committed-tree outputs check and byte comparison; it reads git objects "
+        "and results/ci/slot_transition/, so it is not a receipt-tier step, and the test file is in the "
+        "tier of D167",
+        test="tests/test_slot_transition.py::test_the_record_is_the_rendering_and_earlier_waves_are_recorded_as_they_are"),
     # D192: local final-head rows as a file
     row("final-head-local-check", "D192", CHECK, CLOSED,
         "reads the store under results/ci/final_head_local/, which no receipt hashes; seconds"),
@@ -278,10 +278,10 @@ TABLE = [
         "reads refs under refs/malha/ of the clone, which a fresh clone does not hold; FETCH=1 "
         "fetches them from origin without moving a branch"),
     # D204: every attempt of a stored hosted run
-    row("run-attempts-check", "D204", CHECK, WORKER,
-        "its records are under results/ci/run_attempts/, so no receipt covers it. D249 changes the entry "
-        "program by pinning the red wave-17 attempt, so the wave-16 closed-head experiment is of other bytes; "
-        "a closed-wave experiment of the current bytes is owed", wanted=CLOSED),
+    row("run-attempts-check", "D204", CHECK, SUITE,
+        "the suite runs the same all-pinned-waves check and byte comparison; its records are under "
+        "results/ci/run_attempts/, so it is not a receipt-tier step, and the test file is in the tier of D167",
+        test="tests/test_run_attempts.py::test_every_pinned_attempt_store_is_what_run_attempts_check_reads"),
     row("run-attempts", "D204", TOOL, WORKER, "needs GITHUB_TOKEN and the network; writes the stored attempts"),
     row("run-attempts-dry-run", "D204", TOOL, WORKER, "needs GITHUB_TOKEN and the network; writes nothing"),
     # D205: the census of the revenue-field report in two tiers
@@ -407,15 +407,10 @@ TABLE = [
         test="tests/test_revenue_field_execution_deepening.py::test_the_committed_files_are_what_the_script_writes_now"),
     row("revenue-field-execution", "D220", BUILDER, WORKER, "writes the report and its document"),
     # D229: the cascade freshness detector and ordering rehearsal; D246 adds the seed-521 chain
-    row("revenue-field-cascade-check", "D229", CHECK, WORKER,
-        "merge-maintenance across revenue artifacts and the seed-521 consequence chain whose strong "
-        "rebuilds are worker-only; its cheap freshness checks scan the closing slot without counting it, "
-        "so no receipt covers it. The wave-16 experiment is of pre-hardening entry-program bytes and is "
-        "superseded under the byte-applicability rule. The closed-wave debt record pins why no "
-        "current-byte experiment could exist at the wave-17 post-integration state "
-        "(results/lane_check_tier/W17_CLOSEDWAVE_DEBT.md); a closed-wave experiment of the hardened "
-        "bytes is still owed",
-        wanted=CLOSED),
+    row("revenue-field-cascade-check", "D229", CHECK, SUITE,
+        "the suite runs the same cascade detector on the committed tree; the detector scans the closing slot "
+        "without counting it, so it is not a receipt-tier step, and the test file is in the tier of D167",
+        test="tests/test_revenue_field_execution_deepening.py::test_the_cascade_report_is_what_the_script_writes_now"),
     row("revenue-field-cascade", "D229", BUILDER, WORKER, "writes the cascade report"),
     # D221: the audit of the wave-14 head
     row("w14-adversarial-audit-check", "D221", CHECK, CLOSED,
@@ -615,7 +610,6 @@ WORKER_JUSTIFICATIONS = {
     "repro-pool-full-receipt": {"kind": TOOL_HOST_OR_NETWORK},
     "repro-pool-container-full-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
     "repro-pool-container-full-receipt": {"kind": TOOL_HOST_OR_NETWORK},
-    "slot-transition-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "repro-pool-container-readiness": {"kind": BUILDER_WRITES},
     "repro-pool-execution-packet": {"kind": BUILDER_WRITES},
     "repro-pool-operator-execution-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
@@ -634,7 +628,6 @@ WORKER_JUSTIFICATIONS = {
     "slot-handover-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
     "final-head-carry-out": {"kind": TOOL_NEEDS_ARGUMENT},
     "final-head-carry-in": {"kind": TOOL_CLONE_STATE},
-    "run-attempts-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "run-attempts": {"kind": TOOL_HOST_OR_NETWORK},
     "run-attempts-dry-run": {"kind": TOOL_HOST_OR_NETWORK},
     "h5-first-read-wording": {"kind": BUILDER_WRITES},
@@ -674,7 +667,6 @@ WORKER_JUSTIFICATIONS = {
     "fp-adjudication-blind-workflow-validate-adjudication-csv": {"kind": TOOL_NEEDS_ARGUMENT},
     "fp-adjudication-blind-workflow-cascade-preview": {"kind": TOOL_OPERATOR_CONVENIENCE},
     "fp-adjudication-blind-workflow-owner-packet": {"kind": TOOL_NEEDS_ARGUMENT},
-    "revenue-field-cascade-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "revenue-field-cascade": {"kind": BUILDER_WRITES},
     "seed521-decision-consequence": {"kind": BUILDER_WRITES},
     "w15-adversarial-audit": {"kind": BUILDER_WRITES},

@@ -4,10 +4,12 @@
   "A hosted row can be read again from the run it names, but it is not a local row.",
   "This record is a current view. The durable evidence is the append-only bundle store and the content-addressed transport observations it names."
  ],
- "schema": "malha-final-head-export-tracking/1",
+ "schema": "malha-final-head-export-tracking/2",
  "summary": {
   "closed": 0,
-  "open": 1,
+  "closed_as_non_evidence": 1,
+  "exact_head_local_evidence_absent": 1,
+  "open": 0,
   "red_rows_kept": 0,
   "rows_with_problems_kept": 0,
   "waves": 1
@@ -16,10 +18,146 @@
   {
    "boundary": "absence of an exported local row is not evidence that no local run occurred",
    "branch": "hillclimb/w16-integrated-malha",
+   "exact_head_local_evidence_state": "absent",
    "final_head": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
    "final_head_in_clone": true,
    "finding": "wave-16 verifier nonblocking finding 4",
-   "open_reason": "no consistent tracked bundle holds a local row of the exact final head; the original clone-local row is not reconstructed",
+   "non_evidence_close_reason": "the original clone-local row is unrecovered and cannot be authenticated as primary evidence; the recovery investigation is permanently closed negatively without backfill",
+   "open_reason": null,
+   "provenance_recovery": {
+    "boundary": "the contemporaneous reports are secondary witness statements, not the row; neither excerpt records a SHA-256 of the row or JUnit bytes, so a later file cannot be authenticated as the original bytes rather than a reconstruction",
+    "conclusion": "no consistent tracked local row, pinned transport ref, canonical machine-local copy, scoped content copy, or object-database copy of the exact-head local row is visible in the committed recovery inputs; provenance cannot be lawfully reconstructed or authenticated, and the original row is permanently closed as non-evidence rather than backfilled",
+    "input_problems": [],
+    "inputs_open": [],
+    "machine_scan": {
+     "created_utc": "2026-12-07T06:14:35Z",
+     "evidential_status": "machine-local negative search evidence; useful for provenance reconstruction only when combined with the immutable tracked store, transport pins and witness boundaries",
+     "object_store_scan": {
+      "bytes": 2029951313,
+      "command": "git cat-file --batch --batch-all-objects",
+      "errors": 0,
+      "exit_code": 0,
+      "objects": 75732,
+      "objects_with_exact_head": 299,
+      "objects_with_exact_head_and_hosted_source_marker": 1,
+      "objects_with_exact_head_and_local_source_marker": 0,
+      "objects_with_hosted_source_marker": 27,
+      "objects_with_local_source_marker": 27,
+      "objects_with_row_schema": 29,
+      "raw_scan_retention": "the raw scan with per-object contexts was retained only in the lane clone git directory during investigation; the committed scan is its generated summary and is labelled non-portable",
+      "raw_scan_sha256": "44af39b0e6c14fd3dc32d84f1e410fdd4f0b83ae9712625ae5214977285499f5",
+      "scope": "every object visible to the wave-23 lane clone through its shared alternate after a fresh transport observation; includes reachable and unreachable objects in that object database, not object databases of deleted checkouts",
+      "types": {
+       "blob": 65199,
+       "commit": 1500,
+       "tree": 9033
+      }
+     },
+     "path": "results/ci/final_head_export_tracking/provenance/w16_machine_scan.json",
+     "pathname_searches": [
+      {
+       "command_redacted": "find <home> <tmp> -path '*/final-head-tests/b881778410975b6e172cf2c6d17b8ab668ac1cb4.jsonl' -o -path '*/final-head-tests/b881778410975b6e172cf2c6d17b8ab668ac1cb4.junit.xml' -o -path '*/final-head-export/*b881778410975b6e172cf2c6d17b8ab668ac1cb4*'",
+       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "matches": 0,
+       "name": "exact row, junit, and export pathnames under home and tmp",
+       "scope": "exact canonical filenames and export names only"
+      },
+      {
+       "command_redacted": "find <repos> -type d (name final-head-tests or final-head-export or final-head-transport)",
+       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "matches": 0,
+       "name": "final-head row/export/transport storage directories under repositories",
+       "scope": "directory names only"
+      },
+      {
+       "command_redacted": "find <repos> -path '*/refs/malha/final-head-local*'",
+       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "matches": 0,
+       "name": "local final-head transport ref paths under repositories",
+       "scope": "git ref pathnames only"
+      }
+     ],
+     "scoped_content_scan": {
+      "errors": 0,
+      "exact_head_files": 2,
+      "exact_head_files_with_hosted_source_marker": 2,
+      "exact_head_files_with_local_source_marker": 0,
+      "matches": [
+       {
+        "bytes": 2433,
+        "hosted_source_marker": true,
+        "local_source_marker": false,
+        "path": "/tmp/malha-w22-repair/results/ci/final_head_local/b881778410975b6e172cf2c6d17b8ab668ac1cb4/50103f83d2c99900.json"
+       },
+       {
+        "bytes": 2433,
+        "hosted_source_marker": true,
+        "local_source_marker": false,
+        "path": "/tmp/pytest-of-ubuntu/pytest-306/later0/clone/results/ci/final_head_local/b881778410975b6e172cf2c6d17b8ab668ac1cb4/50103f83d2c99900.json"
+       }
+      ],
+      "method": "a row-schema candidate list was collected with ripgrep under <tmp> and workflow notes; each candidate under 20 MB was read and searched for the full exact head plus raw or JSON-escaped source markers",
+      "row_schema_candidates_scanned": 71,
+      "scope": "row-schema candidate files under tmp and workflow notes materialized by the scan, then searched for the exact head and source markers; not a claim that every byte of the machine was read"
+     }
+    },
+    "meaning": "the recovery investigation is permanently closed negatively: the original local row is non-evidence for third-party validation and no backfill is fabricated",
+    "negative_inputs": {
+     "canonical_pathname_matches_zero": true,
+     "no_pinned_transport_ref_for_final_head": true,
+     "no_tracked_local_row": true,
+     "object_scan_exact_head_local_objects_zero": true,
+     "original_integrator_checkout_absent": true,
+     "original_verifier_checkout_absent": true,
+     "scoped_exact_head_local_files_zero": true,
+     "witnesses_record_no_row_or_junit_byte_hash": true
+    },
+    "same_content_local_receipt": {
+     "boundary": "a green local fresh-clone receipt of the receipt commit is evidence of that commit; content equality outside results/ci/ is not an exact-final-head local row and does not recover the missing row",
+     "commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+     "final_head_content_tree_sha256_without_results_ci": "c5f4bb236b8f26323ce8d7419e407d50761a3527367671113de53cb5bf15001d",
+     "is_exact_final_head": false,
+     "path": "results/ci/w16/fresh_clone_run.json",
+     "problems": [],
+     "receipt_all_steps_passed": true,
+     "receipt_content_tree_sha256": "c5f4bb236b8f26323ce8d7419e407d50761a3527367671113de53cb5bf15001d",
+     "same_content_outside_results_ci": true,
+     "substitute_for_exact_head_local_row": false
+    },
+    "state": "closed_as_non_evidence",
+    "witness_authentication": {
+     "byte_identity_authentication_possible": false,
+     "witness_excerpts": 2,
+     "witnesses_record_row_or_junit_byte_hash": false,
+     "witnesses_say_local_row_was_seen_or_claimed": true
+    },
+    "witnesses": [
+     {
+      "excerpts": 2,
+      "mentions_final_head": true,
+      "path": "results/ci/final_head_export_tracking/provenance/w16_witness_integrator.json",
+      "problems": [],
+      "records_row_or_junit_byte_hash": false,
+      "role": "wave-16 integrator report",
+      "source_sha256": "83d20639d248c66c21dfbc83085d195a5eff0f68ad3ea939cf735b89da474df6",
+      "states_clone_local_boundary": true,
+      "states_local_row_observed_or_claimed": true,
+      "states_not_proof_or_not_rereadable": false
+     },
+     {
+      "excerpts": 2,
+      "mentions_final_head": true,
+      "path": "results/ci/final_head_export_tracking/provenance/w16_witness_verifier.json",
+      "problems": [],
+      "records_row_or_junit_byte_hash": false,
+      "role": "independent wave-16 verifier report",
+      "source_sha256": "f0d1b54c454fd1233e4d52fdcb3f3d68f81cf23043e7f6be298f67d3d99d1972",
+      "states_clone_local_boundary": true,
+      "states_local_row_observed_or_claimed": true,
+      "states_not_proof_or_not_rereadable": true
+     }
+    ]
+   },
    "red_rows_kept": 0,
    "rows_with_problems_kept": 0,
    "status": "tracked_export_present_without_local_row",
@@ -47,13 +185,13 @@
    },
    "transport": {
     "latest_observation": {
-     "observation": "c93dccad6dcfbffc.json",
-     "observed_utc": "2026-12-06T02:03:44Z",
+     "observation": "0bd8fb03f46aabee.json",
+     "observed_utc": "2026-12-07T06:09:28Z",
      "refs_for_final_head": 0
     },
     "pinned_rows_for_final_head": []
    },
-   "verifier_finding_state": "open",
+   "verifier_finding_state": "closed_as_non_evidence",
    "wave": "w16"
   }
  ],

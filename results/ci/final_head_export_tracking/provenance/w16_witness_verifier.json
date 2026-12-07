@@ -1,0 +1,24 @@
+{
+ "evidential_status": "secondary witness statement, not portable primary evidence",
+ "excerpts": [
+  {
+   "label": "exact-final-head test evidence",
+   "lines": "70-78",
+   "text": "In my fresh clone the first `make final-head-tests-gate` correctly refused with exit 2 because no row for this exact commit existed in that clone. This is the project's evidence discipline working, not a failure. I then ran `make final-head-tests-observe`; it downloaded/read the hosted evidence for run `47587083626`, appended one row in `.git/final-head-tests/`, and printed GREEN. The row names the exact commit and tree `695632ea190c5b66e49346ac496e07d21b80e816` (which is indeed `HEAD^{tree}`), full extended and full tiers, 2691 collected, 2689+2 skipped on extended and 2691 passed on full, with both receipts stored. After that, `make final-head-tests-gate` exited 0.\n\nI did not rerun the local full suite. I harvested the integrator clone's pre-existing files instead:\n\n- `<original-integrator-checkout>/.git/final-head-tests/b881778410975b6e172cf2c6d17b8ab668ac1cb4.jsonl` contains a local row for the exact commit, exit 0, tree clean before/after, full=true, 2691 collected, 2691 passed, no failed/errors/skipped, duration 2359 seconds, followed by the hosted green row.\n- The sibling JUnit file contains 2691 testcases, zero failure, zero error, zero skipped elements.\n- The row's tree is the same `695632ea...` as final HEAD.\n\nThis is consistency evidence, not proof that the local execution physically occurred; the project itself states that boundary. The independently API-read hosted exact-head run is the stronger third-party evidence."
+  },
+  {
+   "label": "nonblocking finding and scope note",
+   "lines": "128-133",
+   "text": "0. **Verifier-scope note, not a project defect.** My first final-head gate refusal was the designed fresh-clone refusal before observation. My stopped `closure-verify` slot-tier invocation was a verifier resource decision; the gate had passed every pre-slot step, and the full exact-head suite evidence already covers those test files. These red/incomplete rows in my logs should not be read as project failures.\n1. **Full-pool, hosted/third-party, and exact-final-head container evidence remain absent.** D224 improved exact-image sample evidence but did not close this debt; the project says so itself at `docs/W16_INTEGRATION_REPORT.md:152-155`.\n2. **Lane-check aggregation remains incomplete.** 60 of 89 targets are worker-only (`results/lane_check_tier/COVERAGE.json:6-20`), though most are builders/tools and only 12 are check rows. Eight checks still await closed-wave experiments (`lines 21-35`). The coverage is now honest and machine-checked, not solved.\n3. **Release metadata and the copy-ready arXiv abstract still carry the unsupported directional “not cheaper” wording** for a contrast whose artifact says `not_resolved`. This is inherited, disclosed, and unsubmitted, but it is the most important scientific-framing residual in the tree.\n4. **Exact-final-head local rows are intrinsically clone-local and not yet tracked/exported for wave 16.** The integration report states this at `docs/W16_INTEGRATION_REPORT.md:137-142` and the next-wave storage duty at lines 149-151. I verified the integrator's rows for internal consistency, but only the hosted exact-head evidence is independently re-readable today.\n5. **Owner items remain open by design:** `prereg-v3` push, Hugging Face upload, arXiv submission, human false-positive adjudication, revenue-field choice, seed-521 choice, and the guarded-close choice. I verified no PR and no `prereg-v3` tag; nothing was hidden."
+  }
+ ],
+ "extracted_at_utc": "2026-12-07T06:11:47Z",
+ "redaction": "only machine-local absolute path prefixes were replaced; no test count, verdict, commit or duration was edited",
+ "schema": "malha-w16-localrow-witness-excerpt/1",
+ "source": {
+  "original_path": "<workflow-notes-path-redacted>",
+  "role": "independent wave-16 verifier report",
+  "sha256_of_unredacted_file_as_read": "f0d1b54c454fd1233e4d52fdcb3f3d68f81cf23043e7f6be298f67d3d99d1972"
+ },
+ "what": "verbatim excerpts, with machine-local path prefixes redacted, from a contemporaneous workflow report about the wave-16 exact-final-head local row; a witness statement is not the row and does not prove the run occurred"
+}

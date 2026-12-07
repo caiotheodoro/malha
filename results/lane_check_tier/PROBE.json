@@ -1,31 +1,16 @@
 {
-  "commit": "9ab67d5095d391b0a1769024ef975978e3118937",
+  "commit": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
     "The exit code is recorded as it was on this machine; for a row outside a tier it is not this record's subject.",
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
-  "paths_changed_outside_this_lane_s_files": [
-    "docs/PUBLICATION_EVIDENCE_PACKAGE.md",
-    "results/ci/release_ci_openlayer/MODEL.json",
-    "results/ci/release_ci_openlayer/README.md",
-    "results/closure_posthoc/w17_candidate_push_endgame.json",
-    "results/closure_posthoc/w17_candidate_push_endgame.md",
-    "results/release/publication_evidence_package.json",
-    "results/v22_fp_adjudication_protocol_contract/BLINDED_WORKSHEET.md",
-    "results/v22_fp_adjudication_protocol_contract/BLINDED_WORKSHEET_SCHEMA.json",
-    "results/v22_fp_adjudication_protocol_contract/CONSEQUENCE_PROPAGATION_PLAN.json",
-    "results/v22_fp_adjudication_protocol_contract/CONSEQUENCE_PROPAGATION_PLAN.md",
-    "results/v22_fp_adjudication_protocol_contract/README.md",
-    "results/v22_fp_adjudication_protocol_contract/RECONCILIATION_SCHEMA.json",
-    "results/v22_fp_adjudication_protocol_contract/RECONCILIATION_SCHEMA.md",
-    "results/v22_fp_adjudication_protocol_contract/SAMPLE_MANIFEST.json",
-    "results/v22_fp_adjudication_protocol_contract/SAMPLE_MANIFEST.md"
-  ],
+  "paths_changed_outside_this_lane_s_files": [],
   "rows_probed_at": {
     "ci-receipt-closure-check": "481fa7eb808fa5810dc1afb2750f6920b854c115",
     "closure-endgame-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+    "final-head-export-tracking-check": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
     "fp-adjudication-execution-packet-check": "481fa7eb808fa5810dc1afb2750f6920b854c115",
     "fp-adjudication-execution-packet-verify": "481fa7eb808fa5810dc1afb2750f6920b854c115",
     "lane-closedwave-debt-check": "48561c3e15c4565e5ad677e82312dffcc34aa2f8",
@@ -1486,7 +1471,8 @@
       ],
       "exit_code": 0,
       "opened_by_kind": {
-        "generated_directory": 15,
+        "archive": 1,
+        "generated_directory": 19,
         "program": 1
       },
       "opened_under_results_ci": [
@@ -1497,6 +1483,9 @@
         "results/ci/final_head_export_tracking.py",
         "results/ci/final_head_export_tracking/W16_EXPORT_TRACKING.json",
         "results/ci/final_head_export_tracking/W16_EXPORT_TRACKING.md",
+        "results/ci/final_head_export_tracking/provenance/w16_machine_scan.json",
+        "results/ci/final_head_export_tracking/provenance/w16_witness_integrator.json",
+        "results/ci/final_head_export_tracking/provenance/w16_witness_verifier.json",
         "results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json",
         "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json",
         "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/e2279b896e69798c.json",
@@ -1504,12 +1493,14 @@
         "results/ci/final_head_local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb.json",
         "results/ci/final_head_local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9.json",
         "results/ci/final_head_local/fb33f4917dcae57e57dde80903ae62dcb063365a/711052ca793f8435.json",
+        "results/ci/final_head_transport/observations/0bd8fb03f46aabee.json",
         "results/ci/final_head_transport/observations/6f9c723da3f95358.json",
-        "results/ci/final_head_transport/observations/c93dccad6dcfbffc.json"
+        "results/ci/final_head_transport/observations/c93dccad6dcfbffc.json",
+        "results/ci/w16/fresh_clone_run.json"
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "results/ci/final_head_export_tracking.py": "17480b0be6d1aec82ea59c1cf8ae22991f4baf68"
+        "results/ci/final_head_export_tracking.py": "e5914ffc617d2d12bbb564da2a0575087b4cef5d"
       },
       "target": "final-head-export-tracking-check"
     },

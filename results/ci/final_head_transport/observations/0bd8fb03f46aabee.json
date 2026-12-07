@@ -1,0 +1,83 @@
+{
+ "schema": "malha-final-head-transport-observation/1",
+ "what": "one reading of the mutable transport refs a remote advertised, with the immutable object id and blob hash of each row recomputed where the object could be read. It is evidence of that reading only; it is not proof that the remote still advertises the same objects",
+ "observed_utc": "2026-12-07T06:09:28Z",
+ "remote": {
+  "name": "origin",
+  "pattern": "refs/malha/final-head-local/*",
+  "transport_error": null,
+  "fetch_error": null
+ },
+ "observer": {
+  "head": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
+  "tree": "8115184978051afcb493f7ac2549ba4b60d98297",
+  "worktree_clean": true
+ },
+ "refs": [
+  {
+   "ref": "refs/malha/final-head-local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874",
+   "object": "2ef337bacf2619ed24882b4bf72c61c42b665edb",
+   "problems": [],
+   "commit_in_name": "00df87dc626cf1664900e883d12614b96ff67a0e",
+   "sha256_16_in_name": "8bf72dd8a7e7a874",
+   "object_type": "blob",
+   "blob_sha256": "8bf72dd8a7e7a8741128c0702f021554a3be463213ed662baacecef409c7b577",
+   "bundle_commit": "00df87dc626cf1664900e883d12614b96ff67a0e",
+   "verdict": "green",
+   "verification_state": "consistent",
+   "verification_problems": [],
+   "stored_path": "results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json",
+   "archived_in_tree": true,
+   "local_ref_object": null,
+   "local_ref_state": "not present"
+  },
+  {
+   "ref": "refs/malha/final-head-local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb",
+   "object": "ccd41b8d57f872bd5af83d9b57a46d9b4ba8bcd5",
+   "problems": [],
+   "commit_in_name": "bed9eee6739e15a77d45b280147f4d1a6108af48",
+   "sha256_16_in_name": "19e1bb8347a9bebb",
+   "object_type": "blob",
+   "blob_sha256": "19e1bb8347a9bebbb175e9e1f0d4df6cb65bdede6eed60215085ceda811ed330",
+   "bundle_commit": "bed9eee6739e15a77d45b280147f4d1a6108af48",
+   "verdict": "red",
+   "verification_state": "consistent",
+   "verification_problems": [],
+   "stored_path": "results/ci/final_head_local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb.json",
+   "archived_in_tree": true,
+   "local_ref_object": null,
+   "local_ref_state": "not present"
+  },
+  {
+   "ref": "refs/malha/final-head-local/fb33f4917dcae57e57dde80903ae62dcb063365a/711052ca793f8435",
+   "object": "f12150da6baf47108f8e3a52d47defce2298acdc",
+   "problems": [],
+   "commit_in_name": "fb33f4917dcae57e57dde80903ae62dcb063365a",
+   "sha256_16_in_name": "711052ca793f8435",
+   "object_type": "blob",
+   "blob_sha256": "711052ca793f84358daedab79d67074a2e3d916de017d9e9b25120a5dfdb6d38",
+   "bundle_commit": "fb33f4917dcae57e57dde80903ae62dcb063365a",
+   "verdict": "green",
+   "verification_state": "consistent",
+   "verification_problems": [],
+   "stored_path": "results/ci/final_head_local/fb33f4917dcae57e57dde80903ae62dcb063365a/711052ca793f8435.json",
+   "archived_in_tree": true,
+   "local_ref_object": null,
+   "local_ref_state": "not present"
+  }
+ ],
+ "summary": {
+  "advertised": 3,
+  "rows_with_problems": 0,
+  "consistent_bundles": 3,
+  "archived_in_tree": 3,
+  "red_verdict_rows": 1,
+  "problem_rows_kept": 0,
+  "red_rows_kept": 1
+ },
+ "limits": [
+  "a later observation can prove movement or disappearance; nothing can prove that a host never moved a ref back to the same object",
+  "the object id and SHA-256 bind bytes, not the fact that the test run took place",
+  "fetching the objects writes FETCH_HEAD and objects in this clone; no branch or transport ref is updated"
+ ]
+}

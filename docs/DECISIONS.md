@@ -22719,3 +22719,83 @@ lane's bookkeeping is reversed, and this entry. Reversal removes only this post
 hoc measurement-depth artifact and lane bookkeeping; it does not alter a frozen
 file, sealed input, registered result, human verdict, owner decision, upload,
 tag, submission or pull request.
+||||||| 76a387650
+
+## D304 (wave-23 lane `wave16-exacthead-localrow-provenance-recovery`) — POST HOC: the original wave-16 exact-head local row is closed as unrecoverable non-evidence after a bounded provenance search; no row is backfilled and exact-head local evidence remains absent (2026-12-07)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no test suite was
+run for this lane beyond focused tests, no owner decision, human adjudication,
+attestation, external-evidence slot, tag, upload, publication, arXiv submission
+or pull request was made, and no registered point, interval, decision or
+scientific status changes. The only network reads were ordinary git transport
+reads made by `final_head_transport.py observe`; no transport ref, branch or
+other remote object was written.
+
+- **Recovery question.** The wave-22 independent verifier report preserves the
+  wave-16 nonblocking finding that the original exact-final-head local row of
+  `b881778410975b6e172cf2c6d17b8ab668ac1cb4` remained absent and only openly
+  tracked. This lane investigated whether that row's provenance could still be
+  reconstructed lawfully. It did not fabricate a row, a JUnit report, a timestamp,
+  a duration, a test count or a chain of custody.
+- **Evidence inputs.** Redacted excerpts of the contemporaneous wave-16
+  integrator and independent verifier reports are committed under
+  `results/ci/final_head_export_tracking/provenance/` as secondary witness
+  statements. They say that a local row was present in the original integrator
+  clone and was internally consistent when harvested, but they are not the row.
+  Neither excerpt records a byte hash of the row or its sibling JUnit file, so a
+  file appearing later cannot be authenticated as the original bytes rather than
+  a reconstruction. One machine-local recovery scan is committed beside them.
+  It records that the original wave-16 shared-work checkouts were not present,
+  that canonical row/JUnit/export pathnames and local transport-ref pathnames
+  had no matches in the searched locations, that scoped exact-head content
+  candidates were hosted-only, and that the scanned shared object database held
+  no object containing both the exact head and a local-source marker. The scan
+  is labelled machine-local and non-portable; it is not proof that the row never
+  existed or that every byte of the machine was read.
+- **Fresh transport observation.** `results/ci/final_head_transport/observations/0bd8fb03f46aabee.json`
+  pins the remote transport namespace as read in this lane. It contains no
+  advertised ref for the wave-16 final head. As with every transport pin, this
+  is evidence of that reading only, not proof that a ref never existed or was
+  never moved back.
+- **Not a substitute.** The archived wave-16 local fresh-clone receipt is
+  recomputed as a run of the receipt commit, not the exact final head. Its
+  content equality with the final head outside `results/ci/` is preserved as a
+  fact and explicitly refused as a substitute for an exact-final-head local row.
+  The already tracked hosted exact-head row remains real hosted evidence and
+  remains not a local row.
+- **Closure semantics.** `results/ci/final_head_export_tracking.py` now derives
+  schema `malha-final-head-export-tracking/2`, with a three-way finding state.
+  `closed` remains reserved for a consistent tracked
+  local row. `closed_as_non_evidence` means the recovery investigation is closed
+  negatively: the original row is not portable evidence and cannot lawfully be
+  reconstructed or authenticated. It does not satisfy the exact-head local
+  evidence requirement. The generated `W16_EXPORT_TRACKING` record therefore
+  shows the finding closed as non-evidence while exact-head local evidence is
+  still absent. `REQUIRE_LOCAL=1` continues to refuse. Red rows, hosted rows and
+  rows with problems remain counted rather than hidden.
+- **Controls.** `tests/test_final_head_export_tracking.py` holds the current
+  generated record, the non-substitution rules, the redaction boundary, the
+  absence of row bytes in the witness inputs, the strict-gate refusal and
+  negative controls showing that the non-evidence closure opens again when its
+  machine-scan input is absent or when the witness byte-hash gap is removed. The
+  lane-check table and rendering were refreshed
+  by `scripts/lane_check_tier.py`; `docs/CI-COVERAGE.md` now states the boundary
+  of the new provenance inputs.
+
+**What this does not show.** It does not show that the original local run did or
+did not occur, that the witness reports were false, or that no copy exists on an
+inaccessible or deleted filesystem. It does not validate the current head, close
+wave 17, repair release ordering, substitute for exact-head local evidence, or
+weaken the export, transport or strict local-row gates. It closes only the
+provenance-recovery question for the original wave-16 row, negatively.
+
+Reversal clause: revert the commits of this entry. The provenance inputs, fresh
+transport pin, tracking-program changes, regenerated tracking record, lane-check
+rendering, CI-coverage paragraph, tests and this entry go with it. Reversal does
+not recreate the missing original row or its JUnit report, does not make the
+witness excerpts primary evidence, does not alter the remote transport namespace,
+and does not change any frozen file, sealed input, registered result or owner
+decision.

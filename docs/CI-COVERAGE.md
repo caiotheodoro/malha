@@ -388,6 +388,13 @@ current state. `REQUIRE_LOCAL=1` turns that evidence requirement into a
 refusing gate. The ordinary check passes when this negative state is accurately
 and visibly tracked; it does not mean the missing local row exists.
 
+D304 adds committed provenance-recovery inputs under
+`results/ci/final_head_export_tracking/provenance/`: redacted contemporaneous
+witness excerpts and one machine-local recovery scan. They let the tracking
+record close the recovery question as non-evidence while keeping exact-head
+local evidence absent. They are not row bytes, do not prove that any run took
+place, and do not make `REQUIRE_LOCAL=1` pass.
+
 ## Reading a skip count (D127)
 
 Two receipts of one content hash can record different numbers of skipped

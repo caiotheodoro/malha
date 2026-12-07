@@ -83,11 +83,19 @@ def test_the_tracked_matrix_is_current_and_separates_exactness_input_currency_an
         assert row["input_changes_at_reference"]
         assert row["evidence_class"] == "historical_sample_local_container"
 
+    w22 = rows["results/repro/pool_env/container_receipt_w22_operator_full.json"]
+    assert w22["outcome"] == "reproduced_full"
+    assert w22["reference_relation"] == "same_inputs_as_reference"
+    assert w22["exact_reference_commit"] is False
+    assert w22["inputs_current_at_reference"] is True
+    assert w22["evidence_class"] == "current_input_full_local_container"
+    assert w22["counts_as_full_pool_reproduction"] is True
+
     claims = m["claims"]
     assert claims["exact_reference_sample_local_container_reproduction"] is True
     assert claims["exact_reference_full_pool_local_container_reproduction"] is False
-    assert claims["current_input_full_pool_local_container_reproduction_at_reference"] is False
-    assert claims["any_tracked_full_pool_container_reproduction"] is False
+    assert claims["current_input_full_pool_local_container_reproduction_at_reference"] is True
+    assert claims["any_tracked_full_pool_container_reproduction"] is True
     assert claims["hosted_container_reproduction_in_tracked_container_receipts"] is False
     assert claims["third_party_container_reproduction_in_tracked_container_receipts"] is False
     assert claims["sample_rows_counted_as_full_pool"] == 0
@@ -109,10 +117,15 @@ def test_the_wave17_reference_matrix_keeps_current_input_and_exactness_separate(
     assert w17["inputs_current_at_reference"] is True
     assert w17["evidence_class"] == "current_input_sample_local_container"
     assert w17["counts_as_full_pool_reproduction"] is False
+    w22 = rows["results/repro/pool_env/container_receipt_w22_operator_full.json"]
+    assert w22["reference_relation"] == "same_inputs_as_reference"
+    assert w22["exact_reference_commit"] is False
+    assert w22["evidence_class"] == "current_input_full_local_container"
+
     claims = m["claims"]
     assert claims["exact_reference_sample_local_container_reproduction"] is False
     assert claims["exact_reference_full_pool_local_container_reproduction"] is False
-    assert claims["current_input_full_pool_local_container_reproduction_at_reference"] is False
+    assert claims["current_input_full_pool_local_container_reproduction_at_reference"] is True
     assert claims["hosted_container_reproduction_in_tracked_container_receipts"] is False
     assert claims["third_party_container_reproduction_in_tracked_container_receipts"] is False
     assert "full_pool_container_reproduction" in claims["tracked_container_evidence_absent_at_reference"]

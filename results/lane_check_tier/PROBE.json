@@ -1,28 +1,12 @@
 {
-  "commit": "9ab67d5095d391b0a1769024ef975978e3118937",
+  "commit": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
     "The exit code is recorded as it was on this machine; for a row outside a tier it is not this record's subject.",
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
-  "paths_changed_outside_this_lane_s_files": [
-    "docs/PUBLICATION_EVIDENCE_PACKAGE.md",
-    "results/ci/release_ci_openlayer/MODEL.json",
-    "results/ci/release_ci_openlayer/README.md",
-    "results/closure_posthoc/w17_candidate_push_endgame.json",
-    "results/closure_posthoc/w17_candidate_push_endgame.md",
-    "results/release/publication_evidence_package.json",
-    "results/v22_fp_adjudication_protocol_contract/BLINDED_WORKSHEET.md",
-    "results/v22_fp_adjudication_protocol_contract/BLINDED_WORKSHEET_SCHEMA.json",
-    "results/v22_fp_adjudication_protocol_contract/CONSEQUENCE_PROPAGATION_PLAN.json",
-    "results/v22_fp_adjudication_protocol_contract/CONSEQUENCE_PROPAGATION_PLAN.md",
-    "results/v22_fp_adjudication_protocol_contract/README.md",
-    "results/v22_fp_adjudication_protocol_contract/RECONCILIATION_SCHEMA.json",
-    "results/v22_fp_adjudication_protocol_contract/RECONCILIATION_SCHEMA.md",
-    "results/v22_fp_adjudication_protocol_contract/SAMPLE_MANIFEST.json",
-    "results/v22_fp_adjudication_protocol_contract/SAMPLE_MANIFEST.md"
-  ],
+  "paths_changed_outside_this_lane_s_files": [],
   "rows_probed_at": {
     "ci-receipt-closure-check": "481fa7eb808fa5810dc1afb2750f6920b854c115",
     "closure-endgame-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
@@ -35,13 +19,14 @@
     "release-order-check": "c5fa918eaebf6c139b4e370707098605cc14a17b",
     "repro-pool-container-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "repro-pool-container-controls": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
-    "repro-pool-container-readiness-check": "481fa7eb808fa5810dc1afb2750f6920b854c115",
+    "repro-pool-container-readiness-check": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
     "repro-pool-evidence-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "repro-pool-execution-packet-check": "48561c3e15c4565e5ad677e82312dffcc34aa2f8",
     "repro-pool-operator-execution-check": "d05f21e5daa9a988e6922c06ee51b2946735e984",
     "repro-pool-w20-currenthead-evidence-build": "c5fa918eaebf6c139b4e370707098605cc14a17b",
-    "repro-pool-w20-currenthead-evidence-check": "c5fa918eaebf6c139b4e370707098605cc14a17b",
-    "repro-pool-w21-currenthead-evidence-check": "9ab67d5095d391b0a1769024ef975978e3118937",
+    "repro-pool-w20-currenthead-evidence-check": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
+    "repro-pool-w21-currenthead-evidence-check": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
+    "repro-pool-w22-currenthead-evidence-check": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
     "revenue-field-cascade-check": "053847edd3635769b7013cfd809246a384a60b06",
     "revenue-field-deepening-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
     "run-attempts-check": "48561c3e15c4565e5ad677e82312dffcc34aa2f8",
@@ -1578,7 +1563,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/repro_pool_container_readiness.py": "4835477583c31c35b359483bc2c7c0c7e9b98ade"
+        "scripts/repro_pool_container_readiness.py": "130d59d1c1b136c99bd098b98f44c3e6e2734065"
       },
       "target": "repro-pool-container-readiness-check"
     },
@@ -1759,7 +1744,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/repro_pool_w20_currenthead_evidence.py": "f59b341be136af4162d4696252e5559667323643"
+        "scripts/repro_pool_w20_currenthead_evidence.py": "c098fef1f941c54187fb09de4a32319a5842d241"
       },
       "target": "repro-pool-w20-currenthead-evidence-check"
     },
@@ -1772,7 +1757,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/repro_pool_w21_currenthead_evidence.py": "a80fec76497c574bc1f9de029394d23d50d5d8ac"
+        "scripts/repro_pool_w21_currenthead_evidence.py": "fdef5de86ae4e43278a0fa24262e1f6fa2a6a3a1"
       },
       "target": "repro-pool-w21-currenthead-evidence-check"
     },
@@ -1788,6 +1773,19 @@
         "scripts/thirdparty_w21_readiness.py": "39e1470c761a8531b3c6b91d0a073d7b3ef4360f"
       },
       "target": "thirdparty-w21-readiness-check"
+    },
+    {
+      "commands": [
+        "scripts/repro_pool_w22_currenthead_evidence.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/repro_pool_w22_currenthead_evidence.py": "f8ce03c5c8f7259c1343caed36aff5240d306799"
+      },
+      "target": "repro-pool-w22-currenthead-evidence-check"
     }
   ],
   "what": "each check target's recipe run as `python <program> <args>` under an audit hook that lists the files under results/ci/ opened by that process and by every Python process it started (the hook of D167, scripts/slot_guard.py); not a validation run"

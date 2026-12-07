@@ -1,0 +1,87 @@
+{
+ "schema": "malha.repro_pool_w22_full_container_execution/1",
+ "decision": "D304",
+ "lane": "container-fullpool-currenthead-evidence",
+ "what": "bounded local operator execution report for exact wave-22-head full-pool container reproduction; the receipt and binding carry the measurement",
+ "mode": "local_full",
+ "execution_state": "executed_local_full_reproduced",
+ "reference": {
+  "label": "wave-22 integrated head",
+  "commit": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
+  "tree": "8115184978051afcb493f7ac2549ba4b60d98297"
+ },
+ "packet": {
+  "path": "results/repro/pool_env/execution_packet_w22/full",
+  "scope": "full"
+ },
+ "operator_command": {
+  "equivalent_one_command": "uv run python scripts/repro_pool_w22_currenthead_evidence.py local-full --execute --workdir results/generated/repro_pool_w22_full --cpus 2 --workers 2 --install-receipt results/repro/pool_env/container_receipt_w22_operator_full.json --binding-out results/repro/pool_env/operator_execution_w22_full/LOCAL_BINDING.json --report-out results/repro/pool_env/operator_execution_w22_full/FULL_OPERATOR_EXECUTION.json",
+  "required_explicit_execute": true,
+  "actual_execution_method": "exact-checkout harness commands in gitignored scratch; the equivalent one-command wrapper is recorded for repetition",
+  "actual_command_lines": [
+   "git clone --shared --no-checkout <object-source> <scratch-checkout>",
+   "git checkout --detach 76a3876505b24e3b76c41c9696735d62ab21eb9f",
+   "python3 scripts/repro_pool_container.py preflight --for-build --json",
+   "python3 scripts/repro_pool_container.py build",
+   "python3 scripts/repro_pool_container.py preflight --json",
+   "python3 scripts/repro_pool_container.py run --full --cpus 2 --workers 2 --out <scratch-receipt>"
+  ],
+  "resource_bound": {
+   "cpus": 2,
+   "workers": 2
+  }
+ },
+ "execution": {
+  "scratch_policy": "the exact-checkout clone and harness logs stay in gitignored scratch; machine paths are not evidence",
+  "receipt_recorded_utc": "2026-12-07T06:51:55Z",
+  "container_network": "none",
+  "image_id": "sha256:0fc8dbfbc468ee0629b98842157c7b459cb797e53fc1cb41601fd8ea1c8dc8d5",
+  "exact_inspected_image_reference": true,
+  "in_container_files_exact_commit": true
+ },
+ "artifacts": {
+  "receipt": {
+   "path": "results/repro/pool_env/container_receipt_w22_operator_full.json",
+   "sha256": "6e1f7bba452434ce727fb95ec51ecdabc6362b7861f66ded253087453a7647f9"
+  },
+  "binding": {
+   "path": "results/repro/pool_env/operator_execution_w22_full/LOCAL_BINDING.json",
+   "sha256": "e75b35b1a2b316f4721356473dbbe2c7036c391426c17a4d9aa9546d52c2c25e"
+  },
+  "prior_sample_harvest": {
+   "path": "results/repro/pool_env/operator_execution_w22_full/PRIOR_SAMPLE_HARVEST.json",
+   "sha256": "d15444432a2c03ea2e1d7818e2f817d19df668f37a43d3c2982d5166fb086e56"
+  }
+ },
+ "result": {
+  "outcome": "reproduced_full",
+  "pool_scope": "full",
+  "runner_kind": "local",
+  "worlds_regenerated": 270,
+  "worlds_matching": 270,
+  "covers_all_selected_slices_in_full": true,
+  "pool_check_seconds": 1100
+ },
+ "prior_sample_harvested_first": true,
+ "evidence_boundary": {
+  "is_exact_wave22_full_pool_local_container_reproduction": true,
+  "is_hosted_execution": false,
+  "is_third_party_execution": false,
+  "extends_to_later_commits": false,
+  "extends_to_other_machines": false,
+  "sample_evidence_generalized_to_full_pool": false
+ },
+ "counts_as": {
+  "local_exact_commit_container_reproduction": true,
+  "local_full_pool_container_reproduction": true,
+  "hosted_execution": false,
+  "third_party_execution": false,
+  "tracked_repository_evidence": true
+ },
+ "reading": [
+  "This is one local machine's bounded full-pool container measurement of the exact wave-22 integrated head.",
+  "The prior wave-21 sample evidence was harvested first as prior sample evidence only; it did not authorize or substitute for this full-pool run.",
+  "The exact inspected image, networkless container run, in-container git equality and pool counts are read from the receipt, not transcribed here.",
+  "This receipt is not hosted execution, third-party reproduction, evidence on another machine, or evidence of any later commit."
+ ]
+}

@@ -257,7 +257,7 @@ def build_report() -> dict:
             "No tracked container receipt is an exact-reference run of the wave-17 integrated head.",
             current_sample_text,
             "A manual hosted workflow and harness support are procedure readiness, not hosted evidence. The workflow was not run by writing this artifact.",
-            "Full-pool container execution is implemented but absent from tracked receipts; sample rows never count as full-pool reproduction.",
+            "No exact-reference full-pool container execution exists at the wave-17 reference; a tracked full-pool receipt of another commit is not exact wave-17 evidence, and sample rows never count as full-pool reproduction.",
             "A GitHub-hosted run is self-reported hosted evidence only after a valid receipt exists, and it is never third-party confirmation by itself.",
         ],
     }

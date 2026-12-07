@@ -70,7 +70,7 @@ def test_the_wave21_matrix_records_exact_sample_and_keeps_full_hosted_thirdparty
     assert matrix["reference"]["commit"] == W.W21_INTEGRATED_HEAD
     assert claims["exact_reference_sample_local_container_reproduction"] is True
     assert claims["exact_reference_full_pool_local_container_reproduction"] is False
-    assert claims["any_tracked_full_pool_container_reproduction"] is False
+    assert claims["any_tracked_full_pool_container_reproduction"] is True
     assert claims["hosted_container_reproduction_in_tracked_container_receipts"] is False
     assert claims["third_party_container_reproduction_in_tracked_container_receipts"] is False
     absent = claims["tracked_container_evidence_absent_at_reference"]
@@ -92,7 +92,7 @@ def test_the_lane_check_cli_is_offline_green_and_the_custom_packet_dry_run_creat
                        capture_output=True, text=True, check=False)
     assert r.returncode == 0, r.stderr
     assert "exact wave-21-head local sample" in r.stdout
-    assert "full-pool, hosted and third-party evidence remain absent" in r.stdout
+    assert "exact-reference full-pool evidence, hosted execution and third-party execution remain absent" in r.stdout
 
     operator = ROOT / "scripts" / "repro_pool_operator_execution.py"
     workdir = tmp_path / "scratch"

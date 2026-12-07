@@ -137,7 +137,8 @@ def test_the_full_pool_scope_is_priced_as_every_committed_world_but_not_run():
 def test_semantic_guards_reject_overclaiming():
     report = _report()
     promoted = copy.deepcopy(report)
-    row = promoted["evidence_at_reference"]["matrix"]["rows"][-1]
+    row = next(r for r in promoted["evidence_at_reference"]["matrix"]["rows"]
+               if r["effective_scope"] == "sample")
     row["counts_as_full_pool_reproduction"] = True
     assert R.semantic_problems(promoted)
 

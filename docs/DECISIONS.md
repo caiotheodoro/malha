@@ -21861,3 +21861,51 @@ Reversal removes only this post hoc reevaluation and consequence evidence; it
 does not rewrite the wave-17 ledger, delete red or interrupted evidence,
 validate or close a wave, replace a receipt, use wave-13 or wave-16 archive
 bytes as current-byte evidence, move a remote ref or perform an owner action.
+
+## D297 — wave-22 lane `adversarial-w21-verifier-integration-audit` — POST HOC: the wave-21 verifier's two generated fixed-point misses are repaired, the completed wave-21 final hosted run is pinned as red evidence, and a machine-checked hostile audit records what remains open (2026-12-07)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no owner decision,
+human adjudication, attestation, external-evidence slot, tag, upload,
+publication, arXiv submission or pull request was made, and no registered point,
+interval, decision or scientific status changes.
+
+- **Verifier blocking findings.** The wave-21 independent verifier found that
+  exact integration head `16671503b1ac61336ab27584fafa1973010d8dcc` was not
+  ready because two owning generated artifacts were stale:
+  `results/ci/SKIP_RECONCILIATION.{json,md}` after the archived wave-20 red
+  receipts were added, and `results/audit/w19_ready_verifier/AUDIT.json` after
+  worker decision renumbering through D291. The first repair in this lane is
+  deliberately narrow: rebuild those artifacts with their owning programs and
+  leave their tests unchanged. The rebuild is evidence hygiene, not validation
+  of the integration head and not a scientific result.
+- **Hosted conclusion.** Hosted run `47710382492` of pushed wave-21 integration
+  head `16671503b1ac61336ab27584fafa1973010d8dcc` is completed red failure
+  evidence, not green, cancelled, interrupted or in-progress evidence. The pin
+  in `results/ci/final_head_tests.py` and the stored bytes under
+  `results/ci/final_head_tests/w21/` disclose that failure as failure. They do
+  not close wave 21, do not validate this lane's later tree, and are not an
+  independent re-execution.
+- **Hostile audit boundary.** The lane's audit is post hoc evidence
+  engineering. It challenges generated fixed points, release-open semantics,
+  red/cancelled run accounting, lane acceptance, scientific framing, owner
+  boundaries and verifier omissions, but it decides none of the owner or
+  closure questions it names. In particular an `open` release-ordering verdict
+  is not a failed upload, a red hosted run is not a validation pass, and a
+  generated-artifact rebuild is not new scientific evidence.
+- **Remaining debts.** Wave-17 closure, the release-ordering CI layer,
+  full-pool/hosted/third-party container execution, lane aggregation, owner
+  decisions and attestations, external evidence, human false-positive
+  adjudication, and exact final-head green validation all remain open unless
+  their own lawful evidence later closes them. This lane does not close them.
+
+Reversal clause: revert this entry, the wave-21 pin addition in
+`results/ci/final_head_tests.py`, the stored wave-21 red-run evidence, the
+wave-21 hostile-audit script, tests and generated artifacts, and the two
+generated-artifact rebuilds made under it. Reversal restores the prior stale
+integration artifacts and removes the portable wave-21 red evidence and audit;
+it does not make any hosted run green, does not alter a frozen file, sealed
+input, scientific result or owner decision, and does not close exact validation
+of any head.

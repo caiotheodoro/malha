@@ -649,7 +649,7 @@
   }
  ],
  "input_dossier": {
-  "canonical_sha256": "d8482ceb1e5e5384d0e52e092f65b4b914dc4c52ebbc86cb23cd465b8a834f15",
+  "canonical_sha256": "bc90b8cf333e05dc308846d946b1a489e00120443947b4f2c52187df2f41bd32",
   "currency_rule": "the committed dossier must byte-equal the dossier rebuilt from current inputs before this packet is accepted",
   "generated_by": "scripts/owner_decision_execution_dossier.py",
   "path": "results/owner_decision_execution_dossier/DOSSIER.json",
@@ -1241,13 +1241,13 @@
       "sha256": "4a5a48b8fcc1cdeee5ba0843ae11d18a3fab01083d0ccaf2199fe1c8f3327728"
      },
      {
-      "bytes": 117152,
+      "bytes": 118325,
       "exists": true,
       "expected": "present",
       "path": "Makefile",
       "pinning": "byte_pinned_stable_input_or_upstream_artifact",
       "role": "current wiring of `make fp-close`",
-      "sha256": "cb3be802312789f1246eebf49d2c85f39126c81aace6f252775bf52f9fa66172"
+      "sha256": "01a50d15dc36751cf86110b9efc47eb038dc864c3a8ce191bb3a67a505ca68d8"
      }
     ],
     "unclassified_not_byte_pinned": [],
@@ -3668,12 +3668,11 @@
      ],
      "levels_computed": 2,
      "second_order_files": [
-      "docs/PUBLICATION_EVIDENCE_PACKAGE.md",
       "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
       "release/hf-v2.2/UPLOAD_PLAN.json",
       "release/hf-v2.2/UPLOAD_PLAN.md",
       "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json",
-      "results/release/publication_evidence_package.json",
+      "results/v22_scientific_boundary/scientific_boundary.json",
       "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
       "results/v3x_seed521/OWNER_PACKAGE.json",
       "results/v3x_seed521/OWNER_REHEARSAL.json",
@@ -3823,22 +3822,22 @@
     "self_generated_not_byte_pinned": [],
     "stable_byte_pinned": [
      {
-      "bytes": 40940,
+      "bytes": 41048,
       "exists": true,
       "expected": "present",
       "path": "results/revenue_field_execution/execution.json",
       "pinning": "byte_pinned_stable_input_or_upstream_artifact",
       "role": "execution consequences and transcripts of the revenue-field choice",
-      "sha256": "feaadee9f10c87daacbe36d7248661885972422e78f56a2ea27b2761d5478568"
+      "sha256": "b494ac86cd0c8d2554a7e5083cea8894397ffbffacdd68bf48f9891ac632b3a8"
      },
      {
-      "bytes": 21144,
+      "bytes": 21244,
       "exists": true,
       "expected": "present",
       "path": "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
       "pinning": "byte_pinned_stable_input_or_upstream_artifact",
       "role": "human rendering of execution consequences",
-      "sha256": "cd355f87346318227be262c65a21d06a74d8f7714a92e7e2eff5c5b72500e2f1"
+      "sha256": "aac2ec5e6034160fa7bd9ebb4189667608256010d788a65b860c3923745d1586"
      },
      {
       "bytes": 27108,
@@ -3892,7 +3891,7 @@
       "path": "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
       "pinning": "byte_pinned_stable_input_or_upstream_artifact",
       "role": "decision deepening",
-      "sha256": "8bd05ffb15fa1b0ec8b2086971c76706b337cdca17a04f503db42bb9e034d006"
+      "sha256": "2e144111e6c018bf8a796d8fd76200f3831220c8a0b1cde177a76065ce998f1e"
      },
      {
       "bytes": 32034,

@@ -3,10 +3,10 @@
  "baseline_scratch_validation_errors": [],
  "decision": "D244",
  "digests": {
-  "after_semantic_mutation_sha256": "5095f17ac46b986d038489e8bea361b87f9dfdfc289dffad920e1deb25a287e7",
-  "after_stable_control_sha256": "2b97702edc53b81ae0386c2175af2fc18044860f63afb1acafef27e1dc00b777",
-  "after_volatile_mutation_sha256": "d8482ceb1e5e5384d0e52e092f65b4b914dc4c52ebbc86cb23cd465b8a834f15",
-  "before_volatile_mutation_sha256": "d8482ceb1e5e5384d0e52e092f65b4b914dc4c52ebbc86cb23cd465b8a834f15"
+  "after_semantic_mutation_sha256": "5decc4614795ce988dfff65aaa398f7512caafe10eaf20904e9f54712eb58255",
+  "after_stable_control_sha256": "7a73fe1f17db1fb01332a1d88390621688bbd8aaa4f5c755fab4b24be5b4a785",
+  "after_volatile_mutation_sha256": "bc90b8cf333e05dc308846d946b1a489e00120443947b4f2c52187df2f41bd32",
+  "before_volatile_mutation_sha256": "bc90b8cf333e05dc308846d946b1a489e00120443947b4f2c52187df2f41bd32"
  },
  "generated_by": "scripts/owner_decision_execution_dossier.py",
  "limits": [
@@ -103,7 +103,7 @@
  "scratch": {
   "committed_tree_mutated": false,
   "copied": {
-   "bytes": 13090510,
+   "bytes": 13091027,
    "files": 122
   },
   "kind": "temporary dependency-only copy",

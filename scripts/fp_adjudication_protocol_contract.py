@@ -371,6 +371,11 @@ def worksheet_schema() -> tuple[dict, str]:
             "a blank form and machine-readable blinding contract; it holds no rater code, "
             "adjudication answer, human label or disagreement row"
         ),
+        "source_inputs": [
+            _source(PROTOCOL_MANIFEST, "protocol manifest, handouts, packet digests and issued pin"),
+            _source(Path("scripts/fp_adjudication_design.py"),
+                    "operational blinded adjudication sheet builder whose constants this contract quotes"),
+        ],
         "columns": [
             {"name": c, "role": role}
             for c, role in [
@@ -481,8 +486,16 @@ def reconciliation_schema(boundary: dict) -> dict:
             "a machine-readable protocol schema; it contains no human verdict, resolution, "
             "origin guess or adjudication label"
         ),
+        "source_inputs": [
+            _source(Path("scripts/fp_review.py"),
+                    "operational reconciliation lock/open/check implementation"),
+            _source(Path("scripts/check_v22_fp_verdicts.py"),
+                    "verdict intake checker and disagreement worksheet writer"),
+            _source(FP / "protocol/HANDOUT_coordinator.md", "coordinator instructions"),
+            _source(FP / "protocol/HANDOUT_adjudicator.md", "adjudicator instructions"),
+        ],
         "states": [
-            {"state": "not_started", "current": True,
+            {"state": "not_started", "current": boundary["pre_label_state"],
              "enter_when": "no valid owner decision and no rater fileset exists",
              "writes": []},
             {"state": "independent_labeling", "current": False,

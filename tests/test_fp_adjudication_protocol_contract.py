@@ -85,6 +85,11 @@ def test_blinded_worksheet_is_header_only_and_not_an_operational_issue():
     assert worksheet["response_fields"] == D.FILL
     assert worksheet["non_editable_fields"] == [c for c in D.SHEET_COLUMNS if c not in D.FILL]
     assert "no owner decision" in worksheet["row_selection_rule"]["why_zero_rows_are_correct"]
+    sources = {s["path"]: s for s in worksheet["source_inputs"]}
+    assert str(M.PROTOCOL_MANIFEST) in sources
+    assert "scripts/fp_adjudication_design.py" in sources
+    for source in sources.values():
+        assert hashlib.sha256((REPO / source["path"]).read_bytes()).hexdigest() == source["sha256"]
     committed = (OUT / "BLINDED_WORKSHEET_TEMPLATE.csv").read_text(encoding="utf-8")
     assert committed == template_text
     assert hashlib.sha256(committed.encode()).hexdigest() == worksheet["template"]["sha256"]
@@ -111,6 +116,11 @@ def test_reconciliation_schema_matches_the_real_worksheet_header():
     assert schema["current_tree_boundary"]["committed_human_verdicts"] == 0
     assert set(schema["role_separation"]) == {"owner", "coordinator", "rater", "adjudicator",
                                               "program"}
+    assert {s["path"] for s in schema["source_inputs"]} >= {
+        "scripts/fp_review.py", "scripts/check_v22_fp_verdicts.py",
+        "results/v22/fp_audit/protocol/HANDOUT_coordinator.md",
+        "results/v22/fp_audit/protocol/HANDOUT_adjudicator.md",
+    }
     assert any("never judges" in duty for duty in schema["role_separation"]["program"])
     assert "editing an independent CSV or origin guess after its lock" in (
         schema["forbidden_transitions"])

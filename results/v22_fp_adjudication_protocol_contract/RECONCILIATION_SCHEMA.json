@@ -139,6 +139,32 @@
   ]
  },
  "schema": "malha-v22-fp-adjudication-protocol-contract-1",
+ "source_inputs": [
+  {
+   "bytes": 68575,
+   "path": "scripts/fp_review.py",
+   "role": "operational reconciliation lock/open/check implementation",
+   "sha256": "0a298f6ae9627144527565176cc548365cfd36026aef81a1c65b4faece9cf446"
+  },
+  {
+   "bytes": 18570,
+   "path": "scripts/check_v22_fp_verdicts.py",
+   "role": "verdict intake checker and disagreement worksheet writer",
+   "sha256": "00ca0c63e4752ad5dd9cf308dd97e334d7464532f1f16b398034cdd811bc1204"
+  },
+  {
+   "bytes": 2324,
+   "path": "results/v22/fp_audit/protocol/HANDOUT_coordinator.md",
+   "role": "coordinator instructions",
+   "sha256": "25d64583f45fc3ea5b65fbc8dc7ff33b2a4c8dcba89380dce1c7f84be2da97cc"
+  },
+  {
+   "bytes": 1111,
+   "path": "results/v22/fp_audit/protocol/HANDOUT_adjudicator.md",
+   "role": "adjudicator instructions",
+   "sha256": "b851e82db39d67e078a8953bdfd7ab7562b7cd9409c952ce0d90a5801160f6ce"
+  }
+ ],
  "states": [
   {
    "current": true,

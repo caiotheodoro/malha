@@ -99,6 +99,20 @@
   "why_zero_rows_are_correct": "no owner decision, independent human sheet, reconciliation lock or disagreement set exists in this tree; the operational adjudication rows are not identifiable yet"
  },
  "schema": "malha-v22-fp-adjudication-protocol-contract-1",
+ "source_inputs": [
+  {
+   "bytes": 7969,
+   "path": "results/v22/fp_audit/protocol/PROTOCOL_MANIFEST.json",
+   "role": "protocol manifest, handouts, packet digests and issued pin",
+   "sha256": "26fb815025b66e560eaff30bc4add4877edd3a101edeef2d76b77fb80f48e791"
+  },
+  {
+   "bytes": 90350,
+   "path": "scripts/fp_adjudication_design.py",
+   "role": "operational blinded adjudication sheet builder whose constants this contract quotes",
+   "sha256": "92fdeab1d90516a98fe26777a4c55955e446e5694a62b775b0308c412d16b78e"
+  }
+ ],
  "status": "post_hoc",
  "template": {
   "header_only": true,

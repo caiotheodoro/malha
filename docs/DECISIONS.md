@@ -21612,16 +21612,19 @@ registered point, interval, decision or scientific status changes.
   now would invent the adjudication set. The schema fixes the exact columns,
   the two response fields, the immutable issued fields, the lock-derived order
   and x/y side-assignment rule, and the fact that the template is not valid for
-  operational import. Operational issue remains solely with
+  operational import. The schema artifact hash-pins the protocol manifest and
+  operational builder it quotes. Operational issue remains solely with
   `scripts/fp_adjudication_design.py adj-issue` after a real lock.
 - **Reconciliation schema.** `RECONCILIATION_SCHEMA.json` and `.md` fix the
   state machine from `not_started` through independent labeling, lock, open
   worksheet and closure. They name the lock fields, hash-locked inputs,
   worksheet columns, fields blank at opening, immutable issued fields,
   resolution rules, forbidden transitions and the owner/coordinator/rater/
-  adjudicator/program separation of duties. Independent sheets remain the
-  primary agreement and estimate inputs; resolutions are a second discussed
-  reading unless a later dated decision explicitly licenses another use.
+  adjudicator/program separation of duties, with hashes of the operational
+  reconciliation/checker scripts and role handouts recorded as source inputs.
+  Independent sheets remain the primary agreement and estimate inputs;
+  resolutions are a second discussed reading unless a later dated decision
+  explicitly licenses another use.
 - **Consequence propagation plan.** `CONSEQUENCE_PROPAGATION_PLAN.json` and
   `.md` cover the current no-review state, owner-decision appearance,
   independent-label locking, absence of across-boundary disagreement,

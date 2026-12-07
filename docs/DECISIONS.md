@@ -21562,3 +21562,72 @@ green evidence as evidence, does not close or validate any wave, does not
 execute container/full-pool/third-party reproduction, does not adjudicate a
 false positive, and does not perform an owner, release, tag, upload or
 publication action.
+
+## D292 — wave-22 lane `wave17-closure-admission-endgame` — POST HOC: post-wave-21 reobservation keeps the exact ref mismatch as the first blocker, and generated consequence evidence prices the candidate move and rollback layers without using archive bytes as current evidence (2026-12-07)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no owner decision,
+human adjudication, attestation, external-evidence slot, tag, upload,
+publication, arXiv submission or pull request was made, and no registered point,
+interval, decision or scientific status changes. This worker did not push or
+otherwise move `hillclimb/w17-integrated-malha`.
+
+- **Re-evaluation after wave 21.** The independent wave-21 verifier report
+  leaves wave-17 closure open and separately makes wave-21 readiness red for
+  stale generated evidence. The wave-21 readiness defect is not a machine input
+  to the wave-17 admission gate and does not license any shortcut. After that
+  report, the D285 observation mode was rerun. The new pinned remote observation
+  still sees `hillclimb/w17-integrated-malha` at the red open head rather than
+  the D270 fixed-point candidate, so the regenerated D285 verdict remains
+  `blocked_before_first_candidate_push`. The only lawful forward gate remains
+  the manually reviewed integration candidate push; because this worker is not
+  that manual review and may push only its worker branch, the worker-executable
+  next step is evidence only.
+- **Endgame blocker machinery.** `scripts/w17_candidate_push_endgame.py` now
+  writes and byte-checks `results/closure_posthoc/w17_candidate_push_endgame.*`.
+  The artifact binds the pinned remote observation, the current D285 admission
+  artifact and the D270 execution-prefix handoff by hash; recomputes commit
+  presence and ancestry from git objects; expresses the blocker as the exact ref
+  mismatch `wave17_branch_not_at_fixedpoint_candidate`; records the blocking
+  push command without running it; and separates the integration-only next step
+  from the worker's `none_evidence_only` action.
+- **Consequence and rollback evidence.** The artifact prices the hypothetical
+  fast-forward move from the red open head to the candidate as two layers: the
+  inherited wave-18/wave-19 integration segment and the smaller candidate
+  closure-tail segment. It explicitly records that the file sets of those two
+  layers overlap, so file counts are not additive even though the commit ranges
+  are partitioned by the repaired wave-19 base. It also prices hypothetical
+  backward moves to the red open head and to that repaired base, including how
+  many ledger, interrupted and refused rows would disappear from the branch-tip
+  view. These rows are consequence evidence only, not rollback instructions,
+  and no rollback was performed.
+- **Archive-byte boundary.** At the candidate, every receipt-slot file is still
+  the wave-16 archive copy and is compared against the corresponding wave-13
+  archive path as well. The generated table marks all of those bytes forbidden
+  as wave-17 current-byte evidence. The artifact also verifies that neither the
+  full red-head-to-candidate move nor the candidate closure tail touches a
+  frozen or sealed path. Red, interrupted and refused ledger rows remain
+  preservation evidence, not validation.
+- **Focused evidence.** Focused pytest covers the new endgame artifact together
+  with the existing D285 admission tests; focused ruff passes on the new script
+  and test; both the D285 admission check and the new endgame check pass. No
+  full suite, exact-head validation, multi-clone reproduction, hosted tail
+  observation, receipt replacement, closure verification, fixed-point
+  resumption, rollback or wave-branch push was run in this worker phase.
+- **Limits.** The pinned remote observation is a starting-state observation,
+  not a live monitor. If integration later pushes the candidate or a certified
+  fixed-point descendant, this artifact is historical until regenerated from a
+  new pinned observation. The artifact does not certify an arbitrary descendant,
+  does not repair the wave-21 generated-evidence failures, does not close the
+  release-order CI layer, and does not create green evidence for wave 17.
+
+Reversal clause: revert this entry, `scripts/w17_candidate_push_endgame.py`,
+`tests/test_w17_candidate_push_endgame.py` and
+`results/closure_posthoc/w17_candidate_push_endgame.*`, and restore the D285
+remote-observation and admission artifacts to their immediately preceding bytes.
+Reversal removes only this post hoc reevaluation and consequence evidence; it
+does not rewrite the wave-17 ledger, delete red or interrupted evidence,
+validate or close a wave, replace a receipt, use wave-13 or wave-16 archive
+bytes as current-byte evidence, move a remote ref or perform an owner action.

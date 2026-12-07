@@ -1,0 +1,456 @@
+{
+ "boundary": {
+  "closes_wave17": false,
+  "observes_hosted_ci_after_a_tail_push": false,
+  "performs_or_recommends_rollback": false,
+  "post_hoc_operational_evidence": true,
+  "pushes_wave17_branch": false,
+  "replaces_a_receipt": false,
+  "resumes_fixedpoint": false,
+  "runs_closure_verify": false,
+  "runs_exact_head_validation": false,
+  "uses_wave13_or_wave16_archive_bytes_as_current_byte_evidence": false
+ },
+ "decision": "D292",
+ "exact_machine_visible_blocker": {
+  "admission_first_unheld_precondition": "wave17_branch_at_fixedpoint_candidate",
+  "blocking_command_not_run": "git push origin HEAD:refs/heads/hillclimb/w17-integrated-malha",
+  "code": "wave17_branch_not_at_fixedpoint_candidate",
+  "integration_executable_next_step": "manual_review_then_merge_ff_only_inspect_plan_and_push_candidate_once",
+  "observed_sha": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+  "ref": "refs/heads/hillclimb/w17-integrated-malha",
+  "required_sha_for_fixedpoint_resume": "5afbd59db9a6447e36a65735417397c73a844b92",
+  "sha_match": false,
+  "worker_executable_next_step": "none_evidence_only",
+  "worker_reason_code": "worker_branch_push_only_and_no_manual_integration_review"
+ },
+ "facts": {
+  "candidate_closure_tail_files": [
+   {
+    "path": "docs/DECISIONS.md",
+    "status": "M"
+   },
+   {
+    "path": "docs/HF_CROSS_GZIP.md",
+    "status": "M"
+   },
+   {
+    "path": "docs/HF_OFFLINE_PROOF.md",
+    "status": "M"
+   },
+   {
+    "path": "docs/PAPER_PREFLIGHT.md",
+    "status": "M"
+   },
+   {
+    "path": "paper/arxiv/MANIFEST.json",
+    "status": "M"
+   },
+   {
+    "path": "paper/arxiv/PREFLIGHT.json",
+    "status": "M"
+   },
+   {
+    "path": "paper/malha.pdf",
+    "status": "M"
+   },
+   {
+    "path": "paper/malha_v22_draft.pdf",
+    "status": "M"
+   },
+   {
+    "path": "paper/tables/provenance_macros.tex",
+    "status": "M"
+   },
+   {
+    "path": "release/hf-v2.2/BUILDINFO.json",
+    "status": "M"
+   },
+   {
+    "path": "release/hf-v2.2/MANIFEST.json",
+    "status": "M"
+   },
+   {
+    "path": "release/hf-v2.2/README.md",
+    "status": "M"
+   },
+   {
+    "path": "release/hf-v2.2/REMOTE_STATE.json",
+    "status": "M"
+   },
+   {
+    "path": "release/hf-v2.2/SHA256SUMS",
+    "status": "M"
+   },
+   {
+    "path": "release/hf-v2.2/UPLOAD_PLAN.json",
+    "status": "M"
+   },
+   {
+    "path": "release/hf-v2.2/UPLOAD_PLAN.md",
+    "status": "M"
+   },
+   {
+    "path": "release/hf-v2.2/VERSIONS.json",
+    "status": "M"
+   },
+   {
+    "path": "release/v22-exploratory/BUILDINFO.json",
+    "status": "M"
+   },
+   {
+    "path": "release/v22-exploratory/README.md",
+    "status": "M"
+   },
+   {
+    "path": "release/v22-exploratory/RELEASE.json",
+    "status": "M"
+   },
+   {
+    "path": "release/v22-exploratory/SHA256SUMS",
+    "status": "M"
+   },
+   {
+    "path": "results/ci/walks/w17.jsonl",
+    "status": "M"
+   },
+   {
+    "path": "results/provenance/frozen_bases.json",
+    "status": "M"
+   },
+   {
+    "path": "results/provenance/tag_statement.json",
+    "status": "M"
+   },
+   {
+    "path": "results/release/hf_cross_gzip.json",
+    "status": "M"
+   },
+   {
+    "path": "results/release/hf_offline_proof.json",
+    "status": "M"
+   }
+  ],
+  "candidate_ledger": {
+   "chain_problems": [],
+   "interrupted_rows": 1,
+   "path": "results/ci/walks/w17.jsonl",
+   "present": true,
+   "receipts_closed_rows": 0,
+   "refused_rows": 3,
+   "rows": 11,
+   "sha256": "322fc5bd71f6965945a99e89ea89ccbc67f3b8f4ea56519289ca007fa6c6b6bf",
+   "step_failed_rows": 1,
+   "terminal_event": "call_stopped",
+   "terminal_step": "index"
+  },
+  "candidate_push_if_performed": {
+   "candidate_closure_tail_segment": {
+    "commits": 16,
+    "file_count": 26,
+    "frozen_or_sealed_path_count": 0,
+    "frozen_or_sealed_paths": [],
+    "merge_commits": 0,
+    "name_status_sha256": "7273b38959071df84a3ffe021033745179455fff765a88769586cb158ea8da76",
+    "top_level_file_counts": {
+     "docs": 4,
+     "paper": 5,
+     "release": 12,
+     "results": 5
+    }
+   },
+   "commits_added_to_tip_view": 121,
+   "fast_forward_from_red_open_head": true,
+   "files_whose_tip_bytes_change": 157,
+   "frozen_or_sealed_paths_in_full_move": [],
+   "full_move_diff": {
+    "commits": 121,
+    "file_count": 157,
+    "frozen_or_sealed_path_count": 0,
+    "frozen_or_sealed_paths": [],
+    "merge_commits": 18,
+    "name_status_sha256": "6e29a0d5be2cf7dfb28b86fb2ef9ec8175a4107f3492785ce5988a102e9855f8",
+    "top_level_file_counts": {
+     ".github": 1,
+     "Makefile": 1,
+     "docs": 14,
+     "paper": 5,
+     "release": 12,
+     "results": 78,
+     "scripts": 20,
+     "tests": 26
+    }
+   },
+   "inherited_wave18_wave19_integration_segment": {
+    "commits": 105,
+    "file_count": 156,
+    "frozen_or_sealed_path_count": 0,
+    "frozen_or_sealed_paths": [],
+    "merge_commits": 18,
+    "name_status_sha256": "201a3b46175f7c36af757a7f0cce479bbf4677b275d239d53957626080b2046b",
+    "top_level_file_counts": {
+     ".github": 1,
+     "Makefile": 1,
+     "docs": 14,
+     "paper": 5,
+     "release": 12,
+     "results": 77,
+     "scripts": 20,
+     "tests": 26
+    }
+   },
+   "ledger_rows_at_candidate": 11,
+   "ledger_rows_at_red_open_head": 6,
+   "merge_commits_added_to_tip_view": 18,
+   "moves_ref_from": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+   "moves_ref_to": "5afbd59db9a6447e36a65735417397c73a844b92",
+   "receipts_closed_rows_at_candidate": 0,
+   "segment_file_path_overlap": {
+    "count": 25,
+    "file_counts_are_not_additive": true,
+    "paths": [
+     "docs/DECISIONS.md",
+     "docs/HF_CROSS_GZIP.md",
+     "docs/HF_OFFLINE_PROOF.md",
+     "docs/PAPER_PREFLIGHT.md",
+     "paper/arxiv/MANIFEST.json",
+     "paper/arxiv/PREFLIGHT.json",
+     "paper/malha.pdf",
+     "paper/malha_v22_draft.pdf",
+     "paper/tables/provenance_macros.tex",
+     "release/hf-v2.2/BUILDINFO.json",
+     "release/hf-v2.2/MANIFEST.json",
+     "release/hf-v2.2/README.md",
+     "release/hf-v2.2/REMOTE_STATE.json",
+     "release/hf-v2.2/SHA256SUMS",
+     "release/hf-v2.2/UPLOAD_PLAN.json",
+     "release/hf-v2.2/UPLOAD_PLAN.md",
+     "release/hf-v2.2/VERSIONS.json",
+     "release/v22-exploratory/BUILDINFO.json",
+     "release/v22-exploratory/README.md",
+     "release/v22-exploratory/RELEASE.json",
+     "release/v22-exploratory/SHA256SUMS",
+     "results/provenance/frozen_bases.json",
+     "results/provenance/tag_statement.json",
+     "results/release/hf_cross_gzip.json",
+     "results/release/hf_offline_proof.json"
+    ],
+    "union_equals_full_move": true
+   }
+  },
+  "objects": {
+   "base_is_ancestor_of_candidate": true,
+   "base_present": true,
+   "candidate_is_fast_forward_from_red_open_head": true,
+   "candidate_present": true,
+   "red_open_head_is_ancestor_of_base": true,
+   "red_open_head_is_ancestor_of_candidate": true,
+   "red_open_head_present": true,
+   "wave21_integrated_head_is_ancestor_of_this_worktree": true,
+   "wave21_integrated_head_present": true
+  },
+  "red_open_head_ledger": {
+   "chain_problems": [],
+   "interrupted_rows": 0,
+   "path": "results/ci/walks/w17.jsonl",
+   "present": true,
+   "receipts_closed_rows": 0,
+   "refused_rows": 2,
+   "rows": 6,
+   "sha256": "082321636770a9409fb52e4137b460f294f9f669f4630349d33de9adeb31f314",
+   "step_failed_rows": 1,
+   "terminal_event": "pushed_head_entry",
+   "terminal_step": null
+  },
+  "remote_refs": {
+   "wave_branch_ref": "refs/heads/hillclimb/w17-integrated-malha",
+   "wave_branch_sha": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+   "wave_branch_state": "red_open_head_still_advertised"
+  },
+  "slot_archive_bytes_at_candidate": [
+   {
+    "bytes_are_wave13_archive_copy": false,
+    "bytes_are_wave16_archive_copy": true,
+    "candidate_sha256": "b03ae6c3a5152861c0d8246cec56c03e2c51c2222715b424398ab608169eb404",
+    "may_be_used_as_wave17_current_byte_evidence": false,
+    "path": "results/ci/validation_receipt.json",
+    "reason_code": "archive_bytes_are_historical_not_wave17_tail_output",
+    "w13_archive_path": "results/ci/w13/validation_receipt.json",
+    "w16_archive_path": "results/ci/w16/validation_receipt.json"
+   },
+   {
+    "bytes_are_wave13_archive_copy": false,
+    "bytes_are_wave16_archive_copy": true,
+    "candidate_sha256": "cca8567ba0c0b1a0d65d1c2a18e5f759b3b2b6c9385c2c39dcbbf750c9f3ac52",
+    "may_be_used_as_wave17_current_byte_evidence": false,
+    "path": "results/ci/github_actions_receipt.json",
+    "reason_code": "archive_bytes_are_historical_not_wave17_tail_output",
+    "w13_archive_path": "results/ci/w13/github_actions_receipt.json",
+    "w16_archive_path": "results/ci/w16/github_actions_receipt.json"
+   },
+   {
+    "bytes_are_wave13_archive_copy": false,
+    "bytes_are_wave16_archive_copy": true,
+    "candidate_sha256": "43147cd01fefd7764b91765c9ed5ffc6754f2b43c453bf97da236ad117eb7214",
+    "may_be_used_as_wave17_current_byte_evidence": false,
+    "path": "results/ci/github_actions_full_receipt.json",
+    "reason_code": "archive_bytes_are_historical_not_wave17_tail_output",
+    "w13_archive_path": "results/ci/w13/github_actions_full_receipt.json",
+    "w16_archive_path": "results/ci/w16/github_actions_full_receipt.json"
+   },
+   {
+    "bytes_are_wave13_archive_copy": false,
+    "bytes_are_wave16_archive_copy": true,
+    "candidate_sha256": "8dd8d285e78bd2ba7d74f8e343da667f7d5c472e5d947021bac00a7ca9ba7e7e",
+    "may_be_used_as_wave17_current_byte_evidence": false,
+    "path": "results/ci/github_observation.json",
+    "reason_code": "archive_bytes_are_historical_not_wave17_tail_output",
+    "w13_archive_path": "results/ci/w13/github_observation.json",
+    "w16_archive_path": "results/ci/w16/github_observation.json"
+   },
+   {
+    "bytes_are_wave13_archive_copy": false,
+    "bytes_are_wave16_archive_copy": true,
+    "candidate_sha256": "30a9971924bac7406d980dcdcebe0b9f1397399ddf0bbe1f7e8214ce54d0b8a5",
+    "may_be_used_as_wave17_current_byte_evidence": false,
+    "path": "results/ci/fresh_clone_run.json",
+    "reason_code": "archive_bytes_are_historical_not_wave17_tail_output",
+    "w13_archive_path": "results/ci/w13/fresh_clone_run.json",
+    "w16_archive_path": "results/ci/w16/fresh_clone_run.json"
+   }
+  ]
+ },
+ "hypothetical_rollback_consequences": [
+  {
+   "diff": {
+    "commits": 121,
+    "file_count": 157,
+    "frozen_or_sealed_path_count": 0,
+    "frozen_or_sealed_paths": [],
+    "merge_commits": 18,
+    "name_status_sha256": "6e29a0d5be2cf7dfb28b86fb2ef9ec8175a4107f3492785ce5988a102e9855f8",
+    "top_level_file_counts": {
+     ".github": 1,
+     "Makefile": 1,
+     "docs": 14,
+     "paper": 5,
+     "release": 12,
+     "results": 78,
+     "scripts": 20,
+     "tests": 26
+    }
+   },
+   "hypothetical_reset_consequence": {
+    "commits_no_longer_at_branch_tip": 121,
+    "files_whose_tip_bytes_would_move_back": 157,
+    "frozen_or_sealed_paths_that_would_move": [],
+    "interrupted_rows_removed_from_tip_view": 1,
+    "ledger_rows_at_target": 6,
+    "ledger_rows_removed_from_tip_view": 5,
+    "merge_commits_no_longer_at_branch_tip": 18,
+    "receipts_closed_rows_at_target": 0,
+    "refused_rows_removed_from_tip_view": 1,
+    "step_failed_rows_removed_from_tip_view": 0
+   },
+   "label": "pre_candidate_red_open_head",
+   "ledger_at_target": {
+    "chain_problems": [],
+    "interrupted_rows": 0,
+    "path": "results/ci/walks/w17.jsonl",
+    "present": true,
+    "receipts_closed_rows": 0,
+    "refused_rows": 2,
+    "rows": 6,
+    "sha256": "082321636770a9409fb52e4137b460f294f9f669f4630349d33de9adeb31f314",
+    "step_failed_rows": 1,
+    "terminal_event": "pushed_head_entry",
+    "terminal_step": null
+   },
+   "purpose": "consequence evidence only; not a rollback recommendation or instruction",
+   "target": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+   "target_is_strict_ancestor_of_candidate": true,
+   "worker_may_perform": false
+  },
+  {
+   "diff": {
+    "commits": 16,
+    "file_count": 26,
+    "frozen_or_sealed_path_count": 0,
+    "frozen_or_sealed_paths": [],
+    "merge_commits": 0,
+    "name_status_sha256": "7273b38959071df84a3ffe021033745179455fff765a88769586cb158ea8da76",
+    "top_level_file_counts": {
+     "docs": 4,
+     "paper": 5,
+     "release": 12,
+     "results": 5
+    }
+   },
+   "hypothetical_reset_consequence": {
+    "commits_no_longer_at_branch_tip": 16,
+    "files_whose_tip_bytes_would_move_back": 26,
+    "frozen_or_sealed_paths_that_would_move": [],
+    "interrupted_rows_removed_from_tip_view": 1,
+    "ledger_rows_at_target": 6,
+    "ledger_rows_removed_from_tip_view": 5,
+    "merge_commits_no_longer_at_branch_tip": 0,
+    "receipts_closed_rows_at_target": 0,
+    "refused_rows_removed_from_tip_view": 1,
+    "step_failed_rows_removed_from_tip_view": 0
+   },
+   "label": "repaired_wave19_base_before_closure_tail",
+   "ledger_at_target": {
+    "chain_problems": [],
+    "interrupted_rows": 0,
+    "path": "results/ci/walks/w17.jsonl",
+    "present": true,
+    "receipts_closed_rows": 0,
+    "refused_rows": 2,
+    "rows": 6,
+    "sha256": "082321636770a9409fb52e4137b460f294f9f669f4630349d33de9adeb31f314",
+    "step_failed_rows": 1,
+    "terminal_event": "pushed_head_entry",
+    "terminal_step": null
+   },
+   "purpose": "consequence evidence only; not a rollback recommendation or instruction",
+   "target": "12434422b230c4c2fd244ee0775c91ddc9e9e42e",
+   "target_is_strict_ancestor_of_candidate": true,
+   "worker_may_perform": false
+  }
+ ],
+ "inputs": {
+  "d270_execution_prefix_handoff": {
+   "authoritative_operator_commands": "results/ci/closure_endgame/w17/OPERATOR_COMMANDS.md",
+   "path": "results/closure_posthoc/w17_execution_prefix_handoff.json",
+   "sha256": "af387ac1d288114c58a677b73b790e9c03753bab3c6a944e82df4cbcf1f62fc0"
+  },
+  "d285_admission": {
+   "current_by_owning_script": true,
+   "path": "results/closure_posthoc/w17_execution_resume_admission.json",
+   "sha256": "9f60d74a6ee3a0a29682d4f97ae43e8de1f4ee7e72d5fc5524d2bd511b338538"
+  },
+  "remote_observation": {
+   "observed_at_utc": "2026-12-07T00:53:59Z",
+   "path": "results/closure_posthoc/w17_execution_resume_remote_observation.json",
+   "sha256": "9dd8338d6e72a47abafc564d13205fe47671a05635b61b563a76b2488f7156cb"
+  }
+ },
+ "non_claims": [
+  "the pinned remote observation is a starting-state observation, not a live monitor",
+  "the diff and rollback arithmetic is consequence evidence, not permission to move a ref",
+  "wave-16 archive copies in the receipt slot are preserved stale bytes, not wave-17 validation",
+  "wave-13 archive files remain historical evidence and are not current-byte evidence",
+  "red, interrupted and refused ledger rows are preservation evidence, not validation",
+  "the wave-21 verifier report is context for this reevaluation, not a machine input"
+ ],
+ "schema": "malha-w17-candidate-push-endgame/1",
+ "wave": "w17",
+ "wave21_reevaluation": {
+  "closure_gate_changed_by_wave21_evidence": false,
+  "reason_code": "wave17_admission_depends_on_wave17_ref_and_fixedpoint_objects",
+  "wave21_integrated_head": "16671503b1ac61336ab27584fafa1973010d8dcc",
+  "wave21_integrated_head_is_ancestor_of_this_worktree": true,
+  "wave21_verifier_finding_used_as_machine_input": false
+ },
+ "wave_branch": "hillclimb/w17-integrated-malha"
+}

@@ -1,0 +1,284 @@
+{
+ "schema": "malha.hosted_container_dispatch_intake/1",
+ "decision": "D304",
+ "lane": "hosted-container-replication-workflow-readiness",
+ "what": "pinned intake evidence for manual/hosted container replication workflow readiness; a readiness and blockage report, never a hosted container execution or pool reproduction",
+ "generator": {
+  "path": "scripts/hosted_container_dispatch_intake.py",
+  "sha256": "7289362770c810c2c07c34aa9b688f092feedbd7cdbeda996abc01a9dca6ffb9"
+ },
+ "observation": {
+  "path": "results/repro/pool_env/hosted_container_dispatch_intake_w22/REMOTE_INTAKE_OBSERVATION.json",
+  "sha256": "3ac013de0da3b198af42d5028bff3c926e7201d84e851e5e65079d21090d295e",
+  "observed_at_utc": "2026-12-07T06:31:31Z",
+  "mutable_remote_point_in_time": true
+ },
+ "github_intake": {
+  "repository": "caiotheodoro/malha",
+  "default_branch": "main",
+  "registered_workflows": [
+   {
+    "id": 435945060,
+    "name": "repro",
+    "path": ".github/workflows/repro.yml",
+    "state": "active"
+   }
+  ],
+  "manual_workflow_lookup": {
+   "endpoint": "repos/caiotheodoro/malha/actions/workflows/repro-pool-container.yml",
+   "http_status": 404,
+   "outcome": "not_found",
+   "body_status": "404",
+   "message": "Not Found"
+  },
+  "validation_workflow_lookup": {
+   "endpoint": "repos/caiotheodoro/malha/actions/workflows/repro.yml",
+   "http_status": 200,
+   "outcome": "success",
+   "workflow_id": 435945060,
+   "path": ".github/workflows/repro.yml",
+   "state": "active"
+  },
+  "manual_container_workflow_registered_observed": false,
+  "manual_dispatch_intake_status": "blocked_registration_absent_observed"
+ },
+ "default_branch_bytes": {
+  "branch": "main",
+  "head": "9a4f9f382e71343a59dfec393aa1ef1fe8f6a942",
+  "object_present_in_clone": true,
+  "workflow_files": [],
+  "manual_container_workflow_present": false,
+  "tree": "efd4dc59f9d08affd6b96eff1a2d126bed497067"
+ },
+ "remote_refs": [
+  {
+   "ref": "hillclimb/w17-integrated-malha",
+   "expected": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+   "observed": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+   "matches_expected_exact_commit": true
+  },
+  {
+   "ref": "hillclimb/w18-integrated-malha",
+   "expected": "911a404e1a251889a5eb555436d31235933eef99",
+   "observed": "911a404e1a251889a5eb555436d31235933eef99",
+   "matches_expected_exact_commit": true
+  },
+  {
+   "ref": "hillclimb/w21-integrated-malha",
+   "expected": "16671503b1ac61336ab27584fafa1973010d8dcc",
+   "observed": "16671503b1ac61336ab27584fafa1973010d8dcc",
+   "matches_expected_exact_commit": true
+  },
+  {
+   "ref": "hillclimb/w22-integrated-malha",
+   "expected": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
+   "observed": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
+   "matches_expected_exact_commit": true
+  }
+ ],
+ "target_tree_facts": [
+  {
+   "label": "wave-17 integrated head",
+   "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+   "dispatch_ref": "hillclimb/w17-integrated-malha",
+   "object_present_in_clone": true,
+   "tree": "d43b15492c0b441457cc38f2cb88bfa63b1166ca",
+   "harness": {
+    "path": "scripts/repro_pool_container.py",
+    "sha256": "35ffcc14d73e57ff8b08673ae7ea9480b6cc629148df4adbbc4f9d5b81595417",
+    "harness_version": 2
+   },
+   "manual_container_workflow": {
+    "path": ".github/workflows/repro-pool-container.yml",
+    "present": false,
+    "sha256": null
+   },
+   "repro_workflow": {
+    "path": ".github/workflows/repro.yml",
+    "present": true,
+    "sha256": "045ad057c5bd51c7b6357b4e9adb2d0abbdc391b9ae5905dcd40d49a7a6ca0f9",
+    "static_facts": {
+     "manual_dispatch_only": false,
+     "exact_commit_input": false,
+     "checks_out_input_commit": false,
+     "full_pool_confirmation_required": false,
+     "harness_v3_guard": false,
+     "uses_container_harness_build": false,
+     "uses_container_harness_run": false,
+     "uploads_hosted_receipt": false,
+     "push_triggered": true
+    }
+   }
+  },
+  {
+   "label": "wave-18 integrated head",
+   "commit": "911a404e1a251889a5eb555436d31235933eef99",
+   "dispatch_ref": "hillclimb/w18-integrated-malha",
+   "object_present_in_clone": true,
+   "tree": "b99c73cb5fc1461734a60705b0334bc3f2e8608b",
+   "harness": {
+    "path": "scripts/repro_pool_container.py",
+    "sha256": "94029e65890d0c4af78ae5fe3328c8f725076d7dd6e516daf10e3f294393e55d",
+    "harness_version": 3
+   },
+   "manual_container_workflow": {
+    "path": ".github/workflows/repro-pool-container.yml",
+    "present": true,
+    "sha256": "afcac50e06f57398ddc972ae89ab4464df694a5669f89b8839fdb43a59124578",
+    "static_facts": {
+     "manual_dispatch_only": true,
+     "exact_commit_input": true,
+     "checks_out_input_commit": true,
+     "full_pool_confirmation_required": true,
+     "harness_v3_guard": true,
+     "uses_container_harness_build": true,
+     "uses_container_harness_run": true,
+     "uploads_hosted_receipt": true,
+     "push_triggered": false
+    }
+   },
+   "repro_workflow": {
+    "path": ".github/workflows/repro.yml",
+    "present": true,
+    "sha256": "045ad057c5bd51c7b6357b4e9adb2d0abbdc391b9ae5905dcd40d49a7a6ca0f9",
+    "static_facts": {
+     "manual_dispatch_only": false,
+     "exact_commit_input": false,
+     "checks_out_input_commit": false,
+     "full_pool_confirmation_required": false,
+     "harness_v3_guard": false,
+     "uses_container_harness_build": false,
+     "uses_container_harness_run": false,
+     "uploads_hosted_receipt": false,
+     "push_triggered": true
+    }
+   }
+  },
+  {
+   "label": "wave-21 integrated head",
+   "commit": "16671503b1ac61336ab27584fafa1973010d8dcc",
+   "dispatch_ref": "hillclimb/w21-integrated-malha",
+   "object_present_in_clone": true,
+   "tree": "28ce58a76a903a038b35a43b31c09b6016142e5a",
+   "harness": {
+    "path": "scripts/repro_pool_container.py",
+    "sha256": "94029e65890d0c4af78ae5fe3328c8f725076d7dd6e516daf10e3f294393e55d",
+    "harness_version": 3
+   },
+   "manual_container_workflow": {
+    "path": ".github/workflows/repro-pool-container.yml",
+    "present": true,
+    "sha256": "afcac50e06f57398ddc972ae89ab4464df694a5669f89b8839fdb43a59124578",
+    "static_facts": {
+     "manual_dispatch_only": true,
+     "exact_commit_input": true,
+     "checks_out_input_commit": true,
+     "full_pool_confirmation_required": true,
+     "harness_v3_guard": true,
+     "uses_container_harness_build": true,
+     "uses_container_harness_run": true,
+     "uploads_hosted_receipt": true,
+     "push_triggered": false
+    }
+   },
+   "repro_workflow": {
+    "path": ".github/workflows/repro.yml",
+    "present": true,
+    "sha256": "045ad057c5bd51c7b6357b4e9adb2d0abbdc391b9ae5905dcd40d49a7a6ca0f9",
+    "static_facts": {
+     "manual_dispatch_only": false,
+     "exact_commit_input": false,
+     "checks_out_input_commit": false,
+     "full_pool_confirmation_required": false,
+     "harness_v3_guard": false,
+     "uses_container_harness_build": false,
+     "uses_container_harness_run": false,
+     "uploads_hosted_receipt": false,
+     "push_triggered": true
+    }
+   }
+  },
+  {
+   "label": "wave-22 integrated head",
+   "commit": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
+   "dispatch_ref": "hillclimb/w22-integrated-malha",
+   "object_present_in_clone": true,
+   "tree": "8115184978051afcb493f7ac2549ba4b60d98297",
+   "harness": {
+    "path": "scripts/repro_pool_container.py",
+    "sha256": "94029e65890d0c4af78ae5fe3328c8f725076d7dd6e516daf10e3f294393e55d",
+    "harness_version": 3
+   },
+   "manual_container_workflow": {
+    "path": ".github/workflows/repro-pool-container.yml",
+    "present": true,
+    "sha256": "afcac50e06f57398ddc972ae89ab4464df694a5669f89b8839fdb43a59124578",
+    "static_facts": {
+     "manual_dispatch_only": true,
+     "exact_commit_input": true,
+     "checks_out_input_commit": true,
+     "full_pool_confirmation_required": true,
+     "harness_v3_guard": true,
+     "uses_container_harness_build": true,
+     "uses_container_harness_run": true,
+     "uploads_hosted_receipt": true,
+     "push_triggered": false
+    }
+   },
+   "repro_workflow": {
+    "path": ".github/workflows/repro.yml",
+    "present": true,
+    "sha256": "045ad057c5bd51c7b6357b4e9adb2d0abbdc391b9ae5905dcd40d49a7a6ca0f9",
+    "static_facts": {
+     "manual_dispatch_only": false,
+     "exact_commit_input": false,
+     "checks_out_input_commit": false,
+     "full_pool_confirmation_required": false,
+     "harness_v3_guard": false,
+     "uses_container_harness_build": false,
+     "uses_container_harness_run": false,
+     "uploads_hosted_receipt": false,
+     "push_triggered": true
+    }
+   }
+  }
+ ],
+ "existing_hosted_machinery_reading": {
+  "repro_workflow_registered_observed": true,
+  "repro_workflow_push_triggered_in_wave22_tree": true,
+  "repro_workflow_invokes_container_harness": false,
+  "manual_container_workflow_push_triggered_in_wave22_tree": false,
+  "manual_container_workflow_statically_wired_in_wave22_tree": true,
+  "existing_lawful_hosted_container_replication_machinery_observed": false
+ },
+ "intake_decision": {
+  "readiness_state": "static_wiring_present_but_manual_registration_absent_observed",
+  "execution_state": "not_executed_no_hosted_container_replication_evidence",
+  "existing_lawful_hosted_container_machinery_without_external_branch_action": "none_observed",
+  "blocking_facts": [
+   "the GitHub workflow lookup/list observation has no repro-pool-container workflow registration",
+   "the registered push workflow is validation machinery and does not invoke the container harness"
+  ],
+  "corroborating_facts": [
+   "the pinned default-branch head has no .github/workflows/repro-pool-container.yml bytes"
+  ],
+  "worker_branch_boundary": "this lane may commit and push only its own worker branch; it does not move main or a release ref",
+  "execution_boundary": "even a later valid hosted receipt is exact-scope GitHub-hosted evidence only, never third-party execution"
+ },
+ "evidence_boundary": {
+  "is_hosted_container_execution": false,
+  "is_container_pool_reproduction": false,
+  "is_full_pool_reproduction": false,
+  "is_third_party_execution": false,
+  "is_workflow_dispatch": false,
+  "is_owner_action_or_default_branch_change": false,
+  "proves_registration_impossible_after_observation": false
+ },
+ "reading": [
+  "Static workflow bytes in a hillclimb branch are wiring, not GitHub registration and not execution.",
+  "The pinned API observation lists no repro-pool-container workflow registration and the direct workflow lookup is absent; no dispatch was attempted.",
+  "The registered repro workflow is validation machinery, not container replication machinery, in the wave-22 tree facts inspected here.",
+  "No new push-triggered container workflow was authored or executed; the ability to author one later is not existing machinery.",
+  "This artifact does not prove a future remote state. It is intake evidence at its pinned observation time only."
+ ]
+}

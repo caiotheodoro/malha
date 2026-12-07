@@ -649,7 +649,7 @@
   }
  ],
  "input_dossier": {
-  "canonical_sha256": "6b4c5f1f3f4f2f6d2ff26c5829a42f370f22f4e7b9c278f0590287d13ce79079",
+  "canonical_sha256": "bc90b8cf333e05dc308846d946b1a489e00120443947b4f2c52187df2f41bd32",
   "currency_rule": "the committed dossier must byte-equal the dossier rebuilt from current inputs before this packet is accepted",
   "generated_by": "scripts/owner_decision_execution_dossier.py",
   "path": "results/owner_decision_execution_dossier/DOSSIER.json",
@@ -3668,12 +3668,10 @@
      ],
      "levels_computed": 2,
      "second_order_files": [
-      "docs/PUBLICATION_EVIDENCE_PACKAGE.md",
       "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
       "release/hf-v2.2/UPLOAD_PLAN.json",
       "release/hf-v2.2/UPLOAD_PLAN.md",
       "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json",
-      "results/release/publication_evidence_package.json",
       "results/v22_scientific_boundary/scientific_boundary.json",
       "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
       "results/v3x_seed521/OWNER_PACKAGE.json",
@@ -3824,22 +3822,22 @@
     "self_generated_not_byte_pinned": [],
     "stable_byte_pinned": [
      {
-      "bytes": 41147,
+      "bytes": 41048,
       "exists": true,
       "expected": "present",
       "path": "results/revenue_field_execution/execution.json",
       "pinning": "byte_pinned_stable_input_or_upstream_artifact",
       "role": "execution consequences and transcripts of the revenue-field choice",
-      "sha256": "952c25240150c0ea0277aafddcebfbdfef6493d9ffb84bfe8d4959a7dc195cda"
+      "sha256": "b494ac86cd0c8d2554a7e5083cea8894397ffbffacdd68bf48f9891ac632b3a8"
      },
      {
-      "bytes": 21340,
+      "bytes": 21244,
       "exists": true,
       "expected": "present",
       "path": "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
       "pinning": "byte_pinned_stable_input_or_upstream_artifact",
       "role": "human rendering of execution consequences",
-      "sha256": "3db68759ce6104d29e3b54c27b633ffd0a5bd1630c51ba1398498c32adc70230"
+      "sha256": "aac2ec5e6034160fa7bd9ebb4189667608256010d788a65b860c3923745d1586"
      },
      {
       "bytes": 27108,

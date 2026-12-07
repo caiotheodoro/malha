@@ -1,0 +1,813 @@
+"""Machine-readable dependency model for an open release-order CI layer (D292).
+
+    uv run python results/ci/release_ci_openlayer_model.py write   # committed model + rendering
+    uv run python results/ci/release_ci_openlayer_model.py check   # byte and semantic check
+    uv run python results/ci/release_ci_openlayer_model.py probe   # live integration state, stdout only
+
+The wave-21 verifier's release-order finding is precise: the ordering verdict can be
+OPEN rather than STALE while the CI layer is still lawfully open. The slot then holds
+wave-16 bytes, those bytes are preserved in the wave-16 archive, and wave 17 is still
+the one open wave whose fixed-point resume is blocked before its first candidate push.
+That state is easy to mishandle in three ways: copy or overwrite receipt bytes as if
+they were current validation, treat exact-head evidence as closure, or treat work on the
+blocked wave-17 branch as closure of a later integration wave.
+
+This file separates four things that the existing programs already enforce separately:
+
+  - the D107 release-order layers (`scripts/release_ordering.py`);
+  - the one-slot receipt transition rule (`results/ci/slot_transition.py`);
+  - the resumable fixed-point execution order (`results/ci/closure_fixedpoint.py`); and
+  - the pinned wave-17 admission evidence (D285).
+
+`write` commits no state of HEAD: the model is intentionally fixed-point-safe. `probe`
+is the live machine-readable view an integrator reads before acting; it writes nothing.
+Nothing here closes a wave, replaces a receipt, validates a tree, contacts a remote, or
+relaxes the owning gates. The verdict for a release head remains `make release-order`;
+the verdict for a wave fixed point remains the fixed-point check.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import ci_validate as ci
+import closing_record as cr
+import closure_fixedpoint as cf
+import release_ordering as ro
+
+OUT_DIR = HERE / "release_ci_openlayer"
+MODEL_PATH = OUT_DIR / "MODEL.json"
+README_PATH = OUT_DIR / "README.md"
+SCHEMA = "malha-release-ci-openlayer-dependency-model/1"
+PROBE_SCHEMA = "malha-release-ci-openlayer-probe/1"
+DECISION = "D292"
+LANE = "release-ci-receipt-openlayer-lawful-closure"
+W17_ADMISSION = "results/closure_posthoc/w17_execution_resume_admission.json"
+SLOT_FILES = tuple(f"{ci.CI_DIR}/{Path(p).name}" for p in cf.SLOT_FILES)
+RECEIPT_FILES = tuple(ci.RECEIPTS)
+HARD_EDGE_TYPES = {"content_dependency", "content_hash_coverage", "execution_order", "permission_precondition"}
+EDGE_TYPES = HARD_EDGE_TYPES | {"evidence_input_not_sufficient"}
+EDGE_SPECS = (
+    ("e_source_index", "source_tree_committed", "release_index_current", "content_dependency",
+     "the index layer may name only a committed source tree", "D107"),
+    ("e_index_preflight", "release_index_current", "paper_preflight_current", "content_dependency",
+     "the preflight quotes the source commit that the indexes name", "D107"),
+    ("e_index_cross_gzip", "release_index_current", "cross_gzip_current", "content_dependency",
+     "the cross-gzip receipt is measured from the source commit that the indexes name", "D107"),
+    ("e_index_offline_proof", "release_index_current", "offline_proof_current", "content_dependency",
+     "the offline-proof package section is measured from the source commit that the indexes name", "D156"),
+    ("e_preflight_coverage", "paper_preflight_current", "ci_receipts_current", "content_hash_coverage",
+     "the preflight is outside results/ci, so the CI receipt content hash covers its bytes", "D080"),
+    ("e_cross_gzip_coverage", "cross_gzip_current", "ci_receipts_current", "content_hash_coverage",
+     "the cross-gzip evidence is outside results/ci, so the CI receipt content hash covers its bytes", "D080"),
+    ("e_offline_proof_coverage", "offline_proof_current", "ci_receipts_current", "content_hash_coverage",
+     "the offline-proof evidence is outside results/ci, so the CI receipt content hash covers its bytes", "D080"),
+    ("e_downstream_before_receipts", "downstream_release_evidence_current", "ci_receipts_current", "content_hash_coverage",
+     "release-derived evidence is outside results/ci and therefore inside the content hash the receipts name", "D280"),
+    ("e_push_before_local", "exact_contents_pushed", "local_full_receipt_current", "execution_order",
+     "the fixed-point order pushes the exact contents before running the closing local receipt", "D133"),
+    ("e_push_before_hosted", "exact_contents_pushed", "hosted_exact_head_observed", "execution_order",
+     "hosted exact-head evidence cannot exist before the exact contents are pushed", "D272"),
+    ("e_hosted_observation_before_fetch", "hosted_exact_head_observed", "hosted_receipts_atomically_fetched", "execution_order",
+     "the completed successful exact-head run is observed before its two artifacts are fetched", "D272"),
+    ("e_local_receipt", "local_full_receipt_current", "ci_receipts_current", "execution_order",
+     "the local receipt is one of the three receipt slots the CI layer reads", "D080"),
+    ("e_hosted_receipts", "hosted_receipts_atomically_fetched", "ci_receipts_current", "execution_order",
+     "the exact hosted run supplies both job receipts transactionally", "D272"),
+    ("e_wave17_execution_produces_ci", "wave17_fixedpoint_execution", "wave17_ci_receipts_current", "execution_order",
+     "when wave 17 is the wave whose order is being walked, its fixed point is what produces current slot receipts for wave 17", "D133"),
+    ("e_wave17_receipts_before_wave17_complete", "wave17_ci_receipts_current", "wave17_fixedpoint_complete", "execution_order",
+     "wave-17 fixed-point completion includes its own current receipts and does not satisfy another wave's CI layer", "D133"),
+    ("e_receipts_before_closure_record", "ci_receipts_current", "release_closure_record_current", "execution_order",
+     "the closure record names a tree whose CI layer already holds", "D107"),
+    ("e_record_before_release_claim", "release_closure_record_current", "release_order_closed_claim", "execution_order",
+     "release-order closure is claimed only from a current closure record and check", "D107"),
+    ("e_preserve_satisfies_overwrite_guard", "historical_slot_bytes_preserved", "slot_overwrite_guard", "permission_precondition",
+     "archived active bytes may be replaced because the only copy is not destroyed", "D190"),
+    ("e_current_run_satisfies_overwrite_guard", "current_run_slot_bytes", "slot_overwrite_guard", "permission_precondition",
+     "bytes already belonging to the closing run being continued may be replaced by that run", "D133"),
+    ("e_guard_before_slot_transfer", "slot_overwrite_guard", "slot_transfer", "permission_precondition",
+     "the runbook's slot-overwrite guard must hold before the active slot changes", "D190"),
+    ("e_admission_before_wave17_resume", "wave17_fixedpoint_admission", "wave17_fixedpoint_execution", "permission_precondition",
+     "wave-17 receipt production resumes only after the pinned admission gate holds", "D285"),
+    ("e_slot_inside_wave17_execution", "slot_transfer", "wave17_fixedpoint_execution", "execution_order",
+     "the slot transfer is a step of the wave-17 fixed point, not a manual integration shortcut", "D133/D190"),
+    ("e_exact_evidence_before_wave17_complete", "exact_head_validation_evidence", "wave17_fixedpoint_complete", "execution_order",
+     "the D285 ordered gate owes exact-head validation at the later tail step before the tail push", "D285"),
+    ("e_execution_before_wave17_complete", "wave17_fixedpoint_execution", "wave17_fixedpoint_complete", "execution_order",
+     "fixed-point completion is a state of the executed walk and its checks", "D148"),
+    ("e_complete_before_wave17_archive", "wave17_fixedpoint_complete", "wave17_archive_committed", "execution_order",
+     "a wave is archived only after its closing record exists in the slot commit", "D190"),
+    ("e_archive_before_later_slot_owner", "wave17_archive_committed", "later_wave_slot_ownership", "permission_precondition",
+     "one slot serves one wave: the earlier wave is archived before a later wave owns the slot", "D190"),
+    ("e_exact_evidence_not_closure", "exact_head_validation_evidence", "release_order_closed_claim", "evidence_input_not_sufficient",
+     "exact-head validation is an input an integrator may cite, but it is not sufficient for closure", "D168/D272"),
+)
+REQUIRED_EDGES = tuple((source, target, typ) for _id, source, target, typ, _meaning, _authority in EDGE_SPECS)
+REQUIRED_NON_SUBSTITUTIONS = (
+    "wave16_archived_receipts_are_not_current_wave_evidence",
+    "wave17_closure_is_not_wave21_closure",
+    "exact_head_evidence_is_not_release_closure",
+    "green_hosted_evidence_is_not_a_wave_record",
+    "red_wave17_evidence_is_failure_evidence",
+)
+
+
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def dumps(obj: dict) -> str:
+    return json.dumps(obj, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
+
+
+def read_bytes(rel: str) -> bytes:
+    return (ROOT / rel).read_bytes()
+
+
+def read_json(rel: str) -> dict:
+    return json.loads(read_bytes(rel))
+
+
+def git(*args: str, check: bool = True) -> str:
+    p = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=False)
+    if check and p.returncode != 0:
+        raise SystemExit(f"git {' '.join(args)}: {p.stderr.strip()}")
+    return p.stdout.strip()
+
+
+def relpath(path: Path) -> str:
+    return path.relative_to(ROOT).as_posix()
+
+
+PROGRAM_INPUTS = (
+    "scripts/release_ordering.py",
+    "scripts/ci_validate.py",
+    "results/ci/closure_runbook.py",
+    "results/ci/closure_fixedpoint.py",
+    "results/ci/slot_transition.py",
+    "results/ci/closing_record.py",
+    "results/ci/final_head_tests.py",
+    "results/ci/final_head_export.py",
+    W17_ADMISSION,
+)
+
+
+def input_hashes() -> dict[str, str]:
+    return {rel: sha256(read_bytes(rel)) for rel in PROGRAM_INPUTS}
+
+
+def open_wave() -> str:
+    waves = [w for w, (_directory, ref, _out) in cr.WAVES.items() if ref == "HEAD"]
+    if len(waves) != 1:
+        raise SystemExit(f"closing_record.py has {len(waves)} open waves, expected one")
+    return waves[0]
+
+
+def node(node_id: str, kind: str, scope: str, meaning: str, evidence: str | None = None) -> dict:
+    out = {"id": node_id, "kind": kind, "scope": scope, "meaning": meaning}
+    if evidence:
+        out["evidence"] = evidence
+    return out
+
+
+def edge(edge_id: str, source: str, target: str, edge_type: str, meaning: str, authority: str) -> dict:
+    return {"id": edge_id, "from": source, "to": target, "type": edge_type,
+            "meaning": meaning, "authority": authority}
+
+
+def dependency_nodes() -> list[dict]:
+    return [
+        node("source_tree_committed", "state", "release_order",
+             "every source input is committed; the release indexes may then choose a source commit"),
+        node("release_index_current", "artifact_state", "release_order",
+             "both release indexes name one source commit and the upload plan is current",
+             "scripts/release_ordering.py:index_layer"),
+        node("paper_preflight_current", "artifact_state", "release_order",
+             "the paper preflight quotes the same source commit",
+             "scripts/release_ordering.py:preflight_layer"),
+        node("cross_gzip_current", "artifact_state", "release_order",
+             "the cross-gzip receipt was measured from that source commit with the builders of the tree",
+             "scripts/release_ordering.py:cross_gzip_layer"),
+        node("offline_proof_current", "artifact_state", "release_order",
+             "the offline-proof package section was measured from that source commit and its own check holds",
+             "scripts/release_ordering.py:offline_proof_layer"),
+        node("downstream_release_evidence_current", "artifact_state", "release_order",
+             "the exactly named release-derived owner/publication evidence is regenerated before CI receipts"),
+        node("exact_contents_pushed", "external_state", "ci",
+             "the exact contents to be validated are the contents the hosted workflow can run"),
+        node("hosted_exact_head_observed", "external_state", "ci",
+             "one completed successful hosted run of the exact head is observed"),
+        node("local_full_receipt_current", "receipt_state", "ci",
+             "the local full-tier receipt is green, clean, current and a fresh run of the open wave"),
+        node("hosted_receipts_atomically_fetched", "receipt_state", "ci",
+             "both job receipts of the exact hosted run are fetched and validated transactionally"),
+        node("ci_receipts_current", "layer_state", "release_order",
+             "all three active receipt slots are green, about the validated contents and not moved archived bytes"),
+        node("release_closure_record_current", "artifact_state", "release_order",
+             "results/ci/RELEASE_CLOSURE.json is the closure record of the same validated contents"),
+        node("release_order_closed_claim", "claim", "release_order",
+             "the limited claim that the D107 release-order layers hold; not a wave-closure claim"),
+        node("historical_slot_bytes_preserved", "guard", "slot",
+             "every byte sequence active in the slot is also preserved as tracked historical evidence"),
+        node("current_run_slot_bytes", "guard", "slot",
+             "active slot bytes are already part of the closing run being continued"),
+        node("slot_overwrite_guard", "guard", "slot",
+             "each active slot file is archived or belongs to the current closing run in the sense of closure_runbook.slot_problems"),
+        node("slot_transfer", "mutation", "slot",
+             "the active slot is replaced by the owning runbook/fixed-point step, never by hand"),
+        node("wave17_fixedpoint_admission", "external_gate", "wave17",
+             "the wave-17 branch advertises the fixed-point candidate or a certified fixed-point descendant",
+             W17_ADMISSION),
+        node("wave17_fixedpoint_execution", "process", "wave17",
+             "the fixed-point walk resumes on the wave-17 branch and produces that wave's receipts"),
+        node("wave17_ci_receipts_current", "layer_state", "wave17",
+             "the active receipt slots are green, current and fresh for the wave-17 contents being closed"),
+        node("wave17_fixedpoint_complete", "state", "wave17",
+             "the wave-17 fixed point reaches receipts closure, closing outcome and tail push"),
+        node("wave17_archive_committed", "state", "slot",
+             "wave-17 slot evidence has been archived byte-for-byte by the slot-transition machinery"),
+        node("later_wave_slot_ownership", "permission", "slot",
+             "a later wave may own the one active slot only after the earlier open wave is archived"),
+        node("exact_head_validation_evidence", "evidence", "integration",
+             "stored exact-head local or hosted validation evidence; useful evidence, not a closure record"),
+        node("wave21_wave_closure_claim", "claim", "wave21",
+             "a wave-21 wave-closure claim with a registry entry, receipts, record, outcome and fixed-point check"),
+    ]
+
+
+def dependency_edges() -> list[dict]:
+    return [edge(*row) for row in EDGE_SPECS]
+
+
+def non_substitution_rules() -> list[dict]:
+    return [
+        {"id": "wave16_archived_receipts_are_not_current_wave_evidence",
+         "rule": "a byte-identical wave-16 archived receipt in the active slot is historical evidence only",
+         "because": "the open wave must produce fresh receipts after the last archive",
+         "enforced_by": ["scripts/ci_validate.py:moved_receipt_report", "results/ci/slot_transition.py"]},
+        {"id": "wave17_closure_is_not_wave21_closure",
+         "rule": "completion of the blocked wave-17 fixed point would close wave 17 only",
+         "because": "wave names, branches, ledgers, records and content hashes are distinct",
+         "enforced_by": ["results/ci/closing_record.py", "results/ci/closure_fixedpoint.py"]},
+        {"id": "exact_head_evidence_is_not_release_closure",
+         "rule": "stored exact-head validation rows do not write the active receipt slots or RELEASE_CLOSURE.json",
+         "because": "evidence preservation and the D107 closure layer are different artifacts",
+         "enforced_by": ["results/ci/final_head_tests.py", "results/ci/final_head_export.py",
+                         "scripts/release_ordering.py"]},
+        {"id": "green_hosted_evidence_is_not_a_wave_record",
+         "rule": "a green run of an integration branch is not the wave's closing record",
+         "because": "the record is rendered from the wave's slot receipts and fixed-point outcome",
+         "enforced_by": ["results/ci/closing_record.py", "results/ci/closure_endgame.py"]},
+        {"id": "red_wave17_evidence_is_failure_evidence",
+         "rule": "stored red wave-17 hosted evidence is preserved failure evidence and validates no candidate",
+         "because": "the D285 admission artifact labels it present_as_failure_evidence",
+         "enforced_by": ["scripts/w17_closure_resume_admission.py"]},
+    ]
+
+
+def lawful_moves(w17: dict) -> list[dict]:
+    first = w17["admission"]["first_unheld_precondition"]
+    return [
+        {"id": "leave_ci_layer_open_and_report_it",
+         "status": "lawful_now",
+         "writes": [],
+         "runs": ["make release-order"],
+         "claim_permitted": "the CI layer is open; exact-head evidence, if any, is evidence only",
+         "claim_forbidden": "closure of the release head or of any wave",
+         "why": "an open layer is a truthful fixed point when its preconditions are absent"},
+        {"id": "integrate_source_and_restart_release_order",
+         "status": "lawful_when_source_moves",
+         "writes": ["source commits", "release/", "paper/arxiv/PREFLIGHT.json", "docs/PAPER_PREFLIGHT.md",
+                    "results/release/hf_cross_gzip.json", "docs/HF_CROSS_GZIP.md",
+                    "results/release/hf_offline_proof.json", "docs/HF_OFFLINE_PROOF.md"],
+         "runs": ["make release-refresh", "make paper-preflight", "make hf-cross-gzip", "make hf-offline-proof"],
+         "claim_permitted": "the named layer is current after its owning check passes",
+         "claim_forbidden": "CI receipt currency or closure before the CI layer itself holds",
+         "why": "source movement makes the ordering stale and restarts the D107 order at the index"},
+        {"id": "collect_exact_head_validation_without_slot_transfer",
+         "status": "lawful_evidence_advancement",
+         "writes": ["<git dir>/final-head-tests/<commit>.jsonl (local rows, untracked)",
+                    "<git dir>/final-head-export/ (exported bundles, untracked)",
+                    "results/ci/final_head_local/<commit>/<bundle-hash>.json (only through final-head-export-store)"],
+         "runs": ["make final-head-tests-run", "make final-head-tests-observe",
+                  "make final-head-export OUT=<file>", "make final-head-export-store BUNDLE=<file>"],
+         "does_not_write": list(SLOT_FILES) + ["results/ci/RELEASE_CLOSURE.json"],
+         "claim_permitted": "the exact head was or was not validated in the stored row",
+         "claim_forbidden": "release-order closure, wave closure, or currency of the active receipt slot",
+         "why": "final-head evidence can advance while the one slot remains owned by the open wave"},
+        {"id": "resume_wave17_fixedpoint_closure",
+         "status": "blocked_now",
+         "blocked_by": first,
+         "branch": w17["wave_branch"],
+         "writes": ["results/ci/walks/w17.jsonl", "results/ci/W17_CLOSING.md",
+                    "results/ci/W17_CLOSING_OUTCOME.md", *SLOT_FILES],
+         "runs": ["make closure-fixedpoint-run CLOSURE_WAVE=w17 CLOSURE_SESSION=<session>"],
+         "claim_permitted": "wave-17 fixed-point progress after the admission gate holds",
+         "claim_forbidden": "wave-21 closure or validation of another integration head",
+         "why": "the pinned D285 artifact blocks resume before the first candidate push"},
+        {"id": "transfer_active_slot",
+         "status": "not_lawful_now",
+         "preconditions_all": ["slot_overwrite_guard", "wave17_fixedpoint_admission",
+                                "owning fixed-point slot step"],
+         "slot_overwrite_guard_any_of": ["historical_slot_bytes_preserved", "current_run_slot_bytes"],
+         "writes": list(SLOT_FILES),
+         "claim_permitted": "the bytes now in the slot are the output of the open wave's current run",
+         "claim_forbidden": "copying archived bytes forward, hand-editing a content hash, or deleting the archive",
+         "why": "preservation is necessary but not sufficient; the owning wave's fixed point must be admitted"},
+        {"id": "archive_wave17_and_hand_over_slot",
+         "status": "blocked_now",
+         "blocked_by": "wave17_fixedpoint_execution incomplete",
+         "writes": ["results/ci/w17/", "results/ci/slot_transition/TRANSITION.json"],
+         "runs": ["uv run python results/ci/slot_transition.py archive --wave w17"],
+         "claim_permitted": "wave-17 historical evidence is archived",
+         "claim_forbidden": "closure or validation of a later wave by the act of archiving wave 17",
+         "why": "only after this hand-over can a later wave lawfully own the one slot"},
+        {"id": "claim_wave21_wave_closure",
+         "status": "forbidden_in_this_tree",
+         "writes": [],
+         "missing": ["a closing_record.py registry entry for w21",
+                     "wave21 slot ownership after earlier waves are archived",
+                     "green current wave21 slot receipts",
+                     "W21_CLOSING.md and W21_CLOSING_OUTCOME.md",
+                     "a passing wave21 fixed-point check"],
+         "claim_permitted": "nothing",
+         "claim_forbidden": "wave-21 closure",
+         "why": "none of the artifacts that could constitute that claim exists, and no other evidence substitutes for them"},
+    ]
+
+
+def build_model() -> dict:
+    w17 = read_json(W17_ADMISSION)
+    ow = open_wave()
+    layers = [{"name": name, "path_prefixes": list(prefixes), "exact_paths": list(exact),
+               "written_by": step, "may_name": may}
+              for name, prefixes, exact, step, may in ro.LAYERS]
+    nodes = dependency_nodes()
+    edges = dependency_edges()
+    model = {
+        "schema": SCHEMA,
+        "decision": DECISION,
+        "lane": LANE,
+        "generated_artifact": True,
+        "depends_on_head": False,
+        "purpose": ("exact machine-readable ordering and dependency boundary for advancing an integration "
+                    "while the release-order CI layer is lawfully open"),
+        "generated_by": {"path": relpath(Path(__file__).resolve()), "sha256": sha256(Path(__file__).read_bytes())},
+        "semantic_inputs_sha256": input_hashes(),
+        "release_order": {
+            "authority_command": "make release-order",
+            "status_json_command": "uv run python scripts/release_ordering.py status --json <path>",
+            "layers": layers,
+            "downstream_evidence_paths": list(ro.PROOF_DOWNSTREAM),
+            "downstream_evidence_semantics": ("not source and not a D107 layer; regenerate after the proof "
+                                               "layer and before CI receipts because the receipt content hash covers it"),
+            "preflight_and_cross_gzip_may_be_swapped": True,
+            "ci_layer_receipts": list(RECEIPT_FILES),
+        },
+        "one_slot_contract": {
+            "slot_files": list(SLOT_FILES),
+            "receipt_files": list(RECEIPT_FILES),
+            "open_wave": ow,
+            "open_wave_branch": cr.branch_of(ow),
+            "open_wave_record": f"results/ci/{ow.upper()}_CLOSING.md",
+            "waves_closed_by_earlier_order": dict(cr.CLOSED_BY_EARLIER_ORDER),
+            "rule": ("one active slot serves one wave; archived bytes are immutable historical evidence, "
+                     "never fresh evidence of the open wave"),
+            "replacement_rule": ("the active slot may change only through the owning runbook/fixed-point step "
+                                  "when closure_runbook.slot_problems permits every replaced file: its bytes are "
+                                  "archived, or they already belong to the closing run being continued"),
+            "overwrite_guard_any_of": ["historical_slot_bytes_preserved", "current_run_slot_bytes"],
+        },
+        "wave17_evidence": {
+            "artifact": W17_ADMISSION,
+            "artifact_sha256": sha256(read_bytes(W17_ADMISSION)),
+            "wave": w17["wave"],
+            "wave_branch": w17["wave_branch"],
+            "candidate_commit": w17["candidate_commit"],
+            "red_open_head": w17["red_open_head"],
+            "admission": dict(w17["admission"]),
+            "receipts_closed_rows": w17["facts"]["ledger"]["receipts_closed_rows"],
+            "slot_files_at_candidate": w17["facts"]["slot_files_at_candidate"],
+            "downstream_closure_completion_evidence": w17["facts"]["downstream_closure_completion_evidence"],
+            "non_claims": list(w17["non_claims"]),
+        },
+        "dependency_model": {
+            "nodes": nodes,
+            "edges": edges,
+            "hard_edge_types": sorted(HARD_EDGE_TYPES),
+            "fixedpoint_execution_order": list(cf.ORDER),
+            "fixedpoint_order_scope": ("the serialization the resumable fixed point uses; it is stricter than "
+                                       "the conceptual partial order where D107 says preflight and cross-gzip may swap"),
+        },
+        "non_substitution_rules": non_substitution_rules(),
+        "lawful_integration_moves": lawful_moves(w17),
+        "claim_boundaries": {
+            "release_order_closed_claim": {
+                "currently_asserted_by_this_model": False,
+                "requires_terminal_artifacts": list(RECEIPT_FILES) + ["results/ci/RELEASE_CLOSURE.json"],
+                "authority": "make release-order and make release-closure-check at the intended head",
+                "not_satisfied_by": ["exact-head stored evidence alone", "a green unrelated hosted run",
+                                      "wave16 archived receipts", "wave17 fixed-point progress"],
+            },
+            "wave21_closure_claim": {
+                "currently_supported": False,
+                "missing": ["closing_record.py registry entry for w21",
+                            "lawful wave21 ownership of the one slot",
+                            "green current wave21 slot receipts",
+                            "results/ci/W21_CLOSING.md",
+                            "results/ci/W21_CLOSING_OUTCOME.md",
+                            "passing wave21 fixed-point check"],
+                "not_implied_by": ["release_order OPEN", "release_order closed",
+                                    "exact-head validation evidence", "wave17 closure",
+                                    "green integration-branch hosted evidence"],
+            },
+            "historical_receipts": {
+                "overwrite_forbidden_when": "the active bytes are the only tracked copy",
+                "copy_forward_forbidden_even_when": "the same bytes exist in an archive",
+                "archive_rewrite_forbidden": True,
+            },
+        },
+        "negative_controls": [
+            {"id": "remove_preservation_precondition", "expected": "model invalid"},
+            {"id": "permit_wave21_closure_claim", "expected": "model invalid"},
+            {"id": "substitute_wave17_closure_for_wave21", "expected": "model invalid"},
+            {"id": "drop_exact_evidence_not_sufficient_edge", "expected": "model invalid"},
+            {"id": "cycle_hard_dependencies", "expected": "model invalid"},
+        ],
+    }
+    return model
+
+
+def topological_problems(nodes: list[dict], edges: list[dict]) -> list[str]:
+    ids = {n["id"] for n in nodes}
+    bad = []
+    for e in edges:
+        if e["type"] not in EDGE_TYPES:
+            bad.append(f"edge {e['id']} has unknown type {e['type']!r}")
+        for end in ("from", "to"):
+            if e[end] not in ids:
+                bad.append(f"edge {e['id']} names missing node {e[end]!r}")
+    hard = {n["id"]: [] for n in nodes}
+    for e in edges:
+        if e["type"] in HARD_EDGE_TYPES and e["from"] in hard and e["to"] in hard:
+            hard[e["from"]].append(e["to"])
+    seen, stack = set(), set()
+
+    def visit(n: str) -> bool:
+        if n in stack:
+            return False
+        if n in seen:
+            return True
+        stack.add(n)
+        for m in hard.get(n, []):
+            if not visit(m):
+                return False
+        stack.remove(n)
+        seen.add(n)
+        return True
+
+    for n in hard:
+        if n not in seen and not visit(n):
+            bad.append("hard dependency edges have a cycle")
+            break
+    return bad
+
+
+def model_problems(model: dict) -> list[str]:
+    bad = []
+    if model.get("schema") != SCHEMA:
+        bad.append("schema mismatch")
+    if model.get("decision") != DECISION:
+        bad.append("decision mismatch")
+    nodes = model.get("dependency_model", {}).get("nodes", [])
+    edges = model.get("dependency_model", {}).get("edges", [])
+    ids = [n.get("id") for n in nodes]
+    if len(ids) != len(set(ids)):
+        bad.append("duplicate node id")
+    bad += topological_problems(nodes, edges)
+    have = {(e.get("from"), e.get("to"), e.get("type")) for e in edges}
+    for source, target, typ in REQUIRED_EDGES:
+        if (source, target, typ) not in have:
+            bad.append(f"missing required edge {source}->{target} ({typ})")
+    rules = {r.get("id") for r in model.get("non_substitution_rules", [])}
+    for rule in REQUIRED_NON_SUBSTITUTIONS:
+        if rule not in rules:
+            bad.append(f"missing non-substitution rule {rule}")
+    closure = model.get("claim_boundaries", {}).get("wave21_closure_claim", {})
+    if closure.get("currently_supported") is not False:
+        bad.append("the wave-21 closure claim is not forbidden")
+    if closure.get("not_implied_by") == []:
+        bad.append("the wave-21 non-implication list is empty")
+    moves = model.get("lawful_integration_moves", [])
+    by_id = {m.get("id"): m for m in moves}
+    if by_id.get("claim_wave21_wave_closure", {}).get("status") != "forbidden_in_this_tree":
+        bad.append("the wave-21 closure move is not forbidden_in_this_tree")
+    transfer = by_id.get("transfer_active_slot", {})
+    for needed in ("slot_overwrite_guard", "wave17_fixedpoint_admission"):
+        if needed not in transfer.get("preconditions_all", []):
+            bad.append(f"slot transfer lacks precondition {needed}")
+    for alternative in ("historical_slot_bytes_preserved", "current_run_slot_bytes"):
+        if alternative not in transfer.get("slot_overwrite_guard_any_of", []):
+            bad.append(f"slot transfer lacks overwrite-guard alternative {alternative}")
+    w17 = read_json(W17_ADMISSION)
+    recorded = model.get("wave17_evidence", {})
+    if recorded.get("admission") != w17.get("admission"):
+        bad.append("the model's wave-17 admission block is not the pinned artifact's")
+    if recorded.get("artifact_sha256") != sha256(read_bytes(W17_ADMISSION)):
+        bad.append("the wave-17 admission hash binding moved")
+    if model.get("one_slot_contract", {}).get("open_wave") != open_wave():
+        bad.append("the model's open wave is not closing_record.py's")
+    want_layers = [(n, tuple(p), tuple(x), s, m) for n, p, x, s, m in ro.LAYERS]
+    got_layers = [(r.get("name"), tuple(r.get("path_prefixes", ())), tuple(r.get("exact_paths", ())),
+                   r.get("written_by"), r.get("may_name"))
+                  for r in model.get("release_order", {}).get("layers", [])]
+    if got_layers != want_layers:
+        bad.append("the release-order layers are not release_ordering.py's")
+    if model.get("dependency_model", {}).get("fixedpoint_execution_order") != list(cf.ORDER):
+        bad.append("the fixed-point execution order is not closure_fixedpoint.py's")
+    if model.get("semantic_inputs_sha256") != input_hashes():
+        bad.append("a semantic input hash is not current")
+    return bad
+
+
+def render(model: dict) -> str:
+    w17 = model["wave17_evidence"]
+    lines = [
+        "# Release CI open-layer dependency model (generated)",
+        "",
+        (f"Generated by `results/ci/release_ci_openlayer_model.py` ({model['decision']}). "
+         "The JSON beside this page is the machine-readable artifact. It is operational "
+         "ordering evidence, not validation, not a release closure and not a wave closure. "
+         "It deliberately depends on no HEAD hash; `probe` prints the live state and writes nothing."),
+        "",
+        "## Pinned open-wave state",
+        "",
+        (f"- open wave in `closing_record.py`: `{model['one_slot_contract']['open_wave']}` "
+         f"(`{model['one_slot_contract']['open_wave_branch']}`)"),
+        f"- wave-17 admission verdict: `{w17['admission']['verdict']}`",
+        f"- resume now: `{w17['admission']['resume_now']}`",
+        f"- first unheld precondition: `{w17['admission']['first_unheld_precondition']}`",
+        f"- fixed-point candidate: `{w17['candidate_commit']}`",
+        f"- red open head in the pinned observation: `{w17['red_open_head']}`",
+        "",
+        ("The stored wave-17 red rows remain failure evidence. They validate no candidate, "
+         "and wave-17 closure would not be wave-21 closure."),
+        "",
+        ("The slot-overwrite guard has exactly the two alternatives the runbook enforces: "
+         "the bytes are already archived, or they already belong to the closing run being "
+         "continued. Permission to overwrite is not receipt greenness and not wave provenance."),
+        "",
+        "## Release-order layers",
+        "",
+        "| layer | written by | may name |",
+        "|---|---|---|",
+    ]
+    for row in model["release_order"]["layers"]:
+        lines.append(f"| `{row['name']}` | `{row['written_by']}` | {row['may_name']} |")
+    lines += [
+        "",
+        ("Preflight and cross-gzip may be swapped in the D107 runbook. The fixed-point "
+         "execution order is nevertheless serialized exactly as the `fixedpoint_execution_order` "
+         "array in the JSON, and the integration should not infer permission to parallelize "
+         "other steps from that one documented swap."),
+        "",
+        "## Lawful moves while the CI layer is open",
+        "",
+        "| move | status | claim permitted | claim forbidden |",
+        "|---|---|---|---|",
+    ]
+    for move in model["lawful_integration_moves"]:
+        lines.append(f"| `{move['id']}` | `{move['status']}` | {move['claim_permitted']} | "
+                     f"{move['claim_forbidden']} |")
+    lines += [
+        "",
+        ("Exact-head evidence may advance without transferring the slot. It does not write "
+         "the active receipts, does not close the D107 CI layer and does not close a wave. "
+         "Leaving the layer open is a lawful terminal state for an integration when the "
+         "owning preconditions are absent."),
+        "",
+        "## Non-substitution rules",
+        "",
+    ]
+    lines += [f"- `{r['id']}`: {r['rule']}." for r in model["non_substitution_rules"]]
+    lines += [
+        "",
+        "## Boundary",
+        "",
+        ("Historical receipt bytes are never overwritten as the only copy and never copied "
+         "forward as current evidence. A release-order CLOSED verdict, if later lawfully "
+         "reached, is still not a wave-21 wave-closure claim. This artifact neither pushes "
+         "nor instructs this worker to push the wave-17 branch; the pinned D285 observation "
+         "is a starting-state observation, not a live branch monitor."),
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def outputs() -> tuple[dict, dict[Path, str]]:
+    model = build_model()
+    return model, {MODEL_PATH: dumps(model), README_PATH: render(model)}
+
+
+# ---------------------------------------------------------------- live probe
+
+
+def object_hash(data: bytes) -> str:
+    p = subprocess.run(["git", "hash-object", "--no-filters", "--stdin"], cwd=ROOT,
+                       input=data, capture_output=True, check=False)
+    return p.stdout.decode().strip() if p.returncode == 0 else ""
+
+
+def slot_facts() -> list[dict]:
+    blobs = ci.archive_blobs(ROOT)
+    head_content = ci.content_tree_sha256("HEAD")
+    rows = []
+    for rel in SLOT_FILES:
+        path = ROOT / rel
+        row = {"path": rel, "present": path.is_file(), "archive_matches": []}
+        if path.is_file():
+            data = path.read_bytes()
+            mine = object_hash(data)
+            row["sha256"] = sha256(data)
+            row["archive_matches"] = sorted(p for p, blob in blobs.items() if blob == mine)
+            if rel in RECEIPT_FILES:
+                try:
+                    parsed = json.loads(data)
+                except ValueError:
+                    parsed = {}
+                provenance = ci.moved_receipt_report(data, ROOT, blobs=blobs, open_wave=open_wave())
+                problems = ci.receipt_problems(parsed, head_content) if parsed else ["not a JSON object"]
+                row["names_current_content"] = parsed.get("content_tree_sha256") == head_content
+                row["receipt_status"] = ci.receipt_status_payload(rel, parsed, problems, provenance)
+        rows.append(row)
+    return rows
+
+
+def names_current_content(row: dict) -> bool:
+    """The overwrite-guard sense of closure_runbook.slot_problems for one receipt row."""
+    return bool(row.get("present") and not row.get("archive_matches") and row.get("names_current_content"))
+
+
+def slot_overwrite_guard_state(slots: list[dict]) -> dict:
+    """Evaluate the two alternatives of closure_runbook.slot_problems from probe-shaped rows.
+
+    A file is safe to replace when it is absent, byte-preserved in the archive, a receipt
+    naming the current content hash, or a non-receipt slot file while at least one current
+    receipt anchors the continuing run. This is the exact overwrite guard; it is separate
+    from whether any receipt is green or valid.
+    """
+    current_receipts = [row for row in slots if row["path"] in RECEIPT_FILES and names_current_content(row)]
+    any_current = bool(current_receipts)
+    rows = []
+    for row in slots:
+        receipt = row["path"] in RECEIPT_FILES
+        archived = bool(row.get("archive_matches"))
+        current = names_current_content(row)
+        ok = (not row.get("present")) or archived or (receipt and current) or ((not receipt) and any_current)
+        rows.append({"path": row["path"], "present": row.get("present"), "archived": archived,
+                     "current_run_bytes": current, "nonreceipt_anchored_by_current_receipt": (not receipt) and any_current,
+                     "overwrite_permitted_by_guard": ok})
+    return {"holds": all(r["overwrite_permitted_by_guard"] for r in rows),
+            "any_current_receipt": any_current,
+            "rows": rows,
+            "semantics": ("overwrite permission only; greenness, freshness and wave provenance are "
+                          "separate receipt questions")}
+
+
+def evaluate_actions(status: dict, slots: list[dict], w17: dict) -> dict:
+    ci_layer = next((r for r in status.get("layers", []) if r.get("layer") == "ci"), {})
+    all_preserved = all((not row.get("present")) or bool(row.get("archive_matches")) for row in slots)
+    guard = slot_overwrite_guard_state(slots)
+    admission = w17["admission"]
+    source_moved = bool(status.get("source_paths_changed_since"))
+    layer_open = not ci_layer.get("holds", False)
+    transfer_lawful = bool(guard["holds"] and admission.get("resume_now"))
+    actions = [
+        {"action": "leave_ci_layer_open_and_report_it", "lawful": layer_open,
+         "why": "truthful when the owning preconditions are absent"},
+        {"action": "integrate_source_and_restart_release_order", "lawful": source_moved,
+         "why": "source paths differ from the indexed source commit" if source_moved else
+                "no source movement is currently visible"},
+        {"action": "collect_exact_head_validation_without_slot_transfer", "lawful": layer_open,
+         "why": "evidence can advance while the one slot remains owned by the open wave"},
+        {"action": "resume_wave17_fixedpoint_closure", "lawful": bool(admission.get("resume_now")),
+         "why": ("the pinned admission artifact permits resume" if admission.get("resume_now") else
+                 f"blocked by {admission.get('first_unheld_precondition')}")},
+        {"action": "transfer_active_slot", "lawful": transfer_lawful,
+         "why": ("the overwrite guard and wave-17 admission both hold" if transfer_lawful
+                 else "requires the runbook overwrite guard and wave-17 fixed-point admission")},
+        {"action": "transfer_slot_for_a_later_wave", "lawful": False,
+         "why": "wave 17 is still the open wave and is not archived"},
+        {"action": "claim_wave21_wave_closure", "lawful": False,
+         "why": "no wave21 registry entry, slot ownership, receipts, record, outcome or fixed-point check exists"},
+    ]
+    return {
+        "release_order_verdict": status.get("verdict"),
+        "release_order_next_step": status.get("next_step"),
+        "ci_layer_holds": bool(ci_layer.get("holds")),
+        "ci_layer_problems": list(ci_layer.get("problems", [])),
+        "historical_slot_bytes_preserved_elsewhere": all_preserved,
+        "slot_overwrite_guard": guard,
+        "active_slot_contains_an_only_copy": any(row.get("present") and not row["overwrite_permitted_by_guard"]
+                                                for row in guard["rows"]),
+        "wave17_admission": dict(admission),
+        "actions": actions,
+        "forbidden_regardless": [
+            "copying archived receipt bytes forward as current evidence",
+            "editing a receipt content hash or status field",
+            "overwriting active bytes that are neither archived nor part of the current closing run",
+            "treating red wave-17 evidence as validation",
+            "treating wave17 closure as wave21 closure",
+            "treating exact-head evidence as release closure",
+        ],
+    }
+
+
+def probe() -> dict:
+    status = ro.status(ROOT)
+    slots = slot_facts()
+    w17 = read_json(W17_ADMISSION)
+    return {
+        "schema": PROBE_SCHEMA,
+        "decision": DECISION,
+        "model": relpath(MODEL_PATH),
+        "model_sha256": sha256(MODEL_PATH.read_bytes()) if MODEL_PATH.is_file() else None,
+        "depends_on_head": True,
+        "head": git("rev-parse", "HEAD"),
+        "branch": git("branch", "--show-current"),
+        "content_tree_sha256": ci.content_tree_sha256("HEAD"),
+        "release_ordering": status,
+        "open_wave": open_wave(),
+        "slot_files": slots,
+        "evaluation": evaluate_actions(status, slots, w17),
+        "non_claims": [
+            "this probe is a live operational reading, not validation",
+            "it closes no release head and no wave",
+            "its remote-independent wave17 admission data are pinned evidence, not a live remote monitor",
+        ],
+    }
+
+
+# ---------------------------------------------------------------- commands
+
+
+def cmd_write(_args) -> int:
+    model, out = outputs()
+    bad = model_problems(model)
+    if bad:
+        print("release CI open-layer model: invalid\n  - " + "\n  - ".join(bad))
+        return 2
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    for path, text in out.items():
+        path.write_text(text)
+        print(f"wrote {relpath(path)}")
+    return 0
+
+
+def check() -> list[str]:
+    model, out = outputs()
+    bad = model_problems(model)
+    for path, text in out.items():
+        if not path.is_file():
+            bad.append(f"{relpath(path)} is absent")
+        elif path.read_text() != text:
+            bad.append(f"{relpath(path)} is not the current rendering")
+    return bad
+
+
+def cmd_check(_args) -> int:
+    bad = check()
+    if bad:
+        print("release CI open-layer model: not current\n  - " + "\n  - ".join(bad))
+        return 1
+    print("release CI open-layer model: ok")
+    return 0
+
+
+def cmd_probe(_args) -> int:
+    print(dumps(probe()), end="")
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("write", help="write the committed model and rendering")
+    sub.add_parser("check", help="fail unless the committed files are current and valid")
+    sub.add_parser("probe", help="print the live integration state as JSON; write nothing")
+    args = ap.parse_args(argv)
+    return {"write": cmd_write, "check": cmd_check, "probe": cmd_probe}[args.cmd](args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

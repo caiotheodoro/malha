@@ -22799,3 +22799,109 @@ not recreate the missing original row or its JUnit report, does not make the
 witness excerpts primary evidence, does not alter the remote transport namespace,
 and does not change any frozen file, sealed input, registered result or owner
 decision.
+||||||| 76a387650
+
+## D304 — wave-23 lane `release-hf-exactfinalhead-artifact-alignment` — POST HOC: exact-final-head alignment evidence separates D107 source alignment from byte-exact publication evidence; nothing is rebuilt, uploaded or decided (2026-12-07)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider or model
+was called, no human verdict was written or inferred, no owner decision was
+made, and nothing was tagged, uploaded, submitted or opened as a pull request.
+No registered point, interval, decision or scientific status changes.
+
+- **Frozen-base bookkeeping.** This lane descends from the wave-22 integrated
+  head `76a3876505b24e3b76c41c9696735d62ab21eb9f`. Before the lane's first
+  commit, `scripts/frozen_base.py advance --ref
+  origin/hillclimb/w22-integrated-malha` appended that exact commit to
+  `results/provenance/frozen_bases.json` by the mechanism the record names.
+  The append is provenance bookkeeping only: it does not close or validate
+  wave 22, does not alter a frozen file or sealed input, and does not move a
+  remote ref.
+- **Gap.** The wave-22 independent verifier kept the release-source boundary
+  open in substance: the GitHub and Hugging Face indexes intentionally name an
+  ancestor source commit, and the existing package correctly refused to call
+  that an exact-final-head upload plan. What was still missing was one
+  machine-checked artifact that said precisely how the ancestor source commit
+  relates to the exact final head under the D107 release order, while also
+  separating that source alignment from byte-exact publication evidence.
+- **Addition.** `scripts/release_exact_finalhead_alignment.py` reads immutable
+  git objects, never the moving working-tree index, and writes
+  `results/release/exact_finalhead_alignment.json` and
+  `docs/EXACT_FINALHEAD_ALIGNMENT.md`. For the exact wave-22 final head it
+  reads the source commit named by both release indexes at that head, checks
+  ancestry, lists the commits and changed paths between source and head,
+  computes the D107 source digest at both commits, computes the packaged-tree
+  digest of the tracked non-`release/` input at both commits, classifies every
+  changed path by release-order layer or downstream-evidence status, and maps
+  packaged changes to the release bundle they would affect. It contacts no
+  network, rebuilds no artifact and reads no credential.
+- **Measured boundary.** The generated artifact, not this prose, carries the
+  counts and hashes. Its verdict is
+  `d107_source_aligned_but_not_exact_final_head_bytes`: both indexes at the
+  exact final head name the same ancestor source commit, the head descends
+  from it, no source path moved under the D107 source definition, and every
+  changed path is release-order layer or downstream evidence. The packaged
+  input trees nevertheless differ because regenerated proof and downstream
+  evidence files are themselves inside the release payload. Therefore the
+  ancestor-source label is explained by the fixed-point design and is not a
+  defect by itself under D107, while the committed artifacts remain neither
+  exact-final-head publication evidence nor byte-exact artifacts of the final
+  head. Those two statements are held together rather than allowing one to
+  erase the other.
+- **Controls.** The builder validates the report before writing it; the
+  check command rebuilds the deterministic JSON and rendering read-only and
+  refuses publication-evidence, validation, closure, upload, owner-action,
+  credential or scope overclaims. `tests/test_release_exact_finalhead_alignment.py`
+  recomputes the artifact, holds the exact-head/source separation, the layer
+  classification, the packaged-byte boundary and the no-owner-action boundary,
+  and mutates copies in memory to show that inconsistent source-movement
+  accounting, digest equality substitution, count substitution and overclaims
+  fail while a consistently represented negative alignment remains reportable.
+  The two generated
+  output paths are added to `PROOF_DOWNSTREAM` in
+  `scripts/release_ordering.py` because they are release-derived followers,
+  not source inputs; they remain visible as downstream evidence and inside
+  the content hash CI receipts cover. No Makefile target is added in this
+  worker lane; lane-tier wiring is an integration decision. The direct commands
+  are `uv run python scripts/release_exact_finalhead_alignment.py build` and
+  `uv run python scripts/release_exact_finalhead_alignment.py check`.
+- **Generated provenance consequence.** Adding this entry moved the generated
+  decision-log endpoint used by the provenance cascade.
+  `scripts/provenance_consistency.py build` therefore regenerated
+  `results/provenance/tag_statement.json` and
+  `paper/tables/provenance_macros.tex` by their owning program. That update is
+  provenance bookkeeping only: it does not move a tag, change a registration
+  state, or validate this lane.
+- **Operator design, not execution.** The artifact states the only lawful use
+  of the alignment result: choose an intended exact final head outside the
+  artifact, use `make release-order` and `make release-closure-check` as the
+  release-order authorities, inspect both source and packaged-tree alignment,
+  and if byte-exact final-head publication artifacts are required rebuild the
+  release/HF artifacts with their owning builders and redo every dependent
+  proof, CI and closure layer. That procedure is not executed here and is not
+  authorization. Owner choice, tag choice, scoped credentials and any upload
+  remain outside the repository.
+- **Not done here.** No release or Hugging Face artifact was rebuilt, no
+  release-order or CI debt was closed, no final head was validated by this
+  lane, no live remote was read, no credential was present in or read by the
+  artifact, no GitHub release or tag was created, no Hugging Face upload or
+  tag was created, no arXiv package was prepared or submitted, and no pull
+  request was opened. The artifact is historical alignment evidence about the
+  wave-22 final head; it is not a publication receipt and not a substitute for
+  exact-head validation evidence.
+
+Reversal clause: revert this entry,
+`scripts/release_exact_finalhead_alignment.py`,
+`tests/test_release_exact_finalhead_alignment.py`,
+`results/release/exact_finalhead_alignment.json`,
+`docs/EXACT_FINALHEAD_ALIGNMENT.md`, the two D304 paths added to
+`PROOF_DOWNSTREAM` in `scripts/release_ordering.py`, the D304 provenance
+regeneration of `results/provenance/tag_statement.json` and
+`paper/tables/provenance_macros.tex`, and the wave-22 append to
+`results/provenance/frozen_bases.json` when this lane's bookkeeping is
+reversed. Reversal removes only this post hoc alignment evidence and lane
+bookkeeping; it does not alter a frozen file, sealed input, registered result,
+existing release gate, owner decision, upload, tag, submission or pull
+request, and it does not make the release artifacts exact-final-head
+publication evidence.

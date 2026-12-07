@@ -1,0 +1,371 @@
+{
+ "artifact_source_reading": {
+  "github_and_hf_indexes_name_same_source": true,
+  "github_and_hf_indexes_name_same_tree": true,
+  "github_index_at_exact_final_head": "release/v22-exploratory/RELEASE.json",
+  "hf_index_at_exact_final_head": "release/hf-v2.2/MANIFEST.json",
+  "indexes_are_read_from_the_exact_final_head_git_object": true,
+  "not_the_working_tree_index_after_later_commits": true,
+  "source_commit": "cc53a855bb9bd58675a3c1ce9643f65ff1a71541",
+  "source_commit_time_epoch": 1796618192,
+  "source_tree": "4e9a677314e1499fac182c6a15f0460ef471b16c"
+ },
+ "changed_paths": [
+  {
+   "bundle_if_packaged": "source",
+   "git_status": "M",
+   "is_source_movement_under_d107": false,
+   "packaged_by_build_release": true,
+   "path": "docs/HF_CROSS_GZIP.md",
+   "release_order_class": "cross_gzip",
+   "slim_rule": null,
+   "slim_snapshot_input_before_dangling_link_adjustment": true
+  },
+  {
+   "bundle_if_packaged": "source",
+   "git_status": "M",
+   "is_source_movement_under_d107": false,
+   "packaged_by_build_release": true,
+   "path": "docs/HF_OFFLINE_PROOF.md",
+   "release_order_class": "offline_proof",
+   "slim_rule": null,
+   "slim_snapshot_input_before_dangling_link_adjustment": true
+  },
+  {
+   "bundle_if_packaged": "source",
+   "git_status": "M",
+   "is_source_movement_under_d107": false,
+   "packaged_by_build_release": true,
+   "path": "docs/PAPER_PREFLIGHT.md",
+   "release_order_class": "preflight",
+   "slim_rule": null,
+   "slim_snapshot_input_before_dangling_link_adjustment": true
+  },
+  {
+   "bundle_if_packaged": "source",
+   "git_status": "M",
+   "is_source_movement_under_d107": false,
+   "packaged_by_build_release": true,
+   "path": "docs/PUBLICATION_EVIDENCE_PACKAGE.md",
+   "release_order_class": "downstream_evidence",
+   "slim_rule": null,
+   "slim_snapshot_input_before_dangling_link_adjustment": true
+  },
+  {
+   "bundle_if_packaged": "paper",
+   "git_status": "M",
+   "is_source_movement_under_d107": false,
+   "packaged_by_build_release": true,
+   "path": "paper/arxiv/PREFLIGHT.json",
+   "release_order_class": "preflight",
+   "slim_rule": null,
+   "slim_snapshot_input_before_dangling_link_adjustment": true
+  },
+  {
+   "bundle_if_packaged": null,
+   "git_status": "M",
+   "is_source_movement_under_d107": false,
+   "packaged_by_build_release": false,
+   "path": "release/hf-v2.2/BUILDINFO.json",
+   "release_order_class": "index",
+   "slim_rule": "release_index",
+   "slim_snapshot_input_before_dangling_link_adjustment": false
+  },
+  {
+   "bundle_if_packaged": null,
+   "git_status": "M",
+   "is_source_movement_under_d107": false,
+   "packaged_by_build_release": false,
+   "path": "release/hf-v2.2/MANIFEST.json",
+   "release_order_class": "index",
+   "slim_rule": "release_index",
+   "slim_snapshot_input_before_dangling_link_adjustment": false
+  },
+  {
+   "bundle_if_packaged": null,
+   "git_status": "M",
+   "is_source_movement_under_d107": false,
+   "packaged_by_build_release": false,
+   "path": "release/hf-v2.2/README.md",
+   "release_order_class": "index",
+   "slim_rule": "release_index",
+   "slim_snapshot_input_before_dangling_link_adjustment": false
+  },
+  {
+   "bundle_if_packaged": null,
+   "git_status": "M",
+   "is_source_movement_under_d107": false,
+   "packaged_by_build_release": false,
+   "path": "release/hf-v2.2/REMOTE_STATE.json",
+   "release_order_class": "index",
+   "slim_rule": "release_index",
+   "slim_snapshot_input_before_dangling_link_adjustment": false
+  },
+  {
+   "bundle_if_packaged": null,
+   "git_status": "M",
+   "is_source_movement_under_d107": false,
+   "packaged_by_build_release": false,
+   "path": "release/hf-v2.2/SHA256SUMS",
+   "release_order_class": "index",
+   "slim_rule": "release_index",
+   "slim_snapshot_input_before_dangling_link_adjustment": false
+  },
+  {
+   "bundle_if_packaged": null,
+   "git_status": "M",
+   "is_source_movement_under_d107": false,
+   "packaged_by_build_release": false,
+   "path": "release/hf-v2.2/UPLOAD_PLAN.json",
+   "release_order_class": "index",
+   "slim_rule": "release_index",
+   "slim_snapshot_input_before_dangling_link_adjustment": false
+  },
+  {
+   "bundle_if_packaged": null,
+   "git_status": "M",
+   "is_source_movement_under_d107": false,
+   "packaged_by_build_release": false,
+   "path": "release/hf-v2.2/UPLOAD_PLAN.md",
+   "release_order_class": "index",
+   "slim_rule": "release_index",
+   "slim_snapshot_input_before_dangling_link_adjustment": false
+  },
+  {
+   "bundle_if_packaged": null,
+   "git_status": "M",
+   "is_source_movement_under_d107": false,
+   "packaged_by_build_release": false,
+   "path": "release/hf-v2.2/VERSIONS.json",
+   "release_order_class": "index",
+   "slim_rule": "release_index",
+   "slim_snapshot_input_before_dangling_link_adjustment": false
+  },
+  {
+   "bundle_if_packaged": null,
+   "git_status": "M",
+   "is_source_movement_under_d107": false,
+   "packaged_by_build_release": false,
+   "path": "release/v22-exploratory/BUILDINFO.json",
+   "release_order_class": "index",
+   "slim_rule": "release_index",
+   "slim_snapshot_input_before_dangling_link_adjustment": false
+  },
+  {
+   "bundle_if_packaged": null,
+   "git_status": "M",
+   "is_source_movement_under_d107": false,
+   "packaged_by_build_release": false,
+   "path": "release/v22-exploratory/README.md",
+   "release_order_class": "index",
+   "slim_rule": "release_index",
+   "slim_snapshot_input_before_dangling_link_adjustment": false
+  },
+  {
+   "bundle_if_packaged": null,
+   "git_status": "M",
+   "is_source_movement_under_d107": false,
+   "packaged_by_build_release": false,
+   "path": "release/v22-exploratory/RELEASE.json",
+   "release_order_class": "index",
+   "slim_rule": "release_index",
+   "slim_snapshot_input_before_dangling_link_adjustment": false
+  },
+  {
+   "bundle_if_packaged": null,
+   "git_status": "M",
+   "is_source_movement_under_d107": false,
+   "packaged_by_build_release": false,
+   "path": "release/v22-exploratory/SHA256SUMS",
+   "release_order_class": "index",
+   "slim_rule": "release_index",
+   "slim_snapshot_input_before_dangling_link_adjustment": false
+  },
+  {
+   "bundle_if_packaged": "results-v1",
+   "git_status": "M",
+   "is_source_movement_under_d107": false,
+   "packaged_by_build_release": true,
+   "path": "results/release/hf_builder_cascade.json",
+   "release_order_class": "offline_proof",
+   "slim_rule": null,
+   "slim_snapshot_input_before_dangling_link_adjustment": true
+  },
+  {
+   "bundle_if_packaged": "results-v1",
+   "git_status": "M",
+   "is_source_movement_under_d107": false,
+   "packaged_by_build_release": true,
+   "path": "results/release/hf_cross_gzip.json",
+   "release_order_class": "cross_gzip",
+   "slim_rule": null,
+   "slim_snapshot_input_before_dangling_link_adjustment": true
+  },
+  {
+   "bundle_if_packaged": "results-v1",
+   "git_status": "M",
+   "is_source_movement_under_d107": false,
+   "packaged_by_build_release": true,
+   "path": "results/release/hf_offline_proof.json",
+   "release_order_class": "offline_proof",
+   "slim_rule": null,
+   "slim_snapshot_input_before_dangling_link_adjustment": true
+  },
+  {
+   "bundle_if_packaged": "results-v1",
+   "git_status": "M",
+   "is_source_movement_under_d107": false,
+   "packaged_by_build_release": true,
+   "path": "results/release/publication_evidence_package.json",
+   "release_order_class": "downstream_evidence",
+   "slim_rule": null,
+   "slim_snapshot_input_before_dangling_link_adjustment": true
+  }
+ ],
+ "claim_boundary": {
+  "a_hypothetical_exact_final_head_rebuild_would_have_the_same_bytes": {
+   "meaning": "the committed indexes name the ancestor while a rebuild would name the final head, deterministic archive member time is the source commit time, and in this measurement the packaged tree also differs",
+   "status": "contradicted"
+  },
+  "alignment_evidence_closes_the_release_order": {
+   "meaning": "make release-order and make release-closure-check remain the only authorities",
+   "status": "contradicted"
+  },
+  "alignment_evidence_validates_the_exact_final_head": {
+   "meaning": "this artifact reads git topology and object identities, not a validation receipt",
+   "status": "not_measured_here"
+  },
+  "ancestor_source_label_is_a_defect_by_itself": {
+   "meaning": "under D107 an ancestor source label is the fixed-point design when only layer/downstream evidence moved; the byte-exactness boundary remains separate",
+   "status": "contradicted"
+  },
+  "owner_action_or_upload_is_authorized": {
+   "meaning": "owner choice, scoped credentials and the release-order gates remain outside this artifact",
+   "status": "contradicted"
+  },
+  "packaged_input_tree_is_byte_identical_at_source_and_final_head": {
+   "meaning": "build_release packages tracked non-release/ files, including regenerated proof and downstream-evidence files",
+   "status": "contradicted"
+  },
+  "release_artifacts_are_exact_final_head_publication_evidence": {
+   "meaning": "the committed indexes name an ancestor source commit, and this alignment artifact is not a rebuild, upload receipt or release-order closure",
+   "status": "contradicted"
+  },
+  "release_input_is_d107_source_aligned_with_the_exact_final_head": {
+   "meaning": "the commits differ only in D107 layer paths or exactly named release-derived downstream evidence",
+   "status": "supported"
+  }
+ },
+ "decision": "D304",
+ "evidence_meaning": {
+  "alignment_state": "d107_source_aligned_but_not_exact_final_head_bytes",
+  "does_not_support": [
+   "exact-final-head publication evidence",
+   "byte equality of a hypothetical final-head rebuild",
+   "release-order closure",
+   "validation of the final head",
+   "owner authorization, credential scope, tag choice or upload success"
+  ],
+  "exact_final_head_publication_evidence": false,
+  "hypothetical_exact_head_rebuild_byte_equality": false,
+  "supports": [
+   "the exact final head descends from the source commit named by both release indexes",
+   "under the D107 release-order source definition, no source path moved between those commits",
+   "every changed path is a release-order layer path or exactly named downstream evidence",
+   "the packaged input tree nevertheless differs, because downstream/proof files are inside the release payload"
+  ],
+  "why_byte_exactness_is_separate": "D107 source equality deliberately excludes layer and downstream-evidence paths so the release fixed point can exist. build_release still packages tracked non-release/ files, so changes in those generated evidence files are real payload differences even when they are not source movement under D107."
+ },
+ "exact_final_head": {
+  "commit": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
+  "scope": "the immutable exact final head supplied to this build; the committed artifact uses the wave-22 integrated final head",
+  "tree": "8115184978051afcb493f7ac2549ba4b60d98297",
+  "validation_is_not_measured_or_implied": true
+ },
+ "generated_artifact": true,
+ "generated_by": "scripts/release_exact_finalhead_alignment.py",
+ "lane": "release-hf-exactfinalhead-artifact-alignment",
+ "negative_controls": [
+  "a source-path change between the two commits must make the alignment state not_aligned_as_measured_here",
+  "calling the artifact exact-final-head publication evidence must fail validation",
+  "an owner-action or upload flag set true must fail validation",
+  "equality of the packaged-tree digests must not be asserted while the generated changed packaged paths are non-empty"
+ ],
+ "network_and_credential_boundary": {
+  "artifact_rebuilt": false,
+  "credential_embedded": false,
+  "credential_read": false,
+  "network_contacted": false,
+  "remote_written": false
+ },
+ "operator_alignment_procedure": {
+  "not_executed_here": true,
+  "procedure_is_design_not_execution_or_authorization": true,
+  "steps": [
+   "choose the intended exact final head outside this artifact",
+   "run make release-order and make release-closure-check at that head; this artifact does not replace either command",
+   "run this script against that full commit id and inspect both the D107 source digest and packaged-tree digest",
+   "if byte-exact final-head publication artifacts are required, rebuild the release and HF artifacts from that head with the owning builders, then redo every dependent proof, CI and closure layer",
+   "only after owner authorization and scoped credentials outside the repository may any upload command be considered"
+  ]
+ },
+ "owner_and_upload_boundary": {
+  "arxiv_submission_prepared_or_made": false,
+  "github_release_created": false,
+  "github_tag_chosen": false,
+  "huggingface_tag_created": false,
+  "huggingface_uploaded": false,
+  "owner_action_authorized": false,
+  "owner_decision_made": false,
+  "pull_request_opened": false
+ },
+ "post_hoc": true,
+ "relation": {
+  "alignment_state": "d107_source_aligned_but_not_exact_final_head_bytes",
+  "all_changes_are_release_layers_or_downstream_evidence": true,
+  "changed_packaged_path_count": 9,
+  "changed_path_count": 21,
+  "changed_path_count_by_release_order_class": {
+   "cross_gzip": 2,
+   "downstream_evidence": 2,
+   "index": 12,
+   "offline_proof": 3,
+   "preflight": 2
+  },
+  "changed_release_index_path_count": 12,
+  "commit_count_from_source_to_exact_final_head": 4,
+  "commit_time_epoch": {
+   "artifact_source": 1796618192,
+   "equal": false,
+   "exact_final_head": 1796618908
+  },
+  "commits_from_source_to_exact_final_head": [
+   "49a45ea6ce8fd06f5aa56e6a7d47ce52a6fcba9e",
+   "ddb18f9ee1d9252b88bc8de4628a9ba104aa707f",
+   "ce0afe401729a25c884378931020f77e9c96df8d",
+   "76a3876505b24e3b76c41c9696735d62ab21eb9f"
+  ],
+  "d107_source_digest": {
+   "at_artifact_source": "cf637a44be1eb1f21b5f60f096ed93d30848d64fb8d5212ed1a6cfaefe40b5ff",
+   "at_exact_final_head": "cf637a44be1eb1f21b5f60f096ed93d30848d64fb8d5212ed1a6cfaefe40b5ff",
+   "definition": "scripts/release_ordering.py source_digest: git object identities outside every D107 layer and downstream evidence",
+   "equal": true
+  },
+  "packaged_tree_digest": {
+   "at_artifact_source": "06465b1d489fd407807d75bd3a6cb0990ce930c98c5451d71b011c191e7e21eb",
+   "at_exact_final_head": "a55313e817410af84e04528ef61a700d002b09b22558fba59252c63a0710c9e0",
+   "definition": "git object identities under every tracked path except release/, before slim-snapshot exclusions",
+   "equal": false
+  },
+  "same_commit": false,
+  "same_tree": false,
+  "source_is_ancestor_of_exact_final_head": true,
+  "unclassified_source_movements": []
+ },
+ "schema": "malha-release-exact-finalhead-alignment/1",
+ "semantic_inputs_sha256": {
+  "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
+  "scripts/release_exact_finalhead_alignment.py": "d3f595380f9dcd00f4421f0f3fbd15b6735f5866f3dd2890c2796c8a32f8180c",
+  "scripts/release_ordering.py": "6e782ba8f7967bff80fb5bece9662bd7c0b75583829868be80836ea59910eaff"
+ }
+}

@@ -40,7 +40,7 @@
    ]
   }
  },
- "decision": "D295",
+ "decision": "D304",
  "dependency_model": {
   "edges": [
    {
@@ -221,9 +221,9 @@
    },
    {
     "authority": "D285",
-    "from": "exact_head_validation_evidence",
-    "id": "e_exact_evidence_before_wave17_complete",
-    "meaning": "the D285 ordered gate owes exact-head validation at the later tail step before the tail push",
+    "from": "wave17_exact_head_validation_evidence",
+    "id": "e_wave17_exact_evidence_before_wave17_complete",
+    "meaning": "the D285 ordered gate owes exact-head validation of the wave-17 closing commit and tree at the later tail step before the tail push",
     "to": "wave17_fixedpoint_complete",
     "type": "execution_order"
    },
@@ -253,10 +253,18 @@
    },
    {
     "authority": "D168/D272",
-    "from": "exact_head_validation_evidence",
-    "id": "e_exact_evidence_not_closure",
-    "meaning": "exact-head validation is an input an integrator may cite, but it is not sufficient for closure",
+    "from": "integration_exact_head_validation_evidence",
+    "id": "e_integration_exact_evidence_not_closure",
+    "meaning": "integration-head validation is evidence about that exact commit and tree, but it is not sufficient for release-order closure",
     "to": "release_order_closed_claim",
+    "type": "evidence_input_not_sufficient"
+   },
+   {
+    "authority": "D285/D295",
+    "from": "integration_exact_head_validation_evidence",
+    "id": "e_integration_exact_evidence_not_wave17_tail",
+    "meaning": "integration-head validation is not the wave-17 tail-step evidence owed by D285, even when green",
+    "to": "wave17_fixedpoint_complete",
     "type": "evidence_input_not_sufficient"
    }
   ],
@@ -433,9 +441,15 @@
     "scope": "slot"
    },
    {
-    "id": "exact_head_validation_evidence",
+    "id": "wave17_exact_head_validation_evidence",
     "kind": "evidence",
-    "meaning": "stored exact-head local or hosted validation evidence; useful evidence, not a closure record",
+    "meaning": "a full exact-head row of the wave-17 closing commit and tree made at the wave-17 tail step",
+    "scope": "wave17"
+   },
+   {
+    "id": "integration_exact_head_validation_evidence",
+    "kind": "evidence",
+    "meaning": "stored exact-head local or hosted validation evidence of an integration head; scoped to that exact commit and tree, never a slot receipt",
     "scope": "integration"
    },
    {
@@ -447,12 +461,51 @@
   ]
  },
  "depends_on_head": false,
+ "exact_head_evidence_semantics": {
+  "identity_keys_required": [
+   "commit",
+   "tree",
+   "source",
+   "full",
+   "verdict"
+  ],
+  "kinds": {
+   "integration_final_head": {
+    "may_not_substitute_for": [
+     "active slot receipts",
+     "RELEASE_CLOSURE.json",
+     "wave-17 tail exact-head evidence",
+     "wave closure"
+    ],
+    "may_support": "a statement that this exact integration commit's recorded test-tier row was green or red"
+   },
+   "wave17_fixedpoint_tail": {
+    "may_not_substitute_for": [
+     "validation of a later integration head",
+     "slot receipts of any wave",
+     "wave closure by itself"
+    ],
+    "may_support": "the D285 tail gate only when both scope and context are wave 17's",
+    "requires_beyond_a_row": [
+     "the wave-17 closing commit and tree",
+     "the owning admitted wave-17 fixed-point tail context"
+    ]
+   }
+  },
+  "portability_by_source": {
+   "hosted": "machine-local as a file, but naming a hosted run whose artifacts can be fetched again",
+   "local": "machine-local and self-reported; it cannot be reread from a hosted run"
+  },
+  "row_storage": "rows are in the clone's git directory and are not themselves committed evidence",
+  "scope": "one exact commit and one exact tree, for the test-tier evidence the row records",
+  "transfer_rule": "no exact-head row transfers to another commit, another tree, another wave or the active slot"
+ },
  "generated_artifact": true,
  "generated_by": {
   "path": "results/ci/release_ci_openlayer_model.py",
-  "sha256": "ba78c701b08c5a6b0dd994e01716659ba26c8724508f43089776a9eb53a95d4e"
+  "sha256": "877e3b032d8a84e741a7ff888c2f0a6f8012a9412a76e767b5f2be08b409c0a3"
  },
- "lane": "release-ci-receipt-openlayer-lawful-closure",
+ "lane": "release-ci-openlayer-receipt-repair",
  "lawful_integration_moves": [
   {
    "claim_forbidden": "closure of the release head or of any wave",
@@ -489,8 +542,9 @@
    ]
   },
   {
-   "claim_forbidden": "release-order closure, wave closure, or currency of the active receipt slot",
+   "claim_forbidden": "release-order closure, wave closure, currency of the active receipt slot, or wave-17 tail evidence unless the row is of the wave-17 closing commit and tree in that owning fixed-point context",
    "claim_permitted": "the exact head was or was not validated in the stored row",
+   "closure_effect": "none",
    "does_not_write": [
     "results/ci/validation_receipt.json",
     "results/ci/github_actions_receipt.json",
@@ -499,6 +553,7 @@
     "results/ci/fresh_clone_run.json",
     "results/ci/RELEASE_CLOSURE.json"
    ],
+   "evidence_scope": "the exact commit and tree named by each row; nothing broader",
    "id": "collect_exact_head_validation_without_slot_transfer",
    "runs": [
     "make final-head-tests-run",
@@ -506,8 +561,9 @@
     "make final-head-export OUT=<file>",
     "make final-head-export-store BUNDLE=<file>"
    ],
+   "slot_transfer_required": false,
    "status": "lawful_evidence_advancement",
-   "why": "final-head evidence can advance while the one slot remains owned by the open wave",
+   "why": "final-head evidence can advance while the one slot remains owned by the open wave, and its scope is exact rather than transferable",
    "writes": [
     "<git dir>/final-head-tests/<commit>.jsonl (local rows, untracked)",
     "<git dir>/final-head-export/ (exported bundles, untracked)",
@@ -537,7 +593,7 @@
    ]
   },
   {
-   "claim_forbidden": "copying archived bytes forward, hand-editing a content hash, or deleting the archive",
+   "claim_forbidden": "copying archived bytes forward, hand-editing a content hash, deleting the archive, or treating the probe's preservation/admission reading as the owning fixed-point step",
    "claim_permitted": "the bytes now in the slot are the output of the open wave's current run",
    "id": "transfer_active_slot",
    "preconditions_all": [
@@ -545,12 +601,13 @@
     "wave17_fixedpoint_admission",
     "owning fixed-point slot step"
    ],
+   "probe_can_authorize": false,
    "slot_overwrite_guard_any_of": [
     "historical_slot_bytes_preserved",
     "current_run_slot_bytes"
    ],
    "status": "not_lawful_now",
-   "why": "preservation is necessary but not sufficient; the owning wave's fixed point must be admitted",
+   "why": "preservation and admission are necessary but not sufficient; only the owning wave's admitted fixed-point slot step may transfer the slot, and a live probe cannot see or authorize that execution context",
    "writes": [
     "results/ci/validation_receipt.json",
     "results/ci/github_actions_receipt.json",
@@ -651,6 +708,24 @@
    "rule": "a green run of an integration branch is not the wave's closing record"
   },
   {
+   "because": "exact-head evidence is scoped to the commit and tree it names; wave-17 tail evidence must be of the wave-17 closing commit and tree in the owning fixed-point context",
+   "enforced_by": [
+    "results/ci/final_head_tests.py",
+    "scripts/w17_closure_resume_admission.py"
+   ],
+   "id": "integration_exact_head_evidence_is_not_wave17_tail_evidence",
+   "rule": "a green exact-head row of an integration head is not the exact-head evidence owed at the wave-17 fixed-point tail"
+  },
+  {
+   "because": "a later integration head has a different commit and usually different contents, and exact-head rows do not transfer across either one",
+   "enforced_by": [
+    "results/ci/final_head_tests.py",
+    "scripts/release_ordering.py"
+   ],
+   "id": "wave17_exact_head_evidence_is_not_integration_head_validation",
+   "rule": "wave-17 tail exact-head evidence is not validation of a later integration head"
+  },
+  {
    "because": "the D285 admission artifact labels it present_as_failure_evidence",
    "enforced_by": [
     "scripts/w17_closure_resume_admission.py"
@@ -686,6 +761,26 @@
   }
  },
  "purpose": "exact machine-readable ordering and dependency boundary for advancing an integration while the release-order CI layer is lawfully open",
+ "receipt_slot_credit_semantics": {
+  "all_three_receipts_required": true,
+  "axes": {
+   "content_fresh_for_current_contents": "the receipt names the content hash the release-order CI layer is judging",
+   "green_clean_complete_for_its_recorded_run": "its steps and tests passed and the tree was clean before and after that recorded run",
+   "not_byte_identical_to_stored_evidence": "the blob is not a byte copy of archived or otherwise stored receipt evidence",
+   "open_wave_provenance": "the bytes are a candidate of the open wave rather than moved stored evidence",
+   "run_not_before_last_archive": "the run commit holds the last wave archive as the current tree does"
+  },
+  "credit_requires_all": [
+   "content_fresh_for_current_contents",
+   "green_clean_complete_for_its_recorded_run",
+   "open_wave_provenance",
+   "run_not_before_last_archive",
+   "not_byte_identical_to_stored_evidence"
+  ],
+  "exact_head_rows_do_not_write_or_satisfy_a_slot": true,
+  "overwrite_guard_is_separate": true,
+  "overwrite_guard_meaning": "permission not to destroy the only copy or interrupt foreign bytes; it says nothing about greenness, freshness, provenance or validation"
+ },
  "release_order": {
   "authority_command": "make release-order",
   "ci_layer_receipts": [
@@ -761,7 +856,7 @@
   "preflight_and_cross_gzip_may_be_swapped": true,
   "status_json_command": "uv run python scripts/release_ordering.py status --json <path>"
  },
- "schema": "malha-release-ci-openlayer-dependency-model/1",
+ "schema": "malha-release-ci-openlayer-dependency-model/2",
  "semantic_inputs_sha256": {
   "results/ci/closing_record.py": "2d695c5fbc7f577eff0e32f08997951ab710c9be7c20d42a14eaa2104befe9c9",
   "results/ci/closure_fixedpoint.py": "ba21689b3a1711a94455f502de6f66b9df05e4c7cb5f3dafd05dfa0e9965e7dc",

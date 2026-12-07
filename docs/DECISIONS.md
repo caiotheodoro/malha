@@ -22514,3 +22514,103 @@ and blocker sharpening; it does not rewrite the wave-17 ledger, delete red or
 interrupted evidence, validate or close a wave, replace a receipt, use wave-13
 or wave-16 archive bytes as current-byte evidence, move a remote ref or perform
 an owner action.
+||||||| 76a387650
+
+## D304 — wave-23 lane `release-ci-openlayer-receipt-repair` — POST HOC: exact-head evidence is scope-bound, slot receipt credit is five-axis, and probe-visible preservation/admission no longer suffices for slot transfer; release ordering remains open with no slot transfer or closure claim (2026-12-07)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no hosted run was
+contacted or fetched, no owner decision was made, and nothing was tagged,
+uploaded, released, submitted or opened as a pull request. No registered point,
+interval, decision or scientific status changes.
+
+- **Frozen-base bookkeeping.** `results/provenance/frozen_bases.json` appends
+  the wave-22 integrated head `76a3876505b24e3b76c41c9696735d62ab21eb9f` as the
+  previous integrated head for wave-23 work. This is append-only provenance
+  bookkeeping required by D111 once a lane descends from that head; it does not
+  validate the wave-22 head as a wave closure, erase its worker/integration
+  boundaries, or edit a frozen file or sealed input.
+- **Verifier finding addressed without closure.** This lane answers the
+  wave-22 verifier's nonblocking finding 1 by deepening the open-layer receipt
+  semantics; it also sharpens the portability distinction behind finding 8.
+  It does not close the finding by making the CI layer hold: the layer remains
+  lawfully open, and the repair is semantic/evidentiary only.
+- **Semantic defect repaired.** The D295 model already said exact-head green
+  evidence did not close the release ordering, but its graph used one
+  unscoped exact-evidence node both for integration evidence and for the
+  wave-17 tail obligation. Its live action evaluator also treated the
+  overwrite guard plus wave-17 admission as enough for `transfer_active_slot`,
+  even though the model itself listed the owning fixed-point slot step as a
+  third precondition. Those shapes invited precisely the misreading the
+  wave-22 verifier preserved: exact-head green can appear to transfer into an
+  open receipt slot or into wave-17 tail evidence when it does neither.
+- **Exact scope separation.** `results/ci/release_ci_openlayer_model.py` now
+  emits schema version 2 of the committed model and probe. The graph separates
+  `wave17_exact_head_validation_evidence` from
+  `integration_exact_head_validation_evidence`; adds machine-readable
+  non-substitution rules in both directions; and states that exact-head rows
+  are scoped to the exact commit and tree they name. A local row is labelled
+  machine-local/self-reported; a hosted row is labelled as naming a hosted run
+  that can be read again. Neither kind writes a slot receipt, becomes a wave
+  record, or closes the release ordering.
+- **Five-axis receipt credit.** The model and live probe now decompose slot
+  receipt credit into independent machine-readable axes: content freshness for
+  the current contents, green/clean/completeness of the recorded run,
+  open-wave provenance, not running before the last archive, and not being
+  byte-identical to stored evidence. Overwrite permission is explicitly not
+  one of those credit axes. Thus an archived byte copy can be safe to replace
+  while still earning no CI-layer credit, and a green old run can remain stale
+  or provenance-disqualified.
+- **Probe cannot authorize mutation.** `evaluate_actions` now requires all
+  three transfer preconditions: the overwrite guard, wave-17 fixed-point
+  admission and execution as the owning fixed-point slot step. The read-only
+  probe passes no such execution context, so it cannot manufacture permission
+  even hypothetically; the conditional evaluator remains testable only when a
+  test explicitly supplies that context. This strengthens rather than relaxes
+  the D190/D133 boundary.
+- **Lawful evidence advancement.** Collecting exact-head validation remains
+  lawful evidence advancement only: it writes no active receipt slot and no
+  `RELEASE_CLOSURE.json`, requires no slot transfer, and has no closure effect.
+  The probe classifies any rows already present in the clone's git directory by
+  exact scope and portability without treating malformed rows as evidence. In
+  this fresh worker clone the probe found no exact-head row for HEAD; nothing
+  was run to create one because the lane is semantics repair, not broad exact-head
+  validation.
+- **Open state preserved.** The live probe after regeneration still reads the
+  release ordering as OPEN at the CI layer. The three active receipt rows earn
+  no slot-layer credit under the five-axis decomposition, while their bytes
+  remain preserved historical evidence. `transfer_active_slot` remains
+  non-lawful in the probe because both wave-17 admission and the owning
+  fixed-point slot-step context are absent. Wave 17, wave 21, wave 22 and the
+  release head are all unclosed by this lane.
+- **Checks.** Focused validation in this lane: the regenerated artifact's own
+  `check` exits 0; `results/ci/receipt_index.py --check` exits 0; the focused
+  `tests/test_release_ci_openlayer_model.py` file passes; Ruff passes on
+  the model script and its test; the frozen-base, append-only, decision-metadata,
+  key-shape, provider-id and privacy gates pass. Negative controls cover removal of the exact
+  scope-separation edge, weakening the exact-evidence non-transfer rule,
+  letting the probe authorize slot transfer, dropping the owning fixed-point
+  precondition, removing the preservation precondition, permitting a wave-21
+  closure claim, substituting wave-17 for wave-21, dependency cycles, malformed
+  or absent exact-row states, and the five-axis receipt-credit decomposition.
+  No broad suite, hosted validation, full reproduction or multi-clone check is
+  claimed by this entry.
+- **Boundary.** This lane does not close release ordering, wave 17, wave 21 or
+  wave 22; does not push the wave-17 branch; does not copy, replace, archive or
+  delete any active receipt; does not treat archived wave-16 bytes as current;
+  does not validate the current tree; does not contact GitHub or Hugging Face;
+  does not read a credential; does not upload; and does not make an owner
+  decision. The D285 wave-17 admission artifact remains pinned starting-state
+  evidence, not a live branch monitor.
+
+Reversal clause: revert this entry; restore
+`results/ci/release_ci_openlayer_model.py`,
+`results/ci/release_ci_openlayer/MODEL.json`,
+`results/ci/release_ci_openlayer/README.md` and
+`tests/test_release_ci_openlayer_model.py` to their D295 form; and remove the
+wave-22 append from `results/provenance/frozen_bases.json`. Reversal removes
+only this semantic repair and lane bookkeeping; it does not alter a frozen
+file, sealed input, scientific result, historical receipt, exact-head evidence
+row, wave closure, owner decision, upload, tag, submission or pull request.

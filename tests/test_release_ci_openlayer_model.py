@@ -1,4 +1,4 @@
-"""Focused checks for the release-CI open-layer dependency model (D295)."""
+"""Focused checks for the release-CI open-layer dependency model (D295, repaired in D304)."""
 from __future__ import annotations
 
 import copy
@@ -102,6 +102,36 @@ def test_negative_control_substituting_wave17_for_wave21_is_invalid() -> None:
     assert any("wave17_closure_is_not_wave21_closure" in p for p in mod.model_problems(mutated))
 
 
+def test_negative_control_removing_exact_scope_separation_is_invalid() -> None:
+    mutated = copy.deepcopy(MODEL)
+    mutated["dependency_model"]["edges"] = [
+        e for e in mutated["dependency_model"]["edges"]
+        if e["id"] != "e_integration_exact_evidence_not_wave17_tail"
+    ]
+    assert any("integration_exact_head_validation_evidence->wave17_fixedpoint_complete" in p
+               for p in mod.model_problems(mutated))
+
+    mutated = copy.deepcopy(MODEL)
+    mutated["exact_head_evidence_semantics"]["transfer_rule"] = "exact rows transfer when green"
+    assert any("exact-head non-transfer rule" in p for p in mod.model_problems(mutated))
+
+
+def test_negative_control_a_probe_cannot_authorize_slot_transfer() -> None:
+    mutated = copy.deepcopy(MODEL)
+    moves = {m["id"]: m for m in mutated["lawful_integration_moves"]}
+    moves["transfer_active_slot"]["probe_can_authorize"] = True
+    assert any("probe is allowed to authorize slot transfer" in p for p in mod.model_problems(mutated))
+
+    mutated = copy.deepcopy(MODEL)
+    moves = {m["id"]: m for m in mutated["lawful_integration_moves"]}
+    moves["transfer_active_slot"]["preconditions_all"] = [
+        x for x in moves["transfer_active_slot"]["preconditions_all"]
+        if x != "owning fixed-point slot step"
+    ]
+    assert any("slot transfer lacks precondition owning fixed-point slot step" in p
+               for p in mod.model_problems(mutated))
+
+
 def test_negative_control_a_hard_dependency_cycle_is_invalid() -> None:
     mutated = copy.deepcopy(MODEL)
     mutated["dependency_model"]["edges"].append(
@@ -111,7 +141,7 @@ def test_negative_control_a_hard_dependency_cycle_is_invalid() -> None:
     assert any("cycle" in p for p in mod.model_problems(mutated))
 
 
-def test_action_evaluator_requires_preservation_and_wave17_admission_for_slot_transfer() -> None:
+def test_action_evaluator_requires_guard_admission_and_owning_step_for_slot_transfer() -> None:
     status = {"verdict": "open", "next_step": "ci", "source_paths_changed_since": [],
               "layers": [{"layer": "ci", "holds": False, "problems": ["moved"]}]}
     preserved = [{"path": path, "present": True, "archive_matches": ["results/ci/w16/x"]}
@@ -129,7 +159,14 @@ def test_action_evaluator_requires_preservation_and_wave17_admission_for_slot_tr
     admitted["admission"]["resume_now"] = True
     evaluation = mod.evaluate_actions(status, preserved, admitted)
     actions = {a["action"]: a for a in evaluation["actions"]}
-    assert actions["transfer_active_slot"]["lawful"] is True
+    assert actions["transfer_active_slot"]["lawful"] is False
+    assert actions["transfer_active_slot"]["preservation_and_admission_visible"] is True
+    assert "owning fixed-point slot step" in actions["transfer_active_slot"]["missing_preconditions"]
+
+    in_step = mod.evaluate_actions(status, preserved, admitted,
+                                   {"owning_slot_step_active": True})
+    in_step_actions = {a["action"]: a for a in in_step["actions"]}
+    assert in_step_actions["transfer_active_slot"]["lawful"] is True
 
     unpreserved = copy.deepcopy(preserved)
     unpreserved[0]["archive_matches"] = []
@@ -159,6 +196,74 @@ def test_overwrite_guard_also_accepts_bytes_of_the_current_closing_run() -> None
     assert guard["holds"] is False
 
 
+def test_exact_head_rows_are_scoped_to_their_commit_tree_and_context() -> None:
+    head = mod.git("rev-parse", "HEAD")
+    tree = mod.git("rev-parse", "HEAD^{tree}")
+    row = {"source": "local", "full": True, "verdict": "green", "commit": head,
+           "tree": tree, "finished_utc": "test-fixture"}
+    scoped = mod.exact_row_scope(row, 0, head, tree)
+    assert scoped["exactly_current_head_and_tree"] is True
+    assert scoped["portability"] == "machine-local self-reported row"
+    assert scoped["active_slot_write_effect"] == "none"
+    assert scoped["release_order_closure_credit"] == "none_by_itself"
+    assert scoped["wave17_tail_credit"] == "not_established_by_row_alone"
+    assert "owning admitted wave17 fixed-point tail context" in scoped["wave17_tail_credit_requires"]
+
+    other = mod.exact_row_scope(row, 0, "0" * 40, "0" * 40)
+    assert other["exactly_current_head_and_tree"] is False
+
+    hosted = dict(row, source="hosted", run_id=123)
+    scoped = mod.exact_row_scope(hosted, 0, head, tree)
+    assert scoped["portability"] == "hosted row naming a run that can be read again"
+
+
+def test_exact_head_probe_refuses_malformed_rows_and_reports_absence(monkeypatch) -> None:
+    head = mod.git("rev-parse", "HEAD")
+    tree = mod.git("rev-parse", "HEAD^{tree}")
+
+    def malformed(_commit, _repo):
+        raise ValueError("cut row")
+
+    monkeypatch.setattr(mod.fht, "rows_of", malformed)
+    out = mod.exact_head_evidence_probe(head, tree)
+    assert out["state"] == "malformed_row_file_refused"
+    assert out["latest_full_row"] is None
+    assert "no earlier row speaks" in out["collection_effect"]
+
+    monkeypatch.setattr(mod.fht, "rows_of", lambda _commit, _repo: [])
+    out = mod.exact_head_evidence_probe(head, tree)
+    assert out["state"] == "absent"
+    assert out["green_exact_head_evidence_present"] is False
+    assert out["slot_transfer_effect"] == "none"
+
+
+def test_receipt_credit_is_five_axis_and_not_overwrite_permission() -> None:
+    sem = MODEL["receipt_slot_credit_semantics"]
+    assert sem["credit_requires_all"] == [
+        "content_fresh_for_current_contents",
+        "green_clean_complete_for_its_recorded_run",
+        "open_wave_provenance",
+        "run_not_before_last_archive",
+        "not_byte_identical_to_stored_evidence",
+    ]
+    assert sem["overwrite_guard_is_separate"] is True
+    assert sem["exact_head_rows_do_not_write_or_satisfy_a_slot"] is True
+    row = {"path": mod.RECEIPT_FILES[0], "present": True, "archive_matches": ["results/ci/w16/x"],
+           "names_current_content": False,
+           "receipt_status": {"red_or_incomplete": False,
+                              "provenance_status": "moved_archived_receipt",
+                              "run_before_last_archive": True,
+                              "codes": ["byte_identical_to_stored_receipt", "run_before_last_archive"]}}
+    out = mod.slot_open_layer_semantics(row)
+    assert out["slot_layer_credit"] is False
+    assert set(out["uncredited_axes"]) == {
+        "content_fresh_for_current_contents", "open_wave_provenance",
+        "run_not_before_last_archive", "not_byte_identical_to_stored_evidence",
+    }
+    assert out["axes"]["green_clean_complete_for_its_recorded_run"] is True
+    assert out["exact_head_row_may_substitute"] is False
+
+
 def test_probe_is_machine_readable_and_separates_live_state_from_committed_model() -> None:
     before = MODEL_PATH.read_bytes(), README_PATH.read_bytes()
     p = subprocess.run([sys.executable, str(SCRIPT), "probe"], cwd=ROOT,
@@ -166,15 +271,33 @@ def test_probe_is_machine_readable_and_separates_live_state_from_committed_model
     assert p.returncode == 0, p.stdout + p.stderr
     live = json.loads(p.stdout)
     assert live["schema"] == mod.PROBE_SCHEMA
+    assert live["schema"].endswith("/2")
     assert live["depends_on_head"] is True
     assert live["open_wave"] == "w17"
     assert len(live["slot_files"]) == len(mod.SLOT_FILES)
     assert all(row["present"] for row in live["slot_files"])
     assert all(row["archive_matches"] for row in live["slot_files"])
+    receipt_rows = [row for row in live["slot_files"] if row["path"] in mod.RECEIPT_FILES]
+    assert all(row["open_layer_semantics"]["slot_layer_credit"] is False for row in receipt_rows)
+    assert all("content_fresh_for_current_contents" in row["open_layer_semantics"]["uncredited_axes"]
+               for row in receipt_rows)
+    assert all(row["open_layer_semantics"]["exact_head_row_may_substitute"] is False
+               for row in receipt_rows)
+    exact = live["exact_head_evidence"]
+    assert "distinct from content_tree_sha256" in exact["tree_comparison_basis"]
+    assert live["head_tree"] == mod.git("rev-parse", "HEAD^{tree}")
+    assert exact["slot_transfer_effect"] == "none"
+    assert exact["release_order_closure_effect"] == "none_by_itself"
+    assert exact["wave17_tail_effect"] == "not_established_by_row_alone"
+    assert exact["collection_is_lawful_evidence_advancement"] is True
     evaluation = live["evaluation"]
     assert evaluation["historical_slot_bytes_preserved_elsewhere"] is True
     actions = {a["action"]: a for a in evaluation["actions"]}
+    assert actions["transfer_active_slot"]["lawful"] is False
+    assert "owning fixed-point slot step" in actions["transfer_active_slot"]["missing_preconditions"]
+    assert actions["collect_exact_head_validation_without_slot_transfer"]["slot_transfer_required"] is False
     assert actions["transfer_slot_for_a_later_wave"]["lawful"] is False
     assert actions["claim_wave21_wave_closure"]["lawful"] is False
     assert "copying archived receipt bytes forward as current evidence" in evaluation["forbidden_regardless"]
+    assert "treating integration exact-head evidence as wave17 tail evidence" in evaluation["forbidden_regardless"]
     assert (MODEL_PATH.read_bytes(), README_PATH.read_bytes()) == before

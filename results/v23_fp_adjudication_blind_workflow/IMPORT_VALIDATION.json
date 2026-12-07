@@ -1,0 +1,161 @@
+{
+ "adjudication_csv": {
+  "columns": [
+   "adj_order",
+   "fp_id",
+   "audit_order",
+   "world_id",
+   "noise",
+   "claimed_class",
+   "citations",
+   "code_x",
+   "notes_x",
+   "code_y",
+   "notes_y",
+   "resolved_verdict",
+   "resolution_notes"
+  ],
+  "dispositions": [
+   "complete_ready_for_guarded_dry_run",
+   "incomplete_partial_abstention_confirm_it_is_intentional_then_guarded_dry_run",
+   "all_empty_do_not_import_ask_for_a_corrected_file_or_withdraw",
+   "malformed_return_to_adjudicator_for_correction_do_not_import"
+  ],
+  "immutable_issued_fields": [
+   "adj_order",
+   "fp_id",
+   "audit_order",
+   "world_id",
+   "noise",
+   "claimed_class",
+   "citations",
+   "code_x",
+   "notes_x",
+   "code_y",
+   "notes_y"
+  ],
+  "response_fields": [
+   "resolved_verdict",
+   "resolution_notes"
+  ],
+  "validator_command": "uv run python scripts/fp_adjudication_blind_workflow.py validate-adjudication-csv --sheet <issued.csv> --filled <returned.csv>",
+  "writes_nothing": true
+ },
+ "decision": "D304",
+ "evidential_status": "machine-readable validation contract; it contains no returned label",
+ "generated_by": "scripts/fp_adjudication_blind_workflow.py",
+ "kind": "blind_workflow_import_validation_contract",
+ "output_rule": "validators output hashes, counts, line positions and refusal codes, never an answered value",
+ "rater_archive": {
+  "answer_sheet_columns": [
+   "audit_order",
+   "fp_id",
+   "pool",
+   "seed",
+   "world_id",
+   "noise",
+   "claimed_class",
+   "citations",
+   "detail",
+   "verdict",
+   "evidence_checked",
+   "auditor",
+   "date",
+   "notes"
+  ],
+  "archive_format": "uncompressed tar under the fixed return root",
+  "attestation_keys": [
+   "auditor",
+   "sheet",
+   "sheet_sha256",
+   "judged_by_a_person",
+   "opened_key_or_truth_before_finishing",
+   "model_assistance",
+   "read_a_claim_outside_the_blind_view",
+   "signed_on"
+  ],
+  "manifest_schema": "malha-v22-fp-return-1",
+  "never_reads": [
+   "sheets/key.csv",
+   "truth files",
+   "another rater's return as a label source"
+  ],
+  "origin_guess_columns": [
+   "audit_order",
+   "fp_id",
+   "origin_guess",
+   "auditor",
+   "date"
+  ],
+  "rater_response_fields": [
+   "verdict",
+   "evidence_checked",
+   "auditor",
+   "date",
+   "notes"
+  ],
+  "refusal_families": {
+   "I01": "archive shape, readability or member set",
+   "I02": "the archive bytes do not match the stated SHA-256",
+   "I03": "manifest schema, role, protocol hash, pin hash or packet verification",
+   "I04": "member bytes differ from manifest hashes",
+   "I05": "rater id shape or model/program-shaped id",
+   "I06": "sheet schema, intake, role or no judged rows",
+   "I07": "attestation JSON/date consistency",
+   "I08": "session-log coverage and blind-view consistency",
+   "I09": "origin-guess schema, coverage or answer alphabet",
+   "I10": "real import only: overwrite or post-lock placement refusal"
+  },
+  "required_members": [
+   "RETURN_MANIFEST.json",
+   "blinding/<rater>.origin_guess.csv",
+   "verdicts/<rater>.attest.json",
+   "verdicts/<rater>.csv",
+   "verdicts/<rater>.session.jsonl"
+  ],
+  "roles": {
+   "first": "primary",
+   "second": "reliability"
+  },
+  "strict_validation_reads": [
+   "the four returned files",
+   "the return manifest",
+   "the issued public sheets",
+   "the evidence records needed by intake warnings"
+  ],
+  "validator_command": "uv run python scripts/fp_adjudication_blind_workflow.py validate-rater-archive --archive <return.tar> --role <first|second> --auditor <id> [--sha256 <hex>]",
+  "writes_nothing": true
+ },
+ "schema": "malha-w23-fp-adjudication-blind-workflow-1",
+ "source_inputs": [
+  {
+   "bytes": 86319,
+   "path": "scripts/fp_execution.py",
+   "present": true,
+   "role": "return archive extraction and import checks",
+   "sha256": "b83669429d88e2b0bdb24b75c9dd694efb7c3221154d168c1eeaec1b1b533199"
+  },
+  {
+   "bytes": 18570,
+   "path": "scripts/check_v22_fp_verdicts.py",
+   "present": true,
+   "role": "rater sheet intake checks",
+   "sha256": "00ca0c63e4752ad5dd9cf308dd97e334d7464532f1f16b398034cdd811bc1204"
+  },
+  {
+   "bytes": 73524,
+   "path": "scripts/fp_packet_completion.py",
+   "present": true,
+   "role": "strict answer-sheet schema",
+   "sha256": "922686f12b162811fe39a6c5b9322f86f64fb76225ed4d5f288cfd6f9813fb5c"
+  },
+  {
+   "bytes": 35265,
+   "path": "scripts/fp_adjudication_execution_automation.py",
+   "present": true,
+   "role": "returned adjudication CSV validation",
+   "sha256": "3f445923f1ccb43722d4747352c0f45b04b015c9f48b84f9664e3bf6fe085142"
+  }
+ ],
+ "status": "post_hoc"
+}

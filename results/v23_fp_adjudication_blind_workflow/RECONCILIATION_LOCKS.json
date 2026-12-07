@@ -1,0 +1,140 @@
+{
+ "checker_entry_points_present": true,
+ "commands": {
+  "check": "uv run python scripts/fp_review.py reconcile check --a $A --b $B",
+  "lock": "uv run python scripts/fp_review.py reconcile lock --a $A --b $B",
+  "open": "uv run python scripts/fp_review.py reconcile open --a $A --b $B"
+ },
+ "current_tree_boundary": {
+  "any_owner_or_human_review_file_present": false,
+  "counts": {
+   "adjudication_files": 0,
+   "attestation_files": 0,
+   "closure_files": 0,
+   "origin_guess_files": 0,
+   "owner_decision_files": 0,
+   "reconciliation_lock_files": 0,
+   "reconciliation_worksheet_files": 0,
+   "session_log_files": 0,
+   "verdict_csv_files": 0
+  },
+  "names": {
+   "adjudication_files": [],
+   "attestation_files": [],
+   "closure_files": [],
+   "origin_guess_files": [],
+   "owner_decision_files": [],
+   "reconciliation_lock_files": [],
+   "reconciliation_worksheet_files": [],
+   "session_log_files": [],
+   "verdict_csv_files": []
+  },
+  "pre_label_state": true,
+  "scan_reads_file_names_only": true,
+  "state_label": "no_human_review_started"
+ },
+ "decision": "D304",
+ "evidential_status": "executable lock contract; no lock or independent label exists in this tree",
+ "fill_fields_after_open": [
+  "resolved_verdict",
+  "resolved_by",
+  "resolved_on",
+  "resolution_notes"
+ ],
+ "frozen_at_lock": [
+  "verdicts/$A.csv",
+  "verdicts/$A.attest.json",
+  "verdicts/$B.csv",
+  "verdicts/$B.attest.json",
+  "blinding/$A.origin_guess.csv",
+  "blinding/$B.origin_guess.csv"
+ ],
+ "generated_by": "scripts/fp_adjudication_blind_workflow.py",
+ "immutable_issued_fields": [
+  "fp_id",
+  "audit_order",
+  "world_id",
+  "noise",
+  "claimed_class",
+  "citations",
+  "auditor_a",
+  "verdict_a",
+  "notes_a",
+  "auditor_b",
+  "verdict_b",
+  "notes_b"
+ ],
+ "kind": "reconciliation_lock_operational_contract",
+ "lock_object_required_fields": [
+  "schema",
+  "kind",
+  "a",
+  "b",
+  "locked_on",
+  "files",
+  "issued_sheets",
+  "n_shared",
+  "n_reliability_items_not_judged_by_both",
+  "shared_ids",
+  "disagree_ids",
+  "origin_guess_files",
+  "locked_without_an_origin_guess_by",
+  "independent_table",
+  "rule"
+ ],
+ "postconditions_checked": [
+  "a lock file is never rewritten",
+  "any post-lock mutation of a locked CSV, attestation or origin guess fails lock-state validation",
+  "the worksheet is derived from the locked independent files, not hand-selected",
+  "resolution fields are blank when the worksheet opens"
+ ],
+ "preconditions": [
+  "both intake reports have zero errors",
+  "both raters judge every reliability item unless --allow-partial is an explicit recorded choice",
+  "origin guesses exist before the lock unless --allow-no-guess is an explicit recorded choice",
+  "the lock happens before either rater sees the other's code"
+ ],
+ "schema": "malha-w23-fp-adjudication-blind-workflow-1",
+ "source_inputs": [
+  {
+   "bytes": 68575,
+   "path": "scripts/fp_review.py",
+   "present": true,
+   "role": "lock/open/check implementation",
+   "sha256": "0a298f6ae9627144527565176cc548365cfd36026aef81a1c65b4faece9cf446"
+  },
+  {
+   "bytes": 6487,
+   "path": "results/v22_fp_adjudication_protocol_contract/RECONCILIATION_SCHEMA.json",
+   "present": true,
+   "role": "D299 state machine schema",
+   "sha256": "b4f6ba33ef5248a35a102cbd4ee8788ca22ff94d85f41dca02e33e3e17efd7e9"
+  },
+  {
+   "bytes": 2324,
+   "path": "results/v22/fp_audit/protocol/HANDOUT_coordinator.md",
+   "present": true,
+   "role": "coordinator instructions",
+   "sha256": "25d64583f45fc3ea5b65fbc8dc7ff33b2a4c8dcba89380dce1c7f84be2da97cc"
+  }
+ ],
+ "status": "post_hoc",
+ "worksheet_columns": [
+  "fp_id",
+  "audit_order",
+  "world_id",
+  "noise",
+  "claimed_class",
+  "citations",
+  "auditor_a",
+  "verdict_a",
+  "notes_a",
+  "auditor_b",
+  "verdict_b",
+  "notes_b",
+  "resolved_verdict",
+  "resolved_by",
+  "resolved_on",
+  "resolution_notes"
+ ]
+}

@@ -3,10 +3,10 @@
  "baseline_scratch_validation_errors": [],
  "decision": "D244",
  "digests": {
-  "after_semantic_mutation_sha256": "0d247e36c6745389b86ad367d1120c8b11dfcff871a5efca5eae549ce80f62a1",
-  "after_stable_control_sha256": "495e33ac408a3313e3d16e81df5b5348cf23c8a2aa802b7a0eee18877ad8098e",
-  "after_volatile_mutation_sha256": "a2c9667a37727e48944ee8e31878d81af893454646d66345d4b73d22daf2bf66",
-  "before_volatile_mutation_sha256": "a2c9667a37727e48944ee8e31878d81af893454646d66345d4b73d22daf2bf66"
+  "after_semantic_mutation_sha256": "5095f17ac46b986d038489e8bea361b87f9dfdfc289dffad920e1deb25a287e7",
+  "after_stable_control_sha256": "2b97702edc53b81ae0386c2175af2fc18044860f63afb1acafef27e1dc00b777",
+  "after_volatile_mutation_sha256": "d8482ceb1e5e5384d0e52e092f65b4b914dc4c52ebbc86cb23cd465b8a834f15",
+  "before_volatile_mutation_sha256": "d8482ceb1e5e5384d0e52e092f65b4b914dc4c52ebbc86cb23cd465b8a834f15"
  },
  "generated_by": "scripts/owner_decision_execution_dossier.py",
  "limits": [

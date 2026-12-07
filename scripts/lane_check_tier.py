@@ -236,6 +236,17 @@ TABLE = [
         "or world regeneration; seconds"),
     row("thirdparty-w21-readiness", "D298", BUILDER, WORKER,
         "writes only the exact wave-21 third-party readiness packet"),
+    # D304: exact wave-22-head bounded local full-pool execution evidence
+    row("repro-pool-w22-currenthead-evidence-check", "D304", CHECK, RECEIPT,
+        "recomputes the wave-22 packet, prior-sample harvest and matrix, validates the exact local full "
+        "report/binding/receipt and keeps hosted/third-party evidence absent; runs no docker, no GitHub API, "
+        "no Tesseract and no world regeneration; seconds"),
+    row("repro-pool-w22-currenthead-evidence-build", "D304", BUILDER, WORKER,
+        "writes only the static execution packet, prior-sample harvest and wave-22 evidence matrix, never "
+        "the execution report or receipt"),
+    row("repro-pool-w22-currenthead-local-full", "D304", TOOL, WORKER,
+        "executes the exact wave-22-head full pool in Docker bounded to two CPUs/workers and installs a receipt; "
+        "needs the exact image or one network-using image build, starts a container and regenerates every selected world"),
     # D203: the hand-over of the slot
     row("slot-handover-rehearsal-check", "D203", CHECK, WORKER,
         "reads and rehearses on results/ci/, so no receipt covers it. The wave-16 experiment is of "
@@ -595,6 +606,8 @@ WORKER_JUSTIFICATIONS = {
     "repro-pool-operator-local-sample": {"kind": TOOL_HOST_OR_NETWORK},
     "repro-pool-w20-currenthead-evidence-build": {"kind": BUILDER_WRITES},
     "repro-pool-w21-currenthead-evidence-build": {"kind": BUILDER_WRITES},
+    "repro-pool-w22-currenthead-evidence-build": {"kind": BUILDER_WRITES},
+    "repro-pool-w22-currenthead-local-full": {"kind": TOOL_HOST_OR_NETWORK},
     "thirdparty-w21-readiness": {"kind": BUILDER_WRITES},
     "paper-pdf": {"kind": BUILDER_WRITES},
     "slot-handover-rehearsal-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
@@ -884,11 +897,18 @@ def _own_path(rel: str) -> bool:
                             "results/repro/pool_env/operator_execution_w20/",
                             "results/repro/pool_env/execution_packet_w21/",
                             "results/repro/pool_env/operator_execution_w21/",
+                            "results/repro/pool_env/execution_packet_w22/",
+                            "results/repro/pool_env/operator_execution_w22_full/",
                             "results/repro/thirdparty_readiness_w21/"))
             or rel in (DOC, "scripts/lane_check_tier.py", "tests/test_lane_check_tier.py",
                        "docs/REPRO_POOL_RUNBOOK.md",
                        "scripts/repro_pool_w21_currenthead_evidence.py",
                        "tests/test_repro_pool_w21_currenthead_evidence.py",
+                       "scripts/repro_pool_w22_currenthead_evidence.py",
+                       "tests/test_repro_pool_w22_currenthead_evidence.py",
+                       "scripts/repro_pool_container_readiness.py",
+                       "tests/test_repro_pool_container_readiness.py",
+                       "tests/test_repro_pool_evidence.py",
                        "scripts/thirdparty_w21_readiness.py",
                        "tests/test_thirdparty_w21_readiness.py",
                        "results/provenance/frozen_bases.json",
@@ -896,7 +916,9 @@ def _own_path(rel: str) -> bool:
                        "results/repro/pool_env/container_evidence_matrix_w17.json",
                        "results/repro/pool_env/container_evidence_matrix_w20.json",
                        "results/repro/pool_env/container_evidence_matrix_w21.json",
+                       "results/repro/pool_env/container_evidence_matrix_w22.json",
                        "results/repro/pool_env/container_receipt_w21_operator_sample.json",
+                       "results/repro/pool_env/container_receipt_w22_operator_full.json",
                        "results/repro/pool_env/container_evidence_readiness_w17.json",
                        "results/repro/pool_env/container_evidence_readiness_w17.md",
                        "results/repro/pool_env/container_receipt_w20_operator_sample.json",

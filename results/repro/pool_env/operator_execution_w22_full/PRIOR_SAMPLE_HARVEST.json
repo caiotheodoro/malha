@@ -1,0 +1,37 @@
+{
+ "schema": "malha.repro_pool_w22_prior_sample_harvest/1",
+ "decision": "D304",
+ "what": "the prior wave-22 exact wave-21-head local sample evidence harvested before the wave-22 full-pool run; classified, never generalized",
+ "reference": {
+  "label": "wave-22 integrated head",
+  "commit": "76a3876505b24e3b76c41c9696735d62ab21eb9f"
+ },
+ "prior_evidence": {
+  "receipt_path": "results/repro/pool_env/container_receipt_w21_operator_sample.json",
+  "receipt_sha256": "68a04fa6c623eec38dea616496b6d9c79b0fcd1f03a3eb1c8746a75fe88e5a0a",
+  "operator_report_path": "results/repro/pool_env/operator_execution_w21/OPERATOR_EXECUTION.json",
+  "operator_report_sha256": "628e5e2d099c3020b4d7239a6477d8f9152e1fef39f9bba67af6fca372e3c0e1",
+  "git_commit": "16671503b1ac61336ab27584fafa1973010d8dcc",
+  "outcome": "reproduced_sample",
+  "pool_scope": "sample",
+  "runner_kind": "local",
+  "worlds_regenerated": 12,
+  "worlds_matching": 12,
+  "exact_reference_at_wave21_target": true,
+  "input_changes_at_wave22_reference": [],
+  "relation_to_wave22_reference": "same_inputs_as_reference"
+ },
+ "harvest_boundary": {
+  "counts_as_exact_wave22_execution": false,
+  "counts_as_wave22_full_pool_reproduction": false,
+  "sample_evidence_generalized_to_full_pool": false,
+  "counts_as_hosted_execution": false,
+  "counts_as_third_party_execution": false,
+  "extends_to_other_machines": false
+ },
+ "reading": [
+  "The harvested row is exact local sample evidence of the wave-21 integrated head, because that is the commit its receipt names.",
+  "When input_changes_at_wave22_reference is empty it is current-input sample evidence at the wave-22 reference, not exact wave-22 execution.",
+  "A matching sample never implies the full pool; this lane measures the full pool separately or not at all."
+ ]
+}

@@ -8,6 +8,7 @@
         repro-pool-operator-execution-plan repro-pool-operator-local-sample repro-pool-operator-execution-check \
         repro-pool-w20-currenthead-evidence-build repro-pool-w20-currenthead-evidence-check \
         repro-pool-w21-currenthead-evidence-build repro-pool-w21-currenthead-evidence-check \
+        repro-pool-w22-currenthead-evidence-build repro-pool-w22-currenthead-evidence-check repro-pool-w22-currenthead-local-full \
         thirdparty-w21-readiness thirdparty-w21-readiness-check \
         provenance-gate frozen-gate append-only-gate decision-metadata decision-metadata-check \
         decision-metadata-gate decision-merge-order export-check release release-check release-index \
@@ -226,6 +227,15 @@ thirdparty-w21-readiness:  ## D298: write the exact wave-21-head third-party rep
 
 thirdparty-w21-readiness-check:  ## D298: exact wave-21-head third-party readiness is the deterministic readiness-only packet; no execution, attestation or third-party evidence is claimed
 	uv run python scripts/thirdparty_w21_readiness.py check
+
+repro-pool-w22-currenthead-evidence-build:  ## D304: write the exact wave-22-head execution packet, prior-sample harvest and evidence matrix only; runs no docker, no API and no world regeneration
+	uv run python scripts/repro_pool_w22_currenthead_evidence.py write-static-inputs
+
+repro-pool-w22-currenthead-evidence-check:  ## D304: exact wave-22-head bounded local full-pool evidence is bound; prior sample is never promoted and hosted/third-party evidence stays absent; runs no docker, no API and no world regeneration
+	uv run python scripts/repro_pool_w22_currenthead_evidence.py check
+
+repro-pool-w22-currenthead-local-full:  ## D304: execute the exact wave-22-head bounded local full-pool container measurement (heavy; explicit; CPUS/WORKERS capped at 2 in the lane wrapper)
+	uv run python scripts/repro_pool_w22_currenthead_evidence.py local-full --execute --cpus $${CPUS:-2} --workers $${WORKERS:-2}
 
 realism-audit:  ## D068: rebuild the generator texture audit and the v3 overlay diagnostics (minutes; no API)
 	uv run python scripts/audit_generator_realism.py

@@ -176,7 +176,7 @@ def cmd_check(a) -> int:
     row = next(r for r in matrix["rows"] if r["file"] == str(RECEIPT.relative_to(ROOT)))
     print("repro_pool_w20_currenthead_evidence check: ok: exact wave-20-head local sample "
           f"container evidence is bound ({row['worlds_matching']} of {row['worlds_regenerated']} "
-          "regenerated sample worlds match); full-pool, hosted and third-party evidence remain absent")
+          "regenerated sample worlds match); exact-reference full-pool evidence, hosted execution and third-party execution remain absent")
     return 0
 
 

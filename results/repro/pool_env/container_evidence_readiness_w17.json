@@ -245,13 +245,42 @@
       "hosted_execution",
       "third_party_execution"
      ]
+    },
+    {
+     "file": "results/repro/pool_env/container_receipt_w22_operator_full.json",
+     "receipt_sha256": "6e1f7bba452434ce727fb95ec51ecdabc6362b7861f66ded253087453a7647f9",
+     "receipt_problems": [],
+     "git_commit": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
+     "harness_version": 3,
+     "outcome": "reproduced_full",
+     "requested_scope": "full",
+     "effective_scope": "full",
+     "runner_kind": "local",
+     "worlds_regenerated": 270,
+     "worlds_matching": 270,
+     "exact_inspected_image_reference": true,
+     "counts_as_full_pool_reproduction": true,
+     "reference_relation": "same_inputs_as_reference",
+     "exact_reference_commit": false,
+     "inputs_current_at_reference": true,
+     "input_changes_at_reference": [],
+     "evidence_class": "current_input_full_local_container",
+     "may_be_cited_as": [
+      "current_input_full_local_container"
+     ],
+     "never_evidence_for": [
+      "commits_later_than_the_receipt",
+      "other_machines",
+      "hosted_execution",
+      "third_party_execution"
+     ]
     }
    ],
    "claims": {
     "exact_reference_sample_local_container_reproduction": false,
     "exact_reference_full_pool_local_container_reproduction": false,
-    "current_input_full_pool_local_container_reproduction_at_reference": false,
-    "any_tracked_full_pool_container_reproduction": false,
+    "current_input_full_pool_local_container_reproduction_at_reference": true,
+    "any_tracked_full_pool_container_reproduction": true,
     "hosted_container_reproduction_in_tracked_container_receipts": false,
     "third_party_container_reproduction_in_tracked_container_receipts": false,
     "sample_rows_counted_as_full_pool": 0,
@@ -386,7 +415,7 @@
   "No tracked container receipt is an exact-reference run of the wave-17 integrated head.",
   "The current-input sample receipts (container_receipt_w16.json, container_receipt_w17.json, container_receipt_w18_operator_sample.json, container_receipt_w20_operator_sample.json, container_receipt_w21_operator_sample.json) are current-input evidence at that reference only because none of the pool input paths differs; they are not exact-reference execution.",
   "A manual hosted workflow and harness support are procedure readiness, not hosted evidence. The workflow was not run by writing this artifact.",
-  "Full-pool container execution is implemented but absent from tracked receipts; sample rows never count as full-pool reproduction.",
+  "No exact-reference full-pool container execution exists at the wave-17 reference; a tracked full-pool receipt of another commit is not exact wave-17 evidence, and sample rows never count as full-pool reproduction.",
   "A GitHub-hosted run is self-reported hosted evidence only after a valid receipt exists, and it is never third-party confirmation by itself."
  ]
 }

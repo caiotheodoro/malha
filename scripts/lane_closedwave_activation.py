@@ -6,12 +6,14 @@
 
 D274's runner already refuses to start unless a validated receipt-commit/closed-head pair
 is applicable to the current entry-program bytes. This assessor does not weaken that gate
-and does not run the experiment. It evaluates the live wave ledger, the runner plan, and
-closed pairs already named by committed experiment records; invokes the runner only when no
-lawful current-byte pair is visible (so the invocation is a refusal rehearsal, not an
-experiment); and writes a machine-readable blocker when no lawful exact pair exists. The
-artifact is evidence about the activation boundary only: no target is promoted and no
-lane-tier table is edited.
+and does not run the experiment. It evaluates the live wave ledger, the runner plan,
+closed pairs named by committed experiment records, and the release-close commits reachable
+from HEAD; the release-close subject is only a candidate generator, while the D263/D274
+validation decides whether a pair is closed. It invokes the runner only when no lawful
+current-byte pair is visible (so the invocation is a refusal rehearsal, not an experiment)
+and writes a machine-readable blocker when no lawful exact pair exists. The artifact is
+evidence about the activation boundary only: no target is promoted and no lane-tier table
+is edited.
 """
 from __future__ import annotations
 
@@ -24,10 +26,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D287"
-LANE = "closedwave-currentbyte-experiment-activation"
+DECISION = "D292"
+LANE = "closedwave-experiment-lawful-activation"
 WAVE = "w17"
-SCHEMA = "malha-lane-closedwave-activation/1"
+SCHEMA = "malha-lane-closedwave-activation/2"
 OUT_DIR = "results/lane_check_tier"
 OUT_JSON = f"{OUT_DIR}/W17_CLOSEDWAVE_ACTIVATION.json"
 OUT_MD = f"{OUT_DIR}/W17_CLOSEDWAVE_ACTIVATION.md"
@@ -183,6 +185,7 @@ def blocker_for_plan(plan: dict, historical: list[dict] | None = None) -> dict:
         "candidate_pair_valid": pair_valid,
         "historical_closed_pairs_seen": len(historical),
         "historical_closed_pairs_valid": len(valid_historical),
+        "historical_closed_pairs_invalid": len(historical) - len(valid_historical),
         "historical_closed_pairs_runnable": len(runnable_historical),
         "lawful_exact_pair_visible_for_current_bytes": runnable,
         "lawful_execution_permitted": runnable,
@@ -271,16 +274,137 @@ def closing_waves_at(commit: str, root: Path = ROOT) -> list[str]:
     return [f"w{n}" for n in sorted(set(nums), reverse=True)]
 
 
-def historical_pair_assessments(root: Path = ROOT) -> list[dict]:
-    """Evaluate recorded closed pairs without running any check.
+RELEASE_CLOSE_RE = re.compile(r"\bwave (w\d+), step `release_close`")
+
+
+def head_release_close_candidates(root: Path = ROOT) -> list[dict]:
+    """Release-close commits reachable from HEAD, newest first.
+
+    The commit subject is a candidate generator only. It can nominate a wave label and a
+    closed-head commit; it cannot validate either one. Validation below uses the ledger,
+    receipts, content digests and release-closure bytes.
+    """
+    raw = cr.git_text(["log", "--format=%H%x09%s", "HEAD"], root) or ""
+    rows = []
+    for line in raw.splitlines():
+        if "\t" not in line:
+            continue
+        commit, subject = line.split("\t", 1)
+        match = RELEASE_CLOSE_RE.search(subject)
+        if match:
+            rows.append({
+                "wave_label": match.group(1),
+                "closed_head": commit,
+                "subject_sha256": sha256(subject.encode()),
+            })
+    return rows
+
+
+def validation_receipt_commit_at(closed_head: str, root: Path = ROOT) -> dict:
+    """The receipt-commit field at a candidate closed head, with parse failure kept explicit."""
+    rel = "results/ci/validation_receipt.json"
+    raw = cr.file_at(closed_head, rel, root)
+    out = {"path": rel, "present": raw is not None,
+           "sha256": sha256(raw) if raw is not None else None,
+           "json": False, "commit": None}
+    if raw is None:
+        return out
+    try:
+        rec = json.loads(raw)
+    except json.JSONDecodeError:
+        return out
+    out["json"] = True
+    out["commit"] = rec.get("commit")
+    return out
+
+
+def evaluation_failure_fields(problems: list[str]) -> dict:
+    return {
+        "evaluation_wave": None,
+        "runnable": False,
+        "exact_command": None,
+        "target_states": {},
+        "scan_ready_targets_before_pair_internal_byte_check": [],
+        "ready_targets": [],
+        "pair_internal_byte_problem_targets": [],
+        "premise_failures": list(problems),
+    }
+
+
+def release_close_pair_assessments(root: Path = ROOT) -> list[dict]:
+    """Validate every release-close candidate reachable from HEAD, without running a check."""
+    rows = []
+    for candidate in head_release_close_candidates(root):
+        wave = candidate["wave_label"]
+        closed_head = candidate["closed_head"]
+        receipt = validation_receipt_commit_at(closed_head, root)
+        receipt_commit = receipt.get("commit")
+        discovery = {
+            "kind": "release_close_commit_reachable_from_head",
+            "wave_label": wave,
+            "closed_head": closed_head,
+            "subject_sha256": candidate["subject_sha256"],
+            "receipt_commit_source": receipt,
+        }
+        out = {
+            "receipt_commit": receipt_commit,
+            "closed_head": closed_head,
+            "discovery": [discovery],
+            "supporting_experiment_records": [],
+            "wave_label_from_candidate_generator": wave,
+        }
+        if not receipt_commit:
+            out["validated_as_closed_wave_of"] = []
+            out["candidate_pair_valid"] = False
+            out["validation_problems"] = [
+                "the validation receipt at the candidate closed head does not parse or name a commit"]
+            out.update(evaluation_failure_fields(out["validation_problems"]))
+        else:
+            pair = cr.validate_candidate_pair(wave, receipt_commit, closed_head, root)
+            out["validated_as_closed_wave_of"] = [wave] if pair.get("valid") else []
+            out["candidate_pair_valid"] = bool(pair.get("valid"))
+            out["validation_problems"] = list(pair.get("problems") or [])
+            out["candidate_pair_facts"] = pair_summary(pair)
+            if pair.get("valid"):
+                plan = ce.evaluate(wave, receipt_commit, closed_head, root)
+                out["evaluation_wave"] = wave
+                out.update(compact_plan_observation(plan))
+            else:
+                out.update(evaluation_failure_fields(out["validation_problems"]))
+        rows.append(out)
+    return rows
+
+
+def experiment_record_pair_assessments(root: Path = ROOT, already_censused: set[tuple[str | None, str | None]] | None = None) -> list[dict]:
+    """Evaluate pairs named by experiment records without running any check.
 
     The D202 records do not carry a wave field. Closing-artifact names in the immutable
     `results/ci` tree supply candidates newest-first, but only successful pair validation
     decides the wave; neither an experiment filename nor an agent-supplied label is trusted.
     """
     rows = []
+    already_censused = already_censused or set()
     for row in recorded_experiment_pairs(root):
-        out = dict(row)
+        out = {
+            "receipt_commit": row["receipt_commit"],
+            "closed_head": row["closed_head"],
+            "discovery": [{
+                "kind": "committed_experiment_record",
+                "record": row["record"],
+                "record_sha256": row["record_sha256"],
+            }],
+            "supporting_experiment_records": [
+                {"record": row["record"], "record_sha256": row["record_sha256"]}],
+            "wave_label_from_candidate_generator": None,
+        }
+        if (row["receipt_commit"], row["closed_head"]) in already_censused:
+            # Merging below attaches this provenance to the census row. Re-evaluating the
+            # same immutable pair would burn worker time without adding evidence.
+            out["validated_as_closed_wave_of"] = []
+            out["candidate_pair_valid"] = False
+            out.update(evaluation_failure_fields(["pair already evaluated in the release-close census"]))
+            rows.append(out)
+            continue
         valid_waves = []
         candidates = closing_waves_at(row["closed_head"], root)
         valid_plan = None
@@ -298,19 +422,84 @@ def historical_pair_assessments(root: Path = ROOT) -> list[dict]:
             out["evaluation_wave"] = evaluation_wave
             out.update(compact_plan_observation(valid_plan))
         else:
-            out["evaluation_wave"] = None
-            out["runnable"] = False
-            out["exact_command"] = None
-            out["premise_failures"] = [
-                "the recorded pair does not validate as a closed pair of any ledger wave in this tree"]
+            out.update(evaluation_failure_fields([
+                "the recorded pair does not validate as a closed pair of any ledger wave in this tree"]))
         rows.append(out)
     return rows
+
+
+def _pair_key(row: dict) -> tuple[str | None, str | None]:
+    return row.get("receipt_commit"), row.get("closed_head")
+
+
+def _merge_pair_row(old: dict, new: dict) -> dict:
+    """Merge two observations of one pair; never let a label override validation."""
+    for item in new.get("discovery", []):
+        if item not in old["discovery"]:
+            old["discovery"].append(item)
+    for item in new.get("supporting_experiment_records", []):
+        if item not in old["supporting_experiment_records"]:
+            old["supporting_experiment_records"].append(item)
+    if not old.get("candidate_pair_valid") and new.get("candidate_pair_valid"):
+        for key, value in new.items():
+            if key not in ("discovery", "supporting_experiment_records"):
+                old[key] = value
+    elif new.get("wave_label_from_candidate_generator") and not old.get("wave_label_from_candidate_generator"):
+        old["wave_label_from_candidate_generator"] = new["wave_label_from_candidate_generator"]
+    return old
+
+
+def historical_pair_assessments(root: Path = ROOT) -> list[dict]:
+    """The union of the release-close census and experiment-record pair search.
+
+    Candidate-generation scope is now every release-close commit reachable from HEAD plus
+    every unique pair named by committed experiment records. A pair appears once even when
+    both scopes see it; validation and the D274 current-byte plan decide its meaning.
+    """
+    release_rows = release_close_pair_assessments(root)
+    release_keys = {_pair_key(row) for row in release_rows}
+    experiment_rows = experiment_record_pair_assessments(root, release_keys)
+    rows: list[dict] = []
+    index: dict[tuple[str | None, str | None], int] = {}
+    for row in [*release_rows, *experiment_rows]:
+        key = _pair_key(row)
+        if key in index:
+            rows[index[key]] = _merge_pair_row(rows[index[key]], row)
+        else:
+            index[key] = len(rows)
+            rows.append(row)
+    return rows
+
+
+def pair_search_summary(historical: list[dict], root: Path = ROOT) -> dict:
+    release_seen = sum(
+        1 for row in historical for item in row.get("discovery", [])
+        if item.get("kind") == "release_close_commit_reachable_from_head")
+    experiment_records = recorded_experiment_pairs(root)
+    valid = [row for row in historical if row.get("candidate_pair_valid")]
+    runnable = [row for row in historical if row.get("runnable")]
+    waves = sorted({row.get("evaluation_wave") for row in valid if row.get("evaluation_wave")},
+                   key=lambda x: int(x[1:]), reverse=True)
+    return {
+        "release_close_candidates_seen": release_seen,
+        "release_close_candidate_pairs_seen": len({
+            _pair_key(row) for row in historical
+            if any(item.get("kind") == "release_close_commit_reachable_from_head"
+                   for item in row.get("discovery", []))}),
+        "experiment_record_pairs_seen": len(experiment_records),
+        "unique_candidate_pairs_seen": len(historical),
+        "validated_closed_pairs": len(valid),
+        "invalid_candidate_pairs": len(historical) - len(valid),
+        "current_byte_runnable_pairs": len(runnable),
+        "validated_waves": waves,
+    }
 
 
 def build_assessment(wave: str = WAVE, root: Path = ROOT) -> dict:
     """Assess the activation boundary. The assessor itself never performs the experiment."""
     plan = ce.evaluate(wave, root=root)
     historical = historical_pair_assessments(root)
+    search_summary = pair_search_summary(historical, root)
     blocker = blocker_for_plan(plan, historical)
     runnable = blocker["lawful_execution_permitted"]
     if runnable:
@@ -335,8 +524,40 @@ def build_assessment(wave: str = WAVE, root: Path = ROOT) -> dict:
         }
     state = ("ready_for_lawful_exact_pair_execution" if runnable
              else "blocked_" + blocker["primary_blocker"])
-    commands = sorted({x for x in [plan.get("exact_command"),
-                                   *(h.get("exact_command") for h in historical)] if x})
+    lawful_pair_rows = {}
+    live_pair = (plan.get("scan") or {}).get("candidate_pair")
+    if plan.get("runnable") and live_pair:
+        key = (live_pair.get("receipt_commit"), live_pair.get("closed_head"))
+        lawful_pair_rows[key] = {
+            "source": "current_wave_ledger",
+            "wave": wave,
+            "receipt_commit": key[0],
+            "closed_head": key[1],
+            "exact_command": plan.get("exact_command"),
+        }
+    for row in historical:
+        if row.get("runnable"):
+            key = (row.get("receipt_commit"), row.get("closed_head"))
+            lawful_pair_rows[key] = {
+                "source": "validated_historical_closed_pair",
+                "wave": row.get("evaluation_wave"),
+                "receipt_commit": key[0],
+                "closed_head": key[1],
+                "exact_command": row.get("exact_command"),
+            }
+    lawful_pairs = list(lawful_pair_rows.values())
+    commands = sorted({x["exact_command"] for x in lawful_pairs if x.get("exact_command")})
+    activation_summary = {
+        "status": "ready" if runnable else "blocked",
+        "reason_code": blocker["primary_blocker"],
+        "lawful_pair_count": len(lawful_pairs),
+        "candidate_pairs_examined": len(historical),
+        "valid_closed_pair_count": sum(1 for h in historical if h.get("candidate_pair_valid")),
+        "current_byte_runnable_pair_count": len(lawful_pairs),
+        "experiment_execution": "not_executed",
+        "experiment_record_write": "not_written",
+        "promotion": "none",
+    }
     return {
         "schema": SCHEMA,
         "decision": DECISION,
@@ -352,16 +573,21 @@ def build_assessment(wave: str = WAVE, root: Path = ROOT) -> dict:
         "candidate_pair_observation": pair_summary((plan.get("scan") or {}).get("candidate_pair")),
         "pair_search_scope": {
             "current_wave_ledger": wave,
-            "historical_pairs_source": (
-                "unique receipt-commit/closed-head pairs named by committed experiment_*.json "
-                "lane-check records"),
+            "candidate_pairs_source": (
+                "the union of every release-close commit reachable from HEAD and every unique "
+                "receipt-commit/closed-head pair named by committed experiment_*.json lane-check records"),
+            "release_close_candidate_generation": (
+                "commit subjects matching the closure runner's release-close shape nominate candidates only; "
+                "ledger, receipt, content-digest and release-closure validation decides every pair"),
             "historical_wave_inference": (
-                "closing-outcome names in the immutable results/ci tree supply candidates; "
-                "candidate-pair validation decides the wave"),
+                "for experiment-record pairs outside the release-close census, closing-outcome names in "
+                "the immutable results/ci tree supply candidates; candidate-pair validation decides the wave"),
+            "is_census_of_release_close_commits_reachable_from_head": True,
             "is_census_of_every_possible_closed_wave": False,
             "visibility_boundary": (
-                "the activation bits concern pairs visible in this scope; they do not invent or "
-                "search unrecorded commit pairs"),
+                "the activation bits concern pairs visible in this scope; they do not invent arbitrary "
+                "commit pairs, search refs outside HEAD ancestry, or treat a missing object as a pair"),
+            "census": search_summary,
         },
         "activation": {
             "lawful_exact_pair_visible_for_current_bytes": blocker[
@@ -373,6 +599,8 @@ def build_assessment(wave: str = WAVE, root: Path = ROOT) -> dict:
             "lane_table_edited_by_this_assessment": False,
             "promotion_action_taken": "none",
         },
+        "activation_summary": activation_summary,
+        "lawful_pair_observations": lawful_pairs,
         "blocker": blocker,
         "debt_targets": target_summary(plan),
         "runner_observation": runner,
@@ -402,9 +630,10 @@ def render(rec: dict) -> str:
         f"# Closed-wave current-byte experiment activation assessment ({DECISION})",
         "",
         ("Generated by `scripts/lane_closedwave_activation.py` from the live wave ledger, "
-         "the D274 runner plan and the closed pairs named by committed experiment records. "
-         "Do not edit; `check` compares both files. This is activation boundary evidence, "
-         "not experiment evidence and not a promotion."),
+         "the D274 runner plan, the release-close commits reachable from HEAD and the closed "
+         "pairs named by committed experiment records. Do not edit; `check` compares both "
+         "files. This is activation boundary evidence, not experiment evidence and not a "
+         "promotion."),
         "",
         f"- State: **{rec['state']}**.",
         f"- Primary machine-readable blocker: `{blocker['primary_blocker']}`.",
@@ -416,6 +645,10 @@ def render(rec: dict) -> str:
          f"execution permitted: "
          f"`{str(rec['activation']['lawful_execution_permitted']).lower()}`."),
         "- Experiment executed or written by this assessment: `false`; promotion action: `none`.",
+        (f"- Pair census: `{rec['pair_search_scope']['census']['unique_candidate_pairs_seen']}` "
+         f"unique candidate pairs (`{rec['pair_search_scope']['census']['validated_closed_pairs']}` "
+         f"validated closed, `{rec['pair_search_scope']['census']['current_byte_runnable_pairs']}` "
+         "runnable for current bytes)."),
         "",
         "## Blocking codes",
         "",
@@ -425,22 +658,34 @@ def render(rec: dict) -> str:
         "",
         "The exact-pair rule is machine-visible in the JSON. In words: " + EXACT_PAIR_RULE + ".",
         "",
-        "## Recorded closed pairs reassessed without execution",
+        "## Closed-pair census reassessed without execution",
         "",
-        "| record | validated wave | runnable for current bytes | target-state keys |",
-        "|---|---|---|---|",
+        "| pair (receipt/closed) | sources | validated wave | valid | runnable for current bytes | target-state keys |",
+        "|---|---|---|---|---|---|",
     ]
     for row in rec["historical_pair_observations"]:
         states = ", ".join(sorted((row.get("target_states") or {}).keys())) or "none"
+        sources = []
+        kinds = {item.get("kind") for item in row.get("discovery", [])}
+        if "release_close_commit_reachable_from_head" in kinds:
+            sources.append("release-close")
+        if "committed_experiment_record" in kinds:
+            sources.append("experiment-record")
+        pair_names = (f"`{(row.get('receipt_commit') or 'none')[:12]}/"
+                      f"{(row.get('closed_head') or 'none')[:12]}`")
         lines.append(
-            f"| `{row['record']}` | `{row.get('evaluation_wave')}` | "
+            f"| {pair_names} | {', '.join(sources) or 'none'} | `{row.get('evaluation_wave')}` | "
+            f"`{str(row.get('candidate_pair_valid')).lower()}` | "
             f"`{str(row.get('runnable')).lower()}` | {states} |")
     lines += [
         "",
         ("A validated historical closed pair is only a candidate. It is lawful activation "
          "evidence for this tree only when the D274 plan says it is runnable for the current "
-         "entry-program bytes. The search scope is the live wave ledger plus pairs named by "
-         "committed experiment records; it is not a census of every possible commit pair."),
+         "entry-program bytes. The candidate-generation scope is every release-close commit "
+         "reachable from HEAD plus pairs named by committed experiment records; the commit "
+         "subject only nominates a candidate, while ledger/receipt/content/release-closure "
+         "validation decides whether it is a closed pair. This is still not a census of every "
+         "possible commit pair."),
         "",
         "## Debt-target states",
         "",
@@ -486,10 +731,31 @@ def problems_for(rec: dict, written: dict[str, str | None]) -> list[str]:
     activation = rec.get("activation") or {}
     blocker = rec.get("blocker") or {}
     closure = rec.get("closure_observation") or {}
+    summary = rec.get("activation_summary") or {}
+    scope = rec.get("pair_search_scope") or {}
+    lawful_pairs = rec.get("lawful_pair_observations") or []
     if rec.get("schema") != SCHEMA or rec.get("decision") != DECISION:
         bad.append("the assessment does not carry its schema and decision")
     if activation.get("lawful_execution_permitted") != (blocker.get("primary_blocker") == "none"):
         bad.append("the execution-permitted bit and primary blocker disagree")
+    if scope.get("is_census_of_release_close_commits_reachable_from_head") is not True:
+        bad.append("the release-close HEAD-ancestry census bit is not machine-visible")
+    if summary.get("status") != ("ready" if activation.get("lawful_execution_permitted") else "blocked"):
+        bad.append("the activation summary status and execution-permitted bit disagree")
+    if summary.get("reason_code") != blocker.get("primary_blocker"):
+        bad.append("the activation summary reason code and primary blocker disagree")
+    if summary.get("lawful_pair_count") != len(lawful_pairs):
+        bad.append("the activation summary lawful-pair count does not match its pair rows")
+    if summary.get("experiment_execution") != "not_executed":
+        bad.append("the activation summary claims experiment execution")
+    if summary.get("experiment_record_write") != "not_written":
+        bad.append("the activation summary claims an experiment record write")
+    if summary.get("promotion") != "none":
+        bad.append("the activation summary claims a promotion")
+    if activation.get("lawful_execution_permitted") is False and lawful_pairs:
+        bad.append("execution is forbidden while lawful pair rows are listed")
+    if activation.get("lawful_execution_permitted") is True and not lawful_pairs:
+        bad.append("execution is permitted but no lawful pair row is machine-visible")
     if activation.get("experiment_executed_by_this_assessment") is not False:
         bad.append("the assessment claims to have executed an experiment")
     if activation.get("experiment_record_written_by_this_assessment") is not False:
@@ -514,6 +780,12 @@ def problems_for(rec: dict, written: dict[str, str | None]) -> list[str]:
     for row in rec.get("historical_pair_observations", []):
         if row.get("runnable") and not row.get("candidate_pair_valid"):
             bad.append("a historical pair is runnable without validating as a closed-wave pair")
+        if row.get("runnable") and not row.get("exact_command"):
+            bad.append("a runnable historical pair has no exact command")
+        if not row.get("discovery"):
+            bad.append("a historical pair row does not say which search scope discovered it")
+        if row.get("candidate_pair_valid") is False and not row.get("validation_problems"):
+            bad.append("an invalid candidate pair carries no validation problem")
     runner = rec.get("runner_observation") or {}
     if runner.get("invoked") and runner.get("ran") is not False:
         bad.append("a refusal rehearsal reports that an experiment ran")

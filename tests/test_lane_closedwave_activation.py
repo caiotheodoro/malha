@@ -1,4 +1,4 @@
-"""Machine-visible activation assessment for the closed-wave experiment runner (D287)."""
+"""Machine-visible activation assessment for the closed-wave experiment runner (D292)."""
 from __future__ import annotations
 
 import importlib.util
@@ -40,8 +40,33 @@ def test_the_open_wave17_blocker_is_machine_visible_and_the_runner_only_refuses(
     assert rec["closure_observation"]["receipts_closed_events"] == 0
     assert rec["closure_observation"]["closed_wave_pair_visible_in_worktree"] is False
     assert rec["candidate_pair_observation"] is None
-    assert rec["pair_search_scope"]["is_census_of_every_possible_closed_wave"] is False
-    assert "experiment_*.json" in rec["pair_search_scope"]["historical_pairs_source"]
+    scope = rec["pair_search_scope"]
+    assert scope["is_census_of_every_possible_closed_wave"] is False
+    assert scope["is_census_of_release_close_commits_reachable_from_head"] is True
+    assert "experiment_*.json" in scope["candidate_pairs_source"]
+    assert "release-close" in scope["candidate_pairs_source"]
+    assert scope["census"] == {
+        "release_close_candidates_seen": 9,
+        "release_close_candidate_pairs_seen": 9,
+        "experiment_record_pairs_seen": 2,
+        "unique_candidate_pairs_seen": 9,
+        "validated_closed_pairs": 8,
+        "invalid_candidate_pairs": 1,
+        "current_byte_runnable_pairs": 0,
+        "validated_waves": ["w16", "w15", "w14", "w13", "w11", "w10", "w9"],
+    }
+    assert rec["activation_summary"] == {
+        "status": "blocked",
+        "reason_code": "no_lawful_current_byte_pair_visible",
+        "lawful_pair_count": 0,
+        "candidate_pairs_examined": 9,
+        "valid_closed_pair_count": 8,
+        "current_byte_runnable_pair_count": 0,
+        "experiment_execution": "not_executed",
+        "experiment_record_write": "not_written",
+        "promotion": "none",
+    }
+    assert rec["lawful_pair_observations"] == []
     blocker = rec["blocker"]
     assert blocker["primary_blocker"] == "no_lawful_current_byte_pair_visible"
     assert blocker["blocking_codes"] == [
@@ -50,8 +75,9 @@ def test_the_open_wave17_blocker_is_machine_visible_and_the_runner_only_refuses(
         "historical_closed_pairs_are_of_other_entry_bytes",
     ]
     assert blocker["candidate_pair_visible"] is False
-    assert blocker["historical_closed_pairs_seen"] == 2
-    assert blocker["historical_closed_pairs_valid"] == 2
+    assert blocker["historical_closed_pairs_seen"] == 9
+    assert blocker["historical_closed_pairs_valid"] == 8
+    assert blocker["historical_closed_pairs_invalid"] == 1
     assert blocker["historical_closed_pairs_runnable"] == 0
     assert blocker["lawful_exact_pair_visible_for_current_bytes"] is False
     assert blocker["lawful_execution_permitted"] is False
@@ -71,11 +97,21 @@ def test_the_open_wave17_blocker_is_machine_visible_and_the_runner_only_refuses(
     assert {r["state"] for r in rec["debt_targets"]} == {"waiting_for_validated_closed_wave_pair"}
     assert all(r["promotion_action_taken"] == "none" for r in rec["debt_targets"])
     historical = rec["historical_pair_observations"]
-    assert [h["evaluation_wave"] for h in historical] == ["w16", "w13"]
-    assert all(h["candidate_pair_valid"] is True for h in historical)
+    assert [h["evaluation_wave"] for h in historical] == [
+        "w16", "w15", "w14", "w14", "w13", "w11", "w10", "w9", None]
+    assert [h["candidate_pair_valid"] for h in historical] == [
+        True, True, True, True, True, True, True, True, False]
     assert all(h["runnable"] is False for h in historical)
     assert all(set(h["target_states"]) == {"blocked_candidate_pair_is_of_other_entry_bytes"}
-               for h in historical)
+               for h in historical if h["candidate_pair_valid"])
+    assert {len(h["discovery"]) for h in historical} == {1, 2}
+    assert [bool(h["supporting_experiment_records"]) for h in historical] == [
+        True, False, False, False, True, False, False, False, False]
+    invalid = historical[-1]
+    assert invalid["wave_label_from_candidate_generator"] == "w8"
+    assert invalid["validation_problems"]
+    assert all(d["kind"] == "release_close_commit_reachable_from_head"
+               for d in invalid["discovery"])
     assert rec["runnable_exact_commands"] == []
 
 
@@ -165,3 +201,15 @@ def test_a_changed_or_false_activation_assessment_is_refused(assessment):
     false = json.loads(json.dumps(rec))
     false["closure_observation"]["receipts_closed_events"] = 1
     assert any("appears closed" in b for b in ac.problems_for(false, written))
+
+    false = json.loads(json.dumps(rec))
+    false["pair_search_scope"]["is_census_of_release_close_commits_reachable_from_head"] = False
+    assert any("census bit" in b for b in ac.problems_for(false, written))
+
+    false = json.loads(json.dumps(rec))
+    false["activation_summary"]["experiment_execution"] = "executed"
+    assert any("summary claims experiment execution" in b for b in ac.problems_for(false, written))
+
+    false = json.loads(json.dumps(rec))
+    false["lawful_pair_observations"] = [{"receipt_commit": "x", "closed_head": "y"}]
+    assert any("lawful pair rows" in b for b in ac.problems_for(false, written))

@@ -21562,3 +21562,65 @@ green evidence as evidence, does not close or validate any wave, does not
 execute container/full-pool/third-party reproduction, does not adjudicate a
 false positive, and does not perform an owner, release, tag, upload or
 publication action.
+## D292 — wave-22 lane `closedwave-experiment-lawful-activation` — POST HOC: activation pair search becomes a HEAD-ancestry release-close census with machine-readable summary; no lawful current-byte pair exists and nothing executes (2026-12-07)
+
+Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
+under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. Nothing under `results/v2/` or
+`results/v22/` is changed. No agent episode was run or rescored, no provider
+was called, no owner decision file was written, nothing was tagged, uploaded,
+submitted or opened as a pull request, and no registered point, interval,
+decision or status changes. This entry neither closes wave 17 nor manufactures
+a closed-wave experiment from its open ledger.
+
+- **Census scope widened.** D287 searched the live wave-17 ledger and the
+  closed pairs named by committed experiment records. The owning assessor now
+  also enumerates every closure-runner `release_close` commit reachable from
+  HEAD as a candidate generator. The commit subject is not evidence by itself:
+  it merely nominates a wave label and closed-head commit. Each candidate's
+  receipt-commit field is read at the candidate closed head, then the ordinary
+  D263/D274 evidence-shape validation decides ancestry, same contents outside
+  `results/ci`, terminal closure, receipt binding and release closure. The
+  generated `results/lane_check_tier/W17_CLOSEDWAVE_ACTIVATION.json` and `.md`
+  carry the exact scope, counts, per-pair validation states and discovery
+  provenance; this entry cites those artifacts rather than transcribing their
+  fields.
+- **Machine-readable activation evidence.** The assessment schema is now
+  `malha-lane-closedwave-activation/2` and the lane-owned decision constant is
+  D292. The JSON carries an `activation_summary`, machine-readable lawful-pair
+  rows, census counts, invalid-candidate validation problems, discovery kinds,
+  supporting experiment-record provenance and semantic checks that refuse a
+  false execution/permitted/promotion shape. The Markdown is only a rendering;
+  the JSON is the machine-readable evidence.
+- **Activation result preserved.** The widened census validates older closed
+  pairs that the experiment-record-only search did not see, including more
+  than one wave-14 close, and also keeps an invalid release-close candidate
+  visible as invalid rather than silently dropping it. None of the validated
+  pairs is runnable evidence of the current entry-program bytes. The live
+  wave-17 ledger still does not terminate in `receipts_closed`. Therefore no
+  lawful exact current-byte pair exists in the searched scope, the runner was
+  invoked only as the existing non-writing refusal rehearsal, no experiment
+  started, no experiment record was written, no lane-tier target was promoted
+  and no lane table was edited.
+- **Focused evidence.** Ruff passes on `scripts/lane_closedwave_activation.py`
+  and `tests/test_lane_closedwave_activation.py`; the focused pytest file
+  passes; `uv run python scripts/lane_closedwave_activation.py check` passes
+  with the committed artifacts. No full suite, broad validation, lane-check
+  tier experiment, scratch-clone execution, multi-clone reproduction, world
+  build, provider call or hosted action was run in this worker phase.
+- **Limits.** The census is every release-close commit reachable from HEAD
+  plus experiment-record pairs, not every mathematically possible commit pair
+  and not refs outside HEAD ancestry. Pair validity remains evidence-shape
+  validation rather than receipt re-execution. Imported modules remain outside
+  the entry-program byte comparison, as in D202. This lane does not repair the
+  open wave-17 closure, release-order CI debt, container reproduction debt,
+  the absent wave-16 local row, owner decisions or the red validation evidence
+  reported by the wave-21 verifier.
+
+Reversal clause: delete this entry and restore the D287 versions of
+`scripts/lane_closedwave_activation.py`,
+`tests/test_lane_closedwave_activation.py` and
+`results/lane_check_tier/W17_CLOSEDWAVE_ACTIVATION.json` and `.md`. Reversal
+removes the widened census and machine-readable summary but no experiment
+evidence, because this lane wrote none; it does not edit frozen files, hide red
+evidence, close a wave, promote a check or make an owner decision.

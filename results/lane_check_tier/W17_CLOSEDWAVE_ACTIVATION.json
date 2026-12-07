@@ -8,6 +8,17 @@
     "lawful_execution_permitted": false,
     "promotion_action_taken": "none"
   },
+  "activation_summary": {
+    "candidate_pairs_examined": 9,
+    "current_byte_runnable_pair_count": 0,
+    "experiment_execution": "not_executed",
+    "experiment_record_write": "not_written",
+    "lawful_pair_count": 0,
+    "promotion": "none",
+    "reason_code": "no_lawful_current_byte_pair_visible",
+    "status": "blocked",
+    "valid_closed_pair_count": 8
+  },
   "blocker": {
     "blocking_codes": [
       "closed_wave_pair_not_visible",
@@ -18,9 +29,10 @@
     "candidate_pair_visible": false,
     "exact_pair_rule": "a receipt commit and the closed head of the same wave must validate; the wave ledger must terminate in receipts_closed; the pair must preserve contents outside results/ci; the receipts and release closure must bind those bytes; the recipe and entry-program blobs must be the current bytes and must also match inside the pair; at least one debt target must be ready, with no false promotion present",
     "experiment_must_not_start": true,
+    "historical_closed_pairs_invalid": 1,
     "historical_closed_pairs_runnable": 0,
-    "historical_closed_pairs_seen": 2,
-    "historical_closed_pairs_valid": 2,
+    "historical_closed_pairs_seen": 9,
+    "historical_closed_pairs_valid": 8,
     "lawful_exact_pair_visible_for_current_bytes": false,
     "lawful_execution_permitted": false,
     "missing_or_failed_premises": [
@@ -81,11 +93,40 @@
       "wanted": "closed_head_tier"
     }
   ],
-  "decision": "D287",
+  "decision": "D292",
   "historical_pair_observations": [
     {
+      "candidate_pair_facts": {
+        "closed_head": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+        "problems": [],
+        "receipt_commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+        "receipts_closed_events": 1,
+        "same_contents_outside_results_ci": true,
+        "terminal_event": "receipts_closed",
+        "valid": true
+      },
       "candidate_pair_valid": true,
       "closed_head": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+      "discovery": [
+        {
+          "closed_head": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+          "kind": "release_close_commit_reachable_from_head",
+          "receipt_commit_source": {
+            "commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+            "json": true,
+            "path": "results/ci/validation_receipt.json",
+            "present": true,
+            "sha256": "b03ae6c3a5152861c0d8246cec56c03e2c51c2222715b424398ab608169eb404"
+          },
+          "subject_sha256": "33694c6858da295a6bd8e50b2b6597376ef4fbd0684acf7e85a23ac1974f9a8a",
+          "wave_label": "w16"
+        },
+        {
+          "kind": "committed_experiment_record",
+          "record": "results/lane_check_tier/experiment_0d78a2977afa_b88177841097.json",
+          "record_sha256": "d6a5dbbe98f67fcbaaf9739927af083894463d3a25d089499dfed834b3da4777"
+        }
+      ],
       "evaluation_wave": "w16",
       "exact_command": null,
       "pair_internal_byte_problem_targets": [],
@@ -94,10 +135,14 @@
       ],
       "ready_targets": [],
       "receipt_commit": "0d78a2977afaf09c48485dce5662f7580710f746",
-      "record": "results/lane_check_tier/experiment_0d78a2977afa_b88177841097.json",
-      "record_sha256": "d6a5dbbe98f67fcbaaf9739927af083894463d3a25d089499dfed834b3da4777",
       "runnable": false,
       "scan_ready_targets_before_pair_internal_byte_check": [],
+      "supporting_experiment_records": [
+        {
+          "record": "results/lane_check_tier/experiment_0d78a2977afa_b88177841097.json",
+          "record_sha256": "d6a5dbbe98f67fcbaaf9739927af083894463d3a25d089499dfed834b3da4777"
+        }
+      ],
       "target_states": {
         "blocked_candidate_pair_is_of_other_entry_bytes": [
           "revenue-field-cascade-check",
@@ -108,11 +153,198 @@
       },
       "validated_as_closed_wave_of": [
         "w16"
-      ]
+      ],
+      "validation_problems": [],
+      "wave_label_from_candidate_generator": "w16"
     },
     {
+      "candidate_pair_facts": {
+        "closed_head": "00df87dc626cf1664900e883d12614b96ff67a0e",
+        "problems": [],
+        "receipt_commit": "57c2f6fb82a3c56dffca7fe673281702362a4f3f",
+        "receipts_closed_events": 1,
+        "same_contents_outside_results_ci": true,
+        "terminal_event": "receipts_closed",
+        "valid": true
+      },
+      "candidate_pair_valid": true,
+      "closed_head": "00df87dc626cf1664900e883d12614b96ff67a0e",
+      "discovery": [
+        {
+          "closed_head": "00df87dc626cf1664900e883d12614b96ff67a0e",
+          "kind": "release_close_commit_reachable_from_head",
+          "receipt_commit_source": {
+            "commit": "57c2f6fb82a3c56dffca7fe673281702362a4f3f",
+            "json": true,
+            "path": "results/ci/validation_receipt.json",
+            "present": true,
+            "sha256": "fbcc766043b0eb6a2a2625ea071be562b721a8e4dc29aaa738823ee81056a46b"
+          },
+          "subject_sha256": "a48eadf7c6c8ce6bf242663a636429f028a4158c966b554966e97bf521dc0c6b",
+          "wave_label": "w15"
+        }
+      ],
+      "evaluation_wave": "w15",
+      "exact_command": null,
+      "pair_internal_byte_problem_targets": [],
+      "premise_failures": [
+        "no debt target is ready_to_run_closed_wave_experiment for this pair"
+      ],
+      "ready_targets": [],
+      "receipt_commit": "57c2f6fb82a3c56dffca7fe673281702362a4f3f",
+      "runnable": false,
+      "scan_ready_targets_before_pair_internal_byte_check": [],
+      "supporting_experiment_records": [],
+      "target_states": {
+        "blocked_candidate_pair_is_of_other_entry_bytes": [
+          "revenue-field-cascade-check",
+          "run-attempts-check",
+          "slot-handover-rehearsal-check",
+          "slot-transition-check"
+        ]
+      },
+      "validated_as_closed_wave_of": [
+        "w15"
+      ],
+      "validation_problems": [],
+      "wave_label_from_candidate_generator": "w15"
+    },
+    {
+      "candidate_pair_facts": {
+        "closed_head": "fb33f4917dcae57e57dde80903ae62dcb063365a",
+        "problems": [],
+        "receipt_commit": "d4d3ef33229c861fa656a378eaaec3330cb6c675",
+        "receipts_closed_events": 2,
+        "same_contents_outside_results_ci": true,
+        "terminal_event": "receipts_closed",
+        "valid": true
+      },
+      "candidate_pair_valid": true,
+      "closed_head": "fb33f4917dcae57e57dde80903ae62dcb063365a",
+      "discovery": [
+        {
+          "closed_head": "fb33f4917dcae57e57dde80903ae62dcb063365a",
+          "kind": "release_close_commit_reachable_from_head",
+          "receipt_commit_source": {
+            "commit": "d4d3ef33229c861fa656a378eaaec3330cb6c675",
+            "json": true,
+            "path": "results/ci/validation_receipt.json",
+            "present": true,
+            "sha256": "1070edd3498a792717c1a77a6cac4a5a9346f6db320054b428cb93d9a1a039e7"
+          },
+          "subject_sha256": "206eb947d3c185bbcc16cdab5fb6e275003ae677dd1e1c3f6fbca614e0062095",
+          "wave_label": "w14"
+        }
+      ],
+      "evaluation_wave": "w14",
+      "exact_command": null,
+      "pair_internal_byte_problem_targets": [],
+      "premise_failures": [
+        "no debt target is ready_to_run_closed_wave_experiment for this pair"
+      ],
+      "ready_targets": [],
+      "receipt_commit": "d4d3ef33229c861fa656a378eaaec3330cb6c675",
+      "runnable": false,
+      "scan_ready_targets_before_pair_internal_byte_check": [],
+      "supporting_experiment_records": [],
+      "target_states": {
+        "blocked_candidate_pair_is_of_other_entry_bytes": [
+          "revenue-field-cascade-check",
+          "run-attempts-check",
+          "slot-handover-rehearsal-check",
+          "slot-transition-check"
+        ]
+      },
+      "validated_as_closed_wave_of": [
+        "w14"
+      ],
+      "validation_problems": [],
+      "wave_label_from_candidate_generator": "w14"
+    },
+    {
+      "candidate_pair_facts": {
+        "closed_head": "bed9eee6739e15a77d45b280147f4d1a6108af48",
+        "problems": [],
+        "receipt_commit": "ad45ff7fb6076cde221bc25377f66e3ef6d0b4fd",
+        "receipts_closed_events": 1,
+        "same_contents_outside_results_ci": true,
+        "terminal_event": "receipts_closed",
+        "valid": true
+      },
+      "candidate_pair_valid": true,
+      "closed_head": "bed9eee6739e15a77d45b280147f4d1a6108af48",
+      "discovery": [
+        {
+          "closed_head": "bed9eee6739e15a77d45b280147f4d1a6108af48",
+          "kind": "release_close_commit_reachable_from_head",
+          "receipt_commit_source": {
+            "commit": "ad45ff7fb6076cde221bc25377f66e3ef6d0b4fd",
+            "json": true,
+            "path": "results/ci/validation_receipt.json",
+            "present": true,
+            "sha256": "a3faf224b1c1853c9bb2fc6139928622a2ec1d025e44a61430dc534f0d7fe4f3"
+          },
+          "subject_sha256": "206eb947d3c185bbcc16cdab5fb6e275003ae677dd1e1c3f6fbca614e0062095",
+          "wave_label": "w14"
+        }
+      ],
+      "evaluation_wave": "w14",
+      "exact_command": null,
+      "pair_internal_byte_problem_targets": [],
+      "premise_failures": [
+        "no debt target is ready_to_run_closed_wave_experiment for this pair"
+      ],
+      "ready_targets": [],
+      "receipt_commit": "ad45ff7fb6076cde221bc25377f66e3ef6d0b4fd",
+      "runnable": false,
+      "scan_ready_targets_before_pair_internal_byte_check": [],
+      "supporting_experiment_records": [],
+      "target_states": {
+        "blocked_candidate_pair_is_of_other_entry_bytes": [
+          "revenue-field-cascade-check",
+          "run-attempts-check",
+          "slot-handover-rehearsal-check",
+          "slot-transition-check"
+        ]
+      },
+      "validated_as_closed_wave_of": [
+        "w14"
+      ],
+      "validation_problems": [],
+      "wave_label_from_candidate_generator": "w14"
+    },
+    {
+      "candidate_pair_facts": {
+        "closed_head": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+        "problems": [],
+        "receipt_commit": "2f202d1a53289e0239cdbecf6a88aedb70e7ad91",
+        "receipts_closed_events": 1,
+        "same_contents_outside_results_ci": true,
+        "terminal_event": "receipts_closed",
+        "valid": true
+      },
       "candidate_pair_valid": true,
       "closed_head": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+      "discovery": [
+        {
+          "closed_head": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+          "kind": "release_close_commit_reachable_from_head",
+          "receipt_commit_source": {
+            "commit": "2f202d1a53289e0239cdbecf6a88aedb70e7ad91",
+            "json": true,
+            "path": "results/ci/validation_receipt.json",
+            "present": true,
+            "sha256": "b6d08c7bc6f4cb5c75e5e6d258233b7222256d1b00f3a1c255e737835ae0d6f8"
+          },
+          "subject_sha256": "b86f1d8966b8c2b8622fad3830005c49cef19b661b0ff0d736662e606ab123a0",
+          "wave_label": "w13"
+        },
+        {
+          "kind": "committed_experiment_record",
+          "record": "results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json",
+          "record_sha256": "9900f8993025d3d36de23d5483b4d942f2364818c821b29acde1f226ac9356b0"
+        }
+      ],
       "evaluation_wave": "w13",
       "exact_command": null,
       "pair_internal_byte_problem_targets": [],
@@ -121,10 +353,14 @@
       ],
       "ready_targets": [],
       "receipt_commit": "2f202d1a53289e0239cdbecf6a88aedb70e7ad91",
-      "record": "results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json",
-      "record_sha256": "9900f8993025d3d36de23d5483b4d942f2364818c821b29acde1f226ac9356b0",
       "runnable": false,
       "scan_ready_targets_before_pair_internal_byte_check": [],
+      "supporting_experiment_records": [
+        {
+          "record": "results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json",
+          "record_sha256": "9900f8993025d3d36de23d5483b4d942f2364818c821b29acde1f226ac9356b0"
+        }
+      ],
       "target_states": {
         "blocked_candidate_pair_is_of_other_entry_bytes": [
           "revenue-field-cascade-check",
@@ -135,10 +371,225 @@
       },
       "validated_as_closed_wave_of": [
         "w13"
-      ]
+      ],
+      "validation_problems": [],
+      "wave_label_from_candidate_generator": "w13"
+    },
+    {
+      "candidate_pair_facts": {
+        "closed_head": "62cec51bc672fddd502334ccdcef64a147e90898",
+        "problems": [],
+        "receipt_commit": "12d631593b2feff3a1918ca2d09d915ad5261846",
+        "receipts_closed_events": 1,
+        "same_contents_outside_results_ci": true,
+        "terminal_event": "receipts_closed",
+        "valid": true
+      },
+      "candidate_pair_valid": true,
+      "closed_head": "62cec51bc672fddd502334ccdcef64a147e90898",
+      "discovery": [
+        {
+          "closed_head": "62cec51bc672fddd502334ccdcef64a147e90898",
+          "kind": "release_close_commit_reachable_from_head",
+          "receipt_commit_source": {
+            "commit": "12d631593b2feff3a1918ca2d09d915ad5261846",
+            "json": true,
+            "path": "results/ci/validation_receipt.json",
+            "present": true,
+            "sha256": "677421f84dcf26f77115bcbfaa60002bf9bc7bb12ba29f45f4a4b6c22355f10b"
+          },
+          "subject_sha256": "39fa66a441e44116c3358b758abed9ab0fdedf96e4dfd35f99f098b819835081",
+          "wave_label": "w11"
+        }
+      ],
+      "evaluation_wave": "w11",
+      "exact_command": null,
+      "pair_internal_byte_problem_targets": [],
+      "premise_failures": [
+        "no debt target is ready_to_run_closed_wave_experiment for this pair"
+      ],
+      "ready_targets": [],
+      "receipt_commit": "12d631593b2feff3a1918ca2d09d915ad5261846",
+      "runnable": false,
+      "scan_ready_targets_before_pair_internal_byte_check": [],
+      "supporting_experiment_records": [],
+      "target_states": {
+        "blocked_candidate_pair_is_of_other_entry_bytes": [
+          "revenue-field-cascade-check",
+          "run-attempts-check",
+          "slot-handover-rehearsal-check",
+          "slot-transition-check"
+        ]
+      },
+      "validated_as_closed_wave_of": [
+        "w11"
+      ],
+      "validation_problems": [],
+      "wave_label_from_candidate_generator": "w11"
+    },
+    {
+      "candidate_pair_facts": {
+        "closed_head": "4a2db80b694dd805957937721182a8b0f09c7719",
+        "problems": [],
+        "receipt_commit": "c51f9cbf88afc0f1fb92c7c50c647500baaf8afc",
+        "receipts_closed_events": 1,
+        "same_contents_outside_results_ci": true,
+        "terminal_event": "receipts_closed",
+        "valid": true
+      },
+      "candidate_pair_valid": true,
+      "closed_head": "4a2db80b694dd805957937721182a8b0f09c7719",
+      "discovery": [
+        {
+          "closed_head": "4a2db80b694dd805957937721182a8b0f09c7719",
+          "kind": "release_close_commit_reachable_from_head",
+          "receipt_commit_source": {
+            "commit": "c51f9cbf88afc0f1fb92c7c50c647500baaf8afc",
+            "json": true,
+            "path": "results/ci/validation_receipt.json",
+            "present": true,
+            "sha256": "e13249def23a3b0c7e48f2f522748f64ba8b2e9ee5d999a4ab4a6ed10ffcb656"
+          },
+          "subject_sha256": "5ee8740528138c701ad1a02e58ee63d89c0849e56436cd265ffb153e29cf3b4e",
+          "wave_label": "w10"
+        }
+      ],
+      "evaluation_wave": "w10",
+      "exact_command": null,
+      "pair_internal_byte_problem_targets": [],
+      "premise_failures": [
+        "no debt target is ready_to_run_closed_wave_experiment for this pair"
+      ],
+      "ready_targets": [],
+      "receipt_commit": "c51f9cbf88afc0f1fb92c7c50c647500baaf8afc",
+      "runnable": false,
+      "scan_ready_targets_before_pair_internal_byte_check": [],
+      "supporting_experiment_records": [],
+      "target_states": {
+        "blocked_candidate_pair_is_of_other_entry_bytes": [
+          "revenue-field-cascade-check",
+          "run-attempts-check",
+          "slot-handover-rehearsal-check",
+          "slot-transition-check"
+        ]
+      },
+      "validated_as_closed_wave_of": [
+        "w10"
+      ],
+      "validation_problems": [],
+      "wave_label_from_candidate_generator": "w10"
+    },
+    {
+      "candidate_pair_facts": {
+        "closed_head": "5cb5770d2aeb0003cd34e9c4257e9428d1a2300d",
+        "problems": [],
+        "receipt_commit": "c928b7f80f1f18e8f579fa797df057c929ec61fd",
+        "receipts_closed_events": 1,
+        "same_contents_outside_results_ci": true,
+        "terminal_event": "receipts_closed",
+        "valid": true
+      },
+      "candidate_pair_valid": true,
+      "closed_head": "5cb5770d2aeb0003cd34e9c4257e9428d1a2300d",
+      "discovery": [
+        {
+          "closed_head": "5cb5770d2aeb0003cd34e9c4257e9428d1a2300d",
+          "kind": "release_close_commit_reachable_from_head",
+          "receipt_commit_source": {
+            "commit": "c928b7f80f1f18e8f579fa797df057c929ec61fd",
+            "json": true,
+            "path": "results/ci/validation_receipt.json",
+            "present": true,
+            "sha256": "3b0d99927ccd2947a77c95b07fb1e79dd04ff1128d75d97f40f284fc89321998"
+          },
+          "subject_sha256": "bccc507ac779fa669b1f20792546c94bdf0aa7f95ce8c76a2e503a4fb542f5bc",
+          "wave_label": "w9"
+        }
+      ],
+      "evaluation_wave": "w9",
+      "exact_command": null,
+      "pair_internal_byte_problem_targets": [],
+      "premise_failures": [
+        "no debt target is ready_to_run_closed_wave_experiment for this pair"
+      ],
+      "ready_targets": [],
+      "receipt_commit": "c928b7f80f1f18e8f579fa797df057c929ec61fd",
+      "runnable": false,
+      "scan_ready_targets_before_pair_internal_byte_check": [],
+      "supporting_experiment_records": [],
+      "target_states": {
+        "blocked_candidate_pair_is_of_other_entry_bytes": [
+          "revenue-field-cascade-check",
+          "run-attempts-check",
+          "slot-handover-rehearsal-check",
+          "slot-transition-check"
+        ]
+      },
+      "validated_as_closed_wave_of": [
+        "w9"
+      ],
+      "validation_problems": [],
+      "wave_label_from_candidate_generator": "w9"
+    },
+    {
+      "candidate_pair_facts": {
+        "closed_head": "105bd1d23a34f2f1c70e3432e164fea6f81a737d",
+        "problems": [
+          "the ledger is absent at the candidate closed head",
+          "the ledger at the candidate closed head does not terminate in receipts_closed",
+          "results/ci/W8_CLOSING_OUTCOME.md is absent at the candidate closed head",
+          "the release closure does not name the wave outcome bytes at the candidate closed head"
+        ],
+        "receipt_commit": "029239cb5d842ed4b3ce1172f6a96c2b0b9735e6",
+        "receipts_closed_events": 0,
+        "same_contents_outside_results_ci": true,
+        "terminal_event": null,
+        "valid": false
+      },
+      "candidate_pair_valid": false,
+      "closed_head": "105bd1d23a34f2f1c70e3432e164fea6f81a737d",
+      "discovery": [
+        {
+          "closed_head": "105bd1d23a34f2f1c70e3432e164fea6f81a737d",
+          "kind": "release_close_commit_reachable_from_head",
+          "receipt_commit_source": {
+            "commit": "029239cb5d842ed4b3ce1172f6a96c2b0b9735e6",
+            "json": true,
+            "path": "results/ci/validation_receipt.json",
+            "present": true,
+            "sha256": "addce8544c0e3285ec9624eee7946287c1b5ffe3864ab371720fe347330ec5bb"
+          },
+          "subject_sha256": "ccb9d7a7d74ed6066992eb53919c0276b83d04e457d4c778cd3ce2737fb7e626",
+          "wave_label": "w8"
+        }
+      ],
+      "evaluation_wave": null,
+      "exact_command": null,
+      "pair_internal_byte_problem_targets": [],
+      "premise_failures": [
+        "the ledger is absent at the candidate closed head",
+        "the ledger at the candidate closed head does not terminate in receipts_closed",
+        "results/ci/W8_CLOSING_OUTCOME.md is absent at the candidate closed head",
+        "the release closure does not name the wave outcome bytes at the candidate closed head"
+      ],
+      "ready_targets": [],
+      "receipt_commit": "029239cb5d842ed4b3ce1172f6a96c2b0b9735e6",
+      "runnable": false,
+      "scan_ready_targets_before_pair_internal_byte_check": [],
+      "supporting_experiment_records": [],
+      "target_states": {},
+      "validated_as_closed_wave_of": [],
+      "validation_problems": [
+        "the ledger is absent at the candidate closed head",
+        "the ledger at the candidate closed head does not terminate in receipts_closed",
+        "results/ci/W8_CLOSING_OUTCOME.md is absent at the candidate closed head",
+        "the release closure does not name the wave outcome bytes at the candidate closed head"
+      ],
+      "wave_label_from_candidate_generator": "w8"
     }
   ],
-  "lane": "closedwave-currentbyte-experiment-activation",
+  "lane": "closedwave-experiment-lawful-activation",
+  "lawful_pair_observations": [],
   "non_execution_boundary": [
     "this assessor never edits the lane-tier table or a worker-only justification",
     "this assessor never writes a D202 experiment record",
@@ -152,11 +603,31 @@
     "no frozen file, sealed input or scientific result is touched"
   ],
   "pair_search_scope": {
+    "candidate_pairs_source": "the union of every release-close commit reachable from HEAD and every unique receipt-commit/closed-head pair named by committed experiment_*.json lane-check records",
+    "census": {
+      "current_byte_runnable_pairs": 0,
+      "experiment_record_pairs_seen": 2,
+      "invalid_candidate_pairs": 1,
+      "release_close_candidate_pairs_seen": 9,
+      "release_close_candidates_seen": 9,
+      "unique_candidate_pairs_seen": 9,
+      "validated_closed_pairs": 8,
+      "validated_waves": [
+        "w16",
+        "w15",
+        "w14",
+        "w13",
+        "w11",
+        "w10",
+        "w9"
+      ]
+    },
     "current_wave_ledger": "w17",
-    "historical_pairs_source": "unique receipt-commit/closed-head pairs named by committed experiment_*.json lane-check records",
-    "historical_wave_inference": "closing-outcome names in the immutable results/ci tree supply candidates; candidate-pair validation decides the wave",
+    "historical_wave_inference": "for experiment-record pairs outside the release-close census, closing-outcome names in the immutable results/ci tree supply candidates; candidate-pair validation decides the wave",
     "is_census_of_every_possible_closed_wave": false,
-    "visibility_boundary": "the activation bits concern pairs visible in this scope; they do not invent or search unrecorded commit pairs"
+    "is_census_of_release_close_commits_reachable_from_head": true,
+    "release_close_candidate_generation": "commit subjects matching the closure runner's release-close shape nominate candidates only; ledger, receipt, content-digest and release-closure validation decides every pair",
+    "visibility_boundary": "the activation bits concern pairs visible in this scope; they do not invent arbitrary commit pairs, search refs outside HEAD ancestry, or treat a missing object as a pair"
   },
   "runnable_exact_commands": [],
   "runner_observation": {
@@ -188,7 +659,7 @@
       ]
     }
   },
-  "schema": "malha-lane-closedwave-activation/1",
+  "schema": "malha-lane-closedwave-activation/2",
   "state": "blocked_no_lawful_current_byte_pair_visible",
   "wave": "w17",
   "what": "the machine-visible activation assessment of the exact closed-wave current-byte experiment runner; it records why execution is blocked or ready, but it is not experiment evidence and it promotes nothing"

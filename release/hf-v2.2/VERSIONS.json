@@ -10,7 +10,7 @@
    "evidence_status": "exploratory",
    "manifest": "MANIFEST.json",
    "path": "v2.2/",
-   "source_commit": "28b24964f193905ac0840231b14f77e6895d7932",
+   "source_commit": "6d313939de199a8ffdf4206c2b8ed0f5a4dbd55d",
    "state": "current",
    "tag_after_upload": "v2.2-exploratory",
    "version": "v2.2"

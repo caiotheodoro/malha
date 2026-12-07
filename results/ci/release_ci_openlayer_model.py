@@ -1,4 +1,4 @@
-"""Machine-readable dependency model for an open release-order CI layer (D295).
+"""Machine-readable dependency model for an open release-order CI layer (D295, repaired in D304).
 
     uv run python results/ci/release_ci_openlayer_model.py write   # committed model + rendering
     uv run python results/ci/release_ci_openlayer_model.py check   # byte and semantic check
@@ -8,9 +8,12 @@ The wave-21 verifier's release-order finding is precise: the ordering verdict ca
 OPEN rather than STALE while the CI layer is still lawfully open. The slot then holds
 wave-16 bytes, those bytes are preserved in the wave-16 archive, and wave 17 is still
 the one open wave whose fixed-point resume is blocked before its first candidate push.
-That state is easy to mishandle in three ways: copy or overwrite receipt bytes as if
-they were current validation, treat exact-head evidence as closure, or treat work on the
-blocked wave-17 branch as closure of a later integration wave.
+That state is easy to mishandle in four ways: copy or overwrite receipt bytes as if
+they were current validation, treat exact-head evidence as closure, transfer exact-head
+evidence across a commit/tree/wave scope it does not have, or treat work on the blocked
+wave-17 branch as closure of a later integration wave. D304 additionally separates the
+overwrite guard from receipt credit and prevents the probe itself from authorizing a
+slot mutation.
 
 This file separates four things that the existing programs already enforce separately:
 
@@ -42,15 +45,16 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import ci_validate as ci
 import closing_record as cr
 import closure_fixedpoint as cf
+import final_head_tests as fht
 import release_ordering as ro
 
 OUT_DIR = HERE / "release_ci_openlayer"
 MODEL_PATH = OUT_DIR / "MODEL.json"
 README_PATH = OUT_DIR / "README.md"
-SCHEMA = "malha-release-ci-openlayer-dependency-model/1"
-PROBE_SCHEMA = "malha-release-ci-openlayer-probe/1"
-DECISION = "D295"
-LANE = "release-ci-receipt-openlayer-lawful-closure"
+SCHEMA = "malha-release-ci-openlayer-dependency-model/2"
+PROBE_SCHEMA = "malha-release-ci-openlayer-probe/2"
+DECISION = "D304"
+LANE = "release-ci-openlayer-receipt-repair"
 W17_ADMISSION = "results/closure_posthoc/w17_execution_resume_admission.json"
 SLOT_FILES = tuple(f"{ci.CI_DIR}/{Path(p).name}" for p in cf.SLOT_FILES)
 RECEIPT_FILES = tuple(ci.RECEIPTS)
@@ -101,16 +105,18 @@ EDGE_SPECS = (
      "wave-17 receipt production resumes only after the pinned admission gate holds", "D285"),
     ("e_slot_inside_wave17_execution", "slot_transfer", "wave17_fixedpoint_execution", "execution_order",
      "the slot transfer is a step of the wave-17 fixed point, not a manual integration shortcut", "D133/D190"),
-    ("e_exact_evidence_before_wave17_complete", "exact_head_validation_evidence", "wave17_fixedpoint_complete", "execution_order",
-     "the D285 ordered gate owes exact-head validation at the later tail step before the tail push", "D285"),
+    ("e_wave17_exact_evidence_before_wave17_complete", "wave17_exact_head_validation_evidence", "wave17_fixedpoint_complete", "execution_order",
+     "the D285 ordered gate owes exact-head validation of the wave-17 closing commit and tree at the later tail step before the tail push", "D285"),
     ("e_execution_before_wave17_complete", "wave17_fixedpoint_execution", "wave17_fixedpoint_complete", "execution_order",
      "fixed-point completion is a state of the executed walk and its checks", "D148"),
     ("e_complete_before_wave17_archive", "wave17_fixedpoint_complete", "wave17_archive_committed", "execution_order",
      "a wave is archived only after its closing record exists in the slot commit", "D190"),
     ("e_archive_before_later_slot_owner", "wave17_archive_committed", "later_wave_slot_ownership", "permission_precondition",
      "one slot serves one wave: the earlier wave is archived before a later wave owns the slot", "D190"),
-    ("e_exact_evidence_not_closure", "exact_head_validation_evidence", "release_order_closed_claim", "evidence_input_not_sufficient",
-     "exact-head validation is an input an integrator may cite, but it is not sufficient for closure", "D168/D272"),
+    ("e_integration_exact_evidence_not_closure", "integration_exact_head_validation_evidence", "release_order_closed_claim", "evidence_input_not_sufficient",
+     "integration-head validation is evidence about that exact commit and tree, but it is not sufficient for release-order closure", "D168/D272"),
+    ("e_integration_exact_evidence_not_wave17_tail", "integration_exact_head_validation_evidence", "wave17_fixedpoint_complete", "evidence_input_not_sufficient",
+     "integration-head validation is not the wave-17 tail-step evidence owed by D285, even when green", "D285/D295"),
 )
 REQUIRED_EDGES = tuple((source, target, typ) for _id, source, target, typ, _meaning, _authority in EDGE_SPECS)
 REQUIRED_NON_SUBSTITUTIONS = (
@@ -119,6 +125,8 @@ REQUIRED_NON_SUBSTITUTIONS = (
     "exact_head_evidence_is_not_release_closure",
     "green_hosted_evidence_is_not_a_wave_record",
     "red_wave17_evidence_is_failure_evidence",
+    "integration_exact_head_evidence_is_not_wave17_tail_evidence",
+    "wave17_exact_head_evidence_is_not_integration_head_validation",
 )
 
 
@@ -238,8 +246,10 @@ def dependency_nodes() -> list[dict]:
              "wave-17 slot evidence has been archived byte-for-byte by the slot-transition machinery"),
         node("later_wave_slot_ownership", "permission", "slot",
              "a later wave may own the one active slot only after the earlier open wave is archived"),
-        node("exact_head_validation_evidence", "evidence", "integration",
-             "stored exact-head local or hosted validation evidence; useful evidence, not a closure record"),
+        node("wave17_exact_head_validation_evidence", "evidence", "wave17",
+             "a full exact-head row of the wave-17 closing commit and tree made at the wave-17 tail step"),
+        node("integration_exact_head_validation_evidence", "evidence", "integration",
+             "stored exact-head local or hosted validation evidence of an integration head; scoped to that exact commit and tree, never a slot receipt"),
         node("wave21_wave_closure_claim", "claim", "wave21",
              "a wave-21 wave-closure claim with a registry entry, receipts, record, outcome and fixed-point check"),
     ]
@@ -268,6 +278,14 @@ def non_substitution_rules() -> list[dict]:
          "rule": "a green run of an integration branch is not the wave's closing record",
          "because": "the record is rendered from the wave's slot receipts and fixed-point outcome",
          "enforced_by": ["results/ci/closing_record.py", "results/ci/closure_endgame.py"]},
+        {"id": "integration_exact_head_evidence_is_not_wave17_tail_evidence",
+         "rule": "a green exact-head row of an integration head is not the exact-head evidence owed at the wave-17 fixed-point tail",
+         "because": "exact-head evidence is scoped to the commit and tree it names; wave-17 tail evidence must be of the wave-17 closing commit and tree in the owning fixed-point context",
+         "enforced_by": ["results/ci/final_head_tests.py", "scripts/w17_closure_resume_admission.py"]},
+        {"id": "wave17_exact_head_evidence_is_not_integration_head_validation",
+         "rule": "wave-17 tail exact-head evidence is not validation of a later integration head",
+         "because": "a later integration head has a different commit and usually different contents, and exact-head rows do not transfer across either one",
+         "enforced_by": ["results/ci/final_head_tests.py", "scripts/release_ordering.py"]},
         {"id": "red_wave17_evidence_is_failure_evidence",
          "rule": "stored red wave-17 hosted evidence is preserved failure evidence and validates no candidate",
          "because": "the D285 admission artifact labels it present_as_failure_evidence",
@@ -296,15 +314,18 @@ def lawful_moves(w17: dict) -> list[dict]:
          "why": "source movement makes the ordering stale and restarts the D107 order at the index"},
         {"id": "collect_exact_head_validation_without_slot_transfer",
          "status": "lawful_evidence_advancement",
+         "evidence_scope": "the exact commit and tree named by each row; nothing broader",
          "writes": ["<git dir>/final-head-tests/<commit>.jsonl (local rows, untracked)",
                     "<git dir>/final-head-export/ (exported bundles, untracked)",
                     "results/ci/final_head_local/<commit>/<bundle-hash>.json (only through final-head-export-store)"],
          "runs": ["make final-head-tests-run", "make final-head-tests-observe",
                   "make final-head-export OUT=<file>", "make final-head-export-store BUNDLE=<file>"],
          "does_not_write": list(SLOT_FILES) + ["results/ci/RELEASE_CLOSURE.json"],
+         "slot_transfer_required": False,
+         "closure_effect": "none",
          "claim_permitted": "the exact head was or was not validated in the stored row",
-         "claim_forbidden": "release-order closure, wave closure, or currency of the active receipt slot",
-         "why": "final-head evidence can advance while the one slot remains owned by the open wave"},
+         "claim_forbidden": "release-order closure, wave closure, currency of the active receipt slot, or wave-17 tail evidence unless the row is of the wave-17 closing commit and tree in that owning fixed-point context",
+         "why": "final-head evidence can advance while the one slot remains owned by the open wave, and its scope is exact rather than transferable"},
         {"id": "resume_wave17_fixedpoint_closure",
          "status": "blocked_now",
          "blocked_by": first,
@@ -320,10 +341,11 @@ def lawful_moves(w17: dict) -> list[dict]:
          "preconditions_all": ["slot_overwrite_guard", "wave17_fixedpoint_admission",
                                 "owning fixed-point slot step"],
          "slot_overwrite_guard_any_of": ["historical_slot_bytes_preserved", "current_run_slot_bytes"],
+         "probe_can_authorize": False,
          "writes": list(SLOT_FILES),
          "claim_permitted": "the bytes now in the slot are the output of the open wave's current run",
-         "claim_forbidden": "copying archived bytes forward, hand-editing a content hash, or deleting the archive",
-         "why": "preservation is necessary but not sufficient; the owning wave's fixed point must be admitted"},
+         "claim_forbidden": "copying archived bytes forward, hand-editing a content hash, deleting the archive, or treating the probe's preservation/admission reading as the owning fixed-point step",
+         "why": "preservation and admission are necessary but not sufficient; only the owning wave's admitted fixed-point slot step may transfer the slot, and a live probe cannot see or authorize that execution context"},
         {"id": "archive_wave17_and_hand_over_slot",
          "status": "blocked_now",
          "blocked_by": "wave17_fixedpoint_execution incomplete",
@@ -344,6 +366,58 @@ def lawful_moves(w17: dict) -> list[dict]:
          "claim_forbidden": "wave-21 closure",
          "why": "none of the artifacts that could constitute that claim exists, and no other evidence substitutes for them"},
     ]
+
+
+def exact_head_evidence_semantics() -> dict:
+    """Scope rules for exact-head rows. They deliberately do not name a count or outcome."""
+    return {
+        "identity_keys_required": ["commit", "tree", "source", "full", "verdict"],
+        "scope": "one exact commit and one exact tree, for the test-tier evidence the row records",
+        "row_storage": "rows are in the clone's git directory and are not themselves committed evidence",
+        "portability_by_source": {
+            "local": "machine-local and self-reported; it cannot be reread from a hosted run",
+            "hosted": "machine-local as a file, but naming a hosted run whose artifacts can be fetched again",
+        },
+        "kinds": {
+            "integration_final_head": {
+                "may_support": "a statement that this exact integration commit's recorded test-tier row was green or red",
+                "may_not_substitute_for": ["active slot receipts", "RELEASE_CLOSURE.json",
+                                          "wave-17 tail exact-head evidence", "wave closure"],
+            },
+            "wave17_fixedpoint_tail": {
+                "requires_beyond_a_row": ["the wave-17 closing commit and tree",
+                                           "the owning admitted wave-17 fixed-point tail context"],
+                "may_support": "the D285 tail gate only when both scope and context are wave 17's",
+                "may_not_substitute_for": ["validation of a later integration head",
+                                            "slot receipts of any wave", "wave closure by itself"],
+            },
+        },
+        "transfer_rule": "no exact-head row transfers to another commit, another tree, another wave or the active slot",
+    }
+
+
+def receipt_slot_credit_semantics() -> dict:
+    """The independent axes a slot receipt must satisfy before the CI layer can credit it."""
+    return {
+        "credit_requires_all": [
+            "content_fresh_for_current_contents",
+            "green_clean_complete_for_its_recorded_run",
+            "open_wave_provenance",
+            "run_not_before_last_archive",
+            "not_byte_identical_to_stored_evidence",
+        ],
+        "axes": {
+            "content_fresh_for_current_contents": "the receipt names the content hash the release-order CI layer is judging",
+            "green_clean_complete_for_its_recorded_run": "its steps and tests passed and the tree was clean before and after that recorded run",
+            "open_wave_provenance": "the bytes are a candidate of the open wave rather than moved stored evidence",
+            "run_not_before_last_archive": "the run commit holds the last wave archive as the current tree does",
+            "not_byte_identical_to_stored_evidence": "the blob is not a byte copy of archived or otherwise stored receipt evidence",
+        },
+        "overwrite_guard_is_separate": True,
+        "overwrite_guard_meaning": "permission not to destroy the only copy or interrupt foreign bytes; it says nothing about greenness, freshness, provenance or validation",
+        "exact_head_rows_do_not_write_or_satisfy_a_slot": True,
+        "all_three_receipts_required": True,
+    }
 
 
 def build_model() -> dict:
@@ -388,6 +462,8 @@ def build_model() -> dict:
                                   "archived, or they already belong to the closing run being continued"),
             "overwrite_guard_any_of": ["historical_slot_bytes_preserved", "current_run_slot_bytes"],
         },
+        "exact_head_evidence_semantics": exact_head_evidence_semantics(),
+        "receipt_slot_credit_semantics": receipt_slot_credit_semantics(),
         "wave17_evidence": {
             "artifact": W17_ADMISSION,
             "artifact_sha256": sha256(read_bytes(W17_ADMISSION)),
@@ -494,6 +570,9 @@ def model_problems(model: dict) -> list[str]:
     ids = [n.get("id") for n in nodes]
     if len(ids) != len(set(ids)):
         bad.append("duplicate node id")
+    for needed_node in ("wave17_exact_head_validation_evidence", "integration_exact_head_validation_evidence"):
+        if needed_node not in ids:
+            bad.append(f"missing exact-evidence scope node {needed_node}")
     bad += topological_problems(nodes, edges)
     have = {(e.get("from"), e.get("to"), e.get("type")) for e in edges}
     for source, target, typ in REQUIRED_EDGES:
@@ -513,9 +592,11 @@ def model_problems(model: dict) -> list[str]:
     if by_id.get("claim_wave21_wave_closure", {}).get("status") != "forbidden_in_this_tree":
         bad.append("the wave-21 closure move is not forbidden_in_this_tree")
     transfer = by_id.get("transfer_active_slot", {})
-    for needed in ("slot_overwrite_guard", "wave17_fixedpoint_admission"):
+    for needed in ("slot_overwrite_guard", "wave17_fixedpoint_admission", "owning fixed-point slot step"):
         if needed not in transfer.get("preconditions_all", []):
             bad.append(f"slot transfer lacks precondition {needed}")
+    if transfer.get("probe_can_authorize") is not False:
+        bad.append("the probe is allowed to authorize slot transfer")
     for alternative in ("historical_slot_bytes_preserved", "current_run_slot_bytes"):
         if alternative not in transfer.get("slot_overwrite_guard_any_of", []):
             bad.append(f"slot transfer lacks overwrite-guard alternative {alternative}")
@@ -535,6 +616,19 @@ def model_problems(model: dict) -> list[str]:
         bad.append("the release-order layers are not release_ordering.py's")
     if model.get("dependency_model", {}).get("fixedpoint_execution_order") != list(cf.ORDER):
         bad.append("the fixed-point execution order is not closure_fixedpoint.py's")
+    exact_sem = model.get("exact_head_evidence_semantics", {})
+    if exact_sem.get("transfer_rule") != "no exact-head row transfers to another commit, another tree, another wave or the active slot":
+        bad.append("the exact-head non-transfer rule is absent or weakened")
+    kinds = exact_sem.get("kinds", {})
+    if "wave-17 tail exact-head evidence" not in kinds.get("integration_final_head", {}).get("may_not_substitute_for", []):
+        bad.append("integration exact-head evidence is not barred from wave-17 tail substitution")
+    receipt_sem = model.get("receipt_slot_credit_semantics", {})
+    if receipt_sem.get("overwrite_guard_is_separate") is not True:
+        bad.append("the overwrite guard is not separate from receipt credit")
+    if receipt_sem.get("exact_head_rows_do_not_write_or_satisfy_a_slot") is not True:
+        bad.append("exact-head rows are not barred from slot credit")
+    if len(receipt_sem.get("credit_requires_all", [])) != 5:
+        bad.append("the receipt-credit axis list is not the five-axis contract")
     if model.get("semantic_inputs_sha256") != input_hashes():
         bad.append("a semantic input hash is not current")
     return bad
@@ -565,7 +659,26 @@ def render(model: dict) -> str:
         "",
         ("The slot-overwrite guard has exactly the two alternatives the runbook enforces: "
          "the bytes are already archived, or they already belong to the closing run being "
-         "continued. Permission to overwrite is not receipt greenness and not wave provenance."),
+         "continued. Permission to overwrite is not receipt greenness, freshness or wave provenance."),
+        "",
+        "## Exact open-layer receipt semantics",
+        "",
+        ("A receipt earns CI-layer credit only when all five axes in the JSON hold together: "
+         "it is about the current contents, green/clean/complete for its own recorded run, "
+         "open-wave provenance, not a run before the last archive, and not byte-identical to "
+         "stored evidence. Those are separate axes. A green old receipt is still stale; an "
+         "overwrite-permitted archived receipt is still not current; and an exact-head row "
+         "writes or satisfies no slot receipt."),
+        "",
+        ("Exact-head evidence is scoped to the exact commit and tree named by the row. "
+         "Integration-head evidence is not the wave-17 tail-step evidence owed by D285; "
+         "wave-17 tail evidence is not validation of a later integration head. A local row "
+         "is machine-local/self-reported evidence, while a hosted row names a run that can "
+         "be read again. Neither kind is a wave record, a slot receipt or release closure."),
+        "",
+        ("The live probe may report preservation and admission, but it cannot authorize a "
+         "slot transfer: the third precondition is execution as the owning fixed-point slot "
+         "step, which a read-only probe cannot see or manufacture."),
         "",
         "## Release-order layers",
         "",
@@ -593,8 +706,9 @@ def render(model: dict) -> str:
         "",
         ("Exact-head evidence may advance without transferring the slot. It does not write "
          "the active receipts, does not close the D107 CI layer and does not close a wave. "
-         "Leaving the layer open is a lawful terminal state for an integration when the "
-         "owning preconditions are absent."),
+         "Its credit remains scoped to the exact commit and tree it names. Leaving the layer "
+         "open is a lawful terminal state for an integration when the owning preconditions "
+         "are absent."),
         "",
         "## Non-substitution rules",
         "",
@@ -628,6 +742,93 @@ def object_hash(data: bytes) -> str:
     return p.stdout.decode().strip() if p.returncode == 0 else ""
 
 
+def slot_open_layer_semantics(row: dict) -> dict:
+    """Per-axis receipt credit for one probe row, separate from overwrite permission."""
+    if row["path"] not in RECEIPT_FILES:
+        return {"applies_to_receipt_credit": False,
+                "role": "companion slot artifact; not independently one of the three validation receipts",
+                "overwrite_guard_still_applies": True,
+                "exact_head_row_may_substitute": False}
+    status = row.get("receipt_status") or {}
+    codes = set(status.get("codes") or [])
+    axes = {
+        "content_fresh_for_current_contents": bool(row.get("names_current_content")),
+        "green_clean_complete_for_its_recorded_run": bool(status) and not bool(status.get("red_or_incomplete")),
+        "open_wave_provenance": status.get("provenance_status") == "open_wave_candidate",
+        "run_not_before_last_archive": bool(status) and not bool(status.get("run_before_last_archive")),
+        "not_byte_identical_to_stored_evidence": bool(status) and "byte_identical_to_stored_receipt" not in codes,
+    }
+    return {
+        "applies_to_receipt_credit": True,
+        "axes": axes,
+        "slot_layer_credit": all(axes.values()),
+        "uncredited_axes": sorted(k for k, v in axes.items() if not v),
+        "overwrite_guard_is_separate": True,
+        "exact_head_row_may_substitute": False,
+        "reading": ("all receipt-credit axes hold" if all(axes.values()) else
+                    "no CI-layer credit; the row may remain historical, stale, red or prior-run evidence"),
+    }
+
+
+def exact_row_scope(row: dict, index: int, head: str, tree: str) -> dict:
+    """The evidentiary scope of one exact-head row, without crediting it beyond that scope."""
+    source = row.get("source")
+    exact = row.get("commit") == head and row.get("tree") == tree
+    return {
+        "row_index": index,
+        "source": source,
+        "full": bool(row.get("full")),
+        "verdict": row.get("verdict"),
+        "finished_utc": row.get("finished_utc"),
+        "subject_commit": row.get("commit"),
+        "subject_tree": row.get("tree"),
+        "exactly_current_head_and_tree": exact,
+        "run_id": row.get("run_id"),
+        "portability": ("hosted row naming a run that can be read again" if source == "hosted" else
+                         "machine-local self-reported row"),
+        "evidence_scope": "the exact commit and tree named by the row, for the recorded test-tier evidence only",
+        "active_slot_write_effect": "none",
+        "release_order_closure_credit": "none_by_itself",
+        "wave17_tail_credit": "not_established_by_row_alone",
+        "wave17_tail_credit_requires": ["wave17 closing commit and tree", "owning admitted wave17 fixed-point tail context"],
+    }
+
+
+def exact_head_evidence_probe(head: str, tree: str) -> dict:
+    """Live rows of final_head_tests.py for HEAD, classified without transferring their scope."""
+    logical_file = f"<git dir>/{fht.LOCAL_DIR}/{head}.jsonl"
+    try:
+        rows = fht.rows_of(head, ROOT)
+    except (ValueError, TypeError):
+        return {"state": "malformed_row_file_refused", "logical_file": logical_file,
+                "rows": [], "full_rows": [], "latest_full_row": None,
+                "collection_effect": "run the exact-head command again after preserving the malformed file aside; no earlier row speaks over the malformed ending"}
+    if not all(isinstance(row, dict) for row in rows):
+        return {"state": "malformed_row_file_refused", "logical_file": logical_file,
+                "rows": [], "full_rows": [], "latest_full_row": None,
+                "collection_effect": "run the exact-head command again after preserving the malformed file aside; no earlier row speaks over the malformed ending"}
+    scoped = [exact_row_scope(row, i, head, tree) for i, row in enumerate(rows)]
+    full = [row for row in scoped if row["full"]]
+    latest = full[-1] if full else None
+    state = "absent" if not rows else "no_full_row" if not full else "present"
+    return {
+        "state": state,
+        "tree_comparison_basis": ("the full git tree object id recorded by final_head_tests.py rows; "
+                                  "distinct from content_tree_sha256, which excludes results/ci/"),
+        "logical_file": logical_file,
+        "rows": scoped,
+        "full_rows": full,
+        "latest_full_row": latest,
+        "green_exact_head_evidence_present": bool(latest and latest.get("verdict") == "green"),
+        "red_exact_head_evidence_remains_visible": any(row.get("verdict") != "green" for row in full),
+        "slot_transfer_effect": "none",
+        "release_order_closure_effect": "none_by_itself",
+        "wave17_tail_effect": "not_established_by_row_alone",
+        "collection_is_lawful_evidence_advancement": True,
+        "boundary": "a green row is exact-head evidence only; it neither writes nor credits the active slot receipts",
+    }
+
+
 def slot_facts() -> list[dict]:
     blobs = ci.archive_blobs(ROOT)
     head_content = ci.content_tree_sha256("HEAD")
@@ -649,6 +850,7 @@ def slot_facts() -> list[dict]:
                 problems = ci.receipt_problems(parsed, head_content) if parsed else ["not a JSON object"]
                 row["names_current_content"] = parsed.get("content_tree_sha256") == head_content
                 row["receipt_status"] = ci.receipt_status_payload(rel, parsed, problems, provenance)
+        row["open_layer_semantics"] = slot_open_layer_semantics(row)
         rows.append(row)
     return rows
 
@@ -684,14 +886,31 @@ def slot_overwrite_guard_state(slots: list[dict]) -> dict:
                           "separate receipt questions")}
 
 
-def evaluate_actions(status: dict, slots: list[dict], w17: dict) -> dict:
+def evaluate_actions(status: dict, slots: list[dict], w17: dict,
+                     fixedpoint_context: dict | None = None) -> dict:
+    """Evaluate actions visible to an integrator.
+
+    `fixedpoint_context` is deliberately empty in `probe`: a JSON reading of files cannot
+    prove that it is itself the owning fixed-point slot step. Tests may pass that context
+    explicitly to exercise the conditional shape, but the live probe never manufactures it.
+    """
     ci_layer = next((r for r in status.get("layers", []) if r.get("layer") == "ci"), {})
     all_preserved = all((not row.get("present")) or bool(row.get("archive_matches")) for row in slots)
     guard = slot_overwrite_guard_state(slots)
     admission = w17["admission"]
     source_moved = bool(status.get("source_paths_changed_since"))
     layer_open = not ci_layer.get("holds", False)
-    transfer_lawful = bool(guard["holds"] and admission.get("resume_now"))
+    context = fixedpoint_context or {}
+    owning_slot_step_visible = bool(context.get("owning_slot_step_active"))
+    transfer_preconditions_visible = bool(guard["holds"] and admission.get("resume_now"))
+    transfer_lawful = bool(transfer_preconditions_visible and owning_slot_step_visible)
+    missing_transfer = []
+    if not guard["holds"]:
+        missing_transfer.append("slot_overwrite_guard")
+    if not admission.get("resume_now"):
+        missing_transfer.append("wave17_fixedpoint_admission")
+    if not owning_slot_step_visible:
+        missing_transfer.append("owning fixed-point slot step")
     actions = [
         {"action": "leave_ci_layer_open_and_report_it", "lawful": layer_open,
          "why": "truthful when the owning preconditions are absent"},
@@ -699,23 +918,36 @@ def evaluate_actions(status: dict, slots: list[dict], w17: dict) -> dict:
          "why": "source paths differ from the indexed source commit" if source_moved else
                 "no source movement is currently visible"},
         {"action": "collect_exact_head_validation_without_slot_transfer", "lawful": layer_open,
+         "slot_transfer_required": False,
+         "evidence_scope": "the exact commit and tree named by the row",
          "why": "evidence can advance while the one slot remains owned by the open wave"},
         {"action": "resume_wave17_fixedpoint_closure", "lawful": bool(admission.get("resume_now")),
          "why": ("the pinned admission artifact permits resume" if admission.get("resume_now") else
                  f"blocked by {admission.get('first_unheld_precondition')}")},
         {"action": "transfer_active_slot", "lawful": transfer_lawful,
-         "why": ("the overwrite guard and wave-17 admission both hold" if transfer_lawful
-                 else "requires the runbook overwrite guard and wave-17 fixed-point admission")},
+         "preservation_and_admission_visible": transfer_preconditions_visible,
+         "owning_fixed_point_slot_step_visible": owning_slot_step_visible,
+         "missing_preconditions": missing_transfer,
+         "why": ("all three preconditions are visible, including the owning fixed-point slot step"
+                 if transfer_lawful else
+                 "preservation/admission alone do not authorize mutation; the owning fixed-point slot step is required")},
         {"action": "transfer_slot_for_a_later_wave", "lawful": False,
          "why": "wave 17 is still the open wave and is not archived"},
         {"action": "claim_wave21_wave_closure", "lawful": False,
          "why": "no wave21 registry entry, slot ownership, receipts, record, outcome or fixed-point check exists"},
+    ]
+    receipt_credit_rows = [
+        {"path": row["path"],
+         "slot_layer_credit": (row.get("open_layer_semantics") or {}).get("slot_layer_credit"),
+         "uncredited_axes": (row.get("open_layer_semantics") or {}).get("uncredited_axes")}
+        for row in slots if row["path"] in RECEIPT_FILES
     ]
     return {
         "release_order_verdict": status.get("verdict"),
         "release_order_next_step": status.get("next_step"),
         "ci_layer_holds": bool(ci_layer.get("holds")),
         "ci_layer_problems": list(ci_layer.get("problems", [])),
+        "receipt_slot_credit_rows": receipt_credit_rows,
         "historical_slot_bytes_preserved_elsewhere": all_preserved,
         "slot_overwrite_guard": guard,
         "active_slot_contains_an_only_copy": any(row.get("present") and not row["overwrite_permitted_by_guard"]
@@ -729,6 +961,9 @@ def evaluate_actions(status: dict, slots: list[dict], w17: dict) -> dict:
             "treating red wave-17 evidence as validation",
             "treating wave17 closure as wave21 closure",
             "treating exact-head evidence as release closure",
+            "treating integration exact-head evidence as wave17 tail evidence",
+            "treating wave17 exact-head evidence as validation of a later integration head",
+            "treating overwrite permission as receipt greenness, freshness or wave provenance",
         ],
     }
 
@@ -737,18 +972,23 @@ def probe() -> dict:
     status = ro.status(ROOT)
     slots = slot_facts()
     w17 = read_json(W17_ADMISSION)
+    head = git("rev-parse", "HEAD")
+    tree = ci.content_tree_sha256("HEAD")
+    head_tree = git("rev-parse", "HEAD^{tree}")
     return {
         "schema": PROBE_SCHEMA,
         "decision": DECISION,
         "model": relpath(MODEL_PATH),
         "model_sha256": sha256(MODEL_PATH.read_bytes()) if MODEL_PATH.is_file() else None,
         "depends_on_head": True,
-        "head": git("rev-parse", "HEAD"),
+        "head": head,
         "branch": git("branch", "--show-current"),
-        "content_tree_sha256": ci.content_tree_sha256("HEAD"),
+        "content_tree_sha256": tree,
+        "head_tree": head_tree,
         "release_ordering": status,
         "open_wave": open_wave(),
         "slot_files": slots,
+        "exact_head_evidence": exact_head_evidence_probe(head, head_tree),
         "evaluation": evaluate_actions(status, slots, w17),
         "non_claims": [
             "this probe is a live operational reading, not validation",

@@ -1,0 +1,42 @@
+{
+ "schema": "malha.thirdparty_hardware_environment_manifest/1",
+ "manifest_version": 1,
+ "operator": {
+  "operator_id": "REPLACE_WITH_PSEUDONYMOUS_OPERATOR_ID",
+  "independent_of_repository_authors": null,
+  "conflict_of_interest_disclosure": "REPLACE_WITH_NONE_OR_A_DISCLOSURE"
+ },
+ "machine": {
+  "os_name": null,
+  "os_release": null,
+  "machine_arch": null,
+  "cpu_logical_count": null,
+  "memory_total_bytes": null
+ },
+ "software": {
+  "git_version": null,
+  "uv_version": null,
+  "python_version": null,
+  "docker_version": null,
+  "tesseract_version": null
+ },
+ "execution_environment": {
+  "network_setup_use": null,
+  "container_network_disabled": null,
+  "cpus_requested": null,
+  "workers": null,
+  "filesystem_free_bytes_at_start": null
+ },
+ "privacy": {
+  "no_hostname": null,
+  "no_username": null,
+  "no_network_identity": null,
+  "no_absolute_home_paths": null,
+  "no_secrets_or_tokens": null
+ },
+ "capture": {
+  "captured_at_utc": null,
+  "capture_method": "scripts/thirdparty_capture.py",
+  "capture_tool_sha256": null
+ }
+}

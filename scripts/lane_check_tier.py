@@ -222,6 +222,20 @@ TABLE = [
     row("repro-pool-w20-currenthead-evidence-build", "D286", BUILDER, WORKER,
         "writes only the static execution packet and wave-20 evidence matrix, never the execution report "
         "or receipt"),
+    # D292: exact wave-21-head operator execution evidence and current-target third-party readiness
+    row("repro-pool-w21-currenthead-evidence-check", "D292", CHECK, RECEIPT,
+        "recomputes the wave-21 packet and matrix, validates the exact local sample report/binding/receipt "
+        "and keeps full-pool/hosted/third-party evidence absent; runs no docker, no GitHub API, "
+        "no Tesseract and no world regeneration; seconds"),
+    row("repro-pool-w21-currenthead-evidence-build", "D292", BUILDER, WORKER,
+        "writes only the static execution packet and wave-21 evidence matrix, never the execution report "
+        "or receipt"),
+    row("thirdparty-w21-readiness-check", "D292", CHECK, RECEIPT,
+        "recomputes the exact wave-21 third-party readiness packet and keeps it readiness-only with no "
+        "execution, attestation or third-party evidence; clones nothing, runs no docker, validation tier "
+        "or world regeneration; seconds"),
+    row("thirdparty-w21-readiness", "D292", BUILDER, WORKER,
+        "writes only the exact wave-21 third-party readiness packet"),
     # D203: the hand-over of the slot
     row("slot-handover-rehearsal-check", "D203", CHECK, WORKER,
         "reads and rehearses on results/ci/, so no receipt covers it. The wave-16 experiment is of "
@@ -565,6 +579,8 @@ WORKER_JUSTIFICATIONS = {
     "repro-pool-operator-execution-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
     "repro-pool-operator-local-sample": {"kind": TOOL_HOST_OR_NETWORK},
     "repro-pool-w20-currenthead-evidence-build": {"kind": BUILDER_WRITES},
+    "repro-pool-w21-currenthead-evidence-build": {"kind": BUILDER_WRITES},
+    "thirdparty-w21-readiness": {"kind": BUILDER_WRITES},
     "paper-pdf": {"kind": BUILDER_WRITES},
     "slot-handover-rehearsal-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "slot-handover-rehearsal": {"kind": BUILDER_WRITES},
@@ -843,12 +859,22 @@ def _own_path(rel: str) -> bool:
                             "results/owner_decision_execution_dossier/",
                             "results/audit/w19_ready_verifier/",
                             "results/repro/pool_env/execution_packet_w20/",
-                            "results/repro/pool_env/operator_execution_w20/"))
+                            "results/repro/pool_env/operator_execution_w20/",
+                            "results/repro/pool_env/execution_packet_w21/",
+                            "results/repro/pool_env/operator_execution_w21/",
+                            "results/repro/thirdparty_readiness_w21/"))
             or rel in (DOC, "scripts/lane_check_tier.py", "tests/test_lane_check_tier.py",
                        "docs/REPRO_POOL_RUNBOOK.md",
+                       "scripts/repro_pool_w21_currenthead_evidence.py",
+                       "tests/test_repro_pool_w21_currenthead_evidence.py",
+                       "scripts/thirdparty_w21_readiness.py",
+                       "tests/test_thirdparty_w21_readiness.py",
+                       "results/provenance/frozen_bases.json",
                        "results/repro/pool_env/container_evidence_matrix_w16.json",
                        "results/repro/pool_env/container_evidence_matrix_w17.json",
                        "results/repro/pool_env/container_evidence_matrix_w20.json",
+                       "results/repro/pool_env/container_evidence_matrix_w21.json",
+                       "results/repro/pool_env/container_receipt_w21_operator_sample.json",
                        "results/repro/pool_env/container_evidence_readiness_w17.json",
                        "results/repro/pool_env/container_evidence_readiness_w17.md",
                        "results/repro/pool_env/container_receipt_w20_operator_sample.json",

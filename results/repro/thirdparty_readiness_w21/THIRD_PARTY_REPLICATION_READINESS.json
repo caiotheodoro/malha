@@ -1,0 +1,121 @@
+{
+ "schema": "malha.thirdparty_replication_readiness_index/1",
+ "decision": "D292",
+ "what": "current-target independent-clone instructions, hardware/environment manifest schema, quiet/interruption capture wiring and external attestation schema for exact wave-21-head third-party replication readiness; preparation only",
+ "reference": {
+  "label": "wave-21 integrated head (exact replication target)",
+  "commit": "16671503b1ac61336ab27584fafa1973010d8dcc",
+  "tree": "28ce58a76a903a038b35a43b31c09b6016142e5a"
+ },
+ "generator": {
+  "path": "scripts/thirdparty_w21_readiness.py",
+  "sha256": "595536028ef22c981fed9d32502470f6f3c59eb2ff6b05ed9f326d9efd4698a8",
+  "reuses_contract_from": "scripts/thirdparty_replication_readiness.py",
+  "contract_generator_sha256": "2d04463346e5c7610b4a81d306217ba600fc61882487693ffe95726323ae0e51"
+ },
+ "capture_wrapper": {
+  "path": "scripts/thirdparty_capture.py",
+  "sha256": "53e93d85c3d85e63c3a76120591c7dd2f129466d138ba4f5049db63198aaddc1",
+  "at_target_commit": true
+ },
+ "execution_state": "readiness_only_not_executed",
+ "files": {
+  "EXTERNAL_ATTESTATION.schema.json": {
+   "sha256": "5e49fe223bb65f8a777afcd6d4c9592fc24d452324bee5c418b9993d03606075",
+   "bytes": 7320
+  },
+  "EXTERNAL_ATTESTATION.template.json": {
+   "sha256": "39311bac146cb1597902a478227803252f2ff3655f7ea31f29d28c994a43d488",
+   "bytes": 1622
+  },
+  "HARDWARE_ENVIRONMENT_MANIFEST.schema.json": {
+   "sha256": "f60f9e1c0ffe7c9e6f277b28dcd8862620cc51bb847e9f373fef64a8c913d396",
+   "bytes": 4863
+  },
+  "HARDWARE_ENVIRONMENT_MANIFEST.template.json": {
+   "sha256": "bd1e0d8b4ce38b19c711f1ca7a63dbc7620687cb62396970e2bc31a8c989e02f",
+   "bytes": 1043
+  },
+  "INDEPENDENT_CLONE.md": {
+   "sha256": "6db6235f86d56654cecbc92dabfe1c4cb9c83e4a672811f90a0cb2642db373b0",
+   "bytes": 6772
+  },
+  "README.md": {
+   "sha256": "a0cef0af322858774dd2af9c84ea2f956eab6c74ae050c39806f8e2d8ed2fa82",
+   "bytes": 1153
+  }
+ },
+ "evidence_boundary": {
+  "generation_cloned_no_repository": true,
+  "generation_ran_no_validation_tier": true,
+  "generation_built_no_image": true,
+  "generation_started_no_container": true,
+  "generation_regenerated_no_world": true,
+  "third_party_execution": false,
+  "external_attestation_present": false,
+  "schema_validity_is_not_verification": true
+ },
+ "intake_classifications": [
+  "schema_invalid_attestation_not_evidence",
+  "schema_valid_unauthenticated_attestation_not_verified_not_tracked",
+  "schema_valid_signed_attestation_signature_not_verified_not_tracked"
+ ],
+ "reading": [
+  "The packet is readiness, not an executed replication.",
+  "The wave-21 target already contains the capture and intake tooling; no moving tooling ref is part of the procedure.",
+  "The bounded local sample receipt is a comparison artifact for the current target, never a substitute for independent replication.",
+  "Quiet periods are handled by durable heartbeat journals; a missing terminal row is interruption evidence, never a partial pass.",
+  "A future schema-valid attestation remains unverified and untracked until independent artifact review and a separate preservation decision.",
+  "A sample receipt remains sample evidence even inside a valid attestation; it is never full-pool reproduction."
+ ],
+ "lane": "container-replication-currenthead-deepening",
+ "target_contained_tooling": {
+  "separate_tooling_checkout_required": false,
+  "moving_tooling_ref_required": false,
+  "files": {
+   "scripts/thirdparty_capture.py": {
+    "sha256": "53e93d85c3d85e63c3a76120591c7dd2f129466d138ba4f5049db63198aaddc1"
+   },
+   "scripts/thirdparty_replication_readiness.py": {
+    "sha256": "2d04463346e5c7610b4a81d306217ba600fc61882487693ffe95726323ae0e51"
+   },
+   "results/repro/thirdparty_readiness/HARDWARE_ENVIRONMENT_MANIFEST.template.json": {
+    "sha256": "bd1e0d8b4ce38b19c711f1ca7a63dbc7620687cb62396970e2bc31a8c989e02f"
+   },
+   "results/repro/thirdparty_readiness/EXTERNAL_ATTESTATION.template.json": {
+    "sha256": "39311bac146cb1597902a478227803252f2ff3655f7ea31f29d28c994a43d488"
+   }
+  },
+  "operator_must_verify_target_hashes": true
+ },
+ "current_head_bounded_container_evidence": {
+  "what": "repository-local exact wave-21-head sample evidence beside this readiness packet; not third-party evidence",
+  "receipt": {
+   "path": "results/repro/pool_env/container_receipt_w21_operator_sample.json",
+   "sha256": "68a04fa6c623eec38dea616496b6d9c79b0fcd1f03a3eb1c8746a75fe88e5a0a",
+   "outcome": "reproduced_sample",
+   "pool_scope": "sample",
+   "runner_kind": "local",
+   "worlds_regenerated": 12,
+   "worlds_matching": 12,
+   "container_network": "none"
+  },
+  "operator_report": {
+   "path": "results/repro/pool_env/operator_execution_w21/OPERATOR_EXECUTION.json",
+   "sha256": "628e5e2d099c3020b4d7239a6477d8f9152e1fef39f9bba67af6fca372e3c0e1",
+   "execution_state": "executed_local_sample_reproduced"
+  },
+  "matrix": {
+   "path": "results/repro/pool_env/container_evidence_matrix_w21.json",
+   "sha256": "7d9d1adf3a3d55d212059d07c70c93c8dc8ba7c9707401118bb9509f2658f4b3",
+   "exact_reference_sample_local_container_reproduction": true
+  },
+  "counts_as": {
+   "local_exact_commit_sample_container_evidence": true,
+   "full_pool_evidence": false,
+   "hosted_execution": false,
+   "third_party_execution": false,
+   "evidence_for_later_commits_or_other_machines": false
+  }
+ }
+}

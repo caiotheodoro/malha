@@ -1,0 +1,157 @@
+{
+ "schema": "malha.repro_pool_operator_execution/1",
+ "decision": "D273",
+ "lane": "fullpool-container-operator-execution",
+ "what": "operator execution report for one exact packet scope; the receipt and binding carry the evidence, while this report binds command, artifacts and boundaries",
+ "mode": "local_sample",
+ "execution_state": "executed_local_sample_reproduced",
+ "reference": {
+  "label": "wave-21 integrated head",
+  "commit": "16671503b1ac61336ab27584fafa1973010d8dcc",
+  "tree": "28ce58a76a903a038b35a43b31c09b6016142e5a"
+ },
+ "packet": {
+  "path": "results/repro/pool_env/execution_packet_w21/sample",
+  "scope": "sample"
+ },
+ "operator_command": {
+  "one_command": "uv run python scripts/repro_pool_operator_execution.py local-sample --execute --workdir results/generated/repro_pool_operator_w21 --cpus 2 --workers 2 --packet results/repro/pool_env/execution_packet_w21/sample --install-receipt results/repro/pool_env/container_receipt_w21_operator_sample.json --binding-out results/repro/pool_env/operator_execution_w21/LOCAL_BINDING.json --report-out results/repro/pool_env/operator_execution_w21/OPERATOR_EXECUTION.json",
+  "required_explicit_execute": true,
+  "worker_phase_executed_full_pool": false
+ },
+ "execution": {
+  "started_utc": "2026-12-07T00:50:29Z",
+  "finished_utc": "2026-12-07T00:52:17Z",
+  "scratch_policy": "the exact-checkout clone and harness logs stay in gitignored scratch; machine paths are not evidence",
+  "cpus": 2,
+  "workers": 2,
+  "hosted_run_id": null,
+  "steps": [
+   {
+    "name": "clone_exact_objects",
+    "argv": [
+     "git",
+     "clone",
+     "--shared",
+     "--no-checkout",
+     "<object-source>",
+     "<scratch-checkout>"
+    ],
+    "cwd": "<repository>",
+    "exit_code": 0,
+    "stdout_tail": [],
+    "stderr_tail": [
+     "Cloning into '<repository>/results/generated/repro_pool_operator_w21/repo'...",
+     "done."
+    ]
+   },
+   {
+    "name": "checkout_exact_commit",
+    "argv": [
+     "git",
+     "checkout",
+     "--detach",
+     "16671503b1ac61336ab27584fafa1973010d8dcc"
+    ],
+    "cwd": "<scratch-checkout>",
+    "exit_code": 0,
+    "stdout_tail": [],
+    "stderr_tail": [
+     "HEAD is now at 16671503b w21 integration: refresh final downstream owner evidence"
+    ]
+   },
+   {
+    "name": "container_run_preflight",
+    "argv": [
+     "<python-3.12>",
+     "scripts/repro_pool_container.py",
+     "preflight",
+     "--json"
+    ],
+    "cwd": "<scratch-checkout>",
+    "exit_code": 3,
+    "stdout_tail": [
+     " \"tracked_changes\": 0,",
+     " \"image\": null",
+     "}"
+    ],
+    "stderr_tail": []
+   },
+   {
+    "name": "build_exact_image",
+    "argv": [
+     "<python-3.12>",
+     "scripts/repro_pool_container.py",
+     "build"
+    ],
+    "cwd": "<scratch-checkout>",
+    "exit_code": 0,
+    "stdout_tail": [
+     "repro_pool_container build: built malha-repro-pool:16671503b1ac (sha256:7dd753095a83d14e37d618f8c79634695e01231b9703bcdd657e597b70d664f6) from commit 16671503b1ac61336ab27584fafa1973010d8dcc; log at <repository>/results/generated/repro_pool_operator_w21/repo/results/generated/repro_pool_container/build_16671503b1ac.log. An image is not a reproduction: `make repro-pool-container-receipt` runs the check."
+    ],
+    "stderr_tail": []
+   },
+   {
+    "name": "run_sample_container",
+    "argv": [
+     "<python-3.12>",
+     "scripts/repro_pool_container.py",
+     "run",
+     "--cpus",
+     "2",
+     "--workers",
+     "2",
+     "--out",
+     "<scratch-receipt>"
+    ],
+    "cwd": "<scratch-checkout>",
+    "exit_code": 0,
+    "stdout_tail": [
+     "repro_pool_container run: container output at <repository>/results/generated/repro_pool_operator_w21/repo/results/generated/repro_pool_container/run_sample_16671503b1ac.log",
+     "repro_pool_container: reproduced_sample; receipt at <repository>/results/generated/repro_pool_operator_w21/local_container_receipt.json"
+    ],
+    "stderr_tail": []
+   }
+  ]
+ },
+ "artifacts": {
+  "receipt": {
+   "path": "results/repro/pool_env/container_receipt_w21_operator_sample.json",
+   "sha256": "68a04fa6c623eec38dea616496b6d9c79b0fcd1f03a3eb1c8746a75fe88e5a0a"
+  },
+  "binding": {
+   "path": "results/repro/pool_env/operator_execution_w21/LOCAL_BINDING.json",
+   "sha256": "2dc7381df9c574e6aafcde9cd54b57789f5700bb7e4904a8551c48a316338498"
+  }
+ },
+ "result": {
+  "outcome": "reproduced_sample",
+  "pool_scope": "sample",
+  "runner_kind": "local",
+  "worlds_regenerated": 12,
+  "worlds_matching": 12,
+  "image_id": "sha256:7dd753095a83d14e37d618f8c79634695e01231b9703bcdd657e597b70d664f6",
+  "container_network": "none"
+ },
+ "evidence_boundary": {
+  "is_container_execution": true,
+  "is_sample_scope": true,
+  "is_full_pool_reproduction": false,
+  "is_hosted_execution": false,
+  "is_third_party_execution": false,
+  "extends_to_later_commits": false,
+  "extends_to_other_machines": false
+ },
+ "counts_as": {
+  "local_exact_commit_container_reproduction": true,
+  "local_full_pool_container_reproduction": false,
+  "hosted_execution": false,
+  "third_party_execution": false,
+  "tracked_repository_evidence": true
+ },
+ "reading": [
+  "The command executed the packet's sample scope only when the result says so; this report never turns a sample into full-pool evidence.",
+  "A local receipt is self-reported by one machine; a hosted receipt is GitHub-hosted only after observation and is never third-party execution.",
+  "The exact commit, exact inspected image, networkless run and artifact hashes are the evidence links; machine-local scratch paths are not."
+ ]
+}

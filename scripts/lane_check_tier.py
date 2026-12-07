@@ -256,6 +256,13 @@ TABLE = [
     row("repro-pool-w22-currenthead-local-full", "D304", TOOL, WORKER,
         "executes the exact wave-22-head full pool in Docker bounded to two CPUs/workers and installs a receipt; "
         "needs the exact image or one network-using image build, starts a container and regenerates every selected world"),
+    # D304: the synthetic scratch execution-proof contract of that packet
+    row("thirdparty-execution-proof-check", "D304", CHECK, RECEIPT,
+        "recomputes the execution-proof contract and keeps capture/intake rehearsal, synthetic schema fixture, "
+        "attestation and third-party evidence boundaries distinct; clones nothing, runs no rehearsal, docker, "
+        "validation tier or world regeneration; seconds"),
+    row("thirdparty-execution-proof", "D304", BUILDER, WORKER,
+        "writes only the execution-proof contract, never the scratch rehearsal or a schema fixture"),
     # D203: the hand-over of the slot
     row("slot-handover-rehearsal-check", "D203", CHECK, WORKER,
         "reads and rehearses on results/ci/, so no receipt covers it. The wave-16 experiment is of "
@@ -620,6 +627,7 @@ WORKER_JUSTIFICATIONS = {
     "hosted-container-dispatch-intake": {"kind": BUILDER_WRITES},
     "hosted-container-dispatch-intake-observe": {"kind": TOOL_HOST_OR_NETWORK},
     "thirdparty-w21-readiness": {"kind": BUILDER_WRITES},
+    "thirdparty-execution-proof": {"kind": BUILDER_WRITES},
     "paper-pdf": {"kind": BUILDER_WRITES},
     "slot-handover-rehearsal-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "slot-handover-rehearsal": {"kind": BUILDER_WRITES},
@@ -912,6 +920,8 @@ def _own_path(rel: str) -> bool:
                             "results/repro/pool_env/operator_execution_w22_full/",
                             "results/repro/pool_env/hosted_container_dispatch_intake_w22/",
                             "results/repro/thirdparty_readiness_w21/"))
+                            "results/repro/thirdparty_readiness_w21/",
+                            "results/repro/thirdparty_execution_proof/"))
             or rel in (DOC, "scripts/lane_check_tier.py", "tests/test_lane_check_tier.py",
                        "docs/REPRO_POOL_RUNBOOK.md",
                        "scripts/hosted_container_dispatch_intake.py",
@@ -925,6 +935,8 @@ def _own_path(rel: str) -> bool:
                        "tests/test_repro_pool_evidence.py",
                        "scripts/thirdparty_w21_readiness.py",
                        "tests/test_thirdparty_w21_readiness.py",
+                       "scripts/thirdparty_execution_proof.py",
+                       "tests/test_thirdparty_execution_proof.py",
                        "results/provenance/frozen_bases.json",
                        "results/repro/pool_env/container_evidence_matrix_w16.json",
                        "results/repro/pool_env/container_evidence_matrix_w17.json",

@@ -11,6 +11,7 @@
         repro-pool-w22-currenthead-evidence-build repro-pool-w22-currenthead-evidence-check repro-pool-w22-currenthead-local-full \
         hosted-container-dispatch-intake-observe hosted-container-dispatch-intake hosted-container-dispatch-intake-check \
         thirdparty-w21-readiness thirdparty-w21-readiness-check \
+        thirdparty-execution-proof thirdparty-execution-proof-check \
         provenance-gate frozen-gate append-only-gate decision-metadata decision-metadata-check \
         decision-metadata-gate decision-merge-order export-check release release-check release-index \
         realism-audit realism-check arxiv-package arxiv-check \
@@ -246,6 +247,12 @@ repro-pool-w22-currenthead-evidence-check:  ## D304: exact wave-22-head bounded 
 
 repro-pool-w22-currenthead-local-full:  ## D304: execute the exact wave-22-head bounded local full-pool container measurement (heavy; explicit; CPUS/WORKERS capped at 2 in the lane wrapper)
 	uv run python scripts/repro_pool_w22_currenthead_evidence.py local-full --execute --cpus $${CPUS:-2} --workers $${WORKERS:-2}
+
+thirdparty-execution-proof:  ## D304: write the third-party packet execution-proof contract only; clones nothing, runs no validation, docker, container, world or rehearsal
+	uv run python scripts/thirdparty_execution_proof.py write
+
+thirdparty-execution-proof-check:  ## D304: the execution-proof contract is deterministic and keeps synthetic rehearsal, attestation and third-party evidence boundaries distinct; runs no rehearsal or container
+	uv run python scripts/thirdparty_execution_proof.py check
 
 realism-audit:  ## D068: rebuild the generator texture audit and the v3 overlay diagnostics (minutes; no API)
 	uv run python scripts/audit_generator_realism.py

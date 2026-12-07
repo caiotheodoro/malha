@@ -1,0 +1,136 @@
+{
+ "schema": "malha.thirdparty_execution_proof/1",
+ "decision": "D304",
+ "lane": "thirdparty-replication-packet-execution-proof",
+ "what": "a proof contract and scratch-rehearsal harness for the third-party replication packet's capture, intake and attestation boundary; not execution evidence",
+ "reference": {
+  "label": "wave-21 integrated head (exact replication target inherited from D298)",
+  "commit": "16671503b1ac61336ab27584fafa1973010d8dcc",
+  "tree": "28ce58a76a903a038b35a43b31c09b6016142e5a"
+ },
+ "generator": {
+  "path": "scripts/thirdparty_execution_proof.py",
+  "sha256": "323ac053248c1cbf4d4618d30da9c006b0e15f3096a8da154874026a3c6b6723"
+ },
+ "target_contained_tooling": {
+  "scripts/thirdparty_capture.py": {
+   "sha256": "53e93d85c3d85e63c3a76120591c7dd2f129466d138ba4f5049db63198aaddc1",
+   "bytes": 13914
+  },
+  "scripts/thirdparty_replication_readiness.py": {
+   "sha256": "2d04463346e5c7610b4a81d306217ba600fc61882487693ffe95726323ae0e51",
+   "bytes": 44912
+  }
+ },
+ "readiness_packet": {
+  "path": "results/repro/thirdparty_readiness_w21/THIRD_PARTY_REPLICATION_READINESS.json",
+  "decision": "D298",
+  "execution_state": "readiness_only_not_executed",
+  "sha256": "46df2f2b72e88180e3998ad52028d0dcae4ec5b6b03ff81f4794f9a6d346c28b"
+ },
+ "proof_obligations": [
+  {
+   "id": "target_contained_tooling_is_copied_byte_for_byte",
+   "proof_surface": "capture",
+   "requirement": "the scratch rehearsal uses the exact script bytes tracked at the wave-21 target, not edited worktree bytes",
+   "rehearsal_control": "copied_file_hashes_match_target_commit",
+   "failure_meaning": "the rehearsal is not about the packet's target-contained tooling"
+  },
+  {
+   "id": "capture_runs_outside_the_originating_checkout",
+   "proof_surface": "capture",
+   "requirement": "the copied capture wrapper executes from a target-shaped scratch tree and runs its command in the chosen scratch working directory",
+   "rehearsal_control": "capture_completed_in_scratch_with_cwd_proof",
+   "failure_meaning": "the capture procedure is not clone-portable in the narrow sense rehearsed"
+  },
+  {
+   "id": "quiet_period_has_durable_liveness_evidence",
+   "proof_surface": "capture",
+   "requirement": "a quiet command leaves heartbeat rows before a terminal run_finished row in an fsynced journal",
+   "rehearsal_control": "heartbeat_before_terminal_row",
+   "failure_meaning": "silence cannot be distinguished from a dead capture by this run"
+  },
+  {
+   "id": "interruption_is_not_a_partial_pass",
+   "proof_surface": "capture",
+   "requirement": "a free lock with no terminal row scans as interrupted_no_terminal_event",
+   "rehearsal_control": "dead_capture_scan_is_interrupted_no_terminal_event",
+   "failure_meaning": "an interrupted run could be misread as completion evidence"
+  },
+  {
+   "id": "intake_binds_subject_commit_tree_and_artifact_hashes",
+   "proof_surface": "intake",
+   "requirement": "the target-local intake resolves the target commit/tree and compares supplied environment, receipt, journal and log bytes with the submitted hashes",
+   "rehearsal_control": "positive_fixture_schema_valid_but_never_evidence",
+   "failure_meaning": "the schema fixture cannot even be intake-consistent, so the packet is not submittable as designed"
+  },
+  {
+   "id": "intake_never_promotes_schema_validity_to_evidence",
+   "proof_surface": "attestation boundary",
+   "requirement": "successful intake classifications remain unauthenticated/unverified/untracked or signature-unverified/untracked",
+   "rehearsal_control": "classification_not_evidence_promoting",
+   "failure_meaning": "schema validity would be overclaimed as verification"
+  },
+  {
+   "id": "scope_interruption_privacy_and_hash_substitution_are_rejected",
+   "proof_surface": "intake negative controls",
+   "requirement": "mutations exchanging sample/full, relabelling interruption, violating privacy or substituting hashes produce intake problems",
+   "rehearsal_control": "all_negative_controls_rejected",
+   "failure_meaning": "the intake validator is not a meaningful control against those substitutions"
+  },
+  {
+   "id": "synthetic_fixture_is_not_an_attestation_or_external_evidence",
+   "proof_surface": "attestation boundary",
+   "requirement": "the rehearsal report states that no external party exists and that operator/independence fields are schema fixture values, not facts about an operator",
+   "rehearsal_control": "synthetic_boundary_explicit",
+   "failure_meaning": "the rehearsal would be evidence fabrication rather than a control"
+  }
+ ],
+ "rehearsal_contract": {
+  "command": "uv run python scripts/thirdparty_execution_proof.py rehearse --scratch SCRATCH_DIR",
+  "scratch_is_disposable_evidence_of_the_control_run": true,
+  "committed_tree_contains_no_rehearsal_attestation": true,
+  "network_contacted": false,
+  "container_started": false,
+  "validation_tier_run": false,
+  "pool_world_regenerated": false,
+  "external_party_involved": false,
+  "target_git_objects_are_read_only_rehearsal_substitute": true,
+  "positive_intake_object_is_schema_fixture_not_an_attestation": true,
+  "operator_independence_boolean_is_schema_fixture_not_a_fact": true,
+  "report_file": "REHEARSAL.json"
+ },
+ "non_promoting_intake_classifications": [
+  "schema_invalid_attestation_not_evidence",
+  "schema_valid_unauthenticated_attestation_not_verified_not_tracked",
+  "schema_valid_signed_attestation_signature_not_verified_not_tracked"
+ ],
+ "evidence_boundary": {
+  "third_party_execution": false,
+  "external_attestation_present": false,
+  "external_evidence_fabricated": false,
+  "rehearsal_is_independent_execution_evidence": false,
+  "schema_validity_is_not_verification": true,
+  "sample_receipt_is_not_full_pool_evidence": true,
+  "readiness_is_execution": false,
+  "capture_or_intake_proof_repairs_container_debt": false
+ },
+ "reading": [
+  "This artifact deepens the proof that the packet can be executed as designed; it does not execute the replication packet.",
+  "The scratch positive object is a schema fixture generated by this repository, not an external attestation and not evidence of any operator's independence.",
+  "A real submission still requires an independent operator, artifact review and a separate preservation decision; schema validity remains non-promoting.",
+  "The rehearsal substitutes a read-only git object view for an independent clone so the target-local intake can resolve the pinned commit without network or a fresh clone; that substitution is part of the control, not provenance evidence.",
+  "Full-pool, hosted and third-party reproduction debt remains open."
+ ],
+ "files": {
+  "README.md": {
+   "sha256": "df5efe500dba2010d213073f67acfaacb81d1f16f6c87087e2c5a3c60f58f73d",
+   "bytes": 3036
+  }
+ },
+ "index_file": {
+  "path": "THIRD_PARTY_EXECUTION_PROOF.json",
+  "bytes": 6885,
+  "hash_policy": "not self-hashed; artifact_problems byte-compares the exact rendering"
+ }
+}

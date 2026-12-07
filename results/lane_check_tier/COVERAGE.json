@@ -1,5 +1,5 @@
 {
-  "aggregate_or_suite_targets": 59,
+  "aggregate_or_suite_targets": 62,
   "base": "62cec51bc672fddd502334ccdcef64a147e90898",
   "decision": "D233",
   "extends": "D202",
@@ -7,8 +7,8 @@
     "closed_head_tier": 9,
     "existing_gate": 1,
     "receipt_tier": 36,
-    "suite": 13,
-    "worker_only": 87
+    "suite": 16,
+    "worker_only": 84
   },
   "reading": [
     "a builder or tool outside the tiers is not an unaggregated check",
@@ -21,7 +21,7 @@
   "what": "the aggregate-coverage reading of the lane-check table: which rows run in the receipt or closed-head tier, an existing gate or the suite, and why each worker-only row is outside; derived from scripts/lane_check_tier.py, with no typed count",
   "worker_only": {
     "by_kind": {
-      "awaiting_closed_experiment": 4,
+      "awaiting_closed_experiment": 1,
       "builder_writes_artifacts": 41,
       "covered_strong_check": 3,
       "tool_clone_state": 2,
@@ -32,16 +32,10 @@
     },
     "by_role": {
       "builder": 41,
-      "check": 7,
+      "check": 4,
       "tool": 39
     },
     "check_rows": [
-      {
-        "decision": "D190",
-        "kind": "awaiting_closed_experiment",
-        "target": "slot-transition-check",
-        "wanted": "closed_head_tier"
-      },
       {
         "covered_by": "seed521-blast-radius-check",
         "decision": "D198",
@@ -53,12 +47,6 @@
         "decision": "D203",
         "kind": "awaiting_closed_experiment",
         "target": "slot-handover-rehearsal-check",
-        "wanted": "closed_head_tier"
-      },
-      {
-        "decision": "D204",
-        "kind": "awaiting_closed_experiment",
-        "target": "run-attempts-check",
         "wanted": "closed_head_tier"
       },
       {
@@ -74,16 +62,10 @@
         "kind": "covered_strong_check",
         "target": "fp-adjudication-owner-cascade-check",
         "wanted": null
-      },
-      {
-        "decision": "D229",
-        "kind": "awaiting_closed_experiment",
-        "target": "revenue-field-cascade-check",
-        "wanted": "closed_head_tier"
       }
     ],
-    "checks": 7,
+    "checks": 4,
     "non_checks": 80,
-    "total": 87
+    "total": 84
   }
 }

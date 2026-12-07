@@ -91,6 +91,17 @@ def test_the_committed_record_is_the_reading_of_the_committed_observation():
         assert path.read_text() == text
 
 
+def test_every_pinned_attempt_store_is_what_run_attempts_check_reads():
+    """The make target's whole committed-tree check, not only the wave-13 shard."""
+    out = []
+    assert ra.check(list(ra.PINNED), out=out.append) == ra.OK, out
+    for wave in ra.PINNED:
+        e, texts = ra.outputs(wave)
+        assert e["problems"] == []
+        for path, text in texts.items():
+            assert path.read_text() == text
+
+
 def test_the_first_attempt_is_in_the_record_and_counts_as_nothing():
     rows = {a["attempt"]: a for a in RECORD["attempts"]}
     assert sorted(rows) == list(range(1, RECORD["run"]["run_attempt"] + 1)) and len(rows) > 1

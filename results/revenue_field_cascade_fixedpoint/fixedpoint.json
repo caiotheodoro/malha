@@ -70,7 +70,8 @@
     "seed521_execution_readiness"
    ],
    "directly_stale_stages": [
-    "deepening"
+    "deepening",
+    "execution"
    ],
    "rebuild_order": [
     "deepening",
@@ -79,9 +80,7 @@
    "rebuild_order_valid": true,
    "round": 1,
    "scratch_ordering_rehearsal_passed": true,
-   "stale_by_inheritance_only": [
-    "execution"
-   ]
+   "stale_by_inheritance_only": []
   },
   {
    "control_problem_count": 0,

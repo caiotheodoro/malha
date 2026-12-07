@@ -56,7 +56,7 @@
  },
  "consequences": {
   "readers": {
-   "python_files_read": 446,
+   "python_files_read": 458,
    "files_that_read_a_field": 23,
    "by_root": {
     "scripts": 16,
@@ -157,7 +157,7 @@
     ".txt",
     ".cff"
    ],
-   "prose_files_read": 563,
+   "prose_files_read": 575,
    "not_read": [
     "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
     "migration/revenue_field_no_adoption/"
@@ -173,7 +173,7 @@
    "by_kind": {
     "decisions log (append-only)": {
      "files": 1,
-     "lines_that_name_the_revenue": 45
+     "lines_that_name_the_revenue": 48
     },
     "frozen": {
      "files": 1,
@@ -230,12 +230,12 @@
     {
      "file": "docs/DECISIONS.md",
      "kind": "decisions log (append-only)",
-     "lines_that_name_the_revenue": 45,
+     "lines_that_name_the_revenue": 48,
      "names the world.json field": 10,
      "names the company.json field": 13,
      "names a revenue field without saying which": 9,
      "names the flag of the draft": 1,
-     "says receita bruta in words": 20
+     "says receita bruta in words": 23
     },
     {
      "file": "docs/OWNER_DECISION_EXECUTION_DOSSIER.md",
@@ -554,7 +554,7 @@
     "2 decimals, dot groups and decimal comma",
     "2 decimals, plain"
    ],
-   "prose_files_searched": 553,
+   "prose_files_searched": 565,
    "excluded": "the documents of the revenue-field lanes, which print both figures by construction, and this lane's own document and package",
    "not_counted_prefix": "results/ci/",
    "places_an_amount_is_printed": 70,

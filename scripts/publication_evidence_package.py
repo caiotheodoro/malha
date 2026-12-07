@@ -22,7 +22,10 @@ release order requires one, and credentials supplied outside this repository.
 The scope is GitHub Releases and the named Hugging Face dataset only. arXiv is
 explicitly outside the package. Since D290 the package also finalizes the
 pre-owner dry-run/not-started state, the proof reach and the GitHub/HF
-release-order execution graph without copying the moving D107 verdict.
+release-order execution graph without copying the moving D107 verdict. D292
+strengthens the owner-execution dependency proof, scoped credential handling,
+rollback/consequence matrix and post-publication verification design without
+performing or authorizing execution.
 """
 from __future__ import annotations
 
@@ -46,6 +49,7 @@ SCRIPT = "scripts/publication_evidence_package.py"
 SCHEMA = "malha-publication-evidence-package/1"
 DECISION = "D277"
 FINALIZED_DECISION = "D290"
+STRENGTHENED_DECISION = "D292"
 REPORT_REL = "results/release/publication_evidence_package.json"
 DOC_REL = "docs/PUBLICATION_EVIDENCE_PACKAGE.md"
 REPORT = ROOT / REPORT_REL
@@ -509,6 +513,40 @@ def integrated_release_order(
             ],
         },
         {
+            "id": "github_credential_scope_gate",
+            "kind": "owner_credential_gate",
+            "depends_on": ["owner_authorization"],
+            "writes_remote": False,
+            "satisfied": False,
+            "not_a_decision_record": True,
+            "credential_sources_allowed": ["GH_TOKEN", "GITHUB_TOKEN"],
+            "credential_value_read": False,
+            "service_scope_is_not_preproved": True,
+            "required_outside_the_repository": [
+                "a credential limited to the release/asset capability needed for caiotheodoro/malha",
+                "the owner's scope attestation outside this repository",
+            ],
+        },
+        {
+            "id": "hf_credential_scope_gate",
+            "kind": "owner_credential_gate",
+            "depends_on": ["owner_authorization"],
+            "writes_remote": False,
+            "satisfied": False,
+            "not_a_decision_record": True,
+            "credential_sources_allowed": [
+                "HF_TOKEN",
+                "HUGGING_FACE_HUB_TOKEN",
+                "the Hugging Face CLI token file",
+            ],
+            "credential_value_read": False,
+            "service_scope_is_not_preproved": True,
+            "required_outside_the_repository": [
+                "a credential limited to writing caiotheodoro/malha-benchmark",
+                "the owner's scope attestation outside this repository",
+            ],
+        },
+        {
             "id": "github_materialize_verify",
             "kind": "local_build_gate",
             "depends_on": ["owner_authorization", "release_order_closed", "package_freshness"],
@@ -526,7 +564,7 @@ def integrated_release_order(
         {
             "id": "github_execute",
             "kind": "owner_remote_execution",
-            "depends_on": ["github_materialize_verify"],
+            "depends_on": ["github_materialize_verify", "github_credential_scope_gate"],
             "writes_remote": True,
             "command_argv_template": gh_operator_argv,
             "credential_sources_allowed": ["GH_TOKEN", "GITHUB_TOKEN"],
@@ -554,7 +592,7 @@ def integrated_release_order(
         {
             "id": "hf_execute",
             "kind": "owner_remote_execution",
-            "depends_on": ["hf_upload_gate"],
+            "depends_on": ["hf_upload_gate", "hf_credential_scope_gate"],
             "writes_remote": True,
             "command": "make hf-publish",
             "planned_step_count": len(hf_plan["steps"]),
@@ -634,6 +672,617 @@ def reachable(edges: set[tuple[str, str]], start: str) -> set[str]:
     return seen
 
 
+def dependency_ancestors(nodes: list[dict[str, Any]], node_id: str) -> set[str]:
+    """Every transitive prerequisite of ``node_id`` in the conjunctive DAG."""
+    by_id = {node["id"]: node for node in nodes}
+    seen: set[str] = set()
+
+    def visit(nid: str) -> None:
+        for dep in by_id[nid].get("depends_on", []):
+            if dep not in seen:
+                seen.add(dep)
+                visit(dep)
+
+    visit(node_id)
+    return seen
+
+
+def dependency_order(nodes: list[dict[str, Any]], node_id: str) -> list[str]:
+    """A prerequisites-before-dependents listing of the transitive closure."""
+    by_id = {node["id"]: node for node in nodes}
+    wanted = dependency_ancestors(nodes, node_id)
+    order: list[str] = []
+    finished: set[str] = set()
+
+    def visit(nid: str) -> None:
+        if nid in finished:
+            return
+        for dep in by_id[nid].get("depends_on", []):
+            if dep in wanted:
+                visit(dep)
+        finished.add(nid)
+        if nid in wanted:
+            order.append(nid)
+
+    visit(node_id)
+    return order
+
+
+def owner_execution_dependency_proof(roi: dict[str, Any]) -> dict[str, Any]:
+    """Machine-checkable dependency proof for the two owner-execution branches.
+
+    This is a proof about the package's partial order. It is not a proof that the
+    owner chose anything, that a credential is scoped correctly, or that a service
+    accepted or will accept a command.
+    """
+    nodes = roi["execution_dag"]["nodes"]
+    rows = []
+    specs = [
+        {
+            "target": "github_release",
+            "execution_node": "github_execute",
+            "verification_node": "github_post_verify",
+            "required_gate_ancestors": [
+                "owner_authorization",
+                "release_order_closed",
+                "package_freshness",
+                "github_materialize_verify",
+                "github_credential_scope_gate",
+            ],
+            "branch_specific_gate_meaning": (
+                "the release directory was materialized from the indexed source commit, "
+                "verified against the committed GitHub index, and paired with the explicit "
+                "scoped-credential gate"
+            ),
+        },
+        {
+            "target": "huggingface_dataset",
+            "execution_node": "hf_execute",
+            "verification_node": "hf_post_verify",
+            "required_gate_ancestors": [
+                "owner_authorization",
+                "release_order_closed",
+                "package_freshness",
+                "hf_upload_gate",
+                "hf_credential_scope_gate",
+            ],
+            "branch_specific_gate_meaning": (
+                "make hf-upload-gate passed and the explicit scoped-credential gate holds; "
+                "the upload gate's exit-3 path means ready but without a credential, so "
+                "execution remains stopped"
+            ),
+        },
+    ]
+    by_id = {node["id"]: node for node in nodes}
+    for spec in specs:
+        execution = spec["execution_node"]
+        verification = spec["verification_node"]
+        ancestors = dependency_ancestors(nodes, execution)
+        missing = [x for x in spec["required_gate_ancestors"] if x not in ancestors]
+        rows.append(
+            {
+                "target": spec["target"],
+                "execution_node": execution,
+                "execution_writes_remote": by_id[execution].get("writes_remote"),
+                "execution_not_executed_here": by_id[execution].get("not_executed_here"),
+                "required_gate_ancestors": spec["required_gate_ancestors"],
+                "dependency_closure_topological_order": dependency_order(nodes, execution),
+                "missing_required_gate_ancestors": missing,
+                "required_gates_are_proven_preconditions": not missing,
+                "branch_specific_gate_meaning": spec["branch_specific_gate_meaning"],
+                "verification_node": verification,
+                "verification_is_downstream_of_execution": execution
+                in dependency_ancestors(nodes, verification),
+                "proof_steps": [
+                    "depends_on is conjunctive: a node may start only after every listed dependency holds",
+                    f"{execution} has the direct dependencies recorded in the execution DAG",
+                    "recursive dependency closure contains every common and branch-specific gate named above",
+                    "the owner_authorization node is unsatisfied in this package and is not a decision record",
+                    "therefore this package itself supplies no lawful transition into remote execution",
+                ],
+            }
+        )
+    return {
+        "proof_kind": "structural dependency-closure proof over the package execution DAG",
+        "generated_from": "release_order_integration.execution_dag",
+        "depends_on_is_conjunctive": True,
+        "proof_is_about_the_operator_plan_not_service_behavior": True,
+        "all_remote_execution_gated": all(row["required_gates_are_proven_preconditions"] for row in rows),
+        "target_proofs": rows,
+        "independent_target_boundary": (
+            "proving one target's dependencies does not execute or verify the other target; "
+            "there is no GitHub/HF execution-order edge"
+        ),
+        "not_proved": [
+            "that the owner has decided or will decide to publish either target",
+            "that a credential exists now, has minimum scope, or is accepted by a service",
+            "that the release ordering is closed at any particular future head",
+            "that GitHub or Hugging Face will accept the planned remote operations",
+            "that a successful upload cannot be copied, cached or mirrored outside the services",
+        ],
+    }
+
+
+def scoped_credential_handling_plan() -> dict[str, Any]:
+    """Scoped credential handling design; it carries and reads no credential value."""
+    prohibited_sources = [
+        "command-line arguments",
+        "repository files or generated artifacts",
+        "shell history or shared shell startup files",
+        "process-wide environment of an agent",
+        "log messages, receipts or provenance records",
+    ]
+    return {
+        "plan_is_not_a_credential_or_scope_attestation": True,
+        "credential_values_are_never_read_or_recorded_by_this_package": True,
+        "credentials_absent_in_the_committed_hf_plan_is_a_stop_condition": True,
+        "credential_absence_evidence": {
+            "committed_hf_plan_expected": "credentials.present is false and credentials.sources is empty",
+            "package_and_rendering_must_pass_credential_shape_scan": True,
+            "github_probe_uses_marked_noncredential_at_loopback": True,
+            "not_a_live_machine_or_owner_environment_scan": True,
+        },
+        "common_controls": {
+            "transmission": "environment variable or service CLI credential store only",
+            "lifetime": "created for the operation and revoked or rotated afterward at owner discretion",
+            "visibility": "one child process at a time; never printed, echoed or committed",
+            "prohibited_sources": prohibited_sources,
+            "redaction_rule": (
+                "if credential-shaped material appears in any output, stop, do not copy the "
+                "output, rotate the credential outside the repository, and record only the incident class"
+            ),
+            "scope_authority": (
+                "token configuration pages and service responses may inform the owner; only the "
+                "service's behavior at execution is authoritative"
+            ),
+        },
+        "github_release": {
+            "target_repository": GH_REPO,
+            "execution_dag_gate": "github_credential_scope_gate",
+            "minimum_scoped_capability": (
+                "create one release and upload its assets in this repository only; on a "
+                "fine-grained GitHub token this means no broader repository, organization, "
+                "workflow, package or administration capability than release/asset writing requires"
+            ),
+            "permitted_sources": ["GH_TOKEN", "GITHUB_TOKEN"],
+            "prohibited_sources": prohibited_sources,
+            "forbidden_capability_examples": [
+                "all-repositories or organization-wide write access",
+                "repository administration or deletion",
+                "workflow or Actions modification",
+                "package/container write unrelated to the release assets",
+                "a long-lived broad token reused for both GitHub and Hugging Face",
+            ],
+            "injection_design": {
+                "method": "owner exports the credential only in the shell that runs the release command",
+                "never_on_command_line": True,
+                "child_environment_allowlist": ["GH_TOKEN", "GITHUB_TOKEN"],
+                "working_directory_is_materialized_release_directory": True,
+            },
+            "pre_execution_scope_questions_for_owner": [
+                "is the credential limited to caiotheodoro/malha?",
+                "can it create releases and upload assets but not administer the repository?",
+                "was it created for this operation rather than reused broadly?",
+            ],
+        },
+        "huggingface_dataset": {
+            "target_repository": HF_REPO,
+            "repo_type": "dataset",
+            "execution_dag_gate": "hf_credential_scope_gate",
+            "minimum_scoped_capability": (
+                "write only the caiotheodoro/malha-benchmark dataset repository, preferably "
+                "through a fine-grained Hugging Face token"
+            ),
+            "permitted_sources": [
+                "HF_TOKEN",
+                "HUGGING_FACE_HUB_TOKEN",
+                "the Hugging Face CLI token file",
+            ],
+            "prohibited_sources": prohibited_sources,
+            "forbidden_capability_examples": [
+                "write access to unrelated repositories or the whole account where a narrower token is available",
+                "organization administration",
+                "a credential committed to the CLI token file on a shared machine after execution",
+                "a long-lived broad token reused for both GitHub and Hugging Face",
+            ],
+            "injection_design": {
+                "method": "environment variable or the HF CLI token file, chosen by the owner outside the repository",
+                "never_on_command_line": True,
+                "upload_gate_refuses_and_uploads_nothing_without_a_credential": True,
+                "run_directory_is_the_built_hf_folder_not_the_repository_root": True,
+            },
+            "pre_execution_scope_questions_for_owner": [
+                "is the credential limited to caiotheodoro/malha-benchmark?",
+                "does it avoid unrelated repository and account administration scope?",
+                "will any CLI token file be removed or the token rotated after the operation?",
+            ],
+        },
+    }
+
+
+def rollback_consequence_matrix() -> dict[str, Any]:
+    """Consequence and containment design for partial/failed owner execution.
+
+    The rows are a decision-support matrix, not authorization and not a claim that
+    rollback can restore the pre-publication world. Public bytes may have been copied
+    or cached; service deletion semantics are authoritative and are not pre-proved here.
+    """
+    rows = [
+        {
+            "id": "github_stopped_before_execution",
+            "target": "github_release",
+            "execution_stage": "stopped before gh release create",
+            "detection_design": ["no owner execution record exists and preflight stops"],
+            "remote_effect": "no release operation was attempted by this plan",
+            "immediate_consequence": "no rollback is needed",
+            "owner_only_containment_options": ["remain stopped; preserve the failed preflight output"],
+            "rollback_or_repair_limits": ["this says nothing about releases created outside this plan"],
+            "residual_consequence_if_contained": "none attributable to this plan",
+            "evidence_to_capture_before_any_action": ["the failing preflight command and exit status"],
+        },
+        {
+            "id": "github_release_created_before_asset_upload",
+            "target": "github_release",
+            "execution_stage": "release object exists but no asset upload completed",
+            "detection_design": [
+                "release lookup for the owner-chosen tag succeeds",
+                "the exact asset-set comparison is missing every bound asset",
+            ],
+            "remote_effect": "a public release shell and possibly a service-created release tag exist",
+            "immediate_consequence": "users can see a release that does not carry the intended evidence bytes",
+            "owner_only_containment_options": [
+                "capture the release state first, then the owner may delete or correct the release using GitHub's owner interface"
+            ],
+            "rollback_or_repair_limits": [
+                "deleting a release need not delete the underlying git tag",
+                "an independent tag deletion is outside this package and would be a separate owner action",
+                "copies or caches outside GitHub cannot be recalled by this plan",
+            ],
+            "residual_consequence_if_contained": "the tag or external copies can remain even when the release is removed",
+            "evidence_to_capture_before_any_action": [
+                "release identity, target commit, asset list and timestamps",
+                "the command exit status and redacted stderr/stdout class",
+            ],
+        },
+        {
+            "id": "github_partial_or_wrong_assets",
+            "target": "github_release",
+            "execution_stage": "release exists with missing, extra or digest-mismatched assets",
+            "detection_design": [
+                "exact asset names differ from the committed SHA256SUMS binding",
+                "sha256sum -c fails in the post-publication download directory",
+            ],
+            "remote_effect": "some incorrect or incomplete release bytes are public",
+            "immediate_consequence": "the release is not publication evidence for the committed index",
+            "owner_only_containment_options": [
+                "capture the mismatch first, then the owner may replace affected assets or delete/recreate the release"
+            ],
+            "rollback_or_repair_limits": [
+                "asset replacement does not erase copies already downloaded",
+                "a corrected release is a new publication state, not proof that the bad state never existed",
+            ],
+            "residual_consequence_if_contained": "incorrect bytes may persist in external copies or caches",
+            "evidence_to_capture_before_any_action": [
+                "the downloaded mismatched asset list and digest failures",
+                "the committed aggregate digest used for comparison",
+            ],
+        },
+        {
+            "id": "github_wrong_tag_or_target",
+            "target": "github_release",
+            "execution_stage": "release is created under an unintended tag or target commit",
+            "detection_design": [
+                "the owner-chosen tag placeholder was substituted incorrectly",
+                "the release target differs from the indexed source commit",
+            ],
+            "remote_effect": "the release may attribute the bytes to the wrong repository state",
+            "immediate_consequence": "provenance is misleading even if every asset digest matches",
+            "owner_only_containment_options": [
+                "capture provenance first, then the owner may delete or correct the release metadata"
+            ],
+            "rollback_or_repair_limits": [
+                "git tags are service-visible refs; release deletion and tag deletion are distinct owner decisions",
+                "the package does not authorize independent branch or tag mutation",
+            ],
+            "residual_consequence_if_contained": "the mistaken association may persist in external observations",
+            "evidence_to_capture_before_any_action": [
+                "tag name, target commit, release URL or API identity and asset digests",
+            ],
+        },
+        {
+            "id": "hf_stopped_before_execution",
+            "target": "huggingface_dataset",
+            "execution_stage": "stopped before make hf-publish or before its first write step",
+            "detection_design": ["the upload gate refuses or no write step runs"],
+            "remote_effect": "no HF write operation was attempted by this plan",
+            "immediate_consequence": "no rollback is needed",
+            "owner_only_containment_options": ["remain stopped; preserve the gate refusal"],
+            "rollback_or_repair_limits": ["this says nothing about writes made outside this plan"],
+            "residual_consequence_if_contained": "none attributable to this plan",
+            "evidence_to_capture_before_any_action": ["the upload-gate exit status and blocker list"],
+        },
+        {
+            "id": "hf_v21_tag_created_before_upload",
+            "target": "huggingface_dataset",
+            "execution_stage": "the old-head v2.1 tag exists but the v2.2 upload step did not complete",
+            "detection_design": [
+                "the service shows the planned v2.1 tag at the pre-upload head",
+                "the release state is not complete for v2.2",
+            ],
+            "remote_effect": "a tag was added to the existing public dataset but no complete v2.2 release exists",
+            "immediate_consequence": "the old head is easier to cite, while the intended release remains absent",
+            "owner_only_containment_options": [
+                "capture tag state first, then the owner may leave the useful tag or remove it through the service"
+            ],
+            "rollback_or_repair_limits": [
+                "tag deletion semantics belong to the hub",
+                "the tag's prior public observation cannot be unobserved",
+            ],
+            "residual_consequence_if_contained": "external observers may already have seen or used the tag",
+            "evidence_to_capture_before_any_action": ["tag name, target revision and remote head before any mutation"],
+        },
+        {
+            "id": "hf_upload_committed_before_v22_tag",
+            "target": "huggingface_dataset",
+            "execution_stage": "the v2.2 file commit exists but the v2.2-exploratory tag or round trip did not complete",
+            "detection_design": [
+                "remote state reads uploaded_untagged or otherwise not complete",
+                "the v2.2-exploratory tag is missing or does not resolve at the upload head",
+            ],
+            "remote_effect": "new public bytes and a replaced root README may already be visible",
+            "immediate_consequence": "the dataset is in an untagged intermediate publication state",
+            "owner_only_containment_options": [
+                "capture the head first; the owner may complete the planned tag/round trip or revert through a new service-visible commit"
+            ],
+            "rollback_or_repair_limits": [
+                "a revert commit does not erase the intermediate revision from service history",
+                "the plan's upload step deletes no remote path, so old v2.1 payload paths remain; the root card is the overwritten surface",
+                "copies made from the intermediate state cannot be recalled",
+            ],
+            "residual_consequence_if_contained": "intermediate revisions and external copies can remain citable",
+            "evidence_to_capture_before_any_action": [
+                "remote head, file listing, tag state, manifest digest and any partial round-trip output",
+            ],
+        },
+        {
+            "id": "github_credential_material_exposed",
+            "target": "github_release",
+            "execution_stage": "credential-shaped material appears before, during or after GitHub execution",
+            "detection_design": [
+                "a command output, log, artifact, repository diff or process listing contains credential-shaped material",
+                "the marked-noncredential boundary or secret scan fails",
+            ],
+            "remote_effect": "the credential may be usable by anyone who observed it; no safe publication state can be inferred",
+            "immediate_consequence": "stop execution and do not copy the exposing output",
+            "owner_only_containment_options": [
+                "preserve only redacted incident-class evidence, revoke or rotate the credential outside the repository, then inspect service audit state as the owner"
+            ],
+            "rollback_or_repair_limits": [
+                "rotation does not undo use that already happened",
+                "deleting a log or artifact does not prove every copy of the exposed credential is gone",
+                "credential containment neither validates nor invalidates any release bytes already published",
+            ],
+            "residual_consequence_if_contained": "unobserved use before rotation can remain unknown",
+            "evidence_to_capture_before_any_action": [
+                "the incident class, location class and time, never the credential value",
+                "whether execution had started and which target branch it was on",
+            ],
+        },
+        {
+            "id": "hf_credential_material_exposed",
+            "target": "huggingface_dataset",
+            "execution_stage": "credential-shaped material appears before, during or after Hugging Face execution",
+            "detection_design": [
+                "a command output, log, artifact, repository diff or process listing contains credential-shaped material",
+                "the marked-noncredential boundary or secret scan fails",
+            ],
+            "remote_effect": "the credential may be usable by anyone who observed it; no safe publication state can be inferred",
+            "immediate_consequence": "stop execution and do not copy the exposing output",
+            "owner_only_containment_options": [
+                "preserve only redacted incident-class evidence, revoke or rotate the credential outside the repository, remove any owner-controlled CLI token file, then inspect service audit state as the owner"
+            ],
+            "rollback_or_repair_limits": [
+                "rotation does not undo use that already happened",
+                "deleting a log, artifact or token file does not prove every copy of the exposed credential is gone",
+                "credential containment neither validates nor invalidates any dataset bytes already published",
+            ],
+            "residual_consequence_if_contained": "unobserved use before rotation can remain unknown",
+            "evidence_to_capture_before_any_action": [
+                "the incident class, location class and time, never the credential value",
+                "whether execution had started and which planned HF step was reached",
+            ],
+        },
+        {
+            "id": "hf_visibility_metadata_or_content_mismatch",
+            "target": "huggingface_dataset",
+            "execution_stage": "upload completed but public metadata, file set, tags or bytes mismatch the plan",
+            "detection_design": [
+                "the round-trip checksum command fails",
+                "the remote file set, tag targets or public visibility differ from the committed plan",
+            ],
+            "remote_effect": "incorrect or misleading dataset publication state is public",
+            "immediate_consequence": "the upload is not evidence for the committed HF index",
+            "owner_only_containment_options": [
+                "capture the mismatch first; the owner may correct metadata, upload a corrective commit, retag, or remove owner-controlled material"
+            ],
+            "rollback_or_repair_limits": [
+                "the hub's revision history and external caches are outside this package's control",
+                "correction is a new state and does not retroactively validate the bad state",
+            ],
+            "residual_consequence_if_contained": "wrong bytes or metadata may persist in prior revisions or copies",
+            "evidence_to_capture_before_any_action": [
+                "the exact digest/listing/tag/visibility mismatch and the committed comparison input",
+            ],
+        },
+    ]
+    return {
+        "matrix_is_design_not_execution_or_authorization": True,
+        "no_rollback_is_authorized_by_this_package": True,
+        "every_containment_or_rollback_action_is_owner_only": True,
+        "capture_evidence_before_any_remote_mutation": True,
+        "public_bytes_may_be_irreversibly_copied_or_cached": True,
+        "cross_target_independence": (
+            "a GitHub containment action neither repairs nor authorizes an HF containment action, "
+            "and vice versa"
+        ),
+        "service_semantics_are_authoritative_not_preproved": True,
+        "plain_boundary": "design, not authorization or execution",
+        "rows": rows,
+    }
+
+
+def post_publication_verification_design(
+    assets: list[dict[str, Any]], hf_plan: dict[str, Any]
+) -> dict[str, Any]:
+    """Exact post-publication verification design for GitHub/HF only."""
+    return {
+        "design_not_executed": True,
+        "activation": (
+            "only after owner execution for that target reports completion; success in one "
+            "target never activates verification as evidence for the other"
+        ),
+        "acceptance_rule": (
+            "exact equality against the committed bindings; any missing, extra, mismatched, "
+            "unreachable or unparsable observation fails verification"
+        ),
+        "independent_target_verification": True,
+        "github_release": {
+            "verification_node": "github_post_verify",
+            "requires_owner_tag_substitution": True,
+            "read_credential_policy": {
+                "public_unauthenticated_read_first": True,
+                "write_credential_required_for_verification": False,
+                "write_credential_must_not_be_used_for_verification": True,
+            },
+            "planned_asset_count": len(assets),
+            "checks": [
+                {
+                    "id": "release_identity",
+                    "observation": "the public GitHub release for the owner-chosen tag",
+                    "acceptance": (
+                        "repository is caiotheodoro/malha, tag is exactly the owner choice, "
+                        "and target commit is the indexed release source commit"
+                    ),
+                    "failure_meaning": "the bytes may be correct but are attributed to the wrong publication identity",
+                },
+                {
+                    "id": "asset_set_exactness",
+                    "observation": "the release asset listing",
+                    "acceptance": (
+                        "the asset names are exactly the committed GitHub SHA256SUMS binding, "
+                        "with no missing or extra asset"
+                    ),
+                    "failure_meaning": "the publication is incomplete or carries unintended material",
+                },
+                {
+                    "id": "asset_byte_exactness",
+                    "observation": "a fresh download of every asset into an empty directory",
+                    "acceptance": "sha256sum -c SHA256SUMS completes with zero failures",
+                    "failure_meaning": "remote bytes are not the committed bytes",
+                },
+                {
+                    "id": "release_manifest_consistency",
+                    "observation": "the downloaded RELEASE.json and checksum listing",
+                    "acceptance": (
+                        "their digests equal the committed checksum binding and the manifest "
+                        "crosschecks still hold"
+                    ),
+                    "failure_meaning": "the release metadata is not the indexed metadata",
+                },
+            ],
+            "negative_controls": [
+                "a lookup of a deliberately nonexistent tag must fail rather than verify",
+                "flipping one byte in a downloaded copy must make sha256sum -c fail",
+                "removing one asset from the download directory must make exact-set verification fail",
+            ],
+            "evidence_record_fields": [
+                "owner-chosen tag",
+                "observed release identity and target commit",
+                "asset names and byte counts",
+                "sha256sum command output status",
+                "comparison input hashes, never credential material",
+            ],
+            "does_not_prove": [
+                "that the release source commit was scientifically validated by this verification alone",
+                "that no one copied or altered bytes elsewhere",
+                "that the git tag can be removed or that removal is desirable",
+            ],
+        },
+        "huggingface_dataset": {
+            "verification_node": "hf_post_verify",
+            "read_credential_policy": {
+                "public_unauthenticated_read_first": True,
+                "write_credential_required_for_verification": False,
+                "write_credential_must_not_be_used_for_verification": True,
+            },
+            "planned_file_count": hf_plan["local"]["n_files"],
+            "planned_bytes": hf_plan["local"]["bytes"],
+            "planned_step_count": len(hf_plan["steps"]),
+            "checks": [
+                {
+                    "id": "receipt_integrity",
+                    "observation": "release/hf-v2.2/UPLOAD_RECEIPT.json written by the owner run",
+                    "acceptance": (
+                        "uploaded=true, state_after=complete, round_trip_checked=true, and the "
+                        "receipt names the committed manifest and SHA256SUMS digests"
+                    ),
+                    "failure_meaning": "the owner run did not complete as publication evidence",
+                },
+                {
+                    "id": "tag_topology",
+                    "observation": "public HF tag metadata after execution",
+                    "acceptance": (
+                        "the v2.1 tag resolves at the pre-upload revision named by the committed "
+                        "plan and v2.2-exploratory resolves at the uploaded head"
+                    ),
+                    "failure_meaning": "the old-head preservation or release-head citation is wrong",
+                },
+                {
+                    "id": "round_trip_byte_exactness",
+                    "observation": "a fresh download at revision v2.2-exploratory with the plan's include patterns",
+                    "acceptance": (
+                        "the downloaded SHA256SUMS is byte-identical and sha256sum -c --quiet "
+                        "inside that download completes with zero failures"
+                    ),
+                    "failure_meaning": "served bytes are not the committed release bytes",
+                },
+                {
+                    "id": "file_set_and_persistence_boundary",
+                    "observation": "the public file listing at main and at the release tag",
+                    "acceptance": (
+                        "the v2.2 include scope matches the planned file set exactly, README.md "
+                        "is the v2.2 card, and pre-existing v2.1 payload paths remain untouched"
+                    ),
+                    "failure_meaning": "the upload either omitted intended files or disturbed paths outside its stated effect",
+                },
+                {
+                    "id": "viewer_and_public_access",
+                    "observation": "the public dataset page and viewer without write credentials",
+                    "acceptance": "the public page and viewer load the release-visible configs without a write token",
+                    "failure_meaning": "byte equality alone did not produce a publicly inspectable dataset",
+                },
+            ],
+            "negative_controls": [
+                "dropping one downloaded file must fail exact file-set verification",
+                "corrupting one downloaded byte must fail sha256sum verification",
+                "reading main instead of the release tag must not be accepted as tag verification",
+            ],
+            "evidence_record_fields": [
+                "observed head and tag revisions",
+                "file counts in the planned include scope",
+                "round-trip checksum status",
+                "viewer/public-access observation class",
+                "comparison input hashes, never credential material",
+            ],
+            "does_not_prove": [
+                "that private service-side revision history was erased or can be erased",
+                "that external copies or caches do not exist",
+                "that the collection page or other repositories were updated; they are outside scope",
+            ],
+        },
+    }
+
+
 def build() -> dict[str, Any]:
     gh_rel = github_release()
     gh_sums_raw = read_bytes(f"{GH_INDEX}/SHA256SUMS")
@@ -657,11 +1306,13 @@ def build() -> dict[str, Any]:
         for name in ("README.md", "VERSIONS.json", "MANIFEST.json", "SHA256SUMS")
     ]
     gh_operator_argv = github_command(OWNER_TAG_PLACEHOLDER, assets)
+    roi = integrated_release_order(hf_plan, gh_operator_argv)
     dry = offline["package"]["dry_run_replay"]
     report: dict[str, Any] = {
         "schema": SCHEMA,
         "decision": DECISION,
         "finalized_by_decision": FINALIZED_DECISION,
+        "strengthened_by_decision": STRENGTHENED_DECISION,
         "generated_by": SCRIPT,
         "generated_artifact": True,
         "inputs_sha256": input_hashes(),
@@ -820,7 +1471,13 @@ def build() -> dict[str, Any]:
         },
         "upload_plan_finalization": upload_plan_finalization(hf_plan),
         "proof_matrix": proof_matrix(),
-        "release_order_integration": integrated_release_order(hf_plan, gh_operator_argv),
+        "release_order_integration": roi,
+        "owner_execution_dependency_proof": owner_execution_dependency_proof(roi),
+        "scoped_credential_handling_plan": scoped_credential_handling_plan(),
+        "rollback_consequence_matrix": rollback_consequence_matrix(),
+        "post_publication_verification_design": post_publication_verification_design(
+            assets, hf_plan
+        ),
         "credential_contract": {
             "common": {
                 "credentials_are_operator_supplied_outside_the_repository": True,
@@ -940,12 +1597,16 @@ def render(report: dict[str, Any]) -> str:
     gh_ev = report["offline_and_dry_run_evidence"]["github"]["cli_probe"]
     fin = report["upload_plan_finalization"]
     roi = report["release_order_integration"]
+    depproof = report["owner_execution_dependency_proof"]
+    credplan = report["scoped_credential_handling_plan"]
+    rollback = report["rollback_consequence_matrix"]
+    verify_design = report["post_publication_verification_design"]
     dag = roi["execution_dag"]
     lines = [
         "# GitHub/Hugging Face publication evidence package",
         "",
         f"Generated by `{SCRIPT}` from committed artifacts; do not edit by hand.",
-        f"Schema `{SCHEMA}`, decision `{DECISION}`, finalized by `{FINALIZED_DECISION}`.",
+        f"Schema `{SCHEMA}`, decision `{DECISION}`, finalized by `{FINALIZED_DECISION}`, strengthened by `{STRENGTHENED_DECISION}`.",
         "",
         "**This package decides and publishes nothing.** It is evidence binding for",
         "GitHub Releases and the named Hugging Face dataset only. It is not an arXiv",
@@ -1093,6 +1754,90 @@ def render(report: dict[str, Any]) -> str:
         "gates, but neither branch depends on the other branch's remote execution.",
         "Every execution node remains unexecuted here.",
         "",
+        "## Owner execution dependency proof",
+        "",
+        "| target | execution | required gates in dependency closure | post-verification downstream |",
+        "|---|---|---|---|",
+        *[
+            "| `{}` | `{}` | `{}` / `{}` | `{}` |".format(
+                row["target"],
+                row["execution_node"],
+                row["required_gates_are_proven_preconditions"],
+                len(row["missing_required_gate_ancestors"]),
+                row["verification_is_downstream_of_execution"],
+            )
+            for row in depproof["target_proofs"]
+        ],
+        "",
+        "The proof is a dependency-closure proof over the package DAG: `depends_on` is",
+        "conjunctive, every remote-writing execution node has the common owner/closure/",
+        "freshness gates in its transitive prerequisites, and each target has its own",
+        "branch gate. Because owner authorization is unsatisfied and is not a decision",
+        "record, this package supplies no lawful transition into remote execution. The",
+        "proof says nothing about service acceptance, live credential scope, or a closed",
+        "future head.",
+        "",
+        "## Scoped credential handling plan",
+        "",
+        "| target | permitted sources | minimum-scope boundary |",
+        "|---|---|---|",
+        "| GitHub release | `{}` | {} |".format(
+            ", ".join(credplan["github_release"]["permitted_sources"]),
+            credplan["github_release"]["minimum_scoped_capability"],
+        ),
+        "| Hugging Face dataset | `{}` | {} |".format(
+            ", ".join(credplan["huggingface_dataset"]["permitted_sources"]),
+            credplan["huggingface_dataset"]["minimum_scoped_capability"],
+        ),
+        "",
+        "Credentials are environment or service-CLI inputs supplied by the owner outside",
+        "the repository. They are never command-line arguments, repository content, log",
+        "content or agent process-wide ambient state. The JSON carries prohibited source",
+        "classes, forbidden broad-scope examples, per-target child-environment rules and",
+        "the redaction/rotation stop rule. This section is a handling design, not a",
+        "credential and not the owner's scope attestation. Credential-absence evidence",
+        "is bounded to the committed HF plan, the marked loopback probes and the secret-shape",
+        "scan of this package; it is not a live scan of the operator machine or owner",
+        "environment.",
+        "",
+        "## Rollback and consequence matrix",
+        "",
+        "| row | stage | immediate consequence | residual after containment |",
+        "|---|---|---|---|",
+        *[
+            "| `{}` | {} | {} | {} |".format(
+                row["id"],
+                row["execution_stage"],
+                row["immediate_consequence"],
+                row["residual_consequence_if_contained"],
+            )
+            for row in rollback["rows"]
+        ],
+        "",
+        "The matrix is design, not execution or authorization. Every containment or",
+        "rollback action is owner-only, evidence is captured before any remote mutation,",
+        "and public bytes may already have been copied or cached. A correction is a new",
+        "remote state; it never proves the mistaken state did not exist.",
+        "",
+        "## Post-publication verification design",
+        "",
+        "| target | activation | exact checks | negative controls |",
+        "|---|---|---|---|",
+        "| GitHub release | after owner GitHub execution only | `{}` | `{}` |".format(
+            len(verify_design["github_release"]["checks"]),
+            len(verify_design["github_release"]["negative_controls"]),
+        ),
+        "| Hugging Face dataset | after owner HF execution only | `{}` | `{}` |".format(
+            len(verify_design["huggingface_dataset"]["checks"]),
+            len(verify_design["huggingface_dataset"]["negative_controls"]),
+        ),
+        "",
+        "Verification activates only after the owner execution for that target and uses",
+        "exact equality: identity, asset or file-set completeness, byte digests, tag",
+        "topology, receipt consistency and public inspectability as applicable. Missing,",
+        "extra, corrupt, unreachable or unparsable evidence fails. The JSON names negative",
+        "controls and what even a passed verification does not prove.",
+        "",
         "## Credential-bound operator boundary",
         "",
         "No credential is in this package. Before any execution the owner must choose",
@@ -1148,6 +1893,8 @@ def validate_report(rep: dict[str, Any], *, current: bool = False) -> list[str]:
         errors.append("decision mismatch")
     if rep.get("finalized_by_decision") != FINALIZED_DECISION:
         errors.append("finalizing decision mismatch")
+    if rep.get("strengthened_by_decision") != STRENGTHENED_DECISION:
+        errors.append("strengthening decision mismatch")
     state = rep.get("publication_state", {})
     for key in (
         "upload_performed",
@@ -1257,6 +2004,8 @@ def validate_report(rep: dict[str, Any], *, current: bool = False) -> list[str]:
         "owner_authorization",
         "release_order_closed",
         "package_freshness",
+        "github_credential_scope_gate",
+        "hf_credential_scope_gate",
         "github_materialize_verify",
         "github_execute",
         "github_post_verify",
@@ -1285,6 +2034,30 @@ def validate_report(rep: dict[str, Any], *, current: bool = False) -> list[str]:
     owner_node = by_id.get("owner_authorization", {})
     if owner_node.get("satisfied") is not False or owner_node.get("not_a_decision_record") is not True:
         errors.append("owner authorization DAG node is satisfied or a decision record")
+    credential_gate_sources = {
+        "github_credential_scope_gate": ["GH_TOKEN", "GITHUB_TOKEN"],
+        "hf_credential_scope_gate": [
+            "HF_TOKEN",
+            "HUGGING_FACE_HUB_TOKEN",
+            "the Hugging Face CLI token file",
+        ],
+    }
+    for nid, sources in credential_gate_sources.items():
+        node = by_id.get(nid, {})
+        if node.get("depends_on") != ["owner_authorization"]:
+            errors.append(f"{nid} does not depend exactly on owner authorization")
+        if node.get("satisfied") is not False or node.get("not_a_decision_record") is not True:
+            errors.append(f"{nid} is satisfied or treated as a decision record")
+        if node.get("writes_remote") is not False or node.get("credential_value_read") is not False:
+            errors.append(f"{nid} writes remotely or reads a credential value")
+        if node.get("service_scope_is_not_preproved") is not True:
+            errors.append(f"{nid} pre-proves service credential scope")
+        if node.get("credential_sources_allowed") != sources:
+            errors.append(f"{nid} credential source allowlist changed")
+    if "github_credential_scope_gate" not in by_id.get("github_execute", {}).get("depends_on", []):
+        errors.append("GitHub execution does not depend on the scoped-credential gate")
+    if "hf_credential_scope_gate" not in by_id.get("hf_execute", {}).get("depends_on", []):
+        errors.append("HF execution does not depend on the scoped-credential gate")
     for nid in ("github_execute", "hf_execute"):
         node = by_id.get(nid, {})
         if node.get("writes_remote") is not True or node.get("not_executed_here") is not True:
@@ -1302,6 +2075,128 @@ def validate_report(rep: dict[str, Any], *, current: bool = False) -> list[str]:
     )
     if by_id.get("github_execute", {}).get("command_argv_template") != contract_node_argv:
         errors.append("GitHub execution node and credential-contract command differ")
+
+    depproof = rep.get("owner_execution_dependency_proof", {})
+    if set(ids) == needed:
+        try:
+            expected_depproof = owner_execution_dependency_proof(roi)
+        except (KeyError, TypeError):
+            expected_depproof = None
+        if expected_depproof is not None and depproof != expected_depproof:
+            errors.append("owner execution dependency proof is not the proof of the execution DAG")
+    if depproof.get("depends_on_is_conjunctive") is not True:
+        errors.append("owner execution dependency proof lost conjunctive dependency semantics")
+    if depproof.get("proof_is_about_the_operator_plan_not_service_behavior") is not True:
+        errors.append("owner execution dependency proof claims service behavior")
+    if depproof.get("all_remote_execution_gated") is not True:
+        errors.append("owner execution dependency proof no longer proves both execution branches gated")
+    proof_rows = depproof.get("target_proofs", [])
+    if sorted(row.get("target") for row in proof_rows) != ["github_release", "huggingface_dataset"]:
+        errors.append("owner execution dependency proof does not cover exactly GitHub and HF")
+    for row in proof_rows:
+        if row.get("missing_required_gate_ancestors") != []:
+            errors.append(f"{row.get('target')} dependency proof has a missing required gate")
+        if row.get("required_gates_are_proven_preconditions") is not True:
+            errors.append(f"{row.get('target')} dependency proof does not prove its required gates")
+        if row.get("execution_writes_remote") is not True:
+            errors.append(f"{row.get('target')} dependency proof lost the remote-write boundary")
+        if row.get("execution_not_executed_here") is not True:
+            errors.append(f"{row.get('target')} dependency proof claims execution here")
+        if row.get("verification_is_downstream_of_execution") is not True:
+            errors.append(f"{row.get('target')} post-verification is not downstream of execution")
+        closure = row.get("dependency_closure_topological_order", [])
+        position = {nid: i for i, nid in enumerate(closure)}
+        if len(position) != len(closure) or any(
+            dep in position and position[dep] > position[node["id"]]
+            for node in nodes
+            if node.get("id") in position
+            for dep in node.get("depends_on", [])
+        ):
+            errors.append(f"{row.get('target')} dependency closure is not prerequisites-first")
+    depproof_text = json.dumps(depproof, sort_keys=True)
+    for phrase in ("not a decision record", "no lawful transition", "service"):
+        if phrase not in depproof_text:
+            errors.append(f"owner execution dependency proof lost the boundary phrase {phrase!r}")
+
+    scoped_plan = rep.get("scoped_credential_handling_plan", {})
+    if scoped_plan != scoped_credential_handling_plan():
+        errors.append("scoped credential handling plan is not the generated plan")
+    if scoped_plan.get("plan_is_not_a_credential_or_scope_attestation") is not True:
+        errors.append("scoped credential plan is treated as a credential or attestation")
+    if scoped_plan.get("credential_values_are_never_read_or_recorded_by_this_package") is not True:
+        errors.append("scoped credential plan lost the no-value-read boundary")
+    absence_evidence = scoped_plan.get("credential_absence_evidence", {})
+    if absence_evidence.get("package_and_rendering_must_pass_credential_shape_scan") is not True:
+        errors.append("scoped credential plan lost the package/rendering scan requirement")
+    if absence_evidence.get("github_probe_uses_marked_noncredential_at_loopback") is not True:
+        errors.append("scoped credential plan lost the loopback marked-noncredential evidence boundary")
+    if absence_evidence.get("not_a_live_machine_or_owner_environment_scan") is not True:
+        errors.append("scoped credential plan claims a live machine or owner-environment scan")
+    scoped_common = scoped_plan.get("common_controls", {})
+    prohibited = set(scoped_common.get("prohibited_sources", []))
+    for required in (
+        "command-line arguments",
+        "repository files or generated artifacts",
+        "log messages, receipts or provenance records",
+    ):
+        if required not in prohibited:
+            errors.append(f"scoped credential plan permits {required}")
+    gh_scope = scoped_plan.get("github_release", {})
+    hf_scope = scoped_plan.get("huggingface_dataset", {})
+    if gh_scope.get("execution_dag_gate") != "github_credential_scope_gate":
+        errors.append("GitHub credential plan is detached from its execution-DAG gate")
+    if hf_scope.get("execution_dag_gate") != "hf_credential_scope_gate":
+        errors.append("HF credential plan is detached from its execution-DAG gate")
+    if gh_scope.get("permitted_sources") != ["GH_TOKEN", "GITHUB_TOKEN"]:
+        errors.append("GitHub credential sources are not the scoped environment allowlist")
+    if hf_scope.get("permitted_sources") != [
+        "HF_TOKEN",
+        "HUGGING_FACE_HUB_TOKEN",
+        "the Hugging Face CLI token file",
+    ]:
+        errors.append("HF credential sources are not the scoped allowlist")
+    scoped_text = json.dumps(scoped_plan, sort_keys=True)
+    for phrase in (
+        "caiotheodoro/malha",
+        "caiotheodoro/malha-benchmark",
+        "never_on_command_line",
+        "rotate",
+    ):
+        if phrase not in scoped_text:
+            errors.append(f"scoped credential plan lost {phrase!r}")
+    if "--token" in scoped_text:
+        errors.append("scoped credential plan contains a token command-line option")
+
+    rollback = rep.get("rollback_consequence_matrix", {})
+    if rollback != rollback_consequence_matrix():
+        errors.append("rollback/consequence matrix is not the generated matrix")
+    for key in (
+        "matrix_is_design_not_execution_or_authorization",
+        "no_rollback_is_authorized_by_this_package",
+        "every_containment_or_rollback_action_is_owner_only",
+        "capture_evidence_before_any_remote_mutation",
+        "public_bytes_may_be_irreversibly_copied_or_cached",
+        "service_semantics_are_authoritative_not_preproved",
+    ):
+        if rollback.get(key) is not True:
+            errors.append(f"rollback matrix {key} is not true")
+    rollback_ids = sorted(row.get("id") for row in rollback.get("rows", []))
+    if rollback_ids != sorted(
+        row["id"] for row in rollback_consequence_matrix()["rows"]
+    ):
+        errors.append("rollback matrix rows are not the designed GitHub/HF partial-state rows")
+    for row in rollback.get("rows", []):
+        if row.get("target") not in ("github_release", "huggingface_dataset"):
+            errors.append("rollback matrix contains a target outside GitHub/HF")
+        if not row.get("evidence_to_capture_before_any_action"):
+            errors.append(f"rollback row {row.get('id')} lacks evidence capture")
+        if not row.get("rollback_or_repair_limits"):
+            errors.append(f"rollback row {row.get('id')} lacks rollback limits")
+    rollback_text = json.dumps(rollback, sort_keys=True)
+    for phrase in ("copied", "cached", "not authorization", "owner"):
+        if phrase not in rollback_text:
+            errors.append(f"rollback matrix lost the irreversibility boundary {phrase!r}")
+
     if current:
         hf_plan_now = read_json(f"{HF_INDEX}/UPLOAD_PLAN.json")
         if fin != upload_plan_finalization(hf_plan_now):
@@ -1393,6 +2288,72 @@ def validate_report(rep: dict[str, Any], *, current: bool = False) -> list[str]:
         for key in ("exists", "private", "sha", "observed_at", "n_files", "listing_check", "tags"):
             if remote_binding.get(key) != remote_now.get(key):
                 errors.append(f"HF remote observation binding moved: {key}")
+
+    verification = rep.get("post_publication_verification_design", {})
+    if verification.get("design_not_executed") is not True:
+        errors.append("post-publication verification design claims execution")
+    if verification.get("independent_target_verification") is not True:
+        errors.append("post-publication verification lost target independence")
+    if "exact equality" not in verification.get("acceptance_rule", ""):
+        errors.append("post-publication verification lost exact-equality acceptance")
+    gh_verify = verification.get("github_release", {})
+    hf_verify = verification.get("huggingface_dataset", {})
+    if gh_verify.get("verification_node") != "github_post_verify":
+        errors.append("GitHub verification design is detached from its DAG node")
+    if hf_verify.get("verification_node") != "hf_post_verify":
+        errors.append("HF verification design is detached from its DAG node")
+    if gh_verify.get("requires_owner_tag_substitution") is not True:
+        errors.append("GitHub verification no longer requires the owner tag substitution")
+    if gh_verify.get("planned_asset_count") != len(assets):
+        errors.append("GitHub verification asset count is not the checksum-binding count")
+    if hf_verify.get("planned_file_count") != hfgot.get("planned_file_count"):
+        errors.append("HF verification file count is not the checksum-binding count")
+    if hf_verify.get("planned_bytes") != hfgot.get("planned_bytes"):
+        errors.append("HF verification byte count is not the checksum-binding count")
+    gh_check_ids = sorted(row.get("id") for row in gh_verify.get("checks", []))
+    if gh_check_ids != sorted(
+        ("release_identity", "asset_set_exactness", "asset_byte_exactness", "release_manifest_consistency")
+    ):
+        errors.append("GitHub post-publication checks are not the designed exact checks")
+    hf_check_ids = sorted(row.get("id") for row in hf_verify.get("checks", []))
+    if hf_check_ids != sorted(
+        (
+            "receipt_integrity",
+            "tag_topology",
+            "round_trip_byte_exactness",
+            "file_set_and_persistence_boundary",
+            "viewer_and_public_access",
+        )
+    ):
+        errors.append("HF post-publication checks are not the designed exact checks")
+    for target_name, target_verify in (
+        ("GitHub", gh_verify),
+        ("HF", hf_verify),
+    ):
+        read_policy = target_verify.get("read_credential_policy", {})
+        if read_policy.get("public_unauthenticated_read_first") is not True:
+            errors.append(f"{target_name} verification does not use public unauthenticated reads first")
+        if read_policy.get("write_credential_required_for_verification") is not False:
+            errors.append(f"{target_name} verification requires a write credential")
+        if read_policy.get("write_credential_must_not_be_used_for_verification") is not True:
+            errors.append(f"{target_name} verification permits the write credential")
+        if not target_verify.get("negative_controls"):
+            errors.append(f"{target_name} verification lacks negative controls")
+        if not target_verify.get("does_not_prove"):
+            errors.append(f"{target_name} verification lacks non-proof boundaries")
+        if not target_verify.get("evidence_record_fields"):
+            errors.append(f"{target_name} verification lacks evidence-record fields")
+        for row in target_verify.get("checks", []):
+            if not row.get("acceptance") or not row.get("failure_meaning"):
+                errors.append(f"{target_name} verification check {row.get('id')} lacks acceptance semantics")
+    verification_text = json.dumps(verification, sort_keys=True)
+    for phrase in ("never credential material", "not be accepted as tag verification", "zero failures"):
+        if phrase not in verification_text:
+            errors.append(f"post-publication verification lost {phrase!r}")
+    if current and expected_assets is not None:
+        expected_verification = post_publication_verification_design(expected_assets, hf_plan_now)
+        if verification != expected_verification:
+            errors.append("post-publication verification design is not current")
 
     ev = rep.get("offline_and_dry_run_evidence", {}).get("huggingface", {})
     dry = ev.get("dry_run_replay", {})

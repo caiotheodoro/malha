@@ -326,7 +326,7 @@
   "release/v22-exploratory/README.md": "e1ba6905cc6fd712ebf642ded166ff53b8aeeed7e05882244ae54017d74ee2bd",
   "release/v22-exploratory/RELEASE.json": "faee9f326799b038aeb681042777b0f295d68c59ecee5248f55b7e77ff5bed5d",
   "release/v22-exploratory/SHA256SUMS": "76db0779830f4059aedb16381f3bc60e75ea19d31288de7449f64bb60f1fca7c",
-  "scripts/publication_evidence_package.py": "bcef0074e3c63d16a16cf26e6ce337a75a64399c039e28aa6edeaf793cb3921e"
+  "scripts/publication_evidence_package.py": "9c83c05f808d009a454b19faedfce0e4ff84e0c495f7fa40c23efc138cc5c1f9"
  },
  "limits": [
   "No release or upload has been performed; the public HF dataset remains as separately observed.",
@@ -507,6 +507,206 @@
    "publish_huggingface_dataset": null
   }
  },
+ "owner_execution_dependency_proof": {
+  "all_remote_execution_gated": true,
+  "depends_on_is_conjunctive": true,
+  "generated_from": "release_order_integration.execution_dag",
+  "independent_target_boundary": "proving one target's dependencies does not execute or verify the other target; there is no GitHub/HF execution-order edge",
+  "not_proved": [
+   "that the owner has decided or will decide to publish either target",
+   "that a credential exists now, has minimum scope, or is accepted by a service",
+   "that the release ordering is closed at any particular future head",
+   "that GitHub or Hugging Face will accept the planned remote operations",
+   "that a successful upload cannot be copied, cached or mirrored outside the services"
+  ],
+  "proof_is_about_the_operator_plan_not_service_behavior": true,
+  "proof_kind": "structural dependency-closure proof over the package execution DAG",
+  "target_proofs": [
+   {
+    "branch_specific_gate_meaning": "the release directory was materialized from the indexed source commit, verified against the committed GitHub index, and paired with the explicit scoped-credential gate",
+    "dependency_closure_topological_order": [
+     "owner_authorization",
+     "release_order_closed",
+     "package_freshness",
+     "github_materialize_verify",
+     "github_credential_scope_gate"
+    ],
+    "execution_node": "github_execute",
+    "execution_not_executed_here": true,
+    "execution_writes_remote": true,
+    "missing_required_gate_ancestors": [],
+    "proof_steps": [
+     "depends_on is conjunctive: a node may start only after every listed dependency holds",
+     "github_execute has the direct dependencies recorded in the execution DAG",
+     "recursive dependency closure contains every common and branch-specific gate named above",
+     "the owner_authorization node is unsatisfied in this package and is not a decision record",
+     "therefore this package itself supplies no lawful transition into remote execution"
+    ],
+    "required_gate_ancestors": [
+     "owner_authorization",
+     "release_order_closed",
+     "package_freshness",
+     "github_materialize_verify",
+     "github_credential_scope_gate"
+    ],
+    "required_gates_are_proven_preconditions": true,
+    "target": "github_release",
+    "verification_is_downstream_of_execution": true,
+    "verification_node": "github_post_verify"
+   },
+   {
+    "branch_specific_gate_meaning": "make hf-upload-gate passed and the explicit scoped-credential gate holds; the upload gate's exit-3 path means ready but without a credential, so execution remains stopped",
+    "dependency_closure_topological_order": [
+     "owner_authorization",
+     "release_order_closed",
+     "package_freshness",
+     "hf_upload_gate",
+     "hf_credential_scope_gate"
+    ],
+    "execution_node": "hf_execute",
+    "execution_not_executed_here": true,
+    "execution_writes_remote": true,
+    "missing_required_gate_ancestors": [],
+    "proof_steps": [
+     "depends_on is conjunctive: a node may start only after every listed dependency holds",
+     "hf_execute has the direct dependencies recorded in the execution DAG",
+     "recursive dependency closure contains every common and branch-specific gate named above",
+     "the owner_authorization node is unsatisfied in this package and is not a decision record",
+     "therefore this package itself supplies no lawful transition into remote execution"
+    ],
+    "required_gate_ancestors": [
+     "owner_authorization",
+     "release_order_closed",
+     "package_freshness",
+     "hf_upload_gate",
+     "hf_credential_scope_gate"
+    ],
+    "required_gates_are_proven_preconditions": true,
+    "target": "huggingface_dataset",
+    "verification_is_downstream_of_execution": true,
+    "verification_node": "hf_post_verify"
+   }
+  ]
+ },
+ "post_publication_verification_design": {
+  "acceptance_rule": "exact equality against the committed bindings; any missing, extra, mismatched, unreachable or unparsable observation fails verification",
+  "activation": "only after owner execution for that target reports completion; success in one target never activates verification as evidence for the other",
+  "design_not_executed": true,
+  "github_release": {
+   "checks": [
+    {
+     "acceptance": "repository is caiotheodoro/malha, tag is exactly the owner choice, and target commit is the indexed release source commit",
+     "failure_meaning": "the bytes may be correct but are attributed to the wrong publication identity",
+     "id": "release_identity",
+     "observation": "the public GitHub release for the owner-chosen tag"
+    },
+    {
+     "acceptance": "the asset names are exactly the committed GitHub SHA256SUMS binding, with no missing or extra asset",
+     "failure_meaning": "the publication is incomplete or carries unintended material",
+     "id": "asset_set_exactness",
+     "observation": "the release asset listing"
+    },
+    {
+     "acceptance": "sha256sum -c SHA256SUMS completes with zero failures",
+     "failure_meaning": "remote bytes are not the committed bytes",
+     "id": "asset_byte_exactness",
+     "observation": "a fresh download of every asset into an empty directory"
+    },
+    {
+     "acceptance": "their digests equal the committed checksum binding and the manifest crosschecks still hold",
+     "failure_meaning": "the release metadata is not the indexed metadata",
+     "id": "release_manifest_consistency",
+     "observation": "the downloaded RELEASE.json and checksum listing"
+    }
+   ],
+   "does_not_prove": [
+    "that the release source commit was scientifically validated by this verification alone",
+    "that no one copied or altered bytes elsewhere",
+    "that the git tag can be removed or that removal is desirable"
+   ],
+   "evidence_record_fields": [
+    "owner-chosen tag",
+    "observed release identity and target commit",
+    "asset names and byte counts",
+    "sha256sum command output status",
+    "comparison input hashes, never credential material"
+   ],
+   "negative_controls": [
+    "a lookup of a deliberately nonexistent tag must fail rather than verify",
+    "flipping one byte in a downloaded copy must make sha256sum -c fail",
+    "removing one asset from the download directory must make exact-set verification fail"
+   ],
+   "planned_asset_count": 11,
+   "read_credential_policy": {
+    "public_unauthenticated_read_first": true,
+    "write_credential_must_not_be_used_for_verification": true,
+    "write_credential_required_for_verification": false
+   },
+   "requires_owner_tag_substitution": true,
+   "verification_node": "github_post_verify"
+  },
+  "huggingface_dataset": {
+   "checks": [
+    {
+     "acceptance": "uploaded=true, state_after=complete, round_trip_checked=true, and the receipt names the committed manifest and SHA256SUMS digests",
+     "failure_meaning": "the owner run did not complete as publication evidence",
+     "id": "receipt_integrity",
+     "observation": "release/hf-v2.2/UPLOAD_RECEIPT.json written by the owner run"
+    },
+    {
+     "acceptance": "the v2.1 tag resolves at the pre-upload revision named by the committed plan and v2.2-exploratory resolves at the uploaded head",
+     "failure_meaning": "the old-head preservation or release-head citation is wrong",
+     "id": "tag_topology",
+     "observation": "public HF tag metadata after execution"
+    },
+    {
+     "acceptance": "the downloaded SHA256SUMS is byte-identical and sha256sum -c --quiet inside that download completes with zero failures",
+     "failure_meaning": "served bytes are not the committed release bytes",
+     "id": "round_trip_byte_exactness",
+     "observation": "a fresh download at revision v2.2-exploratory with the plan's include patterns"
+    },
+    {
+     "acceptance": "the v2.2 include scope matches the planned file set exactly, README.md is the v2.2 card, and pre-existing v2.1 payload paths remain untouched",
+     "failure_meaning": "the upload either omitted intended files or disturbed paths outside its stated effect",
+     "id": "file_set_and_persistence_boundary",
+     "observation": "the public file listing at main and at the release tag"
+    },
+    {
+     "acceptance": "the public page and viewer load the release-visible configs without a write token",
+     "failure_meaning": "byte equality alone did not produce a publicly inspectable dataset",
+     "id": "viewer_and_public_access",
+     "observation": "the public dataset page and viewer without write credentials"
+    }
+   ],
+   "does_not_prove": [
+    "that private service-side revision history was erased or can be erased",
+    "that external copies or caches do not exist",
+    "that the collection page or other repositories were updated; they are outside scope"
+   ],
+   "evidence_record_fields": [
+    "observed head and tag revisions",
+    "file counts in the planned include scope",
+    "round-trip checksum status",
+    "viewer/public-access observation class",
+    "comparison input hashes, never credential material"
+   ],
+   "negative_controls": [
+    "dropping one downloaded file must fail exact file-set verification",
+    "corrupting one downloaded byte must fail sha256sum verification",
+    "reading main instead of the release tag must not be accepted as tag verification"
+   ],
+   "planned_bytes": 68438583,
+   "planned_file_count": 442,
+   "planned_step_count": 5,
+   "read_credential_policy": {
+    "public_unauthenticated_read_first": true,
+    "write_credential_must_not_be_used_for_verification": true,
+    "write_credential_required_for_verification": false
+   },
+   "verification_node": "hf_post_verify"
+  },
+  "independent_target_verification": true
+ },
  "proof_matrix": [
   {
    "artifact": "release/hf-v2.2/MANIFEST.json",
@@ -655,12 +855,20 @@
   "execution_dag": {
    "edges": [
     [
+     "github_credential_scope_gate",
+     "github_execute"
+    ],
+    [
      "github_execute",
      "github_post_verify"
     ],
     [
      "github_materialize_verify",
      "github_execute"
+    ],
+    [
+     "hf_credential_scope_gate",
+     "hf_execute"
     ],
     [
      "hf_execute",
@@ -672,7 +880,15 @@
     ],
     [
      "owner_authorization",
+     "github_credential_scope_gate"
+    ],
+    [
+     "owner_authorization",
      "github_materialize_verify"
+    ],
+    [
+     "owner_authorization",
+     "hf_credential_scope_gate"
     ],
     [
      "owner_authorization",
@@ -736,6 +952,47 @@
      "writes_remote": false
     },
     {
+     "credential_sources_allowed": [
+      "GH_TOKEN",
+      "GITHUB_TOKEN"
+     ],
+     "credential_value_read": false,
+     "depends_on": [
+      "owner_authorization"
+     ],
+     "id": "github_credential_scope_gate",
+     "kind": "owner_credential_gate",
+     "not_a_decision_record": true,
+     "required_outside_the_repository": [
+      "a credential limited to the release/asset capability needed for caiotheodoro/malha",
+      "the owner's scope attestation outside this repository"
+     ],
+     "satisfied": false,
+     "service_scope_is_not_preproved": true,
+     "writes_remote": false
+    },
+    {
+     "credential_sources_allowed": [
+      "HF_TOKEN",
+      "HUGGING_FACE_HUB_TOKEN",
+      "the Hugging Face CLI token file"
+     ],
+     "credential_value_read": false,
+     "depends_on": [
+      "owner_authorization"
+     ],
+     "id": "hf_credential_scope_gate",
+     "kind": "owner_credential_gate",
+     "not_a_decision_record": true,
+     "required_outside_the_repository": [
+      "a credential limited to writing caiotheodoro/malha-benchmark",
+      "the owner's scope attestation outside this repository"
+     ],
+     "satisfied": false,
+     "service_scope_is_not_preproved": true,
+     "writes_remote": false
+    },
+    {
      "commands": [
       "uv run python scripts/build_release.py build --ref a664d5496e39c4bda4313d168e3b668ed3441de7 --out dist/release",
       "uv run python scripts/build_release.py verify --dir dist/release --index release/v22-exploratory"
@@ -780,7 +1037,8 @@
       "GITHUB_TOKEN"
      ],
      "depends_on": [
-      "github_materialize_verify"
+      "github_materialize_verify",
+      "github_credential_scope_gate"
      ],
      "id": "github_execute",
      "kind": "owner_remote_execution",
@@ -817,7 +1075,8 @@
     {
      "command": "make hf-publish",
      "depends_on": [
-      "hf_upload_gate"
+      "hf_upload_gate",
+      "hf_credential_scope_gate"
      ],
      "id": "hf_execute",
      "kind": "owner_remote_execution",
@@ -858,6 +1117,242 @@
    "a target outside GitHub Releases and the named HF dataset is requested"
   ]
  },
+ "rollback_consequence_matrix": {
+  "capture_evidence_before_any_remote_mutation": true,
+  "cross_target_independence": "a GitHub containment action neither repairs nor authorizes an HF containment action, and vice versa",
+  "every_containment_or_rollback_action_is_owner_only": true,
+  "matrix_is_design_not_execution_or_authorization": true,
+  "no_rollback_is_authorized_by_this_package": true,
+  "plain_boundary": "design, not authorization or execution",
+  "public_bytes_may_be_irreversibly_copied_or_cached": true,
+  "rows": [
+   {
+    "detection_design": [
+     "no owner execution record exists and preflight stops"
+    ],
+    "evidence_to_capture_before_any_action": [
+     "the failing preflight command and exit status"
+    ],
+    "execution_stage": "stopped before gh release create",
+    "id": "github_stopped_before_execution",
+    "immediate_consequence": "no rollback is needed",
+    "owner_only_containment_options": [
+     "remain stopped; preserve the failed preflight output"
+    ],
+    "remote_effect": "no release operation was attempted by this plan",
+    "residual_consequence_if_contained": "none attributable to this plan",
+    "rollback_or_repair_limits": [
+     "this says nothing about releases created outside this plan"
+    ],
+    "target": "github_release"
+   },
+   {
+    "detection_design": [
+     "release lookup for the owner-chosen tag succeeds",
+     "the exact asset-set comparison is missing every bound asset"
+    ],
+    "evidence_to_capture_before_any_action": [
+     "release identity, target commit, asset list and timestamps",
+     "the command exit status and redacted stderr/stdout class"
+    ],
+    "execution_stage": "release object exists but no asset upload completed",
+    "id": "github_release_created_before_asset_upload",
+    "immediate_consequence": "users can see a release that does not carry the intended evidence bytes",
+    "owner_only_containment_options": [
+     "capture the release state first, then the owner may delete or correct the release using GitHub's owner interface"
+    ],
+    "remote_effect": "a public release shell and possibly a service-created release tag exist",
+    "residual_consequence_if_contained": "the tag or external copies can remain even when the release is removed",
+    "rollback_or_repair_limits": [
+     "deleting a release need not delete the underlying git tag",
+     "an independent tag deletion is outside this package and would be a separate owner action",
+     "copies or caches outside GitHub cannot be recalled by this plan"
+    ],
+    "target": "github_release"
+   },
+   {
+    "detection_design": [
+     "exact asset names differ from the committed SHA256SUMS binding",
+     "sha256sum -c fails in the post-publication download directory"
+    ],
+    "evidence_to_capture_before_any_action": [
+     "the downloaded mismatched asset list and digest failures",
+     "the committed aggregate digest used for comparison"
+    ],
+    "execution_stage": "release exists with missing, extra or digest-mismatched assets",
+    "id": "github_partial_or_wrong_assets",
+    "immediate_consequence": "the release is not publication evidence for the committed index",
+    "owner_only_containment_options": [
+     "capture the mismatch first, then the owner may replace affected assets or delete/recreate the release"
+    ],
+    "remote_effect": "some incorrect or incomplete release bytes are public",
+    "residual_consequence_if_contained": "incorrect bytes may persist in external copies or caches",
+    "rollback_or_repair_limits": [
+     "asset replacement does not erase copies already downloaded",
+     "a corrected release is a new publication state, not proof that the bad state never existed"
+    ],
+    "target": "github_release"
+   },
+   {
+    "detection_design": [
+     "the owner-chosen tag placeholder was substituted incorrectly",
+     "the release target differs from the indexed source commit"
+    ],
+    "evidence_to_capture_before_any_action": [
+     "tag name, target commit, release URL or API identity and asset digests"
+    ],
+    "execution_stage": "release is created under an unintended tag or target commit",
+    "id": "github_wrong_tag_or_target",
+    "immediate_consequence": "provenance is misleading even if every asset digest matches",
+    "owner_only_containment_options": [
+     "capture provenance first, then the owner may delete or correct the release metadata"
+    ],
+    "remote_effect": "the release may attribute the bytes to the wrong repository state",
+    "residual_consequence_if_contained": "the mistaken association may persist in external observations",
+    "rollback_or_repair_limits": [
+     "git tags are service-visible refs; release deletion and tag deletion are distinct owner decisions",
+     "the package does not authorize independent branch or tag mutation"
+    ],
+    "target": "github_release"
+   },
+   {
+    "detection_design": [
+     "the upload gate refuses or no write step runs"
+    ],
+    "evidence_to_capture_before_any_action": [
+     "the upload-gate exit status and blocker list"
+    ],
+    "execution_stage": "stopped before make hf-publish or before its first write step",
+    "id": "hf_stopped_before_execution",
+    "immediate_consequence": "no rollback is needed",
+    "owner_only_containment_options": [
+     "remain stopped; preserve the gate refusal"
+    ],
+    "remote_effect": "no HF write operation was attempted by this plan",
+    "residual_consequence_if_contained": "none attributable to this plan",
+    "rollback_or_repair_limits": [
+     "this says nothing about writes made outside this plan"
+    ],
+    "target": "huggingface_dataset"
+   },
+   {
+    "detection_design": [
+     "the service shows the planned v2.1 tag at the pre-upload head",
+     "the release state is not complete for v2.2"
+    ],
+    "evidence_to_capture_before_any_action": [
+     "tag name, target revision and remote head before any mutation"
+    ],
+    "execution_stage": "the old-head v2.1 tag exists but the v2.2 upload step did not complete",
+    "id": "hf_v21_tag_created_before_upload",
+    "immediate_consequence": "the old head is easier to cite, while the intended release remains absent",
+    "owner_only_containment_options": [
+     "capture tag state first, then the owner may leave the useful tag or remove it through the service"
+    ],
+    "remote_effect": "a tag was added to the existing public dataset but no complete v2.2 release exists",
+    "residual_consequence_if_contained": "external observers may already have seen or used the tag",
+    "rollback_or_repair_limits": [
+     "tag deletion semantics belong to the hub",
+     "the tag's prior public observation cannot be unobserved"
+    ],
+    "target": "huggingface_dataset"
+   },
+   {
+    "detection_design": [
+     "remote state reads uploaded_untagged or otherwise not complete",
+     "the v2.2-exploratory tag is missing or does not resolve at the upload head"
+    ],
+    "evidence_to_capture_before_any_action": [
+     "remote head, file listing, tag state, manifest digest and any partial round-trip output"
+    ],
+    "execution_stage": "the v2.2 file commit exists but the v2.2-exploratory tag or round trip did not complete",
+    "id": "hf_upload_committed_before_v22_tag",
+    "immediate_consequence": "the dataset is in an untagged intermediate publication state",
+    "owner_only_containment_options": [
+     "capture the head first; the owner may complete the planned tag/round trip or revert through a new service-visible commit"
+    ],
+    "remote_effect": "new public bytes and a replaced root README may already be visible",
+    "residual_consequence_if_contained": "intermediate revisions and external copies can remain citable",
+    "rollback_or_repair_limits": [
+     "a revert commit does not erase the intermediate revision from service history",
+     "the plan's upload step deletes no remote path, so old v2.1 payload paths remain; the root card is the overwritten surface",
+     "copies made from the intermediate state cannot be recalled"
+    ],
+    "target": "huggingface_dataset"
+   },
+   {
+    "detection_design": [
+     "a command output, log, artifact, repository diff or process listing contains credential-shaped material",
+     "the marked-noncredential boundary or secret scan fails"
+    ],
+    "evidence_to_capture_before_any_action": [
+     "the incident class, location class and time, never the credential value",
+     "whether execution had started and which target branch it was on"
+    ],
+    "execution_stage": "credential-shaped material appears before, during or after GitHub execution",
+    "id": "github_credential_material_exposed",
+    "immediate_consequence": "stop execution and do not copy the exposing output",
+    "owner_only_containment_options": [
+     "preserve only redacted incident-class evidence, revoke or rotate the credential outside the repository, then inspect service audit state as the owner"
+    ],
+    "remote_effect": "the credential may be usable by anyone who observed it; no safe publication state can be inferred",
+    "residual_consequence_if_contained": "unobserved use before rotation can remain unknown",
+    "rollback_or_repair_limits": [
+     "rotation does not undo use that already happened",
+     "deleting a log or artifact does not prove every copy of the exposed credential is gone",
+     "credential containment neither validates nor invalidates any release bytes already published"
+    ],
+    "target": "github_release"
+   },
+   {
+    "detection_design": [
+     "a command output, log, artifact, repository diff or process listing contains credential-shaped material",
+     "the marked-noncredential boundary or secret scan fails"
+    ],
+    "evidence_to_capture_before_any_action": [
+     "the incident class, location class and time, never the credential value",
+     "whether execution had started and which planned HF step was reached"
+    ],
+    "execution_stage": "credential-shaped material appears before, during or after Hugging Face execution",
+    "id": "hf_credential_material_exposed",
+    "immediate_consequence": "stop execution and do not copy the exposing output",
+    "owner_only_containment_options": [
+     "preserve only redacted incident-class evidence, revoke or rotate the credential outside the repository, remove any owner-controlled CLI token file, then inspect service audit state as the owner"
+    ],
+    "remote_effect": "the credential may be usable by anyone who observed it; no safe publication state can be inferred",
+    "residual_consequence_if_contained": "unobserved use before rotation can remain unknown",
+    "rollback_or_repair_limits": [
+     "rotation does not undo use that already happened",
+     "deleting a log, artifact or token file does not prove every copy of the exposed credential is gone",
+     "credential containment neither validates nor invalidates any dataset bytes already published"
+    ],
+    "target": "huggingface_dataset"
+   },
+   {
+    "detection_design": [
+     "the round-trip checksum command fails",
+     "the remote file set, tag targets or public visibility differ from the committed plan"
+    ],
+    "evidence_to_capture_before_any_action": [
+     "the exact digest/listing/tag/visibility mismatch and the committed comparison input"
+    ],
+    "execution_stage": "upload completed but public metadata, file set, tags or bytes mismatch the plan",
+    "id": "hf_visibility_metadata_or_content_mismatch",
+    "immediate_consequence": "the upload is not evidence for the committed HF index",
+    "owner_only_containment_options": [
+     "capture the mismatch first; the owner may correct metadata, upload a corrective commit, retag, or remove owner-controlled material"
+    ],
+    "remote_effect": "incorrect or misleading dataset publication state is public",
+    "residual_consequence_if_contained": "wrong bytes or metadata may persist in prior revisions or copies",
+    "rollback_or_repair_limits": [
+     "the hub's revision history and external caches are outside this package's control",
+     "correction is a new state and does not retroactively validate the bad state"
+    ],
+    "target": "huggingface_dataset"
+   }
+  ],
+  "service_semantics_are_authoritative_not_preproved": true
+ },
  "schema": "malha-publication-evidence-package/1",
  "scope": {
   "excluded_targets": [
@@ -884,6 +1379,103 @@
    }
   ]
  },
+ "scoped_credential_handling_plan": {
+  "common_controls": {
+   "lifetime": "created for the operation and revoked or rotated afterward at owner discretion",
+   "prohibited_sources": [
+    "command-line arguments",
+    "repository files or generated artifacts",
+    "shell history or shared shell startup files",
+    "process-wide environment of an agent",
+    "log messages, receipts or provenance records"
+   ],
+   "redaction_rule": "if credential-shaped material appears in any output, stop, do not copy the output, rotate the credential outside the repository, and record only the incident class",
+   "scope_authority": "token configuration pages and service responses may inform the owner; only the service's behavior at execution is authoritative",
+   "transmission": "environment variable or service CLI credential store only",
+   "visibility": "one child process at a time; never printed, echoed or committed"
+  },
+  "credential_absence_evidence": {
+   "committed_hf_plan_expected": "credentials.present is false and credentials.sources is empty",
+   "github_probe_uses_marked_noncredential_at_loopback": true,
+   "not_a_live_machine_or_owner_environment_scan": true,
+   "package_and_rendering_must_pass_credential_shape_scan": true
+  },
+  "credential_values_are_never_read_or_recorded_by_this_package": true,
+  "credentials_absent_in_the_committed_hf_plan_is_a_stop_condition": true,
+  "github_release": {
+   "execution_dag_gate": "github_credential_scope_gate",
+   "forbidden_capability_examples": [
+    "all-repositories or organization-wide write access",
+    "repository administration or deletion",
+    "workflow or Actions modification",
+    "package/container write unrelated to the release assets",
+    "a long-lived broad token reused for both GitHub and Hugging Face"
+   ],
+   "injection_design": {
+    "child_environment_allowlist": [
+     "GH_TOKEN",
+     "GITHUB_TOKEN"
+    ],
+    "method": "owner exports the credential only in the shell that runs the release command",
+    "never_on_command_line": true,
+    "working_directory_is_materialized_release_directory": true
+   },
+   "minimum_scoped_capability": "create one release and upload its assets in this repository only; on a fine-grained GitHub token this means no broader repository, organization, workflow, package or administration capability than release/asset writing requires",
+   "permitted_sources": [
+    "GH_TOKEN",
+    "GITHUB_TOKEN"
+   ],
+   "pre_execution_scope_questions_for_owner": [
+    "is the credential limited to caiotheodoro/malha?",
+    "can it create releases and upload assets but not administer the repository?",
+    "was it created for this operation rather than reused broadly?"
+   ],
+   "prohibited_sources": [
+    "command-line arguments",
+    "repository files or generated artifacts",
+    "shell history or shared shell startup files",
+    "process-wide environment of an agent",
+    "log messages, receipts or provenance records"
+   ],
+   "target_repository": "caiotheodoro/malha"
+  },
+  "huggingface_dataset": {
+   "execution_dag_gate": "hf_credential_scope_gate",
+   "forbidden_capability_examples": [
+    "write access to unrelated repositories or the whole account where a narrower token is available",
+    "organization administration",
+    "a credential committed to the CLI token file on a shared machine after execution",
+    "a long-lived broad token reused for both GitHub and Hugging Face"
+   ],
+   "injection_design": {
+    "method": "environment variable or the HF CLI token file, chosen by the owner outside the repository",
+    "never_on_command_line": true,
+    "run_directory_is_the_built_hf_folder_not_the_repository_root": true,
+    "upload_gate_refuses_and_uploads_nothing_without_a_credential": true
+   },
+   "minimum_scoped_capability": "write only the caiotheodoro/malha-benchmark dataset repository, preferably through a fine-grained Hugging Face token",
+   "permitted_sources": [
+    "HF_TOKEN",
+    "HUGGING_FACE_HUB_TOKEN",
+    "the Hugging Face CLI token file"
+   ],
+   "pre_execution_scope_questions_for_owner": [
+    "is the credential limited to caiotheodoro/malha-benchmark?",
+    "does it avoid unrelated repository and account administration scope?",
+    "will any CLI token file be removed or the token rotated after the operation?"
+   ],
+   "prohibited_sources": [
+    "command-line arguments",
+    "repository files or generated artifacts",
+    "shell history or shared shell startup files",
+    "process-wide environment of an agent",
+    "log messages, receipts or provenance records"
+   ],
+   "repo_type": "dataset",
+   "target_repository": "caiotheodoro/malha-benchmark"
+  },
+  "plan_is_not_a_credential_or_scope_attestation": true
+ },
  "source_provenance": {
   "commit_time_epoch": 1796595443,
   "finding_10_clarification": "the release/HF artifacts intentionally name an ancestor source commit; this package does not redescribe that as an exact-final-head upload plan",
@@ -894,6 +1486,7 @@
   "release_source_tree": "4575ac2f32fd15a3f77a9ee92618502e372567af",
   "source_commit_is_the_release_input_not_necessarily_the_package_commit": true
  },
+ "strengthened_by_decision": "D292",
  "upload_plan_finalization": {
   "credential_absence_scope": "the committed HF plan was written with no credential present; whether one is present now is machine-local and is answered only by the upload gate",
   "credentials_absent_is_a_stop_condition_not_a_defect": true,

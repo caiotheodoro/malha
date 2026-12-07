@@ -28,6 +28,7 @@ def test_committed_package_validates_and_is_generated_consistently():
     assert REPORT["generated_artifact"] is True
     assert REPORT["schema"] == pep.SCHEMA
     assert REPORT["finalized_by_decision"] == "D290"
+    assert REPORT["strengthened_by_decision"] == "D292"
 
 
 def test_scope_is_github_and_huggingface_only_and_no_owner_action_is_claimed():
@@ -244,8 +245,20 @@ def test_release_order_integration_is_downstream_and_the_dag_keeps_targets_indep
             "release_order_closed",
             "package_freshness",
         ]
-    assert nodes["github_execute"]["depends_on"] == ["github_materialize_verify"]
-    assert nodes["hf_execute"]["depends_on"] == ["hf_upload_gate"]
+    assert nodes["github_execute"]["depends_on"] == [
+        "github_materialize_verify",
+        "github_credential_scope_gate",
+    ]
+    assert nodes["hf_execute"]["depends_on"] == [
+        "hf_upload_gate",
+        "hf_credential_scope_gate",
+    ]
+    for gate in ("github_credential_scope_gate", "hf_credential_scope_gate"):
+        assert nodes[gate]["depends_on"] == ["owner_authorization"]
+        assert nodes[gate]["satisfied"] is False
+        assert nodes[gate]["not_a_decision_record"] is True
+        assert nodes[gate]["credential_value_read"] is False
+        assert nodes[gate]["service_scope_is_not_preproved"] is True
     assert nodes["github_execute"]["writes_remote"] is True
     assert nodes["hf_execute"]["writes_remote"] is True
     assert nodes["github_execute"]["not_executed_here"] is True
@@ -286,9 +299,196 @@ def test_validate_refuses_finalization_or_release_order_weakening():
     assert any("owner authorization DAG node" in e for e in pep.validate_report(bad))
 
     bad = copy.deepcopy(REPORT)
+    cred_gate = next(
+        node
+        for node in bad["release_order_integration"]["execution_dag"]["nodes"]
+        if node["id"] == "github_credential_scope_gate"
+    )
+    cred_gate["satisfied"] = True
+    assert any("github_credential_scope_gate is satisfied" in e for e in pep.validate_report(bad))
+
+    bad = copy.deepcopy(REPORT)
+    gh = next(
+        node
+        for node in bad["release_order_integration"]["execution_dag"]["nodes"]
+        if node["id"] == "github_execute"
+    )
+    gh["depends_on"].remove("github_credential_scope_gate")
+    assert any("does not depend on the scoped-credential gate" in e for e in pep.validate_report(bad))
+
+    bad = copy.deepcopy(REPORT)
     row = next(row for row in bad["proof_matrix"] if row["id"] == "github_cli_loopback_probe")
     row["does_not_support"] = []
     assert any("support boundary" in e for e in pep.validate_report(bad))
+
+
+def test_owner_execution_dependency_proof_is_computed_from_the_dag_and_bounded():
+    proof = REPORT["owner_execution_dependency_proof"]
+    assert proof["proof_kind"].startswith("structural dependency-closure proof")
+    assert proof["depends_on_is_conjunctive"] is True
+    assert proof["all_remote_execution_gated"] is True
+    rows = {row["target"]: row for row in proof["target_proofs"]}
+    assert set(rows) == {"github_release", "huggingface_dataset"}
+    assert rows["github_release"]["dependency_closure_topological_order"] == [
+        "owner_authorization",
+        "release_order_closed",
+        "package_freshness",
+        "github_materialize_verify",
+        "github_credential_scope_gate",
+    ]
+    assert rows["huggingface_dataset"]["dependency_closure_topological_order"] == [
+        "owner_authorization",
+        "release_order_closed",
+        "package_freshness",
+        "hf_upload_gate",
+        "hf_credential_scope_gate",
+    ]
+    for row in rows.values():
+        assert row["missing_required_gate_ancestors"] == []
+        assert row["required_gates_are_proven_preconditions"] is True
+        assert row["execution_writes_remote"] is True
+        assert row["execution_not_executed_here"] is True
+        assert row["verification_is_downstream_of_execution"] is True
+    assert any("owner has decided" in x for x in proof["not_proved"])
+    assert any("credential exists now" in x for x in proof["not_proved"])
+    assert any("will accept" in x for x in proof["not_proved"])
+
+    bad = copy.deepcopy(REPORT)
+    bad["owner_execution_dependency_proof"]["all_remote_execution_gated"] = False
+    assert any("no longer proves both execution branches gated" in e for e in pep.validate_report(bad))
+
+    bad = copy.deepcopy(REPORT)
+    bad["owner_execution_dependency_proof"]["target_proofs"][0][
+        "missing_required_gate_ancestors"
+    ] = ["owner_authorization"]
+    assert any("missing required gate" in e for e in pep.validate_report(bad))
+
+
+def test_scoped_credential_handling_plan_is_minimal_and_never_a_value_or_attestation():
+    plan = REPORT["scoped_credential_handling_plan"]
+    assert plan == pep.scoped_credential_handling_plan()
+    assert plan["plan_is_not_a_credential_or_scope_attestation"] is True
+    assert plan["credential_values_are_never_read_or_recorded_by_this_package"] is True
+    common = plan["common_controls"]
+    assert "command-line arguments" in common["prohibited_sources"]
+    assert "repository files or generated artifacts" in common["prohibited_sources"]
+    assert "rotate the credential outside the repository" in common["redaction_rule"]
+    gh = plan["github_release"]
+    hf = plan["huggingface_dataset"]
+    assert gh["execution_dag_gate"] == "github_credential_scope_gate"
+    assert hf["execution_dag_gate"] == "hf_credential_scope_gate"
+    assert gh["permitted_sources"] == ["GH_TOKEN", "GITHUB_TOKEN"]
+    assert gh["injection_design"]["never_on_command_line"] is True
+    assert hf["permitted_sources"] == [
+        "HF_TOKEN",
+        "HUGGING_FACE_HUB_TOKEN",
+        "the Hugging Face CLI token file",
+    ]
+    assert hf["injection_design"]["upload_gate_refuses_and_uploads_nothing_without_a_credential"] is True
+    assert any("all-repositories" in x for x in gh["forbidden_capability_examples"])
+    assert any("unrelated repositories" in x for x in hf["forbidden_capability_examples"])
+    absence = plan["credential_absence_evidence"]
+    assert absence["package_and_rendering_must_pass_credential_shape_scan"] is True
+    assert absence["github_probe_uses_marked_noncredential_at_loopback"] is True
+    assert absence["not_a_live_machine_or_owner_environment_scan"] is True
+
+    bad = copy.deepcopy(REPORT)
+    bad["scoped_credential_handling_plan"]["common_controls"]["prohibited_sources"].remove(
+        "command-line arguments"
+    )
+    assert any("permits command-line arguments" in e for e in pep.validate_report(bad))
+
+    bad = copy.deepcopy(REPORT)
+    bad["scoped_credential_handling_plan"]["github_release"]["permitted_sources"] = ["GH_TOKEN", "--token"]
+    assert any("scoped credential" in e for e in pep.validate_report(bad))
+
+
+def test_rollback_consequence_matrix_covers_partial_states_without_authorizing_rollback():
+    matrix = REPORT["rollback_consequence_matrix"]
+    assert matrix == pep.rollback_consequence_matrix()
+    assert matrix["matrix_is_design_not_execution_or_authorization"] is True
+    assert matrix["no_rollback_is_authorized_by_this_package"] is True
+    assert matrix["capture_evidence_before_any_remote_mutation"] is True
+    assert matrix["public_bytes_may_be_irreversibly_copied_or_cached"] is True
+    rows = {row["id"]: row for row in matrix["rows"]}
+    assert set(rows) == {
+        "github_stopped_before_execution",
+        "github_release_created_before_asset_upload",
+        "github_partial_or_wrong_assets",
+        "github_wrong_tag_or_target",
+        "hf_stopped_before_execution",
+        "hf_v21_tag_created_before_upload",
+        "hf_upload_committed_before_v22_tag",
+        "github_credential_material_exposed",
+        "hf_credential_material_exposed",
+        "hf_visibility_metadata_or_content_mismatch",
+    }
+    assert all(row["target"] in {"github_release", "huggingface_dataset"} for row in rows.values())
+    assert all(row["evidence_to_capture_before_any_action"] for row in rows.values())
+    assert all(row["rollback_or_repair_limits"] for row in rows.values())
+    assert "deleting a release need not delete the underlying git tag" in rows[
+        "github_release_created_before_asset_upload"
+    ]["rollback_or_repair_limits"]
+    hf_mid = rows["hf_upload_committed_before_v22_tag"]
+    assert any("does not erase the intermediate revision" in x for x in hf_mid["rollback_or_repair_limits"])
+    assert any("deletes no remote path" in x for x in hf_mid["rollback_or_repair_limits"])
+
+    bad = copy.deepcopy(REPORT)
+    bad["rollback_consequence_matrix"]["no_rollback_is_authorized_by_this_package"] = False
+    assert any("no_rollback_is_authorized" in e for e in pep.validate_report(bad))
+
+    bad = copy.deepcopy(REPORT)
+    bad["rollback_consequence_matrix"]["rows"][0]["target"] = "arxiv_submission"
+    assert any("outside GitHub/HF" in e for e in pep.validate_report(bad))
+
+
+def test_post_publication_verification_design_is_exact_independent_and_not_executed():
+    design = REPORT["post_publication_verification_design"]
+    assert design["design_not_executed"] is True
+    assert design["independent_target_verification"] is True
+    assert "exact equality" in design["acceptance_rule"]
+    gh = design["github_release"]
+    hf = design["huggingface_dataset"]
+    assert gh["verification_node"] == "github_post_verify"
+    assert gh["requires_owner_tag_substitution"] is True
+    assert gh["read_credential_policy"] == {
+        "public_unauthenticated_read_first": True,
+        "write_credential_required_for_verification": False,
+        "write_credential_must_not_be_used_for_verification": True,
+    }
+    assert gh["planned_asset_count"] == len(REPORT["checksum_binding"]["github_release"]["assets"])
+    assert {row["id"] for row in gh["checks"]} == {
+        "release_identity",
+        "asset_set_exactness",
+        "asset_byte_exactness",
+        "release_manifest_consistency",
+    }
+    assert hf["verification_node"] == "hf_post_verify"
+    assert hf["read_credential_policy"]["write_credential_must_not_be_used_for_verification"] is True
+    assert hf["planned_file_count"] == HF_PLAN["local"]["n_files"]
+    assert hf["planned_bytes"] == HF_PLAN["local"]["bytes"]
+    assert {row["id"] for row in hf["checks"]} == {
+        "receipt_integrity",
+        "tag_topology",
+        "round_trip_byte_exactness",
+        "file_set_and_persistence_boundary",
+        "viewer_and_public_access",
+    }
+    assert any("nonexistent tag" in x for x in gh["negative_controls"])
+    assert any("main instead of the release tag" in x for x in hf["negative_controls"])
+    assert any("external copies" in x for x in hf["does_not_prove"])
+
+    bad = copy.deepcopy(REPORT)
+    bad["post_publication_verification_design"]["design_not_executed"] = False
+    assert any("claims execution" in e for e in pep.validate_report(bad))
+
+    bad = copy.deepcopy(REPORT)
+    bad["post_publication_verification_design"]["github_release"]["negative_controls"] = []
+    assert any("lacks negative controls" in e for e in pep.validate_report(bad))
+
+    bad = copy.deepcopy(REPORT)
+    bad["post_publication_verification_design"]["huggingface_dataset"]["planned_file_count"] += 1
+    assert any("file count" in e for e in pep.validate_report(bad))
 
 
 def test_makefile_targets_do_not_publish_and_rendering_keeps_limits_visible():
@@ -305,6 +505,10 @@ def test_makefile_targets_do_not_publish_and_rendering_keeps_limits_visible():
         "not an arXiv package",
         "residual",
         "does not close the release ordering",
+        "Owner execution dependency proof",
+        "Scoped credential handling plan",
+        "Rollback and consequence matrix",
+        "Post-publication verification design",
     ):
         assert phrase in normalized
 

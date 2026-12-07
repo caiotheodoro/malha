@@ -21562,3 +21562,116 @@ green evidence as evidence, does not close or validate any wave, does not
 execute container/full-pool/third-party reproduction, does not adjudicate a
 false positive, and does not perform an owner, release, tag, upload or
 publication action.
+
+## D292 — wave-22 lane `publication-owner-execution-dependency-proof` — POST HOC: the GitHub/HF publication package now carries a machine-checked owner-execution dependency proof, a scoped credential handling plan, a rollback/consequence matrix and an exact post-publication verification design; nothing is executed or decided (2026-12-07)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no owner decision,
+human adjudication, attestation, external-evidence slot, tag, upload,
+publication, arXiv submission or pull request was made, and no registered point,
+interval, decision or scientific status changes.
+
+- **Frozen-base bookkeeping.** `results/provenance/frozen_bases.json` appends
+  the wave-21 integrated head `16671503b1ac61336ab27584fafa1973010d8dcc` as the
+  previous integrated head for wave-22 work. This is append-only provenance
+  bookkeeping required by D111 once a lane descends from that head; it does not
+  edit a frozen file or sealed input and does not validate the wave-21 head.
+  The wave-21 verifier's completed red hosted-validation finding remains red
+  evidence and is neither repaired nor overwritten here.
+- **Gap.** D290 finalized the correct terminal state
+  `dry_run_not_started_owner_action_required` and bound credential absence in
+  the committed HF plan as a stop condition. The execution DAG already showed
+  the owner, closure and freshness gates, but the package did not yet carry a
+  separately checkable proof that every remote-writing branch is behind those
+  gates, and scoped credential presence or owner scope attestation was not an
+  explicit execution-DAG gate. Its credential boundary was a short contract
+  rather than a scoped handling plan, and it did not spell out the consequence
+  surface of partial execution or the exact verification design that would
+  follow publication.
+- **Owner execution dependency proof.** `scripts/publication_evidence_package.py`
+  now computes a dependency-closure proof from the package execution DAG and
+  writes it as `owner_execution_dependency_proof` in
+  `results/release/publication_evidence_package.json`, rendered in
+  `docs/PUBLICATION_EVIDENCE_PACKAGE.md`. `depends_on` is explicit conjunctive
+  semantics. Each target proof carries the prerequisites-first dependency
+  closure, the missing-required-gate list, the unexecuted remote-write boundary
+  and whether post-verification is downstream of execution. GitHub and Hugging
+  Face execution now each depend on an explicit unsatisfied credential-scope
+  gate in addition to the common release-order and freshness gates; those gates
+  read no credential value and do not pre-prove service-side scope. The proof
+  states what it does not prove: owner choice, live credential presence or scope,
+  release-order closure at a future head, service acceptance, or freedom from
+  external copies. It is a proof about the operator plan, not a claim that a
+  service behaves or will behave in any way.
+- **Scoped credential handling plan.** The new
+  `scoped_credential_handling_plan` separates the GitHub release credential
+  from the Hugging Face dataset credential, names the narrow permitted source
+  classes, prohibits command-line, repository, artifact, log, shell-history and
+  agent-ambient credential channels, records forbidden broad-scope examples,
+  and states the redaction/rotation stop rule. It does not read, store, print
+  or attest a credential value. Credential-absence evidence is explicitly bounded
+  to the committed HF plan, the marked loopback probes and the package/rendering
+  secret-shape scan; it is not a live scan of the operator machine or owner
+  environment. The committed HF plan's credential absence is still a stop
+  condition, not a defect; whether a credential exists on a later operator
+  machine remains outside this committed artifact.
+- **Rollback and consequence matrix.** The new `rollback_consequence_matrix`
+  covers stopped, partially created, partially uploaded, wrongly tagged or
+  target-mismatched GitHub states; stopped, old-head-tag-only, untagged
+  intermediate-upload and content/metadata-mismatch Hugging Face states; and
+  credential-material exposure on either branch. Every row pairs detection
+  design, immediate consequence, owner-only containment
+  options, evidence to capture before any mutation, rollback or repair limits,
+  and residual consequences. The matrix states that public bytes may already
+  have been copied or cached, that correction creates a new remote state rather
+  than erasing the mistaken one, and that service deletion semantics are
+  authoritative rather than pre-proved. It authorizes no rollback, tag mutation,
+  release deletion, repository deletion or corrective upload.
+- **Post-publication verification design.** The new
+  `post_publication_verification_design` is target-independent and activates
+  only after owner execution for that target. GitHub verification is exact
+  release identity, exact asset-set equality, fresh-download digest equality
+  and release-manifest consistency, with negative controls. Hugging Face
+  verification is receipt integrity, old-head/release-tag topology, tagged
+  round-trip byte equality, file-set and persistence boundaries, and public
+  page/viewer inspectability, with negative controls. Verification reads are
+  public and unauthenticated first; the write credential is neither required
+  nor permitted for verification. Missing, extra, corrupt, unreachable or
+  unparsable evidence fails. The design names evidence-record fields while
+  excluding credential material and states what even a passed verification does
+  not prove.
+- **Checks.** `tests/test_publication_evidence_package.py` now holds the
+  dependency proof, credential scoping, rollback irreversibility and exact
+  verification boundaries, including mutation refusals for a weakened gate
+  proof, a prohibited credential channel, rollback authorization, target-scope
+  expansion, claimed verification execution, missing negative controls and
+  moved generated counts. The owning builder validates the artifact in
+  `--current` mode before writing; no Makefile target or lane-tier row is added
+  because the existing publication package targets own these bytes. Because the
+  entry-program bytes of that existing receipt-tier check changed, only the
+  publication row of `results/lane_check_tier/PROBE.json` was reprobed and
+  `docs/LANE_CHECK_TIER.md` was regenerated by its owning builder; this is
+  downstream bookkeeping, not a new aggregate gate or a broad lane-tier run.
+- **Boundary.** This lane does not close the release ordering, repair the
+  wave-21 generated-artifact staleness or red hosted validation, regenerate an
+  unrelated cascade, contact GitHub or Hugging Face, read or embed a credential,
+  choose a GitHub tag, create or delete a release or tag, upload or delete an
+  asset or dataset revision, open a pull request, make an owner decision or
+  prepare or submit anything to arXiv. Operator commands remain templates or
+  committed plans, not authorization. The GitHub and Hugging Face branches
+  remain independent after their shared gates; neither successful execution nor
+  successful verification of one is evidence for the other.
+
+Reversal clause: revert this entry, the D292 changes to
+`scripts/publication_evidence_package.py` and
+`tests/test_publication_evidence_package.py`, the wave-21 append to
+`results/provenance/frozen_bases.json`, and regenerate or remove the resulting
+`results/release/publication_evidence_package.json` and
+`docs/PUBLICATION_EVIDENCE_PACKAGE.md` so they return to their D290 form, and
+restore `results/lane_check_tier/PROBE.json` and `docs/LANE_CHECK_TIER.md` to
+their prior bytes. Reversal removes only this post hoc execution-dependency
+evidence engineering;
+it does not alter a frozen file, sealed input, scientific result, existing
+release gate, owner decision, upload, tag, submission or pull request.

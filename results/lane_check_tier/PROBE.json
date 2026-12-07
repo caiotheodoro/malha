@@ -1,5 +1,5 @@
 {
-  "commit": "c5fa918eaebf6c139b4e370707098605cc14a17b",
+  "commit": "16671503b1ac61336ab27584fafa1973010d8dcc",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -8,21 +8,10 @@
   ],
   "paths_changed_outside_this_lane_s_files": [
     "docs/PUBLICATION_EVIDENCE_PACKAGE.md",
-    "results/ci/final_head_tests.py",
-    "results/closure_posthoc/w17_execution_resume_admission.json",
-    "results/closure_posthoc/w17_execution_resume_admission.md",
+    "results/provenance/frozen_bases.json",
     "results/release/publication_evidence_package.json",
-    "results/revenue_field_cascade_fixedpoint/fixedpoint.json",
-    "scripts/lane_closedwave_activation.py",
-    "scripts/owner_external_evidence_deepening.py",
     "scripts/publication_evidence_package.py",
-    "scripts/release_ordering.py",
-    "scripts/w17_closure_resume_admission.py",
-    "tests/test_lane_closedwave_activation.py",
-    "tests/test_owner_external_evidence_deepening.py",
-    "tests/test_publication_evidence_package.py",
-    "tests/test_release_ordering.py",
-    "tests/test_w17_closure_resume_admission.py"
+    "tests/test_publication_evidence_package.py"
   ],
   "rows_probed_at": {
     "ci-receipt-closure-check": "481fa7eb808fa5810dc1afb2750f6920b854c115",
@@ -32,7 +21,7 @@
     "lane-closedwave-debt-check": "48561c3e15c4565e5ad677e82312dffcc34aa2f8",
     "lane-closedwave-readiness-check": "48561c3e15c4565e5ad677e82312dffcc34aa2f8",
     "owner-decision-dossier-check": "80ef5ae98f0de7201710e0ed6adaedf710344c8f",
-    "publication-evidence-package-check": "c5fa918eaebf6c139b4e370707098605cc14a17b",
+    "publication-evidence-package-check": "16671503b1ac61336ab27584fafa1973010d8dcc",
     "release-order-check": "c5fa918eaebf6c139b4e370707098605cc14a17b",
     "repro-pool-container-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "repro-pool-container-controls": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
@@ -1732,7 +1721,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/publication_evidence_package.py": "2035f256c1ddeb7be129013a857250d951a1f27a"
+        "scripts/publication_evidence_package.py": "a8436a349b43958a36d0d0fddd35f78cd3dd2c26"
       },
       "target": "publication-evidence-package-check"
     },

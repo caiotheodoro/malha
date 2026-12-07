@@ -1,4 +1,4 @@
-"""Exact wave-21-head operator execution evidence (D292).
+"""Exact wave-21-head operator execution evidence (D298).
 
 Offline tests: they read committed artifacts, recompute static inputs in memory and use
 git objects only. They run no docker command, contact no GitHub API, dispatch no

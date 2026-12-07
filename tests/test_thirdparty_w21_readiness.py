@@ -1,4 +1,4 @@
-"""Exact wave-21-head third-party replication readiness (D292).
+"""Exact wave-21-head third-party replication readiness (D298).
 
 Offline tests: they read generated packet bytes and recompute them in memory. They
 clone nothing, run no validation tier, build no image, start no container,
@@ -29,7 +29,7 @@ def test_wave21_packet_is_deterministic_current_target_readiness_only():
     assert W.artifact_problems() == []
     idx = json.loads((W.OUT_ROOT / W.INDEX_FILE).read_text())
     assert idx["schema"] == W.T.SCHEMA_INDEX
-    assert idx["decision"] == "D292"
+    assert idx["decision"] == "D298"
     assert idx["lane"] == "container-replication-currenthead-deepening"
     assert idx["reference"]["commit"] == W.W21_INTEGRATED_HEAD
     assert "wave-21" in idx["reference"]["label"]

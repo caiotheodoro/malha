@@ -3,7 +3,7 @@
     uv run python scripts/repro_pool_w21_currenthead_evidence.py write-static-inputs
     uv run python scripts/repro_pool_w21_currenthead_evidence.py check
 
-D292 adds exact wave-21-head operator execution evidence: the wave-21 integrated head
+D298 adds exact wave-21-head operator execution evidence: the wave-21 integrated head
 `16671503b1ac61336ab27584fafa1973010d8dcc`. The static inputs are the generated
 execution packet and the container-evidence matrix at that reference. The execution
 evidence itself is the preserved receipt, local binding and operator report written
@@ -25,7 +25,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D292"
+DECISION = "D298"
 LANE = "container-replication-currenthead-deepening"
 W21_INTEGRATED_HEAD = "16671503b1ac61336ab27584fafa1973010d8dcc"
 W21_LABEL = "wave-21 integrated head"

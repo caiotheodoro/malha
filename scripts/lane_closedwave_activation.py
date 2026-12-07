@@ -26,7 +26,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D292"
+DECISION = "D301"
 LANE = "closedwave-experiment-lawful-activation"
 WAVE = "w17"
 SCHEMA = "malha-lane-closedwave-activation/2"

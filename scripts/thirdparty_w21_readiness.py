@@ -3,7 +3,7 @@
     uv run python scripts/thirdparty_w21_readiness.py write
     uv run python scripts/thirdparty_w21_readiness.py check
 
-D292 carries the D271 readiness contract forward to the exact wave-21 integrated
+D298 carries the D271 readiness contract forward to the exact wave-21 integrated
 head. This is additive current-target preparation: schemas and intake rules are
 reused from `scripts/thirdparty_replication_readiness.py`, while the instructions
 name the wave-21 replication target and the tooling already tracked at that target.
@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D292"
+DECISION = "D298"
 LANE = "container-replication-currenthead-deepening"
 W21_INTEGRATED_HEAD = "16671503b1ac61336ab27584fafa1973010d8dcc"
 W21_LABEL = "wave-21 integrated head"
@@ -354,7 +354,7 @@ def artifact_problems(root: Path = OUT_ROOT) -> list[str]:
     if ref.get("commit") != W21_INTEGRATED_HEAD or "wave-21" not in str(ref.get("label")):
         bad.append("the readiness index does not target the exact wave-21 integrated head")
     if idx.get("decision") != DECISION or idx.get("lane") != LANE:
-        bad.append("the readiness index does not carry the D292 lane identity")
+        bad.append("the readiness index does not carry the D298 lane identity")
     if idx.get("execution_state") != "readiness_only_not_executed":
         bad.append("the wave-21 readiness packet is not typed readiness-only/not-executed")
     boundary = idx.get("evidence_boundary") or {}

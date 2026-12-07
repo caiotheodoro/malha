@@ -1,4 +1,4 @@
-"""Machine-readable dependency model for an open release-order CI layer (D292).
+"""Machine-readable dependency model for an open release-order CI layer (D295).
 
     uv run python results/ci/release_ci_openlayer_model.py write   # committed model + rendering
     uv run python results/ci/release_ci_openlayer_model.py check   # byte and semantic check
@@ -49,7 +49,7 @@ MODEL_PATH = OUT_DIR / "MODEL.json"
 README_PATH = OUT_DIR / "README.md"
 SCHEMA = "malha-release-ci-openlayer-dependency-model/1"
 PROBE_SCHEMA = "malha-release-ci-openlayer-probe/1"
-DECISION = "D292"
+DECISION = "D295"
 LANE = "release-ci-receipt-openlayer-lawful-closure"
 W17_ADMISSION = "results/closure_posthoc/w17_execution_resume_admission.json"
 SLOT_FILES = tuple(f"{ci.CI_DIR}/{Path(p).name}" for p in cf.SLOT_FILES)

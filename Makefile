@@ -212,16 +212,16 @@ repro-pool-w20-currenthead-evidence-build:  ## D286: write the exact wave-20-hea
 repro-pool-w20-currenthead-evidence-check:  ## D286: exact wave-20-head local sample evidence is bound and full-pool/hosted/third-party evidence stays absent; runs no docker, no API and no world regeneration
 	uv run python scripts/repro_pool_w20_currenthead_evidence.py check
 
-repro-pool-w21-currenthead-evidence-build:  ## D292: write the exact wave-21-head execution packet and evidence matrix only; runs no docker, no API and no world regeneration
+repro-pool-w21-currenthead-evidence-build:  ## D298: write the exact wave-21-head execution packet and evidence matrix only; runs no docker, no API and no world regeneration
 	uv run python scripts/repro_pool_w21_currenthead_evidence.py write-static-inputs
 
-repro-pool-w21-currenthead-evidence-check:  ## D292: exact wave-21-head local sample evidence is bound and full-pool/hosted/third-party evidence stays absent; runs no docker, no API and no world regeneration
+repro-pool-w21-currenthead-evidence-check:  ## D298: exact wave-21-head local sample evidence is bound and full-pool/hosted/third-party evidence stays absent; runs no docker, no API and no world regeneration
 	uv run python scripts/repro_pool_w21_currenthead_evidence.py check
 
-thirdparty-w21-readiness:  ## D292: write the exact wave-21-head third-party replication readiness packet only; clones nothing, runs no validation, docker, container or world
+thirdparty-w21-readiness:  ## D298: write the exact wave-21-head third-party replication readiness packet only; clones nothing, runs no validation, docker, container or world
 	uv run python scripts/thirdparty_w21_readiness.py write
 
-thirdparty-w21-readiness-check:  ## D292: exact wave-21-head third-party readiness is the deterministic readiness-only packet; no execution, attestation or third-party evidence is claimed
+thirdparty-w21-readiness-check:  ## D298: exact wave-21-head third-party readiness is the deterministic readiness-only packet; no execution, attestation or third-party evidence is claimed
 	uv run python scripts/thirdparty_w21_readiness.py check
 
 realism-audit:  ## D068: rebuild the generator texture audit and the v3 overlay diagnostics (minutes; no API)

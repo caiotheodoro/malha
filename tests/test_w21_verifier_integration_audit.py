@@ -1,4 +1,4 @@
-"""D292 (post hoc): the hostile audit of the wave-21 integration/verifier outcome."""
+"""D297 (post hoc): the hostile audit of the wave-21 integration/verifier outcome."""
 from __future__ import annotations
 
 import copy

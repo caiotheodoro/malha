@@ -1,4 +1,4 @@
-"""Machine-visible wave-17 candidate-push blocker and consequence evidence (D292).
+"""Machine-visible wave-17 candidate-push blocker and consequence evidence (D296).
 
     uv run python scripts/w17_candidate_push_endgame.py write
     uv run python scripts/w17_candidate_push_endgame.py check
@@ -27,7 +27,7 @@ OUT_DIR = ROOT / "results" / "closure_posthoc"
 JSON_PATH = OUT_DIR / "w17_candidate_push_endgame.json"
 MD_PATH = OUT_DIR / "w17_candidate_push_endgame.md"
 
-DECISION = "D292"
+DECISION = "D296"
 SCHEMA = "malha-w17-candidate-push-endgame/1"
 WAVE = "w17"
 WAVE_BRANCH = "hillclimb/w17-integrated-malha"

@@ -222,19 +222,19 @@ TABLE = [
     row("repro-pool-w20-currenthead-evidence-build", "D286", BUILDER, WORKER,
         "writes only the static execution packet and wave-20 evidence matrix, never the execution report "
         "or receipt"),
-    # D292: exact wave-21-head operator execution evidence and current-target third-party readiness
-    row("repro-pool-w21-currenthead-evidence-check", "D292", CHECK, RECEIPT,
+    # D298: exact wave-21-head operator execution evidence and current-target third-party readiness
+    row("repro-pool-w21-currenthead-evidence-check", "D298", CHECK, RECEIPT,
         "recomputes the wave-21 packet and matrix, validates the exact local sample report/binding/receipt "
         "and keeps full-pool/hosted/third-party evidence absent; runs no docker, no GitHub API, "
         "no Tesseract and no world regeneration; seconds"),
-    row("repro-pool-w21-currenthead-evidence-build", "D292", BUILDER, WORKER,
+    row("repro-pool-w21-currenthead-evidence-build", "D298", BUILDER, WORKER,
         "writes only the static execution packet and wave-21 evidence matrix, never the execution report "
         "or receipt"),
-    row("thirdparty-w21-readiness-check", "D292", CHECK, RECEIPT,
+    row("thirdparty-w21-readiness-check", "D298", CHECK, RECEIPT,
         "recomputes the exact wave-21 third-party readiness packet and keeps it readiness-only with no "
         "execution, attestation or third-party evidence; clones nothing, runs no docker, validation tier "
         "or world regeneration; seconds"),
-    row("thirdparty-w21-readiness", "D292", BUILDER, WORKER,
+    row("thirdparty-w21-readiness", "D298", BUILDER, WORKER,
         "writes only the exact wave-21 third-party readiness packet"),
     # D203: the hand-over of the slot
     row("slot-handover-rehearsal-check", "D203", CHECK, WORKER,

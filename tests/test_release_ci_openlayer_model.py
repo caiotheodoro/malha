@@ -1,4 +1,4 @@
-"""Focused checks for the release-CI open-layer dependency model (D292)."""
+"""Focused checks for the release-CI open-layer dependency model (D295)."""
 from __future__ import annotations
 
 import copy
@@ -106,7 +106,7 @@ def test_negative_control_a_hard_dependency_cycle_is_invalid() -> None:
     mutated = copy.deepcopy(MODEL)
     mutated["dependency_model"]["edges"].append(
         mod.edge("control_cycle", "release_order_closed_claim", "source_tree_committed",
-                 "execution_order", "negative control", "D292")
+                 "execution_order", "negative control", "D295")
     )
     assert any("cycle" in p for p in mod.model_problems(mutated))
 

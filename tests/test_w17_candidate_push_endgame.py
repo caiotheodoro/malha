@@ -1,4 +1,4 @@
-"""Focused checks for the wave-17 candidate-push endgame evidence (D292)."""
+"""Focused checks for the wave-17 candidate-push endgame evidence (D296)."""
 from __future__ import annotations
 
 import importlib.util

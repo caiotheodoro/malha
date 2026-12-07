@@ -22,7 +22,7 @@ release order requires one, and credentials supplied outside this repository.
 The scope is GitHub Releases and the named Hugging Face dataset only. arXiv is
 explicitly outside the package. Since D290 the package also finalizes the
 pre-owner dry-run/not-started state, the proof reach and the GitHub/HF
-release-order execution graph without copying the moving D107 verdict. D292
+release-order execution graph without copying the moving D107 verdict. D300
 strengthens the owner-execution dependency proof, scoped credential handling,
 rollback/consequence matrix and post-publication verification design without
 performing or authorizing execution.
@@ -49,7 +49,7 @@ SCRIPT = "scripts/publication_evidence_package.py"
 SCHEMA = "malha-publication-evidence-package/1"
 DECISION = "D277"
 FINALIZED_DECISION = "D290"
-STRENGTHENED_DECISION = "D292"
+STRENGTHENED_DECISION = "D300"
 REPORT_REL = "results/release/publication_evidence_package.json"
 DOC_REL = "docs/PUBLICATION_EVIDENCE_PACKAGE.md"
 REPORT = ROOT / REPORT_REL

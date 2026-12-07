@@ -21613,7 +21613,7 @@ hosted evidence, close or validate any wave, weaken a gate, alter a frozen
 file or sealed input, make an owner decision, or perform a release, tag,
 upload, publication or pull-request action.
 
-## D294 — wave-22 lane `exact-finalhead-validation-hosted-completion` — POST HOC: the completed wave-21 final hosted run is stored as red failure evidence, the frozen base advances, and the two stale generated artifacts are repaired without any green claim (2026-12-07)
+## D293 — wave-22 lane `exact-finalhead-validation-hosted-completion` — POST HOC: the completed wave-21 final hosted run is stored as red failure evidence, the frozen base advances, and the two stale generated artifacts are repaired without any green claim (2026-12-07)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -21667,7 +21667,7 @@ wave-21 hosted run green, does not alter a frozen file, sealed input,
 scientific result or owner decision, and does not close exact validation of
 any later head.
 
-## D293 — wave-22 lane `exact-finalhead-validation-hosted-completion` — POST HOC: the required wave-21 frozen-base append leaves the revenue cascade openly stale on this lane, and no partial repair is represented as a fixed point (2026-12-07)
+## D294 — wave-22 lane `exact-finalhead-validation-hosted-completion` — POST HOC: the required wave-21 frozen-base append leaves the revenue cascade openly stale on this lane, and no partial repair is represented as a fixed point (2026-12-07)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

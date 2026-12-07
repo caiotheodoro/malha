@@ -83,6 +83,16 @@
 >   committed revenue-field movement follows an exact scorer-credit
 >   mechanism outside the registered contrast rows; and the positive semantic term
 >   remains bounded by the share, stress and false-positive negative results.
+>   The machine-only measurement depth of those boundaries is continued in
+>   `results/v23_h5_measurement_depth/SUMMARY.md` (post hoc, lane
+>   `scientific-measurement-depth-continuation`, check with `uv run python
+>   scripts/posthoc_h5_measurement_depth.py --check`): the semantic exposure term
+>   decomposes exactly into count, class-composition and within-class selection
+>   arithmetic; high-value targeting is not supported as its mechanism while
+>   adverse selection is not established; and uniform revenue scaling leaves the
+>   tested upper H5 plateau invariant but moves both halves under extreme
+>   down-scaling through `scan_value_alteration` cap arithmetic. Read the negative
+>   and unresolved rows before using either result in prose.
 >   The H1 mean and the H5 reading also depend on a price that is not statutory
 >   (post hoc, D097, `results/v22/posthoc_tax_base/SUMMARY.md`): the substantive
 >   term of the loss takes the document value as the principal where `CONTRACTS.md`

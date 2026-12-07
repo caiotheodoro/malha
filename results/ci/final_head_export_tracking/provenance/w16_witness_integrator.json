@@ -1,0 +1,24 @@
+{
+ "evidential_status": "secondary witness statement, not portable primary evidence",
+ "excerpts": [
+  {
+   "label": "exact-final-head claims",
+   "lines": "52-57",
+   "text": "The final fixed-point head is two CI-only commits later, `b881778410975b6e172cf2c6d17b8ab668ac1cb4`. At that exact final head:\n\n- `make final-head-tests-run` completed green locally: 2691 collected, 2691 passed, 0 failed or errored, 0 skipped, with the tree clean afterwards;\n- hosted run `47587083626` completed success;\n- `make final-head-tests-observe` appended a green hosted row for run `47587083626`;\n- `make closure-verify CLOSURE_WAVE=w16` exited 0: 11 gates passed, including the final-head-tests gate and a green 72-file slot tier."
+  },
+  {
+   "label": "honesty boundary and clone-local rows",
+   "lines": "61-69",
+   "text": "## Honesty boundaries and remaining owner-blocked items\n\n- No provider/agent was run by integration.\n- No arXiv submission, pull request, tag, upload, or owner decision was made.\n- `prereg-v3` remains owner-blocked.\n- The false-positive adjudication automation remains preparatory: no human verdict exists.\n- The seed-521 owner options remain unchosen; generated readiness/consequence artifacts are evidence organization, not adoption.\n- The wave-16 final-head local rows are in the git directory of this clone. Export/storage of those rows in the tracked tree is necessarily a later commit and is already the kind of open-item bookkeeping the final-head machinery describes; it does not weaken the closure of this head.\n"
+  }
+ ],
+ "extracted_at_utc": "2026-12-07T06:11:47Z",
+ "redaction": "only machine-local absolute path prefixes were replaced; no test count, verdict, commit or duration was edited",
+ "schema": "malha-w16-localrow-witness-excerpt/1",
+ "source": {
+  "original_path": "<workflow-notes-path-redacted>",
+  "role": "wave-16 integrator report",
+  "sha256_of_unredacted_file_as_read": "83d20639d248c66c21dfbc83085d195a5eff0f68ad3ea939cf735b89da474df6"
+ },
+ "what": "verbatim excerpts, with machine-local path prefixes redacted, from a contemporaneous workflow report about the wave-16 exact-final-head local row; a witness statement is not the row and does not prove the run occurred"
+}

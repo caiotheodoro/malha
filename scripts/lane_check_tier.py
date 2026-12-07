@@ -456,7 +456,7 @@ TABLE = [
         "the suite runs the same read-only check on the committed tracking record; it reads the "
         "append-only export store and transport pins under results/ci/, so it is not a receipt-tier "
         "member, and the target would repeat the suite test",
-        test="tests/test_final_head_export_tracking.py::test_committed_wave16_tracking_record_is_current_and_the_negative_is_visible"),
+        test="tests/test_final_head_export_tracking.py::test_committed_wave16_tracking_record_is_current_and_the_non_evidence_close_is_visible"),
     row("final-head-export-tracking", "D238", BUILDER, WORKER,
         "writes the tracking record and its Markdown rendering"),
     # D241/D244/D275: the consolidated owner-decision execution dossier, its dependency fixed point
@@ -855,7 +855,7 @@ def probe(root: Path = ROOT, table: list[dict] = TABLE, python: str = sys.execut
 
 
 def _own_path(rel: str) -> bool:
-    return (rel.startswith((OUT_DIR + "/", "results/v22_h5_statistical/",
+    return (rel.startswith((OUT_DIR + "/", "results/ci/final_head_export_tracking/", "results/v22_h5_statistical/",
                             "results/owner_decision_execution_dossier/",
                             "results/audit/w19_ready_verifier/",
                             "results/repro/pool_env/execution_packet_w20/",
@@ -891,7 +891,10 @@ def _own_path(rel: str) -> bool:
                        "docs/OWNER_DECISION_EXECUTION_DOSSIER.md",
                        "scripts/owner_decision_execution_dossier.py",
                        "tests/test_owner_decision_execution_dossier.py",
-                       "scripts/posthoc_h5_statistical.py", "tests/test_posthoc_h5_statistical.py"))
+                       "scripts/posthoc_h5_statistical.py", "tests/test_posthoc_h5_statistical.py",
+                       "results/ci/final_head_export_tracking.py",
+                       "results/ci/final_head_transport/observations/0bd8fb03f46aabee.json",
+                       "tests/test_final_head_export_tracking.py"))
 
 
 # ------------------------------------------------------------------ the experiment

@@ -1,0 +1,85 @@
+{
+ "created_utc": "2026-12-07T06:14:35Z",
+ "evidential_status": "machine-local negative search evidence; useful for provenance reconstruction only when combined with the immutable tracked store, transport pins and witness boundaries",
+ "final_head": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+ "object_store_scan": {
+  "bytes": 2029951313,
+  "command": "git cat-file --batch --batch-all-objects",
+  "errors": 0,
+  "exit_code": 0,
+  "objects": 75732,
+  "objects_with_exact_head": 299,
+  "objects_with_exact_head_and_hosted_source_marker": 1,
+  "objects_with_exact_head_and_local_source_marker": 0,
+  "objects_with_hosted_source_marker": 27,
+  "objects_with_local_source_marker": 27,
+  "objects_with_row_schema": 29,
+  "raw_scan_retention": "the raw scan with per-object contexts was retained only in the lane clone git directory during investigation; the committed scan is its generated summary and is labelled non-portable",
+  "raw_scan_sha256": "44af39b0e6c14fd3dc32d84f1e410fdd4f0b83ae9712625ae5214977285499f5",
+  "scope": "every object visible to the wave-23 lane clone through its shared alternate after a fresh transport observation; includes reachable and unreachable objects in that object database, not object databases of deleted checkouts",
+  "types": {
+   "blob": 65199,
+   "commit": 1500,
+   "tree": 9033
+  }
+ },
+ "original_checkout_presence": {
+  "command_redacted": "test -e <repos>/w16-shared-work/malha-integrator; test -e <repos>/w16-shared-work/malha-verifier; test -e <repos>/w16-shared-work",
+  "entries": [
+   "absent <repos>/w16-shared-work/malha-integrator",
+   "absent <repos>/w16-shared-work/malha-verifier",
+   "absent <repos>/w16-shared-work"
+  ],
+  "original_integrator_checkout_present": false,
+  "original_verifier_checkout_present": false,
+  "wave16_shared_workdir_present": false
+ },
+ "pathname_searches": [
+  {
+   "command_redacted": "find <home> <tmp> -path '*/final-head-tests/b881778410975b6e172cf2c6d17b8ab668ac1cb4.jsonl' -o -path '*/final-head-tests/b881778410975b6e172cf2c6d17b8ab668ac1cb4.junit.xml' -o -path '*/final-head-export/*b881778410975b6e172cf2c6d17b8ab668ac1cb4*'",
+   "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "matches": 0,
+   "name": "exact row, junit, and export pathnames under home and tmp",
+   "scope": "exact canonical filenames and export names only"
+  },
+  {
+   "command_redacted": "find <repos> -type d (name final-head-tests or final-head-export or final-head-transport)",
+   "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "matches": 0,
+   "name": "final-head row/export/transport storage directories under repositories",
+   "scope": "directory names only"
+  },
+  {
+   "command_redacted": "find <repos> -path '*/refs/malha/final-head-local*'",
+   "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "matches": 0,
+   "name": "local final-head transport ref paths under repositories",
+   "scope": "git ref pathnames only"
+  }
+ ],
+ "schema": "malha-w16-localrow-machine-scan/1",
+ "scoped_content_scan": {
+  "errors": 0,
+  "exact_head_files": 2,
+  "exact_head_files_with_hosted_source_marker": 2,
+  "exact_head_files_with_local_source_marker": 0,
+  "matches": [
+   {
+    "bytes": 2433,
+    "hosted_source_marker": true,
+    "local_source_marker": false,
+    "path": "/tmp/malha-w22-repair/results/ci/final_head_local/b881778410975b6e172cf2c6d17b8ab668ac1cb4/50103f83d2c99900.json"
+   },
+   {
+    "bytes": 2433,
+    "hosted_source_marker": true,
+    "local_source_marker": false,
+    "path": "/tmp/pytest-of-ubuntu/pytest-306/later0/clone/results/ci/final_head_local/b881778410975b6e172cf2c6d17b8ab668ac1cb4/50103f83d2c99900.json"
+   }
+  ],
+  "method": "a row-schema candidate list was collected with ripgrep under <tmp> and workflow notes; each candidate under 20 MB was read and searched for the full exact head plus raw or JSON-escaped source markers",
+  "row_schema_candidates_scanned": 71,
+  "scope": "row-schema candidate files under tmp and workflow notes materialized by the scan, then searched for the exact head and source markers; not a claim that every byte of the machine was read"
+ },
+ "what": "one machine-local recovery scan for the original wave-16 exact-final-head local row. Negative filesystem results mean not found in the searched canonical locations on this machine at scan time; they do not prove the row never existed"
+}

@@ -21616,3 +21616,39 @@ from the tree and restores the stale generated artifacts; it does not make the
 wave-21 hosted run green, does not alter a frozen file, sealed input,
 scientific result or owner decision, and does not close exact validation of
 any later head.
+
+## D293 — wave-22 lane `exact-finalhead-validation-hosted-completion` — POST HOC: the required wave-21 frozen-base append leaves the revenue cascade openly stale on this lane, and no partial repair is represented as a fixed point (2026-12-07)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, no owner decision file was written, and nothing was tagged, uploaded,
+submitted or opened as a pull request. No registered point, interval, decision
+or scientific status changes.
+
+- **Consequence disclosed.** The wave-21 frozen-base append required by D111
+  is an input to the revenue-field migration cascade. After the append,
+  `make revenue-field-cascade-check` on this lane fails its currency check and
+  names the conservative rehearsal, deepening and execution rebuild order.
+  That failure is therefore expected generated-evidence debt on this worker
+  branch, not a scientific result and not an environmental hosted failure.
+- **No partial repair.** This lane does not copy the sibling fixed-point
+  lane's artifacts, does not edit cascade bytes or hashes by hand, and does
+  not represent an interrupted canonical builder invocation as a fixed point.
+  The failing cascade check remains visible until the canonical dependency-
+  aware regeneration is integrated or lawfully rerun. The wave-21 red-run
+  harvest of D292 is independent of that repair and remains exact evidence
+  about commit `16671503b1ac` only.
+- **Validation reading.** Because this tree carries the disclosed cascade
+  staleness, a hosted run of this worker branch is expected to be red unless
+  and until the generated fixed point is repaired in the tree being run. A
+  red exact-head run is evidence of that red state. It is not a defect in the
+  harvest, not a green validation, and not a reason to hide either the cascade
+  failure or the stored wave-21 failure evidence.
+
+Reversal clause: revert this entry and rebuild
+`results/audit/w19_ready_verifier/AUDIT.{json,md}` back to their D292 form.
+Reversal removes only this disclosure; it does not alter a frozen file,
+sealed input, scientific result, stored hosted receipt, owner decision or the
+underlying cascade staleness, and it does not close exact validation of any
+head.

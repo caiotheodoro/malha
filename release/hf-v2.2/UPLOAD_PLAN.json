@@ -18,12 +18,12 @@
    },
    {
     "arguments_accepted": true,
-    "command": "uvx --from huggingface_hub==2.5.0 hf upload caiotheodoro/malha-benchmark . . --repo-type dataset --commit-message 'v2.2 exploratory artifacts from malha@a664d5496e39'",
+    "command": "uvx --from huggingface_hub==2.5.0 hf upload caiotheodoro/malha-benchmark . . --repo-type dataset --commit-message 'v2.2 exploratory artifacts from malha@bd93310751dd'",
     "exit": 1
    },
    {
     "arguments_accepted": true,
-    "command": "uvx --from huggingface_hub==2.5.0 hf repos tag create caiotheodoro/malha-benchmark v2.2-exploratory --repo-type dataset -m 'malha v2.2 exploratory artifacts, source commit a664d5496e39c4bda4313d168e3b668ed3441de7'",
+    "command": "uvx --from huggingface_hub==2.5.0 hf repos tag create caiotheodoro/malha-benchmark v2.2-exploratory --repo-type dataset -m 'malha v2.2 exploratory artifacts, source commit bd93310751dd3b6ce38252d83ad26905a39498f7'",
     "exit": 1
    },
    {
@@ -49,12 +49,20 @@
   "remote_paths_left_untouched": 5113
  },
  "github": {
-  "n_branches": 234,
+  "n_branches": 242,
   "observed": true,
-  "refs_not_in_this_clone": [],
-  "source_commit": "a664d5496e39c4bda4313d168e3b668ed3441de7",
+  "refs_not_in_this_clone": [
+   "refs/heads/hillclimb/w22/malha-adversarial-w21-verifier-integration-audit",
+   "refs/heads/hillclimb/w22/malha-closedwave-experiment-lawful-activation",
+   "refs/heads/hillclimb/w22/malha-exact-finalhead-validation-hosted-completion",
+   "refs/heads/hillclimb/w22/malha-h5-falsepositive-adjudication-infrastructure",
+   "refs/heads/hillclimb/w22/malha-publication-owner-execution-dependency-proof",
+   "refs/heads/hillclimb/w22/malha-scientific-depth-negative-result-continuation",
+   "refs/heads/hillclimb/w22/malha-wave17-closure-admission-endgame"
+  ],
+  "source_commit": "bd93310751dd3b6ce38252d83ad26905a39498f7",
   "source_commit_reachable_from": [
-   "refs/heads/hillclimb/w21-integrated-malha"
+   "refs/heads/hillclimb/w22/malha-skipreconcile-w19audit-generated-fixedpoint"
   ],
   "tags": [
    "prereg-v1",
@@ -64,10 +72,10 @@
   "url": "https://github.com/caiotheodoro/malha.git"
  },
  "local": {
-  "bytes": 68438583,
+  "bytes": 68444567,
   "n_files": 442
  },
- "manifest_sha256": "a63623b1d0e90d260ab0235e3ac9c047372455c64d506e826806f8a0639a63b4",
+ "manifest_sha256": "c48ccce3da17f6a7c9360fcf5f60cf4a74a84111aebb4aa879f55d8b0847b0b0",
  "mode": "dry-run",
  "remote": {
   "exists": true,
@@ -82,7 +90,7 @@
   },
   "n_files": 5114,
   "observed": true,
-  "observed_at": "2026-12-06T22:21:08Z",
+  "observed_at": "2026-12-07T01:12:10Z",
   "private": false,
   "repo_id": "caiotheodoro/malha-benchmark",
   "repo_type": "dataset",
@@ -106,8 +114,8 @@
  "remote_state": "not_started",
  "run_from": "the built folder (the directory that holds MANIFEST.json)",
  "schema": "malha-hf-upload-plan/2",
- "sha256sums_sha256": "d8d1b389a9803fd17b83f38717663b83685bff55589e825409176583054bfd41",
- "source_commit": "a664d5496e39c4bda4313d168e3b668ed3441de7",
+ "sha256sums_sha256": "d83da6c4271e88714ad8679cb9432f8d466122687cd38976cd336a2a435daa02",
+ "source_commit": "bd93310751dd3b6ce38252d83ad26905a39498f7",
  "steps": [
   {
    "command": "uvx --from huggingface_hub==2.5.0 hf auth whoami",
@@ -118,11 +126,11 @@
    "what": "freeze the present v2.1 head as tag v2.1 (its card stays readable there)"
   },
   {
-   "command": "uvx --from huggingface_hub==2.5.0 hf upload caiotheodoro/malha-benchmark . . --repo-type dataset --commit-message 'v2.2 exploratory artifacts from malha@a664d5496e39'",
+   "command": "uvx --from huggingface_hub==2.5.0 hf upload caiotheodoro/malha-benchmark . . --repo-type dataset --commit-message 'v2.2 exploratory artifacts from malha@bd93310751dd'",
    "what": "add v2.2/ and replace the root index files; no remote path is deleted"
   },
   {
-   "command": "uvx --from huggingface_hub==2.5.0 hf repos tag create caiotheodoro/malha-benchmark v2.2-exploratory --repo-type dataset -m 'malha v2.2 exploratory artifacts, source commit a664d5496e39c4bda4313d168e3b668ed3441de7'",
+   "command": "uvx --from huggingface_hub==2.5.0 hf repos tag create caiotheodoro/malha-benchmark v2.2-exploratory --repo-type dataset -m 'malha v2.2 exploratory artifacts, source commit bd93310751dd3b6ce38252d83ad26905a39498f7'",
    "what": "tag the new head"
   },
   {

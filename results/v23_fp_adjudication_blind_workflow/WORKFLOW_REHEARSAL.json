@@ -1,0 +1,81 @@
+{
+ "decision": "D304",
+ "evidential_status": "temporary fixture interface evidence; no person judged, no label or adjudication answer exists, and no fixture value is copied into this record",
+ "fixture_boundary": {
+  "ids_used_only_in_temporary_scratch": true,
+  "item_ids_never_copied_to_this_record": true,
+  "placeholder_values_never_committed": true,
+  "repository_review_files_written": 0
+ },
+ "generated_by": "scripts/fp_adjudication_blind_workflow.py",
+ "kind": "blind_workflow_interface_rehearsal",
+ "ok": true,
+ "rows": [
+  {
+   "id": "W01_valid_rater_archive",
+   "observed": {
+    "exit_code": 0,
+    "problem_count": 0,
+    "writes": []
+   },
+   "ok": true,
+   "what": "a well-formed fixture rater return archive passes non-writing validation"
+  },
+  {
+   "id": "W02_tampered_member_refused",
+   "observed": {
+    "exit_code": 1,
+    "problem_codes": [
+     "I04",
+     "I06"
+    ],
+    "writes": []
+   },
+   "ok": true,
+   "what": "a member differing from its manifest hash is refused before import"
+  },
+  {
+   "id": "W03_reconciliation_lock",
+   "observed": {
+    "check_errors_after_open": 0,
+    "lock_freezes_file_count": 4,
+    "lock_records_origin_guess_file_count": 2,
+    "n_disagreement_rows": 1,
+    "n_resolved_rows": 0,
+    "n_shared": 85
+   },
+   "ok": true,
+   "what": "the lock freezes two fixture sheets and the worksheet opens only after it"
+  },
+  {
+   "id": "W04_lock_immutability",
+   "observed": {
+    "clean_after_restore": true,
+    "mutation_error_count": 1,
+    "rewrite_refused": true
+   },
+   "ok": true,
+   "what": "the lock is not rewritten and a post-lock file mutation is detected"
+  },
+  {
+   "id": "W05_wave22_contract_current",
+   "observed": {
+    "error_count": 0
+   },
+   "ok": true,
+   "what": "the D299 pre-label contract pack remains byte-current before this layer builds on it"
+  },
+  {
+   "id": "W06_consequence_cascade_preview",
+   "observed": {
+    "current_state": "no_human_review_started",
+    "n_present_triggers": 0,
+    "writes": []
+   },
+   "ok": true,
+   "what": "the consequence cascade is executable and currently remains in the no-review state"
+  }
+ ],
+ "schema": "malha-w23-fp-adjudication-blind-workflow-1",
+ "status": "post_hoc"
+}

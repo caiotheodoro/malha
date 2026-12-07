@@ -22905,3 +22905,91 @@ bookkeeping; it does not alter a frozen file, sealed input, registered result,
 existing release gate, owner decision, upload, tag, submission or pull
 request, and it does not make the release artifacts exact-final-head
 publication evidence.
+||||||| 76a387650
+
+## D304 — wave-23 lane `fp-adjudication-operationalization-blindworkflow` — POST HOC: the D299 pre-label adjudication contract is operationalized as an executable blind-labeling workflow with non-writing import validation, lock rehearsal, consequence preview and an owner packet; no human label exists or is created (2026-12-07)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no owner decision
+file was written, no human false-positive adjudication or attestation was made,
+and nothing was tagged, uploaded, submitted or opened as a pull request. No
+registered point, interval, decision or scientific status changes.
+
+- **Frozen-base bookkeeping.** This lane descends from the wave-22 integrated
+  head `76a3876505b24e3b76c41c9696735d62ab21eb9f`.
+  `results/provenance/frozen_bases.json` appends that head as the previous
+  integrated head for wave-23 work. This is append-only provenance bookkeeping
+  required by D111 once a lane descends from that head; it does not validate
+  the wave-22 head or edit a frozen file or a sealed input.
+- **Gap.** D299 pinned the pre-label contract, but the executable sequence was
+  still distributed across the D116 protocol, D172 adjudication tools,
+  D208-D240 guarded execution cascade and D276 packet machinery. In particular,
+  the coordinator had no separate non-writing command that validated a rater's
+  return archive with the importer's checks and was guaranteed not to place it:
+  `fp_execution.py return-import` both validates and, on success, imports. The
+  owner-facing sequence also did not expose the D299 states as one
+  machine-readable blind-labeling workflow.
+- **Executable workflow.** `scripts/fp_adjudication_blind_workflow.py` writes
+  `results/v23_fp_adjudication_blind_workflow/BLIND_WORKFLOW.json` and `.md`.
+  The stage machine runs from the current no-review state through owner
+  decision, packet issue and verification, independent blind labeling,
+  non-writing return validation, guarded import, reconciliation lock/open/check,
+  the adjudication branch only if needed, closure/seals and consequence refresh.
+  Each semicolon-separated command is also exposed as machine-readable
+  `command_steps` with read-only, dry-run, write-after-gate or human/manual
+  mode. Human steps remain human; the workflow neither impersonates the owner
+  nor supplies a rater or adjudicator.
+- **Import validation.** `IMPORT_VALIDATION.json` and `.md` fix the validation
+  contract. `validate-rater-archive` unpacks a return archive only into
+  temporary scratch and applies the archive shape, manifest hash, protocol/pin,
+  sheet-schema, attestation, session-log and origin-guess checks without placing
+  a file. It reports hashes, counts and refusal codes, never an answered value.
+  The real `fp_execution.py return-import` remains the only import action.
+  `validate-adjudication-csv` re-exposes the D228 non-writing returned-file
+  validation inside the same boundary.
+- **Reconciliation locks.** `RECONCILIATION_LOCKS.json` and `.md` bind the
+  operational lock/open/check commands, required lock fields, files frozen at
+  lock, worksheet columns, writable resolution fields and immutable issued
+  fields. The scratch rehearsal in `WORKFLOW_REHEARSAL.json` uses fixture ids
+  and placeholder values only in temporary directories. It shows that a
+  well-formed fixture archive passes validation, a member whose bytes differ
+  from its manifest is refused, a lock freezes the independent files, the
+  worksheet is derived after the lock, a lock is not rewritten, post-lock
+  mutation is detected and restoration leaves the lock state clean. The
+  committed record keeps counts, hashes, refusal codes and outcomes only; it
+  copies no item id, placeholder value, verdict, origin guess or adjudication
+  answer.
+- **Consequence cascade and owner packet.** `CONSEQUENCE_CASCADE.json` and
+  `.md` provide a read-only preview joining the D240 trigger/refresh cascade to
+  the D299 scientific non-movement boundary. `OWNER_PACKET.json`, `.md` and
+  `.sh` give the owner/operator the exact stage sequence, validation commands,
+  refresh rule and explicit non-actions. The packet does not fill the owner
+  decision, start a review, label an item, adjudicate a disagreement or execute
+  a write step.
+- **Checks.** Focused checks only were run in the worker phase:
+  `scripts/fp_adjudication_blind_workflow.py`, the same script with `--check`
+  and `verify`, `python -m pytest -q tests/test_fp_adjudication_blind_workflow.py`
+  in the existing development environment, and ruff on the new script and test
+  file. No broad validation, dataset mutation, reproduction pool, model,
+  provider or heavyweight experiment was run. The lane-check table was probed
+  only for the new receipt-tier verify target, rebuilt and statically checked;
+  no tier member suite was run.
+- **Boundary.** This lane builds workflow infrastructure only. It does not
+  adjudicate, invent, import, infer or inspect a human label; does not start an
+  owner review; does not make an owner decision; does not move H5 or any other
+  registered result; does not close the release-order CI layer, wave-17 closure
+  debt, container-reproduction debt or lane-aggregation debt; and does not
+  publish or prepare publication. The fixture rehearsal is interface evidence
+  only and is not a pilot label.
+
+Reversal clause: delete `scripts/fp_adjudication_blind_workflow.py`,
+`tests/test_fp_adjudication_blind_workflow.py`,
+`results/v23_fp_adjudication_blind_workflow/`,
+`docs/W23_FP_ADJUDICATION_BLIND_WORKFLOW_REPORT.md`, the D304 Makefile targets,
+the D304 rows and generated lane-check-table entries, and this entry. The
+append-only frozen-base record remains what it is: a record that this lane
+descended from the wave-22 head. Reversal removes only this workflow layer; it
+does not alter a frozen file, sealed input, registered result, human verdict,
+owner decision, upload, tag, submission or pull request.

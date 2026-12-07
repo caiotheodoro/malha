@@ -68,6 +68,9 @@
         fp-adjudication-owner-cascade-agenda fp-adjudication-owner-cascade-drills \
         fp-adjudication-execution-packet fp-adjudication-execution-packet-check fp-adjudication-execution-packet-verify \
         fp-adjudication-packet fp-adjudication-packet-verify \
+        fp-adjudication-blind-workflow fp-adjudication-blind-workflow-check fp-adjudication-blind-workflow-verify \
+        fp-adjudication-blind-workflow-validate-rater-archive fp-adjudication-blind-workflow-validate-adjudication-csv \
+        fp-adjudication-blind-workflow-cascade-preview fp-adjudication-blind-workflow-owner-packet \
         seed521-design seed521-design-check \
         coverage-design coverage-design-check \
         seed521-overlay seed521-overlay-check seed521-overlay-world \
@@ -1272,6 +1275,27 @@ fp-adjudication-packet:  ## D276: SHEET=<issued csv> SOURCE_PACKET=<verified fir
 
 fp-adjudication-packet-verify:  ## D276: PACKET=<dir>: verify a local blind adjudicator packet; writes nothing
 	uv run python scripts/fp_adjudication_execution_packet.py packet-verify --packet "$(PACKET)"
+
+fp-adjudication-blind-workflow:  ## D304: write the executable blinded-labeling workflow, import contract, lock contract, cascade preview, owner packet and scratch rehearsal
+	uv run python scripts/fp_adjudication_blind_workflow.py
+
+fp-adjudication-blind-workflow-check:  ## D304: the same run; fails unless committed files are what it produces and every rehearsal row holds
+	uv run python scripts/fp_adjudication_blind_workflow.py --check
+
+fp-adjudication-blind-workflow-verify:  ## D304: read-only, seconds: committed workflow artifacts current, scratch interface rows coherent, no item id or fixture value copied
+	uv run python scripts/fp_adjudication_blind_workflow.py verify
+
+fp-adjudication-blind-workflow-validate-rater-archive:  ## D304: ARCHIVE=<tar> ROLE=<first|second> AUDITOR=<id> [SHA256=<hex>]: non-writing rater-return validation
+	uv run python scripts/fp_adjudication_blind_workflow.py validate-rater-archive --archive "$(ARCHIVE)" --role "$(ROLE)" --auditor "$(AUDITOR)" $(if $(SHA256),--sha256 "$(SHA256)",)
+
+fp-adjudication-blind-workflow-validate-adjudication-csv:  ## D304: SHEET=<issued csv> FILLED=<returned csv>: non-writing adjudication CSV validation
+	uv run python scripts/fp_adjudication_blind_workflow.py validate-adjudication-csv --sheet "$(SHEET)" --filled "$(FILLED)"
+
+fp-adjudication-blind-workflow-cascade-preview:  ## D304: read-only current consequence cascade preview; writes nothing
+	uv run python scripts/fp_adjudication_blind_workflow.py cascade-preview
+
+fp-adjudication-blind-workflow-owner-packet:  ## D304: PACKET_OUT=<new dir>: write a local owner packet copy; makes no decision and writes no review file
+	uv run python scripts/fp_adjudication_blind_workflow.py owner-packet --out "$(PACKET_OUT)"
 
 owner-decision-dossier:  ## D241/D244/D262/D275: write the consolidated owner-decision execution dossier across prereg-v3, Hugging Face, arXiv, human FP adjudication, revenue field, seed-521 and the guarded close, plus the scratch fixed-point rehearsal and operator external-evidence packet; makes no decision
 	uv run python scripts/owner_decision_execution_dossier.py

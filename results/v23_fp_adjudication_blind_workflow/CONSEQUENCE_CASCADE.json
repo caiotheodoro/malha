@@ -1,0 +1,201 @@
+{
+ "current_state": "no_human_review_started",
+ "current_tree_boundary": {
+  "any_owner_or_human_review_file_present": false,
+  "counts": {
+   "adjudication_files": 0,
+   "attestation_files": 0,
+   "closure_files": 0,
+   "origin_guess_files": 0,
+   "owner_decision_files": 0,
+   "reconciliation_lock_files": 0,
+   "reconciliation_worksheet_files": 0,
+   "session_log_files": 0,
+   "verdict_csv_files": 0
+  },
+  "names": {
+   "adjudication_files": [],
+   "attestation_files": [],
+   "closure_files": [],
+   "origin_guess_files": [],
+   "owner_decision_files": [],
+   "reconciliation_lock_files": [],
+   "reconciliation_worksheet_files": [],
+   "session_log_files": [],
+   "verdict_csv_files": []
+  },
+  "pre_label_state": true,
+  "scan_reads_file_names_only": true,
+  "state_label": "no_human_review_started"
+ },
+ "decision": "D304",
+ "evidential_status": "read-only preview; it refreshes nothing and copies no label",
+ "generated_by": "scripts/fp_adjudication_blind_workflow.py",
+ "kind": "blind_workflow_consequence_cascade_preview",
+ "n_present_triggers": 0,
+ "ok": true,
+ "present_triggers": [],
+ "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+ "refresh_order": [
+  "1. run the D228 refresh so the earlier state-dependent artifacts are current",
+  "2. render this entry's cascade, controls, agenda and README from the refreshed state",
+  "3. read the controls before taking any review action"
+ ],
+ "schema": "malha-w23-fp-adjudication-blind-workflow-1",
+ "scientific_consequences_never_automatic": [
+  "registered H5 or any registered input",
+  "semantic/format recall accounting",
+  "README, paper, release or preregistration wording",
+  "the primary status of independent labels"
+ ],
+ "status": "post_hoc",
+ "then_rebuild_this_workflow": "uv run python scripts/fp_adjudication_blind_workflow.py",
+ "trigger_count": 16,
+ "triggers": [
+  {
+   "appearance_requires_refresh": true,
+   "artifact": "owner decision file",
+   "downstream_generated_count": 15,
+   "key": "owner_decision_present",
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the review leaves the waiting-for-owner stage only when the file is valid"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "artifact": "first rater's four-file return",
+   "downstream_generated_count": 15,
+   "key": "first_rater_fileset",
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the review waits on the other rater or advances toward the lock"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "artifact": "second rater's four-file return",
+   "downstream_generated_count": 15,
+   "key": "second_rater_fileset",
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the lock can be taken when both independent returns are complete"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "artifact": "independent-verdict lock",
+   "downstream_generated_count": 15,
+   "key": "reconciliation_lock",
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the worksheet can be opened; independent files must not change afterwards"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "artifact": "reconciliation worksheet",
+   "downstream_generated_count": 15,
+   "key": "reconciliation_worksheet",
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "open across-boundary rows decide whether adjudication is issued"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "artifact": "adjudication sheet, key and trail",
+   "downstream_generated_count": 15,
+   "key": "adjudication_issue_set",
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the review waits on the adjudicator or on withdrawal"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "artifact": "returned adjudication CSV supplied to the operator",
+   "downstream_generated_count": 15,
+   "key": "adjudication_returned_csv_supplied",
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the file is validated; validation alone writes nothing"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "artifact": "adjudicator's file in place",
+   "downstream_generated_count": 15,
+   "key": "adjudication_filled_in_place",
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the worksheet carries the imported answers until closure or a rollback"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "artifact": "adjudication no-return record",
+   "downstream_generated_count": 15,
+   "key": "withdrawal_record",
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the sheet is void and a late guarded import is refused"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "artifact": "ordinary adjudication reversal record",
+   "downstream_generated_count": 15,
+   "key": "ordinary_revert_record",
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the worksheet returns to its issued bytes and the sheet is void"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "artifact": "late-file take-back record",
+   "downstream_generated_count": 15,
+   "key": "late_takeback_record",
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the withdrawal state is restored before closure"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "artifact": "reconciliation check report",
+   "downstream_generated_count": 15,
+   "key": "reconciliation_report",
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the guarded closure audit is next"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "artifact": "review closure",
+   "downstream_generated_count": 15,
+   "key": "closure_record",
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "rollback is no longer available; seals precede reveal"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "artifact": "review trail anchor",
+   "downstream_generated_count": 15,
+   "key": "review_trail_anchor",
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the review trail must verify against immutable bytes"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "artifact": "adjudication trail anchor",
+   "downstream_generated_count": 15,
+   "key": "adjudication_anchor",
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the post-closure reveal can run only after verification"
+  },
+  {
+   "appearance_requires_refresh": true,
+   "artifact": "post-closure hand-audit estimate",
+   "downstream_generated_count": 15,
+   "key": "hand_audit_estimate_recorded",
+   "present_now": false,
+   "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "stage_effect": "the review can move from estimate outstanding to complete"
+  }
+ ],
+ "writes": []
+}

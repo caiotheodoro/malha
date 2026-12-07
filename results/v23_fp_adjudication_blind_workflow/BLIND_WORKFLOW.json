@@ -1,0 +1,430 @@
+{
+ "current_tree_boundary": {
+  "any_owner_or_human_review_file_present": false,
+  "counts": {
+   "adjudication_files": 0,
+   "attestation_files": 0,
+   "closure_files": 0,
+   "origin_guess_files": 0,
+   "owner_decision_files": 0,
+   "reconciliation_lock_files": 0,
+   "reconciliation_worksheet_files": 0,
+   "session_log_files": 0,
+   "verdict_csv_files": 0
+  },
+  "names": {
+   "adjudication_files": [],
+   "attestation_files": [],
+   "closure_files": [],
+   "origin_guess_files": [],
+   "owner_decision_files": [],
+   "reconciliation_lock_files": [],
+   "reconciliation_worksheet_files": [],
+   "session_log_files": [],
+   "verdict_csv_files": []
+  },
+  "pre_label_state": true,
+  "scan_reads_file_names_only": true,
+  "state_label": "no_human_review_started"
+ },
+ "decision": "D304",
+ "evidential_status": "executable operational workflow contract; it is not a review, holds no label and does not start or decide the owner item",
+ "generated_by": "scripts/fp_adjudication_blind_workflow.py",
+ "hard_boundaries": [
+  "independent labels remain primary for agreement and the audit estimate",
+  "no rater sees key.csv, truth files, another rater's sheet or the x/y adjudication key",
+  "the validator never substitutes for the guarded import and neither command repairs malformed files",
+  "the lock is append-only evidence: it is never rewritten, and locked inputs never change after it",
+  "no consequence refresh writes a registered result, README/paper wording, a human answer or an owner decision"
+ ],
+ "kind": "executable_blinded_labeling_workflow",
+ "schema": "malha-w23-fp-adjudication-blind-workflow-1",
+ "source_inputs": [
+  {
+   "bytes": 6487,
+   "path": "results/v22_fp_adjudication_protocol_contract/RECONCILIATION_SCHEMA.json",
+   "present": true,
+   "role": "D299 reconciliation state machine",
+   "sha256": "b4f6ba33ef5248a35a102cbd4ee8788ca22ff94d85f41dca02e33e3e17efd7e9"
+  },
+  {
+   "bytes": 4049,
+   "path": "results/v22_fp_adjudication_protocol_contract/BLINDED_WORKSHEET_SCHEMA.json",
+   "present": true,
+   "role": "D299 blind adjudication form contract",
+   "sha256": "73a6662d8c2d1795630e430625a3d72fee82d0543890bc2d97fd65df568fcd1d"
+  },
+  {
+   "bytes": 7747,
+   "path": "results/v22_fp_adjudication_protocol_contract/CONSEQUENCE_PROPAGATION_PLAN.json",
+   "present": true,
+   "role": "D299 future-state propagation plan",
+   "sha256": "3baa28f28bada96e7604157b3906fb72c025794968807fecb8fdb143d40cad16"
+  },
+  {
+   "bytes": 63260,
+   "path": "scripts/fp_protocol.py",
+   "present": true,
+   "role": "pinned blind review protocol and packet verifier",
+   "sha256": "f7eddf96177023537423d29de7915f8d34f67ab4864b0b6ca4ee78d810b10318"
+  },
+  {
+   "bytes": 86319,
+   "path": "scripts/fp_execution.py",
+   "present": true,
+   "role": "rater return pack/import implementation",
+   "sha256": "b83669429d88e2b0bdb24b75c9dd694efb7c3221154d168c1eeaec1b1b533199"
+  },
+  {
+   "bytes": 68575,
+   "path": "scripts/fp_review.py",
+   "present": true,
+   "role": "reconciliation lock/open/check implementation",
+   "sha256": "0a298f6ae9627144527565176cc548365cfd36026aef81a1c65b4faece9cf446"
+  },
+  {
+   "bytes": 61784,
+   "path": "scripts/fp_adjudication_guard.py",
+   "present": true,
+   "role": "guarded apply/close/take-back implementation",
+   "sha256": "37856bba00e856771629c83a83dc5de1d1fd41895c959b6f6c9aecc674da97bb"
+  }
+ ],
+ "stage_machine": [
+  {
+   "actor": "program",
+   "command": "uv run python scripts/fp_adjudication_blind_workflow.py cascade-preview",
+   "command_steps": [
+    {
+     "command": "uv run python scripts/fp_adjudication_blind_workflow.py cascade-preview",
+     "mode": "read_only_check",
+     "order": 1,
+     "requires_operator_confirmation": false
+    }
+   ],
+   "executable_by_program": true,
+   "gate": "the current tree boundary stays pre-label",
+   "precondition": "no owner decision, rater return, lock, worksheet, adjudication or closure file",
+   "stage": "W00_no_review_started",
+   "writes": []
+  },
+  {
+   "actor": "owner",
+   "command": "uv run python scripts/fp_adjudication_execution_automation.py owner-preconditions",
+   "command_steps": [
+    {
+     "command": "uv run python scripts/fp_adjudication_execution_automation.py owner-preconditions",
+     "mode": "read_only_check",
+     "order": 1,
+     "requires_operator_confirmation": false
+    }
+   ],
+   "executable_by_program": false,
+   "gate": "machine rows and owner-decision schema pass; a program never fills the decision",
+   "precondition": "the owner alone fills the decision template",
+   "stage": "W01_owner_decision",
+   "writes": [
+    "results/v22/fp_audit/execution/OWNER_DECISION.json"
+   ]
+  },
+  {
+   "actor": "coordinator_then_raters",
+   "command": "uv run python scripts/fp_protocol.py packet --role <role> --pool <scratch> --out <dir>; uv run python scripts/fp_protocol.py packet-verify --role <role> --packet <dir>",
+   "command_steps": [
+    {
+     "command": "uv run python scripts/fp_protocol.py packet --role <role> --pool <scratch> --out <dir>",
+     "mode": "write_after_gate",
+     "order": 1,
+     "requires_operator_confirmation": true
+    },
+    {
+     "command": "uv run python scripts/fp_protocol.py packet-verify --role <role> --packet <dir>",
+     "mode": "read_only_check",
+     "order": 2,
+     "requires_operator_confirmation": false
+    }
+   ],
+   "executable_by_program": "packet build/check only; reading and judging are human acts",
+   "gate": "packet digest, blind view and forbidden-file scan pass",
+   "precondition": "valid owner decision and regenerated evidence pool",
+   "stage": "W02_packet_issue_and_verification",
+   "writes": [
+    "uncommitted local packets only"
+   ]
+  },
+  {
+   "actor": "first_and_second_raters",
+   "command": "uv run python scripts/fp_review.py rehearse --pool <scratch>; uv run python scripts/fp_review.py review --auditor <id> --pool <scratch>; uv run python scripts/fp_review.py review --auditor <id2> --sheet reliability --pool <scratch>; uv run python scripts/fp_review.py attest --auditor <id>; uv run python scripts/fp_review.py attest --auditor <id2>; uv run python scripts/fp_blinding_audit.py guess --auditor <id>; uv run python scripts/fp_blinding_audit.py guess --auditor <id2>",
+   "command_steps": [
+    {
+     "command": "uv run python scripts/fp_review.py rehearse --pool <scratch>",
+     "mode": "human_interactive_write",
+     "order": 1,
+     "requires_operator_confirmation": false
+    },
+    {
+     "command": "uv run python scripts/fp_review.py review --auditor <id> --pool <scratch>",
+     "mode": "human_interactive_write",
+     "order": 2,
+     "requires_operator_confirmation": false
+    },
+    {
+     "command": "uv run python scripts/fp_review.py review --auditor <id2> --sheet reliability --pool <scratch>",
+     "mode": "human_interactive_write",
+     "order": 3,
+     "requires_operator_confirmation": false
+    },
+    {
+     "command": "uv run python scripts/fp_review.py attest --auditor <id>",
+     "mode": "human_interactive_write",
+     "order": 4,
+     "requires_operator_confirmation": false
+    },
+    {
+     "command": "uv run python scripts/fp_review.py attest --auditor <id2>",
+     "mode": "human_interactive_write",
+     "order": 5,
+     "requires_operator_confirmation": false
+    },
+    {
+     "command": "uv run python scripts/fp_blinding_audit.py guess --auditor <id>",
+     "mode": "human_interactive_write",
+     "order": 6,
+     "requires_operator_confirmation": false
+    },
+    {
+     "command": "uv run python scripts/fp_blinding_audit.py guess --auditor <id2>",
+     "mode": "human_interactive_write",
+     "order": 7,
+     "requires_operator_confirmation": false
+    }
+   ],
+   "executable_by_program": false,
+   "gate": "raters remain independent until the lock; no program supplies or inspects a code",
+   "precondition": "each rater has only that rater's packet and no key, truth or other rater sheet",
+   "stage": "W03_independent_blind_labeling",
+   "writes": [
+    "verdicts/<rater>.csv",
+    "verdicts/<rater>.attest.json",
+    "verdicts/<rater>.session.jsonl",
+    "blinding/<rater>.origin_guess.csv"
+   ]
+  },
+  {
+   "actor": "coordinator",
+   "command": "uv run python scripts/fp_adjudication_blind_workflow.py validate-rater-archive --archive <return.tar> --role <role> --auditor <id> --sha256 <hex>",
+   "command_steps": [
+    {
+     "command": "uv run python scripts/fp_adjudication_blind_workflow.py validate-rater-archive --archive <return.tar> --role <role> --auditor <id> --sha256 <hex>",
+     "mode": "read_only_check",
+     "order": 1,
+     "requires_operator_confirmation": false
+    }
+   ],
+   "executable_by_program": true,
+   "gate": "exact members, manifest hashes, protocol/pin hashes, sheet schema, attestation, session log and origin guesses pass",
+   "precondition": "a return archive arrived out of band",
+   "stage": "W04_rater_return_validation_before_import",
+   "writes": []
+  },
+  {
+   "actor": "coordinator",
+   "command": "uv run python scripts/fp_execution.py return-import --archive <return.tar> --role <role> --auditor <id> --sha256 <hex>",
+   "command_steps": [
+    {
+     "command": "uv run python scripts/fp_execution.py return-import --archive <return.tar> --role <role> --auditor <id> --sha256 <hex>",
+     "mode": "write_after_gate",
+     "order": 1,
+     "requires_operator_confirmation": true
+    }
+   ],
+   "executable_by_program": true,
+   "gate": "the importer itself re-runs the same refusals before placing anything",
+   "precondition": "W04 passed and no file/lock names this rater",
+   "stage": "W05_guarded_import",
+   "writes": [
+    "the four-file rater return in the review directories"
+   ]
+  },
+  {
+   "actor": "coordinator",
+   "command": "uv run python scripts/fp_review.py reconcile lock --a $A --b $B",
+   "command_steps": [
+    {
+     "command": "uv run python scripts/fp_review.py reconcile lock --a $A --b $B",
+     "mode": "write_after_gate",
+     "order": 1,
+     "requires_operator_confirmation": true
+    }
+   ],
+   "executable_by_program": true,
+   "gate": "the lock freezes both CSVs, attestations and origin guesses by hash and is never rewritten",
+   "precondition": "both independent filesets are complete and intake-clean before either rater sees the other's code",
+   "stage": "W06_reconciliation_lock",
+   "writes": [
+    "reconciliation/$A__$B.lock.json"
+   ]
+  },
+  {
+   "actor": "coordinator_then_raters",
+   "command": "uv run python scripts/fp_review.py reconcile open --a $A --b $B; uv run python scripts/fp_review.py reconcile check --a $A --b $B",
+   "command_steps": [
+    {
+     "command": "uv run python scripts/fp_review.py reconcile open --a $A --b $B",
+     "mode": "write_after_gate",
+     "order": 1,
+     "requires_operator_confirmation": true
+    },
+    {
+     "command": "uv run python scripts/fp_review.py reconcile check --a $A --b $B",
+     "mode": "read_only_check",
+     "order": 2,
+     "requires_operator_confirmation": false
+    }
+   ],
+   "executable_by_program": "open/check only; reconciliation discussion is human",
+   "gate": "only resolution fields are writable; independent sheets are immutable",
+   "precondition": "the lock exists and every locked file still matches it",
+   "stage": "W07_worksheet_open_and_check",
+   "writes": [
+    "reconciliation/$A__$B.worksheet.csv"
+   ]
+  },
+  {
+   "actor": "adjudicator",
+   "command": "uv run python scripts/fp_adjudication_design.py adj-issue --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\"; uv run python scripts/fp_adjudication_design.py adj-audit --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\"; uv run python scripts/fp_adjudication_blind_workflow.py validate-adjudication-csv --sheet <issued> --filled <returned>; uv run python scripts/fp_adjudication_human_package.py audit-data --sheet \"$SHEET\" --filled \"$FILLED\"; uv run python scripts/fp_adjudication_guard.py apply --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --filled \"$FILLED\" --dry-run; uv run python scripts/fp_adjudication_guard.py apply --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --filled \"$FILLED\"",
+   "command_steps": [
+    {
+     "command": "uv run python scripts/fp_adjudication_design.py adj-issue --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\"",
+     "mode": "write_after_gate",
+     "order": 1,
+     "requires_operator_confirmation": true
+    },
+    {
+     "command": "uv run python scripts/fp_adjudication_design.py adj-audit --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\"",
+     "mode": "read_only_check",
+     "order": 2,
+     "requires_operator_confirmation": false
+    },
+    {
+     "command": "uv run python scripts/fp_adjudication_blind_workflow.py validate-adjudication-csv --sheet <issued> --filled <returned>",
+     "mode": "read_only_check",
+     "order": 3,
+     "requires_operator_confirmation": false
+    },
+    {
+     "command": "uv run python scripts/fp_adjudication_human_package.py audit-data --sheet \"$SHEET\" --filled \"$FILLED\"",
+     "mode": "read_only_check",
+     "order": 4,
+     "requires_operator_confirmation": false
+    },
+    {
+     "command": "uv run python scripts/fp_adjudication_guard.py apply --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --filled \"$FILLED\" --dry-run",
+     "mode": "dry_run",
+     "order": 5,
+     "requires_operator_confirmation": false
+    },
+    {
+     "command": "uv run python scripts/fp_adjudication_guard.py apply --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --filled \"$FILLED\"",
+     "mode": "write_after_gate",
+     "order": 6,
+     "requires_operator_confirmation": true
+    }
+   ],
+   "executable_by_program": "issue/audit/packet/validate/apply machinery only",
+   "gate": "x/y order and sides are functions of the lock seed; returned issued cells are unchanged",
+   "precondition": "the locked worksheet leaves rows in the owner-selected unresolved scope",
+   "stage": "W08_adjudication_branch_only_if_needed",
+   "writes": [
+    "blinded sheet/key/trail, then only guarded return artifacts"
+   ]
+  },
+  {
+   "actor": "coordinator",
+   "command": "uv run python scripts/fp_review.py reconcile check --a \"$A\" --b \"$B\"; uv run python scripts/fp_adjudication_guard.py audit --a \"$A\" --b \"$B\"; uv run python scripts/fp_adjudication_guard.py close --a \"$A\" --b \"$B\" --dry-run; uv run python scripts/fp_adjudication_guard.py close --a \"$A\" --b \"$B\"; uv run python scripts/fp_execution.py trail-seal --a \"$A\" --b \"$B\"; uv run python scripts/fp_adjudication_design.py adj-seal --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\"; uv run python scripts/fp_execution.py trail-verify --a \"$A\" --b \"$B\"; uv run python scripts/fp_adjudication_guard.py verify --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\"; uv run python scripts/fp_adjudication_guard.py reveal --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\"",
+   "command_steps": [
+    {
+     "command": "uv run python scripts/fp_review.py reconcile check --a \"$A\" --b \"$B\"",
+     "mode": "read_only_check",
+     "order": 1,
+     "requires_operator_confirmation": false
+    },
+    {
+     "command": "uv run python scripts/fp_adjudication_guard.py audit --a \"$A\" --b \"$B\"",
+     "mode": "read_only_check",
+     "order": 2,
+     "requires_operator_confirmation": false
+    },
+    {
+     "command": "uv run python scripts/fp_adjudication_guard.py close --a \"$A\" --b \"$B\" --dry-run",
+     "mode": "dry_run",
+     "order": 3,
+     "requires_operator_confirmation": false
+    },
+    {
+     "command": "uv run python scripts/fp_adjudication_guard.py close --a \"$A\" --b \"$B\"",
+     "mode": "write_after_gate",
+     "order": 4,
+     "requires_operator_confirmation": true
+    },
+    {
+     "command": "uv run python scripts/fp_execution.py trail-seal --a \"$A\" --b \"$B\"",
+     "mode": "write_after_gate",
+     "order": 5,
+     "requires_operator_confirmation": true
+    },
+    {
+     "command": "uv run python scripts/fp_adjudication_design.py adj-seal --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\"",
+     "mode": "write_after_gate",
+     "order": 6,
+     "requires_operator_confirmation": true
+    },
+    {
+     "command": "uv run python scripts/fp_execution.py trail-verify --a \"$A\" --b \"$B\"",
+     "mode": "read_only_check",
+     "order": 7,
+     "requires_operator_confirmation": false
+    },
+    {
+     "command": "uv run python scripts/fp_adjudication_guard.py verify --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\"",
+     "mode": "read_only_check",
+     "order": 8,
+     "requires_operator_confirmation": false
+    },
+    {
+     "command": "uv run python scripts/fp_adjudication_guard.py reveal --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\"",
+     "mode": "write_after_gate",
+     "order": 9,
+     "requires_operator_confirmation": true
+    }
+   ],
+   "executable_by_program": true,
+   "gate": "guarded closure refuses open sheets, late files and unresolved across-boundary rows",
+   "precondition": "all closure gates, withdrawal/take-back state and unresolved-policy state pass",
+   "stage": "W09_closure_and_seals",
+   "writes": [
+    "closure and seal records"
+   ]
+  },
+  {
+   "actor": "coordinator",
+   "command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "command_steps": [
+    {
+     "command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+     "mode": "write_after_gate",
+     "order": 1,
+     "requires_operator_confirmation": true
+    }
+   ],
+   "executable_by_program": true,
+   "gate": "never hand-edit generated artifacts; registered inputs and prose do not move automatically",
+   "precondition": "any owner/rater/review file appears or changes lawfully",
+   "stage": "W10_consequence_refresh",
+   "writes": [
+    "owning generated readiness artifacts only"
+   ]
+  }
+ ],
+ "status": "post_hoc"
+}

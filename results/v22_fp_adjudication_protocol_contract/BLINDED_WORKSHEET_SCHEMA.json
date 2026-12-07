@@ -60,7 +60,7 @@
    "role": "adjudicator response field; blank at issue"
   }
  ],
- "decision": "D292",
+ "decision": "D299",
  "evidential_status": "a blank form and machine-readable blinding contract; it holds no rater code, adjudication answer, human label or disagreement row",
  "generated_by": "scripts/fp_adjudication_protocol_contract.py",
  "hard_invariants": [

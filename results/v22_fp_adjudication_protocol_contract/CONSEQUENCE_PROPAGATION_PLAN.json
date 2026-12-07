@@ -27,7 +27,7 @@
   "scan_reads_file_names_only": true,
   "state_label": "no_human_review_started"
  },
- "decision": "D292",
+ "decision": "D299",
  "evidential_status": "a propagation plan over future review states; it adjudicates nothing, predicts no human answer and moves no registered result",
  "generated_by": "scripts/fp_adjudication_protocol_contract.py",
  "global_rules": [

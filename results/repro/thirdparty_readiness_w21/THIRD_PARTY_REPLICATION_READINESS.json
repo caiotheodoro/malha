@@ -1,6 +1,6 @@
 {
  "schema": "malha.thirdparty_replication_readiness_index/1",
- "decision": "D292",
+ "decision": "D298",
  "what": "current-target independent-clone instructions, hardware/environment manifest schema, quiet/interruption capture wiring and external attestation schema for exact wave-21-head third-party replication readiness; preparation only",
  "reference": {
   "label": "wave-21 integrated head (exact replication target)",
@@ -9,7 +9,7 @@
  },
  "generator": {
   "path": "scripts/thirdparty_w21_readiness.py",
-  "sha256": "595536028ef22c981fed9d32502470f6f3c59eb2ff6b05ed9f326d9efd4698a8",
+  "sha256": "cfe942c48249f7d1dd40a23b5bb1b07ad9b494cef3827121e2929ab0b0a8a383",
   "reuses_contract_from": "scripts/thirdparty_replication_readiness.py",
   "contract_generator_sha256": "2d04463346e5c7610b4a81d306217ba600fc61882487693ffe95726323ae0e51"
  },

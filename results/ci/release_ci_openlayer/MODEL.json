@@ -40,7 +40,7 @@
    ]
   }
  },
- "decision": "D292",
+ "decision": "D295",
  "dependency_model": {
   "edges": [
    {
@@ -450,7 +450,7 @@
  "generated_artifact": true,
  "generated_by": {
   "path": "results/ci/release_ci_openlayer_model.py",
-  "sha256": "46b21c0741a4c751132fb922fdc4c1113455f17220b3f72330590e21282b2b75"
+  "sha256": "ba78c701b08c5a6b0dd994e01716659ba26c8724508f43089776a9eb53a95d4e"
  },
  "lane": "release-ci-receipt-openlayer-lawful-closure",
  "lawful_integration_moves": [
@@ -767,9 +767,9 @@
   "results/ci/closure_fixedpoint.py": "ba21689b3a1711a94455f502de6f66b9df05e4c7cb5f3dafd05dfa0e9965e7dc",
   "results/ci/closure_runbook.py": "89fda4a9a605576809294cd4caa79c868acd06962056e85c21a4715684525fa2",
   "results/ci/final_head_export.py": "f726e16e074cb37ab1b1950b7d8b6386f81cc8eab046fe63feefdd11aa9c49dc",
-  "results/ci/final_head_tests.py": "b7fb79e9d7fe8b2d1043519f5b5f187cbd3f073eb9f4197d6eb90a17e1a94c37",
+  "results/ci/final_head_tests.py": "b7f834f9fe46e1583224fb197c6d9e258f9d3891dc560647d4599b908efab198",
   "results/ci/slot_transition.py": "3077f0968717ae726c30086b8a55607a3e0a6da30fd4b56ddf3b06010c616d89",
-  "results/closure_posthoc/w17_execution_resume_admission.json": "babf62c324c7adfc46795ece685acf138953435824e2c8990b78c173612ffae8",
+  "results/closure_posthoc/w17_execution_resume_admission.json": "9f60d74a6ee3a0a29682d4f97ae43e8de1f4ee7e72d5fc5524d2bd511b338538",
   "scripts/ci_validate.py": "33e4fcc17b4241544a5f93f0ea044dddf19d775f975c12f85d6620b84b7ef213",
   "scripts/release_ordering.py": "39b991b519afb004464ca6d1294a46926b08246bea7cd910d2b5713388769f63"
  },
@@ -786,7 +786,7 @@
    "verdict": "blocked_before_first_candidate_push"
   },
   "artifact": "results/closure_posthoc/w17_execution_resume_admission.json",
-  "artifact_sha256": "babf62c324c7adfc46795ece685acf138953435824e2c8990b78c173612ffae8",
+  "artifact_sha256": "9f60d74a6ee3a0a29682d4f97ae43e8de1f4ee7e72d5fc5524d2bd511b338538",
   "candidate_commit": "5afbd59db9a6447e36a65735417397c73a844b92",
   "downstream_closure_completion_evidence": {
    "closing_record_and_outcome_at_candidate": {

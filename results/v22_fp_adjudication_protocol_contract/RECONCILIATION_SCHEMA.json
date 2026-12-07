@@ -17,7 +17,7 @@
   "pre_label_state": true,
   "state_label": "no_human_review_started"
  },
- "decision": "D292",
+ "decision": "D299",
  "evidential_status": "a machine-readable protocol schema; it contains no human verdict, resolution, origin guess or adjudication label",
  "forbidden_transitions": [
   "editing an independent CSV or origin guess after its lock",

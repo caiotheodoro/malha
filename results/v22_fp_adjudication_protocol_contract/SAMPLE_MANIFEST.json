@@ -9,7 +9,7 @@
   "reliability_rows": 85,
   "response_cells_filled_in_committed_sheets": 0
  },
- "decision": "D292",
+ "decision": "D299",
  "distribution": "coordinator/owner infrastructure only; not part of a rater or adjudicator packet",
  "evidential_status": "coordinator-facing provenance for the committed sample; it holds no verdict, resolution, origin guess, human label or result about any arm",
  "generated_by": "scripts/fp_adjudication_protocol_contract.py",

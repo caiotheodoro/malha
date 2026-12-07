@@ -22438,3 +22438,107 @@ the wave-21 integrated head. Reversal does not erase or rewrite stored red or
 green evidence as evidence, close or validate any wave, execute reproduction or
 an experiment, adjudicate a false positive, make an owner decision, or perform a
 release, tag, upload, publication or pull-request action.
+
+## D304 — wave-23 lane `scientific-measurement-depth-continuation` — POST HOC: machine-only H5 measurement depth decomposes semantic exposure into count, class composition and selection, and ties revenue sensitivity to statutory cap arithmetic; no registered reading moves (2026-12-07)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run, no provider or model was called, no human
+false-positive verdict was written or inferred, no owner decision was made, and
+nothing was tagged, uploaded, submitted or opened as a pull request. Committed
+rows are rescored only inside deterministic post hoc stress arithmetic; no
+registered or replacement scoring artifact is written. No registered point,
+interval, decision or scientific status changes. This is post hoc and not a
+registered sensitivity analysis.
+
+- **Frozen-base bookkeeping.** This lane descends from the wave-22 integrated
+  head `76a3876505b24e3b76c41c9696735d62ab21eb9f`. Before the lane's first
+  commit, `scripts/frozen_base.py advance --ref
+  origin/hillclimb/w22-integrated-malha` appended that exact commit to
+  `results/provenance/frozen_bases.json` by the mechanism the record names.
+  The append is provenance bookkeeping only: it does not close or validate
+  wave 22, does not alter a frozen file or sealed input, and does not move a
+  remote ref.
+- **Gap.** D302 joined the H5 companion oracle sensitivity, exact revenue-field
+  scorer-credit mechanism, semantic/format robustness and negative-result
+  treatment. Two scientific mechanism questions remained inside committed
+  evidence. First, the positive semantic exposure term could still be misread
+  as selective recovery of high-exposure defects rather than count and
+  class-composition arithmetic. Second, the revenue artifacts separated the two
+  committed fields, but did not measure how the H5 margin responds to the scale
+  of the revenue input or why any response appears.
+- **Addition.** `scripts/posthoc_h5_measurement_depth.py` reads only committed
+  rows and committed artifacts named in its input hash table. It writes
+  `results/v23_h5_measurement_depth/measurement_depth.json` and
+  `results/v23_h5_measurement_depth/SUMMARY.md`. It builds no world, runs no
+  episode and is not a step of `scripts/rebuild_v22.sh`.
+- **Semantic/format mechanism stress.** The artifact exactly decomposes the
+  agent-only semantic exposure into a class-agnostic count benchmark, a
+  class-composition adjustment and a within-class selection adjustment. It then
+  enumerates every independent uniform fixed-count subset combination within
+  the semantic classes as a measurement reference. The observed within-class
+  selection adjustment is negative, so selective high-value targeting is not
+  the arithmetic mechanism of the positive semantic term in these rows. The
+  same enumeration does not place that negative adjustment in the extreme lower
+  tail at the declared boundary, so adverse selection is not established. The
+  positive semantic term remains. In the surface-form comparison every defect
+  of the class is agent-only in the committed cell, so the surface-form term
+  has no within-class selection component in this frame; that is a mechanism
+  boundary, not a claim that the surface term is small or causally unimportant.
+- **Revenue sensitivity.** The artifact counterfactually scales only the
+  committed per-row revenue input, recomputes the registered H5 primary and
+  companion contrasts, and independently reproduces every contrast point from
+  defect-level exposure accounting. The scale-1 control reproduces the
+  committed registered point and interval. The tested upper plateau is exactly
+  invariant in these rows, but extreme down-scaling moves both halves. The
+  mechanism is explicit: neither H5 half has nonzero presentation-priced
+  differential exposure in the committed rows, and the movement comes only
+  through `scan_value_alteration` operation-cap arithmetic. No tested scale
+  reverses the primary decision or breaks the companion point condition. The
+  scaling is stress arithmetic, not alternative law, a new company population
+  or a decision between the two committed revenue fields.
+- **Negative-result treatment and claim boundary.** The artifact carries a
+  ledger separating a negative mechanism result, an unresolved selection
+  question, a surface-form mechanism boundary and bounded revenue robustness.
+  Generated wording controls forbid turning the machine-only analysis into a
+  confirmatory result, universal revenue invariance, a revenue-field owner
+  decision, proof of adverse selection, erasure of the positive semantic term
+  or omission of the negative rows.
+- **Controls.** Input hashes pin the committed episodes, registered analysis
+  and contrast list, H5 depth artifact, semantic-utility artifact,
+  revenue-field artifact, frozen loss and scorer sources, and the analysis
+  builder sources. Guards require exact semantic decomposition, complete
+  fixed-count enumeration, the surface-form selection boundary, exact scale-1
+  reproduction of both registered H5 halves, defect-level reproduction of every
+  tested revenue-scale point, presentation-free H5 differential exposure, the
+  machine-only execution boundary and framing consistency.
+  `tests/test_posthoc_h5_measurement_depth.py` rebuilds the outputs in memory
+  and mutates the artifact in memory to show that the wording and guards move.
+  A guard failure requires a new dated entry and rewording, not silent prose
+  repair.
+- **Focused evidence.** Ruff passes on
+  `scripts/posthoc_h5_measurement_depth.py` and
+  `tests/test_posthoc_h5_measurement_depth.py`; the focused pytest file passes
+  with 12 tests; `uv run python scripts/posthoc_h5_measurement_depth.py
+  --check` passes with the committed artifact; `make frozen-gate` passes
+  against 23 bases including the exact wave-22 head; and `make privacy-gate`
+  passes with zero findings. No full suite, broad validation, multi-clone
+  reproduction, world build, provider call or hosted action was run in this
+  worker phase.
+- **Not done here.** No human adjudication, owner decision, revenue migration,
+  fresh world, fresh episode, model or provider call, registered rescoring,
+  paper or README edit, tag, upload, publication or pull request was performed.
+  The artifact does not measure truth outside the scorer's injected-defect
+  frame, does not decide which revenue field the statute or contract means,
+  does not make the subset enumeration a causal randomization model and does
+  not turn bounded robustness into universal invariance.
+
+Reversal clause: delete `scripts/posthoc_h5_measurement_depth.py`,
+`results/v23_h5_measurement_depth/`,
+`tests/test_posthoc_h5_measurement_depth.py`, the pointer in `docs/HANDOFF.md`,
+the final wave-22 entry of `results/provenance/frozen_bases.json` when this
+lane's bookkeeping is reversed, and this entry. Reversal removes only this post
+hoc measurement-depth artifact and lane bookkeeping; it does not alter a frozen
+file, sealed input, registered result, human verdict, owner decision, upload,
+tag, submission or pull request.

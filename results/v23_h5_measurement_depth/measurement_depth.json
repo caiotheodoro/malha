@@ -1,0 +1,1842 @@
+{
+ "claim_boundary": {
+  "sentences": [
+   {
+    "claim": "The semantic gain is explained by selective recovery of high-exposure defects.",
+    "id": "semantic_gain_is_high_value_targeting",
+    "safe_wording": "Post hoc, the additive decomposition gives a negative within-class selection adjustment: the observed semantic exposure is below the fixed-count class-conditional expectation. The exact reference enumeration does not make that low draw extreme, so adverse selection is not established either; the supported statement is only that high-value targeting is not the arithmetic mechanism in these rows.",
+    "status": "contradicted",
+    "status_meaning": "the committed fields read against the proposition"
+   },
+   {
+    "claim": "The decomposition establishes adverse exposure selection by the agent.",
+    "id": "semantic_adverse_selection_is_established",
+    "safe_wording": "Do not write that adverse selection is established: the selection adjustment is negative, but the fixed-count reference enumeration does not place it in the extreme lower tail at the declared 0.05 boundary.",
+    "status": "contradicted",
+    "status_meaning": "the committed fields read against the proposition"
+   },
+   {
+    "claim": "There is no positive semantic recovery once mechanism selection is examined.",
+    "id": "semantic_positive_term_is_absent",
+    "safe_wording": "The positive semantic exposure term remains. The mechanism decomposition qualifies its interpretation; it does not erase it.",
+    "status": "contradicted",
+    "status_meaning": "the committed fields read against the proposition"
+   },
+   {
+    "claim": "The surface-form term reflects selective recovery of expensive defects.",
+    "id": "surface_format_term_is_exposure_selection",
+    "safe_wording": "In this cell every surface-form defect is agent-only, so there is no within-class selection component to the surface-form term in this frame; it is coverage/incidence arithmetic, not selection among defects of the class.",
+    "status": "contradicted",
+    "status_meaning": "the committed fields read against the proposition"
+   },
+   {
+    "claim": "H5 is invariant to revenue scale generally.",
+    "id": "h5_is_invariant_to_every_revenue_scale",
+    "safe_wording": "H5 is exactly invariant on the tested plateau at scales 0.5, 1 and 2, but the extreme down-scale stress moves the point through the statutory cap arithmetic. Do not generalize plateau invariance beyond the tested mechanism.",
+    "status": "contradicted",
+    "status_meaning": "the committed fields read against the proposition"
+   },
+   {
+    "claim": "Uniform revenue scaling reverses H5 or breaks its companion point condition in the tested grid.",
+    "id": "revenue_scale_reverses_h5_in_tested_grid",
+    "safe_wording": "No tested scale reverses the primary decision or breaks the companion point condition. That is a bounded stress result, not a universal invariance theorem.",
+    "status": "contradicted",
+    "status_meaning": "the committed fields read against the proposition"
+   },
+   {
+    "claim": "The revenue-scale stress decides which committed revenue field is correct.",
+    "id": "revenue_scale_stress_decides_field_choice",
+    "safe_wording": "The scale stress does not decide the revenue-field owner question. It varies the size of one committed input; it does not identify which field the statute or benchmark contract means.",
+    "status": "forbidden",
+    "status_meaning": "the proposition misstates the status of this analysis and may not be written"
+   },
+   {
+    "claim": "The exact revenue plateau means revenue is irrelevant to H5.",
+    "id": "revenue_plateau_means_revenue_is_irrelevant",
+    "safe_wording": "The plateau means the committed differential exposures sit away from the operation cap over the tested upper range. Revenue still matters in the scorer and the extreme down-scale stress moves both H5 halves.",
+    "status": "contradicted",
+    "status_meaning": "the committed fields read against the proposition"
+   },
+   {
+    "claim": "The negative and unresolved mechanism results are optional caveats.",
+    "id": "negative_results_are_optional_caveats",
+    "safe_wording": "The negative and unresolved mechanism results are load-bearing boundaries: they constrain semantic-mechanism and revenue-sensitivity claims and must stay beside the positive readings.",
+    "status": "forbidden",
+    "status_meaning": "the proposition misstates the status of this analysis and may not be written"
+   },
+   {
+    "claim": "This machine-only measurement-depth analysis is confirmatory.",
+    "id": "machine_only_measurement_depth_is_confirmatory",
+    "safe_wording": "This analysis is post hoc and exploratory; it moves no registered point, interval, verdict or scientific status.",
+    "status": "forbidden",
+    "status_meaning": "the proposition misstates the status of this analysis and may not be written"
+   }
+  ],
+  "status_vocabulary": {
+   "contradicted": "the committed fields read against the proposition",
+   "forbidden": "the proposition misstates the status of this analysis and may not be written",
+   "licensed_post_hoc": "may be written as post hoc wording, with its limits attached",
+   "not_measured": "the measurement needed for the proposition does not exist",
+   "not_resolved": "the fields do not resolve the proposition"
+  }
+ },
+ "evidential_status": "exploratory",
+ "execution_boundary": {
+  "episode_run": false,
+  "false_positive_adjudicated": false,
+  "frozen_file_or_sealed_input_edited": false,
+  "model_or_provider_called": false,
+  "owner_decision_made": false,
+  "world_built": false
+ },
+ "generated_by": "scripts/posthoc_h5_measurement_depth.py",
+ "guards": {
+  "report": [
+   {
+    "holds": true,
+    "id": "input_hashes_current",
+    "what": "every input named by the artifact has its committed hash"
+   },
+   {
+    "holds": true,
+    "id": "semantic_decomposition_identity_exact",
+    "what": "count benchmark + composition + selection = actual semantic exposure, and the fixed counts are agent-only counts"
+   },
+   {
+    "holds": true,
+    "id": "fixed_count_reference_enumeration_complete",
+    "what": "the exact subset reference covers every fixed-count class combination"
+   },
+   {
+    "holds": true,
+    "id": "surface_selection_boundary_follows_counts",
+    "what": "the surface-form selection residual is zero because every class defect is agent-only"
+   },
+   {
+    "holds": true,
+    "id": "registered_spec_matches_h5_cells",
+    "what": "the frozen contrast list and registered analysis name the same H5 cells"
+   },
+   {
+    "holds": true,
+    "id": "revenue_base_reproduces_registered_h5",
+    "what": "the scale-1 control reproduces the committed registered primary and companion contrasts"
+   },
+   {
+    "holds": true,
+    "id": "revenue_decomposition_reproduces_every_scale_point",
+    "what": "the defect-level exposure mechanism reproduces each tested contrast point"
+   },
+   {
+    "holds": true,
+    "id": "revenue_mechanism_is_presentation_free_in_h5_differential",
+    "what": "H5 revenue movement is confined to scan_value_alteration cap arithmetic in these rows"
+   },
+   {
+    "holds": true,
+    "id": "two_field_context_copied_exactly",
+    "what": "the two-field scope context is copied exactly from the committed revenue artifact"
+   },
+   {
+    "holds": true,
+    "id": "no_episode_world_model_verdict_or_owner_action",
+    "what": "the lane boundary remains machine-only and post hoc"
+   },
+   {
+    "holds": true,
+    "id": "framing_statuses_as_declared",
+    "what": "the generated claim-boundary statuses are stable"
+   }
+  ],
+  "route": "a guard failure requires a new dated decision entry and regeneration/rewording, not silent prose repair"
+ },
+ "inputs": {
+  "episodes": {
+   "path": "results/v22/episodes_v22.jsonl",
+   "sha256": "a6ab72b9451a13f4ec571d5d52ec239ecfe02e80d4b5e069adad0e1bb02f920a"
+  },
+  "frozen_loss_source": {
+   "path": "src/malha/eval/loss.py",
+   "sha256": "9431fd8266e72077f48b1fa6ec4baa74eb6603a831d3717578fad433594747f6"
+  },
+  "frozen_scorer_source": {
+   "path": "src/malha/eval/scorer.py",
+   "sha256": "47f80c73ebccb14368c53b3f0a6415f92c092fc23b486a82bd1eb2a8548ed824"
+  },
+  "h5_depth": {
+   "path": "results/v22/posthoc_h5_depth/h5_depth.json",
+   "sha256": "14993d01a8e9bd02f1ce7ff04ad25fa10f4dda39672e0b5a3cb8a3b7e4f2219c"
+  },
+  "h5_semantic_utility": {
+   "path": "results/v22_h5_semantic_utility/h5_semantic_utility.json",
+   "sha256": "e344204602c127767153fa2f915d92585decd34adad528a7a0c565950191a2af"
+  },
+  "registered_analysis": {
+   "path": "results/v22/registered_analysis.json",
+   "sha256": "7c0936e895fe01ba369e7564c7e6b1e33f5287f14fd87e557f9ae9bafdda004b"
+  },
+  "registered_builder_source": {
+   "path": "scripts/build_v22_registered.py",
+   "sha256": "623cc159e1f2ad8f7434383e35d7e6a21acfcedc646b17b686c3041d875d4e55"
+  },
+  "registered_contrast_list": {
+   "path": "results/v22/prereg_v3_contrasts.json",
+   "sha256": "4990ea70bd2e223aa3ba07dd5403120a3a2f0797b8b2d26383aef994091a0c55"
+  },
+  "revenue_field": {
+   "path": "results/v22_revenue_field/revenue_field.json",
+   "sha256": "9d2c08f7e6e3ffa1b0e1925b142211257c74bfaff456b50bc1df6cbc3cba8480"
+  },
+  "scoring_table_source": {
+   "path": "scripts/build_v2_tables.py",
+   "sha256": "b3ce1d9cf1da2e2544dcdb48df08f9ab8d974956360a58b5e034250c718c4f07"
+  },
+  "table_builder_source": {
+   "path": "scripts/build_v22_tables.py",
+   "sha256": "85fdaef28acb1aa4ef20883ab450ed0ecef5c7d2076e790803cc3ef988d30c18"
+  }
+ },
+ "lane": "scientific-measurement-depth-continuation",
+ "limits": [
+  "post hoc and exploratory: the decomposition, reference enumeration and revenue grid were chosen after the v2.2 rows existed",
+  "one registered H5 primary cell and its registered companion cell; not a fresh experiment and not independent evidence",
+  "the fixed-count subset enumeration is a measurement reference conditional on observed counts, not a causal randomization model",
+  "uniform revenue scaling is stress arithmetic on a scorer input, not alternative law, a new company population or a decision between the two committed revenue fields",
+  "the exact plateau is about these committed defects, matches and scales; it is not universal revenue invariance",
+  "no false-positive truth verdict, owner decision, fresh episode, model or provider output exists here"
+ ],
+ "negative_result_treatment": {
+  "ledger": [
+   {
+    "evidence": "-270.5268666666666666666666667",
+    "id": "high_value_targeting_is_not_the_semantic_mechanism",
+    "kind": "negative_mechanism_result",
+    "not_evidence_for": "absence of the positive semantic recovery term",
+    "reading": "within-class exposure selection is negative relative to the fixed-count reference"
+   },
+   {
+    "evidence": 0.2954818303389732,
+    "id": "adverse_selection_is_not_established",
+    "kind": "unresolved_not_negative",
+    "not_evidence_for": "a claim that within-class selection is harmless in every population",
+    "reading": "the negative selection adjustment is not an extreme low draw in the exact fixed-count reference"
+   },
+   {
+    "evidence": 15,
+    "id": "surface_form_term_has_no_selection_component_in_frame",
+    "kind": "mechanism_boundary",
+    "not_evidence_for": "the surface-form exposure being small or causally unimportant",
+    "reading": "all surface-form defects are agent-only, so there is no within-class selection term here"
+   },
+   {
+    "evidence": 421.4391666666661,
+    "id": "revenue_plateau_is_not_universal_invariance",
+    "kind": "negative_robustness_result",
+    "not_evidence_for": "a decision about which committed revenue field is correct",
+    "reading": "the H5 point is exactly invariant on the tested upper plateau but moves under extreme down-scaling"
+   },
+   {
+    "evidence": {
+     "both_cells_have_zero_nonzero_presentation_contributions": true,
+     "movement_classes_are_only_scan_value_alteration": true,
+     "no_tested_scale_breaks_companion_point_condition": true,
+     "no_tested_scale_reverses_primary_decision": true
+    },
+    "id": "revenue_stress_does_not_reverse_h5_in_grid",
+    "kind": "bounded_robustness_result",
+    "not_evidence_for": "invariance outside the tested scales or defect population",
+    "reading": "no tested scale reverses the primary decision or breaks the companion point condition"
+   }
+  ],
+  "what": "negative and unresolved mechanism results that must travel with any positive wording"
+ },
+ "not_a_registered_reading": "No registered point, interval, verdict or scientific status moves. This artifact is stress and mechanism arithmetic over committed rows.",
+ "revenue_scale_sensitivity": {
+  "boundary": {
+   "does_not_answer_which_committed_revenue_field_is_correct": true,
+   "field_choice_question_remains_open": true,
+   "tests_registered_h5_cells_only": true,
+   "uniform_revenue_scaling_is_not_a_new_company_or_law": true
+  },
+  "cross_cell_reading": {
+   "both_cells_have_zero_nonzero_presentation_contributions": true,
+   "movement_classes_are_only_scan_value_alteration": true,
+   "no_tested_scale_breaks_companion_point_condition": true,
+   "no_tested_scale_reverses_primary_decision": true
+  },
+  "parts": {
+   "companion": {
+    "cell": {
+     "a": "ocr_rules_book4",
+     "b": "agent_v2_fixed+glm-flash",
+     "mode": "permissive",
+     "noise": "clean",
+     "pool": "v22",
+     "slice": "all"
+    },
+    "exposure_decomposition": {
+     "base_exposure_term_per_world_brl": "-6060.603666666666666666666667",
+     "base_point_from_decomposition_brl": "-6452.270333333333333333333334",
+     "by_class_and_pricing_basis": [
+      {
+       "base_contribution_per_world_brl": "-715.5251666666666666666666667",
+       "base_contribution_total_brl": "-42931.51",
+       "defect_class": "cutoff_violation",
+       "n_contributions": 4,
+       "pricing_basis": "substantive"
+      },
+      {
+       "base_contribution_per_world_brl": "-321.6728333333333333333333333",
+       "base_contribution_total_brl": "-19300.37",
+       "defect_class": "pis_cofins_ineligible_credit",
+       "n_contributions": 3,
+       "pricing_basis": "substantive"
+      },
+      {
+       "base_contribution_per_world_brl": "-544.6226666666666666666666667",
+       "base_contribution_total_brl": "-32677.36",
+       "defect_class": "scan_cutoff_delivery",
+       "n_contributions": 2,
+       "pricing_basis": "substantive"
+      },
+      {
+       "base_contribution_per_world_brl": "-1172.161333333333333333333333",
+       "base_contribution_total_brl": "-70329.68",
+       "defect_class": "scan_ineligible_credit_desc",
+       "n_contributions": 8,
+       "pricing_basis": "substantive"
+      },
+      {
+       "base_contribution_per_world_brl": "-3157.341666666666666666666667",
+       "base_contribution_total_brl": "-189440.5",
+       "defect_class": "scan_value_alteration",
+       "n_contributions": 9,
+       "pricing_basis": "operation_plus_autuacao"
+      },
+      {
+       "base_contribution_per_world_brl": "-149.28",
+       "base_contribution_total_brl": "-8956.8",
+       "defect_class": "transitoria_parking",
+       "n_contributions": 3,
+       "pricing_basis": "substantive"
+      }
+     ],
+     "cap_threshold_scales": [
+      0.0015908072020336642,
+      0.01173596818438655,
+      0.015984083363917274,
+      0.03714711864843251,
+      0.04507246526529194,
+      0.05775869786392284,
+      0.08212106630411918,
+      0.09298611930218462,
+      0.13435154860525625
+     ],
+     "false_positive_counts": {
+      "a": 7,
+      "b": 101
+     },
+     "false_positive_term_per_world_brl": "-391.6666666666666666666666667",
+     "n_worlds": 60,
+     "non_substantive_classes": [
+      "scan_value_alteration"
+     ],
+     "nonzero_contributions": [
+      {
+       "base_contribution_brl": "-3516.16",
+       "base_exposure_brl": "3516.16",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_ineligible_credit_desc",
+       "defect_index": 1,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "13394.88",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "3516.16",
+       "seed": 602,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-4220.18",
+       "base_exposure_brl": "4220.18",
+       "base_statutory_incorrect_component_brl": "675.23",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": 0.01173596818438655,
+       "defect_class": "scan_value_alteration",
+       "defect_index": 1,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "13504.56",
+       "pricing_basis": "operation_plus_autuacao",
+       "revenue_independent_component_brl": "3544.95",
+       "seed": 603,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-923.23",
+       "base_exposure_brl": "923.23",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "pis_cofins_ineligible_credit",
+       "defect_index": 0,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "3517.08",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "923.23",
+       "seed": 604,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-627.91",
+       "base_exposure_brl": "627.91",
+       "base_statutory_incorrect_component_brl": "100.46",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": 0.0015908072020336642,
+       "defect_class": "scan_value_alteration",
+       "defect_index": 0,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "2009.3",
+       "pricing_basis": "operation_plus_autuacao",
+       "revenue_independent_component_brl": "527.45",
+       "seed": 607,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-4828.66",
+       "base_exposure_brl": "4828.66",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "transitoria_parking",
+       "defect_index": 0,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "18394.88",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "4828.66",
+       "seed": 608,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-2025.21",
+       "base_exposure_brl": "2025.21",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_ineligible_credit_desc",
+       "defect_index": 0,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "7715.07",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "2025.21",
+       "seed": 610,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-28198.92",
+       "base_exposure_brl": "28198.92",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "cutoff_violation",
+       "defect_index": 0,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "107424.47",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "28198.92",
+       "seed": 612,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-6195.86",
+       "base_exposure_brl": "6195.86",
+       "base_statutory_incorrect_component_brl": "991.34",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": 0.015984083363917274,
+       "defect_class": "scan_value_alteration",
+       "defect_index": 1,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "19826.75",
+       "pricing_basis": "operation_plus_autuacao",
+       "revenue_independent_component_brl": "5204.52",
+       "seed": 616,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-14453.9",
+       "base_exposure_brl": "14453.9",
+       "base_statutory_incorrect_component_brl": "2312.62",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": 0.03714711864843251,
+       "defect_class": "scan_value_alteration",
+       "defect_index": 0,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "46252.47",
+       "pricing_basis": "operation_plus_autuacao",
+       "revenue_independent_component_brl": "12141.28",
+       "seed": 618,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-5764.56",
+       "base_exposure_brl": "5764.56",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "pis_cofins_ineligible_credit",
+       "defect_index": 0,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "21960.22",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "5764.56",
+       "seed": 620,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-3539.02",
+       "base_exposure_brl": "3539.02",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "transitoria_parking",
+       "defect_index": 0,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "13482",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "3539.02",
+       "seed": 622,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-33300.56",
+       "base_exposure_brl": "33300.56",
+       "base_statutory_incorrect_component_brl": "5328.09",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": 0.09298611930218462,
+       "defect_class": "scan_value_alteration",
+       "defect_index": 0,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "106561.8",
+       "pricing_basis": "operation_plus_autuacao",
+       "revenue_independent_component_brl": "27972.47",
+       "seed": 626,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-1099.41",
+       "base_exposure_brl": "1099.41",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "cutoff_violation",
+       "defect_index": 1,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "4188.24",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "1099.41",
+       "seed": 627,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-21645.68",
+       "base_exposure_brl": "21645.68",
+       "base_statutory_incorrect_component_brl": "3463.31",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": 0.05775869786392284,
+       "defect_class": "scan_value_alteration",
+       "defect_index": 1,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "69266.19",
+       "pricing_basis": "operation_plus_autuacao",
+       "revenue_independent_component_brl": "18182.37",
+       "seed": 641,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-17260.6",
+       "base_exposure_brl": "17260.6",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_cutoff_delivery",
+       "defect_index": 2,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "65754.68",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "17260.6",
+       "seed": 642,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-15227.02",
+       "base_exposure_brl": "15227.02",
+       "base_statutory_incorrect_component_brl": "2436.32",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": 0.04507246526529194,
+       "defect_class": "scan_value_alteration",
+       "defect_index": 1,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "48726.45",
+       "pricing_basis": "operation_plus_autuacao",
+       "revenue_independent_component_brl": "12790.7",
+       "seed": 643,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-12417.8",
+       "base_exposure_brl": "12417.8",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "cutoff_violation",
+       "defect_index": 0,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "47305.9",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "12417.8",
+       "seed": 644,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-11951.76",
+       "base_exposure_brl": "11951.76",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_ineligible_credit_desc",
+       "defect_index": 0,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "45530.53",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "11951.76",
+       "seed": 645,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-13967.17",
+       "base_exposure_brl": "13967.17",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_ineligible_credit_desc",
+       "defect_index": 1,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "53208.27",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "13967.17",
+       "seed": 647,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-57369.49",
+       "base_exposure_brl": "57369.49",
+       "base_statutory_incorrect_component_brl": "9179.12",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": 0.13435154860525625,
+       "defect_class": "scan_value_alteration",
+       "defect_index": 1,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "183582.37",
+       "pricing_basis": "operation_plus_autuacao",
+       "revenue_independent_component_brl": "48190.37",
+       "seed": 649,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-11993.43",
+       "base_exposure_brl": "11993.43",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_ineligible_credit_desc",
+       "defect_index": 1,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "45689.25",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "11993.43",
+       "seed": 650,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-589.12",
+       "base_exposure_brl": "589.12",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "transitoria_parking",
+       "defect_index": 0,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "2244.28",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "589.12",
+       "seed": 653,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-7405.9",
+       "base_exposure_brl": "7405.9",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_ineligible_credit_desc",
+       "defect_index": 2,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "28212.97",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "7405.9",
+       "seed": 653,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-1215.38",
+       "base_exposure_brl": "1215.38",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "cutoff_violation",
+       "defect_index": 0,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "4630",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "1215.38",
+       "seed": 654,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-12612.58",
+       "base_exposure_brl": "12612.58",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "pis_cofins_ineligible_credit",
+       "defect_index": 1,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "48047.94",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "12612.58",
+       "seed": 654,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-36399.9",
+       "base_exposure_brl": "36399.9",
+       "base_statutory_incorrect_component_brl": "5823.98",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": 0.08212106630411918,
+       "defect_class": "scan_value_alteration",
+       "defect_index": 0,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "116479.67",
+       "pricing_basis": "operation_plus_autuacao",
+       "revenue_independent_component_brl": "30575.92",
+       "seed": 655,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-6939.16",
+       "base_exposure_brl": "6939.16",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_ineligible_credit_desc",
+       "defect_index": 2,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "26434.88",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "6939.16",
+       "seed": 657,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-12530.89",
+       "base_exposure_brl": "12530.89",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_ineligible_credit_desc",
+       "defect_index": 2,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "47736.72",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "12530.89",
+       "seed": 658,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "-15416.76",
+       "base_exposure_brl": "15416.76",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_cutoff_delivery",
+       "defect_index": 0,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "58730.52",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "15416.76",
+       "seed": 660,
+       "sign_in_a_minus_b": -1
+      }
+     ],
+     "point_series_from_decomposition_brl": {
+      "0.01": "-6030.831166666666666666666667",
+      "0.5": "-6452.270333333333333333333334",
+      "1": "-6452.270333333333333333333334",
+      "2": "-6452.270333333333333333333334"
+     },
+     "presentation_nonzero_contributions": 0,
+     "revenue_dependent_nonzero_contributions": 9,
+     "what": "exact world-level decomposition of the a-minus-b contrast into differentially missed injected-defect exposure plus the scorer's false-positive rework term",
+     "zero_revenue_mathematical_limit": {
+      "exposure_term_per_world_brl": "-5555.4285",
+      "point_per_world_brl": "-5947.095166666666666666666667",
+      "status": "arithmetic limit of the scorer under uniform down-scaling, not a plausible company"
+     }
+    },
+    "reading": {
+     "all_tested_companion_points_satisfy_condition": true,
+     "all_tested_decisions_equal_registered_direction": true,
+     "base_reproduces_registered_ci95": true,
+     "base_reproduces_registered_point": true,
+     "low_scale_point_moves": true,
+     "maximum_absolute_point_movement_in_tested_grid": 421.4391666666661,
+     "movement_is_cap_arithmetic_not_provider_noise": true,
+     "plateau_is_exact_for_scale_at_least_0.5": true
+    },
+    "registered_ci95": [
+     -9470.300166666666,
+     -3918.1433333333334
+    ],
+    "registered_point": -6452.270333333333,
+    "scale_series": [
+     {
+      "ci95": [
+       -8683.743,
+       -3749.0265
+      ],
+      "companion_point_condition_holds": true,
+      "decision": "opposite_direction",
+      "decomposition_reproduces_contrast_point": true,
+      "n_worlds": 60,
+      "point": -6030.831166666667,
+      "point_from_exposure_decomposition": -6030.831166666667,
+      "point_minus_registered_point": 421.4391666666661,
+      "revenue_scale_factor": "0.01"
+     },
+     {
+      "ci95": [
+       -9470.300166666666,
+       -3918.1433333333334
+      ],
+      "companion_point_condition_holds": true,
+      "decision": "opposite_direction",
+      "decomposition_reproduces_contrast_point": true,
+      "n_worlds": 60,
+      "point": -6452.270333333333,
+      "point_from_exposure_decomposition": -6452.270333333333,
+      "point_minus_registered_point": 0.0,
+      "revenue_scale_factor": "0.5"
+     },
+     {
+      "ci95": [
+       -9470.300166666666,
+       -3918.1433333333334
+      ],
+      "companion_point_condition_holds": true,
+      "decision": "opposite_direction",
+      "decomposition_reproduces_contrast_point": true,
+      "n_worlds": 60,
+      "point": -6452.270333333333,
+      "point_from_exposure_decomposition": -6452.270333333333,
+      "point_minus_registered_point": 0.0,
+      "revenue_scale_factor": "1"
+     },
+     {
+      "ci95": [
+       -9470.300166666666,
+       -3918.1433333333334
+      ],
+      "companion_point_condition_holds": true,
+      "decision": "opposite_direction",
+      "decomposition_reproduces_contrast_point": true,
+      "n_worlds": 60,
+      "point": -6452.270333333333,
+      "point_from_exposure_decomposition": -6452.270333333333,
+      "point_minus_registered_point": 0.0,
+      "revenue_scale_factor": "2"
+     }
+    ]
+   },
+   "primary": {
+    "cell": {
+     "a": "ocr_rules_book4",
+     "b": "agent_v2_fixed+glm-flash",
+     "mode": "permissive",
+     "noise": "clean",
+     "pool": "v22_subtle",
+     "slice": "all"
+    },
+    "exposure_decomposition": {
+     "base_exposure_term_per_world_brl": "7888.774666666666666666666667",
+     "base_point_from_decomposition_brl": "7513.774666666666666666666667",
+     "by_class_and_pricing_basis": [
+      {
+       "base_contribution_per_world_brl": "-848.8133333333333333333333333",
+       "base_contribution_total_brl": "-25464.4",
+       "defect_class": "cutoff_violation",
+       "n_contributions": 1,
+       "pricing_basis": "substantive"
+      },
+      {
+       "base_contribution_per_world_brl": "23.611",
+       "base_contribution_total_brl": "708.33",
+       "defect_class": "expense_personal_mixed",
+       "n_contributions": 2,
+       "pricing_basis": "substantive"
+      },
+      {
+       "base_contribution_per_world_brl": "-72.94766666666666666666666667",
+       "base_contribution_total_brl": "-2188.43",
+       "defect_class": "pis_cofins_ineligible_credit",
+       "n_contributions": 1,
+       "pricing_basis": "substantive"
+      },
+      {
+       "base_contribution_per_world_brl": "8440.624",
+       "base_contribution_total_brl": "253218.72",
+       "defect_class": "scan_cutoff_delivery",
+       "n_contributions": 15,
+       "pricing_basis": "substantive"
+      },
+      {
+       "base_contribution_per_world_brl": "1074.967",
+       "base_contribution_total_brl": "32249.01",
+       "defect_class": "scan_ineligible_credit_desc",
+       "n_contributions": 4,
+       "pricing_basis": "substantive"
+      },
+      {
+       "base_contribution_per_world_brl": "153.9236666666666666666666667",
+       "base_contribution_total_brl": "4617.71",
+       "defect_class": "scan_personal_expense",
+       "n_contributions": 14,
+       "pricing_basis": "substantive"
+      },
+      {
+       "base_contribution_per_world_brl": "-516.7126666666666666666666667",
+       "base_contribution_total_brl": "-15501.38",
+       "defect_class": "scan_value_alteration",
+       "n_contributions": 1,
+       "pricing_basis": "operation_plus_autuacao"
+      },
+      {
+       "base_contribution_per_world_brl": "-365.8773333333333333333333333",
+       "base_contribution_total_brl": "-10976.32",
+       "defect_class": "transitoria_parking",
+       "n_contributions": 1,
+       "pricing_basis": "substantive"
+      }
+     ],
+     "cap_threshold_scales": [
+      0.04120812618692449
+     ],
+     "false_positive_counts": {
+      "a": 2,
+      "b": 47
+     },
+     "false_positive_term_per_world_brl": "-375",
+     "n_worlds": 30,
+     "non_substantive_classes": [
+      "scan_value_alteration"
+     ],
+     "nonzero_contributions": [
+      {
+       "base_contribution_brl": "7359.8",
+       "base_exposure_brl": "7359.8",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_cutoff_delivery",
+       "defect_index": 1,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "28037.34",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "7359.8",
+       "seed": 701,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "346.2",
+       "base_exposure_brl": "346.2",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_personal_expense",
+       "defect_index": 2,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "1318.85",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "346.2",
+       "seed": 702,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "407.38",
+       "base_exposure_brl": "407.38",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "expense_personal_mixed",
+       "defect_index": 1,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "1551.92",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "407.38",
+       "seed": 704,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "18877.37",
+       "base_exposure_brl": "18877.37",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_cutoff_delivery",
+       "defect_index": 2,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "71913.8",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "18877.37",
+       "seed": 704,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "30517.19",
+       "base_exposure_brl": "30517.19",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_cutoff_delivery",
+       "defect_index": 1,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "116255.97",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "30517.19",
+       "seed": 705,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "-2188.43",
+       "base_exposure_brl": "2188.43",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "pis_cofins_ineligible_credit",
+       "defect_index": 0,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "8336.88",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "2188.43",
+       "seed": 706,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "7049.55",
+       "base_exposure_brl": "7049.55",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_ineligible_credit_desc",
+       "defect_index": 1,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "26855.44",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "7049.55",
+       "seed": 706,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "14772.52",
+       "base_exposure_brl": "14772.52",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_cutoff_delivery",
+       "defect_index": 2,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "56276.28",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "14772.52",
+       "seed": 706,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "490.76",
+       "base_exposure_brl": "490.76",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_personal_expense",
+       "defect_index": 0,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "1869.55",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "490.76",
+       "seed": 707,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "9806.56",
+       "base_exposure_brl": "9806.56",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_ineligible_credit_desc",
+       "defect_index": 1,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "37358.31",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "9806.56",
+       "seed": 707,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "9641.69",
+       "base_exposure_brl": "9641.69",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_ineligible_credit_desc",
+       "defect_index": 1,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "36730.25",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "9641.69",
+       "seed": 712,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "24378.54",
+       "base_exposure_brl": "24378.54",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_cutoff_delivery",
+       "defect_index": 2,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "92870.64",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "24378.54",
+       "seed": 712,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "11302.85",
+       "base_exposure_brl": "11302.85",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_cutoff_delivery",
+       "defect_index": 1,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "43058.49",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "11302.85",
+       "seed": 713,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "-15501.38",
+       "base_exposure_brl": "15501.38",
+       "base_statutory_incorrect_component_brl": "2480.22",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": 0.04120812618692449,
+       "defect_class": "scan_value_alteration",
+       "defect_index": 0,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "49604.4",
+       "pricing_basis": "operation_plus_autuacao",
+       "revenue_independent_component_brl": "13021.16",
+       "seed": 714,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "447.52",
+       "base_exposure_brl": "447.52",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_personal_expense",
+       "defect_index": 1,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "1704.83",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "447.52",
+       "seed": 714,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "12633.18",
+       "base_exposure_brl": "12633.18",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_cutoff_delivery",
+       "defect_index": 2,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "48126.41",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "12633.18",
+       "seed": 714,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "27771.21",
+       "base_exposure_brl": "27771.21",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_cutoff_delivery",
+       "defect_index": 1,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "105795.08",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "27771.21",
+       "seed": 715,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "-10976.32",
+       "base_exposure_brl": "10976.32",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "transitoria_parking",
+       "defect_index": 0,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "41814.56",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "10976.32",
+       "seed": 716,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "419.54",
+       "base_exposure_brl": "419.54",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_personal_expense",
+       "defect_index": 2,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "1598.23",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "419.54",
+       "seed": 716,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "307.2",
+       "base_exposure_brl": "307.2",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_personal_expense",
+       "defect_index": 0,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "1170.3",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "307.2",
+       "seed": 717,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "29397.72",
+       "base_exposure_brl": "29397.72",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_cutoff_delivery",
+       "defect_index": 1,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "111991.31",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "29397.72",
+       "seed": 717,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "-25464.4",
+       "base_exposure_brl": "25464.4",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "cutoff_violation",
+       "defect_index": 0,
+       "matched_by_a": true,
+       "matched_by_b": false,
+       "operation_value_brl": "97007.23",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "25464.4",
+       "seed": 718,
+       "sign_in_a_minus_b": -1
+      },
+      {
+       "base_contribution_brl": "17338.87",
+       "base_exposure_brl": "17338.87",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_cutoff_delivery",
+       "defect_index": 2,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "66052.85",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "17338.87",
+       "seed": 718,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "156.87",
+       "base_exposure_brl": "156.87",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_personal_expense",
+       "defect_index": 1,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "597.61",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "156.87",
+       "seed": 719,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "309.07",
+       "base_exposure_brl": "309.07",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_personal_expense",
+       "defect_index": 1,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "1177.4",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "309.07",
+       "seed": 720,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "235.07",
+       "base_exposure_brl": "235.07",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_personal_expense",
+       "defect_index": 0,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "895.51",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "235.07",
+       "seed": 721,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "9723.44",
+       "base_exposure_brl": "9723.44",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_cutoff_delivery",
+       "defect_index": 1,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "37041.67",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "9723.44",
+       "seed": 721,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "467.81",
+       "base_exposure_brl": "467.81",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_personal_expense",
+       "defect_index": 1,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "1782.14",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "467.81",
+       "seed": 722,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "133.93",
+       "base_exposure_brl": "133.93",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_personal_expense",
+       "defect_index": 0,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "510.2",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "133.93",
+       "seed": 723,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "15002.42",
+       "base_exposure_brl": "15002.42",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_cutoff_delivery",
+       "defect_index": 1,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "57152.09",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "15002.42",
+       "seed": 723,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "7530.62",
+       "base_exposure_brl": "7530.62",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_cutoff_delivery",
+       "defect_index": 2,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "28688.08",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "7530.62",
+       "seed": 724,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "215.05",
+       "base_exposure_brl": "215.05",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_personal_expense",
+       "defect_index": 1,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "819.25",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "215.05",
+       "seed": 725,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "408.19",
+       "base_exposure_brl": "408.19",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_personal_expense",
+       "defect_index": 2,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "1555.02",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "408.19",
+       "seed": 726,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "18480.62",
+       "base_exposure_brl": "18480.62",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_cutoff_delivery",
+       "defect_index": 1,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "70402.36",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "18480.62",
+       "seed": 727,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "194.25",
+       "base_exposure_brl": "194.25",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_personal_expense",
+       "defect_index": 1,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "740",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "194.25",
+       "seed": 728,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "486.25",
+       "base_exposure_brl": "486.25",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_personal_expense",
+       "defect_index": 0,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "1852.39",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "486.25",
+       "seed": 729,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "8132.37",
+       "base_exposure_brl": "8132.37",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_cutoff_delivery",
+       "defect_index": 1,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "30980.46",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "8132.37",
+       "seed": 729,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "300.95",
+       "base_exposure_brl": "300.95",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "expense_personal_mixed",
+       "defect_index": 0,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "1146.48",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "300.95",
+       "seed": 730,
+       "sign_in_a_minus_b": 1
+      },
+      {
+       "base_contribution_brl": "5751.21",
+       "base_exposure_brl": "5751.21",
+       "base_statutory_incorrect_component_brl": "0",
+       "cap_binds_at_committed_revenue": false,
+       "cap_threshold_revenue_scale": null,
+       "defect_class": "scan_ineligible_credit_desc",
+       "defect_index": 1,
+       "matched_by_a": false,
+       "matched_by_b": true,
+       "operation_value_brl": "21909.36",
+       "pricing_basis": "substantive",
+       "revenue_independent_component_brl": "5751.21",
+       "seed": 730,
+       "sign_in_a_minus_b": 1
+      }
+     ],
+     "point_series_from_decomposition_brl": {
+      "0.01": "7576.386333333333333333333333",
+      "0.5": "7513.774666666666666666666667",
+      "1": "7513.774666666666666666666667",
+      "2": "7513.774666666666666666666667"
+     },
+     "presentation_nonzero_contributions": 0,
+     "revenue_dependent_nonzero_contributions": 1,
+     "what": "exact world-level decomposition of the a-minus-b contrast into differentially missed injected-defect exposure plus the scorer's false-positive rework term",
+     "zero_revenue_mathematical_limit": {
+      "exposure_term_per_world_brl": "7971.448666666666666666666667",
+      "point_per_world_brl": "7596.448666666666666666666667",
+      "status": "arithmetic limit of the scorer under uniform down-scaling, not a plausible company"
+     }
+    },
+    "reading": {
+     "all_tested_companion_points_satisfy_condition": null,
+     "all_tested_decisions_equal_registered_direction": true,
+     "base_reproduces_registered_ci95": true,
+     "base_reproduces_registered_point": true,
+     "low_scale_point_moves": true,
+     "maximum_absolute_point_movement_in_tested_grid": 62.61166666666668,
+     "movement_is_cap_arithmetic_not_provider_noise": true,
+     "plateau_is_exact_for_scale_at_least_0.5": true
+    },
+    "registered_ci95": [
+     3481.106333333333,
+     11841.461666666666
+    ],
+    "registered_point": 7513.774666666666,
+    "scale_series": [
+     {
+      "ci95": [
+       3551.284,
+       11881.611
+      ],
+      "companion_point_condition_holds": null,
+      "decision": "supported_direction",
+      "decomposition_reproduces_contrast_point": true,
+      "n_worlds": 30,
+      "point": 7576.386333333333,
+      "point_from_exposure_decomposition": 7576.386333333333,
+      "point_minus_registered_point": 62.61166666666668,
+      "revenue_scale_factor": "0.01"
+     },
+     {
+      "ci95": [
+       3481.106333333333,
+       11841.461666666666
+      ],
+      "companion_point_condition_holds": null,
+      "decision": "supported_direction",
+      "decomposition_reproduces_contrast_point": true,
+      "n_worlds": 30,
+      "point": 7513.774666666666,
+      "point_from_exposure_decomposition": 7513.774666666666,
+      "point_minus_registered_point": 0.0,
+      "revenue_scale_factor": "0.5"
+     },
+     {
+      "ci95": [
+       3481.106333333333,
+       11841.461666666666
+      ],
+      "companion_point_condition_holds": null,
+      "decision": "supported_direction",
+      "decomposition_reproduces_contrast_point": true,
+      "n_worlds": 30,
+      "point": 7513.774666666666,
+      "point_from_exposure_decomposition": 7513.774666666666,
+      "point_minus_registered_point": 0.0,
+      "revenue_scale_factor": "1"
+     },
+     {
+      "ci95": [
+       3481.106333333333,
+       11841.461666666666
+      ],
+      "companion_point_condition_holds": null,
+      "decision": "supported_direction",
+      "decomposition_reproduces_contrast_point": true,
+      "n_worlds": 30,
+      "point": 7513.774666666666,
+      "point_from_exposure_decomposition": 7513.774666666666,
+      "point_minus_registered_point": 0.0,
+      "revenue_scale_factor": "2"
+     }
+    ]
+   }
+  },
+  "registered_spec_control": {
+   "contrast_list_copy": {
+    "a": "ocr_rules_book4",
+    "b": "agent_v2_fixed+glm-flash",
+    "companion": {
+     "condition": "point estimate <= 0",
+     "noise": "clean",
+     "pool": "v22"
+    },
+    "noise": "clean",
+    "pool": "v22_subtle",
+    "slice": null
+   },
+   "matches_registered_analysis_cell": true
+  },
+  "scale_factors": [
+   "0.01",
+   "0.5",
+   "1",
+   "2"
+  ],
+  "two_committed_field_context": {
+   "arms_with_committed_rows_moved_by_the_field_choice": [
+    "file_as_is",
+    "flag_everything"
+   ],
+   "defects_whose_exposure_differs_between_the_fields_by_design": {
+    "confirmatory_601_660": 1,
+    "subtle_701_730": 0
+   },
+   "what": "copied scope fields from the committed two-revenue-field artifact; these are context for separation, not inputs to the scale arithmetic"
+  },
+  "what": "counterfactual uniform scaling of the committed per-row revenue input, paired with an exact defect-level explanation of when and why the H5 margin moves"
+ },
+ "schema": "malha-v23-posthoc-h5-measurement-depth-1",
+ "semantic_exposure_mechanism": {
+  "agent_found_counts_are_agent_only_counts": true,
+  "decomposition": {
+   "actual_agent_only_exposure_brl": "37575.05",
+   "agent_only_defect_count": 20,
+   "fixed_count_class_composition_adjustment_brl": "-47220.544",
+   "fixed_count_class_conditional_expectation_brl": "45690.856",
+   "identity_holds": true,
+   "naive_count_benchmark_brl": "92911.4",
+   "overall_semantic_mean_exposure_per_defect_brl": "4645.57",
+   "per_world_brl": {
+    "actual_agent_only_exposure": "1252.501666666666666666666667",
+    "class_composition_adjustment": "-1574.018133333333333333333333",
+    "naive_count_benchmark": "3097.046666666666666666666667",
+    "within_class_selection_adjustment": "-270.5268666666666666666666667"
+   },
+   "within_class_selection_adjustment_brl": "-8115.806"
+  },
+  "fixed_count_reference_enumeration": {
+   "classes_in_order": [
+    "expense_personal_mixed",
+    "scan_ineligible_credit_desc",
+    "scan_personal_expense"
+   ],
+   "count_absolute_deviation_at_least_observed": 1193879,
+   "count_at_least_observed": 1514627,
+   "count_at_most_observed": 635249,
+   "count_equal_observed": 1,
+   "counts_partition_exactly": true,
+   "fixed_count_reference_mean_brl": "45690.856",
+   "observed_exposure_brl": "37575.05",
+   "observed_is_below_reference_mean": true,
+   "observed_minus_reference_mean_brl": "-8115.806",
+   "share_absolute_deviation_at_least_observed": 0.5553248444677016,
+   "share_at_least_observed": 0.7045186348043491,
+   "share_at_most_observed": 0.2954818303389732,
+   "total_combinations": 2149875,
+   "what": "exact enumeration of independent uniform fixed-count subsets within each semantic class; a measurement reference, not a causal randomization model"
+  },
+  "n_worlds": 30,
+  "per_class": {
+   "expense_personal_mixed": {
+    "agent_only_count_fixed_by_the_decomposition": 2,
+    "class_mean_exposure_brl": "6645.442",
+    "defects_in_class": 15,
+    "distinct_subset_sums": 105,
+    "fixed_count_reference_mean_brl": "13290.884",
+    "observed_agent_only_exposure_brl": "708.33",
+    "reference_subsets": 105,
+    "within_class_selection_residual_brl": "-12582.554"
+   },
+   "scan_ineligible_credit_desc": {
+    "agent_only_count_fixed_by_the_decomposition": 4,
+    "class_mean_exposure_brl": "6967.778",
+    "defects_in_class": 15,
+    "distinct_subset_sums": 1365,
+    "fixed_count_reference_mean_brl": "27871.112",
+    "observed_agent_only_exposure_brl": "32249.01",
+    "reference_subsets": 1365,
+    "within_class_selection_residual_brl": "4377.898"
+   },
+   "scan_personal_expense": {
+    "agent_only_count_fixed_by_the_decomposition": 14,
+    "class_mean_exposure_brl": "323.49",
+    "defects_in_class": 15,
+    "distinct_subset_sums": 15,
+    "fixed_count_reference_mean_brl": "4528.86",
+    "observed_agent_only_exposure_brl": "4617.71",
+    "reference_subsets": 15,
+    "within_class_selection_residual_brl": "88.85"
+   }
+  },
+  "reading": {
+   "absolute_deviation_is_extreme_at_0.05": false,
+   "adverse_selection_is_established": false,
+   "high_value_targeting_is_supported_as_the_mechanism": false,
+   "observed_semantic_share_below_one_half": true,
+   "observed_semantic_share_copy": {
+    "ci95": [
+     0.03893610933712907,
+     0.24837307087466118
+    ],
+    "denominator": "surface_plus_semantic_recall",
+    "n_resamples": 10000,
+    "n_resamples_defined": 10000,
+    "n_resamples_denominator_negative": 0,
+    "n_resamples_denominator_positive": 10000,
+    "n_resamples_denominator_zero": 0,
+    "numerator": "net_recall_semantic",
+    "point": 0.1292154574013054,
+    "ratio_kind": "ratio of paired bootstrap means, not a mean of per-world ratios",
+    "what": "observed semantic net recovery / (surface-form + semantic net recovery)"
+   },
+   "positive_semantic_term_remains": true,
+   "selection_residual_is_extreme_low_draw_at_0.05": false,
+   "within_class_selection_adjustment_is_negative": true
+  },
+  "semantic_floor_only_defect_count": 0,
+  "surface_form_comparison": {
+   "agent_only_count": 15,
+   "agent_only_exposure_brl": "253218.72",
+   "defect_class": "scan_cutoff_delivery",
+   "defects_in_class": 15,
+   "reading": "every defect of the surface-form class is agent-only in the committed cell, so the surface-form exposure term has no within-class selection component here",
+   "selection_is_possible_in_this_frame": false,
+   "within_class_selection_residual_brl": "0"
+  },
+  "what": "exact additive decomposition of the agent-only semantic exposure into a class-agnostic count benchmark, class composition and within-class exposure selection, with an exact fixed-count reference enumeration"
+ },
+ "status": "post_hoc"
+}

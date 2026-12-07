@@ -22438,3 +22438,116 @@ the wave-21 integrated head. Reversal does not erase or rewrite stored red or
 green evidence as evidence, close or validate any wave, execute reproduction or
 an experiment, adjudicate a false positive, make an owner decision, or perform a
 release, tag, upload, publication or pull-request action.
+
+## D304 — wave-23 lane `thirdparty-replication-packet-execution-proof` — POST HOC: the wave-21 third-party packet gets a machine-checked capture/intake/attestation-boundary proof contract and a synthetic scratch rehearsal; no external party, attestation or replication evidence exists (2026-12-07)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider or model was called, no
+validation tier, docker build, container, pool regeneration, hosted workflow,
+independent clone, external-party execution or third-party command was run, no
+owner decision or human adjudication was made, no external attestation or
+external evidence was received or fabricated, and nothing was tagged, uploaded,
+submitted or opened as a pull request. No registered point, interval, decision
+or scientific status changes.
+
+- **Frozen-base bookkeeping.** This lane descends from the wave-22 integrated
+  head `76a3876505b24e3b76c41c9696735d62ab21eb9f`.
+  `results/provenance/frozen_bases.json` appends that head as the previous
+  integrated head for wave-23 work. This is append-only provenance bookkeeping
+  required by D111 once a lane descends from that head; it does not validate
+  the wave-22 head, close wave 22, move a remote ref, or edit a frozen file or
+  sealed input.
+- **Finding answered.** The wave-22 independent verifier kept container
+  reproduction debt open: no full-pool execution, no hosted container execution,
+  no third-party reproduction, no other-machine evidence and no evidence claim
+  beyond the exact wave-21-head local sample scope. D298 made the exact target
+  submittable, but readiness still left a practical proof gap between the
+  procedure and a future operator: the target-contained capture and intake
+  bytes had not been exercised together outside the originating checkout, the
+  heartbeat/interruption capture contract and intake hash/scope controls were
+  spread across unit fixtures, and the non-promoting attestation boundary was
+  not condensed into one machine-checked execution-proof artifact.
+- **Proof contract.** `scripts/thirdparty_execution_proof.py` writes
+  `results/repro/thirdparty_execution_proof/README.md` and
+  `THIRD_PARTY_EXECUTION_PROOF.json`. The generated artifact pins the exact
+  wave-21 replication target commit and tree, hashes the capture and intake
+  scripts already tracked at that target, binds the D298 readiness packet hash,
+  and names eight proof obligations: byte-identical target tooling, capture
+  execution outside the originating checkout, quiet-period heartbeat evidence,
+  no-terminal interruption rather than partial pass, subject commit/tree and
+  artifact-hash intake binding, non-promoting classifications, rejection of
+  scope/interruption/privacy/hash substitutions, and the synthetic-fixture
+  boundary. `make thirdparty-execution-proof-check` recomputes the artifact
+  byte-for-byte and runs no rehearsal. The Makefile rows are classified in
+  `scripts/lane_check_tier.py`; the check row is receipt-tier and the builder
+  remains worker-only because it writes the artifact.
+- **Synthetic scratch rehearsal.** The script's separate `rehearse` command was
+  run once in the worker clone under `.git/w23-thirdparty-execution-rehearsal/`,
+  which is scratch and not committed. It copied the exact wave-21 target bytes
+  of `scripts/thirdparty_capture.py` and
+  `scripts/thirdparty_replication_readiness.py` into a target-shaped scratch
+  tree, proved their target hashes, initialized a scratch git metadata view
+  using the worker clone's object store read-only so the target-local intake
+  could resolve the pinned commit, captured one Python one-liner, and scanned
+  the capture. The capture completed with exit zero, a heartbeat row before
+  `run_finished` and no malformed journal rows; a synthetic dead directory
+  scanned as `interrupted_no_terminal_event`. The one-liner wrote a fixture
+  receipt whose mode and outcome are `other_disclosed`; it is not a container,
+  sample, full-pool or reproduction receipt.
+- **Attestation boundary without fabrication.** The rehearsal then built a
+  clearly named synthetic schema fixture, not an attestation. Its operator id
+  and conflict text say that it is a schema fixture generated inside the
+  repository rehearsal; the independence boolean is a schema fixture value,
+  not a fact about any person or organization. It used mode `other_disclosed`,
+  pool scope `not_applicable` and outcome `other_disclosed` rather than
+  pretending a container ran. The copied target-local intake classified it as
+  `schema_valid_unauthenticated_attestation_not_verified_not_tracked`; that
+  string is a non-promoting intake classification only. The rehearsal report
+  keeps external party, network, container, validation, pool regeneration,
+  external attestation, replication evidence and tracked-evidence values false.
+  No committed file is an attestation, and no external evidence slot is filled.
+- **Negative controls and verification.** The same rehearsal rejects mutations
+  that claim a full-pool outcome on sample scope, relabel interruption without
+  interruption evidence, substitute the receipt hash, include an absolute home
+  path, deny the required independence field or name the wrong subject tree.
+  `verify-rehearsal` does not trust the report: it recomputes copied-tool and
+  capture-file hashes, rescans the capture, reruns semantic intake on the
+  schema fixture, recomputes every negative control and checks the explicit
+  boundary. Focused tests additionally mutate the report and journal in copies
+  and require verification to notice.
+- **Focused checks run.** In the worker phase the lane ran only the new check
+  script, the focused pytest files `tests/test_thirdparty_execution_proof.py`
+  and `tests/test_thirdparty_w21_readiness.py`, focused ruff on the new
+  script/test and the touched lane-tier script, selected focused lane-tier
+  tests, the one-row lane-tier probe for `thirdparty-execution-proof-check`,
+  the lane-tier build and the static lane-tier check, plus the frozen-base,
+  append-only, decision-metadata and privacy gates. The generated
+  `results/lane_check_tier/COVERAGE.json`
+  artifact records 148 targets: 37 receipt-tier, 9 closed-head-tier, 1
+  existing-gate, 13 suite and 88 worker-only. No full
+  test suite, broad validation, multi-clone reproduction, container, hosted action,
+  network replication or heavyweight experiment was run.
+- **Boundary.** This lane proves narrow mechanics of the existing packet and
+  leaves the scientific and reproduction debts exactly open. It is not a
+  third-party replication, not another-machine evidence, not hosted evidence,
+  not a full-pool or sample container run, not a verified signature, not an
+  external attestation, not tracked evidence and not evidence about a later
+  commit. A real submission still requires an independent operator, review of
+  the actual artifacts and a separate preservation decision. The read-only git
+  object view in scratch is a rehearsal substitute for an independent clone's
+  object database; it is control machinery, not clone provenance.
+
+Reversal clause: delete this entry, `scripts/thirdparty_execution_proof.py`,
+`tests/test_thirdparty_execution_proof.py`,
+`results/repro/thirdparty_execution_proof/`, the D304 Makefile targets and
+lane-tier rows/justifications/ownership entries, the D304 paragraphs of
+`docs/REPRO_POOL_RUNBOOK.md`, the wave-22 append to
+`results/provenance/frozen_bases.json` when no other retained wave-23 work
+requires that bookkeeping, and regenerate the lane-tier probe/coverage
+renderings without this lane. Reversal removes only this proof contract and
+synthetic rehearsal machinery; it does not alter frozen files, sealed inputs,
+registered results, external attestations or owner decisions, does not close
+reproduction debt, and does not create or erase any third-party execution
+evidence, because this lane created none.

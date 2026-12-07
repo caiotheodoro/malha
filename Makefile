@@ -9,6 +9,7 @@
         repro-pool-w20-currenthead-evidence-build repro-pool-w20-currenthead-evidence-check \
         repro-pool-w21-currenthead-evidence-build repro-pool-w21-currenthead-evidence-check \
         thirdparty-w21-readiness thirdparty-w21-readiness-check \
+        thirdparty-execution-proof thirdparty-execution-proof-check \
         provenance-gate frozen-gate append-only-gate decision-metadata decision-metadata-check \
         decision-metadata-gate decision-merge-order export-check release release-check release-index \
         realism-audit realism-check arxiv-package arxiv-check \
@@ -223,6 +224,12 @@ thirdparty-w21-readiness:  ## D298: write the exact wave-21-head third-party rep
 
 thirdparty-w21-readiness-check:  ## D298: exact wave-21-head third-party readiness is the deterministic readiness-only packet; no execution, attestation or third-party evidence is claimed
 	uv run python scripts/thirdparty_w21_readiness.py check
+
+thirdparty-execution-proof:  ## D304: write the third-party packet execution-proof contract only; clones nothing, runs no validation, docker, container, world or rehearsal
+	uv run python scripts/thirdparty_execution_proof.py write
+
+thirdparty-execution-proof-check:  ## D304: the execution-proof contract is deterministic and keeps synthetic rehearsal, attestation and third-party evidence boundaries distinct; runs no rehearsal or container
+	uv run python scripts/thirdparty_execution_proof.py check
 
 realism-audit:  ## D068: rebuild the generator texture audit and the v3 overlay diagnostics (minutes; no API)
 	uv run python scripts/audit_generator_realism.py

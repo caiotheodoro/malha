@@ -22,7 +22,7 @@
   "migration/revenue_field_draft/contracts_option_W.patch": "06f3ee66f7a34f48d791e074d1617ca7adfd77c8",
   "migration/revenue_field_draft/test_revenue_entry_points.py": "457a8894fa8562b80818bb13b970b609b99aa96a",
   "pyproject.toml": "49f3e1c3ed73e223ed3856f88e4c4d1e4891c929",
-  "results/provenance/frozen_bases.json": "612ff76f843cb7987862c8062a130afdff77fd2a",
+  "results/provenance/frozen_bases.json": "11cacea38eb7fa6938577fa33e3e00c893ae1ab9",
   "results/revenue_field_lineage/lineage.json": "a5a0321d28e1ad2ff652d613f788137ecb6860cb",
   "results/v22/design/confirmatory_601_660.json": "3454fd40a5c6654ff394b72f309ebe809a4a041d",
   "results/v22/design/subtle_701_730.json": "9a837ff701e51aa27e548c7da03ad80c3281ead5",

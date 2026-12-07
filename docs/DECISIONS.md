@@ -21562,3 +21562,93 @@ green evidence as evidence, does not close or validate any wave, does not
 execute container/full-pool/third-party reproduction, does not adjudicate a
 false positive, and does not perform an owner, release, tag, upload or
 publication action.
+
+## D292 — wave-22 lane `release-ci-receipt-openlayer-lawful-closure` — POST HOC: the open release-order CI layer now has a fixed-point-safe machine-readable dependency model, a live probe, exact slot-overwrite alternatives, and explicit non-substitution rules; no wave is closed and no receipt is replaced (2026-12-07)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no hosted run was
+contacted or fetched, no owner decision was made, and nothing was tagged,
+uploaded, released, submitted or opened as a pull request. No registered point,
+interval, decision or scientific status changes.
+
+- **Frozen-base bookkeeping.** `results/provenance/frozen_bases.json` appends
+  the wave-21 integrated head `16671503b1ac61336ab27584fafa1973010d8dcc` as the
+  previous integrated head for wave-22 work. This is append-only provenance
+  bookkeeping required by D111 once a lane descends from that head; it does not
+  validate the wave-21 head, repair its red hosted evidence, or edit a frozen
+  file or sealed input.
+- **Gap.** The wave-21 repair made the release-order verdict OPEN rather than
+  STALE, but the reason the CI layer remained open was still distributed across
+  D107 release layering, D190 one-slot transition rules, the fixed-point walker
+  and the D285 wave-17 admission artifact. An integrator could too easily treat
+  exact-head evidence as closure, copy preserved wave-16 bytes forward, replace
+  an active slot file without the runbook guard, or treat progress on wave 17 as
+  closure of wave 21.
+- **Machine-readable model.** `results/ci/release_ci_openlayer_model.py` writes
+  `results/ci/release_ci_openlayer/MODEL.json` and its Markdown rendering. The
+  committed model depends on no HEAD hash, so it is fixed-point-safe across the
+  commit that carries it. It binds the hashes of the ordering, validation,
+  runbook, fixed-point, slot-transition, closing-record and wave-17-admission
+  inputs; derives the D107 layer table from `scripts/release_ordering.py`;
+  derives the serialized fixed-point order from `results/ci/closure_fixedpoint.py`;
+  and records the one open wave from `results/ci/closing_record.py` rather than
+  typing a parallel copy.
+- **Exact dependency boundaries.** The model's graph separates content
+  dependencies, content-hash coverage, execution ordering, permission
+  preconditions and evidence inputs that are not sufficient for a claim. It
+  connects source/index/preflight/cross-gzip/offline-proof/downstream evidence
+  to the CI receipt layer; exact pushes to hosted observation and transactional
+  hosted receipt fetch; slot preservation or current-run continuity to the
+  slot-overwrite guard; wave-17 admission to wave-17 execution; and wave-17
+  completion to archival before any later-wave slot ownership. The wave-17 CI
+  receipt state is explicitly wave-17-scoped and does not feed a wave-21 claim.
+- **Exact slot guard.** The model now represents both alternatives already
+  enforced by `results/ci/closure_runbook.py`: an active slot file may be
+  replaced when its bytes are archived, or when they already belong to the
+  closing run being continued. The probe evaluates that guard file by file and
+  labels it overwrite permission only. It does not confuse overwrite permission
+  with greenness, freshness, wave provenance or validation.
+- **Lawful advancement.** `results/ci/release_ci_openlayer_model.py probe`
+  prints live machine-readable state and writes nothing: HEAD, branch, content
+  hash, release-order status, active-slot provenance, overwrite-guard rows, the
+  pinned wave-17 admission state, lawful actions and forbidden substitutions.
+  The committed model says leaving the CI layer open is lawful when its owning
+  preconditions are absent; collecting exact-head evidence without transferring
+  the slot is evidence advancement only; restarting release layers after source
+  movement is layer repair only; wave-17 fixed-point resume remains blocked by
+  `wave17_branch_at_fixedpoint_candidate`; and a wave-21 wave-closure claim is
+  forbidden in this tree.
+- **Non-substitution rules.** The artifact states machine-readably that wave-16
+  archived receipts are not current open-wave evidence, wave-17 closure is not
+  wave-21 closure, exact-head evidence is not release closure, green hosted
+  evidence is not a wave record, and red wave-17 evidence is failure evidence.
+  Historical bytes are never overwritten as the only copy and never copied
+  forward as current evidence.
+- **Checks.** `tests/test_release_ci_openlayer_model.py` holds the committed
+  artifact byte-for-byte to its generator, checks the derived layer and
+  fixed-point orders, pins the wave-17 admission boundary, exercises the live
+  probe without writes, and includes negative controls for removal of the
+  preservation edge, permission of a wave-21 closure claim, substitution of
+  wave-17 for wave-21, hard dependency cycles and both overwrite-guard
+  alternatives. Focused validation run in this lane: eleven tests of that file
+  pass, Ruff passes on the script and test, the artifact's own `check` exits 0,
+  and `results/ci/receipt_index.py --check` exits 0. No broad suite or hosted
+  validation is claimed by this entry.
+- **Boundary.** This lane does not close the release ordering, does not close
+  wave 17 or wave 21, does not push the wave-17 branch, does not replace or
+  archive any active receipt, does not regenerate the stale wave-21 skip
+  reconciliation or wave-19 audit artifacts, does not contact GitHub or Hugging
+  Face, does not read a credential, does not upload, does not make an owner
+  decision and does not validate the current tree. The D285 remote observation
+  remains pinned starting-state evidence, not a live branch monitor.
+
+Reversal clause: revert this entry, delete
+`results/ci/release_ci_openlayer_model.py`,
+`results/ci/release_ci_openlayer/`, and
+`tests/test_release_ci_openlayer_model.py`, and remove the wave-21 append from
+`results/provenance/frozen_bases.json`. Reversal removes only this operational
+ordering model and its bookkeeping; it does not alter a frozen file, sealed
+input, scientific result, historical receipt, wave closure, owner decision,
+upload, tag, submission or pull request.

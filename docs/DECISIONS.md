@@ -22377,3 +22377,64 @@ lane's bookkeeping is reversed, and this entry. Reversal removes only this post
 hoc boundary synthesis and lane bookkeeping; it does not alter a frozen file,
 sealed input, registered result, human verdict, owner decision, upload, tag,
 submission or pull request.
+
+## D303 — wave-22 integration — POST HOC: ten evidence-engineering checkpoints are integrated, colliding lane entries are renumbered, the wave-21 final hosted run remains red evidence, and every downstream generated consequence must be rebuilt by its owning program (2026-12-07)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no owner decision,
+human adjudication, attestation, external-evidence slot, tag, upload,
+publication, arXiv submission or pull request was made, and no registered point,
+interval, decision or scientific status changes.
+
+- **Accepted checkpoints.** This integration merges ten wave-22 worker
+  checkpoints: generated fixed-point repair; exact final-head red-evidence
+  completion; release-CI open-layer modelling; wave-17 closure admission;
+  hostile wave-21 verifier/integration audit; exact wave-21-head container
+  sample evidence and third-party readiness; false-positive adjudication
+  infrastructure; publication owner-execution dependency proof; closed-wave
+  activation census; and scientific negative-result boundary continuation. They
+  are evidence-system or post-hoc-analysis checkpoints, not ten independent
+  scientific measurements.
+- **Decision renumbering.** Every worker lane began at the same wave-21 head
+  and most used D292 locally. In integration order the entries are renumbered
+  as follows: D292 `skipreconcile-w19audit-generated-fixedpoint`; D293-D294
+  `exact-finalhead-validation-hosted-completion`; D295
+  `release-ci-receipt-openlayer-lawful-closure`; D296
+  `wave17-closure-admission-endgame`; D297
+  `adversarial-w21-verifier-integration-audit`; D298
+  `container-replication-currenthead-deepening`; D299
+  `h5-falsepositive-adjudication-infrastructure`; D300
+  `publication-owner-execution-dependency-proof`; D301
+  `closedwave-experiment-lawful-activation`; and D302
+  `scientific-depth-negative-result-continuation`. Lane scripts and focused
+  tests carrying a lane-decision identity are updated to the same allocation.
+  No wave-21 or earlier entry is edited.
+- **Red evidence boundary.** Hosted run `47710382492` of exact wave-21 head
+  `16671503b1ac61336ab27584fafa1973010d8dcc` remains completed failure evidence
+  only. Its four generated-artifact failures are repaired as generated-evidence
+  staleness, not by weakening a gate. No green exact-head claim is made for wave
+  21, for any worker branch, or for this integration until a completed exact-head
+  validation run lawfully produces one.
+- **Generated cascade rule.** Because the renumbering and merged lane inputs
+  change decision-sensitive artifacts, the integration must regenerate the
+  lane-specific artifacts, skip reconciliation, wave-19 audit, provenance,
+  revenue-field cascade, release indexes, paper/arXiv evidence, Hugging Face
+  proof cascade, publication package and owner dossier by their owning programs.
+  Copied bytes are not validation; a stale artifact remains a defect until its
+  own check passes.
+- **Open debts preserved.** Wave 17 remains open and blocked before the first
+  manually reviewed candidate push. Release ordering remains open at the CI
+  layer unless exact current-head receipts lawfully close it; historical or
+  archived receipt bytes are not overwritten and are not current evidence.
+  Full-pool, hosted and third-party reproduction, owner decisions and
+  attestations, external evidence and human false-positive adjudication remain
+  open. The closed-wave experiment remains unexecuted while no lawful exact
+  current-byte pair exists.
+
+Reversal clause: revert this integration merge series and this entry, restoring
+the wave-21 integrated head. Reversal does not erase or rewrite stored red or
+green evidence as evidence, close or validate any wave, execute reproduction or
+an experiment, adjudicate a false positive, make an owner decision, or perform a
+release, tag, upload, publication or pull-request action.

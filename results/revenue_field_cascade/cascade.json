@@ -123,6 +123,7 @@
     "entry_points_agree_by_default": false,
     "execution_package_artifact_rebuild_order": [
      "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
+     "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
      "results/v22/posthoc_art12/art12_reading.json",
      "results/v22/posthoc_revenue_base/revenue_base.json",
      "results/v22/posthoc_tax_base/tax_base_sensitivity.json",
@@ -135,8 +136,7 @@
      "release/hf-v2.2/SHA256SUMS",
      "results/revenue_field_deepening/deepening.json",
      "results/owner_decision_execution_dossier/DOSSIER.json",
-     "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
-     "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json"
+     "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json"
     ],
     "forward_patch_application_in_scratch": {
      "every_forward_applied": true,
@@ -211,6 +211,7 @@
     "entry_points_agree_by_default": true,
     "execution_package_artifact_rebuild_order": [
      "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
+     "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
      "results/v22/posthoc_art12/art12_reading.json",
      "results/v22/posthoc_revenue_base/revenue_base.json",
      "results/v22/posthoc_tax_base/tax_base_sensitivity.json",
@@ -223,8 +224,7 @@
      "release/hf-v2.2/SHA256SUMS",
      "results/revenue_field_deepening/deepening.json",
      "results/owner_decision_execution_dossier/DOSSIER.json",
-     "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
-     "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json"
+     "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json"
     ],
     "forward_patch_application_in_scratch": {
      "every_forward_applied": true,
@@ -343,6 +343,7 @@
     "entry_points_agree_by_default": true,
     "execution_package_artifact_rebuild_order": [
      "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
+     "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
      "results/v22/posthoc_art12/art12_reading.json",
      "results/v22/posthoc_revenue_base/revenue_base.json",
      "results/v22/posthoc_tax_base/tax_base_sensitivity.json",
@@ -355,8 +356,7 @@
      "release/hf-v2.2/SHA256SUMS",
      "results/revenue_field_deepening/deepening.json",
      "results/owner_decision_execution_dossier/DOSSIER.json",
-     "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
-     "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json"
+     "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json"
     ],
     "forward_patch_application_in_scratch": {
      "every_forward_applied": true,

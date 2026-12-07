@@ -238,6 +238,27 @@
     "union_equals_full_move": true
    }
   },
+  "frozen_or_sealed_path_basis": {
+   "frozen_paths": [
+    "src",
+    "taxonomy.json",
+    "CONTRACTS.md",
+    "AGENTS.md",
+    "PRE-REGISTRATION.md",
+    "PRE-REGISTRATION-V2.md",
+    "PRE-REGISTRATION-V3.md"
+   ],
+   "sealed_paths": [
+    "results/v22/prereg_v3_provenance.json",
+    "results/v22/prereg_v3_contrasts.json",
+    "results/v22/design",
+    "results/v22/episodes_v22.jsonl",
+    "results/v22/episodes_frontier.jsonl",
+    "results/v2/episodes_v21.jsonl",
+    "results/v2/episodes_api.jsonl"
+   ],
+   "source": "scripts/release_gate.py FROZEN_PATHS and SEALED_PATHS"
+  },
   "objects": {
    "base_is_ancestor_of_candidate": true,
    "base_present": true,

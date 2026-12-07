@@ -61,6 +61,11 @@ def test_candidate_move_and_rollback_layers_are_machine_priced() -> None:
     assert push["segment_file_path_overlap"]["union_equals_full_move"] is True
     assert push["frozen_or_sealed_paths_in_full_move"] == []
     assert push["receipts_closed_rows_at_candidate"] == 0
+    basis = data["facts"]["frozen_or_sealed_path_basis"]
+    assert basis["source"] == "scripts/release_gate.py FROZEN_PATHS and SEALED_PATHS"
+    assert "src" in basis["frozen_paths"]
+    assert "results/v22/episodes_v22.jsonl" in basis["sealed_paths"]
+    assert "results/v2/episodes_v21.jsonl" in basis["sealed_paths"]
 
     rollback = {x["label"]: x for x in data["hypothetical_rollback_consequences"]}
     assert rollback["pre_candidate_red_open_head"]["target"] == RED_OPEN_HEAD

@@ -38,31 +38,19 @@ BASE = "12434422b230c4c2fd244ee0775c91ddc9e9e42e"
 W21_INTEGRATED_HEAD = "16671503b1ac61336ab27584fafa1973010d8dcc"
 BLOCKING_PUSH_COMMAND = "git push origin HEAD:refs/heads/hillclimb/w17-integrated-malha"
 
-FROZEN_OR_SEALED = (
-    "src/",
-    "taxonomy.json",
-    "CONTRACTS.md",
-    "AGENTS.md",
-    "PRE-REGISTRATION.md",
-    "PRE-REGISTRATION-V2.md",
-    "PRE-REGISTRATION-V3.md",
-    "results/v2/",
-    "results/v22/",
-)
-
-
-def _load_admission_module():
-    spec = importlib.util.spec_from_file_location(
-        "_w17_candidate_push_endgame_admission",
-        ROOT / "scripts" / "w17_closure_resume_admission.py",
-    )
+def _load_script(module_name: str, relpath: str):
+    spec = importlib.util.spec_from_file_location(module_name, ROOT / relpath)
     mod = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = mod
     spec.loader.exec_module(mod)
     return mod
 
 
-adm = _load_admission_module()
+adm = _load_script("_w17_candidate_push_endgame_admission", "scripts/w17_closure_resume_admission.py")
+release_gate = _load_script("_w17_candidate_push_endgame_release_gate", "scripts/release_gate.py")
+FROZEN_PATHS = tuple(release_gate.FROZEN_PATHS)
+SEALED_PATHS = tuple(release_gate.SEALED_PATHS)
+FROZEN_OR_SEALED = FROZEN_PATHS + SEALED_PATHS
 
 
 def sha256(data: bytes) -> str:
@@ -118,9 +106,8 @@ def name_status(old: str, new: str) -> list[dict]:
 
 def frozen_path(path: str) -> bool:
     for item in FROZEN_OR_SEALED:
-        if item.endswith("/") and path.startswith(item):
-            return True
-        if not item.endswith("/") and path == item:
+        item = item.rstrip("/")
+        if path == item or path.startswith(item + "/"):
             return True
     return False
 
@@ -392,6 +379,11 @@ def collect() -> tuple[dict, list[str]]:
             "reason_code": "wave17_admission_depends_on_wave17_ref_and_fixedpoint_objects",
         },
         "facts": {
+            "frozen_or_sealed_path_basis": {
+                "source": "scripts/release_gate.py FROZEN_PATHS and SEALED_PATHS",
+                "frozen_paths": list(FROZEN_PATHS),
+                "sealed_paths": list(SEALED_PATHS),
+            },
             "objects": object_facts,
             "remote_refs": {
                 "wave_branch_ref": WAVE_REF,

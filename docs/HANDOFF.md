@@ -75,6 +75,14 @@
 >   forgiveness vertex or partial selection can reverse H5 inside the one-sided
 >   frame, the semantic/format recall split is invariant to rework-only forgiveness,
 >   and the audit sample still supplies design scale rather than an uphold rate.
+>   The cross-domain scientific boundary of those accounts is joined in
+>   `results/v22_scientific_boundary/SUMMARY.md` (post hoc, lane
+>   `scientific-depth-negative-result-continuation`, check with `uv run python
+>   scripts/posthoc_scientific_boundary.py --check`): oracle-seed exclusion leaves
+>   the H5 companion point condition in force but does not repair the companion-pool oracle guard;
+>   committed revenue-field movement follows an exact scorer-credit
+>   mechanism outside the registered contrast rows; and the positive semantic term
+>   remains bounded by the share, stress and false-positive negative results.
 >   The H1 mean and the H5 reading also depend on a price that is not statutory
 >   (post hoc, D097, `results/v22/posthoc_tax_base/SUMMARY.md`): the substantive
 >   term of the loss takes the document value as the principal where `CONTRACTS.md`

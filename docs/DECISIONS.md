@@ -22268,3 +22268,112 @@ Reversal clause: delete this entry and restore the D287 versions of
 removes the widened census and machine-readable summary but no experiment
 evidence, because this lane wrote none; it does not edit frozen files, hide red
 evidence, close a wave, promote a check or make an owner decision.
+
+## D302 — wave-22 lane `scientific-depth-negative-result-continuation` — POST HOC: one generated scientific boundary joins H5 companion oracle sensitivity, the exact revenue-field scorer-credit mechanism, semantic/format robustness and negative-result treatment; no registered reading moves (2026-12-07)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider or model
+was called, no human false-positive verdict was written or inferred, no owner
+decision was made, and nothing was tagged, uploaded, submitted or opened as a
+pull request. No registered point, interval, decision or scientific status
+changes. This is post hoc and not a registered sensitivity analysis.
+
+- **Frozen-base bookkeeping.** This lane descends from the wave-21 integrated
+  head `16671503b1ac61336ab27584fafa1973010d8dcc`. Before the lane's first
+  commit, `scripts/frozen_base.py advance --ref
+  origin/hillclimb/w21-integrated-malha` appended that exact commit to
+  `results/provenance/frozen_bases.json` by the mechanism the record names.
+  The append is provenance bookkeeping only: it does not close or validate
+  wave 21, does not alter a frozen file or sealed input, and does not move a
+  remote ref.
+- **Gap.** The wave-21 false-positive lattice bounded adjudication leverage,
+  the semantic-utility artifact separated share questions, and the revenue
+  artifacts separated the two revenue fields. Three scientific boundaries were
+  still easy to collapse across those artifacts: the H5 companion point
+  condition is numerically strong while its pool guard fails; the registered
+  builder carries oracle-exclusion sensitivity for hypotheses whose primary
+  cell is on the failed pool but not for the H5 companion half; and the revenue-field movement
+  was known in aggregate without one joined mechanism-and-claim boundary
+  against the registered arms.
+- **Addition.** `scripts/posthoc_scientific_boundary.py` reads only committed
+  rows and committed artifacts named in its input hash table. It writes
+  `results/v22_scientific_boundary/scientific_boundary.json` and
+  `results/v22_scientific_boundary/SUMMARY.md`. It builds no world, runs no
+  episode and is not a step of `scripts/rebuild_v22.sh`.
+- **H5 companion oracle sensitivity.** The script recomputes the registered
+  companion control from the committed rows as a control, then repeats it with
+  every oracle-failed companion world excluded together and one at a time. The
+  companion point remains negative and the registered point condition remains
+  in force under every listed exclusion; negative companion deltas are also
+  present outside the failed set. This bounds the claim that the failed worlds
+  drive the numerical inversion condition. It does not repair the companion
+  pool oracle guard, does not make the exclusion a registered sensitivity, and
+  leaves H5 exploratory for the committed guard reason.
+- **Revenue-field mechanism sensitivity.** At each revenue-sensitive world the
+  script rescores only the committed rows of that world on the two committed
+  revenue fields with the frozen scorer. The mechanism chain is exact in those
+  rows: the fields differ, a presentation-priced defect is revenue-sensitive,
+  and a loss moves exactly when that defect is not scorer-credited. Merely
+  claiming the class is distinguished from scorer credit; the moving control
+  arm that prints the class is still uncredited. The moving rows remain the
+  non-registered control arms already named by the revenue artifact, with no
+  overlap with registered H1-H5 contrast arms and no moved row
+  in a registered pool/noise/arm cell. The subtle primary pool has no
+  revenue-sensitive exposure in the committed artifact. This is a committed-row
+  mechanism boundary, not evidence that a future revenue migration is irrelevant.
+- **Semantic/format robustness.** The synthesis copies the committed semantic
+  utility scorecard and false-positive consequence readings exactly. The
+  positive cost-weighted semantic recovery remains distinct from the facts
+  that the observed semantic share is below one half, the reference-component
+  ordering is unresolved, the semantic reference level is assumed rather than
+  an arm, and the semantic slice is not robust under every named false-positive
+  or reference-level stress. Rework-only false-positive forgiveness remains
+  unable to move the semantic/format recall split or reverse the registered
+  direction inside the committed one-sided frame. These are negative robustness
+  and unresolved-boundary results, not equivalence proofs, truth verdicts or
+  blanket nulls.
+- **Generated claim boundary.** The artifact computes statuses for
+  `h5_is_confirmatory_registered_evidence`,
+  `oracle_failed_worlds_drive_companion_inversion`,
+  `oracle_exclusion_repairs_the_failed_guard`,
+  `revenue_field_moves_registered_contrast_rows`,
+  `revenue_field_is_irrelevant_to_all_losses`,
+  `revenue_movement_is_unexplained_scoring_noise`,
+  `semantic_utility_dominates_surface_recovery`,
+  `semantic_result_is_blanket_robust`,
+  `false_positive_adjudication_can_reverse_h5`,
+  `false_positive_adjudication_moves_semantic_format_split`,
+  `unresolved_component_ordering_means_no_semantic_gain`,
+  `negative_results_are_caveats_that_may_be_omitted`, and
+  `posthoc_boundary_synthesis_is_confirmatory`. The generated wording keeps the
+  numerical companion robustness, the exploratory guard status, the exact
+  revenue mechanism and the positive-but-limited semantic reading beside each
+  other rather than letting one erase another.
+- **Controls.** Input hashes pin the registered analysis, contrast list,
+  committed episode rows, revenue artifact, semantic-utility artifact,
+  false-positive artifact, frozen scorer source and registered-builder source.
+  Guards require exact reproduction of the committed companion control,
+  complete oracle-exclusion coverage, exact movement-if-and-only-if-uncredited
+  mechanism accounting, equality with the committed revenue moved-row keys,
+  registered-contrast separation, exact copying of the semantic and
+  false-positive readings, the machine-only execution boundary and framing
+  consistency. `tests/test_posthoc_scientific_boundary.py` rebuilds the outputs
+  in memory and mutates the artifact in memory to show that the wording and
+  guards move. A guard failure requires a new dated entry and rewording, not
+  silent prose repair.
+- **Not done here.** No human adjudication, owner decision, revenue migration,
+  fresh world, fresh episode, model or provider call, registered rescoring,
+  paper or README edit, tag, upload, publication or pull request was performed.
+  The artifact does not measure truth outside the scorer's injected-defect
+  frame, does not decide which revenue field the statute means, and does not
+  turn negative robustness into equivalence.
+
+Reversal clause: delete `scripts/posthoc_scientific_boundary.py`,
+`results/v22_scientific_boundary/`,
+`tests/test_posthoc_scientific_boundary.py`, the pointer in `docs/HANDOFF.md`,
+the final wave-21 entry of `results/provenance/frozen_bases.json` when this
+lane's bookkeeping is reversed, and this entry. Reversal removes only this post
+hoc boundary synthesis and lane bookkeeping; it does not alter a frozen file,
+sealed input, registered result, human verdict, owner decision, upload, tag,
+submission or pull request.

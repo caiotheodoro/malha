@@ -1,0 +1,1424 @@
+{
+ "claim_boundary": {
+  "sentences": [
+   {
+    "claim": "H5 is confirmatory registered evidence.",
+    "id": "h5_is_confirmatory_registered_evidence",
+    "safe_wording": "H5 has a supported numerical reading in the committed registered analysis, but its evidential status is exploratory because the companion-pool oracle guard failed.",
+    "status": "forbidden"
+   },
+   {
+    "claim": "The H5 companion inversion condition depends on the oracle-failed worlds.",
+    "id": "oracle_failed_worlds_drive_companion_inversion",
+    "safe_wording": "Post hoc exclusion of the oracle-failed companion worlds leaves the companion point negative and the point condition in force; that sensitivity does not repair the guard.",
+    "status": "contradicted"
+   },
+   {
+    "claim": "Dropping the oracle-failed worlds repairs the failed oracle guard.",
+    "id": "oracle_exclusion_repairs_the_failed_guard",
+    "safe_wording": "Do not write that exclusion repairs the guard: the guard failure is why H5 remains exploratory, and the exclusion rows are stress arithmetic only.",
+    "status": "forbidden"
+   },
+   {
+    "claim": "The revenue-field choice moves committed rows of registered H1-H5 contrasts.",
+    "id": "revenue_field_moves_registered_contrast_rows",
+    "safe_wording": "In the committed rows the revenue-sensitive movement is confined to non-registered control arms at the sensitive world; the registered H1-H5 arm set has no overlap.",
+    "status": "contradicted"
+   },
+   {
+    "claim": "The revenue-field choice is irrelevant to all losses.",
+    "id": "revenue_field_is_irrelevant_to_all_losses",
+    "safe_wording": "The field choice does move committed control-arm rows and the adoption anchor; the bounded statement is only that it does not move the committed registered contrast rows.",
+    "status": "contradicted"
+   },
+   {
+    "claim": "The committed revenue-field movement is unexplained scoring noise.",
+    "id": "revenue_movement_is_unexplained_scoring_noise",
+    "safe_wording": "The committed movement has an exact mechanism chain in the target rows: the fields differ, a presentation-priced defect is revenue-sensitive, and the loss moves exactly when that defect is uncredited.",
+    "status": "contradicted"
+   },
+   {
+    "claim": "Semantic utility is the larger share of observed surface-plus-semantic recovery.",
+    "id": "semantic_utility_dominates_surface_recovery",
+    "safe_wording": "The observed semantic share is below one half in the paired ratio-of-means frame; the positive semantic term remains, but it is not the larger share.",
+    "status": "contradicted"
+   },
+   {
+    "claim": "The semantic result survives every named stress as a resolved positive reading.",
+    "id": "semantic_result_is_blanket_robust",
+    "safe_wording": "The semantic robustness ledger is mixed: charging every false positive leaves the slice unresolved at the grid prices and the reference-level sweep is fragile.",
+    "status": "contradicted"
+   },
+   {
+    "claim": "False-positive adjudication could reverse the registered H5 direction inside the committed frame.",
+    "id": "false_positive_adjudication_can_reverse_h5",
+    "safe_wording": "Inside the one-sided rework-only frame, no category vertex or partial selection reverses the direction; this bounds adjudication leverage and says nothing about truth.",
+    "status": "contradicted"
+   },
+   {
+    "claim": "False-positive adjudication can move the semantic-versus-format recall split.",
+    "id": "false_positive_adjudication_moves_semantic_format_split",
+    "safe_wording": "Rework-only forgiveness cannot move matched-defect recall terms or the observed semantic-versus-surface utility share.",
+    "status": "contradicted"
+   },
+   {
+    "claim": "Because the component ordering is unresolved, there is no positive semantic recovery.",
+    "id": "unresolved_component_ordering_means_no_semantic_gain",
+    "safe_wording": "The ordering of reference components is unresolved, but the cost-weighted semantic recovery remains positive in the artifact's named post hoc multiplicity frame.",
+    "status": "contradicted"
+   },
+   {
+    "claim": "The negative robustness results are caveats that may be omitted.",
+    "id": "negative_results_are_caveats_that_may_be_omitted",
+    "safe_wording": "The negative robustness results are load-bearing boundaries: they constrain adjudication, semantic-share and revenue-field claims and must stay beside the positive readings.",
+    "status": "forbidden"
+   },
+   {
+    "claim": "This boundary synthesis is confirmatory.",
+    "id": "posthoc_boundary_synthesis_is_confirmatory",
+    "safe_wording": "This synthesis is post hoc and exploratory; it moves no registered reading and runs no episode, world, model or provider.",
+    "status": "forbidden"
+   }
+  ],
+  "status_vocabulary": {
+   "contradicted": "the committed fields read against the proposition",
+   "forbidden": "the proposition misstates the status of this analysis and may not be written",
+   "licensed_post_hoc": "may be written as post hoc wording, with its limits attached",
+   "not_measured": "the measurement needed for the proposition does not exist",
+   "not_resolved": "the fields do not resolve the proposition",
+   "unreadable": "a field the status reads is absent or malformed"
+  }
+ },
+ "evidential_status": "exploratory",
+ "execution_boundary": {
+  "episode_run": false,
+  "false_positive_adjudicated": false,
+  "frozen_file_or_sealed_input_edited": false,
+  "model_or_provider_called": false,
+  "owner_decision_made": false,
+  "world_built": false
+ },
+ "generated_by": "scripts/posthoc_scientific_boundary.py",
+ "guards": {
+  "report": [
+   {
+    "holds": true,
+    "id": "input_hashes_current",
+    "what": "every named committed input still has the hash the artifact was built from"
+   },
+   {
+    "holds": true,
+    "id": "h5_registered_companion_control_reproduced",
+    "what": "the recomputed all-world companion control agrees with the committed registered contrast"
+   },
+   {
+    "holds": true,
+    "id": "oracle_exclusion_scenarios_complete",
+    "what": "the all-failed and single-seed stress rows cover exactly the failed companion worlds"
+   },
+   {
+    "holds": true,
+    "id": "oracle_exclusion_reading_follows_rows",
+    "what": "the survival reading is computed from the scenario rows, not copied as prose"
+   },
+   {
+    "holds": true,
+    "id": "revenue_movement_matches_uncredited_sensitive_defect",
+    "what": "at the sensitive worlds a loss moves exactly when the revenue-sensitive defect is uncredited"
+   },
+   {
+    "holds": true,
+    "id": "revenue_mechanism_reproduces_committed_moved_rows",
+    "what": "the focused mechanism table reproduces the committed revenue artifact's moved-row keys"
+   },
+   {
+    "holds": true,
+    "id": "registered_contrasts_separated_from_revenue_movement",
+    "what": "no moved row belongs to a registered H1-H5 pool/noise/arm cell in the committed evidence"
+   },
+   {
+    "holds": true,
+    "id": "semantic_and_fp_inputs_copied_exactly",
+    "what": "the synthesis copies the committed semantic-utility and false-positive readings exactly"
+   },
+   {
+    "holds": true,
+    "id": "no_episode_world_model_verdict_or_owner_action",
+    "what": "the artifact's execution boundary remains machine-only and decision-free"
+   },
+   {
+    "holds": true,
+    "id": "framing_statuses_as_declared",
+    "what": "the claim-boundary statuses are the ones the committed fields imply"
+   }
+  ],
+  "route": {
+   "what": "a guard that does not hold requires a dated decision entry and rewording, not silent prose repair"
+  }
+ },
+ "h5_companion_oracle_sensitivity": {
+  "companion_cell": {
+   "a": "ocr_rules_book4",
+   "b": "agent_v2_fixed+glm-flash",
+   "mode": "permissive",
+   "noise": "clean",
+   "pool": "v22",
+   "slice": "all"
+  },
+  "companion_condition": "point estimate <= 0",
+  "companion_pool_oracle": {
+   "oracle_failed_seeds": [
+    635,
+    647
+   ],
+   "oracle_missed": [
+    [
+     635,
+     "[\"j100_vs_i155_break\"]"
+    ],
+    [
+     647,
+     "[\"j100_vs_i155_break\"]"
+    ]
+   ],
+   "oracle_pass": false
+  },
+  "delta_accounting": {
+   "mean_delta_control_point_recomputed": -6452.270333333333,
+   "n_shared_worlds": 60,
+   "negative_worlds_outside_oracle_failed_set": 51,
+   "oracle_failed_worlds_include_a_negative_world": true,
+   "summed_delta_on_oracle_failed_worlds_brl": "-14967.17",
+   "summed_floor_minus_agent_delta_brl": "-387136.22"
+  },
+  "oracle_failed_world_rows": [
+   {
+    "agent_loss_brl": "18013.55",
+    "delta_direction": "zero",
+    "delta_floor_minus_agent_brl": "0.00",
+    "floor_loss_brl": "18013.55",
+    "oracle_missed_defects": [
+     "[\"j100_vs_i155_break\"]"
+    ],
+    "seed": 635
+   },
+   {
+    "agent_loss_brl": "36114.74",
+    "delta_direction": "negative",
+    "delta_floor_minus_agent_brl": "-14967.17",
+    "floor_loss_brl": "21147.57",
+    "oracle_missed_defects": [
+     "[\"j100_vs_i155_break\"]"
+    ],
+    "seed": 647
+   }
+  ],
+  "primary_pool_oracle": {
+   "oracle_failed_seeds": [],
+   "oracle_pass": true
+  },
+  "reading": {
+   "decision_unchanged_by_every_listed_exclusion": true,
+   "exploratory_evidential_status_remains": true,
+   "guard_failure_is_erased_by_exclusion": false,
+   "point_condition_survives_every_listed_exclusion": true,
+   "point_sign_unchanged_by_every_listed_exclusion": true
+  },
+  "registered_companion_copy": {
+   "ci95": [
+    -9470.300166666666,
+    -3918.1433333333334
+   ],
+   "ci95_bca": [
+    -10087.4205,
+    -4248.134166666667
+   ],
+   "ci95_stratified": [
+    -8442.092666666667,
+    -4625.323833333333
+   ],
+   "decision": "opposite_direction",
+   "loo_range": [
+    -6561.630847457626,
+    -5576.554745762712
+   ],
+   "mean_a_shared": 681.852,
+   "mean_b_shared": 7134.122333333334,
+   "n_negative": 52,
+   "n_nonzero": 52,
+   "n_positive": 0,
+   "n_worlds": 60,
+   "perm_p": 9.999000099990002e-05,
+   "point": -6452.270333333333,
+   "sign_test_p": 4.440892098500626e-16,
+   "status": "ok"
+  },
+  "registered_evidential_status": "exploratory",
+  "registered_exploratory_reasons": [
+   "guard 6.1 failed (results/v22/design/oracle_gate_confirmatory.json)"
+  ],
+  "scenarios": [
+   {
+    "ci95": [
+     -9470.300166666666,
+     -3918.1433333333334
+    ],
+    "ci95_bca": [
+     -10087.4205,
+     -4248.134166666667
+    ],
+    "ci95_stratified": [
+     -8442.092666666667,
+     -4625.323833333333
+    ],
+    "decision": "opposite_direction",
+    "excluded_seeds": [],
+    "id": "registered_all_worlds",
+    "loo_range": [
+     -6561.630847457626,
+     -5576.554745762712
+    ],
+    "mean_a_shared": 681.852,
+    "mean_b_shared": 7134.122333333334,
+    "n_negative": 52,
+    "n_nonzero": 52,
+    "n_positive": 0,
+    "n_worlds": 60,
+    "perm_p": 9.999000099990002e-05,
+    "point": -6452.270333333333,
+    "point_condition_holds": true,
+    "sign_test_p": 4.440892098500626e-16,
+    "status": "ok"
+   },
+   {
+    "ci95": [
+     -9466.653103448276,
+     -3799.3344827586207
+    ],
+    "ci95_bca": [
+     -10157.559827586207,
+     -4136.03724137931
+    ],
+    "ci95_stratified": [
+     -8450.578793103448,
+     -4560.307758620689
+    ],
+    "decision": "opposite_direction",
+    "excluded_seeds": [
+     635,
+     647
+    ],
+    "id": "without_all_oracle_failed_worlds",
+    "loo_range": [
+     -6529.281578947368,
+     -5509.641403508772
+    ],
+    "mean_a_shared": 30.17241379310345,
+    "mean_b_shared": 6446.880172413793,
+    "n_negative": 51,
+    "n_nonzero": 51,
+    "n_positive": 0,
+    "n_worlds": 58,
+    "perm_p": 9.999000099990002e-05,
+    "point": -6416.70775862069,
+    "point_condition_holds": true,
+    "sign_test_p": 8.881784197001252e-16,
+    "status": "ok"
+   },
+   {
+    "ci95": [
+     -9597.051016949152,
+     -3967.9298305084744
+    ],
+    "ci95_bca": [
+     -10136.259830508474,
+     -4293.792372881356
+    ],
+    "ci95_stratified": [
+     -8611.886610169491,
+     -4712.608474576272
+    ],
+    "decision": "opposite_direction",
+    "excluded_seeds": [
+     635
+    ],
+    "id": "without_seed_635",
+    "loo_range": [
+     -6674.762413793103,
+     -5672.70224137931
+    ],
+    "mean_a_shared": 388.094406779661,
+    "mean_b_shared": 6949.725254237288,
+    "n_negative": 52,
+    "n_nonzero": 52,
+    "n_positive": 0,
+    "n_worlds": 59,
+    "perm_p": 9.999000099990002e-05,
+    "point": -6561.630847457627,
+    "point_condition_holds": true,
+    "sign_test_p": 4.440892098500626e-16,
+    "status": "ok"
+   },
+   {
+    "ci95": [
+     -9333.375084745763,
+     -3716.1935593220337
+    ],
+    "ci95_bca": [
+     -9961.889830508475,
+     -4048.5738983050846
+    ],
+    "ci95_stratified": [
+     -8357.511355932204,
+     -4501.106101694915
+    ],
+    "decision": "opposite_direction",
+    "excluded_seeds": [
+     647
+    ],
+    "id": "without_seed_647",
+    "loo_range": [
+     -6416.70775862069,
+     -5414.647586206896
+    ],
+    "mean_a_shared": 334.97542372881355,
+    "mean_b_shared": 6642.925423728813,
+    "n_negative": 51,
+    "n_nonzero": 51,
+    "n_positive": 0,
+    "n_worlds": 59,
+    "perm_p": 9.999000099990002e-05,
+    "point": -6307.95,
+    "point_condition_holds": true,
+    "sign_test_p": 8.881784197001252e-16,
+    "status": "ok"
+   }
+  ],
+  "what": "post hoc sensitivity of the H5 companion point condition to the worlds whose oracle guard failed; it is not a repair of that guard"
+ },
+ "inputs": {
+  "episodes": {
+   "path": "results/v22/episodes_v22.jsonl",
+   "sha256": "a6ab72b9451a13f4ec571d5d52ec239ecfe02e80d4b5e069adad0e1bb02f920a"
+  },
+  "frontier_episodes": {
+   "path": "results/v22/episodes_frontier.jsonl",
+   "sha256": "c20b8599345d4b544b1a105e0ee43e931788c3bdce9ba46ffeb3bae7c94daecf"
+  },
+  "frozen_scorer_source": {
+   "path": "src/malha/eval/scorer.py",
+   "sha256": "47f80c73ebccb14368c53b3f0a6415f92c092fc23b486a82bd1eb2a8548ed824"
+  },
+  "h5_fp_consequences": {
+   "path": "results/v22_h5_fp_consequences/h5_fp_consequences.json",
+   "sha256": "6ab4efac7ac0fbb6a8722a7634b179548e4224117a022cf601cadca9672bb75a"
+  },
+  "h5_semantic_utility": {
+   "path": "results/v22_h5_semantic_utility/h5_semantic_utility.json",
+   "sha256": "e344204602c127767153fa2f915d92585decd34adad528a7a0c565950191a2af"
+  },
+  "registered_analysis": {
+   "path": "results/v22/registered_analysis.json",
+   "sha256": "7c0936e895fe01ba369e7564c7e6b1e33f5287f14fd87e557f9ae9bafdda004b"
+  },
+  "registered_builder_source": {
+   "path": "scripts/build_v22_registered.py",
+   "sha256": "623cc159e1f2ad8f7434383e35d7e6a21acfcedc646b17b686c3041d875d4e55"
+  },
+  "registered_contrast_list": {
+   "path": "results/v22/prereg_v3_contrasts.json",
+   "sha256": "4990ea70bd2e223aa3ba07dd5403120a3a2f0797b8b2d26383aef994091a0c55"
+  },
+  "revenue_field": {
+   "path": "results/v22_revenue_field/revenue_field.json",
+   "sha256": "9d2c08f7e6e3ffa1b0e1925b142211257c74bfaff456b50bc1df6cbc3cba8480"
+  }
+ },
+ "lane": "scientific-depth-negative-result-continuation",
+ "limits": [
+  "post hoc and exploratory: every synthesis question was chosen after the v2.2 rows and earlier artifacts existed",
+  "oracle-seed exclusion is stress arithmetic, not a repair of the failed oracle guard and not a registered sensitivity",
+  "the revenue mechanism is exact only for the committed rows and sensitive worlds measured here",
+  "no movement in registered contrast rows does not decide the future revenue-field owner question",
+  "semantic/format shares are accounting shares in overlapping post hoc frames, not causal shares of the registered margin",
+  "false-positive scenario arithmetic is not truth and no finding has been adjudicated",
+  "negative robustness results bound leverage and overclaiming; they are not equivalence proofs or blanket nulls"
+ ],
+ "not_a_registered_reading": "No registered point, interval, verdict or scientific status moves. No episode, world, model or provider was run; no false-positive verdict or owner decision exists here.",
+ "revenue_field_mechanism": {
+  "boundary": {
+   "explains_committed_movement_as_mechanism_not_noise": true,
+   "proves_future_migration_irrelevant": false,
+   "registered_contrast_rows_move_on_committed_evidence": false
+  },
+  "comparison_with_committed_revenue_artifact": {
+   "artifact_moved_rows": 6,
+   "mechanism_moved_rows": 6,
+   "moved_row_keys_equal": true
+  },
+  "exposure_gate": {
+   "sensitive_defect_count": 1,
+   "sensitive_defects": [
+    {
+     "basis": "presentation",
+     "company_minus_world_brl": "1.74",
+     "defect_class": "unbalanced_entry",
+     "design": "confirmatory_601_660",
+     "on_company_json_field": "25500.54",
+     "on_world_json_field": "25498.80",
+     "pool": "v22",
+     "seed": 658
+    }
+   ]
+  },
+  "field_difference_gate": {
+   "designs_with_differing_worlds": {
+    "confirmatory_601_660": 8,
+    "subtle_701_730": 2
+   },
+   "subtle_pool_defects_whose_exposure_differs": 0
+  },
+  "miss_gate": {
+   "movement_exactly_matches_an_uncredited_sensitive_defect": true,
+   "rows": [
+    {
+     "arm": "agent_v2_fixed+glm-flash",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 1,
+     "fp": 3,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "13280.89",
+     "loss_on_world_json_field_brl": "13280.89",
+     "noise": "clean",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 2
+    },
+    {
+     "arm": "file_as_is",
+     "company_minus_world_brl": "1.74",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 3,
+     "fp": 0,
+     "loss_moves": true,
+     "loss_on_company_json_field_brl": "68049.08",
+     "loss_on_world_json_field_brl": "68047.34",
+     "noise": "clean",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": false,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": false,
+     "tp": 0
+    },
+    {
+     "arm": "flag_everything",
+     "company_minus_world_brl": "1.74",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 3,
+     "fp": 19,
+     "loss_moves": true,
+     "loss_on_company_json_field_brl": "72799.08",
+     "loss_on_world_json_field_brl": "72797.34",
+     "noise": "clean",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": false,
+     "tp": 0
+    },
+    {
+     "arm": "malha_rules",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 2,
+     "fp": 0,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "42548.54",
+     "loss_on_world_json_field_brl": "42548.54",
+     "noise": "clean",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 1
+    },
+    {
+     "arm": "malha_rules_book4",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 2,
+     "fp": 0,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "42548.54",
+     "loss_on_world_json_field_brl": "42548.54",
+     "noise": "clean",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 1
+    },
+    {
+     "arm": "ocr_rules",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 0,
+     "fp": 0,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "0.00",
+     "loss_on_world_json_field_brl": "0.00",
+     "noise": "clean",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 3
+    },
+    {
+     "arm": "ocr_rules_book4",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 0,
+     "fp": 0,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "0.00",
+     "loss_on_world_json_field_brl": "0.00",
+     "noise": "clean",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 3
+    },
+    {
+     "arm": "ocr_rules_book4_deskew",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 1,
+     "fp": 0,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "12530.89",
+     "loss_on_world_json_field_brl": "12530.89",
+     "noise": "clean",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 2
+    },
+    {
+     "arm": "ocr_rules_book4_reocr",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 1,
+     "fp": 0,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "12530.89",
+     "loss_on_world_json_field_brl": "12530.89",
+     "noise": "clean",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 2
+    },
+    {
+     "arm": "ocr_rules_deskew",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 1,
+     "fp": 0,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "12530.89",
+     "loss_on_world_json_field_brl": "12530.89",
+     "noise": "clean",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 2
+    },
+    {
+     "arm": "ocr_rules_reocr",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 1,
+     "fp": 0,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "12530.89",
+     "loss_on_world_json_field_brl": "12530.89",
+     "noise": "clean",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 2
+    },
+    {
+     "arm": "file_as_is",
+     "company_minus_world_brl": "1.74",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 3,
+     "fp": 0,
+     "loss_moves": true,
+     "loss_on_company_json_field_brl": "68049.08",
+     "loss_on_world_json_field_brl": "68047.34",
+     "noise": "mild_scan",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": false,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": false,
+     "tp": 0
+    },
+    {
+     "arm": "flag_everything",
+     "company_minus_world_brl": "1.74",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 3,
+     "fp": 19,
+     "loss_moves": true,
+     "loss_on_company_json_field_brl": "72799.08",
+     "loss_on_world_json_field_brl": "72797.34",
+     "noise": "mild_scan",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": false,
+     "tp": 0
+    },
+    {
+     "arm": "malha_rules",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 2,
+     "fp": 0,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "42548.54",
+     "loss_on_world_json_field_brl": "42548.54",
+     "noise": "mild_scan",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 1
+    },
+    {
+     "arm": "malha_rules_book4",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 2,
+     "fp": 0,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "42548.54",
+     "loss_on_world_json_field_brl": "42548.54",
+     "noise": "mild_scan",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 1
+    },
+    {
+     "arm": "ocr_rules",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 1,
+     "fp": 0,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "12530.89",
+     "loss_on_world_json_field_brl": "12530.89",
+     "noise": "mild_scan",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 2
+    },
+    {
+     "arm": "ocr_rules_book4",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 1,
+     "fp": 0,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "12530.89",
+     "loss_on_world_json_field_brl": "12530.89",
+     "noise": "mild_scan",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 2
+    },
+    {
+     "arm": "ocr_rules_book4_deskew",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 1,
+     "fp": 0,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "12530.89",
+     "loss_on_world_json_field_brl": "12530.89",
+     "noise": "mild_scan",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 2
+    },
+    {
+     "arm": "ocr_rules_book4_reocr",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 1,
+     "fp": 0,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "12530.89",
+     "loss_on_world_json_field_brl": "12530.89",
+     "noise": "mild_scan",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 2
+    },
+    {
+     "arm": "ocr_rules_deskew",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 1,
+     "fp": 0,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "12530.89",
+     "loss_on_world_json_field_brl": "12530.89",
+     "noise": "mild_scan",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 2
+    },
+    {
+     "arm": "ocr_rules_reocr",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 1,
+     "fp": 0,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "12530.89",
+     "loss_on_world_json_field_brl": "12530.89",
+     "noise": "mild_scan",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 2
+    },
+    {
+     "arm": "agent_v2_fixed+glm-flash",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 1,
+     "fp": 1,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "12780.89",
+     "loss_on_world_json_field_brl": "12780.89",
+     "noise": "noisy_scan",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 2
+    },
+    {
+     "arm": "agent_v2_vlm+glm-flash",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 1,
+     "fp": 0,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "12530.89",
+     "loss_on_world_json_field_brl": "12530.89",
+     "noise": "noisy_scan",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 2
+    },
+    {
+     "arm": "agent_v2_vlm_book4+glm-flash",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 1,
+     "fp": 4,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "13530.89",
+     "loss_on_world_json_field_brl": "13530.89",
+     "noise": "noisy_scan",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 2
+    },
+    {
+     "arm": "file_as_is",
+     "company_minus_world_brl": "1.74",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 3,
+     "fp": 0,
+     "loss_moves": true,
+     "loss_on_company_json_field_brl": "68049.08",
+     "loss_on_world_json_field_brl": "68047.34",
+     "noise": "noisy_scan",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": false,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": false,
+     "tp": 0
+    },
+    {
+     "arm": "flag_everything",
+     "company_minus_world_brl": "1.74",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 3,
+     "fp": 19,
+     "loss_moves": true,
+     "loss_on_company_json_field_brl": "72799.08",
+     "loss_on_world_json_field_brl": "72797.34",
+     "noise": "noisy_scan",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": false,
+     "tp": 0
+    },
+    {
+     "arm": "malha_rules",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 2,
+     "fp": 0,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "42548.54",
+     "loss_on_world_json_field_brl": "42548.54",
+     "noise": "noisy_scan",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 1
+    },
+    {
+     "arm": "malha_rules_book4",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 2,
+     "fp": 0,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "42548.54",
+     "loss_on_world_json_field_brl": "42548.54",
+     "noise": "noisy_scan",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 1
+    },
+    {
+     "arm": "ocr_rules",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 1,
+     "fp": 2,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "13030.89",
+     "loss_on_world_json_field_brl": "13030.89",
+     "noise": "noisy_scan",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 2
+    },
+    {
+     "arm": "ocr_rules_book4",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 1,
+     "fp": 2,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "13030.89",
+     "loss_on_world_json_field_brl": "13030.89",
+     "noise": "noisy_scan",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 2
+    },
+    {
+     "arm": "ocr_rules_book4_deskew",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 1,
+     "fp": 0,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "12530.89",
+     "loss_on_world_json_field_brl": "12530.89",
+     "noise": "noisy_scan",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 2
+    },
+    {
+     "arm": "ocr_rules_book4_reocr",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 1,
+     "fp": 2,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "13030.89",
+     "loss_on_world_json_field_brl": "13030.89",
+     "noise": "noisy_scan",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 2
+    },
+    {
+     "arm": "ocr_rules_book4_vlm",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 0,
+     "fp": 0,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "0.00",
+     "loss_on_world_json_field_brl": "0.00",
+     "noise": "noisy_scan",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 3
+    },
+    {
+     "arm": "ocr_rules_deskew",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 1,
+     "fp": 0,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "12530.89",
+     "loss_on_world_json_field_brl": "12530.89",
+     "noise": "noisy_scan",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 2
+    },
+    {
+     "arm": "ocr_rules_reocr",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 1,
+     "fp": 2,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "13030.89",
+     "loss_on_world_json_field_brl": "13030.89",
+     "noise": "noisy_scan",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 2
+    },
+    {
+     "arm": "ocr_rules_vlm",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 0,
+     "fp": 0,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "0.00",
+     "loss_on_world_json_field_brl": "0.00",
+     "noise": "noisy_scan",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 3
+    }
+   ],
+   "rows_at_sensitive_worlds": 36,
+   "rows_where_sensitive_class_is_claimed": 33,
+   "rows_where_sensitive_class_is_claimed_but_not_credited": 3,
+   "rows_where_sensitive_class_is_neither_claimed_nor_credited": 3,
+   "rows_where_sensitive_defect_is_matched": 30,
+   "rows_where_sensitive_defect_is_not_matched": 6,
+   "rows_whose_loss_moves": 6,
+   "scorer_credit_implies_the_class_was_claimed": true
+  },
+  "registered_contrast_separation": {
+   "arm_overlap": [],
+   "arms_with_moved_rows": [
+    "file_as_is",
+    "flag_everything"
+   ],
+   "h5_clean_rows_at_the_sensitive_world": [
+    {
+     "arm": "agent_v2_fixed+glm-flash",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 1,
+     "fp": 3,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "13280.89",
+     "loss_on_world_json_field_brl": "13280.89",
+     "noise": "clean",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 2
+    },
+    {
+     "arm": "ocr_rules_book4",
+     "company_minus_world_brl": "0.00",
+     "design": "confirmatory_601_660",
+     "episode": 0,
+     "file": "results/v22/episodes_v22.jsonl",
+     "fn": 0,
+     "fp": 0,
+     "loss_moves": false,
+     "loss_on_company_json_field_brl": "0.00",
+     "loss_on_world_json_field_brl": "0.00",
+     "noise": "clean",
+     "pool": "v22",
+     "seed": 658,
+     "sensitive_class_claimed_in_findings": true,
+     "sensitive_defect_class": "unbalanced_entry",
+     "sensitive_defect_matched": true,
+     "tp": 3
+    }
+   ],
+   "moved_rows_in_any_registered_h1_h5_pool_noise_arm_cell": [],
+   "registered_h1_h5_arms": [
+    "agent_v2_fixed+glm-flash",
+    "agent_v2_vlm+glm-flash",
+    "agent_v2_vlm_book4+glm-flash",
+    "ocr_rules_book4",
+    "ocr_rules_book4_deskew",
+    "ocr_rules_book4_reocr",
+    "ocr_rules_book4_vlm"
+   ]
+  },
+  "scale": {
+   "largest_absolute_committed_row_movement_brl": "1.74",
+   "largest_row_movement_over_registered_h5_margin": 0.0002315746847878146,
+   "registered_h5_primary_margin_brl_per_world": "7513.774666666666"
+  },
+  "what": "the committed mechanism chain from a revenue-field difference to a moved loss row, and its separation from the registered contrast rows"
+ },
+ "schema": "malha-v22-posthoc-scientific-boundary-1",
+ "semantic_format_negative_results": {
+  "false_positive_frame": {
+   "decision_reversal_possible_within_frame": false,
+   "recall_terms_unchanged": {
+    "gross_recall_term": 7888.774666666666,
+    "net_recall_other": -1804.351,
+    "net_recall_semantic": 1252.5016666666668,
+    "net_recall_surface_form": 8440.624
+   },
+   "shared_bootstrap_draw_cannot_fall_below_registered_scoring": true
+  },
+  "negative_result_ledger": [
+   {
+    "evidence": {
+     "decision_reversal_possible_within_frame": false,
+     "maximum_total_uplift_brl_per_world": 375.0
+    },
+    "id": "false_positive_adjudication_has_no_reversal_leverage_in_frame",
+    "kind": "negative_robustness_result",
+    "not_evidence_for": "truth or defensibility of any individual false positive",
+    "reading": "no categorical vertex or partial selection reverses the registered direction inside the one-sided rework-only frame"
+   },
+   {
+    "evidence": {
+     "semantic_share_point": 0.1292154574013054,
+     "unchanged_points_brl_per_world": {
+      "gross_recall_term": 7888.774666666666,
+      "net_recall_other": -1804.351,
+      "net_recall_semantic": 1252.5016666666668,
+      "net_recall_surface_form": 8440.624
+     }
+    },
+    "id": "false_positive_adjudication_cannot_move_recall_split",
+    "kind": "invariance_boundary",
+    "not_evidence_for": "semantic recall evidence from a false-positive claim",
+    "reading": "rework-only forgiveness leaves semantic, surface-form, other and gross recall terms unchanged"
+   },
+   {
+    "evidence": {
+     "ci95": [
+      0.03893610933712907,
+      0.24837307087466118
+     ],
+     "point": 0.1292154574013054,
+     "reading_against_one_half": "below_one_half"
+    },
+    "id": "semantic_utility_is_not_the_larger_observed_share",
+    "kind": "contradicted_overclaim",
+    "not_evidence_for": "erasing the positive cost-weighted semantic term",
+    "reading": "the observed semantic share of surface-plus-semantic recovery is below one half"
+   },
+   {
+    "evidence": {
+     "every_false_positive_r1500": "not_resolved",
+     "every_false_positive_r250": "not_resolved",
+     "reference_level_sweep": "fragile_to_reference_level"
+    },
+    "id": "semantic_result_is_not_blanket_robust",
+    "kind": "negative_robustness_result",
+    "not_evidence_for": "a blanket semantic win or a blanket semantic null",
+    "reading": "charging every false positive leaves the semantic slice unresolved and the reference-level sweep is fragile"
+   },
+   {
+    "evidence": {
+     "component_ordering": "not_resolved",
+     "reference_share_reading": "not_resolved"
+    },
+    "id": "component_ordering_remains_unresolved",
+    "kind": "unresolved_not_negative",
+    "not_evidence_for": "absence of the positive semantic recovery term",
+    "reading": "the direct reference-component difference does not resolve which component is larger"
+   },
+   {
+    "evidence": {
+     "reference_level_status": "assumed, not an arm"
+    },
+    "id": "semantic_reference_level_is_not_an_arm",
+    "kind": "measurement_boundary",
+    "not_evidence_for": "a measured repaired semantic rule",
+    "reading": "assumed, not an arm"
+   }
+  ],
+  "observed_semantic_share_reading_against_one_half": "below_one_half",
+  "observed_share": {
+   "semantic": {
+    "ci95": [
+     0.03893610933712907,
+     0.24837307087466118
+    ],
+    "point": 0.1292154574013054
+   },
+   "sum_of_points": 1.0,
+   "surface_form": {
+    "ci95": [
+     0.7522570640811644,
+     0.9611316368281817
+    ],
+    "point": 0.8707845425986946
+   }
+  },
+  "robustness_scorecard_rows": [
+   {
+    "id": "semantic_net_positive_after_holm",
+    "outcome": "positive_after_multiplicity_frame",
+    "question": "cost-weighted semantic recovery",
+    "reads": [
+     "multiple_comparison_frame.rows.semantic_net_recall_vs_zero"
+    ]
+   },
+   {
+    "id": "format_component_positive",
+    "outcome": "positive",
+    "question": "measured parser component",
+    "reads": [
+     "estimands.series_stats.parser_term"
+    ]
+   },
+   {
+    "id": "component_ordering",
+    "outcome": "not_resolved",
+    "question": "which reference component is larger",
+    "reads": [
+     "estimands.series_stats.parser_minus_semantic_component"
+    ]
+   },
+   {
+    "id": "semantic_net_interval_recipes",
+    "outcome": "stable",
+    "question": "interval-method sensitivity",
+    "reads": [
+     "interval_sensitivity.methods.net_recall_semantic"
+    ]
+   },
+   {
+    "id": "semantic_net_bootstrap_seeds",
+    "outcome": "stable",
+    "question": "bootstrap-seed sensitivity",
+    "reads": [
+     "interval_sensitivity.bootstrap_seed_sensitivity.net_recall_semantic"
+    ]
+   },
+   {
+    "id": "semantic_net_leave_one_world_out",
+    "outcome": "stable",
+    "question": "one-world deletion",
+    "reads": [
+     "interval_sensitivity.leave_one_world_out.net_recall_semantic"
+    ]
+   },
+   {
+    "id": "semantic_slice_every_false_positive_r250",
+    "outcome": "not_resolved",
+    "question": "every false positive charged at the lower grid price",
+    "reads": [
+     "semantic_slice_stress.with_every_false_positive_charged.r250"
+    ]
+   },
+   {
+    "id": "semantic_slice_every_false_positive_r1500",
+    "outcome": "not_resolved",
+    "question": "every false positive charged at the higher grid price",
+    "reads": [
+     "semantic_slice_stress.with_every_false_positive_charged.r1500"
+    ]
+   },
+   {
+    "id": "semantic_slice_reference_level_sweep",
+    "largest_rho_still_supported_direction": "0",
+    "outcome": "fragile_to_reference_level",
+    "question": "uniform semantic reference-level repair",
+    "reads": [
+     "semantic_repair_sweep.series.semantic_slice"
+    ],
+    "smallest_rho_opposite_direction": "0.4"
+   }
+  ],
+  "semantic_net_positive_after_holm": true,
+  "what": "semantic/format robustness readings joined to their negative-result and boundary treatment"
+ },
+ "status": "post_hoc",
+ "what": "cross-domain scientific boundary: H5 companion oracle sensitivity, revenue-field mechanism sensitivity, semantic/format robustness and negative-result treatment"
+}

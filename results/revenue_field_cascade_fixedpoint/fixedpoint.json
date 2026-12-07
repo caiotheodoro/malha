@@ -5,19 +5,6 @@
   {
    "command": [
     "make",
-    "revenue-field-deepening"
-   ],
-   "exit_code": 0,
-   "output_bytes_committed": false,
-   "round": 1,
-   "stage": "deepening",
-   "stderr_line_count": 0,
-   "stdout_line_count": 1,
-   "target": "revenue-field-deepening"
-  },
-  {
-   "command": [
-    "make",
     "revenue-field-execution"
    ],
    "exit_code": 0,
@@ -70,11 +57,9 @@
     "seed521_execution_readiness"
    ],
    "directly_stale_stages": [
-    "deepening",
     "execution"
    ],
    "rebuild_order": [
-    "deepening",
     "execution"
    ],
    "rebuild_order_valid": true,

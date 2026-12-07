@@ -9,6 +9,7 @@
         repro-pool-w20-currenthead-evidence-build repro-pool-w20-currenthead-evidence-check \
         repro-pool-w21-currenthead-evidence-build repro-pool-w21-currenthead-evidence-check \
         repro-pool-w22-currenthead-evidence-build repro-pool-w22-currenthead-evidence-check repro-pool-w22-currenthead-local-full \
+        hosted-container-dispatch-intake-observe hosted-container-dispatch-intake hosted-container-dispatch-intake-check \
         thirdparty-w21-readiness thirdparty-w21-readiness-check \
         provenance-gate frozen-gate append-only-gate decision-metadata decision-metadata-check \
         decision-metadata-gate decision-merge-order export-check release release-check release-index \
@@ -221,6 +222,15 @@ repro-pool-w21-currenthead-evidence-build:  ## D298: write the exact wave-21-hea
 
 repro-pool-w21-currenthead-evidence-check:  ## D298: exact wave-21-head local sample evidence is bound and full-pool/hosted/third-party evidence stays absent; runs no docker, no API and no world regeneration
 	uv run python scripts/repro_pool_w21_currenthead_evidence.py check
+
+hosted-container-dispatch-intake-observe:  ## D304: read-only pinned observation of GitHub workflow registration and remote heads; never dispatches, writes a remote ref or starts a container
+	uv run python scripts/hosted_container_dispatch_intake.py observe
+
+hosted-container-dispatch-intake:  ## D304: write the deterministic hosted/manual container dispatch intake report from the pinned observation; no network, docker or world regeneration
+	uv run python scripts/hosted_container_dispatch_intake.py write
+
+hosted-container-dispatch-intake-check:  ## D304: intake artifacts are the deterministic readiness-only rendering; no hosted container execution or pool reproduction is claimed
+	uv run python scripts/hosted_container_dispatch_intake.py check
 
 thirdparty-w21-readiness:  ## D298: write the exact wave-21-head third-party replication readiness packet only; clones nothing, runs no validation, docker, container or world
 	uv run python scripts/thirdparty_w21_readiness.py write

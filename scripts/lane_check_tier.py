@@ -230,6 +230,15 @@ TABLE = [
     row("repro-pool-w21-currenthead-evidence-build", "D298", BUILDER, WORKER,
         "writes only the static execution packet and wave-21 evidence matrix, never the execution report "
         "or receipt"),
+    # D304: pinned hosted/manual dispatch intake evidence, still no hosted execution
+    row("hosted-container-dispatch-intake-check", "D304", CHECK, RECEIPT,
+        "recomputes the pinned intake report from the committed read-only observation and git objects; "
+        "runs no network, docker, workflow dispatch, Tesseract or world regeneration; seconds"),
+    row("hosted-container-dispatch-intake", "D304", BUILDER, WORKER,
+        "writes the deterministic dispatch-intake report from the pinned observation; contacts nothing"),
+    row("hosted-container-dispatch-intake-observe", "D304", TOOL, WORKER,
+        "read-only GitHub API/git-ls-remote observation of mutable hosted intake state; never dispatches "
+        "or writes a remote ref, but contacts the network and rewrites the pinned observation"),
     row("thirdparty-w21-readiness-check", "D298", CHECK, RECEIPT,
         "recomputes the exact wave-21 third-party readiness packet and keeps it readiness-only with no "
         "execution, attestation or third-party evidence; clones nothing, runs no docker, validation tier "
@@ -608,6 +617,8 @@ WORKER_JUSTIFICATIONS = {
     "repro-pool-w21-currenthead-evidence-build": {"kind": BUILDER_WRITES},
     "repro-pool-w22-currenthead-evidence-build": {"kind": BUILDER_WRITES},
     "repro-pool-w22-currenthead-local-full": {"kind": TOOL_HOST_OR_NETWORK},
+    "hosted-container-dispatch-intake": {"kind": BUILDER_WRITES},
+    "hosted-container-dispatch-intake-observe": {"kind": TOOL_HOST_OR_NETWORK},
     "thirdparty-w21-readiness": {"kind": BUILDER_WRITES},
     "paper-pdf": {"kind": BUILDER_WRITES},
     "slot-handover-rehearsal-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
@@ -899,9 +910,12 @@ def _own_path(rel: str) -> bool:
                             "results/repro/pool_env/operator_execution_w21/",
                             "results/repro/pool_env/execution_packet_w22/",
                             "results/repro/pool_env/operator_execution_w22_full/",
+                            "results/repro/pool_env/hosted_container_dispatch_intake_w22/",
                             "results/repro/thirdparty_readiness_w21/"))
             or rel in (DOC, "scripts/lane_check_tier.py", "tests/test_lane_check_tier.py",
                        "docs/REPRO_POOL_RUNBOOK.md",
+                       "scripts/hosted_container_dispatch_intake.py",
+                       "tests/test_hosted_container_dispatch_intake.py",
                        "scripts/repro_pool_w21_currenthead_evidence.py",
                        "tests/test_repro_pool_w21_currenthead_evidence.py",
                        "scripts/repro_pool_w22_currenthead_evidence.py",

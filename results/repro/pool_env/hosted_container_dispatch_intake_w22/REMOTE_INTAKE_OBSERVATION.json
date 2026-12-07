@@ -1,0 +1,75 @@
+{
+ "schema": "malha.hosted_container_remote_intake_observation/1",
+ "decision": "D304",
+ "what": "one pinned read-only observation of GitHub workflow intake state and remote branch heads; not a dispatch and mutable after its timestamp",
+ "repository": {
+  "name": "caiotheodoro/malha",
+  "default_branch": "main",
+  "private": false,
+  "api_read_status": 200,
+  "api_read_outcome": "success"
+ },
+ "workflow_list": {
+  "endpoint": "repos/caiotheodoro/malha/actions/workflows",
+  "http_status": 200,
+  "total_count": 1,
+  "workflows": [
+   {
+    "id": 435945060,
+    "name": "repro",
+    "path": ".github/workflows/repro.yml",
+    "state": "active"
+   }
+  ]
+ },
+ "manual_workflow_lookup": {
+  "endpoint": "repos/caiotheodoro/malha/actions/workflows/repro-pool-container.yml",
+  "http_status": 404,
+  "outcome": "not_found",
+  "body_status": "404",
+  "message": "Not Found"
+ },
+ "validation_workflow_lookup": {
+  "endpoint": "repos/caiotheodoro/malha/actions/workflows/repro.yml",
+  "http_status": 200,
+  "outcome": "success",
+  "workflow_id": 435945060,
+  "path": ".github/workflows/repro.yml",
+  "state": "active"
+ },
+ "remote_heads": {
+  "hillclimb/w17-integrated-malha": {
+   "sha": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+   "ref": "refs/heads/hillclimb/w17-integrated-malha"
+  },
+  "hillclimb/w18-integrated-malha": {
+   "sha": "911a404e1a251889a5eb555436d31235933eef99",
+   "ref": "refs/heads/hillclimb/w18-integrated-malha"
+  },
+  "hillclimb/w21-integrated-malha": {
+   "sha": "16671503b1ac61336ab27584fafa1973010d8dcc",
+   "ref": "refs/heads/hillclimb/w21-integrated-malha"
+  },
+  "hillclimb/w22-integrated-malha": {
+   "sha": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
+   "ref": "refs/heads/hillclimb/w22-integrated-malha"
+  },
+  "main": {
+   "sha": "9a4f9f382e71343a59dfec393aa1ef1fe8f6a942",
+   "ref": "refs/heads/main"
+  }
+ },
+ "observed_at_utc": "2026-12-07T06:31:31Z",
+ "observer": {
+  "commands": [
+   "gh api <GET endpoint>",
+   "git ls-remote <public-remote> <branch-refs>"
+  ],
+  "dispatched_workflow": false,
+  "wrote_remote": false,
+  "downloaded_artifact": false,
+  "built_image": false,
+  "started_container": false,
+  "regenerated_world": false
+ }
+}

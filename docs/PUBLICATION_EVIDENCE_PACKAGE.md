@@ -23,8 +23,8 @@ package, not an owner decision, not a credential store and not authorization.
 
 | field | value |
 |---|---|
-| release source commit | `26fcadc5452a8b605f952f650183b5bce09824b3` |
-| release source tree | `112fbcc2fecd01abecf7255a6649336385564b4a` |
+| release source commit | `c4beb6ad22666bd4377fb2f3a952a8a614ab2984` |
+| release source tree | `5eafcbe73a73c4613a9207c06c9cd0dd5d0dba47` |
 | HF manifest names same commit | `True` |
 | HF plan names same commit | `True` |
 | generation HEAD descends from source | `True` |
@@ -35,13 +35,13 @@ the release/HF artifacts intentionally name an ancestor source commit; this pack
 
 | surface | binding |
 |---|---|
-| GitHub assets | `11` assets; aggregate `1a49cafc50f044cec734a73f64d6fe1a5b921443bd314927aa732c7105bc0e5d` |
-| GitHub RELEASE.json | `4cb80084cd6a1d412ffe1c94f8efa5d3f88603d6ceec80792b01e45a14a5354c` |
-| GitHub SHA256SUMS | `3d02e43ab9fcd37ad3a473c1fc767a828c4c064a0cf9ac68908c626ab1b3237c` |
-| HF manifest | `e33992d5abfa3b62b5965ba73ed4d4f91821fb7803b18f494f09386dfed0541b` |
-| HF SHA256SUMS | `dc3a33b086d519a7c678c7ecd0e825976aeb0889f3ead675a53f9ba09f780b38` |
-| HF commit-invariant digest | `d6c527b40b65184573faff16f417d9f22cfaa2712ee94b12464926587afd3635` |
-| HF root index files aggregate | `5be5d2b2fe187ab7ed31a68b3f1f063cfcd801783546f16559847025f35f4708` |
+| GitHub assets | `11` assets; aggregate `ea1d6835de540949a29a939b34078c54825c791d811ef178b9f97143d20e3006` |
+| GitHub RELEASE.json | `bfe65098c2bb3a6c51d20c590103fab84e074893bb926d31aaa4510361e814c5` |
+| GitHub SHA256SUMS | `1920bc7b59216fc9001424f87586257acc86d2b9edae24694ced7463a2bfdccb` |
+| HF manifest | `41c55c8896a6178c17cd1a8621e721db39bf1aa5cad113883f06e888bbb73096` |
+| HF SHA256SUMS | `f71c7a0609f40e1b287f6f2da02efca9c7b6460e5c9302ad6dd6be56a985dbda` |
+| HF commit-invariant digest | `5b62180465b82f0472e320d36eb11b8cdfb34b54ec5e1066b7b5836922af0741` |
+| HF root index files aggregate | `2ca41c20c149c7ee014f04ef7382d1c5bc7fdf55be7e7d95b19b7c7cb4407728` |
 
 The GitHub asset rows in the JSON bind every archive, snapshot, checksum
 listing and manifest to the committed `SHA256SUMS`; `SHA256SUMS` itself is

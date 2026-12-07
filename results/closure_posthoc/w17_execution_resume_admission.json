@@ -174,9 +174,9 @@
   },
   "ledger_at_candidate_sha256": "322fc5bd71f6965945a99e89ea89ccbc67f3b8f4ea56519289ca007fa6c6b6bf",
   "remote_observation": {
-   "observed_at_utc": "2026-12-06T20:41:49Z",
+   "observed_at_utc": "2026-12-07T00:53:59Z",
    "path": "results/closure_posthoc/w17_execution_resume_remote_observation.json",
-   "sha256": "83f89843168d5560d954dbfb7bd0d505c7e16f9e460c080a5838677824b32035"
+   "sha256": "9dd8338d6e72a47abafc564d13205fe47671a05635b61b563a76b2488f7156cb"
   }
  },
  "non_claims": [

@@ -405,3 +405,22 @@ def test_the_wave18_exact_head_red_run_is_stored_and_disclosed_as_failure_eviden
         "tests.test_paper_preflight::test_static_preflight_has_no_failure",
     }
     assert all(t["receipt_stored"] for t in e["tiers"])
+
+
+def test_the_wave21_exact_head_red_run_is_completed_failure_evidence_not_a_green_or_live_run():
+    pin = ft.RED_FINAL_HEADS["w21"]
+    assert pin["final_head"] == "16671503b1ac61336ab27584fafa1973010d8dcc"
+    assert pin["run_id"] == 47710382492
+    assert ft.disclosure_problems("w21") == []
+    e = ft.evidence("w21")
+    assert e["verdict"] == "final_head_run_red_stored"
+    assert e["run"]["status"] == "completed"
+    assert e["run_conclusion"] == "failure"
+    assert e["run_conclusion"] != "cancelled" and e["tests_verdict"] == "red"
+    assert set(e["failing_tests"]) == {
+        "tests.test_skip_reconciliation::test_the_committed_reconciliation_is_the_rendering_and_has_no_problem",
+        "tests.test_skip_reconciliation::test_the_gate_holds_here_slot_included",
+        "tests.test_w19_ready_verifier_audit::test_the_committed_record_is_current_and_is_its_rendering",
+        "tests.test_w19_ready_verifier_audit::test_the_record_is_wholly_compared_not_rendering_only",
+    }
+    assert all(t["receipt_stored"] and t["commit"] == pin["final_head"] for t in e["tiers"])

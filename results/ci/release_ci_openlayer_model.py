@@ -52,11 +52,13 @@ import release_ordering as ro
 OUT_DIR = HERE / "release_ci_openlayer"
 MODEL_PATH = OUT_DIR / "MODEL.json"
 README_PATH = OUT_DIR / "README.md"
-SCHEMA = "malha-release-ci-openlayer-dependency-model/4"
-PROBE_SCHEMA = "malha-release-ci-openlayer-probe/4"
-DECISION = "D333"
-LANE = "releaseci-stale-openlayer-receipt-repair"
+SCHEMA = "malha-release-ci-openlayer-dependency-model/5"
+PROBE_SCHEMA = "malha-release-ci-openlayer-probe/5"
+DECISION = "D338"
+LANE = "releaseci-receiptlayer-staleopen-endgame"
 W17_ADMISSION = "results/closure_posthoc/w17_execution_resume_admission.json"
+TERMINAL_GREEN_BINDING = "results/ci/release_ci_exacthead_green/TERMINAL_GREEN_BINDING.json"
+TERMINAL_GREEN_GENERATOR = "scripts/release_ci_exacthead_green_binding.py"
 SLOT_FILES = tuple(f"{ci.CI_DIR}/{Path(p).name}" for p in cf.SLOT_FILES)
 RECEIPT_FILES = tuple(ci.RECEIPTS)
 HARD_EDGE_TYPES = {"content_dependency", "content_hash_coverage", "execution_order", "permission_precondition"}
@@ -122,6 +124,14 @@ EDGE_SPECS = (
      "integration-head validation is scoped evidence and does not refresh a stale source index or restart the release-order cascade", "D333"),
     ("e_integration_exact_evidence_not_slot_credit", "integration_exact_head_validation_evidence", "ci_receipts_current", "evidence_input_not_sufficient",
      "integration-head validation does not write, satisfy or refresh any active receipt slot", "D333"),
+    ("e_terminal_green_exact_evidence_not_slot_credit", "terminal_green_integration_exact_head_validation_evidence", "ci_receipts_current", "evidence_input_not_sufficient",
+     "the byte-stored terminal green integration run does not write, satisfy or refresh any active receipt slot", "D338"),
+    ("e_terminal_green_exact_evidence_not_closure", "terminal_green_integration_exact_head_validation_evidence", "release_order_closed_claim", "evidence_input_not_sufficient",
+     "the byte-stored terminal green integration run is scoped evidence but not release-order closure", "D338"),
+    ("e_terminal_green_exact_evidence_not_source_refresh", "terminal_green_integration_exact_head_validation_evidence", "release_index_current", "evidence_input_not_sufficient",
+     "the byte-stored terminal green integration run does not refresh a stale source index or restart the release-order cascade", "D338"),
+    ("e_terminal_green_exact_evidence_not_wave17_tail", "terminal_green_integration_exact_head_validation_evidence", "wave17_fixedpoint_complete", "evidence_input_not_sufficient",
+     "the byte-stored terminal green integration run is not the wave-17 tail-step evidence owed by D285", "D285/D338"),
     ("e_tracked_export_not_release_closure", "tracked_exact_head_export_evidence", "release_order_closed_claim", "evidence_input_not_sufficient",
      "a tracked exact-head export is scoped historical/transport evidence and is not release-order closure", "D238/D320"),
     ("e_tracked_export_not_wave17_tail", "tracked_exact_head_export_evidence", "wave17_fixedpoint_complete", "evidence_input_not_sufficient",
@@ -138,6 +148,7 @@ REQUIRED_NON_SUBSTITUTIONS = (
     "wave17_exact_head_evidence_is_not_integration_head_validation",
     "tracked_exact_head_export_is_not_a_gate_row",
     "exact_head_evidence_does_not_refresh_release_order_source_or_slots",
+    "terminal_green_exact_head_evidence_is_scoped_not_slot_or_closure",
 )
 
 
@@ -177,6 +188,8 @@ PROGRAM_INPUTS = (
     "results/ci/closing_record.py",
     "results/ci/final_head_tests.py",
     "results/ci/final_head_export.py",
+    TERMINAL_GREEN_GENERATOR,
+    TERMINAL_GREEN_BINDING,
     W17_ADMISSION,
 )
 
@@ -261,6 +274,9 @@ def dependency_nodes() -> list[dict]:
              "a full exact-head row of the wave-17 closing commit and tree made at the wave-17 tail step"),
         node("integration_exact_head_validation_evidence", "evidence", "integration",
              "stored exact-head local or hosted validation evidence of an integration head; scoped to that exact commit and tree, never a slot receipt"),
+        node("terminal_green_integration_exact_head_validation_evidence", "evidence", "integration",
+             "the byte-stored terminal green hosted validation run of the wave-25 integrated head; scoped to that exact commit, tree and content hash, never a slot receipt",
+             TERMINAL_GREEN_BINDING),
         node("tracked_exact_head_export_evidence", "evidence", "integration",
              "a verified tracked final-head export bundle; historical/transport evidence of its subject commit and tree, never a current gate row or slot receipt"),
         node("wave21_wave_closure_claim", "claim", "wave21",
@@ -308,6 +324,11 @@ def non_substitution_rules() -> list[dict]:
          "because": "freshness is a content comparison of source and layer artifacts, while exact-head rows are external scoped observations of one commit and tree",
          "enforced_by": ["results/ci/release_ci_openlayer_model.py:release_freshness_advancement",
                          "scripts/release_ordering.py", "scripts/ci_validate.py"]},
+        {"id": "terminal_green_exact_head_evidence_is_scoped_not_slot_or_closure",
+         "rule": "the terminal green byte-stored hosted run of the wave-25 integrated head is exact scoped evidence only and does not write or credit a slot, refresh source/index state, close release ordering or close a wave",
+         "because": "receipt-layer credit is a five-axis property of active slot files, while the terminal green run is external evidence of one exact commit and tree",
+         "enforced_by": ["scripts/release_ci_exacthead_green_binding.py", "scripts/release_ordering.py",
+                         "results/ci/release_ci_openlayer_model.py"]},
         {"id": "red_wave17_evidence_is_failure_evidence",
          "rule": "stored red wave-17 hosted evidence is preserved failure evidence and validates no candidate",
          "because": "the D285 admission artifact labels it present_as_failure_evidence",
@@ -544,6 +565,47 @@ def release_freshness_advancement(status: dict) -> dict:
     }
 
 
+def terminal_green_model_fact() -> dict:
+    """The committed terminal-green binding as fixed model input, with its non-transfer effects."""
+    binding = read_json(TERMINAL_GREEN_BINDING)
+    run = binding.get("run") or {}
+    diag = binding.get("receipt_openlayer_diagnosis") or {}
+    return {
+        "artifact": TERMINAL_GREEN_BINDING,
+        "artifact_sha256": sha256(read_bytes(TERMINAL_GREEN_BINDING)),
+        "generator": TERMINAL_GREEN_GENERATOR,
+        "generator_sha256": sha256(read_bytes(TERMINAL_GREEN_GENERATOR)),
+        "run_id": run.get("id"),
+        "subject_commit": run.get("commit"),
+        "subject_branch_at_observation": run.get("branch"),
+        "verdict": binding.get("verdict"),
+        "tests_verdict": binding.get("tests_verdict"),
+        "content_tree_sha256_at_subject_commit": binding.get("content_tree_sha256_at_subject_commit"),
+        "scope": "the exact subject commit, tree and content hash named by the binding only",
+        "active_slot_write_effect": "none",
+        "active_slot_credit_effect": "none",
+        "release_order_closure_effect": "none_by_itself",
+        "wave_closure_effect": "none",
+        "wave17_tail_effect": "not_wave17_tail_evidence",
+        "source_or_index_refresh_effect": "none",
+        "slot_receipt_credit_still_requires_all": list(diag.get("slot_receipt_credit_still_requires_all") or []),
+        "binding_counts_as": dict(binding.get("counts_as") or {}),
+        "binding_receipt_openlayer_diagnosis": {
+            key: diag.get(key) for key in (
+                "terminal_green_exact_head_evidence_present_for_subject_commit",
+                "active_receipt_slots_written_by_this_evidence",
+                "active_receipt_slots_credited_by_this_evidence",
+                "release_ordering_ci_layer_satisfied_by_this_evidence",
+                "release_ordering_closure_satisfied_by_this_evidence",
+                "wave_closed_by_this_evidence",
+                "source_or_index_refreshed_by_this_evidence",
+                "wave17_tail_evidence_satisfied_by_this_evidence",
+            )
+        },
+        "lawful_repair_performed": "byte-stored evidence binding and machine-readable non-transfer semantics only",
+    }
+
+
 def build_model() -> dict:
     w17 = read_json(W17_ADMISSION)
     ow = open_wave()
@@ -587,6 +649,7 @@ def build_model() -> dict:
             "overwrite_guard_any_of": ["historical_slot_bytes_preserved", "current_run_slot_bytes"],
         },
         "exact_head_evidence_semantics": exact_head_evidence_semantics(),
+        "terminal_green_exact_head_evidence": terminal_green_model_fact(),
         "receipt_slot_credit_semantics": receipt_slot_credit_semantics(),
         "open_layer_freshness_advancement_semantics": open_layer_freshness_advancement_semantics(),
         "wave17_evidence": {
@@ -741,6 +804,40 @@ def model_problems(model: dict) -> list[str]:
         bad.append("the release-order layers are not release_ordering.py's")
     if model.get("dependency_model", {}).get("fixedpoint_execution_order") != list(cf.ORDER):
         bad.append("the fixed-point execution order is not closure_fixedpoint.py's")
+    terminal = model.get("terminal_green_exact_head_evidence", {})
+    if terminal != terminal_green_model_fact():
+        bad.append("the terminal-green exact-head binding block is not the committed artifact's current rendering")
+    if terminal.get("verdict") != "green" or terminal.get("tests_verdict") != "green":
+        bad.append("the terminal-green exact-head binding is not green")
+    for key in ("active_slot_write_effect", "active_slot_credit_effect"):
+        if terminal.get(key) != "none":
+            bad.append(f"terminal-green exact-head evidence is allowed slot effect through {key}")
+    if terminal.get("release_order_closure_effect") != "none_by_itself":
+        bad.append("terminal-green exact-head evidence is allowed release-order closure effect")
+    if terminal.get("wave_closure_effect") != "none":
+        bad.append("terminal-green exact-head evidence is allowed wave-closure effect")
+    if terminal.get("source_or_index_refresh_effect") != "none":
+        bad.append("terminal-green exact-head evidence is allowed source or index refresh effect")
+    if len(terminal.get("slot_receipt_credit_still_requires_all", [])) != 5:
+        bad.append("terminal-green semantics do not preserve the five-axis slot-credit contract")
+    counts = terminal.get("binding_counts_as") or {}
+    for key in ("active_slot_receipt", "slot_transfer", "release_order_closure", "wave_closure",
+                "wave17_tail_evidence", "validation_of_any_descendant_or_other_commit",
+                "third_party_or_independent_reproduction"):
+        if counts.get(key) is not False:
+            bad.append(f"terminal-green binding counts as forbidden evidence through {key}")
+    bound_diag = terminal.get("binding_receipt_openlayer_diagnosis") or {}
+    if bound_diag.get("terminal_green_exact_head_evidence_present_for_subject_commit") is not True:
+        bad.append("terminal-green binding does not record the scoped evidence as present")
+    for key in ("active_receipt_slots_written_by_this_evidence",
+                "active_receipt_slots_credited_by_this_evidence",
+                "release_ordering_ci_layer_satisfied_by_this_evidence",
+                "release_ordering_closure_satisfied_by_this_evidence",
+                "wave_closed_by_this_evidence",
+                "source_or_index_refreshed_by_this_evidence",
+                "wave17_tail_evidence_satisfied_by_this_evidence"):
+        if bound_diag.get(key) is not False:
+            bad.append(f"terminal-green binding diagnosis permits forbidden effect {key}")
     exact_sem = model.get("exact_head_evidence_semantics", {})
     if exact_sem.get("transfer_rule") != "no exact-head row transfers to another commit, another tree, another wave or the active slot":
         bad.append("the exact-head non-transfer rule is absent or weakened")
@@ -804,6 +901,16 @@ def render(model: dict) -> str:
         ("The slot-overwrite guard has exactly the two alternatives the runbook enforces: "
          "the bytes are already archived, or they already belong to the closing run being "
          "continued. Permission to overwrite is not receipt greenness, freshness or wave provenance."),
+        "",
+        "## Terminal green exact-head evidence, without receipt-layer transfer",
+        "",
+        (f"The committed binding `{TERMINAL_GREEN_BINDING}` records terminal green hosted run "
+         f"`{model['terminal_green_exact_head_evidence']['run_id']}` of subject commit "
+         f"`{model['terminal_green_exact_head_evidence']['subject_commit']}`. That is real exact-head "
+         "validation evidence of the subject commit, tree and content hash. Its machine-checked effect "
+         "on the active slot is `none`; its release-order closure effect is `none_by_itself`; its wave "
+         "closure effect is `none`; and it refreshes neither the source nor the index. The five-axis "
+         "slot-credit contract below is unchanged."),
         "",
         "## Exact open-layer receipt semantics",
         "",
@@ -1026,6 +1133,38 @@ def tracked_exact_head_exports(head: str, tree: str) -> dict:
     }
 
 
+def terminal_green_probe(head: str, head_tree: str, content_hash: str) -> dict:
+    """Live relation of the committed terminal-green binding to HEAD, with no scope transfer."""
+    binding = read_json(TERMINAL_GREEN_BINDING)
+    run = binding.get("run") or {}
+    subject = run.get("commit")
+    subject_tree = git("rev-parse", f"{subject}^{{tree}}", check=False) if isinstance(subject, str) else ""
+    return {
+        "artifact": TERMINAL_GREEN_BINDING,
+        "artifact_sha256": sha256(read_bytes(TERMINAL_GREEN_BINDING)),
+        "run_id": run.get("id"),
+        "subject_commit": subject,
+        "subject_tree": subject_tree,
+        "subject_branch_at_observation": run.get("branch"),
+        "verdict": binding.get("verdict"),
+        "tests_verdict": binding.get("tests_verdict"),
+        "content_tree_sha256_at_subject_commit": binding.get("content_tree_sha256_at_subject_commit"),
+        "relation_to_head": ancestry_relation(subject, head) if isinstance(subject, str) else "unknown",
+        "exactly_current_head_and_tree": bool(subject == head and subject_tree == head_tree),
+        "content_hash_matches_current_head_content_hash": bool(
+            binding.get("content_tree_sha256_at_subject_commit") == content_hash),
+        "evidence_scope": "the exact subject commit, tree and content hash named by the binding only",
+        "active_slot_write_effect": "none",
+        "active_slot_credit_effect": "none",
+        "release_order_closure_effect": "none_by_itself",
+        "wave_closure_effect": "none",
+        "wave17_tail_effect": "not_wave17_tail_evidence",
+        "source_or_index_refresh_effect": "none",
+        "diagnosis": ("terminal green exact-head evidence is present as scoped evidence; it does not repair, "
+                      "write, credit or close the open CI receipt layer"),
+    }
+
+
 def exact_head_evidence_probe(head: str, tree: str) -> dict:
     """Live rows of final_head_tests.py for HEAD, classified without transferring their scope."""
     logical_file = f"<git dir>/{fht.LOCAL_DIR}/{head}.jsonl"
@@ -1237,11 +1376,13 @@ def probe() -> dict:
         "open_wave": open_wave(),
         "slot_files": slots,
         "exact_head_evidence": exact_head_evidence_probe(head, head_tree),
+        "terminal_green_exact_head_evidence": terminal_green_probe(head, head_tree, tree),
         "evaluation": evaluate_actions(status, slots, w17),
         "non_claims": [
             "this probe is a live operational reading, not validation",
             "it closes no release head and no wave",
             "its remote-independent wave17 admission data are pinned evidence, not a live remote monitor",
+            "terminal green exact-head evidence is scoped evidence only and neither transfers slots nor closes a wave",
         ],
     }
 

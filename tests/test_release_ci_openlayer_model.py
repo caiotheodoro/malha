@@ -373,6 +373,72 @@ def test_freshness_advancement_semantics_are_machine_required_and_cannot_be_weak
                for p in mod.model_problems(mutated))
 
 
+def test_terminal_green_binding_is_fixed_exact_evidence_with_no_slot_or_closure_effect() -> None:
+    binding = json.loads((ROOT / mod.TERMINAL_GREEN_BINDING).read_text())
+    terminal = MODEL["terminal_green_exact_head_evidence"]
+    assert terminal["artifact_sha256"] == mod.sha256((ROOT / mod.TERMINAL_GREEN_BINDING).read_bytes())
+    assert terminal["run_id"] == binding["run"]["id"] == 48049938119
+    assert terminal["subject_commit"] == binding["run"]["commit"] == "888beb69f653aeb1b3b4a30112df14af17df563c"
+    assert terminal["verdict"] == terminal["tests_verdict"] == "green"
+    assert terminal["content_tree_sha256_at_subject_commit"] == binding["content_tree_sha256_at_subject_commit"]
+    assert terminal["active_slot_write_effect"] == terminal["active_slot_credit_effect"] == "none"
+    assert terminal["release_order_closure_effect"] == "none_by_itself"
+    assert terminal["wave_closure_effect"] == "none"
+    assert terminal["source_or_index_refresh_effect"] == "none"
+    assert len(terminal["slot_receipt_credit_still_requires_all"]) == 5
+    assert terminal["binding_counts_as"]["active_slot_receipt"] is False
+    assert terminal["binding_counts_as"]["release_order_closure"] is False
+    assert terminal["binding_receipt_openlayer_diagnosis"][
+        "active_receipt_slots_credited_by_this_evidence"] is False
+    edges = {(e["id"], e["from"], e["to"], e["type"]) for e in MODEL["dependency_model"]["edges"]}
+    assert ("e_terminal_green_exact_evidence_not_slot_credit",
+            "terminal_green_integration_exact_head_validation_evidence",
+            "ci_receipts_current", "evidence_input_not_sufficient") in edges
+    assert ("e_terminal_green_exact_evidence_not_closure",
+            "terminal_green_integration_exact_head_validation_evidence",
+            "release_order_closed_claim", "evidence_input_not_sufficient") in edges
+    rules = {r["id"] for r in MODEL["non_substitution_rules"]}
+    assert "terminal_green_exact_head_evidence_is_scoped_not_slot_or_closure" in rules
+
+
+def test_negative_control_terminal_green_cannot_gain_transfer_or_closure_effect() -> None:
+    mutated = copy.deepcopy(MODEL)
+    mutated["terminal_green_exact_head_evidence"]["active_slot_credit_effect"] = "credits_ci_layer"
+    assert any("terminal-green exact-head evidence is allowed slot effect" in p
+               for p in mod.model_problems(mutated))
+
+    mutated = copy.deepcopy(MODEL)
+    mutated["terminal_green_exact_head_evidence"]["release_order_closure_effect"] = "closes_release_order"
+    assert any("allowed release-order closure effect" in p for p in mod.model_problems(mutated))
+
+    mutated = copy.deepcopy(MODEL)
+    mutated["terminal_green_exact_head_evidence"]["binding_counts_as"]["release_order_closure"] = True
+    assert any("forbidden evidence through release_order_closure" in p
+               for p in mod.model_problems(mutated))
+
+    mutated = copy.deepcopy(MODEL)
+    mutated["terminal_green_exact_head_evidence"]["binding_receipt_openlayer_diagnosis"][
+        "active_receipt_slots_credited_by_this_evidence"] = True
+    assert any("permits forbidden effect active_receipt_slots_credited_by_this_evidence" in p
+               for p in mod.model_problems(mutated))
+
+    mutated = copy.deepcopy(MODEL)
+    mutated["dependency_model"]["edges"] = [
+        e for e in mutated["dependency_model"]["edges"]
+        if e["id"] != "e_terminal_green_exact_evidence_not_slot_credit"
+    ]
+    assert any("terminal_green_integration_exact_head_validation_evidence->ci_receipts_current" in p
+               for p in mod.model_problems(mutated))
+
+    mutated = copy.deepcopy(MODEL)
+    mutated["non_substitution_rules"] = [
+        r for r in mutated["non_substitution_rules"]
+        if r["id"] != "terminal_green_exact_head_evidence_is_scoped_not_slot_or_closure"
+    ]
+    assert any("terminal_green_exact_head_evidence_is_scoped_not_slot_or_closure" in p
+               for p in mod.model_problems(mutated))
+
+
 def test_probe_is_machine_readable_and_separates_live_state_from_committed_model() -> None:
     before = MODEL_PATH.read_bytes(), README_PATH.read_bytes()
     p = subprocess.run([sys.executable, str(SCRIPT), "probe"], cwd=ROOT,
@@ -380,7 +446,7 @@ def test_probe_is_machine_readable_and_separates_live_state_from_committed_model
     assert p.returncode == 0, p.stdout + p.stderr
     live = json.loads(p.stdout)
     assert live["schema"] == mod.PROBE_SCHEMA
-    assert live["schema"].endswith("/4")
+    assert live["schema"].endswith("/5")
     assert live["depends_on_head"] is True
     assert live["open_wave"] == "w17"
     freshness = live["freshness_advancement"]
@@ -422,6 +488,16 @@ def test_probe_is_machine_readable_and_separates_live_state_from_committed_model
     assert w23["release_order_closure_credit"] == "none_by_itself"
     assert w23["wave17_tail_credit"] == "not_established_by_tracked_export_alone"
     assert w23["exactly_current_head_and_tree"] is False
+    terminal = live["terminal_green_exact_head_evidence"]
+    assert terminal["run_id"] == 48049938119
+    assert terminal["subject_commit"] == "888beb69f653aeb1b3b4a30112df14af17df563c"
+    assert terminal["verdict"] == terminal["tests_verdict"] == "green"
+    assert terminal["active_slot_write_effect"] == terminal["active_slot_credit_effect"] == "none"
+    assert terminal["release_order_closure_effect"] == "none_by_itself"
+    assert terminal["wave_closure_effect"] == "none"
+    assert terminal["wave17_tail_effect"] == "not_wave17_tail_evidence"
+    assert terminal["source_or_index_refresh_effect"] == "none"
+    assert "does not repair" in terminal["diagnosis"]
     evaluation = live["evaluation"]
     assert evaluation["historical_slot_bytes_preserved_elsewhere"] is True
     actions = {a["action"]: a for a in evaluation["actions"]}

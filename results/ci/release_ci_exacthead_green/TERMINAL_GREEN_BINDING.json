@@ -1,0 +1,124 @@
+{
+ "schema": "malha-release-ci-exacthead-green-binding/1",
+ "decision": "D338",
+ "lane": "releaseci-receiptlayer-staleopen-endgame",
+ "what": "offline binding of the terminal green hosted validation run at the exact wave-25 integrated head, with exact receipt/open-layer non-transfer semantics",
+ "generator": {
+  "path": "scripts/release_ci_exacthead_green_binding.py",
+  "sha256": "0116909a8f097855f919669c1326b0ef3f5496f3c12e9fcd4ffb0f0f9faff720"
+ },
+ "observation": {
+  "path": "results/ci/release_ci_exacthead_green/terminal_green_observation.json",
+  "sha256": "ef8217620f3edf9b4fcc09f12d3bb002758aea5a32736567d9c0e07efc7ea923",
+  "observed_at_utc": "2026-12-08T12:52:41Z",
+  "remote_head_of_branch_at_observation": "888beb69f653aeb1b3b4a30112df14af17df563c"
+ },
+ "run": {
+  "id": 48049938119,
+  "commit": "888beb69f653aeb1b3b4a30112df14af17df563c",
+  "branch": "hillclimb/w25-integrated-malha",
+  "workflow_file": ".github/workflows/repro.yml",
+  "conclusion": "success"
+ },
+ "content_tree_sha256_at_subject_commit": "ba072dc7b3d635f33ebe33ba18b18c00323e4154876e36a950b63e8dd1082023",
+ "verdict": "green",
+ "tests_verdict": "green",
+ "jobs_not_succeeded": [],
+ "other_runs_of_the_commit_not_green": [],
+ "failing_tests": [],
+ "steps_not_passed": [],
+ "tiers": [
+  {
+   "tier": "extended",
+   "receipt_stored": true,
+   "file": "github_actions_receipt.json",
+   "sha256": "16eab1f4c393155de18cb437cfc44322831061937b18206739046ff9c97a12f6",
+   "commit": "888beb69f653aeb1b3b4a30112df14af17df563c",
+   "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+   "steps": 13,
+   "steps_not_passed": [],
+   "tests": {
+    "collected": 3228,
+    "passed": 3226,
+    "failed": [],
+    "errors": [],
+    "skipped": 2
+   },
+   "tests_green": true,
+   "green": true,
+   "stored_receipt_sha256": "16eab1f4c393155de18cb437cfc44322831061937b18206739046ff9c97a12f6",
+   "artifact_zip_digest": "sha256:342f8648d2cb386d404c67aac3b92bc254baf36704eb8c429c3affe25032b88f",
+   "artifact_name": "validation-receipt-888beb69f653aeb1b3b4a30112df14af17df563c",
+   "receipt_all_steps_passed": true,
+   "receipt_tree_clean_before": true,
+   "receipt_tree_clean_after": true
+  },
+  {
+   "tier": "full",
+   "receipt_stored": true,
+   "file": "github_actions_full_receipt.json",
+   "sha256": "6d463d7bb5d47d695eca85110208177d89ad6e6b5a368b02bab25170d7555f30",
+   "commit": "888beb69f653aeb1b3b4a30112df14af17df563c",
+   "platform": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.35",
+   "steps": 15,
+   "steps_not_passed": [],
+   "tests": {
+    "collected": 3228,
+    "passed": 3228,
+    "failed": [],
+    "errors": [],
+    "skipped": 0
+   },
+   "tests_green": true,
+   "green": true,
+   "stored_receipt_sha256": "6d463d7bb5d47d695eca85110208177d89ad6e6b5a368b02bab25170d7555f30",
+   "artifact_zip_digest": "sha256:77c3d434dbc2b49f4d2edaf73a4396824211ffa6e553452d1321f8889aaec61d",
+   "artifact_name": "validation-receipt-full-888beb69f653aeb1b3b4a30112df14af17df563c",
+   "receipt_all_steps_passed": true,
+   "receipt_tree_clean_before": true,
+   "receipt_tree_clean_after": true
+  }
+ ],
+ "receipt_openlayer_diagnosis": {
+  "terminal_green_exact_head_evidence_present_for_subject_commit": true,
+  "active_receipt_slots_written_by_this_evidence": false,
+  "active_receipt_slots_credited_by_this_evidence": false,
+  "release_ordering_ci_layer_satisfied_by_this_evidence": false,
+  "release_ordering_closure_satisfied_by_this_evidence": false,
+  "wave_closed_by_this_evidence": false,
+  "source_or_index_refreshed_by_this_evidence": false,
+  "wave17_tail_evidence_satisfied_by_this_evidence": false,
+  "slot_receipt_credit_still_requires_all": [
+   "content_fresh_for_current_contents",
+   "green_clean_complete_for_its_recorded_run",
+   "open_wave_provenance",
+   "run_not_before_last_archive",
+   "not_byte_identical_to_stored_evidence"
+  ],
+  "why_green_exact_evidence_does_not_repair_the_open_layer": "the CI layer reads the three active slot receipt files and their content freshness, open-wave provenance, post-archive timing and byte provenance; an external exact-head run writes none of those files and cannot cure moved archived bytes or stale slot contents"
+ },
+ "counts_as": {
+  "completed_hosted_validation_run_evidence_at_subject_commit": true,
+  "green_validation_evidence_at_subject_commit": true,
+  "active_slot_receipt": false,
+  "slot_transfer": false,
+  "release_order_closure": false,
+  "wave_closure": false,
+  "wave17_tail_evidence": false,
+  "validation_of_any_descendant_or_other_commit": false,
+  "third_party_or_independent_reproduction": false
+ },
+ "evidence_boundary": {
+  "green_exact_head_evidence_is_real_scoped_evidence": true,
+  "green_exact_head_evidence_is_not_slot_credit": true,
+  "green_exact_head_evidence_is_not_release_or_wave_closure": true,
+  "moved_or_archived_slot_bytes_remain_non_evidence_for_the_open_wave": true,
+  "red_exact_head_rows_remain_failure_evidence_where_present": true,
+  "point_in_time_remote_head_observation_is_not_a_current_branch_claim": true
+ },
+ "reading": [
+  "The pinned hosted run is terminal green validation evidence of the exact commit and content hash named here.",
+  "That evidence advances exact-head evidence only. It neither writes nor credits any active receipt slot.",
+  "Release ordering remains free to report STALE/OPEN until the owning release-order cascade and wave-owned slot preconditions lawfully hold."
+ ]
+}

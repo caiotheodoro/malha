@@ -26365,3 +26365,49 @@ does not erase or rewrite stored red or green evidence as evidence, close or
 validate any wave, execute reproduction or an experiment, adjudicate a false
 positive, make an owner decision, or perform a release, tag, upload,
 publication or pull-request action.
+
+## D350 — wave-26 integration addendum — POST HOC: sibling-evidence reconciliation makes the exact wave-25 hosted container row bounded-positive inside the external-replication packet state without weakening the third-party, independent-operator or arbitrary-machine negative state (2026-12-08)
+
+Post-freeze integration addendum. No frozen file is edited: nothing under `src/`,
+no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed. No
+agent episode was run or rescored, no provider was called, no owner decision,
+human adjudication, attestation, external-evidence capture, tag, upload,
+publication, arXiv submission or pull request was made, and no registered point,
+interval, decision or scientific status changes.
+
+- **Why the addendum exists.** The external-replication worker wrote its exact
+  negative state against the wave-25 base, where no exact wave-25-head container
+  receipt was tracked. The sibling heavy checkpoint independently added exactly
+  such a GitHub-hosted full-pool receipt for commit
+  `888beb69f653aeb1b3b4a30112df14af17df563c`. Mere concatenation would therefore
+  have left the integrated packet binder contradicting the integrated evidence
+  inventory.
+- **Integrated semantics.** The external-replication binder now classifies the
+  exact wave-25 container row as present but bounded: one GitHub-control-plane
+  hosted machine, 270 of 270 worlds matching, network none, and explicitly not
+  third-party execution, independent-operator evidence, arbitrary-machine
+  evidence, later-commit evidence or whole-repository validation. The exact
+  negative state remains absent for third-party execution, independent-operator
+  execution, arbitrary-machine execution and exact wave-23-head container
+  execution. This is a reconciliation of sibling evidence, not fabrication or
+  promotion of external replication evidence.
+- **Controls.** The packet validator's mutation control now rejects promotion of
+  the exact wave-25 hosted row to third-party evidence. The lane's ordinary
+  absence controls for third-party, independent-operator and arbitrary-machine
+  evidence remain false-boundary controls. The worker entry D343 remains the
+  historical statement of the worker-base checkpoint; the integrated generated
+  artifact, not hand-edited prose, carries the reconciled machine state.
+- **Other integration repairs.** The same reconciliation commit series keeps the
+  trigger-red schema/2 renamed contract while retaining the hostile audit's
+  stronger final-head intake/export machinery, adapts the hostile audit to read
+  that schema without reviving the misleading legacy field, and repairs lint
+  defects in the audit implementation without changing evidence bytes or verdicts.
+
+Reversal clause: delete this entry and revert the integration semantic
+reconciliation described here, restoring the worker-separated packet state only
+as part of reverting the wave-26 integration merge series. Reversal does not
+erase or rewrite stored red or green evidence as evidence, erase the exact
+wave-25 hosted container receipt, close or validate any wave, execute
+reproduction or an experiment, adjudicate a false positive, make an owner
+decision, or perform a release, tag, upload, publication or pull-request action.

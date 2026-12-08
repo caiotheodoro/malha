@@ -1,0 +1,100 @@
+name: repro-pool-container-w25-exactw24-full
+
+# Branch-scoped hosted execution for the wave-25 lane
+# HEAVY_ALLOWED-container-fullpool-exactw24-reproduction. GitHub does not
+# register a manual workflow that exists only on this worker branch, so this
+# is a push trigger confined to the worker branch and further gated by an
+# explicit commit-message token. The job checks out the exact wave-24
+# integrated head, builds an image from that commit, and runs the full pool
+# inside the exact inspected image with one pool worker. It is one-machine
+# GitHub-hosted evidence only, never third-party or independent-operator
+# evidence. The uploaded receipt is evidence only after offline intake.
+
+on:
+  push:
+    branches:
+      - "hillclimb/w25/malha-HEAVY_ALLOWED-container-fullpool-exactw24-reproduction"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repro-pool-container-w25-exactw24-full-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  hosted-container-exactw24-full:
+    if: contains(github.event.head_commit.message, '[hosted-container-exactw24-full]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b19087098e62f84b787a640edf77c242f09b812b
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate the exact execution boundary
+        run: |
+          test "$(git rev-parse HEAD)" = "b19087098e62f84b787a640edf77c242f09b812b"
+          test "${{ github.ref }}" = "refs/heads/hillclimb/w25/malha-HEAVY_ALLOWED-container-fullpool-exactw24-reproduction"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          grep -q '^HARNESS_VERSION = 3$' scripts/repro_pool_container.py
+          grep -q '^INNER_FULL = ' scripts/repro_pool_container.py
+
+      - name: Build the exact wave-24 image
+        run: python3 scripts/repro_pool_container.py build
+
+      - name: Run the full pool in the exact inspected image
+        id: container_run
+        continue-on-error: true
+        run: |
+          mkdir -p results/generated/repro_pool_container
+          python3 scripts/repro_pool_container.py run --full --cpus 2 --workers 1 \
+            --out results/generated/repro_pool_container/hosted_container_receipt.json
+
+      - name: Validate the receipt shape
+        if: always()
+        run: |
+          test -f results/generated/repro_pool_container/hosted_container_receipt.json
+          python3 scripts/repro_pool_container.py check \
+            --receipt results/generated/repro_pool_container/hosted_container_receipt.json
+
+      - name: Enforce the hosted exact-full outcome
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("results/generated/repro_pool_container/hosted_container_receipt.json")
+          receipt = json.loads(path.read_text())
+          if receipt.get("git_commit") != "b19087098e62f84b787a640edf77c242f09b812b":
+              raise SystemExit("the receipt is not for the exact wave-24 integrated head")
+          if receipt.get("outcome") != "reproduced_full":
+              raise SystemExit(f"container outcome is {receipt.get('outcome')!r}, not 'reproduced_full'")
+          if receipt.get("pool_scope") != "full":
+              raise SystemExit("the receipt is not full-pool-scoped")
+          if (receipt.get("runner") or {}).get("kind") != "github-actions":
+              raise SystemExit("the receipt does not carry GitHub-hosted runner metadata")
+          if (receipt.get("run") or {}).get("network") != "none":
+              raise SystemExit("the receipt does not record network none")
+          if (receipt.get("run") or {}).get("workers") != 1:
+              raise SystemExit("the receipt does not record the one-worker execution boundary")
+          report = ((receipt.get("inner_receipt") or {}).get("pool_check") or {}).get("report") or {}
+          if report.get("covers_all_selected_slices_in_full") is not True:
+              raise SystemExit("the inner report does not cover every selected slice in full")
+          if report.get("worlds_regenerated") != report.get("worlds_matching"):
+              raise SystemExit("not every regenerated full-pool world matches")
+          PY
+
+      - name: Upload the hosted exact-full container receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: w25-exactw24-container-full-receipt-b19087098e62f84b787a640edf77c242f09b812b-${{ github.run_id }}
+          path: results/generated/repro_pool_container/
+          if-no-files-found: error

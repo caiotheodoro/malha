@@ -1,4 +1,4 @@
-"""Focused checks for the wave-17 candidate-push endgame evidence (D304)."""
+"""Focused checks for the wave-17 candidate-push endgame evidence."""
 from __future__ import annotations
 
 import importlib.util
@@ -80,8 +80,8 @@ def test_wave22_descendant_non_substitution_is_machine_visible() -> None:
 
 def test_wave23_descendant_non_substitution_is_machine_visible() -> None:
     data = artifact()
-    assert data["schema"] == "malha-w17-candidate-push-endgame/3"
-    assert data["decision"] == "D319"
+    assert data["schema"] == "malha-w17-candidate-push-endgame/4"
+    assert data["decision"] == "D327"
     wave23 = data["wave23_reevaluation"]
     assert wave23["wave23_integrated_head"] == "811a912bd6594648034bf5be738e4c2973ff6bb4"
     assert wave23["wave23_integrated_head_is_descendant_of_candidate"] is True
@@ -103,6 +103,31 @@ def test_wave23_descendant_non_substitution_is_machine_visible() -> None:
     assert wave23["accepted_as_certified_fixedpoint_descendant_by_this_gate"] is False
     assert wave23["substitutes_for_exact_candidate_push"] is False
     assert wave23["exact_head_green_evidence_transfers_to_wave17_closure"] is False
+
+
+def test_wave24_descendant_non_substitution_is_machine_visible() -> None:
+    data = artifact()
+    wave24 = data["wave24_reevaluation"]
+    assert wave24["wave24_integrated_head"] == "b19087098e62f84b787a640edf77c242f09b812b"
+    assert wave24["wave24_integrated_head_is_descendant_of_candidate"] is True
+    assert wave24["wave24_integrated_head_is_ancestor_of_this_worktree"] is True
+    assert wave24["wave17_ledger_bytes_equal_candidate_at_wave24"] is True
+    assert wave24["candidate_to_wave24_diff"]["commits"] == 230
+    assert wave24["candidate_to_wave24_diff"]["merge_commits"] == 49
+    assert wave24["candidate_to_wave24_diff"]["file_count"] == 354
+    assert wave24["candidate_to_wave24_diff"]["frozen_or_sealed_paths"] == []
+    control = wave24["fixedpoint_control_surface_changes"]
+    assert control["results_ci_python_files"] is True
+    assert control["changed_count"] == 93
+    assert ".github/workflows/repro-pool-container-w24-worker.yml" in control["changed_paths"]
+    assert "scripts/thirdparty_execution_proof.py" in control["changed_paths"]
+    assert "scripts/w17_candidate_push_endgame.py" in control["changed_paths"]
+    assert "tests/test_w17_candidate_push_endgame.py" in control["changed_paths"]
+    assert "Makefile" in control["changed_paths"]
+    assert wave24["certified_descendant_input_filename_candidates"] == []
+    assert wave24["accepted_as_certified_fixedpoint_descendant_by_this_gate"] is False
+    assert wave24["substitutes_for_exact_candidate_push"] is False
+    assert wave24["exact_head_green_evidence_transfers_to_wave17_closure"] is False
 
 
 def test_lawful_action_lattice_leaves_worker_with_evidence_only() -> None:
@@ -173,7 +198,9 @@ def test_rendering_keeps_blocker_overlap_and_negative_evidence_visible() -> None
     assert "not a close, not validation, not a push, not a rollback" in text
     assert "Why the wave-22 descendant does not substitute" in text
     assert "Why the wave-23 descendant does not substitute either" in text
+    assert "Why the wave-24 descendant does not substitute either" in text
     assert "Lawful action lattice" in text
     assert "changes\n**60** fixed-point control" in text
     assert "candidate-to-wave-23 move changes\n**78**" in text
+    assert "candidate-to-wave-24 move changes\n**93**" in text
     assert "push this worker head to wave 17: lawful **False**" in text

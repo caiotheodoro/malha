@@ -1,12 +1,12 @@
 {
-  "aggregate_or_suite_targets": 69,
+  "aggregate_or_suite_targets": 70,
   "base": "62cec51bc672fddd502334ccdcef64a147e90898",
   "decision": "D233",
   "extends": "D202",
   "placements": {
     "closed_head_tier": 5,
     "existing_gate": 1,
-    "receipt_tier": 44,
+    "receipt_tier": 45,
     "suite": 19,
     "worker_only": 104
   },

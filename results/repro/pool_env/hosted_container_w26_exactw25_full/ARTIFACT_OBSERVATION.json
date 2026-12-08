@@ -1,0 +1,40 @@
+{
+ "schema": "malha.hosted_container_exactw25_full_api_observation/1",
+ "what": "one pinned read-only GitHub Actions API observation used as intake corroboration",
+ "observed_at_utc": "2026-12-08T13:13:59Z",
+ "endpoint": "repos/caiotheodoro/malha/actions/runs/48062962817/artifacts",
+ "method": "GET",
+ "response_sha256": "e3dad2e44cd839a5fcb2013320031c4ddb56e8da341443372eabac49e1e08ee9",
+ "response_json_redaction": "e-mail addresses in response_json are redacted; response_sha256 is the unredacted raw API response hash",
+ "response_json": {
+  "total_count": 1,
+  "artifacts": [
+   {
+    "id": 16171017201,
+    "node_id": "MDg6QXJ0aWZhY3QxNjE3MTAxNzIwMQ==",
+    "name": "w26-exactw25-container-full-receipt-888beb69f653aeb1b3b4a30112df14af17df563c-48062962817",
+    "size_in_bytes": 7732,
+    "url": "https://api.github.com/repos/caiotheodoro/malha/actions/artifacts/16171017201",
+    "archive_download_url": "https://api.github.com/repos/caiotheodoro/malha/actions/artifacts/16171017201/zip",
+    "expired": false,
+    "digest": "sha256:48858aaf38b9f75dde9238a3db0fd75932b7d482bd3a12ac65ff1a08ab53938f",
+    "created_at": "2026-12-08T13:12:43Z",
+    "updated_at": "2026-12-08T13:12:43Z",
+    "expires_at": "2027-03-08T12:45:41Z",
+    "workflow_run": {
+     "id": 48062962817,
+     "repository_id": 1469454438,
+     "head_repository_id": 1469454438,
+     "head_branch": "hillclimb/w26/malha-HEAVY_ALLOWED-container-exactw25-fullpool-reproduction",
+     "head_sha": "d154c0685a990535f6da8644fd9e2aeb4981a535"
+    }
+   }
+  ]
+ },
+ "observer_boundary": {
+  "workflow_dispatched": false,
+  "remote_written": false,
+  "artifact_downloaded_by_this_call": false,
+  "mutable_remote_point_in_time": true
+ }
+}

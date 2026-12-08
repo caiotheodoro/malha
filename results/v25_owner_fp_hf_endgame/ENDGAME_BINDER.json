@@ -1060,13 +1060,13 @@
    "sha256": "1c3a07c3a52ad1e8c130bd7b5b38e5a6eb3f20573a101139ca0790f0981de219"
   },
   "hf_builder_cascade": {
-   "bytes": 10467,
+   "bytes": 10301,
    "decision": "D268",
    "generated_by": null,
    "path": "results/release/hf_builder_cascade.json",
    "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
    "schema": "malha-hf-builder-cascade/1",
-   "sha256": "ec0649aadab9dcd5bec2eea2fa173803066b6ef49edd3411e1de8fec4ba540f1"
+   "sha256": "ca17585e8e76a03e90387f86dc3eb73f1e7d9ea966c38efa924eea486c2d967c"
   },
   "owner_decision_execution_dossier": {
    "bytes": 233631,
@@ -1075,7 +1075,7 @@
    "path": "results/owner_decision_execution_dossier/DOSSIER.json",
    "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
    "schema": "malha-owner-decision-execution-dossier/1",
-   "sha256": "74f5a5622c22adb2416b717d992b582ebf9e66a1791730d1b2295955ce3cc87a"
+   "sha256": "2aca51ad861632b92c0dd93eae71b1c2701604bff843e07065449eab2c2bf2c0"
   },
   "owner_external_evidence_deepening": {
    "bytes": 512534,
@@ -1084,7 +1084,7 @@
    "path": "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
    "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
    "schema": "malha-owner-external-evidence-deepening/1",
-   "sha256": "68cf21eef24df6a5113adbbb0ae3d93335ba1a1e3bd6dfdb9c88b4bb9c466413"
+   "sha256": "dbb636d627a0407cdd9874c67c15b7130b5bc97a4ac622b1543b724182362499"
   },
   "owner_operator_evidence_packet": {
    "bytes": 306320,
@@ -1093,7 +1093,7 @@
    "path": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
    "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
    "schema": "malha-owner-operator-evidence-packet/1",
-   "sha256": "7009d00c393bd8de65f0d0ebdeff0c71c389cabd6fd95716803f0eb7c463ff95"
+   "sha256": "5385ebd262cdc7774e0ca8f24bd1cb572388bbb4c94516c9c6a373e76c7e043f"
   },
   "release_exact_finalhead_alignment": {
    "bytes": 334924,

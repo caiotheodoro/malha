@@ -128,6 +128,14 @@ CAUSES = {
                   "job installs none and skips unless its image carries one",
         "local_fresh_clone": "depends on the machine: the bootstrap does not install poppler-utils",
     },
+    # added at the wave-27 integration (D361) for one site of the D347 lane's tests
+    "pdffonts_absent": {
+        "axis": "machine",
+        "what": "no `pdffonts` binary (poppler-utils), so the fonts of a committed PDF are not read",
+        "hosted": "the `fresh-clone-tex` job installs poppler-utils and does not skip; the `fresh-clone` "
+                  "job installs none and skips unless its image carries one",
+        "local_fresh_clone": "depends on the machine: the bootstrap does not install poppler-utils",
+    },
     # added at the wave-7 integration (D130) for one site of the D122 lane's tests
     "artifact_names_no_case": {
         "axis": "content",
@@ -208,6 +216,9 @@ SITES = (
     ("tests/test_h5_wording_qualification.py",
      "test_negative_control_a_pdf_phrase_that_is_not_in_the_pdf_is_reported",
      "pdftotext is not on this machine", "pdftotext_absent"),
+    ("tests/test_paper_preflight.py", "test_figure_5_pdf_has_embedded_truetype_outlines_and_no_type3_font",
+     ("pdffonts is not on this machine: the figure fonts are not read here; "
+      "make paper-preflight-check reads them where poppler-utils is installed"), "pdffonts_absent"),
     ("tests/test_w13_adversarial_audit.py", "pytestmark", "the audited head is not in this clone",
      "history_absent"),
     ("tests/test_w14_adversarial_audit.py", "pytestmark", "the audited head is not in this clone",

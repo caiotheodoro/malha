@@ -40,7 +40,7 @@ This red evidence is scoped to the exact wave-26 commit only. It is not green ev
 | release-index ancestor-source diff | note | intentional evidence boundary, not a current-package defect |
 | hyphen/minus typography | note | still-visible cosmetic defect: 304 hyphen digits against 681 minus signs; not rewritten because the frozen byte-copy provenance relation is a control |
 
-Preflight rows: 57 pass, 0 fail, 9 observations.
+Preflight rows: 55 pass, 2 fail, 9 observations.
 
 ## Boundary
 

@@ -77,8 +77,8 @@
  ],
  "decision": "D127",
  "declared": {
-  "causes": 9,
-  "sites": 42,
+  "causes": 10,
+  "sites": 43,
   "sites_by_cause": {
    "artifact_names_no_case": 1,
    "artifact_not_committed": 4,
@@ -86,6 +86,7 @@
    "fresh_clone_record_absent": 1,
    "git_absent": 7,
    "history_absent": 21,
+   "pdffonts_absent": 1,
    "pdftotext_absent": 2,
    "tag_absent": 2,
    "tesseract_absent": 1

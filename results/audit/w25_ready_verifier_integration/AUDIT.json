@@ -446,9 +446,9 @@
   "scientific_boundary": "these are evidence-engineering defect repairs and exact hosted validation facts, not new scientific measurements",
   "thirdparty_execution_proof": {
    "artifact_problems": [],
-   "committed_readiness_sha256": "c3c5f2daaa4a11091c8e946fc71521cfe4814ca62397687ce853ac892f4c96d4",
+   "committed_readiness_sha256": "280a4f2feef20c4487000cdc830c61de07efb8ecfbd5af096019802ef7a5a6c4",
    "hash_binding_current": true,
-   "recomputed_readiness_sha256": "c3c5f2daaa4a11091c8e946fc71521cfe4814ca62397687ce853ac892f4c96d4"
+   "recomputed_readiness_sha256": "280a4f2feef20c4487000cdc830c61de07efb8ecfbd5af096019802ef7a5a6c4"
   },
   "wave24_red_evidence": {
    "archived_red_evidence_current": true,
@@ -653,7 +653,7 @@
   "frozen_or_sealed_paths_changed_in_wave25_range": [],
   "git_diff_check_clean": true,
   "git_diff_check_output": "",
-  "local_origin_branch_names_audited_head": false,
+  "local_origin_branch_names_audited_head": true,
   "merge_base_is_exactly_wave24_head": true,
   "privacy_scan_of_added_range_lines_clean": true,
   "range_commits": 24,

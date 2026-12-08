@@ -1672,7 +1672,7 @@
    "path": "results/v25_owner_fp_hf_endgame/ENDGAME_BINDER.json",
    "pin_meaning": "byte pin of a committed generated input; the input is not re-executed",
    "schema": "malha-w25-owner-fp-hf-endgame/1",
-   "sha256": "93513f447fbe8ad8815f59e1659863dd24fcdac0489b02026c14feb980d2dd26"
+   "sha256": "a8feecd6dbc98ecc08dbf0cb46a71c5434304e7f6729b87232127476b105b5e9"
   },
   "humanpacket_access": {
    "bytes": 2382,
@@ -1704,7 +1704,7 @@
    "path": "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
    "pin_meaning": "byte pin of a committed generated input; the input is not re-executed",
    "schema": "malha-owner-external-evidence-deepening/1",
-   "sha256": "68cf21eef24df6a5113adbbb0ae3d93335ba1a1e3bd6dfdb9c88b4bb9c466413"
+   "sha256": "dbb636d627a0407cdd9874c67c15b7130b5bc97a4ac622b1543b724182362499"
   },
   "owner_packet": {
    "bytes": 306320,
@@ -1712,7 +1712,7 @@
    "path": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
    "pin_meaning": "byte pin of a committed generated input; the input is not re-executed",
    "schema": "malha-owner-operator-evidence-packet/1",
-   "sha256": "7009d00c393bd8de65f0d0ebdeff0c71c389cabd6fd95716803f0eb7c463ff95"
+   "sha256": "5385ebd262cdc7774e0ca8f24bd1cb572388bbb4c94516c9c6a373e76c7e043f"
   }
  },
  "verification": {

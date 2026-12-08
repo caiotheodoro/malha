@@ -6,6 +6,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 REPO = Path(__file__).resolve().parent.parent
 
 
@@ -233,8 +235,12 @@ def test_pdf_link_scanner_reads_flate_object_streams_and_fails_closed_on_bad_str
 
 
 def test_figure_5_pdf_has_embedded_truetype_outlines_and_no_type3_font():
+    import shutil
     import subprocess
 
+    if not shutil.which("pdffonts"):
+        pytest.skip("pdffonts is not on this machine: the figure fonts are not read here; "
+                    "make paper-preflight-check reads them where poppler-utils is installed")
     out = subprocess.run(["pdffonts", str(REPO / "paper/figures/fig5_v21_noise_crossover.pdf")],
                          check=True, capture_output=True, text=True).stdout
     assert "Type 3" not in out

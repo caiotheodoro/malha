@@ -13,6 +13,8 @@ This is red hosted validation evidence only. It is not green validation, not con
 | tests verdict | `red` |
 | jobs not succeeded | `fresh-clone, fresh-clone-tex` |
 | failing tests | `6` |
+| other runs observed not green | `none` |
+| successful other runs with job detail not stored | `48030398149` |
 | green validation evidence | `false` |
 
 ## Failing tests
@@ -25,3 +27,5 @@ This is red hosted validation evidence only. It is not green validation, not con
 - `tests.test_v22_missing_cells_quota::test_wait_within_the_bound_sleeps_once_until_the_later_bound_then_asks_once`
 
 The count and names are recomputed from the stored receipt bytes; none is transcribed by hand.
+
+The legacy `other_runs_of_the_commit_not_green` field is replaced by the job-aware `other_runs_of_the_commit` block. An empty job array means that detail was not stored for that unpinned row; it is neither observed failure nor positive job-level green proof. The red verdict above comes from the pinned ordinary validation run and its receipts.

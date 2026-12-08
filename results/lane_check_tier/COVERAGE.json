@@ -1,14 +1,14 @@
 {
-  "aggregate_or_suite_targets": 68,
+  "aggregate_or_suite_targets": 69,
   "base": "62cec51bc672fddd502334ccdcef64a147e90898",
   "decision": "D233",
   "extends": "D202",
   "placements": {
     "closed_head_tier": 7,
     "existing_gate": 1,
-    "receipt_tier": 42,
+    "receipt_tier": 43,
     "suite": 18,
-    "worker_only": 100
+    "worker_only": 101
   },
   "reading": [
     "a builder or tool outside the tiers is not an unaggregated check",
@@ -17,13 +17,14 @@
     "the tiers run leaf recipes in table order and never themselves; the closed-head tier is ordered before the suite gates, and the negative controls cover recursion, ordering, worker-only promotion, experiment sharding and superseded program bytes"
   ],
   "schema": "malha-lane-check-aggregate-coverage/1",
-  "targets": 168,
+  "targets": 170,
   "what": "the aggregate-coverage reading of the lane-check table: which rows run in the receipt or closed-head tier, an existing gate or the suite, and why each worker-only row is outside; derived from scripts/lane_check_tier.py, with no typed count",
   "worker_only": {
     "by_kind": {
       "awaiting_closed_experiment": 1,
       "builder_writes_artifacts": 46,
       "covered_strong_check": 5,
+      "receipt_blocked_by_results_ci": 1,
       "tool_clone_state": 2,
       "tool_host_or_network": 14,
       "tool_needs_argument": 14,
@@ -32,7 +33,7 @@
     },
     "by_role": {
       "builder": 46,
-      "check": 6,
+      "check": 7,
       "tool": 48
     },
     "check_rows": [
@@ -42,6 +43,12 @@
         "kind": "covered_strong_check",
         "target": "seed521-blast-radius-build-check",
         "wanted": null
+      },
+      {
+        "decision": "D327",
+        "kind": "receipt_blocked_by_results_ci",
+        "target": "hosted-validation-w25-trigger-red-evidence-check",
+        "wanted": "receipt_tier"
       },
       {
         "decision": "D203",
@@ -78,8 +85,8 @@
         "wanted": null
       }
     ],
-    "checks": 6,
+    "checks": 7,
     "non_checks": 94,
-    "total": 100
+    "total": 101
   }
 }

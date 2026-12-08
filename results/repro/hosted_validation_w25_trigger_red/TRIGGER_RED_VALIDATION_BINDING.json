@@ -1,0 +1,134 @@
+{
+ "schema": "malha-hosted-validation-w25-trigger-red/1",
+ "decision": "D327",
+ "lane": "HEAVY_ALLOWED-container-fullpool-exactw24-reproduction",
+ "what": "offline binding of the ordinary repro workflow's completed red hosted validation run at the exact wave-25 trigger commit",
+ "generator": {
+  "path": "scripts/hosted_validation_w25_trigger_red_evidence.py",
+  "sha256": "9c4b3130404616ab06a18a4c2a2ee81466194d7af71a89724b3567c9ce1bb83a"
+ },
+ "observation": {
+  "path": "results/repro/hosted_validation_w25_trigger_red/final_push_observation.json",
+  "sha256": "aad2db1a54c1c382fea1f94db9fa8fe3450156c3bf86f3814331364c6c5232c4",
+  "observed_at_utc": "2026-12-08T10:28:58Z",
+  "remote_head_of_branch_at_observation": "8f7e23f1f43065fb82fa0e6718d68e03e39b50bb"
+ },
+ "run": {
+  "id": 48030397970,
+  "commit": "8f7e23f1f43065fb82fa0e6718d68e03e39b50bb",
+  "branch": "hillclimb/w25/malha-HEAVY_ALLOWED-container-fullpool-exactw24-reproduction",
+  "workflow_file": ".github/workflows/repro.yml",
+  "conclusion": "failure"
+ },
+ "content_tree_sha256_at_trigger_commit": "b650db73d9657ffd008f340cf251c428d43b388a3c8d1140e11364a82c1db5a6",
+ "verdict": "red",
+ "tests_verdict": "red",
+ "jobs_not_succeeded": [
+  "fresh-clone",
+  "fresh-clone-tex"
+ ],
+ "other_runs_of_the_commit_not_green": [
+  48030398149
+ ],
+ "failing_tests": [
+  "tests.test_final_head_export::test_the_committed_store_holds_and_its_rehearsal_is_about_it",
+  "tests.test_frozen_base::test_committed_record_against_this_clone",
+  "tests.test_thirdparty_execution_proof::test_check_cli_is_offline_green",
+  "tests.test_thirdparty_execution_proof::test_committed_proof_contract_is_deterministic_and_never_execution_evidence",
+  "tests.test_thirdparty_execution_proof::test_stale_or_overclaiming_committed_artifact_is_rejected",
+  "tests.test_v22_missing_cells_quota::test_wait_within_the_bound_sleeps_once_until_the_later_bound_then_asks_once"
+ ],
+ "steps_not_passed": [
+  "frozen_gate",
+  "lane_check_tier",
+  "test"
+ ],
+ "tiers": [
+  {
+   "tier": "extended",
+   "receipt_stored": true,
+   "file": "github_actions_receipt.json",
+   "sha256": "b3a91c34d1c92419a5926b0b74c75d0fc20d9961ddb1f395188f48a39c379704",
+   "commit": "8f7e23f1f43065fb82fa0e6718d68e03e39b50bb",
+   "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+   "steps": 13,
+   "steps_not_passed": [
+    "test",
+    "frozen_gate",
+    "lane_check_tier"
+   ],
+   "tests": {
+    "collected": 3184,
+    "passed": 3176,
+    "failed": [
+     "tests.test_final_head_export::test_the_committed_store_holds_and_its_rehearsal_is_about_it",
+     "tests.test_frozen_base::test_committed_record_against_this_clone",
+     "tests.test_thirdparty_execution_proof::test_check_cli_is_offline_green",
+     "tests.test_thirdparty_execution_proof::test_committed_proof_contract_is_deterministic_and_never_execution_evidence",
+     "tests.test_thirdparty_execution_proof::test_stale_or_overclaiming_committed_artifact_is_rejected",
+     "tests.test_v22_missing_cells_quota::test_wait_within_the_bound_sleeps_once_until_the_later_bound_then_asks_once"
+    ],
+    "errors": [],
+    "skipped": 2
+   },
+   "tests_green": false,
+   "green": false,
+   "stored_receipt_sha256": "b3a91c34d1c92419a5926b0b74c75d0fc20d9961ddb1f395188f48a39c379704",
+   "artifact_zip_digest": "sha256:e6cc7822202858638efb4c469d13f7c8a8b6f895e18d6b91a3e9be25e1f133dd",
+   "artifact_name": "validation-receipt-8f7e23f1f43065fb82fa0e6718d68e03e39b50bb"
+  },
+  {
+   "tier": "full",
+   "receipt_stored": true,
+   "file": "github_actions_full_receipt.json",
+   "sha256": "9024241a084568f8ef549b6b029cd83f05c7bbff847024aaadc2d85253556c27",
+   "commit": "8f7e23f1f43065fb82fa0e6718d68e03e39b50bb",
+   "platform": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.35",
+   "steps": 15,
+   "steps_not_passed": [
+    "test",
+    "frozen_gate",
+    "lane_check_tier"
+   ],
+   "tests": {
+    "collected": 3184,
+    "passed": 3178,
+    "failed": [
+     "tests.test_final_head_export::test_the_committed_store_holds_and_its_rehearsal_is_about_it",
+     "tests.test_frozen_base::test_committed_record_against_this_clone",
+     "tests.test_thirdparty_execution_proof::test_check_cli_is_offline_green",
+     "tests.test_thirdparty_execution_proof::test_committed_proof_contract_is_deterministic_and_never_execution_evidence",
+     "tests.test_thirdparty_execution_proof::test_stale_or_overclaiming_committed_artifact_is_rejected",
+     "tests.test_v22_missing_cells_quota::test_wait_within_the_bound_sleeps_once_until_the_later_bound_then_asks_once"
+    ],
+    "errors": [],
+    "skipped": 0
+   },
+   "tests_green": false,
+   "green": false,
+   "stored_receipt_sha256": "9024241a084568f8ef549b6b029cd83f05c7bbff847024aaadc2d85253556c27",
+   "artifact_zip_digest": "sha256:3606c8f9f33062a0cd3687ffccf96a95b59144c361028164c38dc550212ab459",
+   "artifact_name": "validation-receipt-full-8f7e23f1f43065fb82fa0e6718d68e03e39b50bb"
+  }
+ ],
+ "counts_as": {
+  "completed_hosted_validation_run_evidence_at_trigger_commit": true,
+  "red_validation_evidence": true,
+  "green_validation_evidence": false,
+  "container_reproduction_evidence": false,
+  "evidence_for_wave24_reproduction_commit": false,
+  "evidence_for_later_evidence_preservation_commits": false,
+  "independent_or_third_party_execution": false
+ },
+ "evidence_boundary": {
+  "red_evidence_is_not_green_validation": true,
+  "ordinary_repro_failure_does_not_negate_separate_container_reproduction_scope": true,
+  "container_success_does_not_make_this_validation_run_green": true,
+  "point_in_time_remote_head_observation_is_not_a_current_branch_claim": true
+ },
+ "reading": [
+  "This is byte-stored hosted red validation evidence of the exact wave-25 worker trigger commit, not a validation pass.",
+  "The ordinary repro workflow failed in both hosted tiers at that trigger commit; the separate exact-wave-24 container workflow succeeded with a deliberately narrower full-pool container scope.",
+  "Neither hosted result may be silently substituted for the other: validation red evidence is not container reproduction evidence, and container reproduction is not whole-repository validation evidence."
+ ]
+}

@@ -9,7 +9,8 @@
         repro-pool-w20-currenthead-evidence-build repro-pool-w20-currenthead-evidence-check \
         repro-pool-w21-currenthead-evidence-build repro-pool-w21-currenthead-evidence-check \
         repro-pool-w22-currenthead-evidence-build repro-pool-w22-currenthead-evidence-check repro-pool-w22-currenthead-local-full \
-        hosted-container-push-execution-check \
+        hosted-container-push-execution-check hosted-container-exactw24-full-execution-check \
+        hosted-validation-w25-trigger-red-evidence-check \
         hosted-container-dispatch-intake-observe hosted-container-dispatch-intake hosted-container-dispatch-intake-check \
         thirdparty-w21-readiness thirdparty-w21-readiness-check \
         thirdparty-execution-proof thirdparty-execution-proof-check \
@@ -253,6 +254,12 @@ repro-pool-w22-currenthead-local-full:  ## D310: execute the exact wave-22-head 
 
 hosted-container-push-execution-check:  ## D321: the preserved GitHub-hosted exact-commit sample container receipt is bound to completed successful Actions observations; never full-pool or third-party evidence; offline
 	uv run python scripts/hosted_container_push_execution.py check
+
+hosted-container-exactw24-full-execution-check:  ## D327: the preserved GitHub-hosted exact wave-24 full-pool container receipt is bound to completed successful Actions observations; never third-party, independent-operator, arbitrary-machine or later-commit evidence; offline
+	uv run python scripts/hosted_container_exactw24_full_execution.py check
+
+hosted-validation-w25-trigger-red-evidence-check:  ## D327: the byte-stored ordinary repro run of the wave-25 trigger commit is red validation evidence only; never green, container, wave-24 or later-commit evidence; offline
+	uv run python scripts/hosted_validation_w25_trigger_red_evidence.py check
 
 thirdparty-execution-proof:  ## D312: write the third-party packet execution-proof contract only; clones nothing, runs no validation, docker, container, world or rehearsal
 	uv run python scripts/thirdparty_execution_proof.py write

@@ -354,8 +354,9 @@ def reproduction_section(root: Path = ROOT) -> dict:
             teb["rehearsal_is_independent_execution_evidence"] is False,
             teb["capture_or_intake_proof_repairs_container_debt"] is False,
         ]),
-        "reading": ("The wave-22 full-pool result is real only as bounded one-machine local exact-commit "
-                    "evidence; hosted, third-party, other-machine and wave-23 portability remain absent"),
+        "reading": ("At the audited wave-23 head the wave-22 full-pool result is real only as bounded "
+                    "one-machine local exact-commit evidence; hosted, third-party, other-machine and "
+                    "wave-23 portability were absent there"),
     }
 
 
@@ -398,7 +399,10 @@ def correction_section(root: Path = ROOT) -> dict:
     debt_text = (root / "tests/test_lane_closedwave_debt.py").read_text()
     measurement = load_json(MEASUREMENT, root)
     frozen_bases = load_json("results/provenance/frozen_bases.json", root)
-    frozen_previous = (frozen_bases.get("bases") or [{}])[-1]
+    wave23_base_present = any(
+        base.get("wave") == 23 and base.get("commit") == AUDITED_HEAD
+        for base in frozen_bases.get("bases") or []
+    )
     lane_entry = decision_entry(DECISION, root)
     red_present = (root / W23_RED).is_file()
     red = load_json(W23_RED, root) if red_present else {}
@@ -416,8 +420,7 @@ def correction_section(root: Path = ROOT) -> dict:
         "closedwave_record_no_longer_freezes_live_placement":
             "does not freeze later lane placement" in (root / cd.OUT_MD).read_text(),
         "measurement_depth_decision_present": measurement.get("decision") == "D306",
-        "frozen_base_advanced_to_audited_wave23_head":
-            frozen_previous.get("wave") == 23 and frozen_previous.get("commit") == AUDITED_HEAD,
+        "frozen_base_advanced_to_audited_wave23_head": wave23_base_present,
         "frozen_or_sealed_content_unchanged_by_this_lane":
             diff_names(AUDITED_HEAD, "HEAD", *FROZEN_PATHSPEC, root=root) == [],
         "wave23_red_pin_present": '"w23"' in (root / "results/ci/final_head_tests.py").read_text()
@@ -481,7 +484,8 @@ def findings(rec: dict) -> list[dict]:
          "closed_here": scope["merge_lane_order_is_reported_acceptance_order"]
          and scope["every_worker_head_is_ancestor"] and corr["d325_explicitly_corrects_checkpoint_overlap_framing"]},
         {"id": "container_reproduction_debt_substantial", "severity": "evidence_gap",
-         "state": "bounded local wave-22 evidence exists; hosted, third-party, other-machine and wave-23 evidence remain absent",
+         "state": ("at the audited wave-23 head bounded local wave-22 evidence existed while hosted, "
+                   "third-party, other-machine and wave-23 evidence were absent"),
          "closed_here": False},
         {"id": "owner_decisions_and_adjudication_open", "severity": "owner_decision",
          "state": "no owner decision, attestation, upload, release or human adjudication exists",

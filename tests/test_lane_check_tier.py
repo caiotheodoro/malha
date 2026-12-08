@@ -161,11 +161,14 @@ def test_the_coverage_artifact_distinguishes_worker_checks_from_builders_and_too
         "slot-handover-rehearsal-check",
         "seed521-blast-radius-build-check", "seed521-owner-readiness-build-check",
         "fp-adjudication-owner-cascade-check", "fp-adjudication-blind-workflow-check",
-        "fp-adjudication-humanpacket-ops-check"}
+        "fp-adjudication-humanpacket-ops-check", "hosted-validation-w25-trigger-red-evidence-check"}
     assert {r["target"] for r in worker["check_rows"] if r["kind"] == lt.COVERED_STRONG_CHECK} == {
         "seed521-blast-radius-build-check", "seed521-owner-readiness-build-check",
         "fp-adjudication-owner-cascade-check", "fp-adjudication-blind-workflow-check",
         "fp-adjudication-humanpacket-ops-check"}
+    blocked = [r for r in worker["check_rows"] if r["kind"] == lt.RECEIPT_BLOCKED_BY_RESULTS_CI]
+    assert [r["target"] for r in blocked] == ["hosted-validation-w25-trigger-red-evidence-check"]
+    assert all(r["wanted"] == lt.RECEIPT for r in blocked)
     awaiting = [r for r in worker["check_rows"] if r["kind"] == lt.AWAITING_CLOSED_EXPERIMENT]
     assert [r["target"] for r in awaiting] == ["slot-handover-rehearsal-check"]
     assert all(r["wanted"] == lt.CLOSED for r in awaiting)

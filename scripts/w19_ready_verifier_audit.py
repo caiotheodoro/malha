@@ -539,8 +539,9 @@ def container_lane_section(root: Path = ROOT) -> dict:
         "worker_only_by_kind": worker.get("by_kind"),
         "closedwave_state": (close_ready.get("state_at_pin") or {}).get("kind"),
         "closedwave_awaiting_targets": (close_ready.get("state_at_pin") or {}).get("targets_without_applicable_current_byte_hold_at_pin"),
-        "reading": ("container evidence remains preparation or earlier-head/sample evidence; lane aggregation "
-                    "is explicit but incomplete. These are machine-disclosed limits, not hidden failures"),
+        "reading": ("at the audited wave-19 head, container evidence remained preparation or "
+                    "earlier-head/sample evidence; later evidence does not rewrite that historical scope. "
+                    "Lane aggregation is explicit but incomplete. These are machine-disclosed limits, not hidden failures"),
     }
 
 
@@ -657,7 +658,8 @@ def findings(rec: dict) -> list[dict]:
         {"id": "release_ordering_ci_layer_open", "severity": "blocking_wave_closure",
          "state": "open because slot receipts are stale moved wave-16 receipts", "closed_here": False},
         {"id": "container_reproduction_debt_open", "severity": "reproduction_debt",
-         "state": "packets are prepared_not_executed; no full-pool/hosted/third-party execution", "closed_here": False},
+         "state": ("at the audited wave-19 head the packets were prepared_not_executed and no "
+                   "full-pool/hosted/third-party execution had been tracked there"), "closed_here": False},
         {"id": "lane_aggregation_incomplete", "severity": "aggregation_coverage",
          "state": "worker-only rows remain machine-disclosed; four checks await closed-wave experiments", "closed_here": False},
         {"id": "owner_decisions_open", "severity": "owner_decision",

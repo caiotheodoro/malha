@@ -1,0 +1,206 @@
+{
+ "what": "GitHub Actions runs of one commit as returned by the REST API, listed by commit id; runs of other commits are not listed",
+ "repository": "caiotheodoro/malha",
+ "workflow_file": ".github/workflows/repro.yml",
+ "observed_at_utc": "2026-12-08T10:28:58Z",
+ "wave": null,
+ "commit": "8f7e23f1f43065fb82fa0e6718d68e03e39b50bb",
+ "branch": "hillclimb/w25/malha-HEAVY_ALLOWED-container-fullpool-exactw24-reproduction",
+ "remote_head_of_branch_at_observation": "8f7e23f1f43065fb82fa0e6718d68e03e39b50bb",
+ "pinned_run_id": 48030397970,
+ "runs": [
+  {
+   "id": 48030397970,
+   "name": "repro",
+   "path": ".github/workflows/repro.yml",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "failure",
+   "head_branch": "hillclimb/w25/malha-HEAVY_ALLOWED-container-fullpool-exactw24-reproduction",
+   "head_sha": "8f7e23f1f43065fb82fa0e6718d68e03e39b50bb",
+   "run_number": 416,
+   "run_attempt": 1,
+   "created_at": "2026-12-08T09:32:08Z",
+   "updated_at": "2026-12-08T10:11:24Z",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/48030397970",
+   "jobs": [
+    {
+     "name": "fresh-clone",
+     "status": "completed",
+     "conclusion": "failure",
+     "started_at": "2026-12-08T09:32:12Z",
+     "completed_at": "2026-12-08T10:11:23Z",
+     "runner_os_label": "ubuntu-24.04",
+     "steps": [
+      {
+       "name": "Set up job",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Run actions/checkout@v4",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Run astral-sh/setup-uv@v6",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Bootstrap (locked env + pinned Tesseract 5)",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "lint, tests, privacy, provenance, frozen gate, rebuild byte-identity, pool sample, export/realism/missing-cells checks",
+       "status": "completed",
+       "conclusion": "failure"
+      },
+      {
+       "name": "Job summary (step table, failing and skipped tests by name)",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Upload receipt, JUnit report and step logs",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Post Run astral-sh/setup-uv@v6",
+       "status": "completed",
+       "conclusion": "skipped"
+      },
+      {
+       "name": "Post Run actions/checkout@v4",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Complete job",
+       "status": "completed",
+       "conclusion": "success"
+      }
+     ]
+    },
+    {
+     "name": "fresh-clone-tex",
+     "status": "completed",
+     "conclusion": "failure",
+     "started_at": "2026-12-08T09:32:12Z",
+     "completed_at": "2026-12-08T10:05:36Z",
+     "runner_os_label": "ubuntu-22.04",
+     "steps": [
+      {
+       "name": "Set up job",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Run actions/checkout@v4",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Run astral-sh/setup-uv@v6",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "TeX Live and poppler from the distribution (no recommends, as on the machine that wrote the manifest)",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Bootstrap (locked env + pinned Tesseract 5)",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "every step of the extended tier, then arxiv-check and paper-preflight-check",
+       "status": "completed",
+       "conclusion": "failure"
+      },
+      {
+       "name": "Job summary (step table, failing and skipped tests by name)",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Upload receipt, JUnit report and step logs",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Post Run astral-sh/setup-uv@v6",
+       "status": "completed",
+       "conclusion": "skipped"
+      },
+      {
+       "name": "Post Run actions/checkout@v4",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Complete job",
+       "status": "completed",
+       "conclusion": "success"
+      }
+     ]
+    }
+   ],
+   "artifacts": [
+    {
+     "id": 16156850671,
+     "name": "validation-receipt-full-8f7e23f1f43065fb82fa0e6718d68e03e39b50bb",
+     "size_in_bytes": 94310,
+     "expired": false,
+     "digest": "sha256:3606c8f9f33062a0cd3687ffccf96a95b59144c361028164c38dc550212ab459"
+    },
+    {
+     "id": 16156582116,
+     "name": "validation-receipt-8f7e23f1f43065fb82fa0e6718d68e03e39b50bb",
+     "size_in_bytes": 92942,
+     "expired": false,
+     "digest": "sha256:e6cc7822202858638efb4c469d13f7c8a8b6f895e18d6b91a3e9be25e1f133dd"
+    }
+   ]
+  },
+  {
+   "id": 48030398149,
+   "name": "repro-pool-container-w25-exactw24-full",
+   "path": ".github/workflows/repro-pool-container-w25-exactw24-full.yml",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "head_branch": "hillclimb/w25/malha-HEAVY_ALLOWED-container-fullpool-exactw24-reproduction",
+   "head_sha": "8f7e23f1f43065fb82fa0e6718d68e03e39b50bb",
+   "run_number": 1,
+   "run_attempt": 1,
+   "created_at": "2026-12-08T09:32:08Z",
+   "updated_at": "2026-12-08T09:59:10Z",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/48030398149",
+   "jobs": [],
+   "artifacts": []
+  }
+ ],
+ "receipts": [
+  {
+   "path": "github_actions_receipt.json",
+   "run_id": 48030397970,
+   "artifact": "validation-receipt-8f7e23f1f43065fb82fa0e6718d68e03e39b50bb",
+   "artifact_zip_digest": "sha256:e6cc7822202858638efb4c469d13f7c8a8b6f895e18d6b91a3e9be25e1f133dd",
+   "sha256": "b3a91c34d1c92419a5926b0b74c75d0fc20d9961ddb1f395188f48a39c379704"
+  },
+  {
+   "path": "github_actions_full_receipt.json",
+   "run_id": 48030397970,
+   "artifact": "validation-receipt-full-8f7e23f1f43065fb82fa0e6718d68e03e39b50bb",
+   "artifact_zip_digest": "sha256:3606c8f9f33062a0cd3687ffccf96a95b59144c361028164c38dc550212ab459",
+   "sha256": "9024241a084568f8ef549b6b029cd83f05c7bbff847024aaadc2d85253556c27"
+  }
+ ],
+ "notes": [],
+ "privacy_redaction": "e-mail addresses in this selected API observation are redacted; validation receipt files themselves are stored byte-for-byte"
+}

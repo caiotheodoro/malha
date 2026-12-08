@@ -188,6 +188,7 @@ def build_report() -> dict:
     exact_full = claims["exact_reference_full_pool_local_container_reproduction"]
     current_sample = any(
         r["outcome"] == "reproduced_sample" and r["inputs_current_at_reference"] for r in rows)
+    current_hosted_full = claims["current_input_full_pool_hosted_container_reproduction_at_reference"]
     workflow = workflow_facts()
     harness = harness_facts()
     reference_v = harness["reference_commit_harness_version"]
@@ -208,6 +209,17 @@ def build_report() -> dict:
         if claims["hosted_container_reproduction_in_tracked_container_receipts"] else
         "No tracked GitHub-hosted container reproduction receipt exists; hosted procedure readiness remains non-execution."
     )
+    hosted_full_files = [
+        row["file"].removeprefix("results/repro/pool_env/")
+        for row in rows
+        if row["outcome"] == "reproduced_full" and row["runner_kind"] == "github-actions"
+        and row["inputs_current_at_reference"]
+    ]
+    hosted_full_reading = (
+        "The tracked GitHub-hosted full-pool rows (" + ", ".join(hosted_full_files) + ") are exact full-pool evidence only at their own commits and current-input evidence at this reference; they are not exact wave-17 execution, third-party evidence, independent-operator evidence or arbitrary-machine evidence."
+        if hosted_full_files else
+        "No tracked GitHub-hosted full-pool row is current-input evidence at this reference."
+    )
     statuses = {
         "local_sample_container_at_reference": (
             "current_input_evidence_not_exact" if current_sample and not exact_sample else
@@ -223,6 +235,8 @@ def build_report() -> dict:
         "manual_hosted_container_at_wave17_reference_commit": (
             "not_ready_reference_harness_predates_hosted_runner_metadata"
             if reference_v is not None and reference_v < 3 else "procedure_ready_not_run"),
+        "current_input_full_pool_hosted_container": (
+            "current_input_evidence_not_exact" if current_hosted_full else "absent"),
         "third_party_container": "absent_no_submission_or_independent_attestation",
     }
     return {
@@ -236,6 +250,7 @@ def build_report() -> dict:
             "exact_reference_sample_local_container": exact_sample,
             "current_input_sample_local_container": current_sample,
             "exact_reference_full_pool_local_container": exact_full,
+            "current_input_full_pool_hosted_container": current_hosted_full,
             "hosted_container_reproduction": claims[
                 "hosted_container_reproduction_in_tracked_container_receipts"],
             "third_party_container_reproduction": claims[
@@ -265,6 +280,7 @@ def build_report() -> dict:
             "No exact-reference full-pool container execution exists at the wave-17 reference; a tracked full-pool receipt of another commit is not exact wave-17 evidence, and sample rows never count as full-pool reproduction.",
             "A GitHub-hosted run is never third-party confirmation by itself; receipt preservation and Actions API corroboration are separate evidence questions.",
             hosted_reading,
+            hosted_full_reading,
         ],
     }
 
@@ -313,6 +329,7 @@ def render_md(report: dict) -> str:
         f"| exact-reference sample local container reproduction | `{str(ev['exact_reference_sample_local_container']).lower()}` |",
         f"| current-input sample local container evidence | `{str(ev['current_input_sample_local_container']).lower()}` |",
         f"| exact-reference full-pool local container reproduction | `{str(ev['exact_reference_full_pool_local_container']).lower()}` |",
+        f"| current-input full-pool hosted container evidence | `{str(ev['current_input_full_pool_hosted_container']).lower()}` |",
         f"| hosted container reproduction in tracked receipts | `{str(ev['hosted_container_reproduction']).lower()}` |",
         f"| third-party container reproduction in tracked receipts | `{str(ev['third_party_container_reproduction']).lower()}` |",
         "",
@@ -324,6 +341,7 @@ def render_md(report: dict) -> str:
         f"| local full pool | `{st['local_full_pool_container']}` | implemented procedure is not a run |",
         f"| manual hosted container | `{st['manual_hosted_container']}` | {manual_boundary} |",
         f"| tracked hosted container evidence | `{st['tracked_hosted_container_evidence']}` | {tracked_boundary} |",
+        f"| current-input hosted full pool | `{st['current_input_full_pool_hosted_container']}` | current-input evidence is not exact-reference execution |",
         f"| manual hosted at the wave-17 reference | `{st['manual_hosted_container_at_wave17_reference_commit']}` | the reference tree's harness predates hosted-runner metadata |",
         f"| third-party container | `{st['third_party_container']}` | no independent operator submission exists |",
         "",
@@ -391,6 +409,14 @@ def semantic_problems(report: dict) -> list[str]:
         bad.append("the third-party status is not the absence status")
     if bool(ev.get("hosted_container_reproduction")) != (status.get("tracked_hosted_container_evidence") == "tracked_evidence_present"):
         bad.append("the tracked hosted-evidence status does not follow from the matrix")
+    current_hosted_full_rows = any(
+        r.get("outcome") == "reproduced_full" and r.get("runner_kind") == "github-actions"
+        and r.get("inputs_current_at_reference") for r in rows)
+    if ev.get("current_input_full_pool_hosted_container") is not current_hosted_full_rows:
+        bad.append("the current-input hosted full-pool bit does not follow from the rows")
+    want_full_status = "current_input_evidence_not_exact" if current_hosted_full_rows else "absent"
+    if status.get("current_input_full_pool_hosted_container") != want_full_status:
+        bad.append("the current-input hosted full-pool status does not follow from the rows")
     if status.get("manual_hosted_container") == "tracked_evidence_present":
         bad.append("the manual hosted route is conflated with separate tracked hosted evidence")
     if status.get("local_full_pool_container") == "procedure_ready_not_executed" and \

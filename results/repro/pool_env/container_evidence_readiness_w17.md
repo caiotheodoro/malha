@@ -13,6 +13,7 @@ Reference: `f1caac4fde598019c4f8f1ccfe5b17b289c3f495` (wave-17 integrated head).
 | exact-reference sample local container reproduction | `false` |
 | current-input sample local container evidence | `true` |
 | exact-reference full-pool local container reproduction | `false` |
+| current-input full-pool hosted container evidence | `true` |
 | hosted container reproduction in tracked receipts | `true` |
 | third-party container reproduction in tracked receipts | `false` |
 
@@ -24,6 +25,7 @@ Reference: `f1caac4fde598019c4f8f1ccfe5b17b289c3f495` (wave-17 integrated head).
 | local full pool | `procedure_ready_not_executed` | implemented procedure is not a run |
 | manual hosted container | `procedure_ready_not_run` | manual wiring is not execution and is not the separate push-triggered row |
 | tracked hosted container evidence | `tracked_evidence_present` | separate push-triggered sample evidence is exact only at its own commit |
+| current-input hosted full pool | `current_input_evidence_not_exact` | current-input evidence is not exact-reference execution |
 | manual hosted at the wave-17 reference | `not_ready_reference_harness_predates_hosted_runner_metadata` | the reference tree's harness predates hosted-runner metadata |
 | third-party container | `absent_no_submission_or_independent_attestation` | no independent operator submission exists |
 
@@ -39,6 +41,7 @@ Reference: `f1caac4fde598019c4f8f1ccfe5b17b289c3f495` (wave-17 integrated head).
 | `container_receipt_w20_operator_sample.json` | `d05f21e5daa9` | `reproduced_sample` | `sample` | `same_inputs_as_reference` | `current_input_sample_local_container` |
 | `container_receipt_w21_operator_sample.json` | `16671503b1ac` | `reproduced_sample` | `sample` | `same_inputs_as_reference` | `current_input_sample_local_container` |
 | `container_receipt_w22_operator_full.json` | `76a3876505b2` | `reproduced_full` | `full` | `same_inputs_as_reference` | `current_input_full_local_container` |
+| `container_receipt_w24_hosted_full.json` | `b19087098e62` | `reproduced_full` | `full` | `same_inputs_as_reference` | `current_input_full_hosted_container` |
 | `container_receipt_w24_hosted_sample.json` | `03420b25780b` | `reproduced_sample` | `sample` | `same_inputs_as_reference` | `current_input_sample_hosted_container` |
 
 ## Pool size the full scope names
@@ -67,3 +70,4 @@ a pull request or publish anything. This manual workflow itself remains unexecut
 - No exact-reference full-pool container execution exists at the wave-17 reference; a tracked full-pool receipt of another commit is not exact wave-17 evidence, and sample rows never count as full-pool reproduction.
 - A GitHub-hosted run is never third-party confirmation by itself; receipt preservation and Actions API corroboration are separate evidence questions.
 - A tracked wave-24 GitHub-hosted sample row is separate exact-commit hosted evidence at its own later commit and current-input evidence at this reference; it is not exact wave-17 execution or third-party evidence.
+- The tracked GitHub-hosted full-pool rows (container_receipt_w24_hosted_full.json) are exact full-pool evidence only at their own commits and current-input evidence at this reference; they are not exact wave-17 execution, third-party evidence, independent-operator evidence or arbitrary-machine evidence.

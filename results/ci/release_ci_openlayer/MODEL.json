@@ -40,7 +40,7 @@
    ]
   }
  },
- "decision": "D320",
+ "decision": "D327",
  "dependency_model": {
   "edges": [
    {
@@ -265,6 +265,22 @@
     "id": "e_integration_exact_evidence_not_wave17_tail",
     "meaning": "integration-head validation is not the wave-17 tail-step evidence owed by D285, even when green",
     "to": "wave17_fixedpoint_complete",
+    "type": "evidence_input_not_sufficient"
+   },
+   {
+    "authority": "D327",
+    "from": "integration_exact_head_validation_evidence",
+    "id": "e_integration_exact_evidence_not_source_refresh",
+    "meaning": "integration-head validation is scoped evidence and does not refresh a stale source index or restart the release-order cascade",
+    "to": "release_index_current",
+    "type": "evidence_input_not_sufficient"
+   },
+   {
+    "authority": "D327",
+    "from": "integration_exact_head_validation_evidence",
+    "id": "e_integration_exact_evidence_not_slot_credit",
+    "meaning": "integration-head validation does not write, satisfy or refresh any active receipt slot",
+    "to": "ci_receipts_current",
     "type": "evidence_input_not_sufficient"
    },
    {
@@ -540,9 +556,9 @@
  "generated_artifact": true,
  "generated_by": {
   "path": "results/ci/release_ci_openlayer_model.py",
-  "sha256": "9dbdfcd2fb8cde3e99f23a62d376bbb2d75b63fb743582900adfd19b2e0afe99"
+  "sha256": "f118866604b471aef24f46b5bd1f284b225932aa6650acf62ab28438e728d4d0"
  },
- "lane": "release-ci-openlayer-receipt-repair",
+ "lane": "releaseci-stale-openlayer-receipt-repair",
  "lawful_integration_moves": [
   {
    "claim_forbidden": "closure of the release head or of any wave",
@@ -772,6 +788,16 @@
    "rule": "a verified bundle in results/ci/final_head_local is scoped transport evidence, not a row in the clone-local gate input"
   },
   {
+   "because": "freshness is a content comparison of source and layer artifacts, while exact-head rows are external scoped observations of one commit and tree",
+   "enforced_by": [
+    "results/ci/release_ci_openlayer_model.py:release_freshness_advancement",
+    "scripts/release_ordering.py",
+    "scripts/ci_validate.py"
+   ],
+   "id": "exact_head_evidence_does_not_refresh_release_order_source_or_slots",
+   "rule": "collecting exact-head evidence may advance scoped evidence while release ordering is stale or open, but it refreshes neither the source index nor any receipt slot"
+  },
+  {
    "because": "the D285 admission artifact labels it present_as_failure_evidence",
    "enforced_by": [
     "scripts/w17_closure_resume_admission.py"
@@ -804,6 +830,30 @@
   ],
   "waves_closed_by_earlier_order": {
    "w12": "w11"
+  }
+ },
+ "open_layer_freshness_advancement_semantics": {
+  "advancement_rules": [
+   "source movement makes the verdict stale and restarts the ordered cascade at the index",
+   "when the source is fresh, only the first unheld layer is the next closure layer",
+   "a stale ci receipt may expose provenance, redness or content mismatch, but repairing it cannot jump ahead of source/index freshness",
+   "exact-head evidence may advance in parallel as scoped evidence while the release order is stale or open",
+   "exact-head evidence changes no source freshness, index freshness, layer hold, slot receipt credit or closure state",
+   "red exact-head rows remain visible failure evidence; moved or archived receipt bytes remain non-evidence for the open wave"
+  ],
+  "exact_head_parallel_advancement": {
+   "closes_release_order_or_any_wave": false,
+   "lawful_as_scoped_evidence_when_release_order_not_closed": true,
+   "refreshes_source_or_index": false,
+   "requires_slot_transfer": false,
+   "writes_or_credits_slot_receipts": false
+  },
+  "status_derivation": "derived from scripts/release_ordering.py status; never an independent release verdict",
+  "verdict_readings": {
+   "broken": "the index layer cannot establish a comparable source commit; repair the index layer first",
+   "closed": "all ordered layers and the clean-worktree condition hold for the contents being read",
+   "open": "the source is fresh; the first unheld layer is the next layer to advance. Later artifacts do not substitute for that layer",
+   "stale": "source paths differ from the indexed source commit; advancement restarts at the index. Unheld lower layers are diagnostics about artifacts of the old contents, not the next closure step"
   }
  },
  "purpose": "exact machine-readable ordering and dependency boundary for advancing an integration while the release-order CI layer is lawfully open",
@@ -904,7 +954,7 @@
   "preflight_and_cross_gzip_may_be_swapped": true,
   "status_json_command": "uv run python scripts/release_ordering.py status --json <path>"
  },
- "schema": "malha-release-ci-openlayer-dependency-model/3",
+ "schema": "malha-release-ci-openlayer-dependency-model/4",
  "semantic_inputs_sha256": {
   "results/ci/closing_record.py": "2d695c5fbc7f577eff0e32f08997951ab710c9be7c20d42a14eaa2104befe9c9",
   "results/ci/closure_fixedpoint.py": "ba21689b3a1711a94455f502de6f66b9df05e4c7cb5f3dafd05dfa0e9965e7dc",

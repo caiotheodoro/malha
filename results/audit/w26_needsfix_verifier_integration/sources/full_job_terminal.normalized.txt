@@ -1,0 +1,898 @@
+2026-12-08T16:42:44.7995659Z Current runner version: '2.338.2'
+2026-12-08T16:42:44.8024374Z ##[group]Runner Image Provisioner
+2026-12-08T16:42:44.8025383Z Hosted Compute Agent
+2026-12-08T16:42:44.8026011Z Version: 20261111.635
+2026-12-08T16:42:44.8026682Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T16:42:44.8027531Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T16:42:44.8028260Z Worker ID: {f15c50c4-155b-4c90-a72e-c76d41e6d9b4}
+2026-12-08T16:42:44.8029030Z Region: westus
+2026-12-08T16:42:44.8029620Z Cloud: Azure
+2026-12-08T16:42:44.8030200Z ##[endgroup]
+2026-12-08T16:42:44.8032122Z ##[group]Operating System
+2026-12-08T16:42:44.8032823Z Ubuntu
+2026-12-08T16:42:44.8033449Z 22.04.5
+2026-12-08T16:42:44.8034009Z LTS
+2026-12-08T16:42:44.8034558Z ##[endgroup]
+2026-12-08T16:42:44.8035185Z ##[group]Runner Image
+2026-12-08T16:42:44.8035832Z Image: ubuntu-22.04
+2026-12-08T16:42:44.8036395Z Version: 20261129.378.1
+2026-12-08T16:42:44.8037834Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20261129.378/images/ubuntu/Ubuntu2204-Readme.md
+2026-12-08T16:42:44.8039998Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20261129.378
+2026-12-08T16:42:44.8041392Z ##[endgroup]
+2026-12-08T16:42:44.8042669Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T16:42:44.8044713Z Contents: read
+2026-12-08T16:42:44.8045339Z Metadata: read
+2026-12-08T16:42:44.8046091Z ##[endgroup]
+2026-12-08T16:42:44.8048833Z Secret source: Actions
+2026-12-08T16:42:44.8049903Z Cache mode: write
+2026-12-08T16:42:44.8051293Z Prepare workflow directory
+2026-12-08T16:42:44.8411799Z Prepare all required actions
+2026-12-08T16:42:44.8501399Z Getting action download info
+2026-12-08T16:42:45.2407700Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-08T16:42:45.3599989Z Download action repository 'astral-sh/setup-uv@v6' (SHA:d0cc045d04ccac9d8b7881df0226f9e82c39688e)
+2026-12-08T16:42:45.8207109Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-08T16:42:46.0506993Z Complete job name: fresh-clone-tex
+2026-12-08T16:42:46.1415659Z ##[group]Run actions/checkout@v4
+2026-12-08T16:42:46.1416568Z with:
+2026-12-08T16:42:46.1416994Z   fetch-depth: 0
+2026-12-08T16:42:46.1417460Z   repository: caiotheodoro/malha
+2026-12-08T16:42:46.1421897Z   token: ***
+2026-12-08T16:42:46.1422346Z   ssh-strict: true
+2026-12-08T16:42:46.1422780Z   ssh-user: git
+2026-12-08T16:42:46.1423214Z   persist-credentials: true
+2026-12-08T16:42:46.1423707Z   clean: true
+2026-12-08T16:42:46.1424145Z   sparse-checkout-cone-mode: true
+2026-12-08T16:42:46.1424671Z   fetch-tags: false
+2026-12-08T16:42:46.1425107Z   show-progress: true
+2026-12-08T16:42:46.1425545Z   lfs: false
+2026-12-08T16:42:46.1425955Z   submodules: false
+2026-12-08T16:42:46.1426398Z   set-safe-directory: true
+2026-12-08T16:42:46.1426895Z   allow-unsafe-pr-checkout: false
+2026-12-08T16:42:46.1427725Z ##[endgroup]
+2026-12-08T16:42:46.3780975Z Syncing repository: caiotheodoro/malha
+2026-12-08T16:42:46.3784226Z ##[group]Getting Git version info
+2026-12-08T16:42:46.3785659Z Working directory is '$HOME/work/malha/malha'
+2026-12-08T16:42:46.3787464Z [command]/usr/bin/git version
+2026-12-08T16:42:46.3872014Z git version 2.56.1
+2026-12-08T16:42:46.3897578Z ##[endgroup]
+2026-12-08T16:42:46.3913723Z Temporarily overriding HOME='$HOME/work/_temp/2d1fdace-0a56-45dc-aac6-c01122f1ea63' before making global git config changes
+2026-12-08T16:42:46.3916389Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T16:42:46.3919199Z [command]/usr/bin/git config --global --add safe.directory $HOME/work/malha/malha
+2026-12-08T16:42:46.3969098Z Deleting the contents of '$HOME/work/malha/malha'
+2026-12-08T16:42:46.3974777Z ##[group]Initializing the repository
+2026-12-08T16:42:46.3980092Z [command]/usr/bin/git init $HOME/work/malha/malha
+2026-12-08T16:42:46.4104683Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-08T16:42:46.4107515Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-08T16:42:46.4109536Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-08T16:42:46.4111335Z hint: call:
+2026-12-08T16:42:46.4112329Z hint:
+2026-12-08T16:42:46.4113511Z hint: 	git config --global init.defaultBranch <name>
+2026-12-08T16:42:46.4114803Z hint:
+2026-12-08T16:42:46.4116044Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-08T16:42:46.4117977Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-08T16:42:46.4119474Z hint:
+2026-12-08T16:42:46.4120376Z hint: 	git branch -m <name>
+2026-12-08T16:42:46.4121658Z hint:
+2026-12-08T16:42:46.4123088Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-08T16:42:46.4132695Z Initialized empty Git repository in $HOME/work/malha/malha/.git/
+2026-12-08T16:42:46.4147125Z [command]/usr/bin/git remote add origin https://github.com/caiotheodoro/malha
+2026-12-08T16:42:46.4198287Z ##[endgroup]
+2026-12-08T16:42:46.4200218Z ##[group]Disabling automatic garbage collection
+2026-12-08T16:42:46.4203324Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-08T16:42:46.4248111Z ##[endgroup]
+2026-12-08T16:42:46.4249860Z ##[group]Setting up auth
+2026-12-08T16:42:46.4257232Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T16:42:46.4305920Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T16:42:46.4781014Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T16:42:46.4828990Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T16:42:46.5125580Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T16:42:46.5167732Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T16:42:46.5445686Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T16:42:46.5493545Z ##[endgroup]
+2026-12-08T16:42:46.5494981Z ##[group]Fetching the repository
+2026-12-08T16:42:46.5503152Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-08T16:43:07.3256420Z From https://github.com/caiotheodoro/malha
+2026-12-08T16:43:07.3257857Z  * [new branch]          hillclimb/w1-integrated-malha -> origin/hillclimb/w1-integrated-malha
+2026-12-08T16:43:07.3259440Z  * [new branch]          hillclimb/w1/malha-artifact-release -> origin/hillclimb/w1/malha-artifact-release
+2026-12-08T16:43:07.3261208Z  * [new branch]          hillclimb/w1/malha-date-floor -> origin/hillclimb/w1/malha-date-floor
+2026-12-08T16:43:07.3262675Z  * [new branch]          hillclimb/w1/malha-fp-audit -> origin/hillclimb/w1/malha-fp-audit
+2026-12-08T16:43:07.3264115Z  * [new branch]          hillclimb/w1/malha-generator-realism -> origin/hillclimb/w1/malha-generator-realism
+2026-12-08T16:43:07.3265731Z  * [new branch]          hillclimb/w1/malha-missing-cells -> origin/hillclimb/w1/malha-missing-cells
+2026-12-08T16:43:07.3267233Z  * [new branch]          hillclimb/w1/malha-paper-layout -> origin/hillclimb/w1/malha-paper-layout
+2026-12-08T16:43:07.3268624Z  * [new branch]          hillclimb/w1/malha-provenance -> origin/hillclimb/w1/malha-provenance
+2026-12-08T16:43:07.3269912Z  * [new branch]          hillclimb/w1/malha-repro -> origin/hillclimb/w1/malha-repro
+2026-12-08T16:43:07.3271380Z  * [new branch]          hillclimb/w1/malha-stats -> origin/hillclimb/w1/malha-stats
+2026-12-08T16:43:07.3272506Z  * [new branch]          hillclimb/w1/malha-texture-fp -> origin/hillclimb/w1/malha-texture-fp
+2026-12-08T16:43:07.3273746Z  * [new branch]          hillclimb/w10-integrated-malha -> origin/hillclimb/w10-integrated-malha
+2026-12-08T16:43:07.3274740Z  * [new branch]          hillclimb/w10/malha-adversarial-w9-release-audit -> origin/hillclimb/w10/malha-adversarial-w9-release-audit
+2026-12-08T16:43:07.3276967Z  * [new branch]          hillclimb/w10/malha-closure-fixedpoint-refusal-ledger -> origin/hillclimb/w10/malha-closure-fixedpoint-refusal-ledger
+2026-12-08T16:43:07.3278411Z  * [new branch]          hillclimb/w10/malha-final-head-evidence-ci-tier -> origin/hillclimb/w10/malha-final-head-evidence-ci-tier
+2026-12-08T16:43:07.3279751Z  * [new branch]          hillclimb/w10/malha-fp-blind-review-execution-infrastructure -> origin/hillclimb/w10/malha-fp-blind-review-execution-infrastructure
+2026-12-08T16:43:07.3281648Z  * [new branch]          hillclimb/w10/malha-h5-guard-sensitivity-hardening -> origin/hillclimb/w10/malha-h5-guard-sensitivity-hardening
+2026-12-08T16:43:07.3283667Z  * [new branch]          hillclimb/w10/malha-hf-offline-proof-lag-repair -> origin/hillclimb/w10/malha-hf-offline-proof-lag-repair
+2026-12-08T16:43:07.3285091Z  * [new branch]          hillclimb/w10/malha-revenue-field-owner-decision-deepening -> origin/hillclimb/w10/malha-revenue-field-owner-decision-deepening
+2026-12-08T16:43:07.3287313Z  * [new branch]          hillclimb/w10/malha-seed521-lineage-migration-package -> origin/hillclimb/w10/malha-seed521-lineage-migration-package
+2026-12-08T16:43:07.3289433Z  * [new branch]          hillclimb/w10/malha-skip-profile-reconciliation -> origin/hillclimb/w10/malha-skip-profile-reconciliation
+2026-12-08T16:43:07.3290548Z  * [new branch]          hillclimb/w10/malha-training-count-claim-gate -> origin/hillclimb/w10/malha-training-count-claim-gate
+2026-12-08T16:43:07.3291985Z  * [new branch]          hillclimb/w11-integrated-malha -> origin/hillclimb/w11-integrated-malha
+2026-12-08T16:43:07.3293440Z  * [new branch]          hillclimb/w11/malha-adversarial-w10-verifier-residual-audit -> origin/hillclimb/w11/malha-adversarial-w10-verifier-residual-audit
+2026-12-08T16:43:07.3294841Z  * [new branch]          hillclimb/w11/malha-closure-stopped-calls-ledger-hardening -> origin/hillclimb/w11/malha-closure-stopped-calls-ledger-hardening
+2026-12-08T16:43:07.3296225Z  * [new branch]          hillclimb/w11/malha-decision-ordering-metadata-consistency -> origin/hillclimb/w11/malha-decision-ordering-metadata-consistency
+2026-12-08T16:43:07.3297473Z  * [new branch]          hillclimb/w11/malha-final-head-fulltier-evidence-design -> origin/hillclimb/w11/malha-final-head-fulltier-evidence-design
+2026-12-08T16:43:07.3298713Z  * [new branch]          hillclimb/w11/malha-fp-blind-adjudication-power-design -> origin/hillclimb/w11/malha-fp-blind-adjudication-power-design
+2026-12-08T16:43:07.3300066Z  * [new branch]          hillclimb/w11/malha-revenue-field-migration-rehearsal -> origin/hillclimb/w11/malha-revenue-field-migration-rehearsal
+2026-12-08T16:43:07.3301530Z  * [new branch]          hillclimb/w11/malha-seed521-rootcause-owner-rehearsal -> origin/hillclimb/w11/malha-seed521-rootcause-owner-rehearsal
+2026-12-08T16:43:07.3302802Z  * [new branch]          hillclimb/w11/malha-skip-profile-final-head-repair -> origin/hillclimb/w11/malha-skip-profile-final-head-repair
+2026-12-08T16:43:07.3303892Z  * [new branch]          hillclimb/w11/malha-slot-receipt-general-guard -> origin/hillclimb/w11/malha-slot-receipt-general-guard
+2026-12-08T16:43:07.3305063Z  * [new branch]          hillclimb/w11/malha-w6-w7-release-record-reconciliation -> origin/hillclimb/w11/malha-w6-w7-release-record-reconciliation
+2026-12-08T16:43:07.3306087Z  * [new branch]          hillclimb/w12-integrated-malha -> origin/hillclimb/w12-integrated-malha
+2026-12-08T16:43:07.3307177Z  * [new branch]          hillclimb/w12/malha-adversarial-w11-closure-release-audit -> origin/hillclimb/w12/malha-adversarial-w11-closure-release-audit
+2026-12-08T16:43:07.3308510Z  * [new branch]          hillclimb/w12/malha-closure-resume-negative-controls -> origin/hillclimb/w12/malha-closure-resume-negative-controls
+2026-12-08T16:43:07.3309865Z  * [new branch]          hillclimb/w12/malha-final-head-evidence-atomicity -> origin/hillclimb/w12/malha-final-head-evidence-atomicity
+2026-12-08T16:43:07.3311556Z  * [new branch]          hillclimb/w12/malha-fp-blind-adjudication-execution-rehearsal -> origin/hillclimb/w12/malha-fp-blind-adjudication-execution-rehearsal
+2026-12-08T16:43:07.3312912Z  * [new branch]          hillclimb/w12/malha-h5-semantic-decomposition-deepening -> origin/hillclimb/w12/malha-h5-semantic-decomposition-deepening
+2026-12-08T16:43:07.3314183Z  * [new branch]          hillclimb/w12/malha-hf-package-publication-readiness -> origin/hillclimb/w12/malha-hf-package-publication-readiness
+2026-12-08T16:43:07.3315435Z  * [new branch]          hillclimb/w12/malha-paper-claim-readability-audit -> origin/hillclimb/w12/malha-paper-claim-readability-audit
+2026-12-08T16:43:07.3316629Z  * [new branch]          hillclimb/w12/malha-prereg-v3-owner-execution-packet -> origin/hillclimb/w12/malha-prereg-v3-owner-execution-packet
+2026-12-08T16:43:07.3317921Z  * [new branch]          hillclimb/w12/malha-revenue-field-migration-decision-close -> origin/hillclimb/w12/malha-revenue-field-migration-decision-close
+2026-12-08T16:43:07.3319254Z  * [new branch]          hillclimb/w12/malha-seed521-rootcause-remediation-prototype -> origin/hillclimb/w12/malha-seed521-rootcause-remediation-prototype
+2026-12-08T16:43:07.3320326Z  * [new branch]          hillclimb/w13-integrated-malha -> origin/hillclimb/w13-integrated-malha
+2026-12-08T16:43:07.3321783Z  * [new branch]          hillclimb/w13/malha-adversarial-w12-release-scientific-audit -> origin/hillclimb/w13/malha-adversarial-w12-release-scientific-audit
+2026-12-08T16:43:07.3323086Z  * [new branch]          hillclimb/w13/malha-final-head-flaky-zip-clock-fix -> origin/hillclimb/w13/malha-final-head-flaky-zip-clock-fix
+2026-12-08T16:43:07.3324505Z  * [new branch]          hillclimb/w13/malha-fp-blind-adjudication-owner-packet -> origin/hillclimb/w13/malha-fp-blind-adjudication-owner-packet
+2026-12-08T16:43:07.3325818Z  * [new branch]          hillclimb/w13/malha-hf-viewer-loadability-caveat-close -> origin/hillclimb/w13/malha-hf-viewer-loadability-caveat-close
+2026-12-08T16:43:07.3327056Z  * [new branch]          hillclimb/w13/malha-prereg-v3-owner-execution-completion -> origin/hillclimb/w13/malha-prereg-v3-owner-execution-completion
+2026-12-08T16:43:07.3328402Z  * [new branch]          hillclimb/w13/malha-repro-pool-tesseract5-harness -> origin/hillclimb/w13/malha-repro-pool-tesseract5-harness
+2026-12-08T16:43:07.3329679Z  * [new branch]          hillclimb/w13/malha-revenue-field-migration-decision-deepening -> origin/hillclimb/w13/malha-revenue-field-migration-decision-deepening
+2026-12-08T16:43:07.3331466Z  * [new branch]          hillclimb/w13/malha-seed521-remediation-negative-result-deepening -> origin/hillclimb/w13/malha-seed521-remediation-negative-result-deepening
+2026-12-08T16:43:07.3332878Z  * [new branch]          hillclimb/w13/malha-third-party-final-head-evidence -> origin/hillclimb/w13/malha-third-party-final-head-evidence
+2026-12-08T16:43:07.3334057Z  * [new branch]          hillclimb/w13/malha-w12-closure-slot-archive-design -> origin/hillclimb/w13/malha-w12-closure-slot-archive-design
+2026-12-08T16:43:07.3335158Z  * [new branch]          hillclimb/w14-integrated-malha -> origin/hillclimb/w14-integrated-malha
+2026-12-08T16:43:07.3336221Z  * [new branch]          hillclimb/w14/malha-adversarial-w13-closure-release-audit -> origin/hillclimb/w14/malha-adversarial-w13-closure-release-audit
+2026-12-08T16:43:07.3337426Z  * [new branch]          hillclimb/w14/malha-aggregate-gate-new-targets -> origin/hillclimb/w14/malha-aggregate-gate-new-targets
+2026-12-08T16:43:07.3338626Z  * [new branch]          hillclimb/w14/malha-cancelled-attempt-hosted-run-record -> origin/hillclimb/w14/malha-cancelled-attempt-hosted-run-record
+2026-12-08T16:43:07.3339785Z  * [new branch]          hillclimb/w14/malha-final-head-row-archival-w13 -> origin/hillclimb/w14/malha-final-head-row-archival-w13
+2026-12-08T16:43:07.3341542Z  * [new branch]          hillclimb/w14/malha-fp-adjudication-tool-gap-repair -> origin/hillclimb/w14/malha-fp-adjudication-tool-gap-repair
+2026-12-08T16:43:07.3342792Z  * [new branch]          hillclimb/w14/malha-paper-blog-not-wording-qualification -> origin/hillclimb/w14/malha-paper-blog-not-wording-qualification
+2026-12-08T16:43:07.3344149Z  * [new branch]          hillclimb/w14/malha-readme-not-resolved-wording-correction -> origin/hillclimb/w14/malha-readme-not-resolved-wording-correction
+2026-12-08T16:43:07.3345434Z  * [new branch]          hillclimb/w14/malha-revenue-field-deepening-census-fix -> origin/hillclimb/w14/malha-revenue-field-deepening-census-fix
+2026-12-08T16:43:07.3346822Z  * [new branch]          hillclimb/w14/malha-seed521-owner-decision-implementation-readiness -> origin/hillclimb/w14/malha-seed521-owner-decision-implementation-readiness
+2026-12-08T16:43:07.3348358Z  * [new branch]          hillclimb/w14/malha-tesseract5-repro-pool-container-harness -> origin/hillclimb/w14/malha-tesseract5-repro-pool-container-harness
+2026-12-08T16:43:07.3349433Z  * [new branch]          hillclimb/w15-integrated-malha -> origin/hillclimb/w15-integrated-malha
+2026-12-08T16:43:07.3350526Z  * [new branch]          hillclimb/w15/malha-adversarial-w14-closure-receipts-audit -> origin/hillclimb/w15/malha-adversarial-w14-closure-receipts-audit
+2026-12-08T16:43:07.3351937Z  * [new branch]          hillclimb/w15/malha-arxiv-packaging-nongating-repairs -> origin/hillclimb/w15/malha-arxiv-packaging-nongating-repairs
+2026-12-08T16:43:07.3353216Z  * [new branch]          hillclimb/w15/malha-fp-adjudication-human-package-deepening -> origin/hillclimb/w15/malha-fp-adjudication-human-package-deepening
+2026-12-08T16:43:07.3355008Z  * [new branch]          hillclimb/w15/malha-paper-blog-not-cheaper-wording-repair -> origin/hillclimb/w15/malha-paper-blog-not-cheaper-wording-repair
+2026-12-08T16:43:07.3357596Z  * [new branch]          hillclimb/w15/malha-repro-pool-final-head-container-evidence -> origin/hillclimb/w15/malha-repro-pool-final-head-container-evidence
+2026-12-08T16:43:07.3360154Z  * [new branch]          hillclimb/w15/malha-revenue-field-lineage-rebuild-tier-repair -> origin/hillclimb/w15/malha-revenue-field-lineage-rebuild-tier-repair
+2026-12-08T16:43:07.3361964Z  * [new branch]          hillclimb/w15/malha-revenue-field-owner-decision-package-deepening -> origin/hillclimb/w15/malha-revenue-field-owner-decision-package-deepening
+2026-12-08T16:43:07.3363609Z  * [new branch]          hillclimb/w15/malha-revenue-field-rehearsal-rebuild-tier-repair -> origin/hillclimb/w15/malha-revenue-field-rehearsal-rebuild-tier-repair
+2026-12-08T16:43:07.3365715Z  * [new branch]          hillclimb/w15/malha-seed521-owner-readiness-drift-repair -> origin/hillclimb/w15/malha-seed521-owner-readiness-drift-repair
+2026-12-08T16:43:07.3367050Z  * [new branch]          hillclimb/w15/malha-wave14-slot-final-head-archival-design -> origin/hillclimb/w15/malha-wave14-slot-final-head-archival-design
+2026-12-08T16:43:07.3368141Z  * [new branch]          hillclimb/w16-integrated-malha -> origin/hillclimb/w16-integrated-malha
+2026-12-08T16:43:07.3369231Z  * [new branch]          hillclimb/w16/malha-adversarial-w15-closure-receipts-audit -> origin/hillclimb/w16/malha-adversarial-w15-closure-receipts-audit
+2026-12-08T16:43:07.3370513Z  * [new branch]          hillclimb/w16/malha-closure-fixedpoint-branch-ergonomics -> origin/hillclimb/w16/malha-closure-fixedpoint-branch-ergonomics
+2026-12-08T16:43:07.3372308Z  * [new branch]          hillclimb/w16/malha-container-final-head-full-pool-evidence -> origin/hillclimb/w16/malha-container-final-head-full-pool-evidence
+2026-12-08T16:43:07.3373595Z  * [new branch]          hillclimb/w16/malha-final-head-export-ref-trust-hardening -> origin/hillclimb/w16/malha-final-head-export-ref-trust-hardening
+2026-12-08T16:43:07.3374897Z  * [new branch]          hillclimb/w16/malha-fp-adjudication-execution-automation -> origin/hillclimb/w16/malha-fp-adjudication-execution-automation
+2026-12-08T16:43:07.3376408Z  * [new branch]          hillclimb/w16/malha-lane-check-aggregate-coverage-design -> origin/hillclimb/w16/malha-lane-check-aggregate-coverage-design
+2026-12-08T16:43:07.3377636Z  * [new branch]          hillclimb/w16/malha-revenue-field-cascade-automation -> origin/hillclimb/w16/malha-revenue-field-cascade-automation
+2026-12-08T16:43:07.3378964Z  * [new branch]          hillclimb/w16/malha-seed521-decision-consequence-science -> origin/hillclimb/w16/malha-seed521-decision-consequence-science
+2026-12-08T16:43:07.3380192Z  * [new branch]          hillclimb/w16/malha-stopped-local-receipt-row-semantics -> origin/hillclimb/w16/malha-stopped-local-receipt-row-semantics
+2026-12-08T16:43:07.3381460Z  * [new branch]          hillclimb/w17-integrated-malha -> origin/hillclimb/w17-integrated-malha
+2026-12-08T16:43:07.3382559Z  * [new branch]          hillclimb/w17/malha-adversarial-w16-closure-evidence-audit -> origin/hillclimb/w17/malha-adversarial-w16-closure-evidence-audit
+2026-12-08T16:43:07.3383974Z  * [new branch]          hillclimb/w17/malha-container-final-head-full-pool-evidence-deepening -> origin/hillclimb/w17/malha-container-final-head-full-pool-evidence-deepening
+2026-12-08T16:43:07.3385442Z  * [new branch]          hillclimb/w17/malha-final-head-local-row-export-tracking -> origin/hillclimb/w17/malha-final-head-local-row-export-tracking
+2026-12-08T16:43:07.3386711Z  * [new branch]          hillclimb/w17/malha-fp-adjudication-owner-cascade-deepening -> origin/hillclimb/w17/malha-fp-adjudication-owner-cascade-deepening
+2026-12-08T16:43:07.3389115Z  * [new branch]          hillclimb/w17/malha-h5-semantic-statistical-deepening-retry -> origin/hillclimb/w17/malha-h5-semantic-statistical-deepening-retry
+2026-12-08T16:43:07.3391546Z  * [new branch]          hillclimb/w17/malha-lane-check-workeronly-aggregate-closure -> origin/hillclimb/w17/malha-lane-check-workeronly-aggregate-closure
+2026-12-08T16:43:07.3394356Z  * [new branch]          hillclimb/w17/malha-owner-decision-consolidated-execution-dossier -> origin/hillclimb/w17/malha-owner-decision-consolidated-execution-dossier
+2026-12-08T16:43:07.3396610Z  * [new branch]          hillclimb/w17/malha-release-metadata-not-cheaper-wording-repair -> origin/hillclimb/w17/malha-release-metadata-not-cheaper-wording-repair
+2026-12-08T16:43:07.3398291Z  * [new branch]          hillclimb/w17/malha-revenue-field-automation-integration-hardening -> origin/hillclimb/w17/malha-revenue-field-automation-integration-hardening
+2026-12-08T16:43:07.3399746Z  * [new branch]          hillclimb/w17/malha-seed521-owner-implementation-readiness -> origin/hillclimb/w17/malha-seed521-owner-implementation-readiness
+2026-12-08T16:43:07.3401427Z  * [new branch]          hillclimb/w18-integrated-malha -> origin/hillclimb/w18-integrated-malha
+2026-12-08T16:43:07.3402811Z  * [new branch]          hillclimb/w18/malha-adversarial-w17-closure-verifier-audit -> origin/hillclimb/w18/malha-adversarial-w17-closure-verifier-audit
+2026-12-08T16:43:07.3404354Z  * [new branch]          hillclimb/w18/malha-closure-order-open-wave-endgame-design -> origin/hillclimb/w18/malha-closure-order-open-wave-endgame-design
+2026-12-08T16:43:07.3406563Z  * [new branch]          hillclimb/w18/malha-full-pool-hosted-container-evidence-deepening -> origin/hillclimb/w18/malha-full-pool-hosted-container-evidence-deepening
+2026-12-08T16:43:07.3408258Z  * [new branch]          hillclimb/w18/malha-hosted-red-nine-test-logical-repair -> origin/hillclimb/w18/malha-hosted-red-nine-test-logical-repair
+2026-12-08T16:43:07.3410067Z  * [new branch]          hillclimb/w18/malha-lane-check-closedwave-experiment-completion -> origin/hillclimb/w18/malha-lane-check-closedwave-experiment-completion
+2026-12-08T16:43:07.3412054Z  * [new branch]          hillclimb/w18/malha-owner-dossier-fixedpoint-dependency-redesign -> origin/hillclimb/w18/malha-owner-dossier-fixedpoint-dependency-redesign
+2026-12-08T16:43:07.3480158Z  * [new branch]          hillclimb/w18/malha-seed521-decision-consequence-refresh-cascade -> origin/hillclimb/w18/malha-seed521-decision-consequence-refresh-cascade
+2026-12-08T16:43:07.3483103Z  * [new branch]          hillclimb/w18/malha-skip-reconcile-w16-audit-declaration -> origin/hillclimb/w18/malha-skip-reconcile-w16-audit-declaration
+2026-12-08T16:43:07.3485038Z  * [new branch]          hillclimb/w18/malha-stale-receipt-slot-atomicity-hardening -> origin/hillclimb/w18/malha-stale-receipt-slot-atomicity-hardening
+2026-12-08T16:43:07.3487042Z  * [new branch]          hillclimb/w18/malha-w16-metadata-test-whitespace-repair -> origin/hillclimb/w18/malha-w16-metadata-test-whitespace-repair
+2026-12-08T16:43:07.3488637Z  * [new branch]          hillclimb/w19-integrated-malha -> origin/hillclimb/w19-integrated-malha
+2026-12-08T16:43:07.3490370Z  * [new branch]          hillclimb/w19/malha-adversarial-w18-closure-verifier-audit -> origin/hillclimb/w19/malha-adversarial-w18-closure-verifier-audit
+2026-12-08T16:43:07.3493190Z  * [new branch]          hillclimb/w19/malha-arxiv-manifest-provenance-fixedpoint -> origin/hillclimb/w19/malha-arxiv-manifest-provenance-fixedpoint
+2026-12-08T16:43:07.3495419Z  * [new branch]          hillclimb/w19/malha-exacthead-validation-closure-endgame -> origin/hillclimb/w19/malha-exacthead-validation-closure-endgame
+2026-12-08T16:43:07.3497659Z  * [new branch]          hillclimb/w19/malha-fresh-validation-interruption-resilience -> origin/hillclimb/w19/malha-fresh-validation-interruption-resilience
+2026-12-08T16:43:07.3500110Z  * [new branch]          hillclimb/w19/malha-fullpool-hosted-container-execution-readiness -> origin/hillclimb/w19/malha-fullpool-hosted-container-execution-readiness
+2026-12-08T16:43:07.3502498Z  * [new branch]          hillclimb/w19/malha-hf-offline-proof-builder-cascade -> origin/hillclimb/w19/malha-hf-offline-proof-builder-cascade
+2026-12-08T16:43:07.3504021Z  * [new branch]          hillclimb/w19/malha-hosted-red-five-logical-repair -> origin/hillclimb/w19/malha-hosted-red-five-logical-repair
+2026-12-08T16:43:07.3505965Z  * [new branch]          hillclimb/w19/malha-lane-tier-closedwave-debt-completion -> origin/hillclimb/w19/malha-lane-tier-closedwave-debt-completion
+2026-12-08T16:43:07.3507189Z  * [new branch]          hillclimb/w19/malha-owner-dossier-order-hardening-residual -> origin/hillclimb/w19/malha-owner-dossier-order-hardening-residual
+2026-12-08T16:43:07.3508427Z  * [new branch]          hillclimb/w19/malha-paper-preflight-pdf-evidence-fixedpoint -> origin/hillclimb/w19/malha-paper-preflight-pdf-evidence-fixedpoint
+2026-12-08T16:43:07.3509388Z  * [new branch]          hillclimb/w2-integrated-malha -> origin/hillclimb/w2-integrated-malha
+2026-12-08T16:43:07.3510161Z  * [new branch]          hillclimb/w2/malha-adversarial-readiness -> origin/hillclimb/w2/malha-adversarial-readiness
+2026-12-08T16:43:07.3511229Z  * [new branch]          hillclimb/w2/malha-arxiv-package -> origin/hillclimb/w2/malha-arxiv-package
+2026-12-08T16:43:07.3511993Z  * [new branch]          hillclimb/w2/malha-fp-adjudication -> origin/hillclimb/w2/malha-fp-adjudication
+2026-12-08T16:43:07.3512802Z  * [new branch]          hillclimb/w2/malha-generator-integration -> origin/hillclimb/w2/malha-generator-integration
+2026-12-08T16:43:07.3513630Z  * [new branch]          hillclimb/w2/malha-h5-prose-integration -> origin/hillclimb/w2/malha-h5-prose-integration
+2026-12-08T16:43:07.3514414Z  * [new branch]          hillclimb/w2/malha-hf-v22-artifacts -> origin/hillclimb/w2/malha-hf-v22-artifacts
+2026-12-08T16:43:07.3515213Z  * [new branch]          hillclimb/w2/malha-missing-cells-measure -> origin/hillclimb/w2/malha-missing-cells-measure
+2026-12-08T16:43:07.3516066Z  * [new branch]          hillclimb/w2/malha-provenance-consistency -> origin/hillclimb/w2/malha-provenance-consistency
+2026-12-08T16:43:07.3516849Z  * [new branch]          hillclimb/w2/malha-release-index -> origin/hillclimb/w2/malha-release-index
+2026-12-08T16:43:07.3517501Z  * [new branch]          hillclimb/w2/malha-seed521 -> origin/hillclimb/w2/malha-seed521
+2026-12-08T16:43:07.3518316Z  * [new branch]          hillclimb/w20-integrated-malha -> origin/hillclimb/w20-integrated-malha
+2026-12-08T16:43:07.3519232Z  * [new branch]          hillclimb/w20/malha-adversarial-w19-ready-verifier-audit -> origin/hillclimb/w20/malha-adversarial-w19-ready-verifier-audit
+2026-12-08T16:43:07.3520432Z  * [new branch]          hillclimb/w20/malha-closedwave-currentbyte-experiment-completion -> origin/hillclimb/w20/malha-closedwave-currentbyte-experiment-completion
+2026-12-08T16:43:07.3522120Z  * [new branch]          hillclimb/w20/malha-falsepositive-adjudication-protocol-infrastructure -> origin/hillclimb/w20/malha-falsepositive-adjudication-protocol-infrastructure
+2026-12-08T16:43:07.3523412Z  * [new branch]          hillclimb/w20/malha-fresh-replication-thirdparty-readiness -> origin/hillclimb/w20/malha-fresh-replication-thirdparty-readiness
+2026-12-08T16:43:07.3524557Z  * [new branch]          hillclimb/w20/malha-fullpool-container-operator-execution -> origin/hillclimb/w20/malha-fullpool-container-operator-execution
+2026-12-08T16:43:07.3525669Z  * [new branch]          hillclimb/w20/malha-h5-semantic-statistical-deepening -> origin/hillclimb/w20/malha-h5-semantic-statistical-deepening
+2026-12-08T16:43:07.3526797Z  * [new branch]          hillclimb/w20/malha-hf-publication-release-evidence-package -> origin/hillclimb/w20/malha-hf-publication-release-evidence-package
+2026-12-08T16:43:07.3527999Z  * [new branch]          hillclimb/w20/malha-owner-decision-external-evidence-dossier -> origin/hillclimb/w20/malha-owner-decision-external-evidence-dossier
+2026-12-08T16:43:07.3529245Z  * [new branch]          hillclimb/w20/malha-release-ordering-ci-receipt-closure -> origin/hillclimb/w20/malha-release-ordering-ci-receipt-closure
+2026-12-08T16:43:07.3530322Z  * [new branch]          hillclimb/w20/malha-wave17-closure-fixedpoint-endgame -> origin/hillclimb/w20/malha-wave17-closure-fixedpoint-endgame
+2026-12-08T16:43:07.3531494Z  * [new branch]          hillclimb/w21-integrated-malha -> origin/hillclimb/w21-integrated-malha
+2026-12-08T16:43:07.3532655Z  * [new branch]          hillclimb/w21/malha-closedwave-currentbyte-experiment-activation -> origin/hillclimb/w21/malha-closedwave-currentbyte-experiment-activation
+2026-12-08T16:43:07.3533903Z  * [new branch]          hillclimb/w21/malha-container-fullpool-currenthead-evidence -> origin/hillclimb/w21/malha-container-fullpool-currenthead-evidence
+2026-12-08T16:43:07.3535131Z  * [new branch]          hillclimb/w21/malha-exact-finalhead-hosted-validation-completion -> origin/hillclimb/w21/malha-exact-finalhead-hosted-validation-completion
+2026-12-08T16:43:07.3536334Z  * [new branch]          hillclimb/w21/malha-h5-falsepositive-scientific-deepening -> origin/hillclimb/w21/malha-h5-falsepositive-scientific-deepening
+2026-12-08T16:43:07.3537688Z  * [new branch]          hillclimb/w21/malha-hf-release-upload-readiness-finalization -> origin/hillclimb/w21/malha-hf-release-upload-readiness-finalization
+2026-12-08T16:43:07.3538968Z  * [new branch]          hillclimb/w21/malha-owner-external-evidence-consequence-deepening -> origin/hillclimb/w21/malha-owner-external-evidence-consequence-deepening
+2026-12-08T16:43:07.3541189Z  * [new branch]          hillclimb/w21/malha-release-ordering-stale-finalhead-repair -> origin/hillclimb/w21/malha-release-ordering-stale-finalhead-repair
+2026-12-08T16:43:07.3542465Z  * [new branch]          hillclimb/w21/malha-revenue-field-generated-cascade-fixedpoint -> origin/hillclimb/w21/malha-revenue-field-generated-cascade-fixedpoint
+2026-12-08T16:43:07.3544032Z  * [new branch]          hillclimb/w21/malha-wave17-closure-execution-resume -> origin/hillclimb/w21/malha-wave17-closure-execution-resume
+2026-12-08T16:43:07.3544898Z  * [new branch]          hillclimb/w22-integrated-malha -> origin/hillclimb/w22-integrated-malha
+2026-12-08T16:43:07.3545868Z  * [new branch]          hillclimb/w22/malha-adversarial-w21-verifier-integration-audit -> origin/hillclimb/w22/malha-adversarial-w21-verifier-integration-audit
+2026-12-08T16:43:07.3547327Z  * [new branch]          hillclimb/w22/malha-closedwave-experiment-lawful-activation -> origin/hillclimb/w22/malha-closedwave-experiment-lawful-activation
+2026-12-08T16:43:07.3548575Z  * [new branch]          hillclimb/w22/malha-container-replication-currenthead-deepening -> origin/hillclimb/w22/malha-container-replication-currenthead-deepening
+2026-12-08T16:43:07.3549839Z  * [new branch]          hillclimb/w22/malha-exact-finalhead-validation-hosted-completion -> origin/hillclimb/w22/malha-exact-finalhead-validation-hosted-completion
+2026-12-08T16:43:07.3551370Z  * [new branch]          hillclimb/w22/malha-h5-falsepositive-adjudication-infrastructure -> origin/hillclimb/w22/malha-h5-falsepositive-adjudication-infrastructure
+2026-12-08T16:43:07.3552659Z  * [new branch]          hillclimb/w22/malha-publication-owner-execution-dependency-proof -> origin/hillclimb/w22/malha-publication-owner-execution-dependency-proof
+2026-12-08T16:43:07.3553937Z  * [new branch]          hillclimb/w22/malha-release-ci-receipt-openlayer-lawful-closure -> origin/hillclimb/w22/malha-release-ci-receipt-openlayer-lawful-closure
+2026-12-08T16:43:07.3555226Z  * [new branch]          hillclimb/w22/malha-scientific-depth-negative-result-continuation -> origin/hillclimb/w22/malha-scientific-depth-negative-result-continuation
+2026-12-08T16:43:07.3556494Z  * [new branch]          hillclimb/w22/malha-skipreconcile-w19audit-generated-fixedpoint -> origin/hillclimb/w22/malha-skipreconcile-w19audit-generated-fixedpoint
+2026-12-08T16:43:07.3557631Z  * [new branch]          hillclimb/w22/malha-wave17-closure-admission-endgame -> origin/hillclimb/w22/malha-wave17-closure-admission-endgame
+2026-12-08T16:43:07.3558483Z  * [new branch]          hillclimb/w23-integrated-malha -> origin/hillclimb/w23-integrated-malha
+2026-12-08T16:43:07.3559537Z  * [new branch]          hillclimb/w23/malha-HEAVY_ALLOWED-container-fullpool-currenthead-evidence -> origin/hillclimb/w23/malha-HEAVY_ALLOWED-container-fullpool-currenthead-evidence
+2026-12-08T16:43:07.3561458Z  * [new branch]          hillclimb/w23/malha-fp-adjudication-operationalization-blindworkflow -> origin/hillclimb/w23/malha-fp-adjudication-operationalization-blindworkflow
+2026-12-08T16:43:07.3562868Z  * [new branch]          hillclimb/w23/malha-hosted-container-replication-workflow-readiness -> origin/hillclimb/w23/malha-hosted-container-replication-workflow-readiness
+2026-12-08T16:43:07.3564177Z  * [new branch]          hillclimb/w23/malha-lane-aggregation-lawful-experiment-reduction -> origin/hillclimb/w23/malha-lane-aggregation-lawful-experiment-reduction
+2026-12-08T16:43:07.3565363Z  * [new branch]          hillclimb/w23/malha-release-ci-openlayer-receipt-repair -> origin/hillclimb/w23/malha-release-ci-openlayer-receipt-repair
+2026-12-08T16:43:07.3566552Z  * [new branch]          hillclimb/w23/malha-release-hf-exactfinalhead-artifact-alignment -> origin/hillclimb/w23/malha-release-hf-exactfinalhead-artifact-alignment
+2026-12-08T16:43:07.3567795Z  * [new branch]          hillclimb/w23/malha-scientific-measurement-depth-continuation -> origin/hillclimb/w23/malha-scientific-measurement-depth-continuation
+2026-12-08T16:43:07.3569072Z  * [new branch]          hillclimb/w23/malha-thirdparty-replication-packet-execution-proof -> origin/hillclimb/w23/malha-thirdparty-replication-packet-execution-proof
+2026-12-08T16:43:07.3570364Z  * [new branch]          hillclimb/w23/malha-wave16-exacthead-localrow-provenance-recovery -> origin/hillclimb/w23/malha-wave16-exacthead-localrow-provenance-recovery
+2026-12-08T16:43:07.3571794Z  * [new branch]          hillclimb/w23/malha-wave17-closure-lawful-endgame -> origin/hillclimb/w23/malha-wave17-closure-lawful-endgame
+2026-12-08T16:43:07.3572634Z  * [new branch]          hillclimb/w24-integrated-malha -> origin/hillclimb/w24-integrated-malha
+2026-12-08T16:43:07.3573705Z  * [new branch]          hillclimb/w24/malha-HEAVY_ALLOWED-container-hosted-thirdparty-reproduction -> origin/hillclimb/w24/malha-HEAVY_ALLOWED-container-hosted-thirdparty-reproduction
+2026-12-08T16:43:07.3575288Z  * [new branch]          hillclimb/w24/malha-adversarial-w23-verifier-integration-audit -> origin/hillclimb/w24/malha-adversarial-w23-verifier-integration-audit
+2026-12-08T16:43:07.3576524Z  * [new branch]          hillclimb/w24/malha-d307-closurescope-generated-cascade-repair -> origin/hillclimb/w24/malha-d307-closurescope-generated-cascade-repair
+2026-12-08T16:43:07.3577869Z  * [new branch]          hillclimb/w24/malha-d313-laneclosedwave-classification-contradiction-repair -> origin/hillclimb/w24/malha-d313-laneclosedwave-classification-contradiction-repair
+2026-12-08T16:43:07.3579187Z  * [new branch]          hillclimb/w24/malha-exacthead-hosted-red-validation-endgame -> origin/hillclimb/w24/malha-exacthead-hosted-red-validation-endgame
+2026-12-08T16:43:07.3580437Z  * [new branch]          hillclimb/w24/malha-fp-adjudication-humanpacket-operationalization -> origin/hillclimb/w24/malha-fp-adjudication-humanpacket-operationalization
+2026-12-08T16:43:07.3581785Z  * [new branch]          hillclimb/w24/malha-release-ci-openlayer-receipt-repair -> origin/hillclimb/w24/malha-release-ci-openlayer-receipt-repair
+2026-12-08T16:43:07.3583023Z  * [new branch]          hillclimb/w24/malha-release-hf-source-ff474-exactfinalhead-alignment -> origin/hillclimb/w24/malha-release-hf-source-ff474-exactfinalhead-alignment
+2026-12-08T16:43:07.3584400Z  * [new branch]          hillclimb/w24/malha-reporting-traceability-measurement-discipline-repair -> origin/hillclimb/w24/malha-reporting-traceability-measurement-discipline-repair
+2026-12-08T16:43:07.3585600Z  * [new branch]          hillclimb/w24/malha-wave17-closure-lawful-endgame -> origin/hillclimb/w24/malha-wave17-closure-lawful-endgame
+2026-12-08T16:43:07.3586434Z  * [new branch]          hillclimb/w25-integrated-malha -> origin/hillclimb/w25-integrated-malha
+2026-12-08T16:43:07.3587497Z  * [new branch]          hillclimb/w25/malha-HEAVY_ALLOWED-container-fullpool-exactw24-reproduction -> origin/hillclimb/w25/malha-HEAVY_ALLOWED-container-fullpool-exactw24-reproduction
+2026-12-08T16:43:07.3588963Z  * [new branch]          hillclimb/w25/malha-adversarial-w24-verifier-integration-audit -> origin/hillclimb/w25/malha-adversarial-w24-verifier-integration-audit
+2026-12-08T16:43:07.3590166Z  * [new branch]          hillclimb/w25/malha-exacthead-hosted-red-validation-endgame -> origin/hillclimb/w25/malha-exacthead-hosted-red-validation-endgame
+2026-12-08T16:43:07.3591767Z  * [new branch]          hillclimb/w25/malha-finalhead-exportrehearsal-negativecontrol-repair -> origin/hillclimb/w25/malha-finalhead-exportrehearsal-negativecontrol-repair
+2026-12-08T16:43:07.3593082Z  * [new branch]          hillclimb/w25/malha-focusedcommand-manifest-traceability-closure -> origin/hillclimb/w25/malha-focusedcommand-manifest-traceability-closure
+2026-12-08T16:43:07.3594395Z  * [new branch]          hillclimb/w25/malha-owner-fp-hf-externaldecision-evidence-endgame -> origin/hillclimb/w25/malha-owner-fp-hf-externaldecision-evidence-endgame
+2026-12-08T16:43:07.3595709Z  * [new branch]          hillclimb/w25/malha-quota-clockisolation-missingcells-repair -> origin/hillclimb/w25/malha-quota-clockisolation-missingcells-repair
+2026-12-08T16:43:07.3596905Z  * [new branch]          hillclimb/w25/malha-releaseci-stale-openlayer-receipt-repair -> origin/hillclimb/w25/malha-releaseci-stale-openlayer-receipt-repair
+2026-12-08T16:43:07.3598165Z  * [new branch]          hillclimb/w25/malha-thirdparty-executionproof-stale-cascade-repair -> origin/hillclimb/w25/malha-thirdparty-executionproof-stale-cascade-repair
+2026-12-08T16:43:07.3599302Z  * [new branch]          hillclimb/w25/malha-wave17-closure-lawful-endgame -> origin/hillclimb/w25/malha-wave17-closure-lawful-endgame
+2026-12-08T16:43:07.3600131Z  * [new branch]          hillclimb/w26-integrated-malha -> origin/hillclimb/w26-integrated-malha
+2026-12-08T16:43:07.3601492Z  * [new branch]          hillclimb/w26/malha-HEAVY_ALLOWED-container-exactw25-fullpool-reproduction -> origin/hillclimb/w26/malha-HEAVY_ALLOWED-container-exactw25-fullpool-reproduction
+2026-12-08T16:43:07.3603101Z  * [new branch]          hillclimb/w26/malha-adversarial-w25-ready-verifier-integration-audit -> origin/hillclimb/w26/malha-adversarial-w25-ready-verifier-integration-audit
+2026-12-08T16:43:07.3604522Z  * [new branch]          hillclimb/w26/malha-arxiv-preflight-observation-scientificpackaging-endgame -> origin/hillclimb/w26/malha-arxiv-preflight-observation-scientificpackaging-endgame
+2026-12-08T16:43:07.3605831Z  * [new branch]          hillclimb/w26/malha-d336-triggerred-jobaware-field-repair -> origin/hillclimb/w26/malha-d336-triggerred-jobaware-field-repair
+2026-12-08T16:43:07.3607009Z  * [new branch]          hillclimb/w26/malha-hf-exactfinalhead-releasealignment-endgame -> origin/hillclimb/w26/malha-hf-exactfinalhead-releasealignment-endgame
+2026-12-08T16:43:07.3608231Z  * [new branch]          hillclimb/w26/malha-owner-fp-externaldecision-evidence-endgame -> origin/hillclimb/w26/malha-owner-fp-externaldecision-evidence-endgame
+2026-12-08T16:43:07.3609461Z  * [new branch]          hillclimb/w26/malha-releaseci-receiptlayer-staleopen-endgame -> origin/hillclimb/w26/malha-releaseci-receiptlayer-staleopen-endgame
+2026-12-08T16:43:07.3610966Z  * [new branch]          hillclimb/w26/malha-terminalgreen-integration-report-cascade-update -> origin/hillclimb/w26/malha-terminalgreen-integration-report-cascade-update
+2026-12-08T16:43:07.3612390Z  * [new branch]          hillclimb/w26/malha-thirdparty-independentoperator-evidence-packet-endgame -> origin/hillclimb/w26/malha-thirdparty-independentoperator-evidence-packet-endgame
+2026-12-08T16:43:07.3613626Z  * [new branch]          hillclimb/w26/malha-wave17-closure-lawful-endgame -> origin/hillclimb/w26/malha-wave17-closure-lawful-endgame
+2026-12-08T16:43:07.3614442Z  * [new branch]          hillclimb/w3-integrated-malha -> origin/hillclimb/w3-integrated-malha
+2026-12-08T16:43:07.3615159Z  * [new branch]          hillclimb/w3/malha-adversarial-v22 -> origin/hillclimb/w3/malha-adversarial-v22
+2026-12-08T16:43:07.3616085Z  * [new branch]          hillclimb/w3/malha-fp-audit-instrument -> origin/hillclimb/w3/malha-fp-audit-instrument
+2026-12-08T16:43:07.3616846Z  * [new branch]          hillclimb/w3/malha-full-green-ci -> origin/hillclimb/w3/malha-full-green-ci
+2026-12-08T16:43:07.3617590Z  * [new branch]          hillclimb/w3/malha-hf-determinism-fix -> origin/hillclimb/w3/malha-hf-determinism-fix
+2026-12-08T16:43:07.3618368Z  * [new branch]          hillclimb/w3/malha-hf-release-execute -> origin/hillclimb/w3/malha-hf-release-execute
+2026-12-08T16:43:07.3619160Z  * [new branch]          hillclimb/w3/malha-missing-cells-depth -> origin/hillclimb/w3/malha-missing-cells-depth
+2026-12-08T16:43:07.3619983Z  * [new branch]          hillclimb/w3/malha-overlay-agent-harness -> origin/hillclimb/w3/malha-overlay-agent-harness
+2026-12-08T16:43:07.3621046Z  * [new branch]          hillclimb/w3/malha-paper-final-read -> origin/hillclimb/w3/malha-paper-final-read
+2026-12-08T16:43:07.3621850Z  * [new branch]          hillclimb/w3/malha-preregv3-provenance -> origin/hillclimb/w3/malha-preregv3-provenance
+2026-12-08T16:43:07.3622650Z  * [new branch]          hillclimb/w3/malha-seed521-v3-design -> origin/hillclimb/w3/malha-seed521-v3-design
+2026-12-08T16:43:07.3623361Z  * [new branch]          hillclimb/w4-integrated-malha -> origin/hillclimb/w4-integrated-malha
+2026-12-08T16:43:07.3624063Z  * [new branch]          hillclimb/w4/malha-adversarial-v22 -> origin/hillclimb/w4/malha-adversarial-v22
+2026-12-08T16:43:07.3624826Z  * [new branch]          hillclimb/w4/malha-fp-audit-instrument -> origin/hillclimb/w4/malha-fp-audit-instrument
+2026-12-08T16:43:07.3625570Z  * [new branch]          hillclimb/w4/malha-full-green-ci -> origin/hillclimb/w4/malha-full-green-ci
+2026-12-08T16:43:07.3626313Z  * [new branch]          hillclimb/w4/malha-hf-determinism-fix -> origin/hillclimb/w4/malha-hf-determinism-fix
+2026-12-08T16:43:07.3627094Z  * [new branch]          hillclimb/w4/malha-hf-release-execute -> origin/hillclimb/w4/malha-hf-release-execute
+2026-12-08T16:43:07.3628055Z  * [new branch]          hillclimb/w4/malha-missing-cells-depth -> origin/hillclimb/w4/malha-missing-cells-depth
+2026-12-08T16:43:07.3628887Z  * [new branch]          hillclimb/w4/malha-overlay-agent-harness -> origin/hillclimb/w4/malha-overlay-agent-harness
+2026-12-08T16:43:07.3629684Z  * [new branch]          hillclimb/w4/malha-paper-final-read -> origin/hillclimb/w4/malha-paper-final-read
+2026-12-08T16:43:07.3630470Z  * [new branch]          hillclimb/w4/malha-preregv3-provenance -> origin/hillclimb/w4/malha-preregv3-provenance
+2026-12-08T16:43:07.3631511Z  * [new branch]          hillclimb/w4/malha-seed521-v3-design -> origin/hillclimb/w4/malha-seed521-v3-design
+2026-12-08T16:43:07.3632222Z  * [new branch]          hillclimb/w5-integrated-malha -> origin/hillclimb/w5-integrated-malha
+2026-12-08T16:43:07.3633037Z  * [new branch]          hillclimb/w5/malha-adversarial-statutory-frame -> origin/hillclimb/w5/malha-adversarial-statutory-frame
+2026-12-08T16:43:07.3633891Z  * [new branch]          hillclimb/w5/malha-ci-receipt-close -> origin/hillclimb/w5/malha-ci-receipt-close
+2026-12-08T16:43:07.3634701Z  * [new branch]          hillclimb/w5/malha-d097-framing-precision -> origin/hillclimb/w5/malha-d097-framing-precision
+2026-12-08T16:43:07.3635549Z  * [new branch]          hillclimb/w5/malha-fp-blinding-correction -> origin/hillclimb/w5/malha-fp-blinding-correction
+2026-12-08T16:43:07.3636444Z  * [new branch]          hillclimb/w5/malha-fresh-repro-single-receipt -> origin/hillclimb/w5/malha-fresh-repro-single-receipt
+2026-12-08T16:43:07.3637408Z  * [new branch]          hillclimb/w5/malha-generated-builder-unification -> origin/hillclimb/w5/malha-generated-builder-unification
+2026-12-08T16:43:07.3638324Z  * [new branch]          hillclimb/w5/malha-hf-ordering-release -> origin/hillclimb/w5/malha-hf-ordering-release
+2026-12-08T16:43:07.3639188Z  * [new branch]          hillclimb/w5/malha-missing-cells-measurement -> origin/hillclimb/w5/malha-missing-cells-measurement
+2026-12-08T16:43:07.3640246Z  * [new branch]          hillclimb/w5/malha-preregv3-provenance-close -> origin/hillclimb/w5/malha-preregv3-provenance-close
+2026-12-08T16:43:07.3641584Z  * [new branch]          hillclimb/w5/malha-seed521-overlay-implementation -> origin/hillclimb/w5/malha-seed521-overlay-implementation
+2026-12-08T16:43:07.3642415Z  * [new branch]          hillclimb/w6-integrated-malha -> origin/hillclimb/w6-integrated-malha
+2026-12-08T16:43:07.3643339Z  * [new branch]          hillclimb/w6/malha-adversarial-registered-boundary-review -> origin/hillclimb/w6/malha-adversarial-registered-boundary-review
+2026-12-08T16:43:07.3644401Z  * [new branch]          hillclimb/w6/malha-fp-blind-review-protocol-close -> origin/hillclimb/w6/malha-fp-blind-review-protocol-close
+2026-12-08T16:43:07.3645410Z  * [new branch]          hillclimb/w6/malha-frontier-missing-cells-resumable -> origin/hillclimb/w6/malha-frontier-missing-cells-resumable
+2026-12-08T16:43:07.3646476Z  * [new branch]          hillclimb/w6/malha-hf-fresh-release-order-consolidation -> origin/hillclimb/w6/malha-hf-fresh-release-order-consolidation
+2026-12-08T16:43:07.3647473Z  * [new branch]          hillclimb/w6/malha-hf-offline-release-proof -> origin/hillclimb/w6/malha-hf-offline-release-proof
+2026-12-08T16:43:07.3648399Z  * [new branch]          hillclimb/w6/malha-hosted-frozen-base-correction -> origin/hillclimb/w6/malha-hosted-frozen-base-correction
+2026-12-08T16:43:07.3649376Z  * [new branch]          hillclimb/w6/malha-preregv3-owner-action-package -> origin/hillclimb/w6/malha-preregv3-owner-action-package
+2026-12-08T16:43:07.3650305Z  * [new branch]          hillclimb/w6/malha-seed521-adoption-decision -> origin/hillclimb/w6/malha-seed521-adoption-decision
+2026-12-08T16:43:07.3651514Z  * [new branch]          hillclimb/w6/malha-seed521-overlay-implementation -> origin/hillclimb/w6/malha-seed521-overlay-implementation
+2026-12-08T16:43:07.3652512Z  * [new branch]          hillclimb/w6/malha-w4-w5-receipt-archival-semantics -> origin/hillclimb/w6/malha-w4-w5-receipt-archival-semantics
+2026-12-08T16:43:07.3653671Z  * [new branch]          hillclimb/w6/malha-writer-atomicity-staged-close -> origin/hillclimb/w6/malha-writer-atomicity-staged-close
+2026-12-08T16:43:07.3654481Z  * [new branch]          hillclimb/w7-integrated-malha -> origin/hillclimb/w7-integrated-malha
+2026-12-08T16:43:07.3655359Z  * [new branch]          hillclimb/w7/malha-adversarial-paper-provenance-review -> origin/hillclimb/w7/malha-adversarial-paper-provenance-review
+2026-12-08T16:43:07.3656389Z  * [new branch]          hillclimb/w7/malha-anchor-revenue-field-rootcause -> origin/hillclimb/w7/malha-anchor-revenue-field-rootcause
+2026-12-08T16:43:07.3657415Z  * [new branch]          hillclimb/w7/malha-d110-anchor-contradiction-correction -> origin/hillclimb/w7/malha-d110-anchor-contradiction-correction
+2026-12-08T16:43:07.3658375Z  * [new branch]          hillclimb/w7/malha-fp-blind-review-dryrun -> origin/hillclimb/w7/malha-fp-blind-review-dryrun
+2026-12-08T16:43:07.3659361Z  * [new branch]          hillclimb/w7/malha-frontier-quota-measurement-hardening -> origin/hillclimb/w7/malha-frontier-quota-measurement-hardening
+2026-12-08T16:43:07.3660463Z  * [new branch]          hillclimb/w7/malha-h5-dateformat-semantic-decomposition -> origin/hillclimb/w7/malha-h5-dateformat-semantic-decomposition
+2026-12-08T16:43:07.3661618Z  * [new branch]          hillclimb/w7/malha-hf-release-candidate-closure -> origin/hillclimb/w7/malha-hf-release-candidate-closure
+2026-12-08T16:43:07.3662646Z  * [new branch]          hillclimb/w7/malha-hosted-local-skipcount-reconciliation -> origin/hillclimb/w7/malha-hosted-local-skipcount-reconciliation
+2026-12-08T16:43:07.3663639Z  * [new branch]          hillclimb/w7/malha-release-order-w6-closure -> origin/hillclimb/w7/malha-release-order-w6-closure
+2026-12-08T16:43:07.3664537Z  * [new branch]          hillclimb/w7/malha-seed521-adoption-postanchor -> origin/hillclimb/w7/malha-seed521-adoption-postanchor
+2026-12-08T16:43:07.3665323Z  * [new branch]          hillclimb/w8-integrated-malha -> origin/hillclimb/w8-integrated-malha
+2026-12-08T16:43:07.3666316Z  * [new branch]          hillclimb/w8/malha-adversarial-integration-audit -> origin/hillclimb/w8/malha-adversarial-integration-audit
+2026-12-08T16:43:07.3667237Z  * [new branch]          hillclimb/w8/malha-d107-closure-automation -> origin/hillclimb/w8/malha-d107-closure-automation
+2026-12-08T16:43:07.3668115Z  * [new branch]          hillclimb/w8/malha-fp-blind-review-completion -> origin/hillclimb/w8/malha-fp-blind-review-completion
+2026-12-08T16:43:07.3669111Z  * [new branch]          hillclimb/w8/malha-frontier-quota-controller-hardening -> origin/hillclimb/w8/malha-frontier-quota-controller-hardening
+2026-12-08T16:43:07.3670116Z  * [new branch]          hillclimb/w8/malha-h5-depth-rebuild-integration -> origin/hillclimb/w8/malha-h5-depth-rebuild-integration
+2026-12-08T16:43:07.3671274Z  * [new branch]          hillclimb/w8/malha-hf-upload-operator-runbook -> origin/hillclimb/w8/malha-hf-upload-operator-runbook
+2026-12-08T16:43:07.3672253Z  * [new branch]          hillclimb/w8/malha-preregv3-owner-execution-pack -> origin/hillclimb/w8/malha-preregv3-owner-execution-pack
+2026-12-08T16:43:07.3673214Z  * [new branch]          hillclimb/w8/malha-release-order-rejected-audit -> origin/hillclimb/w8/malha-release-order-rejected-audit
+2026-12-08T16:43:07.3674163Z  * [new branch]          hillclimb/w8/malha-revenue-field-owner-decision -> origin/hillclimb/w8/malha-revenue-field-owner-decision
+2026-12-08T16:43:07.3675116Z  * [new branch]          hillclimb/w8/malha-wave6-closing-record-backfill -> origin/hillclimb/w8/malha-wave6-closing-record-backfill
+2026-12-08T16:43:07.3675925Z  * [new branch]          hillclimb/w9-integrated-malha -> origin/hillclimb/w9-integrated-malha
+2026-12-08T16:43:07.3676769Z  * [new branch]          hillclimb/w9/malha-adversarial-release-paper-audit -> origin/hillclimb/w9/malha-adversarial-release-paper-audit
+2026-12-08T16:43:07.3677757Z  * [new branch]          hillclimb/w9/malha-closure-fixedpoint-hardening -> origin/hillclimb/w9/malha-closure-fixedpoint-hardening
+2026-12-08T16:43:07.3678853Z  * [new branch]          hillclimb/w9/malha-fp-blind-packet-completion -> origin/hillclimb/w9/malha-fp-blind-packet-completion
+2026-12-08T16:43:07.3679815Z  * [new branch]          hillclimb/w9/malha-h5-counterfactual-decomposition -> origin/hillclimb/w9/malha-h5-counterfactual-decomposition
+2026-12-08T16:43:07.3681076Z  * [new branch]          hillclimb/w9/malha-hf-proof-attack-vacuity -> origin/hillclimb/w9/malha-hf-proof-attack-vacuity
+2026-12-08T16:43:07.3682051Z  * [new branch]          hillclimb/w9/malha-observe-final-receipt-closure -> origin/hillclimb/w9/malha-observe-final-receipt-closure
+2026-12-08T16:43:07.3683030Z  * [new branch]          hillclimb/w9/malha-preregv3-execution-certificate -> origin/hillclimb/w9/malha-preregv3-execution-certificate
+2026-12-08T16:43:07.3684028Z  * [new branch]          hillclimb/w9/malha-revenue-field-decision-analysis -> origin/hillclimb/w9/malha-revenue-field-decision-analysis
+2026-12-08T16:43:07.3684999Z  * [new branch]          hillclimb/w9/malha-seed521-adoption-rootcause -> origin/hillclimb/w9/malha-seed521-adoption-rootcause
+2026-12-08T16:43:07.3685943Z  * [new branch]          hillclimb/w9/malha-window-tie-skip-reconciliation -> origin/hillclimb/w9/malha-window-tie-skip-reconciliation
+2026-12-08T16:43:07.3686653Z  * [new branch]          main                     -> origin/main
+2026-12-08T16:43:07.3687147Z  * [new branch]          v21-backup-snapshot      -> origin/v21-backup-snapshot
+2026-12-08T16:43:07.3687777Z  * [new branch]          v21-corrected-snapshot-20261129 -> origin/v21-corrected-snapshot-20261129
+2026-12-08T16:43:07.3688420Z  * [new branch]          v22-exploratory-snapshot -> origin/v22-exploratory-snapshot
+2026-12-08T16:43:07.3688935Z  * [new tag]             prereg-v1                -> prereg-v1
+2026-12-08T16:43:07.3689354Z  * [new tag]             prereg-v2                -> prereg-v2
+2026-12-08T16:43:07.3689823Z  * [new tag]             v2.1-corrected-artifacts -> v2.1-corrected-artifacts
+2026-12-08T16:43:07.3691866Z [command]/usr/bin/git branch --list --remote origin/hillclimb/w26-integrated-malha
+2026-12-08T16:43:07.3692386Z   origin/hillclimb/w26-integrated-malha
+2026-12-08T16:43:07.3693243Z [command]/usr/bin/git rev-parse refs/remotes/origin/hillclimb/w26-integrated-malha
+2026-12-08T16:43:07.3693791Z 537ea1fefc3de9433682fb43659dba851e30799f
+2026-12-08T16:43:07.3694645Z ##[endgroup]
+2026-12-08T16:43:07.3695087Z ##[group]Determining the checkout info
+2026-12-08T16:43:07.3695565Z ##[endgroup]
+2026-12-08T16:43:07.3695857Z [command]/usr/bin/git sparse-checkout disable
+2026-12-08T16:43:07.3696711Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-08T16:43:07.3697672Z ##[group]Checking out the ref
+2026-12-08T16:43:07.3698355Z [command]/usr/bin/git checkout --progress --force -B hillclimb/w26-integrated-malha refs/remotes/origin/hillclimb/w26-integrated-malha
+2026-12-08T16:43:08.0458843Z Switched to a new branch 'hillclimb/w26-integrated-malha'
+2026-12-08T16:43:08.0460290Z branch 'hillclimb/w26-integrated-malha' set up to track 'origin/hillclimb/w26-integrated-malha'.
+2026-12-08T16:43:08.0528256Z ##[endgroup]
+2026-12-08T16:43:08.0593399Z [command]/usr/bin/git log -1 --format=%H
+2026-12-08T16:43:08.0629433Z 537ea1fefc3de9433682fb43659dba851e30799f
+2026-12-08T16:43:08.0918071Z ##[group]Run astral-sh/setup-uv@v6
+2026-12-08T16:43:08.0918383Z with:
+2026-12-08T16:43:08.0918604Z   activate-environment: false
+2026-12-08T16:43:08.0918917Z   working-directory: $HOME/work/malha/malha
+2026-12-08T16:43:08.0919263Z   server-url: https://github.com
+2026-12-08T16:43:08.0922285Z   github-token: ***
+2026-12-08T16:43:08.0922524Z   enable-cache: auto
+2026-12-08T16:43:08.0923106Z   cache-dependency-glob: **/*requirements*.txt
+**/*requirements*.in
+**/*constraints*.txt
+**/*constraints*.in
+**/pyproject.toml
+**/uv.lock
+**/*.py.lock
+
+2026-12-08T16:43:08.0924022Z   restore-cache: true
+2026-12-08T16:43:08.0924244Z   save-cache: true
+2026-12-08T16:43:08.0924447Z   prune-cache: true
+2026-12-08T16:43:08.0924881Z   ignore-nothing-to-cache: false
+2026-12-08T16:43:08.0925159Z   ignore-empty-workdir: false
+2026-12-08T16:43:08.0925421Z   add-problem-matchers: true
+2026-12-08T16:43:08.0925662Z ##[endgroup]
+2026-12-08T16:43:08.2914303Z (node:2139) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T16:43:08.2915646Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T16:43:08.3050747Z Trying to find version for uv in: $HOME/work/malha/malha/uv.toml
+2026-12-08T16:43:08.3052064Z Could not find file: $HOME/work/malha/malha/uv.toml
+2026-12-08T16:43:08.3052794Z Trying to find version for uv in: $HOME/work/malha/malha/pyproject.toml
+2026-12-08T16:43:08.3080516Z Could not determine uv version from uv.toml or pyproject.toml. Falling back to latest.
+2026-12-08T16:43:08.3082545Z Getting latest version from GitHub API...
+2026-12-08T16:43:08.6776065Z manifest-file not provided, reading from local file.
+2026-12-08T16:43:08.6818508Z manifest-file does not contain version 0.13.13, arch x86_64, platform unknown-linux-gnu. Falling back to GitHub releases.
+2026-12-08T16:43:08.6820557Z Downloading uv from "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+2026-12-08T16:43:08.9764554Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C $HOME/work/_temp/c94cb5fb-4a82-4ddd-9404-0c47c046473f -f $HOME/work/_temp/1373b78a-26a0-435c-985b-d376ac47fc85
+2026-12-08T16:43:09.3004518Z Added $HOME/.local/bin to the path
+2026-12-08T16:43:09.3007249Z Added /opt/hostedtoolcache/uv/0.13.13/x86_64 to the path
+2026-12-08T16:43:09.3029824Z Set UV_CACHE_DIR to $HOME/work/_temp/setup-uv-cache
+2026-12-08T16:43:09.3030249Z Successfully installed uv version 0.13.13
+2026-12-08T16:43:09.3033485Z Searching files using cache dependency glob: $HOME/work/malha/malha/**/*requirements*.txt,$HOME/work/malha/malha/**/*requirements*.in,$HOME/work/malha/malha/**/*constraints*.txt,$HOME/work/malha/malha/**/*constraints*.in,$HOME/work/malha/malha/**/pyproject.toml,$HOME/work/malha/malha/**/uv.lock,$HOME/work/malha/malha/**/*.py.lock
+2026-12-08T16:43:09.4374374Z $HOME/work/malha/malha/pyproject.toml
+2026-12-08T16:43:10.5915432Z $HOME/work/malha/malha/uv.lock
+2026-12-08T16:43:10.5934685Z Found 2 files to hash.
+2026-12-08T16:43:10.6978264Z Trying to restore uv cache from GitHub Actions cache with key: setup-uv-1-x86_64-unknown-linux-gnu-unknown-pruned-0a9c93b93002abc343d87fb90e191b3f1aed22ea11a475968af2abe9e98f4da2
+2026-12-08T16:43:10.9411448Z No GitHub Actions cache found for key: setup-uv-1-x86_64-unknown-linux-gnu-unknown-pruned-0a9c93b93002abc343d87fb90e191b3f1aed22ea11a475968af2abe9e98f4da2
+2026-12-08T16:43:10.9605087Z ##[group]Run sudo apt-get update -qq
+2026-12-08T16:43:10.9605512Z [36;1msudo apt-get update -qq[0m
+2026-12-08T16:43:10.9605950Z [36;1msudo apt-get install -y -qq --no-install-recommends \[0m
+2026-12-08T16:43:10.9606562Z [36;1m  texlive-latex-base texlive-latex-recommended texlive-latex-extra \[0m
+2026-12-08T16:43:10.9607275Z [36;1m  texlive-fonts-recommended texlive-science texlive-pictures texlive-lang-greek \[0m
+2026-12-08T16:43:10.9607850Z [36;1m  lmodern poppler-utils[0m
+2026-12-08T16:43:10.9608345Z [36;1mdpkg-query -W -f='${Package} ${Version}\n' 'texlive-*' lmodern poppler-utils | sort[0m
+2026-12-08T16:43:10.9863772Z shell: /usr/bin/bash -e {0}
+2026-12-08T16:43:10.9864095Z env:
+2026-12-08T16:43:10.9864394Z   UV_CACHE_DIR: $HOME/work/_temp/setup-uv-cache
+2026-12-08T16:43:10.9864773Z ##[endgroup]
+2026-12-08T16:43:24.8926636Z Preconfiguring packages ...
+2026-12-08T16:43:24.9875831Z Selecting previously unselected package fonts-gfs-baskerville.
+2026-12-08T16:43:25.0298782Z (Reading database ... 
+2026-12-08T16:43:25.0299245Z (Reading database ... 5%
+2026-12-08T16:43:25.0299641Z (Reading database ... 10%
+2026-12-08T16:43:25.0300059Z (Reading database ... 15%
+2026-12-08T16:43:25.0301282Z (Reading database ... 20%
+2026-12-08T16:43:25.0301715Z (Reading database ... 25%
+2026-12-08T16:43:25.0302126Z (Reading database ... 30%
+2026-12-08T16:43:25.0303341Z (Reading database ... 35%
+2026-12-08T16:43:25.0303706Z (Reading database ... 40%
+2026-12-08T16:43:25.0304034Z (Reading database ... 45%
+2026-12-08T16:43:25.0304461Z (Reading database ... 50%
+2026-12-08T16:43:25.1535262Z (Reading database ... 55%
+2026-12-08T16:43:25.3462443Z (Reading database ... 60%
+2026-12-08T16:43:25.5192580Z (Reading database ... 65%
+2026-12-08T16:43:25.7037886Z (Reading database ... 70%
+2026-12-08T16:43:25.8707842Z (Reading database ... 75%
+2026-12-08T16:43:26.0133384Z (Reading database ... 80%
+2026-12-08T16:43:26.2529876Z (Reading database ... 85%
+2026-12-08T16:43:26.4158732Z (Reading database ... 90%
+2026-12-08T16:43:26.6482839Z (Reading database ... 95%
+2026-12-08T16:43:26.6483386Z (Reading database ... 100%
+2026-12-08T16:43:26.6484077Z (Reading database ... 263453 files and directories currently installed.)
+2026-12-08T16:43:26.6547991Z Preparing to unpack .../00-fonts-gfs-baskerville_1.1-6_all.deb ...
+2026-12-08T16:43:26.6581380Z Unpacking fonts-gfs-baskerville (1.1-6) ...
+2026-12-08T16:43:26.6919268Z Selecting previously unselected package fonts-gfs-porson.
+2026-12-08T16:43:26.7126803Z Preparing to unpack .../01-fonts-gfs-porson_1.1-7_all.deb ...
+2026-12-08T16:43:26.7135690Z Unpacking fonts-gfs-porson (1.1-7) ...
+2026-12-08T16:43:26.7415102Z Selecting previously unselected package fonts-lmodern.
+2026-12-08T16:43:26.7621777Z Preparing to unpack .../02-fonts-lmodern_2.004.5-6.1_all.deb ...
+2026-12-08T16:43:26.7629018Z Unpacking fonts-lmodern (2.004.5-6.1) ...
+2026-12-08T16:43:27.1035297Z Selecting previously unselected package libapache-pom-java.
+2026-12-08T16:43:27.1246907Z Preparing to unpack .../03-libapache-pom-java_18-1_all.deb ...
+2026-12-08T16:43:27.1256310Z Unpacking libapache-pom-java (18-1) ...
+2026-12-08T16:43:27.1657080Z Selecting previously unselected package libcommons-parent-java.
+2026-12-08T16:43:27.1871961Z Preparing to unpack .../04-libcommons-parent-java_43-1_all.deb ...
+2026-12-08T16:43:27.1882424Z Unpacking libcommons-parent-java (43-1) ...
+2026-12-08T16:43:27.2139570Z Selecting previously unselected package libcommons-logging-java.
+2026-12-08T16:43:27.2347148Z Preparing to unpack .../05-libcommons-logging-java_1.2-2_all.deb ...
+2026-12-08T16:43:27.2357111Z Unpacking libcommons-logging-java (1.2-2) ...
+2026-12-08T16:43:27.2663742Z Selecting previously unselected package libkpathsea6:amd64.
+2026-12-08T16:43:27.2874189Z Preparing to unpack .../06-libkpathsea6_2021.20210626.59705-1ubuntu0.3_amd64.deb ...
+2026-12-08T16:43:27.2894220Z Unpacking libkpathsea6:amd64 (2021.20210626.59705-1ubuntu0.3) ...
+2026-12-08T16:43:27.3155991Z Selecting previously unselected package libpoppler118:amd64.
+2026-12-08T16:43:27.3372139Z Preparing to unpack .../07-libpoppler118_22.02.0-2ubuntu0.15_amd64.deb ...
+2026-12-08T16:43:27.3383901Z Unpacking libpoppler118:amd64 (22.02.0-2ubuntu0.15) ...
+2026-12-08T16:43:27.3777090Z Selecting previously unselected package libptexenc1:amd64.
+2026-12-08T16:43:27.3988501Z Preparing to unpack .../08-libptexenc1_2021.20210626.59705-1ubuntu0.3_amd64.deb ...
+2026-12-08T16:43:27.3998064Z Unpacking libptexenc1:amd64 (2021.20210626.59705-1ubuntu0.3) ...
+2026-12-08T16:43:27.4252982Z Selecting previously unselected package libsynctex2:amd64.
+2026-12-08T16:43:27.4467617Z Preparing to unpack .../09-libsynctex2_2021.20210626.59705-1ubuntu0.3_amd64.deb ...
+2026-12-08T16:43:27.4478008Z Unpacking libsynctex2:amd64 (2021.20210626.59705-1ubuntu0.3) ...
+2026-12-08T16:43:27.4737353Z Selecting previously unselected package libteckit0:amd64.
+2026-12-08T16:43:27.4947572Z Preparing to unpack .../10-libteckit0_2.5.11+ds1-1_amd64.deb ...
+2026-12-08T16:43:27.4961222Z Unpacking libteckit0:amd64 (2.5.11+ds1-1) ...
+2026-12-08T16:43:27.5326143Z Selecting previously unselected package libtexlua53:amd64.
+2026-12-08T16:43:27.5536365Z Preparing to unpack .../11-libtexlua53_2021.20210626.59705-1ubuntu0.3_amd64.deb ...
+2026-12-08T16:43:27.5546161Z Unpacking libtexlua53:amd64 (2021.20210626.59705-1ubuntu0.3) ...
+2026-12-08T16:43:27.5808492Z Selecting previously unselected package libtexluajit2:amd64.
+2026-12-08T16:43:27.6016363Z Preparing to unpack .../12-libtexluajit2_2021.20210626.59705-1ubuntu0.3_amd64.deb ...
+2026-12-08T16:43:27.6025624Z Unpacking libtexluajit2:amd64 (2021.20210626.59705-1ubuntu0.3) ...
+2026-12-08T16:43:27.6307188Z Selecting previously unselected package libzzip-0-13:amd64.
+2026-12-08T16:43:27.6516489Z Preparing to unpack .../13-libzzip-0-13_0.13.72+dfsg.1-1.1_amd64.deb ...
+2026-12-08T16:43:27.6525786Z Unpacking libzzip-0-13:amd64 (0.13.72+dfsg.1-1.1) ...
+2026-12-08T16:43:27.6804868Z Selecting previously unselected package xfonts-encodings.
+2026-12-08T16:43:27.7017677Z Preparing to unpack .../14-xfonts-encodings_1%3a1.0.5-0ubuntu2_all.deb ...
+2026-12-08T16:43:27.7026429Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-08T16:43:27.7372519Z Selecting previously unselected package xfonts-utils.
+2026-12-08T16:43:27.7595768Z Preparing to unpack .../15-xfonts-utils_1%3a7.7+6build2_amd64.deb ...
+2026-12-08T16:43:27.7604007Z Unpacking xfonts-utils (1:7.7+6build2) ...
+2026-12-08T16:43:27.8046959Z Selecting previously unselected package lmodern.
+2026-12-08T16:43:27.8263640Z Preparing to unpack .../16-lmodern_2.004.5-6.1_all.deb ...
+2026-12-08T16:43:27.8396892Z Unpacking lmodern (2.004.5-6.1) ...
+2026-12-08T16:43:28.5854139Z Selecting previously unselected package poppler-utils.
+2026-12-08T16:43:28.6062085Z Preparing to unpack .../17-poppler-utils_22.02.0-2ubuntu0.15_amd64.deb ...
+2026-12-08T16:43:28.6070944Z Unpacking poppler-utils (22.02.0-2ubuntu0.15) ...
+2026-12-08T16:43:28.6409800Z Selecting previously unselected package preview-latex-style.
+2026-12-08T16:43:28.6616631Z Preparing to unpack .../18-preview-latex-style_12.2-1ubuntu1_all.deb ...
+2026-12-08T16:43:28.6626290Z Unpacking preview-latex-style (12.2-1ubuntu1) ...
+2026-12-08T16:43:28.6968340Z Selecting previously unselected package t1utils.
+2026-12-08T16:43:28.7176812Z Preparing to unpack .../19-t1utils_1.41-4build2_amd64.deb ...
+2026-12-08T16:43:28.7185309Z Unpacking t1utils (1.41-4build2) ...
+2026-12-08T16:43:28.7467554Z Selecting previously unselected package texlive-binaries.
+2026-12-08T16:43:28.7678986Z Preparing to unpack .../20-texlive-binaries_2021.20210626.59705-1ubuntu0.3_amd64.deb ...
+2026-12-08T16:43:28.7759341Z Unpacking texlive-binaries (2021.20210626.59705-1ubuntu0.3) ...
+2026-12-08T16:43:29.0172147Z Selecting previously unselected package texlive-base.
+2026-12-08T16:43:29.0387675Z Preparing to unpack .../21-texlive-base_2021.20220204-1_all.deb ...
+2026-12-08T16:43:29.0617777Z Unpacking texlive-base (2021.20220204-1) ...
+2026-12-08T16:43:30.5463391Z Selecting previously unselected package texlive-fonts-recommended.
+2026-12-08T16:43:30.5682545Z Preparing to unpack .../22-texlive-fonts-recommended_2021.20220204-1_all.deb ...
+2026-12-08T16:43:30.5692022Z Unpacking texlive-fonts-recommended (2021.20220204-1) ...
+2026-12-08T16:43:31.1670242Z Selecting previously unselected package texlive-lang-greek.
+2026-12-08T16:43:31.1897576Z Preparing to unpack .../23-texlive-lang-greek_2021.20220204-1_all.deb ...
+2026-12-08T16:43:31.1978739Z Unpacking texlive-lang-greek (2021.20220204-1) ...
+2026-12-08T16:43:35.2917099Z Selecting previously unselected package texlive-latex-base.
+2026-12-08T16:43:35.3153365Z Preparing to unpack .../24-texlive-latex-base_2021.20220204-1_all.deb ...
+2026-12-08T16:43:35.3234807Z Unpacking texlive-latex-base (2021.20220204-1) ...
+2026-12-08T16:43:35.6852412Z Selecting previously unselected package libfontbox-java.
+2026-12-08T16:43:35.7085284Z Preparing to unpack .../25-libfontbox-java_1%3a1.8.16-2_all.deb ...
+2026-12-08T16:43:35.7104125Z Unpacking libfontbox-java (1:1.8.16-2) ...
+2026-12-08T16:43:35.7482156Z Selecting previously unselected package libpdfbox-java.
+2026-12-08T16:43:35.7701604Z Preparing to unpack .../26-libpdfbox-java_1%3a1.8.16-2_all.deb ...
+2026-12-08T16:43:35.7709881Z Unpacking libpdfbox-java (1:1.8.16-2) ...
+2026-12-08T16:43:36.0536137Z Selecting previously unselected package texlive-latex-recommended.
+2026-12-08T16:43:36.0750329Z Preparing to unpack .../27-texlive-latex-recommended_2021.20220204-1_all.deb ...
+2026-12-08T16:43:36.0760911Z Unpacking texlive-latex-recommended (2021.20220204-1) ...
+2026-12-08T16:43:37.1966011Z Selecting previously unselected package texlive-pictures.
+2026-12-08T16:43:37.2191766Z Preparing to unpack .../28-texlive-pictures_2021.20220204-1_all.deb ...
+2026-12-08T16:43:37.2201062Z Unpacking texlive-pictures (2021.20220204-1) ...
+2026-12-08T16:43:38.2652211Z Selecting previously unselected package texlive-latex-extra.
+2026-12-08T16:43:38.2906126Z Preparing to unpack .../29-texlive-latex-extra_2021.20220204-1_all.deb ...
+2026-12-08T16:43:38.2931577Z Unpacking texlive-latex-extra (2021.20220204-1) ...
+2026-12-08T16:43:39.8375410Z Selecting previously unselected package texlive-science.
+2026-12-08T16:43:39.8626055Z Preparing to unpack .../30-texlive-science_2021.20220204-1_all.deb ...
+2026-12-08T16:43:39.8634256Z Unpacking texlive-science (2021.20220204-1) ...
+2026-12-08T16:43:40.2419284Z Setting up fonts-gfs-porson (1.1-7) ...
+2026-12-08T16:43:40.2438897Z Setting up libtexlua53:amd64 (2021.20210626.59705-1ubuntu0.3) ...
+2026-12-08T16:43:40.2457227Z Setting up preview-latex-style (12.2-1ubuntu1) ...
+2026-12-08T16:43:40.2499186Z Setting up libtexluajit2:amd64 (2021.20210626.59705-1ubuntu0.3) ...
+2026-12-08T16:43:40.2520289Z Setting up libfontbox-java (1:1.8.16-2) ...
+2026-12-08T16:43:40.2541216Z Setting up libzzip-0-13:amd64 (0.13.72+dfsg.1-1.1) ...
+2026-12-08T16:43:40.2560560Z Setting up libpoppler118:amd64 (22.02.0-2ubuntu0.15) ...
+2026-12-08T16:43:40.2578728Z Setting up libteckit0:amd64 (2.5.11+ds1-1) ...
+2026-12-08T16:43:40.2597489Z Setting up libapache-pom-java (18-1) ...
+2026-12-08T16:43:40.2615192Z Setting up xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-08T16:43:40.2632957Z Setting up t1utils (1.41-4build2) ...
+2026-12-08T16:43:40.2652342Z Setting up libkpathsea6:amd64 (2021.20210626.59705-1ubuntu0.3) ...
+2026-12-08T16:43:40.2672293Z Setting up fonts-gfs-baskerville (1.1-6) ...
+2026-12-08T16:43:40.2690412Z Setting up fonts-lmodern (2.004.5-6.1) ...
+2026-12-08T16:43:40.2714318Z Setting up poppler-utils (22.02.0-2ubuntu0.15) ...
+2026-12-08T16:43:40.2731741Z Setting up libsynctex2:amd64 (2021.20210626.59705-1ubuntu0.3) ...
+2026-12-08T16:43:40.2750281Z Setting up libpdfbox-java (1:1.8.16-2) ...
+2026-12-08T16:43:40.2767143Z Setting up libcommons-parent-java (43-1) ...
+2026-12-08T16:43:40.2784945Z Setting up libcommons-logging-java (1.2-2) ...
+2026-12-08T16:43:40.2801475Z Setting up xfonts-utils (1:7.7+6build2) ...
+2026-12-08T16:43:40.2848276Z Setting up libptexenc1:amd64 (2021.20210626.59705-1ubuntu0.3) ...
+2026-12-08T16:43:40.2866167Z Setting up texlive-binaries (2021.20210626.59705-1ubuntu0.3) ...
+2026-12-08T16:43:40.2943008Z update-alternatives: using /usr/bin/xdvi-xaw to provide /usr/bin/xdvi.bin (xdvi.bin) in auto mode
+2026-12-08T16:43:40.3002605Z update-alternatives: using /usr/bin/bibtex.original to provide /usr/bin/bibtex (bibtex) in auto mode
+2026-12-08T16:43:40.3051857Z Setting up lmodern (2.004.5-6.1) ...
+2026-12-08T16:43:40.3958308Z Setting up texlive-base (2021.20220204-1) ...
+2026-12-08T16:43:40.4580436Z /usr/bin/ucfr
+2026-12-08T16:43:40.5197581Z /usr/bin/ucfr
+2026-12-08T16:43:40.5803826Z /usr/bin/ucfr
+2026-12-08T16:43:40.6413439Z /usr/bin/ucfr
+2026-12-08T16:43:41.0168166Z tl-paper: setting paper size for dvips to a4: /var/lib/texmf/dvips/config/config-paper.ps
+2026-12-08T16:43:41.2137365Z tl-paper: setting paper size for dvipdfmx to a4: /var/lib/texmf/dvipdfmx/dvipdfmx-paper.cfg
+2026-12-08T16:43:41.4053057Z tl-paper: setting paper size for xdvi to a4: /var/lib/texmf/xdvi/XDvi-paper
+2026-12-08T16:43:41.5984276Z tl-paper: setting paper size for pdftex to a4: /var/lib/texmf/tex/generic/tex-ini-files/pdftexconfig.tex
+2026-12-08T16:43:42.1197860Z Setting up texlive-lang-greek (2021.20220204-1) ...
+2026-12-08T16:43:42.1306287Z Setting up texlive-latex-base (2021.20220204-1) ...
+2026-12-08T16:43:42.1409112Z Setting up texlive-latex-recommended (2021.20220204-1) ...
+2026-12-08T16:43:42.1446458Z Setting up texlive-pictures (2021.20220204-1) ...
+2026-12-08T16:43:42.1500158Z Setting up texlive-fonts-recommended (2021.20220204-1) ...
+2026-12-08T16:43:42.1554607Z Setting up texlive-science (2021.20220204-1) ...
+2026-12-08T16:43:42.1622791Z Setting up texlive-latex-extra (2021.20220204-1) ...
+2026-12-08T16:43:42.1704309Z Processing triggers for tex-common (6.17) ...
+2026-12-08T16:43:42.3766381Z Running mktexlsr. This may take some time... done.
+2026-12-08T16:43:42.8077390Z Running updmap-sys. This may take some time... done.
+2026-12-08T16:43:42.8357169Z Running mktexlsr /var/lib/texmf ... done.
+2026-12-08T16:43:42.9232426Z Building format(s) --all.
+2026-12-08T16:43:50.2532650Z 	This may take some time... done.
+2026-12-08T16:43:50.2612268Z Processing triggers for install-info (6.8-4build1) ...
+2026-12-08T16:43:50.3935906Z Processing triggers for mailcap (3.70+nmu1ubuntu1.22.04.1) ...
+2026-12-08T16:43:50.4239793Z Processing triggers for fontconfig (2.13.1-4.2ubuntu5) ...
+2026-12-08T16:43:50.5720466Z Processing triggers for libc-bin (2.35-0ubuntu3.18) ...
+2026-12-08T16:43:50.6144608Z Processing triggers for man-db (2.10.2-1) ...
+2026-12-08T16:43:50.6167456Z Not building database; man-db/auto-update is not 'true'.
+2026-12-08T16:43:51.2845506Z 
+2026-12-08T16:43:51.2846091Z Running kernel seems to be up-to-date.
+2026-12-08T16:43:51.2846540Z 
+2026-12-08T16:43:51.2846744Z No services need to be restarted.
+2026-12-08T16:43:51.2847053Z 
+2026-12-08T16:43:51.2851792Z No containers need to be restarted.
+2026-12-08T16:43:51.2852431Z 
+2026-12-08T16:43:51.2852764Z No user sessions are running outdated binaries.
+2026-12-08T16:43:51.2853337Z 
+2026-12-08T16:43:51.2853880Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-08T16:43:52.8633231Z lmodern 2.004.5-6.1
+2026-12-08T16:43:52.8633730Z poppler-utils 22.02.0-2ubuntu0.15
+2026-12-08T16:43:52.8634130Z texlive-base 2021.20220204-1
+2026-12-08T16:43:52.8634504Z texlive-base-bin 
+2026-12-08T16:43:52.8634807Z texlive-bibtex-extra 
+2026-12-08T16:43:52.8635164Z texlive-binaries 2021.20210626.59705-1ubuntu0.3
+2026-12-08T16:43:52.8635600Z texlive-common 
+2026-12-08T16:43:52.8635886Z texlive-extra-utils 
+2026-12-08T16:43:52.8636279Z texlive-font-utils 
+2026-12-08T16:43:52.8636754Z texlive-fonts-extra 
+2026-12-08T16:43:52.8637264Z texlive-fonts-extra-doc 
+2026-12-08T16:43:52.8637820Z texlive-fonts-extra-links 
+2026-12-08T16:43:52.8638412Z texlive-fonts-recommended 2021.20220204-1
+2026-12-08T16:43:52.8638838Z texlive-fonts-recommended-doc 
+2026-12-08T16:43:52.8639200Z texlive-formats-extra 
+2026-12-08T16:43:52.8639503Z texlive-full 
+2026-12-08T16:43:52.8639774Z texlive-games 
+2026-12-08T16:43:52.8640053Z texlive-htmlxml 
+2026-12-08T16:43:52.8640822Z texlive-humanities 
+2026-12-08T16:43:52.8641170Z texlive-humanities-doc 
+2026-12-08T16:43:52.8641496Z texlive-lang-all 
+2026-12-08T16:43:52.8641784Z texlive-lang-arab 
+2026-12-08T16:43:52.8642235Z texlive-lang-arabic 
+2026-12-08T16:43:52.8642759Z texlive-lang-chinese 
+2026-12-08T16:43:52.8643254Z texlive-lang-cjk 
+2026-12-08T16:43:52.8643733Z texlive-lang-cyrillic 
+2026-12-08T16:43:52.8644140Z texlive-lang-czechslovak 
+2026-12-08T16:43:52.8644475Z texlive-lang-english 
+2026-12-08T16:43:52.8644734Z texlive-lang-european 
+2026-12-08T16:43:52.8644977Z texlive-lang-french 
+2026-12-08T16:43:52.8645200Z texlive-lang-german 
+2026-12-08T16:43:52.8645431Z texlive-lang-greek 2021.20220204-1
+2026-12-08T16:43:52.8645702Z texlive-lang-italian 
+2026-12-08T16:43:52.8645934Z texlive-lang-japanese 
+2026-12-08T16:43:52.8646171Z texlive-lang-korean 
+2026-12-08T16:43:52.8646392Z texlive-lang-other 
+2026-12-08T16:43:52.8646609Z texlive-lang-polish 
+2026-12-08T16:43:52.8646840Z texlive-lang-portuguese 
+2026-12-08T16:43:52.8647112Z texlive-lang-spanish 
+2026-12-08T16:43:52.8647354Z texlive-latex-base 2021.20220204-1
+2026-12-08T16:43:52.8647629Z texlive-latex-base-doc 
+2026-12-08T16:43:52.8647879Z texlive-latex-extra 2021.20220204-1
+2026-12-08T16:43:52.8648402Z texlive-latex-extra-doc 
+2026-12-08T16:43:52.8648667Z texlive-latex-recommended 2021.20220204-1
+2026-12-08T16:43:52.8648976Z texlive-latex-recommended-doc 
+2026-12-08T16:43:52.8649234Z texlive-luatex 
+2026-12-08T16:43:52.8649442Z texlive-math-extra 
+2026-12-08T16:43:52.8649655Z texlive-metapost 
+2026-12-08T16:43:52.8649872Z texlive-metapost-doc 
+2026-12-08T16:43:52.8650090Z texlive-music 
+2026-12-08T16:43:52.8650307Z texlive-pictures 2021.20220204-1
+2026-12-08T16:43:52.8650564Z texlive-pictures-doc 
+2026-12-08T16:43:52.8651046Z texlive-plain-generic 
+2026-12-08T16:43:52.8651272Z texlive-pstricks 
+2026-12-08T16:43:52.8651488Z texlive-pstricks-doc 
+2026-12-08T16:43:52.8651714Z texlive-publishers 
+2026-12-08T16:43:52.8651939Z texlive-publishers-doc 
+2026-12-08T16:43:52.8652193Z texlive-science 2021.20220204-1
+2026-12-08T16:43:52.8652449Z texlive-science-doc 
+2026-12-08T16:43:52.8652666Z texlive-xetex 
+2026-12-08T16:43:52.8687532Z ##[group]Run bash scripts/bootstrap.sh --with-tesseract
+2026-12-08T16:43:52.8687985Z [36;1mbash scripts/bootstrap.sh --with-tesseract[0m
+2026-12-08T16:43:52.8754238Z shell: /usr/bin/bash -e {0}
+2026-12-08T16:43:52.8754498Z env:
+2026-12-08T16:43:52.8754752Z   UV_CACHE_DIR: $HOME/work/_temp/setup-uv-cache
+2026-12-08T16:43:52.8755078Z ##[endgroup]
+2026-12-08T16:43:52.8938973Z uv                     uv 0.13.13 (x86_64-unknown-linux-gnu)
+2026-12-08T16:43:52.9923972Z Downloading cpython-3.12.16-linux-x86_64-gnu (download) (33.2MiB)
+2026-12-08T16:43:53.6643876Z  Downloaded cpython-3.12.16-linux-x86_64-gnu (download)
+2026-12-08T16:43:53.8097518Z Using CPython 3.12.16
+2026-12-08T16:43:53.8098013Z Creating virtual environment at: .venv
+2026-12-08T16:43:53.8133174Z Resolved 71 packages in 0.98ms
+2026-12-08T16:43:53.8238505Z    Building malha @ file://$HOME/work/malha/malha
+2026-12-08T16:43:53.8461618Z Downloading ruff (10.2MiB)
+2026-12-08T16:43:53.8470204Z Downloading matplotlib (9.4MiB)
+2026-12-08T16:43:53.8471416Z Downloading pygments (1.2MiB)
+2026-12-08T16:43:53.8477152Z Downloading pillow (6.8MiB)
+2026-12-08T16:43:53.8477872Z Downloading fonttools (6.4MiB)
+2026-12-08T16:43:53.8480214Z Downloading numpy (15.0MiB)
+2026-12-08T16:43:53.8483779Z Downloading pydantic-core (2.2MiB)
+2026-12-08T16:43:53.8490002Z Downloading kiwisolver (1.4MiB)
+2026-12-08T16:43:53.9509573Z  Downloaded pygments
+2026-12-08T16:43:53.9632340Z  Downloaded kiwisolver
+2026-12-08T16:43:53.9767844Z  Downloaded pydantic-core
+2026-12-08T16:43:54.0942074Z  Downloaded pillow
+2026-12-08T16:43:54.0981690Z  Downloaded fonttools
+2026-12-08T16:43:54.1321923Z  Downloaded ruff
+2026-12-08T16:43:54.1413160Z  Downloaded matplotlib
+2026-12-08T16:43:54.1855786Z  Downloaded numpy
+2026-12-08T16:43:54.6059054Z       Built malha @ file://$HOME/work/malha/malha
+2026-12-08T16:43:54.6071710Z Prepared 29 packages in 792ms
+2026-12-08T16:43:54.6429489Z Installed 29 packages in 35ms
+2026-12-08T16:43:54.6429982Z  + annotated-doc==0.0.7
+2026-12-08T16:43:54.6451417Z  + annotated-types==0.8.0
+2026-12-08T16:43:54.6451887Z  + contourpy==1.4.0
+2026-12-08T16:43:54.6452165Z  + cycler==0.12.1
+2026-12-08T16:43:54.6452430Z  + fonttools==4.69.1
+2026-12-08T16:43:54.6452700Z  + iniconfig==2.3.1
+2026-12-08T16:43:54.6452962Z  + kiwisolver==1.5.1
+2026-12-08T16:43:54.6453321Z  + malha==0.1.0 (from file://$HOME/work/malha/malha)
+2026-12-08T16:43:54.6453765Z  + markdown-it-py==4.3.0
+2026-12-08T16:43:54.6454073Z  + matplotlib==3.11.2
+2026-12-08T16:43:54.6454339Z  + mdurl==0.1.2
+2026-12-08T16:43:54.6454585Z  + numpy==2.5.5
+2026-12-08T16:43:54.6454829Z  + packaging==26.4
+2026-12-08T16:43:54.6455089Z  + pillow==13.0.0
+2026-12-08T16:43:54.6455343Z  + pluggy==1.7.0
+2026-12-08T16:43:54.6455596Z  + pydantic==2.14.4
+2026-12-08T16:43:54.6455866Z  + pydantic-core==2.50.5
+2026-12-08T16:43:54.6456151Z  + pygments==2.21.0
+2026-12-08T16:43:54.6456410Z  + pyparsing==3.3.3
+2026-12-08T16:43:54.6456667Z  + pytesseract==0.3.13
+2026-12-08T16:43:54.6456928Z  + pytest==9.2.0
+2026-12-08T16:43:54.6457178Z  + python-dateutil==4.0.0
+2026-12-08T16:43:54.6457661Z  + rich==15.0.0
+2026-12-08T16:43:54.6457882Z  + ruff==0.17.6
+2026-12-08T16:43:54.6458111Z  + shellingham==1.5.4
+2026-12-08T16:43:54.6458356Z  + typer==0.29.2
+2026-12-08T16:43:54.6458605Z  + typing-extensions==4.16.0
+2026-12-08T16:43:54.6458902Z  + typing-inspection==0.4.5
+2026-12-08T16:43:54.6459169Z  + tzdata==2026.6
+2026-12-08T16:43:54.6670313Z fetching micromamba 2.10.0
+2026-12-08T16:43:56.3771524Z installing 37 pinned packages into $HOME/work/malha/malha/.tools/tesseract5
+2026-12-08T16:43:59.9261747Z tesseract 5.5.5
+2026-12-08T16:43:59.9377838Z ok: export MALHA_TESSERACT_CMD=$HOME/work/malha/malha/.tools/tesseract5/bin/tesseract
+2026-12-08T16:43:59.9420861Z python                 Python 3.12.16 (.venv; pin: 3.12)
+2026-12-08T16:44:00.0044691Z uv.lock                in sync with pyproject.toml
+2026-12-08T16:44:00.0272363Z tesseract              5.5.5 with por ($HOME/work/malha/malha/.tools/tesseract5/bin/tesseract)
+2026-12-08T16:44:00.0274079Z tectonic               missing (only needed to compile paper/malha.tex)
+2026-12-08T16:44:00.0274865Z 
+2026-12-08T16:44:00.0275204Z Reproduction tiers (docs/REPRODUCTION.md):
+2026-12-08T16:44:00.0276113Z   1 rebuild analysis   yes   make repro-v22
+2026-12-08T16:44:00.0277941Z   2 make validate      yes
+2026-12-08T16:44:00.0278459Z   3 regenerate pools   yes  make repro-pool  (needs Tesseract 5.x)
+2026-12-08T16:44:00.0279275Z   4 API arms           not reproducible bit-for-bit (provider sampling); rows are committed
+2026-12-08T16:44:00.0316017Z ##[group]Run uv run python scripts/ci_validate.py run --tier full --out results/generated/ci/validation_receipt.json --logdir results/generated/ci/logs
+2026-12-08T16:44:00.0317248Z [36;1muv run python scripts/ci_validate.py run --tier full --out results/generated/ci/validation_receipt.json --logdir results/generated/ci/logs[0m
+2026-12-08T16:44:00.0380954Z shell: /usr/bin/bash -e {0}
+2026-12-08T16:44:00.0381263Z env:
+2026-12-08T16:44:00.0381568Z   UV_CACHE_DIR: $HOME/work/_temp/setup-uv-cache
+2026-12-08T16:44:00.0381984Z ##[endgroup]
+2026-12-08T16:44:00.2572880Z == lint: make lint
+2026-12-08T16:44:00.4527860Z    passed (exit 0, 0s)
+2026-12-08T16:44:00.4536345Z == test: uv run pytest --junitxml=results/generated/ci/logs/junit.xml
+2026-12-08T17:21:30.9426534Z    failed (exit 1, 2250s)
+2026-12-08T17:21:30.9535207Z == privacy_gate: make privacy-gate
+2026-12-08T17:22:06.2048633Z    passed (exit 0, 35s)
+2026-12-08T17:22:06.2061740Z == provenance_gate: make provenance-gate
+2026-12-08T17:22:35.4859374Z    passed (exit 0, 29s)
+2026-12-08T17:22:35.4868839Z == frozen_gate: make frozen-gate
+2026-12-08T17:22:39.5755877Z    passed (exit 0, 4s)
+2026-12-08T17:22:39.5762069Z == repro_v22: make repro-v22
+2026-12-08T17:32:19.7768622Z    passed (exit 0, 580s)
+2026-12-08T17:32:19.7775914Z == repro_pool_sample: make repro-pool
+2026-12-08T17:32:51.6846094Z    passed (exit 0, 32s)
+2026-12-08T17:32:51.6856157Z == export_check: make export-check
+2026-12-08T17:33:31.3244591Z    passed (exit 0, 40s)
+2026-12-08T17:33:31.3252067Z == realism_check: make realism-check
+2026-12-08T17:38:58.3301362Z    passed (exit 0, 327s)
+2026-12-08T17:38:58.3315623Z == missing_cells_plan_check: uv run python scripts/v22_missing_cells.py plan --check
+2026-12-08T17:38:58.7532283Z    passed (exit 0, 0s)
+2026-12-08T17:38:58.7539277Z == missing_cells_backtest_check: uv run python scripts/v22_missing_cells_backtest.py --check
+2026-12-08T17:38:59.1173328Z    passed (exit 0, 0s)
+2026-12-08T17:38:59.1181067Z == ci_final_head_check: make ci-final-head-check
+2026-12-08T17:39:00.1061244Z    passed (exit 0, 1s)
+2026-12-08T17:39:00.1067171Z == lane_check_tier: make lane-check-tier
+2026-12-08T17:40:59.3367441Z    passed (exit 0, 119s)
+2026-12-08T17:40:59.3379495Z == arxiv_check: make arxiv-check
+2026-12-08T17:41:15.4589426Z    passed (exit 0, 16s)
+2026-12-08T17:41:15.4605773Z == paper_preflight_check: make paper-preflight-check
+2026-12-08T17:41:20.2951728Z    passed (exit 0, 5s)
+2026-12-08T17:41:20.3599654Z ### malha validation receipt (full tier)
+2026-12-08T17:41:20.3600565Z 
+2026-12-08T17:41:20.3601355Z commit `537ea1fefc3de9433682fb43659dba851e30799f`, runner `github-actions`, all steps passed: **false**
+2026-12-08T17:41:20.3602284Z 
+2026-12-08T17:41:20.3602494Z | step | status | exit | seconds |
+2026-12-08T17:41:20.3602919Z |---|---|---|---|
+2026-12-08T17:41:20.3603190Z | `lint` | passed | 0 | 0 |
+2026-12-08T17:41:20.3603500Z | `test` | failed | 1 | 2250 |
+2026-12-08T17:41:20.3603821Z | `privacy_gate` | passed | 0 | 35 |
+2026-12-08T17:41:20.3604192Z | `provenance_gate` | passed | 0 | 29 |
+2026-12-08T17:41:20.3604552Z | `frozen_gate` | passed | 0 | 4 |
+2026-12-08T17:41:20.3604880Z | `repro_v22` | passed | 0 | 580 |
+2026-12-08T17:41:20.3605223Z | `repro_pool_sample` | passed | 0 | 32 |
+2026-12-08T17:41:20.3605593Z | `export_check` | passed | 0 | 40 |
+2026-12-08T17:41:20.3605944Z | `realism_check` | passed | 0 | 327 |
+2026-12-08T17:41:20.3606322Z | `missing_cells_plan_check` | passed | 0 | 0 |
+2026-12-08T17:41:20.3606755Z | `missing_cells_backtest_check` | passed | 0 | 0 |
+2026-12-08T17:41:20.3607182Z | `ci_final_head_check` | passed | 0 | 1 |
+2026-12-08T17:41:20.3607550Z | `lane_check_tier` | passed | 0 | 119 |
+2026-12-08T17:41:20.3607901Z | `arxiv_check` | passed | 0 | 16 |
+2026-12-08T17:41:20.3608262Z | `paper_preflight_check` | passed | 0 | 5 |
+2026-12-08T17:41:20.3608522Z 
+2026-12-08T17:41:20.3608737Z tests: 3290 collected, 3282 passed, 8 failed, 0 errors, 0 skipped
+2026-12-08T17:41:20.3609752Z - FAILED `tests.test_w17_adversarial_audit::test_the_committed_record_is_current_and_is_its_rendering`
+2026-12-08T17:41:20.3612434Z - FAILED `tests.test_w17_adversarial_audit::test_the_record_is_wholly_compared_not_rendering_only`
+2026-12-08T17:41:20.3613356Z - FAILED `tests.test_w18_adversarial_audit::test_the_committed_record_is_current_and_is_its_rendering`
+2026-12-08T17:41:20.3614237Z - FAILED `tests.test_w18_adversarial_audit::test_the_record_is_wholly_compared_not_rendering_only`
+2026-12-08T17:41:20.3615123Z - FAILED `tests.test_w19_ready_verifier_audit::test_the_committed_record_is_current_and_is_its_rendering`
+2026-12-08T17:41:20.3616059Z - FAILED `tests.test_w19_ready_verifier_audit::test_the_record_is_wholly_compared_not_rendering_only`
+2026-12-08T17:41:20.3617078Z - FAILED `tests.test_w21_verifier_integration_audit::test_the_committed_record_is_current_wholly_compared_and_is_its_rendering`
+2026-12-08T17:41:20.3618133Z - FAILED `tests.test_w24_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds`
+2026-12-08T17:41:20.3618682Z 
+2026-12-08T17:41:20.3743672Z ##[error]Process completed with exit code 1.
+2026-12-08T17:41:20.3796174Z ##[group]Run if [ -f results/generated/ci/validation_receipt.json ]; then
+2026-12-08T17:41:20.3796740Z [36;1mif [ -f results/generated/ci/validation_receipt.json ]; then[0m
+2026-12-08T17:41:20.3797178Z [36;1m  uv run python scripts/ci_validate.py summary \[0m
+2026-12-08T17:41:20.3797692Z [36;1m    --receipt results/generated/ci/validation_receipt.json >> "$GITHUB_STEP_SUMMARY"[0m
+2026-12-08T17:41:20.3798149Z [36;1melse[0m
+2026-12-08T17:41:20.3798615Z [36;1m  echo "No receipt was written: the run stopped before scripts/ci_validate.py finished." >> "$GITHUB_STEP_SUMMARY"[0m
+2026-12-08T17:41:20.3799144Z [36;1mfi[0m
+2026-12-08T17:41:20.3799333Z [36;1m{[0m
+2026-12-08T17:41:20.3799518Z [36;1m  echo[0m
+2026-12-08T17:41:20.3799909Z [36;1m  echo "Committed receipt (\`results/ci/validation_receipt.json\`) against this tree:"[0m
+2026-12-08T17:41:20.3800370Z [36;1m  echo '```'[0m
+2026-12-08T17:41:20.3800932Z [36;1m  uv run python scripts/ci_validate.py check || true[0m
+2026-12-08T17:41:20.3801314Z [36;1m  echo '```'[0m
+2026-12-08T17:41:20.3801563Z [36;1m} >> "$GITHUB_STEP_SUMMARY"[0m
+2026-12-08T17:41:20.3865946Z shell: /usr/bin/bash -e {0}
+2026-12-08T17:41:20.3866384Z env:
+2026-12-08T17:41:20.3866820Z   UV_CACHE_DIR: $HOME/work/_temp/setup-uv-cache
+2026-12-08T17:41:20.3867316Z ##[endgroup]
+2026-12-08T17:41:20.6731573Z ##[group]Run actions/upload-artifact@v4
+2026-12-08T17:41:20.6731894Z with:
+2026-12-08T17:41:20.6732418Z   name: validation-receipt-full-537ea1fefc3de9433682fb43659dba851e30799f
+2026-12-08T17:41:20.6732837Z   path: results/generated/ci/
+2026-12-08T17:41:20.6733090Z   if-no-files-found: warn
+2026-12-08T17:41:20.6733323Z   compression-level: 6
+2026-12-08T17:41:20.6733545Z   overwrite: false
+2026-12-08T17:41:20.6733772Z   include-hidden-files: false
+2026-12-08T17:41:20.6734006Z env:
+2026-12-08T17:41:20.6734241Z   UV_CACHE_DIR: $HOME/work/_temp/setup-uv-cache
+2026-12-08T17:41:20.6734553Z ##[endgroup]
+2026-12-08T17:41:20.8486534Z (node:192996) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T17:41:20.8487802Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T17:41:20.9012912Z With the provided path, there will be 18 files uploaded
+2026-12-08T17:41:20.9013959Z Artifact name is valid!
+2026-12-08T17:41:20.9014358Z Root directory input is valid!
+2026-12-08T17:41:21.2727668Z Beginning upload of artifact content to blob storage
+2026-12-08T17:41:21.3298341Z (node:192996) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-08T17:41:21.8227564Z Uploaded bytes 118704
+2026-12-08T17:41:21.9049230Z Finished uploading artifact content to blob storage!
+2026-12-08T17:41:21.9050507Z SHA256 digest of uploaded artifact zip is fa0c86a2dce876bfcc78a4b8244efa582fc44f43c707fb4d734b3e77b5ebaab1
+2026-12-08T17:41:21.9052665Z Finalizing artifact upload
+2026-12-08T17:41:22.3168417Z Artifact validation-receipt-full-537ea1fefc3de9433682fb43659dba851e30799f.zip successfully finalized. Artifact ID 16195941452
+2026-12-08T17:41:22.3170952Z Artifact validation-receipt-full-537ea1fefc3de9433682fb43659dba851e30799f has been successfully uploaded! Final size is 118704 bytes. Artifact ID is 16195941452
+2026-12-08T17:41:22.3175463Z Artifact download URL: https://github.com/caiotheodoro/malha/actions/runs/48109241008/artifacts/16195941452
+2026-12-08T17:41:22.3447509Z Post job cleanup.
+2026-12-08T17:41:22.4356336Z [command]/usr/bin/git version
+2026-12-08T17:41:22.4402896Z git version 2.56.1
+2026-12-08T17:41:22.4446256Z Temporarily overriding HOME='$HOME/work/_temp/0a5ecd8f-3b0d-4676-9dec-cac34abacca3' before making global git config changes
+2026-12-08T17:41:22.4447852Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T17:41:22.4452716Z [command]/usr/bin/git config --global --add safe.directory $HOME/work/malha/malha
+2026-12-08T17:41:22.4499556Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T17:41:22.4546799Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T17:41:22.4862311Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T17:41:22.4879394Z http.https://github.com/.extraheader
+2026-12-08T17:41:22.4891971Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T17:41:22.4932529Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T17:41:22.5284922Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T17:41:22.5329200Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T17:41:22.5804000Z Cleaning up orphan processes
+2026-12-08T17:41:22.6199322Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4, astral-sh/setup-uv@v6. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

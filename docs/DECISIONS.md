@@ -27128,3 +27128,55 @@ intake, measurement repair and binding; it does not rewrite the external hosted
 run, erase red or green evidence as evidence, alter frozen files or sealed
 inputs, validate or close a wave, rebuild or upload an artifact, make an owner
 decision, or perform a tag, publication, arXiv or pull-request action.
+
+## D359 — adversarial-w26-needsfix-verifier-integration-audit — POST HOC: hostile audit of the terminal-red wave-26 verifier record, with the smallest generated-cascade and command-evidence corrections (2026-12-08)
+
+Post-freeze evidence-hygiene addition. No frozen file is edited: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`
+and no sealed result input. Nothing under `results/v2/` or `results/v22/` is
+changed. No agent episode was run or rescored, no provider was called, no owner
+decision, human adjudication, attestation, external-evidence capture, tag,
+upload, publication, arXiv submission or pull request was made, and no
+registered point, interval, decision or scientific status changes.
+
+- **Audited object.** The object under audit is the exact wave-26 integration
+  head `537ea1fefc3de9433682fb43659dba851e30799f` and its independent verifier
+  report, not this later worker head. The wave-26 integration and verifier
+  reports are committed only as privacy-normalized evidence copies under
+  `results/audit/w26_needsfix_verifier_integration/sources/`; the external
+  reports are not edited in place.
+- **Terminal-red classification.** Hosted run `48109241008` is terminal red at
+  the exact wave-26 head, but the tier decomposition is mandatory: the full
+  tier is validation-red because its unfiltered suite ran and failed eight
+  tests, while the extended tier is infrastructure-red before project
+  validation because the micromamba download failed. The red receipt and job
+  logs remain evidence and are not rewritten or erased.
+- **Smallest generated-cascade correction.** The owning generator programs,
+  not hand edits, refreshed the stale downstream audit records for wave 17,
+  wave 18, wave 19 and wave 24 after their cascade inputs moved. The wave-21
+  audit became current when its wave-19 dependency became current. A
+  schema-conformant machine-generated focused execution manifest records the
+  exact eight originally failing pytest nodes passing after that repair. This
+  is evidence fixed-point repair, not broad validation of this worker head.
+- **Command-manifest defect.** The wave-26 integration report's numbered
+  finding mapping is exact, but its 348-test focused-battery count remains
+  non-recomputable from the report because the only exact pytest invocation in
+  it is the broad nonterminal no-selection command. That external cutoff report
+  cannot be retroactively repaired here. The lane supplies a conformant command
+  manifest only for its own eight-node repair regression and makes the successor
+  reporting rule machine-visible.
+- **Boundaries preserved.** Exact wave-25 hosted full-pool container evidence
+  remains narrow one-runner GitHub-control-plane evidence, not third-party,
+  independent-operator, arbitrary-machine, exact wave-26 or whole-repository
+  validation evidence. Owner decisions, attestations, external evidence slots,
+  human false-positive adjudication, release ordering, wave 17 and
+  publication/Hugging-Face debt remain open. The accepted wave-26 checkpoints
+  overlap evidence-engineering surfaces and are not ten independent scientific
+  measurements.
+
+Reversal clause: delete this entry and revert this lane's commit, restoring the
+wave-26 integrated head and the pre-repair generated audit bytes. Reversal does
+not erase or rewrite stored red or green evidence as evidence, close or
+validate any wave, execute reproduction or an experiment, adjudicate a false
+positive, make an owner decision, or perform a release, tag, upload,
+publication or pull-request action.

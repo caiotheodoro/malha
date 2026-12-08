@@ -1,0 +1,106 @@
+FFFFFFFF                                                                 [100%]
+=================================== FAILURES ===================================
+__________ test_the_committed_record_is_current_and_is_its_rendering ___________
+
+    def test_the_committed_record_is_current_and_is_its_rendering():
+        bad, _ = au.check()
+>       assert bad == []
+E       AssertionError: assert ['results/aud...d_causality)'] == []
+E         
+E         Left contains one more item: 'results/audit/w17_adversarial/AUDIT.json is not what the script builds now (sections: hosted_red_causality)'
+E         Use -v to get more diff
+
+tests/test_w17_adversarial_audit.py:32: AssertionError
+____________ test_the_record_is_wholly_compared_not_rendering_only _____________
+
+    def test_the_record_is_wholly_compared_not_rendering_only():
+        rec = json.loads((ROOT / au.RECORD).read_text())
+        now = au.build()
+>       assert au.check()[0] == []
+E       AssertionError: assert ['results/aud...d_causality)'] == []
+E         
+E         Left contains one more item: 'results/audit/w17_adversarial/AUDIT.json is not what the script builds now (sections: hosted_red_causality)'
+E         Use -v to get more diff
+
+tests/test_w17_adversarial_audit.py:122: AssertionError
+__________ test_the_committed_record_is_current_and_is_its_rendering ___________
+
+    def test_the_committed_record_is_current_and_is_its_rendering():
+        bad, _ = au.check()
+>       assert bad == []
+E       AssertionError: assert ['results/aud...rial-audit`)'] == []
+E         
+E         Left contains one more item: 'results/audit/w18_adversarial/AUDIT.json is stale (run `make w18-adversarial-audit`)'
+E         Use -v to get more diff
+
+tests/test_w18_adversarial_audit.py:26: AssertionError
+____________ test_the_record_is_wholly_compared_not_rendering_only _____________
+
+    def test_the_record_is_wholly_compared_not_rendering_only():
+        rec = json.loads((ROOT / au.RECORD).read_text())
+        now = au.build()
+>       assert au.check()[0] == []
+E       AssertionError: assert ['results/aud...rial-audit`)'] == []
+E         
+E         Left contains one more item: 'results/audit/w18_adversarial/AUDIT.json is stale (run `make w18-adversarial-audit`)'
+E         Use -v to get more diff
+
+tests/test_w18_adversarial_audit.py:115: AssertionError
+__________ test_the_committed_record_is_current_and_is_its_rendering ___________
+
+    def test_the_committed_record_is_current_and_is_its_rendering():
+        bad, _ = au.check()
+>       assert bad == []
+E       AssertionError: assert ['results/aud...en_boundary)'] == []
+E         
+E         Left contains one more item: 'results/audit/w19_ready_verifier/AUDIT.json is not what the script builds now (sections: scientific_and_frozen_boundary)'
+E         Use -v to get more diff
+
+tests/test_w19_ready_verifier_audit.py:26: AssertionError
+____________ test_the_record_is_wholly_compared_not_rendering_only _____________
+
+    def test_the_record_is_wholly_compared_not_rendering_only():
+        rec = json.loads((ROOT / au.RECORD).read_text())
+        now = au.build()
+>       assert au.check()[0] == []
+E       AssertionError: assert ['results/aud...en_boundary)'] == []
+E         
+E         Left contains one more item: 'results/audit/w19_ready_verifier/AUDIT.json is not what the script builds now (sections: scientific_and_frozen_boundary)'
+E         Use -v to get more diff
+
+tests/test_w19_ready_verifier_audit.py:137: AssertionError
+__ test_the_committed_record_is_current_wholly_compared_and_is_its_rendering ___
+
+    def test_the_committed_record_is_current_wholly_compared_and_is_its_rendering():
+        bad, now = au.check()
+>       assert bad == []
+E       AssertionError: assert ['results/aud...his checkout'] == []
+E         
+E         Left contains 2 more items, first extra item: 'results/audit/w21_verifier_integration/AUDIT.json is not what the script builds now (sections: corrections_in_this_lane, findings)'
+E         Use -v to get more diff
+
+tests/test_w21_verifier_integration_audit.py:22: AssertionError
+____________ test_committed_audit_is_current_and_every_guard_holds _____________
+
+committed = {'accepted_checkpoint_overlap': {'accepted_checkpoint_row_count': 10, 'accepted_checkpoint_rows': [{'commit': '943d86f..._other_commits_or_machines': True, ...}, 'hosted_container_claims_remain_bounded': True, ...}, 'decision': 'D328', ...}
+rebuilt = {'accepted_checkpoint_overlap': {'accepted_checkpoint_row_count': 10, 'accepted_checkpoint_rows': [{'commit': '943d86f..._other_commits_or_machines': True, ...}, 'hosted_container_claims_remain_bounded': True, ...}, 'decision': 'D328', ...}
+
+    def test_committed_audit_is_current_and_every_guard_holds(committed, rebuilt):
+>       assert rebuilt == committed
+E       AssertionError: assert {'accepted_ch...: 'D328', ...} == {'accepted_ch...: 'D328', ...}
+E         
+E         Omitting 14 identical items, use -vv to show
+E         Differing items:
+E         {'smallest_repair_state': {'final_head_export_rehearsal': {'all_as_expected': True, 'bundle_list_matches_store': True,...ng_current': True, 'recomputed_readiness_sha256': 'c3c5f2daaa4a11091c8e946fc71521cfe4814ca62397687ce853ac892f4c96d4'}}} != {'smallest_repair_state': {'final_head_export_rehearsal': {'all_as_expected': True, 'bundle_list_matches_store': True,...ng_current': True, 'recomputed_readiness_sha256': 'd1837b5d434db2de9875fc284b3cc37653bc0d54cbaef68299cb14449608dd10'}}}
+E         Use -v to get more diff
+
+tests/test_w24_verifier_integration_audit.py:44: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_w17_adversarial_audit.py::test_the_committed_record_is_current_and_is_its_rendering
+FAILED tests/test_w17_adversarial_audit.py::test_the_record_is_wholly_compared_not_rendering_only
+FAILED tests/test_w18_adversarial_audit.py::test_the_committed_record_is_current_and_is_its_rendering
+FAILED tests/test_w18_adversarial_audit.py::test_the_record_is_wholly_compared_not_rendering_only
+FAILED tests/test_w19_ready_verifier_audit.py::test_the_committed_record_is_current_and_is_its_rendering
+FAILED tests/test_w19_ready_verifier_audit.py::test_the_record_is_wholly_compared_not_rendering_only
+FAILED tests/test_w21_verifier_integration_audit.py::test_the_committed_record_is_current_wholly_compared_and_is_its_rendering
+FAILED tests/test_w24_verifier_integration_audit.py::test_committed_audit_is_current_and_every_guard_holds

@@ -1,0 +1,105 @@
+{
+ "artifact_zip_sha256_independently_harvested_by_w26_verifier": "fa0c86a2dce876bfcc78a4b8244efa582fc44f43c707fb4d734b3e77b5ebaab1",
+ "artifacts": [
+  {
+   "created_at": "2026-12-08T17:41:22Z",
+   "digest": "sha256:fa0c86a2dce876bfcc78a4b8244efa582fc44f43c707fb4d734b3e77b5ebaab1",
+   "expired": false,
+   "expires_at": "2027-03-08T16:42:20Z",
+   "id": 16195941452,
+   "name": "validation-receipt-full-537ea1fefc3de9433682fb43659dba851e30799f",
+   "size_in_bytes": 118704,
+   "updated_at": "2026-12-08T17:41:22Z"
+  }
+ ],
+ "harvest_boundary": "public GitHub/Hugging Face API facts and hashes only; no credential, log secret, owner action, upload, tag, release, pull request or publication action",
+ "harvested_at": "2026-12-08T18:32:39.772518Z",
+ "inner_full_receipt_sha256": "af041ecce609d0e25dcfbbec3235e9dbb12f1b93c76161b914e1bb4ca4bfdbbd",
+ "jobs": [
+  {
+   "completed_at": "2026-12-08T16:44:30Z",
+   "conclusion": "failure",
+   "id": 147629633562,
+   "name": "fresh-clone",
+   "run_id": 48109241008,
+   "started_at": "2026-12-08T16:42:44Z",
+   "status": "completed"
+  },
+  {
+   "completed_at": "2026-12-08T17:41:25Z",
+   "conclusion": "failure",
+   "id": 147629634328,
+   "name": "fresh-clone-tex",
+   "run_id": 48109241008,
+   "started_at": "2026-12-08T16:42:43Z",
+   "status": "completed"
+  }
+ ],
+ "raw_harvested_log_sha256": {
+  "failed-extended-job-log.txt": "6f9e41f3e792445223cb09cc86641adf6cf5237a99e7cf844034f882c11b590c",
+  "full-job-terminal.txt": "2aed8f443b2385a187ee96340b462ce7493d20e624e1aecc36c16712ba4aee24",
+  "hosted-red-eight-local-pytest.log": "376d00f0ba3114751ad0363e0d6b17ab47b69707c7c6910d899dc170efd9fbbf"
+ },
+ "remote_boundary_at_harvest": {
+  "huggingface_dataset": {
+   "id": "caiotheodoro/malha-benchmark",
+   "lastModified": "2026-11-30T05:05:14.000Z",
+   "private": false,
+   "sha": "f862c83141bb74d348ee811998b80ab2331444e1"
+  },
+  "open_pull_request_count": 0,
+  "open_pull_request_numbers": [],
+  "releases": [
+   {
+    "created_at": "2026-11-30T02:32:36Z",
+    "draft": true,
+    "id": 462857952,
+    "name": "malha v2.1 corrected reproducibility artifacts (draft evidence)",
+    "prerelease": false,
+    "published_at": null,
+    "tag_name": "v2.1-corrected-artifacts"
+   }
+  ],
+  "remote_heads": {
+   "hillclimb/w17-integrated-malha": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+   "hillclimb/w26-integrated-malha": "537ea1fefc3de9433682fb43659dba851e30799f"
+  },
+  "tag_commits": {
+   "prereg-v1": "8a531f4d346ef300845828744dcf0dfd003b493d",
+   "prereg-v2": "9de307d04462dc33d93711a3ddf264432558d656",
+   "v2.1-corrected-artifacts": "19ee3335f5351bbea76dfa5d6100cc4d298bde2c"
+  },
+  "tag_names": [
+   "v2.1-corrected-artifacts",
+   "prereg-v2",
+   "prereg-v1"
+  ]
+ },
+ "run": {
+  "conclusion": "failure",
+  "created_at": "2026-12-08T16:42:20Z",
+  "event": "push",
+  "head_branch": "hillclimb/w26-integrated-malha",
+  "head_sha": "537ea1fefc3de9433682fb43659dba851e30799f",
+  "id": 48109241008,
+  "name": "repro",
+  "path": ".github/workflows/repro.yml",
+  "run_attempt": 1,
+  "run_number": 442,
+  "status": "completed",
+  "updated_at": "2026-12-08T17:41:26Z"
+ },
+ "runs_listed_for_head_sha": [
+  {
+   "conclusion": "failure",
+   "created_at": "2026-12-08T16:42:20Z",
+   "head_branch": "hillclimb/w26-integrated-malha",
+   "head_sha": "537ea1fefc3de9433682fb43659dba851e30799f",
+   "id": 48109241008,
+   "path": ".github/workflows/repro.yml",
+   "status": "completed",
+   "updated_at": "2026-12-08T17:41:26Z"
+  }
+ ],
+ "schema": "malha-w26-terminal-red-actions-observation/1"
+}

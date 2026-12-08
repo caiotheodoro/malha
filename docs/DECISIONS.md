@@ -26411,3 +26411,65 @@ erase or rewrite stored red or green evidence as evidence, erase the exact
 wave-25 hosted container receipt, close or validate any wave, execute
 reproduction or an experiment, adjudicate a false positive, make an owner
 decision, or perform a release, tag, upload, publication or pull-request action.
+
+## D351 — wave-27 lane `owner-fp-externaldecision-evidence-endgame` — POST HOC: owner/FP endgame orchestration binds exhaustive synthetic owner admission, conditional blind-route, cascade and operator-card controls while every owner decision, attestation, external-evidence slot, human label and adjudication remains absent (2026-12-08)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no owner decision,
+human adjudication, attestation, external-evidence capture, tag, upload,
+publication, arXiv submission or pull request was made, and no registered point,
+interval, decision or scientific status changes. This entry does not close wave
+17, release ordering, container reproduction debt, third-party or
+independent-operator replication debt, owner evidence debt or false-positive
+adjudication debt.
+
+- **Checkpoint.** `scripts/owner_fp_endgame_orchestration.py` adds an executable
+  orchestration layer above the D344 hash-only barrier. Its generated artifact
+  is `results/v27_owner_fp_endgame_orchestration/ENDGAME_ORCHESTRATION.json`,
+  rendered in `docs/OWNER_FP_ENDGAME_ORCHESTRATION.md`, with a verification-only
+  operator shell in the same result directory. The layer binds the full owner
+  decision-space shape matrix, the current empty-input refusals, slot-phase
+  monotonicity, both conditional blind-adjudication route shapes, every
+  human-packet cascade fixture-state shape and placeholder-only owner/blind
+  operator cards. Exact counts are read from that generated artifact, not from
+  this prose.
+- **Executable deepening without action.** `simulate-owner` uses deterministic
+  synthetic hashes in memory only; `simulate-blind-route` exercises stage names,
+  roles and operation classes only; `export-cards` refuses an existing output
+  path and writes only placeholder-bearing cards plus verification commands.
+  Even a zero shape-check outcome is not execution authorization, evidence
+  reliance authorization, a scientific consequence or permission to write.
+- **Negative controls.** The generated record carries in-memory mutations for
+  authorization overclaim, current-absence overclaim, slot-phase inversion,
+  unconditional-adjudication overclaim, blind-route write overclaim,
+  cascade-science overclaim, operator-card action overclaim and upstream-pin
+  breakage. Each must be rejected. No control writes or captures anything.
+- **Boundary.** The owner decision files remain absent, all owner options remain
+  unselected and unrecommended, all external-evidence slots remain unfilled, no
+  attestation is supplied, no rater or adjudicator has judged anything, the
+  blind review remains pre-label, and no cascade refresh computes a scientific
+  consequence automatically. The new operator cards contain hash placeholders,
+  not evidence bytes. The artifact pins the committed D344 barrier bytes and is
+  downstream generated evidence-engineering only.
+- **Validation boundary.** Worker-phase validation is focused/static only: the
+  new focused test file, the owning script check/verify, lint of the touched
+  Python files, the lane-check static/probe/build controls needed by this lane
+  and targeted upstream checks. No full test suite, multi-shard dataset mutation
+  test, fresh multi-clone reproduction, SDE/torch experiment or broad validation
+  is run in this worker phase. Exact-head green or red validation of this later
+  commit is integration-phase evidence only when a terminal run names that
+  commit.
+
+Reversal clause: delete this entry; remove
+`scripts/owner_fp_endgame_orchestration.py`,
+`tests/test_owner_fp_endgame_orchestration.py`,
+`docs/OWNER_FP_ENDGAME_ORCHESTRATION.md`,
+`results/v27_owner_fp_endgame_orchestration/`, the two D351 Makefile targets and
+the D351 rows of the lane-check metadata, then restore the lane-check generated
+artifacts to their wave-26 integrated bytes. Reversal does not edit frozen files
+or sealed result inputs, erase red or green evidence, close or validate any
+wave, execute reproduction or an experiment, adjudicate a false positive, make
+an owner decision, or perform a release, tag, upload, publication, arXiv
+submission or pull-request action.

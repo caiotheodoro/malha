@@ -1391,5 +1391,11 @@ owner-fp-execution-barrier:  ## D344: write the executable hash-only owner/FP ad
 owner-fp-execution-barrier-check:  ## D344: regenerate in memory and byte-check the barrier harness; verify phase gates, transition refusals, cascade shapes, upstream pins and negative controls
 	uv run python scripts/owner_fp_execution_barrier_harness.py --check
 
+owner-fp-endgame-orchestration:  ## D351: write the owner/FP endgame orchestration over owner-option, blind-route, cascade and operator-card controls; makes no decision, label, attestation, capture or authorization
+	uv run python scripts/owner_fp_endgame_orchestration.py
+
+owner-fp-endgame-orchestration-check:  ## D351: regenerate in memory and byte-check the endgame orchestration; verify exhaustive synthetic matrices, routes, cascade shapes, operator-card boundaries, upstream pins and negative controls
+	uv run python scripts/owner_fp_endgame_orchestration.py --check
+
 fp-status:   ## D082: progress of the hand audit per filed sheet (counts only, no code)
 	uv run python scripts/fp_review.py status

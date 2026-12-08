@@ -160,6 +160,15 @@ RED_FINAL_HEADS = {
             "final_head": "b19087098e62f84b787a640edf77c242f09b812b",
             "run_id": 48014244814,
             "disclosed_in": "D327"},
+    # the pushed head of the wave-26 integration and the hosted run that completed red
+    # there (wave-26 verifier, blocking findings 1 and 2: generated-cascade test
+    # failures in the full tier and no extended-tier validation after the micromamba
+    # download failure). Storing it discloses failure evidence; it is not a close of
+    # wave 26 and not validation evidence for any repaired later head.
+    "w26": {"branch": "hillclimb/w26-integrated-malha",
+            "final_head": "537ea1fefc3de9433682fb43659dba851e30799f",
+            "run_id": 48109241008,
+            "disclosed_in": "D351"},
 }
 
 

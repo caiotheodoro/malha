@@ -89,8 +89,8 @@
     {
       "check": "decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md",
       "detail": {
-        "decisions_md": "D338",
-        "paper": "D338"
+        "decisions_md": "D339",
+        "paper": "D339"
       },
       "group": "metadata",
       "status": "pass"
@@ -599,7 +599,7 @@
     },
     {
       "check": "arXiv manifest names the committed paper/malha.pdf",
-      "detail": "f24227db576286617e5e6685f362cd8eb7875e811f01bc72012d9f7e431e6ad6",
+      "detail": "7ae437fe57d2a4f19c9b09e22a25b72173949c21ed7d8ad9ccfe01b19d25964b",
       "group": "package",
       "status": "pass"
     },
@@ -931,8 +931,8 @@
     ],
     "package": {
       "arxiv_files": 60,
-      "arxiv_tarball_sha256": "66591a2b89c8b904a6307989dec7741560e0d0dc361f169e088d1894e8c1ac8d",
-      "committed_pdf_sha256": "f24227db576286617e5e6685f362cd8eb7875e811f01bc72012d9f7e431e6ad6",
+      "arxiv_tarball_sha256": "a20a06d7f1d4f7720b8d971243912ddacd9494e2e122f5b01fde5f08bbab9d78",
+      "committed_pdf_sha256": "7ae437fe57d2a4f19c9b09e22a25b72173949c21ed7d8ad9ccfe01b19d25964b",
       "malha_tex_sha256": "08f6d06a5e5404e8e1137297f8c647c5b2377421981a5068743fb9e5847f0bb7"
     }
   },

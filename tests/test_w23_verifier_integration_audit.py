@@ -85,6 +85,8 @@ def test_the_smallest_corrections_are_current_and_do_not_validate_the_audited_he
     assert corr["closedwave_test_distinguishes_suite_from_worker_debt"] is True
     assert corr["closedwave_record_no_longer_freezes_live_placement"] is True
     assert corr["measurement_depth_decision_present"] is True
+    assert corr["frozen_base_advanced_to_audited_wave23_head"] is True
+    assert corr["frozen_or_sealed_content_unchanged_by_this_lane"] is True
     assert corr["wave23_red_pin_present"] is True
     assert corr["wave23_red_evidence_stored"] is True
     assert corr["d315_names_audited_head_and_red"] is True

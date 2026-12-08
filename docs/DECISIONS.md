@@ -25417,3 +25417,62 @@ does not erase or rewrite stored red or green evidence as evidence, close or
 validate any wave, execute reproduction or an experiment, adjudicate a false
 positive, make an owner decision, or perform a release, tag, upload,
 publication or pull-request action.
+
+## D338 — POST HOC: D336 trigger-red other-run reporting is made job-aware without changing the red verdict (2026-12-08)
+
+Post-freeze evidence-reporting repair. No frozen file is edited: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`
+and no sealed result input. Nothing under `results/v2/` or `results/v22/` is
+changed. The stored D336 observation and the two byte-stored hosted validation
+receipts are unchanged. No agent episode was run or rescored, no provider was
+called, no network collection was made for this repair, no owner decision,
+human adjudication, attestation, external-evidence slot, tag, upload,
+publication, arXiv submission or pull request was made, and no registered
+point, interval, decision or scientific status changes.
+
+- **Repair.** The generated trigger-red binding schema advances from
+  `malha-hosted-validation-w25-trigger-red/1` to `/2`. The misleading legacy
+  `other_runs_of_the_commit_not_green` copy is replaced by a job-aware
+  `other_runs_of_the_commit` block. In that block an empty job array means job
+  detail was not stored for the unpinned row; it is neither observed failure
+  nor positive job-level green proof. The successful non-validation container
+  workflow row is therefore classified as
+  `success_with_job_detail_not_stored`, not as an observed-not-green run, while
+  remaining inside the conservative not-proven-at-job-detail-standard list.
+- **Conservative boundary.** The verdict machinery and the red verdict are not
+  changed: the pinned ordinary validation run remains completed failure
+  evidence, both hosted validation jobs remain not succeeded, the recomputed
+  tests verdict remains red, and the binding remains neither green validation
+  evidence nor container reproduction evidence. The repair changes reporting
+  semantics only; it does not make the separate successful container workflow a
+  validation result and does not use its unstored job detail as positive green
+  proof.
+- **Lane-tier bookkeeping.** Because the entry-program bytes changed, the one
+  affected lane-tier probe row is regenerated for
+  `hosted-validation-w25-trigger-red-evidence-check`, and the lane-tier coverage
+  artifacts are rebuilt by their owning program. The probe runs only that
+  offline check under the audit hook; it still opens `results/ci/` machinery and
+  therefore remains worker-only/receipt-blocked. No receipt-tier member run is
+  performed.
+- **Decision-currency rows.** As in prior post-integration worker lanes,
+  generated artifacts that print the last decision entry can still read D337
+  while this log ends at D338. Rebuilding paper, release or other cascades is an
+  integration-phase act; this lane makes no partial byte edit and does not hide
+  that currency gap. Ordinary validation of a worker evidence-preservation
+  commit may therefore be red for reasons separate from this reporting repair,
+  and such a row would not be green validation evidence.
+- **Validation boundary.** Worker-phase validation is limited to the offline
+  deterministic binding check, its focused test file, the targeted lane-tier
+  probe/build and static/syntax checks. No full test suite, multi-shard mutation
+  test, fresh multi-clone reproduction, hosted validation rerun or other broad
+  validation is run or claimed by this worker entry.
+
+Reversal clause: delete this entry; restore
+`scripts/hosted_validation_w25_trigger_red_evidence.py`,
+`tests/test_hosted_validation_w25_trigger_red_evidence.py`, the generated
+`results/repro/hosted_validation_w25_trigger_red/TRIGGER_RED_VALIDATION_BINDING.json`
+and `README.md`, and the lane-tier probe/coverage/document rows changed for this
+repair to their wave-25 integrated forms. Reversal does not edit the
+stored observation or receipt bytes, erase the historical GitHub runs, turn the
+ordinary validation failure green, create container or validation evidence, or
+perform any release, tag, upload, publication or pull-request action.

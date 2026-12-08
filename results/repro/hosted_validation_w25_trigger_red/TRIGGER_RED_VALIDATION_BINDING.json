@@ -1,11 +1,11 @@
 {
- "schema": "malha-hosted-validation-w25-trigger-red/1",
+ "schema": "malha-hosted-validation-w25-trigger-red/2",
  "decision": "D336",
  "lane": "HEAVY_ALLOWED-container-fullpool-exactw24-reproduction",
  "what": "offline binding of the ordinary repro workflow's completed red hosted validation run at the exact wave-25 trigger commit",
  "generator": {
   "path": "scripts/hosted_validation_w25_trigger_red_evidence.py",
-  "sha256": "6d089fa99a0ca5033170472fda9b7a2e3b55f91f19647359b2473793e869bfaa"
+  "sha256": "30d9bcfbabcc7049b796b18ac1004d07435068d7d587870c55611aa6a1bec70c"
  },
  "observation": {
   "path": "results/repro/hosted_validation_w25_trigger_red/final_push_observation.json",
@@ -27,9 +27,29 @@
   "fresh-clone",
   "fresh-clone-tex"
  ],
- "other_runs_of_the_commit_not_green": [
-  48030398149
- ],
+ "other_runs_of_the_commit": {
+  "semantics": "job-aware conservative classification; absence of stored job detail is not observed failure and is not positive job-level green proof",
+  "replaces_legacy_field": "other_runs_of_the_commit_not_green",
+  "observed_not_green": [],
+  "not_completed": [],
+  "success_with_job_detail_not_stored": [
+   48030398149
+  ],
+  "not_proven_green_at_job_detail_standard": [
+   48030398149
+  ],
+  "rows": [
+   {
+    "id": 48030398149,
+    "workflow_file": ".github/workflows/repro-pool-container-w25-exactw24-full.yml",
+    "name": "repro-pool-container-w25-exactw24-full",
+    "status": "completed",
+    "conclusion": "success",
+    "job_rows_stored": 0,
+    "classification": "success_with_job_detail_not_stored"
+   }
+  ]
+ },
  "failing_tests": [
   "tests.test_final_head_export::test_the_committed_store_holds_and_its_rehearsal_is_about_it",
   "tests.test_frozen_base::test_committed_record_against_this_clone",
@@ -124,7 +144,9 @@
   "red_evidence_is_not_green_validation": true,
   "ordinary_repro_failure_does_not_negate_separate_container_reproduction_scope": true,
   "container_success_does_not_make_this_validation_run_green": true,
-  "point_in_time_remote_head_observation_is_not_a_current_branch_claim": true
+  "point_in_time_remote_head_observation_is_not_a_current_branch_claim": true,
+  "absent_other_run_job_detail_is_not_observed_failure": true,
+  "unstored_other_run_job_detail_is_not_positive_green_proof": true
  },
  "reading": [
   "This is byte-stored hosted red validation evidence of the exact wave-25 worker trigger commit, not a validation pass.",

@@ -52,6 +52,50 @@ def test_the_receipt_bytes_and_zip_digests_are_the_intake_evidence():
         assert receipt["content_tree_sha256"] == BINDING["content_tree_sha256_at_trigger_commit"]
 
 
+def test_the_successful_container_row_is_not_misnamed_as_not_green():
+    assert BINDING["schema"] == "malha-hosted-validation-w25-trigger-red/2"
+    assert H.LEGACY_OTHER_RUNS_FIELD not in BINDING
+    others = BINDING["other_runs_of_the_commit"]
+    assert others["replaces_legacy_field"] == H.LEGACY_OTHER_RUNS_FIELD
+    assert others["observed_not_green"] == []
+    assert others["success_with_job_detail_not_stored"] == [48030398149]
+    assert others["not_proven_green_at_job_detail_standard"] == [48030398149]
+    row = others["rows"][0]
+    assert row["id"] == 48030398149
+    assert row["workflow_file"] == ".github/workflows/repro-pool-container-w25-exactw24-full.yml"
+    assert row["conclusion"] == "success" and row["job_rows_stored"] == 0
+    assert row["classification"] == "success_with_job_detail_not_stored"
+    assert BINDING["verdict"] == "red"                 # the repair changes no verdict
+
+
+def test_the_other_run_classifier_distinguishes_missing_detail_from_failure():
+    def run(rid, conclusion, jobs):
+        return {"id": rid, "head_sha": H.TRIGGER_COMMIT, "status": "completed",
+                "conclusion": conclusion, "jobs": jobs}
+
+    obs = {"runs": [
+        run(1, "success", []),
+        run(2, "failure", []),
+        run(3, "success", [{"conclusion": "success"}]),
+        run(4, "success", [{"conclusion": "failure"}]),
+    ]}
+    got = H.other_run_semantics(obs)
+    assert got["success_with_job_detail_not_stored"] == [1]
+    assert got["observed_not_green"] == [2, 4]
+    assert got["not_proven_green_at_job_detail_standard"] == [1, 2, 4]
+    assert 3 not in got["not_proven_green_at_job_detail_standard"]
+
+
+def test_the_semantic_gate_rejects_renaming_a_successful_undetailed_row_as_not_green():
+    rec = copy.deepcopy(BINDING)
+    rec["other_runs_of_the_commit"]["observed_not_green"] = [48030398149]
+    problems = H.semantic_problems(rec)
+    assert any("other-runs block" in p or "observed-not-green" in p for p in problems)
+    rec = copy.deepcopy(BINDING)
+    rec["other_runs_of_the_commit_not_green"] = [48030398149]
+    assert any("legacy other-runs-not-green" in p for p in H.semantic_problems(rec))
+
+
 def test_the_semantic_gate_rejects_green_container_or_later_commit_promotion():
     rec = copy.deepcopy(BINDING)
     rec["verdict"] = "green"

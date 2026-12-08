@@ -74,7 +74,12 @@ def test_every_workflow_job_runs_a_tier_that_holds_every_gate_of_make_validate()
     assert sorted(tiers) == sorted(ci.ACTIONS_RECEIPTS) and ci.TIER_ORDER[-1] in tiers
     for tier in tiers:
         assert [s[0] for s in ci.TIERS[tier]][:len(ci.VALIDATE)] == [s[0] for s in ci.VALIDATE]
-    assert "continue-on-error" not in wf
+    continue_lines = [i for i, line in enumerate(wf.splitlines())
+                      if line.strip() == "continue-on-error: true"]
+    assert len(continue_lines) == 2
+    for i in continue_lines:
+        assert wf.splitlines()[i - 1].strip() == "uses: actions/cache@v4"
+        assert "Pinned micromamba archive cache (availability only)" in wf.splitlines()[i - 2]
     for job in re.split(r"\n  (?=[\w-]+:\n    runs-on:)", wf)[1:]:
         assert "|| true" not in job.split("Job summary")[0]
         assert "fetch-depth: 0" in job   # index-rebuild tests skip in a shallow clone

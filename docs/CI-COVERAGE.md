@@ -7,8 +7,17 @@ This file carries no result number; the files under `results/ci/` do.
 
 `.github/workflows/repro.yml` runs on pushes to `main` and `hillclimb/**`, on
 pull requests and on manual dispatch. It has two jobs on two machines. Each
-checks out full history, bootstraps the locked environment with the pinned
-Tesseract, and calls `scripts/ci_validate.py run`. Each step is the command a
+checks out full history, restores the optional pinned micromamba archive cache,
+bootstraps the locked environment with the pinned Tesseract, and — only when
+bootstrap exits zero — calls `scripts/ci_validate.py run`. The cache and the
+three pinned download endpoints are availability inputs only: the installer
+accepts an archive or binary solely after the committed SHA-256 pins hold. When
+bootstrap fails, the step writes `provisioning_receipt.json` beside the bootstrap log and
+the job still fails. That file is uploaded in a `provisioning-receipt*` artifact,
+not in the artifact name reserved for a validation receipt. The record says
+project validation and project tests did not run; it is infrastructure-incomplete
+evidence, neither a test failure nor green validation evidence. Once validation
+starts, each step is the command a
 person would type; a failing step does not stop the later ones; the receipt,
 the JUnit report and the step logs are uploaded as an artifact, and the job
 summary names every failing and skipped test.

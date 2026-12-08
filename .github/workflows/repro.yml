@@ -32,8 +32,29 @@ jobs:
           # (they skip in a shallow clone)
           fetch-depth: 0
       - uses: astral-sh/setup-uv@v6
+      # Availability only: the installer accepts these bytes only when the
+      # committed archive and binary SHA-256 pins hold. A poisoned or partial
+      # cache cannot become evidence or alter what validation means.
+      - name: Pinned micromamba archive cache (availability only)
+        uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: .tools/micromamba/cache
+          key: micromamba-linux-64-2.10.0-0-9a97976244929bbae28fb1fae504e74a3e7e6d1932870e3a03321f01b7fbd07b
       - name: Bootstrap (locked env + pinned Tesseract 5)
-        run: bash scripts/bootstrap.sh --with-tesseract
+        id: bootstrap
+        run: |
+          mkdir -p results/generated/ci/logs
+          set +e
+          bash scripts/bootstrap.sh --with-tesseract 2>&1 | tee results/generated/ci/logs/bootstrap.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          if [ "$rc" -ne 0 ]; then
+            python3 scripts/ci_provisioning_receipt.py write --tier extended \
+              --exit-code "$rc" --log results/generated/ci/logs/bootstrap.log \
+              --out results/generated/ci/provisioning_receipt.json
+            exit "$rc"
+          fi
       - name: lint, tests, privacy, provenance, frozen gate, rebuild byte-identity, pool sample, export/realism/missing-cells checks
         run: >
           uv run python scripts/ci_validate.py run --tier extended
@@ -42,7 +63,10 @@ jobs:
       - name: Job summary (step table, failing and skipped tests by name)
         if: always()
         run: |
-          if [ -f results/generated/ci/validation_receipt.json ]; then
+          if [ -f results/generated/ci/provisioning_receipt.json ]; then
+            python3 scripts/ci_provisioning_receipt.py summary \
+              --receipt results/generated/ci/provisioning_receipt.json >> "$GITHUB_STEP_SUMMARY"
+          elif [ -f results/generated/ci/validation_receipt.json ]; then
             uv run python scripts/ci_validate.py summary \
               --receipt results/generated/ci/validation_receipt.json >> "$GITHUB_STEP_SUMMARY"
           else
@@ -55,12 +79,21 @@ jobs:
             uv run python scripts/ci_validate.py check || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-      - name: Upload receipt, JUnit report and step logs
-        if: always()
+      - name: Upload validation receipt, JUnit report and step logs
+        if: always() && steps.bootstrap.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: validation-receipt-${{ github.sha }}
           path: results/generated/ci/
+          if-no-files-found: warn
+      - name: Upload infrastructure-incomplete receipt and bootstrap log
+        if: always() && steps.bootstrap.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: provisioning-receipt-${{ github.sha }}
+          path: |
+            results/generated/ci/provisioning_receipt.json
+            results/generated/ci/logs/bootstrap.log
           if-no-files-found: warn
 
   # The full tier: everything above plus the two checks that compile the paper
@@ -77,6 +110,13 @@ jobs:
         with:
           fetch-depth: 0
       - uses: astral-sh/setup-uv@v6
+      # Same availability-only cache contract as the extended job.
+      - name: Pinned micromamba archive cache (availability only)
+        uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: .tools/micromamba/cache
+          key: micromamba-linux-64-2.10.0-0-9a97976244929bbae28fb1fae504e74a3e7e6d1932870e3a03321f01b7fbd07b
       - name: TeX Live and poppler from the distribution (no recommends, as on the machine that wrote the manifest)
         run: |
           sudo apt-get update -qq
@@ -86,7 +126,19 @@ jobs:
             lmodern poppler-utils
           dpkg-query -W -f='${Package} ${Version}\n' 'texlive-*' lmodern poppler-utils | sort
       - name: Bootstrap (locked env + pinned Tesseract 5)
-        run: bash scripts/bootstrap.sh --with-tesseract
+        id: bootstrap
+        run: |
+          mkdir -p results/generated/ci/logs
+          set +e
+          bash scripts/bootstrap.sh --with-tesseract 2>&1 | tee results/generated/ci/logs/bootstrap.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          if [ "$rc" -ne 0 ]; then
+            python3 scripts/ci_provisioning_receipt.py write --tier full \
+              --exit-code "$rc" --log results/generated/ci/logs/bootstrap.log \
+              --out results/generated/ci/provisioning_receipt.json
+            exit "$rc"
+          fi
       - name: every step of the extended tier, then arxiv-check and paper-preflight-check
         run: >
           uv run python scripts/ci_validate.py run --tier full
@@ -95,7 +147,10 @@ jobs:
       - name: Job summary (step table, failing and skipped tests by name)
         if: always()
         run: |
-          if [ -f results/generated/ci/validation_receipt.json ]; then
+          if [ -f results/generated/ci/provisioning_receipt.json ]; then
+            python3 scripts/ci_provisioning_receipt.py summary \
+              --receipt results/generated/ci/provisioning_receipt.json >> "$GITHUB_STEP_SUMMARY"
+          elif [ -f results/generated/ci/validation_receipt.json ]; then
             uv run python scripts/ci_validate.py summary \
               --receipt results/generated/ci/validation_receipt.json >> "$GITHUB_STEP_SUMMARY"
           else
@@ -108,10 +163,19 @@ jobs:
             uv run python scripts/ci_validate.py check || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-      - name: Upload receipt, JUnit report and step logs
-        if: always()
+      - name: Upload validation receipt, JUnit report and step logs
+        if: always() && steps.bootstrap.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: validation-receipt-full-${{ github.sha }}
           path: results/generated/ci/
+          if-no-files-found: warn
+      - name: Upload infrastructure-incomplete receipt and bootstrap log
+        if: always() && steps.bootstrap.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: provisioning-receipt-full-${{ github.sha }}
+          path: |
+            results/generated/ci/provisioning_receipt.json
+            results/generated/ci/logs/bootstrap.log
           if-no-files-found: warn

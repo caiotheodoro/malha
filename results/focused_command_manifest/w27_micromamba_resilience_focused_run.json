@@ -1,0 +1,75 @@
+{
+ "capture": {
+  "argv_normalization": "machine home path prefixes in argv are replaced by `$HOME`",
+  "cwd": ".",
+  "kind": "direct_execution",
+  "label": "w27_micromamba_resilience_focused_run",
+  "output_retention": "stdout/stderr bytes are represented only by SHA-256 and byte counts"
+ },
+ "commands": [
+  {
+   "argv": [
+    "$HOME/repos/malha/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_micromamba_provision.py",
+    "tests/test_ci_provisioning_receipt.py",
+    "tests/test_ci_validate.py::test_every_workflow_job_runs_a_tier_that_holds_every_gate_of_make_validate",
+    "tests/test_ci_validate.py::test_exact_closure_job_tier_and_artifact_binding_is_the_workflows",
+    "tests/test_repro_pool_evidence.py::test_the_pool_input_path_list_is_the_one_the_container_checker_uses",
+    "tests/test_repro_pool_container.py::test_runbook_makefile_and_container_file_agree_with_the_script",
+    "tests/test_repro_pool_container_readiness.py::test_the_manual_hosted_workflow_wiring_is_present_but_not_evidence"
+   ],
+   "command": "$HOME/repos/malha/.venv/bin/python -m pytest -q tests/test_micromamba_provision.py tests/test_ci_provisioning_receipt.py tests/test_ci_validate.py::test_every_workflow_job_runs_a_tier_that_holds_every_gate_of_make_validate tests/test_ci_validate.py::test_exact_closure_job_tier_and_artifact_binding_is_the_workflows tests/test_repro_pool_evidence.py::test_the_pool_input_path_list_is_the_one_the_container_checker_uses tests/test_repro_pool_container.py::test_runbook_makefile_and_container_file_agree_with_the_script tests/test_repro_pool_container_readiness.py::test_the_manual_hosted_workflow_wiring_is_present_but_not_evidence",
+   "command_sha256": "dcbd2663416556989165a14df16e2865e65f16ca0239d9ccd7dcbce7bd3d5b7f",
+   "duration_seconds": 0.705,
+   "ended_at": "2026-12-08T19:15:54.501721Z",
+   "executable": "python -m pytest",
+   "id": "focused-pytest-01",
+   "observed_exit": 0,
+   "pytest_args": [
+    "-q",
+    "tests/test_micromamba_provision.py",
+    "tests/test_ci_provisioning_receipt.py",
+    "tests/test_ci_validate.py::test_every_workflow_job_runs_a_tier_that_holds_every_gate_of_make_validate",
+    "tests/test_ci_validate.py::test_exact_closure_job_tier_and_artifact_binding_is_the_workflows",
+    "tests/test_repro_pool_evidence.py::test_the_pool_input_path_list_is_the_one_the_container_checker_uses",
+    "tests/test_repro_pool_container.py::test_runbook_makefile_and_container_file_agree_with_the_script",
+    "tests/test_repro_pool_container_readiness.py::test_the_manual_hosted_workflow_wiring_is_present_but_not_evidence"
+   ],
+   "pytest_executable_argv": [
+    "$HOME/repos/malha/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_micromamba_provision.py",
+    "tests/test_ci_provisioning_receipt.py",
+    "tests/test_ci_validate.py::test_every_workflow_job_runs_a_tier_that_holds_every_gate_of_make_validate",
+    "tests/test_ci_validate.py::test_exact_closure_job_tier_and_artifact_binding_is_the_workflows",
+    "tests/test_repro_pool_evidence.py::test_the_pool_input_path_list_is_the_one_the_container_checker_uses",
+    "tests/test_repro_pool_container.py::test_runbook_makefile_and_container_file_agree_with_the_script",
+    "tests/test_repro_pool_container_readiness.py::test_the_manual_hosted_workflow_wiring_is_present_but_not_evidence"
+   ],
+   "started_at": "2026-12-08T19:15:53.796305Z",
+   "stderr_bytes": 0,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stdout_bytes": 80,
+   "stdout_sha256": "341d5dca33250b815baddbafb6001e174c20bf1716bb74f3d612e77777db8938",
+   "test_selection_sha256": "eacd68908864e63fa3bf8148f9a1434d0dffb2370bdaede25d9ac1371a80befc",
+   "test_selectors": [
+    "tests/test_micromamba_provision.py",
+    "tests/test_ci_provisioning_receipt.py",
+    "tests/test_ci_validate.py::test_every_workflow_job_runs_a_tier_that_holds_every_gate_of_make_validate",
+    "tests/test_ci_validate.py::test_exact_closure_job_tier_and_artifact_binding_is_the_workflows",
+    "tests/test_repro_pool_evidence.py::test_the_pool_input_path_list_is_the_one_the_container_checker_uses",
+    "tests/test_repro_pool_container.py::test_runbook_makefile_and_container_file_agree_with_the_script",
+    "tests/test_repro_pool_container_readiness.py::test_the_manual_hosted_workflow_wiring_is_present_but_not_evidence"
+   ],
+   "timed_out": false
+  }
+ ],
+ "generated_by": "scripts/focused_command_manifest.py",
+ "machine_generated": true,
+ "schema": "malha-focused-command-manifest/1"
+}

@@ -26411,3 +26411,118 @@ erase or rewrite stored red or green evidence as evidence, erase the exact
 wave-25 hosted container receipt, close or validate any wave, execute
 reproduction or an experiment, adjudicate a false positive, make an owner
 decision, or perform a release, tag, upload, publication or pull-request action.
+
+## D351 — wave-27 lane `extendedtier-micromamba-http500-resilience-endgame` — POST HOC: micromamba provisioning gains pinned retry, direct-endpoint and validated-cache fallbacks, and a bootstrap failure now writes an infrastructure-incomplete receipt that cannot be read as a test result or green validation (2026-12-08)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no owner decision,
+human adjudication, attestation, external-evidence capture, tag, upload,
+publication, arXiv submission or pull request was made, and no registered point,
+interval, decision or scientific status changes.
+
+- **Finding answered.** The wave-26 independent verifier's second blocking
+  finding is that the exact-head extended tier has no validation evidence
+  because hosted run `48109241008` failed before validation when the micromamba
+  download returned HTTP 500. This lane repairs the provisioning resilience and
+  the ambiguity of the artifact surface. It does not repair the eight stale
+  generated-audit cascades of blocking finding 1, does not supply the missing
+  extended-tier validation, and does not make the failed run red test evidence:
+  no project test ran in that job.
+- **Diagnosis.** The former installer streamed the versioned micromamba API
+  directly into tar in one uninterrupted pipeline. It had no retry, no second
+  endpoint, no archive-level validation before extraction, no atomic output
+  path, and no cache fallback. The versioned API redirects to the conda-forge
+  linux-64 artifact; transient failure of either control-plane or transport
+  therefore became a bootstrap failure before `scripts/ci_validate.py` could
+  start. Because bootstrap was an ordinary failing step, the uploaded artifact
+  could contain no project validation receipt.
+- **Provisioning repair.** `scripts/micromamba_provision.py` now downloads the
+  pinned artifact to a temporary file, retries full rounds across the versioned
+  API endpoint, the direct conda-forge artifact endpoint and the matching
+  micromamba-releases release asset, verifies the committed archive SHA-256
+  before extraction, extracts only
+  `bin/micromamba`, verifies the committed binary SHA-256, and atomically
+  installs the binary. An existing binary or cached archive is used only after
+  the same pins hold. Wrong, partial or poisoned cache bytes are availability
+  failures, never executable input. `scripts/install_tesseract5.sh` uses that
+  provisioner and still performs its own binary checksum before invoking
+  micromamba. `tools/repro-pool.Dockerfile` copies the provisioner into the
+  early Tesseract layer and installs the distribution `python3` it requires;
+  that provisioner is not added to the pool-input path list because a successful
+  installation is constrained to the same pinned micromamba bytes and lockfile
+  package inputs either way, while a provisioning defect refuses execution
+  rather than changing a reproduction.
+- **Hosted cache fallback.** Both jobs of `.github/workflows/repro.yml` restore
+  `.tools/micromamba/cache` through a key containing the pinned archive hash,
+  with cache-step failure marked nonfatal. The cache is explicitly
+  availability-only. It cannot alter a validation
+  verdict because bytes are accepted only when both committed pins hold; a miss,
+  restore failure or corrupt entry falls back to the retrying download path.
+  The pre-existing workflow guard still rejects `continue-on-error` outside
+  those exact availability-cache steps; it was not relaxed for validation,
+  tests, receipt upload or any project gate.
+- **Evidence-safe failure surface.** Both hosted jobs now tee bootstrap output
+  to `results/generated/ci/logs/bootstrap.log`. If bootstrap exits nonzero,
+  `scripts/ci_provisioning_receipt.py` writes
+  `results/generated/ci/provisioning_receipt.json`, the job still fails, and
+  the validation step does not run. The receipt schema is
+  `malha-ci-provisioning-receipt/1`, binds the log by hash, records literal
+  diagnostics such as micromamba/curl/HTTP-500 strings, and states in machine
+  fields that validation did not start, tests did not run, the artifact is not
+  a test failure and is not green validation evidence. It is deliberately not
+  named or consumed as `validation_receipt.json`, and the workflow uploads only
+  it and the bootstrap log in a separate `provisioning-receipt*` artifact name
+  while the validation artifact name is reserved for a run whose bootstrap
+  succeeded;
+  `scripts/ci_validate.py` receipt admission is unchanged.
+- **Documentation.** `docs/CI-COVERAGE.md` now states the bootstrap/evidence
+  boundary and `docs/REPRODUCTION.md` states the pinned retry/cache contract.
+  These are design descriptions, not validation results.
+- **Container consequence.** The Dockerfile and installer are pool inputs, and
+  the Dockerfile hash is an image label. At a commit carrying this repair,
+  earlier images and receipts must not be silently promoted to current-input
+  evidence of that later commit; they remain exactly what their own receipts
+  and matrices say. No image was rebuilt, no container was started and no world
+  was regenerated in this lane.
+- **Focused evidence.** Focused pytest passed for
+  `tests/test_micromamba_provision.py` and
+  `tests/test_ci_provisioning_receipt.py`: thirteen tests covering simulated HTTP
+  500 fallback, validated cache use, corrupt-cache rejection, wrong-archive
+  non-execution, existing-binary reuse only under the binary pin, workflow
+  wiring, and infrastructure-receipt semantics. The exact machine-generated
+  execution manifest is
+  `results/focused_command_manifest/w27_micromamba_resilience_focused_run.json`;
+  it records the normalized argv, selectors, observed zero exit and output
+  hashes. Five additional existing workflow/static guard nodes passed. Focused
+  ruff, one small live probe of the provisioner and one scratch shell simulation
+  of the workflow failure branch were also run; the simulation preserved the
+  nonzero bootstrap exit while writing the infrastructure-incomplete receipt.
+  A parse of the workflow YAML, a static Docker build check, shell syntax checks
+  and the privacy/key-shape gates also passed. No broad test suite, hosted
+  validation rerun, multi-clone reproduction, heavy
+  experiment or extended-tier validation claim was made in this worker phase.
+- **Generated-cascade boundary.** Appending this entry changes inputs to the
+  ordinary decision/provenance/paper/audit cascades. Those cascades are not
+  hand-edited or partially refreshed here; any resulting staleness remains
+  explicit generated-evidence debt for integration. This entry does not close
+  wave 17, release ordering, owner/adjudication/external-evidence debt,
+  third-party or independent replication debt, publication boundaries, or
+  either wave-26 blocking finding. A fresh exact-head hosted run remains
+  required after the red generated-cascade defect is repaired.
+
+Reversal clause: delete this entry and revert only `scripts/micromamba_provision.py`,
+`scripts/ci_provisioning_receipt.py`, `tests/test_micromamba_provision.py`,
+`tests/test_ci_provisioning_receipt.py`, the D351 cache-exception portion of
+`tests/test_ci_validate.py`, the D351 provisioning portions of
+`scripts/install_tesseract5.sh`, `.github/workflows/repro.yml`,
+`tools/repro-pool.Dockerfile`, `docs/CI-COVERAGE.md`, `docs/REPRODUCTION.md`
+and `results/focused_command_manifest/w27_micromamba_resilience_focused_run.json`.
+Reversal restores the former
+single-endpoint piping behavior only as a historical reversion; it does not
+erase or rewrite stored red or green evidence as evidence, treat the failed
+extended job as a test failure or green evidence, close or validate any wave,
+execute reproduction or an experiment, adjudicate a false positive, make an
+owner decision, or perform a release, tag, upload, publication, arXiv
+submission or pull-request action.

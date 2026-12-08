@@ -16,7 +16,7 @@
 # tools/tesseract5-linux-64.lock, with a micromamba pinned by sha256, into
 # .tools/ inside the image. The base image is pinned by digest and uv by
 # version. Not pinned: the packages `apt-get` installs (curl, git, make, bzip2,
-# certificates, libfribidi0), the Python that uv downloads beyond its minor version
+# certificates, libfribidi0, python3), the Python that uv downloads beyond its minor version
 # (.python-version), and the uv installer script itself. The Python packages
 # are those of uv.lock (`uv sync --locked`).
 #
@@ -52,15 +52,16 @@ FROM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d150
 ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8 OMP_THREAD_LIMIT=1
 RUN apt-get update -qq \
  && apt-get install -y -qq --no-install-recommends ca-certificates curl bzip2 git make \
-      libfribidi0 \
+      libfribidi0 python3 \
  && rm -rf /var/lib/apt/lists/*
 RUN curl -LsSf https://astral.sh/uv/0.13.10/install.sh | sh
 ENV PATH=/root/.local/bin:$PATH
 WORKDIR /malha
-# The pinned Tesseract first, from the two files that define it, so that a
-# commit that changes neither reuses the layer. bootstrap.sh below finds the
+# The pinned Tesseract first, from the files that define it, so that a
+# commit that changes none of them reuses the layer. bootstrap.sh below finds the
 # install and does not repeat it.
 COPY scripts/install_tesseract5.sh /malha/scripts/install_tesseract5.sh
+COPY scripts/micromamba_provision.py /malha/scripts/micromamba_provision.py
 COPY tools/tesseract5-linux-64.lock /malha/tools/tesseract5-linux-64.lock
 RUN bash scripts/install_tesseract5.sh
 COPY . /malha

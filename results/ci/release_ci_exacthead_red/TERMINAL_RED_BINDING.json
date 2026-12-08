@@ -5,7 +5,7 @@
  "what": "offline binding of the terminal red hosted validation run at the exact wave-26 integrated head, with receipt/open-layer non-transfer semantics",
  "generator": {
   "path": "scripts/release_ci_exacthead_red_binding.py",
-  "sha256": "ccfe085381c781d9cc4a054abd2659dc01eaaa29773bff9be7d8332fe419a45c"
+  "sha256": "2aed76cd78300c3361fb897ead0147d9f710220e56ef0a7664c23ddbbaf0bcca"
  },
  "observation": {
   "path": "results/ci/release_ci_exacthead_red/terminal_red_observation.json",

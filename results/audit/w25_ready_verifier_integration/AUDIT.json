@@ -653,7 +653,7 @@
   "frozen_or_sealed_paths_changed_in_wave25_range": [],
   "git_diff_check_clean": true,
   "git_diff_check_output": "",
-  "local_origin_branch_names_audited_head": true,
+  "local_origin_branch_names_audited_head": false,
   "merge_base_is_exactly_wave24_head": true,
   "privacy_scan_of_added_range_lines_clean": true,
   "range_commits": 24,

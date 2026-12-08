@@ -1102,7 +1102,7 @@
    "path": "results/release/exact_finalhead_alignment.json",
    "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
    "schema": "malha-release-exact-finalhead-alignment/2",
-   "sha256": "be69f40daaf9b841194b2e8111d86ebfedbe696be6432140dd00f3e05a3299d8"
+   "sha256": "c820a1a89e0a08b2490e05eae3bb0f6f82ce5af5d2b8042b10f0dfadb1a7527a"
   },
   "release_publication_evidence_package": {
    "bytes": 62818,

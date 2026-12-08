@@ -5,19 +5,6 @@
   {
    "command": [
     "make",
-    "revenue-field-rehearsal"
-   ],
-   "exit_code": 0,
-   "output_bytes_committed": false,
-   "round": 1,
-   "stage": "rehearsal",
-   "stderr_line_count": 0,
-   "stdout_line_count": 2,
-   "target": "revenue-field-rehearsal"
-  },
-  {
-   "command": [
-    "make",
     "revenue-field-deepening"
    ],
    "exit_code": 0,
@@ -83,11 +70,9 @@
     "seed521_execution_readiness"
    ],
    "directly_stale_stages": [
-    "rehearsal",
     "deepening"
    ],
    "rebuild_order": [
-    "rehearsal",
     "deepening",
     "execution"
    ],

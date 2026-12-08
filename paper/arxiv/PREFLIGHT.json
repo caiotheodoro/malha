@@ -89,8 +89,8 @@
     {
       "check": "decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md",
       "detail": {
-        "decisions_md": "D351",
-        "paper": "D351"
+        "decisions_md": "D360",
+        "paper": "D360"
       },
       "group": "metadata",
       "status": "pass"
@@ -586,22 +586,30 @@
       "status": "note"
     },
     {
-      "check": "PDF link annotations (uncompressed objects only; pdfTeX would warn of a missing destination, and the log has no warning)",
-      "detail": 0,
+      "check": "PDF link annotations: object-stream-aware scan finds hyperlinks (pdfTeX would warn of a missing destination, and the log has no warning)",
+      "detail": {
+        "annotation_objects": 249,
+        "compressed_objects_scanned": 881,
+        "indirect_object_records_scanned": 1067,
+        "link_annotations": 249,
+        "object_stream_errors": [],
+        "object_streams_seen": 9,
+        "scanner_scope": "unencrypted pdfTeX indirect objects and Flate object streams; references are not resolved"
+      },
       "group": "navigation",
-      "status": "note"
+      "status": "pass"
     },
     {
       "check": "arXiv manifest matches the tracked sources (verify_arxiv_package.py --static)",
-      "detail": "arxiv manifest matches the paper sources in the tree, with generated macro pruning accounted for",
+      "detail": "rerun: uv run python scripts/verify_arxiv_package.py",
       "group": "package",
-      "status": "pass"
+      "status": "FAIL"
     },
     {
       "check": "arXiv manifest names the committed paper/malha.pdf",
-      "detail": "4d54e2cd1f561f83a61a2b8a09221ef0ff9b42f3f2c3802fc4266b736a63c808",
+      "detail": "9e871e52ee08da57e0e9be2bc1a6f70b91e743158695b94d9c8dfcbceb56ac5b",
       "group": "package",
-      "status": "pass"
+      "status": "FAIL"
     },
     {
       "check": "arXiv manifest hashes the present paper/malha.tex",
@@ -908,11 +916,11 @@
         "disposition": "This is a count, not a requirement. The gating navigation checks are that sections have bookmarks and references resolve."
       },
       {
-        "check": "PDF link annotations (uncompressed objects only; pdfTeX would warn of a missing destination, and the log has no warning)",
-        "classification": "measurement_limitation",
-        "current_status": "note",
-        "defect": "no",
-        "disposition": "The raw scan sees only uncompressed objects. Zero raw hits in a compressed PDF is not evidence of missing links; the meaningful control is the absence of missing-destination warnings."
+        "check": "PDF link annotations: object-stream-aware scan finds hyperlinks (pdfTeX would warn of a missing destination, and the log has no warning)",
+        "classification": "machine_measurement_repaired",
+        "current_status": "pass",
+        "defect": "yes_machine_measurement_defect_repaired",
+        "disposition": "The earlier raw byte scan saw only uncompressed objects, so zero hits in this compressed PDF were not evidence either way. The scanner now decompresses pdfTeX object streams and counts Link annotation objects; missing-destination warnings remain a separate gated log check."
       },
       {
         "check": "fonts: Type 3 (bitmap or procedure fonts; here from figure files, embedded)",
@@ -932,7 +940,7 @@
     "package": {
       "arxiv_files": 60,
       "arxiv_tarball_sha256": "c8e902396551203e54ed3cce9dbc3d24e8ff83f97555edc259c8158006ac3419",
-      "committed_pdf_sha256": "4d54e2cd1f561f83a61a2b8a09221ef0ff9b42f3f2c3802fc4266b736a63c808",
+      "committed_pdf_sha256": "9e871e52ee08da57e0e9be2bc1a6f70b91e743158695b94d9c8dfcbceb56ac5b",
       "malha_tex_sha256": "08f6d06a5e5404e8e1137297f8c647c5b2377421981a5068743fb9e5847f0bb7"
     }
   },

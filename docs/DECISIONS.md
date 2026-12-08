@@ -27180,3 +27180,70 @@ not erase or rewrite stored red or green evidence as evidence, close or
 validate any wave, execute reproduction or an experiment, adjudicate a false
 positive, make an owner decision, or perform a release, tag, upload,
 publication or pull-request action.
+
+## D360 — wave-27 integration addendum — POST HOC: ten bounded checkpoints are merged, colliding lane entries are renumbered in merge order, and cross-lane generated cascades are repaired without erasing terminal red evidence or closing owner, release, replication or publication boundaries (2026-12-08)
+
+Post-freeze integration entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no sealed
+result input. Nothing under `results/v2/` or `results/v22/` is changed. No agent
+episode was run or rescored, no provider or model was called, no owner decision,
+human adjudication, attestation, external-evidence capture, tag, upload,
+publication, arXiv submission or pull request was made, and no registered point,
+interval, decision or scientific status changes. This entry does not close wave
+17, wave 26, release ordering, container reproduction debt, third-party or
+independent-operator replication debt, owner evidence debt or false-positive
+adjudication debt.
+
+- **What was merged.** Ten wave-27 worker checkpoints are merged on
+  `hillclimb/w27-integrated-malha` from the wave-26 integrated head:
+  the generated-audit red-eight repair; terminal-red harvest and successor-report
+  cascade; micromamba provisioning resilience; focused-command reporting control;
+  release-CI terminal-red binding and open-layer model; wave-17 candidate-push
+  blocker sharpening; exact wave-26 hosted full-pool container evidence; owner/FP
+  endgame orchestration; exact-final-head release/arXiv residual binding and
+  preflight repair; and the hostile wave-26 needs-fix verifier/integration audit.
+  Every named worker head is an ancestor of the integration head through a merge
+  commit whose second parent is that worker head.
+- **Renumbering.** Nine lanes independently appended an entry numbered D351. They
+  are kept whole and numbered in merge order: D351 terminalred, D352 extendedtier,
+  D353 focusedcommand, D354 releaseci, D355 wave17, D356 container, D357 owner-fp,
+  D358 hfexactfinalhead and D359 adversarial. References inside each lane's own
+  mutable scripts, tests, documentation and generated artifacts are renumbered with
+  the heading. Immutable harvested Actions observations and log/evidence byte files
+  are not rewritten to disguise the worker commit messages or bytes they preserve.
+  The first generated-audit repair lane added no decision entry of its own; this
+  integration entry records its acceptance.
+- **Cross-lane semantic reconciliation.** The focused-command repair lane changed
+  the durable validator's exact failure spelling to
+  `focused_pytest_evidence_lacks_exact_commands_or_manifest`; the hostile audit's
+  historical-defect guard is reconciled to that exact current spelling rather than
+  the independently developed older spelling. This does not retroactively validate
+  the missing 348-test invocation and does not edit the external wave-26 reports.
+- **Evidence byte preservation.** The hostile audit lane's normalized terminal-log
+  copies contain trailing whitespace that is part of their preserved byte shape.
+  Integration adds a narrow `.gitattributes` file only for those three immutable
+  normalized evidence files, marking them binary so whitespace checks do not force
+  evidence rewriting. No general whitespace rule is weakened, and no evidence byte
+  is edited.
+- **Generated cascade duty.** Adding D351-D360 makes decision-currency,
+  provenance, owner/FP, release/arXiv, lane-tier, audit and revenue-field outputs
+  written before this integration stale. Those outputs are to be regenerated only
+  by their owning programs and canonical fixed-point builders, never hand-edited to
+  hide staleness. The terminal red wave-26 hosted validation evidence remains
+  negative evidence: eight full-tier tests failed at the exact wave-26 head and the
+  extended tier produced no validation receipt after provisioning failure.
+- **Validation boundary.** Integration validation is static, focused and generated
+  fixed-point evidence unless a separately cited exact terminal artifact says
+  otherwise. The exact wave-26 hosted full-pool container row is narrow one-runner
+  GitHub-control-plane reproduction evidence only; it is not third-party,
+  independent-operator, arbitrary-machine, later-commit or whole-repository
+  validation evidence. A later integrated head still requires its own exact
+  validation, and no green validation claim is made by this entry.
+
+Reversal clause: delete this entry and revert the wave-27 integration merge series
+and integration-generated repairs as a series, restoring the wave-26 integrated
+head. Reversal does not erase or rewrite the historical fact of hosted runs,
+terminal red evidence, worker branches or harvested artifacts; does not close or
+validate any wave; does not execute reproduction or an experiment; does not
+adjudicate a false positive or make an owner decision; and does not perform any
+release, tag, upload, publication or pull-request action.

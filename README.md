@@ -20,7 +20,7 @@ Expected loss per world across three scan-noise regimes: R$108 to R$4,937 for th
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/caiotheodoro/malha/main/docs/assets/hero-dark.svg">
-    <img src="https://raw.githubusercontent.com/caiotheodoro/malha/main/docs/assets/hero-light.svg" alt="A net drawn as a wide rhombus. Its mesh is coarse on the left and tightens to the right. Three hollow rings sit loose in the wide openings on the left; three green knots are caught where the mesh is fine. A drawing, not data." width="880">
+    <img src="https://raw.githubusercontent.com/caiotheodoro/malha/main/docs/assets/hero-light.svg" alt="Three labelled rows. Defects: seven dots of different sizes. Audit: a band of diagonal net whose mesh doubles twice from left to right. Fines: six of the dots, fallen through the openings above them, in ink at the same sizes. The seventh is caught, in green, on the finest mesh. A drawing, not data." width="880">
   </picture>
 </p>
 

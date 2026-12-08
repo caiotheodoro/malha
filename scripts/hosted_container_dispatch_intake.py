@@ -539,7 +539,7 @@ def cmd_write(a) -> int:
     OUT_JSON.write_text(render_json(report))
     OUT_MD.write_text(render_md(report))
     print(f"hosted_container_dispatch_intake: wrote {OUT_JSON} and {OUT_MD}; readiness only, "
-          "no hosted container execution claimed")
+          "and this intake itself claims no hosted container execution")
     return 0
 
 
@@ -550,7 +550,8 @@ def cmd_check(a) -> int:
     if bad:
         return 1
     print("hosted_container_dispatch_intake check: ok: pinned intake evidence is current; manual "
-          "registration remains absent, readiness is not execution, and no hosted pool reproduction is claimed")
+          "registration remains absent at that pinned observation, readiness is not execution, "
+          "and this intake itself claims no hosted pool reproduction")
     return 0
 
 

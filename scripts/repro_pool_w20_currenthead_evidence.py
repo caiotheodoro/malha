@@ -12,8 +12,10 @@ only by an explicit run of `scripts/repro_pool_operator_execution.py local-sampl
 `check` is offline. It recomputes the packet and matrix byte-for-byte, reuses the
 D273 operator-artifact checks, and requires the wave-20 row to be exact-reference
 local sample container evidence. It never turns that sample into full-pool,
-hosted or third-party evidence. It runs no docker, contacts no GitHub API, runs
-no Tesseract and regenerates no world.
+hosted or third-party evidence. A separate wave-24 GitHub-hosted sample row is
+classified as later current-input hosted evidence only; it is neither the exact
+wave-20 row nor third-party evidence. It runs no docker, contacts no GitHub API,
+runs no Tesseract and regenerates no world.
 """
 from __future__ import annotations
 
@@ -81,7 +83,7 @@ def matrix_problems() -> list[str]:
 
 
 def semantic_problems() -> list[str]:
-    """Lane-specific separation: exact sample present; full/hosted/third-party absent."""
+    """Lane-specific separation: exact local sample present; exact full and third-party absent, with later hosted evidence kept separate."""
     bad = []
     try:
         matrix = json.loads(MATRIX.read_text())
@@ -95,10 +97,23 @@ def semantic_problems() -> list[str]:
     if claims.get("exact_reference_full_pool_local_container_reproduction") is not False:
         bad.append("the wave-20 matrix records exact-reference full-pool evidence")
     absent = claims.get("tracked_container_evidence_absent_at_reference") or []
-    for name in ("full_pool_container_reproduction", "hosted_execution", "third_party_execution"):
+    for name in ("full_pool_container_reproduction", "third_party_execution"):
         if name not in absent:
             bad.append(f"the wave-20 matrix does not keep {name} absent")
+    if claims.get("hosted_container_reproduction_in_tracked_container_receipts") is not True:
+        bad.append("the wave-20 matrix does not record the separate tracked hosted sample evidence")
     rows = matrix.get("rows") or []
+    hosted = next((r for r in rows if r.get("file") ==
+                   "results/repro/pool_env/container_receipt_w24_hosted_sample.json"), None)
+    if hosted is None:
+        bad.append("the separate wave-24 hosted sample receipt has no wave-20 matrix row")
+    else:
+        if hosted.get("runner_kind") != "github-actions" or hosted.get("effective_scope") != "sample":
+            bad.append("the wave-24 hosted row is not a GitHub-hosted sample row")
+        if hosted.get("reference_relation") != "same_inputs_as_reference":
+            bad.append("the wave-24 hosted row is not classified as current-input non-exact evidence at wave 20")
+        if hosted.get("counts_as_full_pool_reproduction") is not False:
+            bad.append("the wave-24 hosted sample row counts as full-pool evidence")
     receipt_rel = str(RECEIPT.relative_to(ROOT))
     row = next((r for r in rows if r.get("file") == receipt_rel), None)
     if row is None:
@@ -176,7 +191,8 @@ def cmd_check(a) -> int:
     row = next(r for r in matrix["rows"] if r["file"] == str(RECEIPT.relative_to(ROOT)))
     print("repro_pool_w20_currenthead_evidence check: ok: exact wave-20-head local sample "
           f"container evidence is bound ({row['worlds_matching']} of {row['worlds_regenerated']} "
-          "regenerated sample worlds match); exact-reference full-pool evidence, hosted execution and third-party execution remain absent")
+          "regenerated sample worlds match); exact-reference full-pool and third-party evidence remain absent, "
+          "while the separate wave-24 hosted sample remains current-input non-exact evidence")
     return 0
 
 

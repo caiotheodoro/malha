@@ -476,7 +476,9 @@ def test_every_tracked_container_receipt_keeps_the_machine_readable_scope_bounda
         if version == 1:
             assert r["outcome"] != "reproduced_full", path.name
             continue
-        assert r["claim"] == C.claim_for(r["outcome"]), path.name
+        runner_kind = (r.get("runner") or {}).get("kind", "local")
+        assert r["claim"] == C.claim_for(r["outcome"], runner_kind), path.name
+        assert r["claim"]["hosted_run"] is (runner_kind == "github-actions")
         assert r["claim"]["scope_of_reproduction"] in ("none", "sample", "full")
         assert r["claim"]["full_pool_reproduction"] is (r["outcome"] == "reproduced_full")
         row = rows[str(path.relative_to(ROOT))]

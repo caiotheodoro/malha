@@ -94,8 +94,8 @@ hosted run. It runs no Tesseract and contacts nothing.
 | `results/repro/pool_env/container_receipt_w16.json` | local, in a docker container without network (D224) | the sample at the wave-15 integrated head; current-input evidence there, not exact evidence of the wave-16 final head |
 | `results/repro/pool_env/container_receipt_w17.json` | local, in a docker container without network (D237) | the sample at the exact wave-16 integrated final head; never the whole pool |
 | `results/repro/pool_env/container_evidence_matrix_w16.json` | generated from the tracked container receipts and git objects (D237) | machine-readable separation of exact-reference, same-input and historical rows; no sample row is full-pool evidence |
-| `results/repro/pool_env/container_evidence_matrix_w17.json` | generated from the same rules against the wave-17 integrated head (D252) | the wave-16-head sample receipt is current-input evidence there, not exact-reference execution; exact-reference full-pool evidence and hosted/third-party evidence remain absent |
-| `results/repro/pool_env/container_evidence_readiness_w17.json` / `.md` | generated readiness report (D252) | procedure wiring is separated from evidence: full-pool and manual hosted routes are ready-but-not-run; no third-party submission exists |
+| `results/repro/pool_env/container_evidence_matrix_w17.json` | generated from the same rules against the wave-17 integrated head (D252, refreshed by D315) | the wave-16-head sample receipt is current-input evidence there, not exact-reference execution; exact-reference full-pool and third-party evidence remain absent, while the wave-24 hosted sample is current-input non-exact evidence |
+| `results/repro/pool_env/container_evidence_readiness_w17.json` / `.md` | generated readiness report (D252, refreshed by D315) | procedure wiring is separated from evidence: the manual hosted route itself remains unexecuted wiring, tracked hosted evidence is separately bounded, and no third-party submission exists |
 | `results/repro/pool_env/execution_packet_w18/` | none: generated preparation, not a run (D264) | executable exact wave-18-head sample/full manual-hosted dispatch and intake wiring, typed `prepared_not_executed`; no receipt is included |
 | `results/repro/thirdparty_readiness/` | none: generated schemas, instructions and capture wiring, not a run (D271) | independent-clone procedure, hardware/environment manifest schema, quiet/interruption capture wrapper and external attestation intake schema; no external attestation or execution evidence exists |
 | `results/repro/pool_env/container_receipt_w18_operator_sample.json` | local, in the exact inspected docker image without network (D273) | the sample at the exact wave-18 integrated head; never full-pool, hosted or third-party evidence |
@@ -103,17 +103,21 @@ hosted run. It runs no Tesseract and contacts nothing.
 | `results/repro/pool_env/execution_packet_w20/` | none: generated preparation, not a run (D286) | executable exact wave-20-head sample/full manual-hosted dispatch and intake wiring, typed `prepared_not_executed`; no hosted execution is implied |
 | `results/repro/pool_env/container_receipt_w20_operator_sample.json` | local, in the exact inspected docker image without network (D286) | the sample at the exact wave-20 integrated head; never full-pool, hosted or third-party evidence |
 | `results/repro/pool_env/operator_execution_w20/` | generated operator execution report and local binding (D286) | binds the one-command execution, packet and receipt bytes; validates scope without promoting it |
-| `results/repro/pool_env/container_evidence_matrix_w20.json` | generated from the tracked container receipts and git objects (D286) | the wave-20 receipt is exact-reference local sample evidence at that reference; exact-reference full-pool evidence and hosted/third-party evidence remain absent |
+| `results/repro/pool_env/container_evidence_matrix_w20.json` | generated from the tracked container receipts and git objects (D286, refreshed by D315) | the wave-20 receipt is exact-reference local sample evidence at that reference; exact-reference full-pool and third-party evidence remain absent, while the wave-24 hosted sample is current-input non-exact evidence |
 | `results/repro/pool_env/execution_packet_w21/` | none: generated preparation, not a run (D298) | executable exact wave-21-head sample/full manual-hosted dispatch and intake wiring, typed `prepared_not_executed`; no hosted execution is implied |
 | `results/repro/pool_env/container_receipt_w21_operator_sample.json` | local, in the exact inspected docker image without network (D298) | the sample at the exact wave-21 integrated head; never full-pool, hosted or third-party evidence |
 | `results/repro/pool_env/operator_execution_w21/` | generated operator execution report and local binding (D298) | binds the one-command execution, packet and receipt bytes; validates scope without promoting it |
-| `results/repro/pool_env/container_evidence_matrix_w21.json` | generated from the tracked container receipts and git objects (D298) | the wave-21 receipt is exact-reference local sample evidence at that reference; exact-reference full-pool evidence and hosted/third-party evidence remain absent |
+| `results/repro/pool_env/container_evidence_matrix_w21.json` | generated from the tracked container receipts and git objects (D298, refreshed by D315) | the wave-21 receipt is exact-reference local sample evidence at that reference; exact-reference full-pool and third-party evidence remain absent, while the wave-24 hosted sample is current-input non-exact evidence |
 | `results/repro/thirdparty_readiness_w21/` | none: generated schemas, instructions and capture wiring, not a run (D298) | current-target independent-clone procedure and attestation intake contract for the exact wave-21 head; no external attestation or execution evidence exists |
 | `results/repro/pool_env/execution_packet_w22/` | none: generated preparation, not a run (D310) | executable exact wave-22-head sample/full manual-hosted dispatch and intake wiring, typed `prepared_not_executed`; no hosted execution is implied |
 | `results/repro/pool_env/container_receipt_w22_operator_full.json` | local, in the exact inspected docker image without network, bounded to two CPUs/workers (D310) | the full pool at the exact wave-22 integrated head; never hosted, third-party, later-commit or other-machine evidence |
 | `results/repro/pool_env/operator_execution_w22_full/` | generated operator execution report, prior-sample harvest and local binding (D310) | harvests the wave-21 sample as sample-only first, then binds the exact full-pool packet/receipt bytes without promotion |
-| `results/repro/pool_env/container_evidence_matrix_w22.json` | generated from the tracked container receipts and git objects (D310) | the wave-22 full receipt is exact-reference local full-pool container evidence at that reference; hosted/third-party evidence remain absent |
-| `results/repro/pool_env/hosted_container_dispatch_intake_w22/` | none: pinned read-only remote intake observation plus deterministic rendering (D311) | separates static manual workflow wiring from GitHub registration intake and execution; the pinned observation has no manual workflow registration and no hosted container execution is claimed |
+| `results/repro/pool_env/container_evidence_matrix_w22.json` | generated from the tracked container receipts and git objects (D310, refreshed by D315) | the wave-22 full receipt is exact-reference local full-pool container evidence at that reference; third-party evidence remains absent, while the wave-24 hosted sample is current-input non-exact evidence |
+| `results/repro/pool_env/container_evidence_matrix_w23.json` | generated from the tracked container receipts and git objects (D315) | no exact-reference container execution exists at the wave-23 head; the wave-24 hosted sample is current-input non-exact evidence there and third-party evidence remains absent |
+| `results/repro/pool_env/hosted_container_dispatch_intake_w22/` | none: pinned read-only remote intake observation plus deterministic rendering (D311) | separates static manual workflow wiring from GitHub registration intake and execution; at that pinned historical observation there was no manual workflow registration or execution |
+| `.github/workflows/repro-pool-container-w24-worker.yml` | push-triggered only on the exact wave-24 worker branch and only for a commit-message execution token (D315) | lawful worker-branch hosted container machinery without workflow-dispatch registration or a default-branch move |
+| `results/repro/pool_env/container_receipt_w24_hosted_sample.json` | GitHub-hosted, in the exact inspected docker image without network, bounded to one pool worker (D315) | the sample at exact worker push commit `03420b25780b4d8e1c7c7872c921b2c87be75e55`; never full-pool, third-party or later-commit evidence |
+| `results/repro/pool_env/hosted_container_w24_sample/` | generated intake binding plus pinned read-only Actions observations (D315) | binds the preserved hosted receipt to the completed successful push run; corroborated GitHub-hosted evidence only, never independent-operator or third-party evidence |
 
 The fourth row is the receipt of the machine this note was first written on. Its
 outcome is `refused_environment`: the binary on `PATH` there is outside 5.x,
@@ -261,11 +265,17 @@ reference commit. `results/repro/pool_env/container_evidence_matrix_w21.json`
 applies them to the wave-21 integrated head; there the D298 receipt is
 exact-reference local sample evidence. `results/repro/pool_env/container_evidence_matrix_w22.json`
 applies them to the wave-22 integrated head; there the D310 receipt is
-exact-reference local full-pool container evidence. `make repro-pool-evidence-check` recomputes every tracked matrix from
-the tracked receipts and git objects and rejects edited or stale bytes. Before
+exact-reference local full-pool container evidence.
+`results/repro/pool_env/container_evidence_matrix_w23.json` applies the same
+rules to the wave-23 integrated head; there no container receipt is
+exact-reference execution, while the D315 hosted row is current-input sample
+hosted evidence because no pool input path differs. `make
+repro-pool-evidence-check` recomputes every tracked matrix from the tracked
+receipts and git objects and rejects edited or stale bytes. Before
 D310 the state was: no full-pool container reproduction is claimed. D310
 repairs only the exact wave-22 local full-pool slot, within a bounded two-CPU/
-two-worker run. Hosted and third-party container reproduction remain absent,
+two-worker run. D315 later adds one GitHub-hosted sample row at an exact
+wave-24 worker commit; third-party container reproduction remains absent,
 no sample receipt is promoted to full-pool evidence, and the remaining
 absences stay visible in each receipt's `claim`, in the matrix's
 `tracked_container_evidence_absent_at_reference`, and in
@@ -275,14 +285,16 @@ absences stay visible in each receipt's `claim`, in the matrix's
 rendering are the D252 readiness report at the wave-17 integration head. They
 separate evidence from procedure. The local full-pool procedure is implemented
 and priced as every committed pool world, but is `procedure_ready_not_executed`;
-the manual hosted workflow is `procedure_ready_not_run`; the wave-17 reference
-tree itself is not hosted-container-ready because its harness predates v3
-runner metadata; and third-party execution is absent because no independent
-operator submission or attestation exists. `make
+the manual hosted workflow status remains `procedure_ready_not_run` because
+that manual workflow itself is unexecuted wiring, while the separate tracked
+hosted-evidence status is `tracked_evidence_present` because the wave-24
+push-triggered row exists; the wave-17 reference tree itself is not
+hosted-container-ready because its harness predates v3 runner metadata; and third-party execution is
+absent because no independent operator submission or attestation exists. `make
 repro-pool-container-readiness-check` recomputes both files byte-for-byte and
 rejects sample promotion, hosted overclaiming or a third-party claim.
 
-**Manual hosted container route (procedure, not yet evidence).**
+**Manual hosted container route (procedure; the manual workflow itself is still unexecuted).**
 `.github/workflows/repro-pool-container.yml` is deliberately
 `workflow_dispatch`-only. It requires an exact 40-hex commit, checks out that
 commit with full history, refuses a commit whose harness predates v3 hosted
@@ -380,8 +392,9 @@ packet and matrix, never execution evidence. `make
 repro-pool-w20-currenthead-evidence-check` recomputes those static inputs,
 validates the report/binding/receipt byte relationships and requires the
 matrix row to be exact-reference local sample evidence. The same check
-requires exact-reference full-pool evidence, hosted execution and
-third-party execution to remain absent. This is one local machine's exact-commit sample evidence only; it is
+requires exact-reference full-pool and third-party execution to remain absent
+while keeping the later wave-24 hosted sample separately classified as
+current-input non-exact evidence. This is one local machine's exact-commit sample evidence only; it is
 not a run of the commit that later contains the artifacts, not full-pool
 evidence, not hosted evidence and not third-party evidence.
 
@@ -396,8 +409,9 @@ reference is `results/repro/pool_env/container_evidence_matrix_w21.json`.
 `make repro-pool-w21-currenthead-evidence-build` rewrites only the static
 packet and matrix. `make repro-pool-w21-currenthead-evidence-check` recomputes
 those inputs, validates the report/binding/receipt byte relationships and
-requires exact-reference full-pool evidence, hosted execution and
-third-party execution to remain absent. D298 also adds `results/repro/thirdparty_readiness_w21/`, a
+requires exact-reference full-pool and third-party execution to remain absent
+while keeping the later wave-24 hosted sample separately classified as
+current-input non-exact evidence. D298 also adds `results/repro/thirdparty_readiness_w21/`, a
 current-target third-party readiness packet generated by
 `scripts/thirdparty_w21_readiness.py`. It reuses the D271 schema and intake
 contract and pins the exact wave-21 target commit/tree in the independent-clone
@@ -425,7 +439,8 @@ reference is `results/repro/pool_env/container_evidence_matrix_w22.json`.
 `make repro-pool-w22-currenthead-evidence-check` recomputes them, validates
 the report/binding/receipt byte relationships and requires the matrix row to
 be exact-reference local full-pool container evidence. The same check requires
-hosted and third-party container evidence to remain absent. This is one local
+third-party container evidence to remain absent and keeps the later wave-24
+hosted sample separately classified as current-input non-exact evidence. This is one local
 machine's exact-commit full-pool evidence only; it is not a run of the commit
 that later contains the artifacts, not hosted evidence, not third-party
 evidence, and not evidence of another machine.
@@ -447,6 +462,30 @@ substitute for an independent clone solely so the target-local intake can
 resolve the pinned commit; that substitution is control machinery, not
 provenance evidence. Neither the proof artifact nor the rehearsal closes the
 missing third-party execution debt.
+
+**Branch-scoped push-triggered hosted container sample evidence (D315).**
+`.github/workflows/repro-pool-container-w24-worker.yml` is not the blocked
+manual dispatch route. It is a push-triggered workflow constrained to the exact
+wave-24 worker branch and additionally gated by the literal commit-message
+token `[hosted-container-sample]`, so evidence-preservation pushes do not rerun
+the container. The triggered job checks out the pushed commit, builds the image
+through the harness, runs only the sample scope with one pool worker under
+`--network none`, validates the receipt shape and requires both the
+`reproduced_sample` outcome and GitHub-hosted runner metadata. GitHub run
+`47998244457` completed green at exact push commit
+`03420b25780b4d8e1c7c7872c921b2c87be75e55`; the preserved receipt is
+`results/repro/pool_env/container_receipt_w24_hosted_sample.json`, and the
+read-only run/job/artifact-list API observations plus deterministic intake
+binding are under `results/repro/pool_env/hosted_container_w24_sample/`. The
+regenerated matrices classify this row as current-input sample hosted
+container evidence at the wave-16/17/20/21/22/23 references because no pool
+input path differs, never as exact evidence of those references. It is exact
+evidence only of the worker push commit it names. The measurement is one
+GitHub-hosted machine, sample
+scope only; it is not full-pool reproduction, third-party execution,
+independent-operator execution, or evidence for any later commit. The manual
+workflow registration blocker documented by D311 remains historically true and
+is not erased by this separate push-triggered route.
 
 **Third-party replication readiness (procedure and intake schema, not evidence).**
 D271 adds `results/repro/thirdparty_readiness/`, generated by
@@ -547,7 +586,8 @@ starting docker or regenerating a world. `tests/test_repro_pool_w20_currenthead_
 holds the D286 exact-reference reading offline: the wave-20 packet remains
 prepared-only static input, the committed local sample report/binding/receipt
 are bound, the matrix classifies the row as exact-reference local sample
-container evidence, and exact-reference full-pool absence and hosted/third-party absences are required.
+container evidence, exact-reference full-pool and third-party absences are required,
+and the wave-24 hosted row is required to remain current-input non-exact sample evidence.
 `tests/test_repro_pool_w21_currenthead_evidence.py` and
 `tests/test_thirdparty_w21_readiness.py` hold the same boundary for D298: exact
 wave-21 sample evidence remains local and bounded, the current-target readiness
@@ -556,8 +596,9 @@ third-party evidence is claimed.
 `tests/test_repro_pool_w22_currenthead_evidence.py` holds the D310 boundary
 offline: the wave-21 sample harvest is never exact wave-22 or full-pool
 evidence, the wave-22 full report/binding/receipt are bound as exact local
-full-pool evidence, and hosted/third-party absences are required.
-third-party evidence is claimed. `tests/test_thirdparty_execution_proof.py`
+full-pool evidence, third-party absence is required, and the wave-24 hosted row
+remains current-input non-exact sample evidence. No third-party
+evidence is claimed. `tests/test_thirdparty_execution_proof.py`
 holds the D312 synthetic rehearsal boundary: copied capture/intake bytes match
 the wave-21 target, a quiet captured one-liner leaves heartbeat and terminal
 rows, a dead capture scans as interrupted rather than a partial pass, the
@@ -575,34 +616,38 @@ docker, Tesseract or pool world and creates no external attestation.
   D310 receipt named above. None makes another an exact run of a different head,
   and finding 6 of the wave-12 verifier report remains true of the machine and
   tree it described. No hosted or third-party full-pool container run has been
-  executed.
-- The hosted workflow does not call `repro-pool-receipt`. Hosted evidence of
-  the pool sample is still the `repro_pool_sample` step of the
-  `scripts/ci_validate.py` receipt.
+  executed; the D315 hosted row is sample scope only.
+- The validation workflow does not call `repro-pool-receipt`. Hosted validation
+  evidence of the pool sample is still the `repro_pool_sample` step of the
+  `scripts/ci_validate.py` receipt; the D315 row is separate hosted container
+  evidence.
 - Each container receipt is one run on one machine, at the commit it names;
-  the tracked receipts so far are local, while a future v3 receipt may be
-  self-reported GitHub-hosted. A sample receipt is not every world, and no
+  the tracked receipts include local rows and the D315 GitHub-hosted sample row.
+  A sample receipt is not every world, and no
   container receipt is a statement about a later commit;
   `make repro-pool-container-check` prints which inputs changed since and
   refuses to call current-input evidence exact final-head evidence. The w16
   matrix makes the distinction machine-readable against the wave-16 reference:
-  exact-reference sample evidence exists there, while full-pool, hosted and
-  third-party container evidence remain absent. The w17 matrix applies the
+  exact-reference sample evidence exists there, while full-pool and third-party
+  container evidence remain absent and the D315 row is current-input hosted
+  sample evidence rather than exact-reference execution. The w17 matrix applies the
   same rules at the wave-17 integration head, where the sample evidence is
   current-input but not exact-reference. The w20 matrix applies them at the
   wave-20 integration head, where the D286 row is exact-reference local sample
   evidence. The w21 matrix applies them at the wave-21 integration head, where
-  the D298 row is exact-reference local sample evidence and full-pool, hosted
-  and third-party absences remain. The w22 matrix applies them at the wave-22
+  the D298 row is exact-reference local sample evidence and full-pool and
+  third-party absences remain. The w22 matrix applies them at the wave-22
   integration head, where the D310 row is exact-reference local full-pool
-  evidence and hosted/third-party absences remain.
-  The image is on one machine and in
-  no registry. A full-pool container reproduction is claimed only where a
+  evidence and the third-party absence remains; in both matrices the D315 row
+  is current-input hosted sample evidence only.
+  The local images remain on their own machines and in no registry; the D315
+  hosted image was an ephemeral GitHub-runner image, not a published image.
+  A full-pool container reproduction is claimed only where a
   tracked receipt has outcome `reproduced_full`; at this writing that is the
   exact wave-22 local row only. The D252 readiness artifact
-  keeps the older absences visible at the wave-17 integration head while
-  recording that the manual hosted and full-pool procedures are wired but
-  unexecuted there. The D264 packet itself remains `prepared_not_executed` and
+  keeps the remaining absences visible at the wave-17 integration head while
+  recording that the full-pool procedure is wired but unexecuted there and
+  that the manual hosted workflow itself remains unexecuted wiring. The D264 packet itself remains `prepared_not_executed` and
   contains no receipt. D273 and D286 have preserved local sample
   artifacts bound to their exact packets; those artifacts remain local sample
   evidence only. The D271 third-party packet and the D298 wave-21 current-target

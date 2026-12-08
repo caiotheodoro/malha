@@ -22,9 +22,11 @@ by those same harness commands.
 `check` is offline. It recomputes the packet, matrix and prior-sample harvest
 byte-for-byte, validates the full-scope receipt/binding/report relationships, and keeps
 the boundaries narrow: one local machine, the exact wave-22 commit, full-pool container
-scope only. It never claims hosted execution, third-party execution, another machine,
-or any later commit. It runs no docker, contacts no GitHub API, runs no Tesseract and
-regenerates no world.
+scope only. It never claims that this local execution was hosted execution,
+third-party execution, another machine, or any later commit. A separate wave-24
+GitHub-hosted sample row is classified as later current-input hosted evidence only;
+it is not exact wave-22 execution or third-party evidence. It runs no docker,
+contacts no GitHub API, runs no Tesseract and regenerates no world.
 """
 from __future__ import annotations
 
@@ -377,9 +379,10 @@ def semantic_problems() -> list[str]:
     absent = claims.get("tracked_container_evidence_absent_at_reference") or []
     if "full_pool_container_reproduction" in absent:
         bad.append("the wave-22 matrix keeps full-pool evidence absent despite the exact full receipt")
-    for name in ("hosted_execution", "third_party_execution"):
-        if name not in absent:
-            bad.append(f"the wave-22 matrix does not keep {name} absent")
+    if "third_party_execution" not in absent:
+        bad.append("the wave-22 matrix does not keep third_party_execution absent")
+    if claims.get("hosted_container_reproduction_in_tracked_container_receipts") is not True:
+        bad.append("the wave-22 matrix does not record the separate tracked hosted sample evidence")
     rows = matrix.get("rows") or []
     receipt_rel = str(RECEIPT.relative_to(ROOT))
     row = next((r for r in rows if r.get("file") == receipt_rel), None)
@@ -405,6 +408,17 @@ def semantic_problems() -> list[str]:
             bad.append("the harvested wave-21 sample counts as full-pool evidence")
         if prior.get("effective_scope") != "sample":
             bad.append("the harvested wave-21 row is not a sample row")
+    hosted_rel = "results/repro/pool_env/container_receipt_w24_hosted_sample.json"
+    hosted = next((r for r in rows if r.get("file") == hosted_rel), None)
+    if hosted is None:
+        bad.append("the separate wave-24 hosted sample receipt has no wave-22 matrix row")
+    else:
+        if hosted.get("runner_kind") != "github-actions" or hosted.get("effective_scope") != "sample":
+            bad.append("the wave-24 hosted row is not a GitHub-hosted sample row")
+        if hosted.get("reference_relation") != "same_inputs_as_reference":
+            bad.append("the wave-24 hosted row is not classified as current-input non-exact evidence at wave 22")
+        if hosted.get("counts_as_full_pool_reproduction") is not False:
+            bad.append("the wave-24 hosted sample row counts as full-pool evidence")
     if receipt.get("git_commit") != W22_INTEGRATED_HEAD:
         bad.append("the wave-22 receipt commit is not the wave-22 integrated head")
     if receipt.get("outcome") != "reproduced_full" or receipt.get("pool_scope") != "full":
@@ -554,8 +568,8 @@ def cmd_check(a) -> int:
     row = next(r for r in matrix["rows"] if r["file"] == str(RECEIPT.relative_to(ROOT)))
     print("repro_pool_w22_currenthead_evidence check: ok: exact wave-22-head bounded local "
           f"full-pool container evidence is bound ({row['worlds_matching']} of {row['worlds_regenerated']} "
-          "regenerated worlds match); the prior wave-21 sample remains sample-only, and hosted "
-          "and third-party evidence remain absent")
+          "regenerated worlds match); the prior wave-21 sample remains sample-only, third-party "
+          "evidence remains absent, and the separate wave-24 hosted sample stays current-input non-exact")
     return 0
 
 

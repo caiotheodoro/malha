@@ -4,7 +4,8 @@
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
     "The exit code is recorded as it was on this machine; for a row outside a tier it is not this record's subject.",
-    "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
+    "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes.",
+    "integration union of worker probe rows; not a fresh full probe of this integration head"
   ],
   "paths_changed_outside_this_lane_s_files": [],
   "rows_probed_at": {
@@ -17,6 +18,7 @@
     "fp-adjudication-execution-packet-check": "481fa7eb808fa5810dc1afb2750f6920b854c115",
     "fp-adjudication-execution-packet-verify": "481fa7eb808fa5810dc1afb2750f6920b854c115",
     "hosted-container-dispatch-intake-check": "56ccd8482870a8e249a1a0a82dd2db009d35d915",
+    "hosted-container-push-execution-check": "03420b25780b4d8e1c7c7872c921b2c87be75e55",
     "lane-closedwave-debt-check": "48561c3e15c4565e5ad677e82312dffcc34aa2f8",
     "lane-closedwave-readiness-check": "48561c3e15c4565e5ad677e82312dffcc34aa2f8",
     "owner-decision-dossier-check": "80ef5ae98f0de7201710e0ed6adaedf710344c8f",
@@ -48,32 +50,7 @@
   "targets": [
     {
       "commands": [
-        "results/ci/slot_transition.py gate"
-      ],
-      "exit_code": 2,
-      "opened_by_kind": {
-        "generated_directory": 3,
-        "program": 1,
-        "slot": 3
-      },
-      "opened_under_results_ci": [
-        "results/ci/__pycache__/closing_record.cpython-312.pyc",
-        "results/ci/__pycache__/receipt_index.cpython-312.pyc",
-        "results/ci/github_actions_full_receipt.json",
-        "results/ci/github_actions_receipt.json",
-        "results/ci/slot_transition.py",
-        "results/ci/slot_transition/TRANSITION.json",
-        "results/ci/validation_receipt.json"
-      ],
-      "opens_results_ci": true,
-      "program_blobs": {
-        "results/ci/slot_transition.py": "affb220d1cf1de007b0e1b9f059c466fd4322dcc"
-      },
-      "target": "slot-transition-gate"
-    },
-    {
-      "commands": [
-        "results/ci/slot_transition.py --check"
+        "results/ci/ci_receipt_closure.py check"
       ],
       "exit_code": 0,
       "opened_by_kind": {
@@ -81,44 +58,69 @@
         "program": 1
       },
       "opened_under_results_ci": [
-        "results/ci/__pycache__/closing_record.cpython-312.pyc",
-        "results/ci/__pycache__/receipt_index.cpython-312.pyc",
-        "results/ci/slot_transition.py",
-        "results/ci/slot_transition/README.md",
-        "results/ci/slot_transition/TRANSITION.json"
+        "results/ci/ci_receipt_closure.py",
+        "results/ci/ci_receipt_closure/CI_RECEIPT_CLOSURE.json",
+        "results/ci/ci_receipt_closure/OPERATOR_COMMANDS.md",
+        "results/ci/ci_receipt_closure/README.md",
+        "results/ci/ci_receipt_closure/W19_EXACT_FETCH_DRY_RUN.json"
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "results/ci/slot_transition.py": "7357edc334f74c94ae444b9370c2000d35d3cb03"
+        "results/ci/ci_receipt_closure.py": "b68e94edd0ab8c8e2d4457c26804e4614d1a595d"
       },
-      "target": "slot-transition-check"
+      "target": "ci-receipt-closure-check"
     },
     {
       "commands": [
-        "results/ci/final_head_export.py check"
+        "results/ci/closure_endgame.py check --wave w17"
       ],
       "exit_code": 0,
       "opened_by_kind": {
-        "generated_directory": 9,
-        "program": 1
+        "generated_directory": 8,
+        "program": 3
       },
       "opened_under_results_ci": [
+        "results/ci/__pycache__/closing_record.cpython-312.pyc",
+        "results/ci/__pycache__/closure_fixedpoint.cpython-312.pyc",
+        "results/ci/__pycache__/closure_runbook.cpython-312.pyc",
         "results/ci/__pycache__/final_head_evidence.cpython-312.pyc",
-        "results/ci/__pycache__/final_head_tests.cpython-312.pyc",
-        "results/ci/final_head_export.py",
-        "results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json",
-        "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json",
-        "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/e2279b896e69798c.json",
-        "results/ci/final_head_local/b881778410975b6e172cf2c6d17b8ab668ac1cb4/50103f83d2c99900.json",
-        "results/ci/final_head_local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb.json",
-        "results/ci/final_head_local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9.json",
-        "results/ci/final_head_local/fb33f4917dcae57e57dde80903ae62dcb063365a/711052ca793f8435.json"
+        "results/ci/__pycache__/run_attempts.cpython-312.pyc",
+        "results/ci/closure_endgame.py",
+        "results/ci/closure_endgame/w17/ENDGAME.json",
+        "results/ci/closure_endgame/w17/OPERATOR_COMMANDS.md",
+        "results/ci/closure_endgame/w17/README.md",
+        "results/ci/closure_fixedpoint.py",
+        "results/ci/closure_runbook.py"
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "results/ci/final_head_export.py": "13310efb5e459687c6fc76344a37314e48ce79a0"
+        "results/ci/closure_endgame.py": "3c509a8d043805bbedae809f77a0fbf43dec0151"
       },
-      "target": "final-head-local-check"
+      "target": "closure-endgame-check"
+    },
+    {
+      "commands": [
+        "scripts/closure_step_semantics.py check --wave w15"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {
+        "generated_directory": 3,
+        "ledger": 1,
+        "program": 2
+      },
+      "opened_under_results_ci": [
+        "results/ci/__pycache__/closing_record.cpython-312.pyc",
+        "results/ci/__pycache__/closure_fixedpoint.cpython-312.pyc",
+        "results/ci/__pycache__/closure_runbook.cpython-312.pyc",
+        "results/ci/closure_fixedpoint.py",
+        "results/ci/closure_runbook.py",
+        "results/ci/walks/w15.jsonl"
+      ],
+      "opens_results_ci": true,
+      "program_blobs": {
+        "scripts/closure_step_semantics.py": "429fa48b4ec734b5ce9e46ccb25b3a7b67192f7d"
+      },
+      "target": "closure-step-semantics-check"
     },
     {
       "commands": [
@@ -150,127 +152,116 @@
     },
     {
       "commands": [
-        "scripts/w12_adversarial_audit.py check"
+        "results/ci/final_head_export_tracking.py check"
       ],
       "exit_code": 0,
       "opened_by_kind": {
-        "archive": 19,
-        "closing_record": 18,
-        "generated_directory": 10,
-        "generated_top_level": 3,
-        "ledger": 1,
-        "program": 13
+        "generated_directory": 15,
+        "program": 1
       },
       "opened_under_results_ci": [
-        "results/ci/README.md",
-        "results/ci/RELEASE_CLOSURE.md",
-        "results/ci/SKIP_RECONCILIATION.md",
-        "results/ci/W10_CLOSING.md",
-        "results/ci/W10_CLOSING_OUTCOME.md",
-        "results/ci/W11_CLOSING.md",
-        "results/ci/W11_CLOSING_OUTCOME.md",
-        "results/ci/W13_CLOSING.md",
-        "results/ci/W13_CLOSING_OUTCOME.md",
-        "results/ci/W14_CLOSING.md",
-        "results/ci/W14_CLOSING_OUTCOME.md",
-        "results/ci/W15_CLOSING.md",
-        "results/ci/W15_CLOSING_OUTCOME.md",
-        "results/ci/W16_CLOSING.md",
-        "results/ci/W16_CLOSING_OUTCOME.md",
-        "results/ci/W4_CLOSING.md",
-        "results/ci/W5_CLOSING.md",
-        "results/ci/W7_CLOSING.md",
-        "results/ci/W8_CLOSING.md",
-        "results/ci/W9_CLOSING.md",
-        "results/ci/W9_CLOSING_OUTCOME.md",
-        "results/ci/closing_record.py",
-        "results/ci/closure_fixedpoint.py",
-        "results/ci/closure_runbook.py",
-        "results/ci/evidence_atomicity.py",
-        "results/ci/evidence_atomicity/README.md",
-        "results/ci/final_head/w11/FINAL_HEAD_EVIDENCE.md",
-        "results/ci/final_head/w13/FINAL_HEAD_EVIDENCE.md",
-        "results/ci/final_head/w14/FINAL_HEAD_EVIDENCE.md",
-        "results/ci/final_head/w15/FINAL_HEAD_EVIDENCE.md",
-        "results/ci/final_head/w16/FINAL_HEAD_EVIDENCE.md",
-        "results/ci/final_head/w8/FINAL_HEAD_EVIDENCE.md",
-        "results/ci/final_head/w9/FINAL_HEAD_EVIDENCE.md",
-        "results/ci/final_head_evidence.py",
-        "results/ci/final_head_export.py",
+        "results/ci/__pycache__/final_head_evidence.cpython-312.pyc",
+        "results/ci/__pycache__/final_head_export.cpython-312.pyc",
+        "results/ci/__pycache__/final_head_tests.cpython-312.pyc",
+        "results/ci/__pycache__/final_head_transport.cpython-312.pyc",
         "results/ci/final_head_export_tracking.py",
+        "results/ci/final_head_export_tracking/W16_EXPORT_TRACKING.json",
         "results/ci/final_head_export_tracking/W16_EXPORT_TRACKING.md",
-        "results/ci/final_head_tests.py",
-        "results/ci/final_head_tests/w10/FINAL_HEAD_TESTS.md",
-        "results/ci/final_head_transport.py",
-        "results/ci/final_head_transport/CLOSURE_SCOPE.md",
-        "results/ci/receipt_index.py",
-        "results/ci/run_attempts.py",
-        "results/ci/run_attempts/w13/RUN_ATTEMPTS.md",
-        "results/ci/skip_profile/README.md",
-        "results/ci/slot_guard/README.md",
-        "results/ci/slot_handover.py",
-        "results/ci/slot_handover/README.md",
-        "results/ci/slot_handover/w14/README.md",
-        "results/ci/slot_transition.py",
-        "results/ci/slot_transition/README.md",
-        "results/ci/w10/README.md",
-        "results/ci/w11/README.md",
-        "results/ci/w13/README.md",
-        "results/ci/w14/README.md",
-        "results/ci/w15/README.md",
-        "results/ci/w16/README.md",
-        "results/ci/w4/README.md",
-        "results/ci/w5/README.md",
-        "results/ci/w6/README.md",
-        "results/ci/w7/README.md",
-        "results/ci/w8/README.md",
-        "results/ci/w9/README.md",
-        "results/ci/walks/w14/walk-1/superseded-slot/README.md"
+        "results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json",
+        "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json",
+        "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/e2279b896e69798c.json",
+        "results/ci/final_head_local/b881778410975b6e172cf2c6d17b8ab668ac1cb4/50103f83d2c99900.json",
+        "results/ci/final_head_local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb.json",
+        "results/ci/final_head_local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9.json",
+        "results/ci/final_head_local/fb33f4917dcae57e57dde80903ae62dcb063365a/711052ca793f8435.json",
+        "results/ci/final_head_transport/observations/6f9c723da3f95358.json",
+        "results/ci/final_head_transport/observations/c93dccad6dcfbffc.json"
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "scripts/w12_adversarial_audit.py": "d7dc1e94c3180f6ea7eca02e643c2e3b8db43e03"
+        "results/ci/final_head_export_tracking.py": "17480b0be6d1aec82ea59c1cf8ae22991f4baf68"
       },
-      "target": "w12-adversarial-audit-check"
+      "target": "final-head-export-tracking-check"
     },
     {
       "commands": [
-        "scripts/repro_pool_env.py check"
+        "results/ci/final_head_export.py check"
       ],
       "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/repro_pool_env.py": "cb279bdd47a60f8caf5a1c3648d8c4acfb2d78f6"
+      "opened_by_kind": {
+        "generated_directory": 9,
+        "program": 1
       },
-      "target": "repro-pool-env-check"
+      "opened_under_results_ci": [
+        "results/ci/__pycache__/final_head_evidence.cpython-312.pyc",
+        "results/ci/__pycache__/final_head_tests.cpython-312.pyc",
+        "results/ci/final_head_export.py",
+        "results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json",
+        "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json",
+        "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/e2279b896e69798c.json",
+        "results/ci/final_head_local/b881778410975b6e172cf2c6d17b8ab668ac1cb4/50103f83d2c99900.json",
+        "results/ci/final_head_local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb.json",
+        "results/ci/final_head_local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9.json",
+        "results/ci/final_head_local/fb33f4917dcae57e57dde80903ae62dcb063365a/711052ca793f8435.json"
+      ],
+      "opens_results_ci": true,
+      "program_blobs": {
+        "results/ci/final_head_export.py": "13310efb5e459687c6fc76344a37314e48ce79a0"
+      },
+      "target": "final-head-local-check"
     },
     {
       "commands": [
-        "scripts/repro_pool_env.py controls"
+        "results/ci/final_head_transport.py check"
       ],
       "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/repro_pool_env.py": "cb279bdd47a60f8caf5a1c3648d8c4acfb2d78f6"
+      "opened_by_kind": {
+        "generated_directory": 10,
+        "program": 1
       },
-      "target": "repro-pool-controls"
+      "opened_under_results_ci": [
+        "results/ci/__pycache__/final_head_evidence.cpython-312.pyc",
+        "results/ci/__pycache__/final_head_export.cpython-312.pyc",
+        "results/ci/__pycache__/final_head_tests.cpython-312.pyc",
+        "results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json",
+        "results/ci/final_head_local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb.json",
+        "results/ci/final_head_local/fb33f4917dcae57e57dde80903ae62dcb063365a/711052ca793f8435.json",
+        "results/ci/final_head_transport.py",
+        "results/ci/final_head_transport/CLOSURE_SCOPE.md",
+        "results/ci/final_head_transport/observations/0bd8fb03f46aabee.json",
+        "results/ci/final_head_transport/observations/6f9c723da3f95358.json",
+        "results/ci/final_head_transport/observations/c93dccad6dcfbffc.json"
+      ],
+      "opens_results_ci": true,
+      "program_blobs": {
+        "results/ci/final_head_transport.py": "4431bfdaa338fec5c105b66642c9afce17dbd943"
+      },
+      "target": "final-head-transport-check"
     },
     {
       "commands": [
-        "scripts/fp_adjudication_absence.py verify"
+        "results/ci/final_head_transport.py scope --check"
       ],
       "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/fp_adjudication_absence.py": "487a6ff68aa4d65828f7b4d0d2141d557c981a48"
+      "opened_by_kind": {
+        "generated_directory": 7,
+        "program": 1
       },
-      "target": "fp-adjudication-absence-verify"
+      "opened_under_results_ci": [
+        "results/ci/__pycache__/final_head_evidence.cpython-312.pyc",
+        "results/ci/__pycache__/final_head_export.cpython-312.pyc",
+        "results/ci/__pycache__/final_head_tests.cpython-312.pyc",
+        "results/ci/final_head_transport.py",
+        "results/ci/final_head_transport/CLOSURE_SCOPE.md",
+        "results/ci/final_head_transport/observations/0bd8fb03f46aabee.json",
+        "results/ci/final_head_transport/observations/6f9c723da3f95358.json",
+        "results/ci/final_head_transport/observations/c93dccad6dcfbffc.json"
+      ],
+      "opens_results_ci": true,
+      "program_blobs": {
+        "results/ci/final_head_transport.py": "4431bfdaa338fec5c105b66642c9afce17dbd943"
+      },
+      "target": "final-head-transport-scope-check"
     },
     {
       "commands": [
@@ -287,709 +278,29 @@
     },
     {
       "commands": [
-        "scripts/revenue_field_decision_deepening.py execute"
+        "scripts/fp_adjudication_absence.py verify"
       ],
       "exit_code": 0,
       "opened_by_kind": {},
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/revenue_field_decision_deepening.py": "e6418ed9a71bb3d692be6911437a774d8f6982a2"
+        "scripts/fp_adjudication_absence.py": "487a6ff68aa4d65828f7b4d0d2141d557c981a48"
       },
-      "target": "revenue-field-no-adoption"
+      "target": "fp-adjudication-absence-verify"
     },
     {
       "commands": [
-        "scripts/revenue_field_decision_deepening.py adoption-gate"
-      ],
-      "exit_code": 2,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/revenue_field_decision_deepening.py": "e6418ed9a71bb3d692be6911437a774d8f6982a2"
-      },
-      "target": "revenue-field-adoption-gate"
-    },
-    {
-      "commands": [
-        "scripts/revenue_field_decision_deepening.py check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {
-        "archive": 19,
-        "closing_record": 18,
-        "generated_directory": 10,
-        "generated_top_level": 3,
-        "ledger": 1,
-        "program": 13
-      },
-      "opened_under_results_ci": [
-        "results/ci/README.md",
-        "results/ci/RELEASE_CLOSURE.md",
-        "results/ci/SKIP_RECONCILIATION.md",
-        "results/ci/W10_CLOSING.md",
-        "results/ci/W10_CLOSING_OUTCOME.md",
-        "results/ci/W11_CLOSING.md",
-        "results/ci/W11_CLOSING_OUTCOME.md",
-        "results/ci/W13_CLOSING.md",
-        "results/ci/W13_CLOSING_OUTCOME.md",
-        "results/ci/W14_CLOSING.md",
-        "results/ci/W14_CLOSING_OUTCOME.md",
-        "results/ci/W15_CLOSING.md",
-        "results/ci/W15_CLOSING_OUTCOME.md",
-        "results/ci/W16_CLOSING.md",
-        "results/ci/W16_CLOSING_OUTCOME.md",
-        "results/ci/W4_CLOSING.md",
-        "results/ci/W5_CLOSING.md",
-        "results/ci/W7_CLOSING.md",
-        "results/ci/W8_CLOSING.md",
-        "results/ci/W9_CLOSING.md",
-        "results/ci/W9_CLOSING_OUTCOME.md",
-        "results/ci/closing_record.py",
-        "results/ci/closure_fixedpoint.py",
-        "results/ci/closure_runbook.py",
-        "results/ci/evidence_atomicity.py",
-        "results/ci/evidence_atomicity/README.md",
-        "results/ci/final_head/w11/FINAL_HEAD_EVIDENCE.md",
-        "results/ci/final_head/w13/FINAL_HEAD_EVIDENCE.md",
-        "results/ci/final_head/w14/FINAL_HEAD_EVIDENCE.md",
-        "results/ci/final_head/w15/FINAL_HEAD_EVIDENCE.md",
-        "results/ci/final_head/w16/FINAL_HEAD_EVIDENCE.md",
-        "results/ci/final_head/w8/FINAL_HEAD_EVIDENCE.md",
-        "results/ci/final_head/w9/FINAL_HEAD_EVIDENCE.md",
-        "results/ci/final_head_evidence.py",
-        "results/ci/final_head_export.py",
-        "results/ci/final_head_export_tracking.py",
-        "results/ci/final_head_export_tracking/W16_EXPORT_TRACKING.md",
-        "results/ci/final_head_tests.py",
-        "results/ci/final_head_tests/w10/FINAL_HEAD_TESTS.md",
-        "results/ci/final_head_transport.py",
-        "results/ci/final_head_transport/CLOSURE_SCOPE.md",
-        "results/ci/receipt_index.py",
-        "results/ci/run_attempts.py",
-        "results/ci/run_attempts/w13/RUN_ATTEMPTS.md",
-        "results/ci/skip_profile/README.md",
-        "results/ci/slot_guard/README.md",
-        "results/ci/slot_handover.py",
-        "results/ci/slot_handover/README.md",
-        "results/ci/slot_handover/w14/README.md",
-        "results/ci/slot_transition.py",
-        "results/ci/slot_transition/README.md",
-        "results/ci/w10/README.md",
-        "results/ci/w11/README.md",
-        "results/ci/w13/README.md",
-        "results/ci/w14/README.md",
-        "results/ci/w15/README.md",
-        "results/ci/w16/README.md",
-        "results/ci/w4/README.md",
-        "results/ci/w5/README.md",
-        "results/ci/w6/README.md",
-        "results/ci/w7/README.md",
-        "results/ci/w8/README.md",
-        "results/ci/w9/README.md",
-        "results/ci/walks/w14/walk-1/superseded-slot/README.md"
-      ],
-      "opens_results_ci": true,
-      "program_blobs": {
-        "scripts/revenue_field_decision_deepening.py": "e6418ed9a71bb3d692be6911437a774d8f6982a2"
-      },
-      "target": "revenue-field-deepening-check"
-    },
-    {
-      "commands": [
-        "scripts/v3x_seed521_blast_radius.py check"
+        "scripts/fp_adjudication_blind_workflow.py verify"
       ],
       "exit_code": 0,
       "opened_by_kind": {},
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/v3x_seed521_blast_radius.py": "f0341aba8365765f98fc02de73761b0a79a69acd"
+        "scripts/fp_adjudication_blind_workflow.py": "180c2af74ae6ab2620d400d8258ebaeece0ce297"
       },
-      "target": "seed521-blast-radius-check"
-    },
-    {
-      "commands": [
-        "scripts/v3x_seed521_blast_radius.py build --check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {
-        "ledger": 7
-      },
-      "opened_under_results_ci": [
-        "results/ci/walks/w10.jsonl",
-        "results/ci/walks/w11.jsonl",
-        "results/ci/walks/w13.jsonl",
-        "results/ci/walks/w14.jsonl",
-        "results/ci/walks/w15.jsonl",
-        "results/ci/walks/w16.jsonl",
-        "results/ci/walks/w9.jsonl"
-      ],
-      "opens_results_ci": true,
-      "program_blobs": {
-        "scripts/v3x_seed521_blast_radius.py": "f0341aba8365765f98fc02de73761b0a79a69acd"
-      },
-      "target": "seed521-blast-radius-build-check"
-    },
-    {
-      "commands": [
-        "scripts/repro_pool_container.py check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/repro_pool_container.py": "96320982108b1059e0fdf0347ca4789c482f3651"
-      },
-      "target": "repro-pool-container-check"
-    },
-    {
-      "commands": [
-        "scripts/repro_pool_container.py controls"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/repro_pool_container.py": "96320982108b1059e0fdf0347ca4789c482f3651"
-      },
-      "target": "repro-pool-container-controls"
-    },
-    {
-      "commands": [
-        "scripts/repro_pool_evidence.py check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/repro_pool_evidence.py": "030b7edadf44bb6afc86e790afa6b9e874cc4720"
-      },
-      "target": "repro-pool-evidence-check"
-    },
-    {
-      "commands": [
-        "results/ci/slot_handover.py rehearse --check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {
-        "generated_directory": 6,
-        "program": 1
-      },
-      "opened_under_results_ci": [
-        "results/ci/__pycache__/closing_record.cpython-312.pyc",
-        "results/ci/__pycache__/final_head_evidence.cpython-312.pyc",
-        "results/ci/__pycache__/final_head_export.cpython-312.pyc",
-        "results/ci/__pycache__/final_head_tests.cpython-312.pyc",
-        "results/ci/__pycache__/receipt_index.cpython-312.pyc",
-        "results/ci/__pycache__/slot_transition.cpython-312.pyc",
-        "results/ci/slot_handover.py"
-      ],
-      "opens_results_ci": true,
-      "program_blobs": {
-        "results/ci/slot_handover.py": "cd1f2cfd0074edb25456ff8d90720818320ed9c3"
-      },
-      "target": "slot-handover-rehearsal-check"
-    },
-    {
-      "commands": [
-        "results/ci/run_attempts.py check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {
-        "archive": 7,
-        "generated_directory": 20,
-        "program": 1
-      },
-      "opened_under_results_ci": [
-        "results/ci/__pycache__/final_head_evidence.cpython-312.pyc",
-        "results/ci/__pycache__/final_head_tests.cpython-312.pyc",
-        "results/ci/final_head/w11/final_push_observation.json",
-        "results/ci/final_head/w13/final_push_observation.json",
-        "results/ci/final_head/w14/final_push_observation.json",
-        "results/ci/final_head/w15/final_push_observation.json",
-        "results/ci/final_head/w16/final_push_observation.json",
-        "results/ci/final_head/w8/final_push_observation.json",
-        "results/ci/final_head/w9/final_push_observation.json",
-        "results/ci/final_head_tests/w10/final_push_observation.json",
-        "results/ci/final_head_tests/w17/final_push_observation.json",
-        "results/ci/final_head_tests/w18/final_push_observation.json",
-        "results/ci/run_attempts.py",
-        "results/ci/run_attempts/w13/RUN_ATTEMPTS.json",
-        "results/ci/run_attempts/w13/RUN_ATTEMPTS.md",
-        "results/ci/run_attempts/w13/attempts_observation.json",
-        "results/ci/run_attempts/w13/receipts/15783615684.json",
-        "results/ci/run_attempts/w13/receipts/15788233171.json",
-        "results/ci/run_attempts/w17/RUN_ATTEMPTS.json",
-        "results/ci/run_attempts/w17/RUN_ATTEMPTS.md",
-        "results/ci/run_attempts/w17/attempts_observation.json",
-        "results/ci/run_attempts/w17/receipts/15971469937.json",
-        "results/ci/run_attempts/w17/receipts/15971951840.json",
-        "results/ci/run_attempts/w18/RUN_ATTEMPTS.json",
-        "results/ci/run_attempts/w18/RUN_ATTEMPTS.md",
-        "results/ci/run_attempts/w18/attempts_observation.json",
-        "results/ci/run_attempts/w18/receipts/15977409451.json",
-        "results/ci/run_attempts/w18/receipts/15977636745.json"
-      ],
-      "opens_results_ci": true,
-      "program_blobs": {
-        "results/ci/run_attempts.py": "1be3a146cfdb7672d07d2f69ea02374f02f8403d"
-      },
-      "target": "run-attempts-check"
-    },
-    {
-      "commands": [
-        "scripts/revenue_field_decision_deepening.py check --no-recompute"
-      ],
-      "exit_code": 1,
-      "opened_by_kind": {
-        "archive": 19,
-        "closing_record": 18,
-        "generated_directory": 10,
-        "generated_top_level": 3,
-        "ledger": 1,
-        "program": 13
-      },
-      "opened_under_results_ci": [
-        "results/ci/README.md",
-        "results/ci/RELEASE_CLOSURE.md",
-        "results/ci/SKIP_RECONCILIATION.md",
-        "results/ci/W10_CLOSING.md",
-        "results/ci/W10_CLOSING_OUTCOME.md",
-        "results/ci/W11_CLOSING.md",
-        "results/ci/W11_CLOSING_OUTCOME.md",
-        "results/ci/W13_CLOSING.md",
-        "results/ci/W13_CLOSING_OUTCOME.md",
-        "results/ci/W14_CLOSING.md",
-        "results/ci/W14_CLOSING_OUTCOME.md",
-        "results/ci/W15_CLOSING.md",
-        "results/ci/W15_CLOSING_OUTCOME.md",
-        "results/ci/W16_CLOSING.md",
-        "results/ci/W16_CLOSING_OUTCOME.md",
-        "results/ci/W4_CLOSING.md",
-        "results/ci/W5_CLOSING.md",
-        "results/ci/W7_CLOSING.md",
-        "results/ci/W8_CLOSING.md",
-        "results/ci/W9_CLOSING.md",
-        "results/ci/W9_CLOSING_OUTCOME.md",
-        "results/ci/closing_record.py",
-        "results/ci/closure_fixedpoint.py",
-        "results/ci/closure_runbook.py",
-        "results/ci/evidence_atomicity.py",
-        "results/ci/evidence_atomicity/README.md",
-        "results/ci/final_head/w11/FINAL_HEAD_EVIDENCE.md",
-        "results/ci/final_head/w13/FINAL_HEAD_EVIDENCE.md",
-        "results/ci/final_head/w14/FINAL_HEAD_EVIDENCE.md",
-        "results/ci/final_head/w15/FINAL_HEAD_EVIDENCE.md",
-        "results/ci/final_head/w16/FINAL_HEAD_EVIDENCE.md",
-        "results/ci/final_head/w8/FINAL_HEAD_EVIDENCE.md",
-        "results/ci/final_head/w9/FINAL_HEAD_EVIDENCE.md",
-        "results/ci/final_head_evidence.py",
-        "results/ci/final_head_export.py",
-        "results/ci/final_head_export_tracking.py",
-        "results/ci/final_head_export_tracking/W16_EXPORT_TRACKING.md",
-        "results/ci/final_head_tests.py",
-        "results/ci/final_head_tests/w10/FINAL_HEAD_TESTS.md",
-        "results/ci/final_head_transport.py",
-        "results/ci/final_head_transport/CLOSURE_SCOPE.md",
-        "results/ci/receipt_index.py",
-        "results/ci/run_attempts.py",
-        "results/ci/run_attempts/w13/RUN_ATTEMPTS.md",
-        "results/ci/skip_profile/README.md",
-        "results/ci/slot_guard/README.md",
-        "results/ci/slot_handover.py",
-        "results/ci/slot_handover/README.md",
-        "results/ci/slot_handover/w14/README.md",
-        "results/ci/slot_transition.py",
-        "results/ci/slot_transition/README.md",
-        "results/ci/w10/README.md",
-        "results/ci/w11/README.md",
-        "results/ci/w13/README.md",
-        "results/ci/w14/README.md",
-        "results/ci/w15/README.md",
-        "results/ci/w16/README.md",
-        "results/ci/w4/README.md",
-        "results/ci/w5/README.md",
-        "results/ci/w6/README.md",
-        "results/ci/w7/README.md",
-        "results/ci/w8/README.md",
-        "results/ci/w9/README.md",
-        "results/ci/walks/w14/walk-1/superseded-slot/README.md"
-      ],
-      "opens_results_ci": true,
-      "program_blobs": {
-        "scripts/revenue_field_decision_deepening.py": "e6418ed9a71bb3d692be6911437a774d8f6982a2"
-      },
-      "target": "revenue-field-deepening-census-check"
-    },
-    {
-      "commands": [
-        "scripts/h5_first_read_wording.py check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/h5_first_read_wording.py": "6a2d3d089ed3ff3043267a29ea414d73275ea435"
-      },
-      "target": "h5-first-read-wording-check"
-    },
-    {
-      "commands": [
-        "scripts/h5_wording_qualification.py check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/h5_wording_qualification.py": "34c661043212188001a41ef440654967eb070bbe"
-      },
-      "target": "h5-wording-qualification-check"
-    },
-    {
-      "commands": [
-        "scripts/fp_adjudication_guard.py verify"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/fp_adjudication_guard.py": "d4654a61f63b96ba3fc0398fa4c6ee3631d6ab15"
-      },
-      "target": "fp-adjudication-guard-verify"
-    },
-    {
-      "commands": [
-        "scripts/fp_adjudication_guard.py --check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/fp_adjudication_guard.py": "d4654a61f63b96ba3fc0398fa4c6ee3631d6ab15"
-      },
-      "target": "fp-adjudication-guard-check"
-    },
-    {
-      "commands": [
-        "scripts/v3x_seed521_owner_readiness.py check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/v3x_seed521_owner_readiness.py": "6eccd99c8378687190a8d1c2a996b5e5a1643fb1"
-      },
-      "target": "seed521-owner-readiness-check"
-    },
-    {
-      "commands": [
-        "scripts/v3x_seed521_owner_readiness.py build --check"
-      ],
-      "exit_code": 1,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/v3x_seed521_owner_readiness.py": "6eccd99c8378687190a8d1c2a996b5e5a1643fb1"
-      },
-      "target": "seed521-owner-readiness-build-check"
-    },
-    {
-      "commands": [
-        "scripts/w13_adversarial_audit.py check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {
-        "archive": 17,
-        "generated_directory": 5
-      },
-      "opened_under_results_ci": [
-        "results/ci/__pycache__/final_head_evidence.cpython-312.pyc",
-        "results/ci/__pycache__/final_head_export.cpython-312.pyc",
-        "results/ci/__pycache__/final_head_tests.cpython-312.pyc",
-        "results/ci/final_head/w11/final_push_observation.json",
-        "results/ci/final_head/w13/final_push_observation.json",
-        "results/ci/final_head/w14/final_push_observation.json",
-        "results/ci/final_head/w15/final_push_observation.json",
-        "results/ci/final_head/w16/final_push_observation.json",
-        "results/ci/final_head/w8/final_push_observation.json",
-        "results/ci/final_head/w9/final_push_observation.json",
-        "results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json",
-        "results/ci/final_head_tests/w10/final_push_observation.json",
-        "results/ci/w10/final_push_observation.json",
-        "results/ci/w11/final_push_observation.json",
-        "results/ci/w13/final_push_observation.json",
-        "results/ci/w14/final_push_observation.json",
-        "results/ci/w15/final_push_observation.json",
-        "results/ci/w16/final_push_observation.json",
-        "results/ci/w5/final_push_observation.json",
-        "results/ci/w6/final_push_observation.json",
-        "results/ci/w8/final_push_observation.json",
-        "results/ci/w9/final_push_observation.json"
-      ],
-      "opens_results_ci": true,
-      "program_blobs": {
-        "scripts/w13_adversarial_audit.py": "2a4755d7809108175818aff59c6313dc771a1070"
-      },
-      "target": "w13-adversarial-audit-check"
-    },
-    {
-      "commands": [
-        "scripts/revenue_field_lineage.py check --no-recompute"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {
-        "archive": 111,
-        "generated_directory": 26,
-        "generated_top_level": 3,
-        "ledger": 18,
-        "slot": 5
-      },
-      "opened_under_results_ci": [
-        "results/ci/INDEX.json",
-        "results/ci/RELEASE_CLOSURE.json",
-        "results/ci/SKIP_RECONCILIATION.json",
-        "results/ci/evidence_atomicity/ATOMICITY.json",
-        "results/ci/final_head/w11/FINAL_HEAD_EVIDENCE.json",
-        "results/ci/final_head/w11/final_push/github_actions_full_receipt.json",
-        "results/ci/final_head/w11/final_push/github_actions_receipt.json",
-        "results/ci/final_head/w11/final_push_observation.json",
-        "results/ci/final_head/w13/FINAL_HEAD_EVIDENCE.json",
-        "results/ci/final_head/w13/final_push/github_actions_full_receipt.json",
-        "results/ci/final_head/w13/final_push/github_actions_receipt.json",
-        "results/ci/final_head/w13/final_push_observation.json",
-        "results/ci/final_head/w14/FINAL_HEAD_EVIDENCE.json",
-        "results/ci/final_head/w14/final_push/github_actions_full_receipt.json",
-        "results/ci/final_head/w14/final_push/github_actions_receipt.json",
-        "results/ci/final_head/w14/final_push_observation.json",
-        "results/ci/final_head/w15/FINAL_HEAD_EVIDENCE.json",
-        "results/ci/final_head/w15/final_push/github_actions_full_receipt.json",
-        "results/ci/final_head/w15/final_push/github_actions_receipt.json",
-        "results/ci/final_head/w15/final_push_observation.json",
-        "results/ci/final_head/w16/FINAL_HEAD_EVIDENCE.json",
-        "results/ci/final_head/w16/final_push/github_actions_full_receipt.json",
-        "results/ci/final_head/w16/final_push/github_actions_receipt.json",
-        "results/ci/final_head/w16/final_push_observation.json",
-        "results/ci/final_head/w8/FINAL_HEAD_EVIDENCE.json",
-        "results/ci/final_head/w8/final_push/github_actions_full_receipt.json",
-        "results/ci/final_head/w8/final_push/github_actions_receipt.json",
-        "results/ci/final_head/w8/final_push_observation.json",
-        "results/ci/final_head/w9/FINAL_HEAD_EVIDENCE.json",
-        "results/ci/final_head/w9/final_push/github_actions_full_receipt.json",
-        "results/ci/final_head/w9/final_push/github_actions_receipt.json",
-        "results/ci/final_head/w9/final_push_observation.json",
-        "results/ci/final_head_export_tracking/W16_EXPORT_TRACKING.json",
-        "results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json",
-        "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json",
-        "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/e2279b896e69798c.json",
-        "results/ci/final_head_local/REHEARSAL.json",
-        "results/ci/final_head_local/b881778410975b6e172cf2c6d17b8ab668ac1cb4/50103f83d2c99900.json",
-        "results/ci/final_head_local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb.json",
-        "results/ci/final_head_local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9.json",
-        "results/ci/final_head_local/fb33f4917dcae57e57dde80903ae62dcb063365a/711052ca793f8435.json",
-        "results/ci/final_head_tests/w10/FINAL_HEAD_TESTS.json",
-        "results/ci/final_head_tests/w10/final_push/github_actions_full_receipt.json",
-        "results/ci/final_head_tests/w10/final_push/github_actions_receipt.json",
-        "results/ci/final_head_tests/w10/final_push_observation.json",
-        "results/ci/final_head_transport/observations/6f9c723da3f95358.json",
-        "results/ci/final_head_transport/observations/c93dccad6dcfbffc.json",
-        "results/ci/fresh_clone_run.json",
-        "results/ci/github_actions_full_receipt.json",
-        "results/ci/github_actions_receipt.json",
-        "results/ci/github_observation.json",
-        "results/ci/run_attempts/w13/RUN_ATTEMPTS.json",
-        "results/ci/run_attempts/w13/attempts_observation.json",
-        "results/ci/run_attempts/w13/receipts/15783615684.json",
-        "results/ci/run_attempts/w13/receipts/15788233171.json",
-        "results/ci/skip_profile/replay_c928b7f80f1f.json",
-        "results/ci/slot_guard/experiment_c51f9cbf88af_4a2db80b694d.json",
-        "results/ci/slot_guard/probe_da66ec445818.json",
-        "results/ci/slot_handover/HANDOVER.json",
-        "results/ci/slot_handover/w14/HANDOVER.json",
-        "results/ci/slot_transition/TRANSITION.json",
-        "results/ci/validation_receipt.json",
-        "results/ci/w10/final_push/github_actions_full_receipt.json",
-        "results/ci/w10/final_push/github_actions_receipt.json",
-        "results/ci/w10/final_push_observation.json",
-        "results/ci/w10/fresh_clone_run.json",
-        "results/ci/w10/github_actions_full_receipt.json",
-        "results/ci/w10/github_actions_receipt.json",
-        "results/ci/w10/github_observation.json",
-        "results/ci/w10/validation_receipt.json",
-        "results/ci/w11/final_push/github_actions_full_receipt.json",
-        "results/ci/w11/final_push/github_actions_receipt.json",
-        "results/ci/w11/final_push_observation.json",
-        "results/ci/w11/fresh_clone_run.json",
-        "results/ci/w11/github_actions_full_receipt.json",
-        "results/ci/w11/github_actions_receipt.json",
-        "results/ci/w11/github_observation.json",
-        "results/ci/w11/validation_receipt.json",
-        "results/ci/w13/final_push/github_actions_full_receipt.json",
-        "results/ci/w13/final_push/github_actions_receipt.json",
-        "results/ci/w13/final_push_observation.json",
-        "results/ci/w13/fresh_clone_run.json",
-        "results/ci/w13/github_actions_full_receipt.json",
-        "results/ci/w13/github_actions_receipt.json",
-        "results/ci/w13/github_observation.json",
-        "results/ci/w13/validation_receipt.json",
-        "results/ci/w14/final_push/github_actions_full_receipt.json",
-        "results/ci/w14/final_push/github_actions_receipt.json",
-        "results/ci/w14/final_push_observation.json",
-        "results/ci/w14/fresh_clone_run.json",
-        "results/ci/w14/github_actions_full_receipt.json",
-        "results/ci/w14/github_actions_receipt.json",
-        "results/ci/w14/github_observation.json",
-        "results/ci/w14/validation_receipt.json",
-        "results/ci/w15/final_push/github_actions_full_receipt.json",
-        "results/ci/w15/final_push/github_actions_receipt.json",
-        "results/ci/w15/final_push_observation.json",
-        "results/ci/w15/fresh_clone_run.json",
-        "results/ci/w15/github_actions_full_receipt.json",
-        "results/ci/w15/github_actions_receipt.json",
-        "results/ci/w15/github_observation.json",
-        "results/ci/w15/validation_receipt.json",
-        "results/ci/w16/final_push/github_actions_full_receipt.json",
-        "results/ci/w16/final_push/github_actions_receipt.json",
-        "results/ci/w16/final_push_observation.json",
-        "results/ci/w16/fresh_clone_run.json",
-        "results/ci/w16/github_actions_full_receipt.json",
-        "results/ci/w16/github_actions_receipt.json",
-        "results/ci/w16/github_observation.json",
-        "results/ci/w16/validation_receipt.json",
-        "results/ci/w4/github_actions_full_receipt.json",
-        "results/ci/w4/github_actions_receipt.json",
-        "results/ci/w4/github_observation.json",
-        "results/ci/w5/final_push/github_actions_full_receipt.json",
-        "results/ci/w5/final_push/github_actions_receipt.json",
-        "results/ci/w5/final_push_observation.json",
-        "results/ci/w5/fresh_clone_run.json",
-        "results/ci/w5/github_actions_full_receipt.json",
-        "results/ci/w5/github_actions_receipt.json",
-        "results/ci/w5/github_observation.json",
-        "results/ci/w5/validation_receipt.json",
-        "results/ci/w6/final_push/github_actions_full_receipt.json",
-        "results/ci/w6/final_push/github_actions_receipt.json",
-        "results/ci/w6/final_push_observation.json",
-        "results/ci/w7/fresh_clone_run.json",
-        "results/ci/w7/github_actions_full_receipt.json",
-        "results/ci/w7/github_actions_receipt.json",
-        "results/ci/w7/github_observation.json",
-        "results/ci/w7/validation_receipt.json",
-        "results/ci/w8/final_push/github_actions_full_receipt.json",
-        "results/ci/w8/final_push/github_actions_receipt.json",
-        "results/ci/w8/final_push_observation.json",
-        "results/ci/w8/fresh_clone_run.json",
-        "results/ci/w8/github_actions_full_receipt.json",
-        "results/ci/w8/github_actions_receipt.json",
-        "results/ci/w8/github_observation.json",
-        "results/ci/w8/validation_receipt.json",
-        "results/ci/w9/final_push/github_actions_full_receipt.json",
-        "results/ci/w9/final_push/github_actions_receipt.json",
-        "results/ci/w9/final_push_observation.json",
-        "results/ci/w9/fresh_clone_run.json",
-        "results/ci/w9/github_actions_full_receipt.json",
-        "results/ci/w9/github_actions_receipt.json",
-        "results/ci/w9/github_observation.json",
-        "results/ci/w9/validation_receipt.json",
-        "results/ci/walks/w10.jsonl",
-        "results/ci/walks/w11.jsonl",
-        "results/ci/walks/w11/walk-4/failed-local_receipt/ebd588d522f3-validation_receipt.json",
-        "results/ci/walks/w11/walk-4/failed-local_receipt/eda4df5b39a5-fresh_clone_run.json",
-        "results/ci/walks/w13.jsonl",
-        "results/ci/walks/w14.jsonl",
-        "results/ci/walks/w14/walk-1/superseded-slot/fresh_clone_run.json",
-        "results/ci/walks/w14/walk-1/superseded-slot/github_actions_full_receipt.json",
-        "results/ci/walks/w14/walk-1/superseded-slot/github_actions_receipt.json",
-        "results/ci/walks/w14/walk-1/superseded-slot/github_observation.json",
-        "results/ci/walks/w14/walk-1/superseded-slot/validation_receipt.json",
-        "results/ci/walks/w14/walk-2/failed-local_receipt/5f3dbe00dbc8-validation_receipt.json",
-        "results/ci/walks/w14/walk-2/failed-local_receipt/ae57347480be-fresh_clone_run.json",
-        "results/ci/walks/w15.jsonl",
-        "results/ci/walks/w16.jsonl",
-        "results/ci/walks/w16/walk-3/failed-local_receipt/4bf282db5c4c-validation_receipt.json",
-        "results/ci/walks/w16/walk-3/failed-local_receipt/5b72be6fa42f-fresh_clone_run.json",
-        "results/ci/walks/w9.jsonl"
-      ],
-      "opens_results_ci": true,
-      "program_blobs": {
-        "scripts/revenue_field_lineage.py": "c5c7fdd694c1694427cce5ace3b6a76b3288ea90"
-      },
-      "target": "revenue-field-lineage-census-check"
-    },
-    {
-      "commands": [
-        "scripts/fp_adjudication_human_package.py verify"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/fp_adjudication_human_package.py": "3814ed0233057e4a3da749300459fd24283c1cb8"
-      },
-      "target": "fp-adjudication-human-package-verify"
-    },
-    {
-      "commands": [
-        "scripts/fp_adjudication_human_package.py --check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/fp_adjudication_human_package.py": "3814ed0233057e4a3da749300459fd24283c1cb8"
-      },
-      "target": "fp-adjudication-human-package-check"
-    },
-    {
-      "commands": [
-        "scripts/fp_adjudication_execution_automation.py verify"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/fp_adjudication_execution_automation.py": "4db338197c648dc1219d545c4ee6ac6356d5954c"
-      },
-      "target": "fp-adjudication-execution-automation-verify"
-    },
-    {
-      "commands": [
-        "scripts/fp_adjudication_execution_automation.py owner-preconditions"
-      ],
-      "exit_code": 2,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/fp_adjudication_execution_automation.py": "4db338197c648dc1219d545c4ee6ac6356d5954c"
-      },
-      "target": "fp-adjudication-execution-owner-preconditions"
-    },
-    {
-      "commands": [
-        "scripts/fp_adjudication_execution_automation.py operator-next"
-      ],
-      "exit_code": 2,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/fp_adjudication_execution_automation.py": "4db338197c648dc1219d545c4ee6ac6356d5954c"
-      },
-      "target": "fp-adjudication-execution-operator-next"
+      "target": "fp-adjudication-blind-workflow-verify"
     },
     {
       "commands": [
@@ -1006,16 +317,120 @@
     },
     {
       "commands": [
-        "scripts/fp_adjudication_owner_cascade.py verify"
+        "scripts/fp_adjudication_execution_automation.py verify"
       ],
       "exit_code": 0,
       "opened_by_kind": {},
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/fp_adjudication_owner_cascade.py": "44db53e142653a17ee3914638c7a5f82e7d536b6"
+        "scripts/fp_adjudication_execution_automation.py": "4db338197c648dc1219d545c4ee6ac6356d5954c"
       },
-      "target": "fp-adjudication-owner-cascade-verify"
+      "target": "fp-adjudication-execution-automation-verify"
+    },
+    {
+      "commands": [
+        "scripts/fp_adjudication_execution_automation.py operator-next"
+      ],
+      "exit_code": 2,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/fp_adjudication_execution_automation.py": "4db338197c648dc1219d545c4ee6ac6356d5954c"
+      },
+      "target": "fp-adjudication-execution-operator-next"
+    },
+    {
+      "commands": [
+        "scripts/fp_adjudication_execution_automation.py owner-preconditions"
+      ],
+      "exit_code": 2,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/fp_adjudication_execution_automation.py": "4db338197c648dc1219d545c4ee6ac6356d5954c"
+      },
+      "target": "fp-adjudication-execution-owner-preconditions"
+    },
+    {
+      "commands": [
+        "scripts/fp_adjudication_execution_packet.py --check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/fp_adjudication_execution_packet.py": "049fd1070d2fd6191ce7e034c89b8855afef3397"
+      },
+      "target": "fp-adjudication-execution-packet-check"
+    },
+    {
+      "commands": [
+        "scripts/fp_adjudication_execution_packet.py verify"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/fp_adjudication_execution_packet.py": "049fd1070d2fd6191ce7e034c89b8855afef3397"
+      },
+      "target": "fp-adjudication-execution-packet-verify"
+    },
+    {
+      "commands": [
+        "scripts/fp_adjudication_guard.py --check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/fp_adjudication_guard.py": "d4654a61f63b96ba3fc0398fa4c6ee3631d6ab15"
+      },
+      "target": "fp-adjudication-guard-check"
+    },
+    {
+      "commands": [
+        "scripts/fp_adjudication_guard.py verify"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/fp_adjudication_guard.py": "d4654a61f63b96ba3fc0398fa4c6ee3631d6ab15"
+      },
+      "target": "fp-adjudication-guard-verify"
+    },
+    {
+      "commands": [
+        "scripts/fp_adjudication_human_package.py --check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/fp_adjudication_human_package.py": "3814ed0233057e4a3da749300459fd24283c1cb8"
+      },
+      "target": "fp-adjudication-human-package-check"
+    },
+    {
+      "commands": [
+        "scripts/fp_adjudication_human_package.py verify"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/fp_adjudication_human_package.py": "3814ed0233057e4a3da749300459fd24283c1cb8"
+      },
+      "target": "fp-adjudication-human-package-verify"
     },
     {
       "commands": [
@@ -1045,16 +460,291 @@
     },
     {
       "commands": [
-        "scripts/revenue_field_execution_deepening.py check"
+        "scripts/fp_adjudication_owner_cascade.py verify"
       ],
       "exit_code": 0,
       "opened_by_kind": {},
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/revenue_field_execution_deepening.py": "383ac359a407e223a0494343c096e33b84243fa7"
+        "scripts/fp_adjudication_owner_cascade.py": "44db53e142653a17ee3914638c7a5f82e7d536b6"
       },
-      "target": "revenue-field-execution-check"
+      "target": "fp-adjudication-owner-cascade-verify"
+    },
+    {
+      "commands": [
+        "scripts/h5_first_read_wording.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/h5_first_read_wording.py": "6a2d3d089ed3ff3043267a29ea414d73275ea435"
+      },
+      "target": "h5-first-read-wording-check"
+    },
+    {
+      "commands": [
+        "scripts/posthoc_h5_statistical.py --check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/posthoc_h5_statistical.py": "bd1e6b8aa7b0e84a6272fa9df3b4e906ccc13e24"
+      },
+      "target": "h5-statistical-check"
+    },
+    {
+      "commands": [
+        "scripts/h5_wording_qualification.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/h5_wording_qualification.py": "34c661043212188001a41ef440654967eb070bbe"
+      },
+      "target": "h5-wording-qualification-check"
+    },
+    {
+      "commands": [
+        "scripts/hosted_container_dispatch_intake.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/hosted_container_dispatch_intake.py": "43652370eb287e342fb63faf6599044853e00706"
+      },
+      "target": "hosted-container-dispatch-intake-check"
+    },
+    {
+      "commands": [
+        "scripts/hosted_container_push_execution.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/hosted_container_push_execution.py": "1cb26fde913bc0847c9c4b029e7c96db1376e379"
+      },
+      "target": "hosted-container-push-execution-check"
+    },
+    {
+      "commands": [
+        "scripts/lane_closedwave_debt.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/lane_closedwave_debt.py": "92a17b6841733a73a4583a59c929fd6af9db5468"
+      },
+      "target": "lane-closedwave-debt-check"
+    },
+    {
+      "commands": [
+        "scripts/lane_closedwave_readiness.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/lane_closedwave_readiness.py": "cea5e50a9a76745fcefd9ec97ab983d247f4246d"
+      },
+      "target": "lane-closedwave-readiness-check"
+    },
+    {
+      "commands": [
+        "scripts/owner_decision_execution_dossier.py --check",
+        "scripts/owner_operator_evidence_packet.py --check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/owner_decision_execution_dossier.py": "2522562555ec196bce78450c361aebdcf936e2d8",
+        "scripts/owner_operator_evidence_packet.py": "2545b3d7fa41e1403cc3687ef56053691f3ac4f8"
+      },
+      "target": "owner-decision-dossier-check"
+    },
+    {
+      "commands": [
+        "scripts/publication_evidence_package.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/publication_evidence_package.py": "39c6c14291a4d7a587a22e8cba2ad17daa2dd53c"
+      },
+      "target": "publication-evidence-package-check"
+    },
+    {
+      "commands": [
+        "scripts/repro_pool_container.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/repro_pool_container.py": "96320982108b1059e0fdf0347ca4789c482f3651"
+      },
+      "target": "repro-pool-container-check"
+    },
+    {
+      "commands": [
+        "scripts/repro_pool_container.py controls"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/repro_pool_container.py": "96320982108b1059e0fdf0347ca4789c482f3651"
+      },
+      "target": "repro-pool-container-controls"
+    },
+    {
+      "commands": [
+        "scripts/repro_pool_container_readiness.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/repro_pool_container_readiness.py": "130d59d1c1b136c99bd098b98f44c3e6e2734065"
+      },
+      "target": "repro-pool-container-readiness-check"
+    },
+    {
+      "commands": [
+        "scripts/repro_pool_env.py controls"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/repro_pool_env.py": "cb279bdd47a60f8caf5a1c3648d8c4acfb2d78f6"
+      },
+      "target": "repro-pool-controls"
+    },
+    {
+      "commands": [
+        "scripts/repro_pool_env.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/repro_pool_env.py": "cb279bdd47a60f8caf5a1c3648d8c4acfb2d78f6"
+      },
+      "target": "repro-pool-env-check"
+    },
+    {
+      "commands": [
+        "scripts/repro_pool_evidence.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/repro_pool_evidence.py": "030b7edadf44bb6afc86e790afa6b9e874cc4720"
+      },
+      "target": "repro-pool-evidence-check"
+    },
+    {
+      "commands": [
+        "scripts/repro_pool_execution_packet.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/repro_pool_execution_packet.py": "055d90049d0ca9252567a3f1593650cadf5ccb48"
+      },
+      "target": "repro-pool-execution-packet-check"
+    },
+    {
+      "commands": [
+        "scripts/repro_pool_operator_execution.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/repro_pool_operator_execution.py": "391316bfbb690e01ad36056c2a3754e8b7c2ef35"
+      },
+      "target": "repro-pool-operator-execution-check"
+    },
+    {
+      "commands": [
+        "scripts/repro_pool_w20_currenthead_evidence.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/repro_pool_w20_currenthead_evidence.py": "c098fef1f941c54187fb09de4a32319a5842d241"
+      },
+      "target": "repro-pool-w20-currenthead-evidence-check"
+    },
+    {
+      "commands": [
+        "scripts/repro_pool_w21_currenthead_evidence.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/repro_pool_w21_currenthead_evidence.py": "fdef5de86ae4e43278a0fa24262e1f6fa2a6a3a1"
+      },
+      "target": "repro-pool-w21-currenthead-evidence-check"
+    },
+    {
+      "commands": [
+        "scripts/repro_pool_w22_currenthead_evidence.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/repro_pool_w22_currenthead_evidence.py": "20c891566409031bffa10d65704060638eb90ecf"
+      },
+      "target": "repro-pool-w22-currenthead-evidence-check"
+    },
+    {
+      "commands": [
+        "scripts/revenue_field_decision_deepening.py adoption-gate"
+      ],
+      "exit_code": 2,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/revenue_field_decision_deepening.py": "e6418ed9a71bb3d692be6911437a774d8f6982a2"
+      },
+      "target": "revenue-field-adoption-gate"
     },
     {
       "commands": [
@@ -1322,99 +1012,464 @@
     },
     {
       "commands": [
-        "scripts/w14_adversarial_audit.py check"
+        "scripts/revenue_field_decision_deepening.py check --no-recompute"
       ],
-      "exit_code": 0,
+      "exit_code": 1,
       "opened_by_kind": {
-        "generated_directory": 3
-      },
-      "opened_under_results_ci": [
-        "results/ci/__pycache__/final_head_evidence.cpython-312.pyc",
-        "results/ci/__pycache__/final_head_export.cpython-312.pyc",
-        "results/ci/__pycache__/final_head_tests.cpython-312.pyc"
-      ],
-      "opens_results_ci": true,
-      "program_blobs": {
-        "scripts/w14_adversarial_audit.py": "00e77ba48d4605c3f193d9beaf1e6279b6247c5d"
-      },
-      "target": "w14-adversarial-audit-check"
-    },
-    {
-      "commands": [
-        "scripts/closure_step_semantics.py check --wave w15"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {
-        "generated_directory": 3,
+        "archive": 19,
+        "closing_record": 18,
+        "generated_directory": 10,
+        "generated_top_level": 3,
         "ledger": 1,
-        "program": 2
+        "program": 13
       },
       "opened_under_results_ci": [
-        "results/ci/__pycache__/closing_record.cpython-312.pyc",
-        "results/ci/__pycache__/closure_fixedpoint.cpython-312.pyc",
-        "results/ci/__pycache__/closure_runbook.cpython-312.pyc",
+        "results/ci/README.md",
+        "results/ci/RELEASE_CLOSURE.md",
+        "results/ci/SKIP_RECONCILIATION.md",
+        "results/ci/W10_CLOSING.md",
+        "results/ci/W10_CLOSING_OUTCOME.md",
+        "results/ci/W11_CLOSING.md",
+        "results/ci/W11_CLOSING_OUTCOME.md",
+        "results/ci/W13_CLOSING.md",
+        "results/ci/W13_CLOSING_OUTCOME.md",
+        "results/ci/W14_CLOSING.md",
+        "results/ci/W14_CLOSING_OUTCOME.md",
+        "results/ci/W15_CLOSING.md",
+        "results/ci/W15_CLOSING_OUTCOME.md",
+        "results/ci/W16_CLOSING.md",
+        "results/ci/W16_CLOSING_OUTCOME.md",
+        "results/ci/W4_CLOSING.md",
+        "results/ci/W5_CLOSING.md",
+        "results/ci/W7_CLOSING.md",
+        "results/ci/W8_CLOSING.md",
+        "results/ci/W9_CLOSING.md",
+        "results/ci/W9_CLOSING_OUTCOME.md",
+        "results/ci/closing_record.py",
         "results/ci/closure_fixedpoint.py",
         "results/ci/closure_runbook.py",
-        "results/ci/walks/w15.jsonl"
+        "results/ci/evidence_atomicity.py",
+        "results/ci/evidence_atomicity/README.md",
+        "results/ci/final_head/w11/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head/w13/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head/w14/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head/w15/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head/w16/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head/w8/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head/w9/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head_evidence.py",
+        "results/ci/final_head_export.py",
+        "results/ci/final_head_export_tracking.py",
+        "results/ci/final_head_export_tracking/W16_EXPORT_TRACKING.md",
+        "results/ci/final_head_tests.py",
+        "results/ci/final_head_tests/w10/FINAL_HEAD_TESTS.md",
+        "results/ci/final_head_transport.py",
+        "results/ci/final_head_transport/CLOSURE_SCOPE.md",
+        "results/ci/receipt_index.py",
+        "results/ci/run_attempts.py",
+        "results/ci/run_attempts/w13/RUN_ATTEMPTS.md",
+        "results/ci/skip_profile/README.md",
+        "results/ci/slot_guard/README.md",
+        "results/ci/slot_handover.py",
+        "results/ci/slot_handover/README.md",
+        "results/ci/slot_handover/w14/README.md",
+        "results/ci/slot_transition.py",
+        "results/ci/slot_transition/README.md",
+        "results/ci/w10/README.md",
+        "results/ci/w11/README.md",
+        "results/ci/w13/README.md",
+        "results/ci/w14/README.md",
+        "results/ci/w15/README.md",
+        "results/ci/w16/README.md",
+        "results/ci/w4/README.md",
+        "results/ci/w5/README.md",
+        "results/ci/w6/README.md",
+        "results/ci/w7/README.md",
+        "results/ci/w8/README.md",
+        "results/ci/w9/README.md",
+        "results/ci/walks/w14/walk-1/superseded-slot/README.md"
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "scripts/closure_step_semantics.py": "429fa48b4ec734b5ce9e46ccb25b3a7b67192f7d"
+        "scripts/revenue_field_decision_deepening.py": "e6418ed9a71bb3d692be6911437a774d8f6982a2"
       },
-      "target": "closure-step-semantics-check"
+      "target": "revenue-field-deepening-census-check"
     },
     {
       "commands": [
-        "results/ci/final_head_transport.py check"
+        "scripts/revenue_field_decision_deepening.py check"
       ],
       "exit_code": 0,
       "opened_by_kind": {
+        "archive": 19,
+        "closing_record": 18,
         "generated_directory": 10,
-        "program": 1
+        "generated_top_level": 3,
+        "ledger": 1,
+        "program": 13
       },
       "opened_under_results_ci": [
-        "results/ci/__pycache__/final_head_evidence.cpython-312.pyc",
-        "results/ci/__pycache__/final_head_export.cpython-312.pyc",
-        "results/ci/__pycache__/final_head_tests.cpython-312.pyc",
-        "results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json",
-        "results/ci/final_head_local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb.json",
-        "results/ci/final_head_local/fb33f4917dcae57e57dde80903ae62dcb063365a/711052ca793f8435.json",
+        "results/ci/README.md",
+        "results/ci/RELEASE_CLOSURE.md",
+        "results/ci/SKIP_RECONCILIATION.md",
+        "results/ci/W10_CLOSING.md",
+        "results/ci/W10_CLOSING_OUTCOME.md",
+        "results/ci/W11_CLOSING.md",
+        "results/ci/W11_CLOSING_OUTCOME.md",
+        "results/ci/W13_CLOSING.md",
+        "results/ci/W13_CLOSING_OUTCOME.md",
+        "results/ci/W14_CLOSING.md",
+        "results/ci/W14_CLOSING_OUTCOME.md",
+        "results/ci/W15_CLOSING.md",
+        "results/ci/W15_CLOSING_OUTCOME.md",
+        "results/ci/W16_CLOSING.md",
+        "results/ci/W16_CLOSING_OUTCOME.md",
+        "results/ci/W4_CLOSING.md",
+        "results/ci/W5_CLOSING.md",
+        "results/ci/W7_CLOSING.md",
+        "results/ci/W8_CLOSING.md",
+        "results/ci/W9_CLOSING.md",
+        "results/ci/W9_CLOSING_OUTCOME.md",
+        "results/ci/closing_record.py",
+        "results/ci/closure_fixedpoint.py",
+        "results/ci/closure_runbook.py",
+        "results/ci/evidence_atomicity.py",
+        "results/ci/evidence_atomicity/README.md",
+        "results/ci/final_head/w11/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head/w13/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head/w14/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head/w15/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head/w16/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head/w8/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head/w9/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head_evidence.py",
+        "results/ci/final_head_export.py",
+        "results/ci/final_head_export_tracking.py",
+        "results/ci/final_head_export_tracking/W16_EXPORT_TRACKING.md",
+        "results/ci/final_head_tests.py",
+        "results/ci/final_head_tests/w10/FINAL_HEAD_TESTS.md",
         "results/ci/final_head_transport.py",
         "results/ci/final_head_transport/CLOSURE_SCOPE.md",
-        "results/ci/final_head_transport/observations/0bd8fb03f46aabee.json",
-        "results/ci/final_head_transport/observations/6f9c723da3f95358.json",
-        "results/ci/final_head_transport/observations/c93dccad6dcfbffc.json"
+        "results/ci/receipt_index.py",
+        "results/ci/run_attempts.py",
+        "results/ci/run_attempts/w13/RUN_ATTEMPTS.md",
+        "results/ci/skip_profile/README.md",
+        "results/ci/slot_guard/README.md",
+        "results/ci/slot_handover.py",
+        "results/ci/slot_handover/README.md",
+        "results/ci/slot_handover/w14/README.md",
+        "results/ci/slot_transition.py",
+        "results/ci/slot_transition/README.md",
+        "results/ci/w10/README.md",
+        "results/ci/w11/README.md",
+        "results/ci/w13/README.md",
+        "results/ci/w14/README.md",
+        "results/ci/w15/README.md",
+        "results/ci/w16/README.md",
+        "results/ci/w4/README.md",
+        "results/ci/w5/README.md",
+        "results/ci/w6/README.md",
+        "results/ci/w7/README.md",
+        "results/ci/w8/README.md",
+        "results/ci/w9/README.md",
+        "results/ci/walks/w14/walk-1/superseded-slot/README.md"
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "results/ci/final_head_transport.py": "4431bfdaa338fec5c105b66642c9afce17dbd943"
+        "scripts/revenue_field_decision_deepening.py": "e6418ed9a71bb3d692be6911437a774d8f6982a2"
       },
-      "target": "final-head-transport-check"
+      "target": "revenue-field-deepening-check"
     },
     {
       "commands": [
-        "results/ci/final_head_transport.py scope --check"
+        "scripts/revenue_field_execution_deepening.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/revenue_field_execution_deepening.py": "383ac359a407e223a0494343c096e33b84243fa7"
+      },
+      "target": "revenue-field-execution-check"
+    },
+    {
+      "commands": [
+        "scripts/revenue_field_lineage.py check --no-recompute"
       ],
       "exit_code": 0,
       "opened_by_kind": {
-        "generated_directory": 7,
+        "archive": 111,
+        "generated_directory": 26,
+        "generated_top_level": 3,
+        "ledger": 18,
+        "slot": 5
+      },
+      "opened_under_results_ci": [
+        "results/ci/INDEX.json",
+        "results/ci/RELEASE_CLOSURE.json",
+        "results/ci/SKIP_RECONCILIATION.json",
+        "results/ci/evidence_atomicity/ATOMICITY.json",
+        "results/ci/final_head/w11/FINAL_HEAD_EVIDENCE.json",
+        "results/ci/final_head/w11/final_push/github_actions_full_receipt.json",
+        "results/ci/final_head/w11/final_push/github_actions_receipt.json",
+        "results/ci/final_head/w11/final_push_observation.json",
+        "results/ci/final_head/w13/FINAL_HEAD_EVIDENCE.json",
+        "results/ci/final_head/w13/final_push/github_actions_full_receipt.json",
+        "results/ci/final_head/w13/final_push/github_actions_receipt.json",
+        "results/ci/final_head/w13/final_push_observation.json",
+        "results/ci/final_head/w14/FINAL_HEAD_EVIDENCE.json",
+        "results/ci/final_head/w14/final_push/github_actions_full_receipt.json",
+        "results/ci/final_head/w14/final_push/github_actions_receipt.json",
+        "results/ci/final_head/w14/final_push_observation.json",
+        "results/ci/final_head/w15/FINAL_HEAD_EVIDENCE.json",
+        "results/ci/final_head/w15/final_push/github_actions_full_receipt.json",
+        "results/ci/final_head/w15/final_push/github_actions_receipt.json",
+        "results/ci/final_head/w15/final_push_observation.json",
+        "results/ci/final_head/w16/FINAL_HEAD_EVIDENCE.json",
+        "results/ci/final_head/w16/final_push/github_actions_full_receipt.json",
+        "results/ci/final_head/w16/final_push/github_actions_receipt.json",
+        "results/ci/final_head/w16/final_push_observation.json",
+        "results/ci/final_head/w8/FINAL_HEAD_EVIDENCE.json",
+        "results/ci/final_head/w8/final_push/github_actions_full_receipt.json",
+        "results/ci/final_head/w8/final_push/github_actions_receipt.json",
+        "results/ci/final_head/w8/final_push_observation.json",
+        "results/ci/final_head/w9/FINAL_HEAD_EVIDENCE.json",
+        "results/ci/final_head/w9/final_push/github_actions_full_receipt.json",
+        "results/ci/final_head/w9/final_push/github_actions_receipt.json",
+        "results/ci/final_head/w9/final_push_observation.json",
+        "results/ci/final_head_export_tracking/W16_EXPORT_TRACKING.json",
+        "results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json",
+        "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json",
+        "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/e2279b896e69798c.json",
+        "results/ci/final_head_local/REHEARSAL.json",
+        "results/ci/final_head_local/b881778410975b6e172cf2c6d17b8ab668ac1cb4/50103f83d2c99900.json",
+        "results/ci/final_head_local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb.json",
+        "results/ci/final_head_local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9.json",
+        "results/ci/final_head_local/fb33f4917dcae57e57dde80903ae62dcb063365a/711052ca793f8435.json",
+        "results/ci/final_head_tests/w10/FINAL_HEAD_TESTS.json",
+        "results/ci/final_head_tests/w10/final_push/github_actions_full_receipt.json",
+        "results/ci/final_head_tests/w10/final_push/github_actions_receipt.json",
+        "results/ci/final_head_tests/w10/final_push_observation.json",
+        "results/ci/final_head_transport/observations/6f9c723da3f95358.json",
+        "results/ci/final_head_transport/observations/c93dccad6dcfbffc.json",
+        "results/ci/fresh_clone_run.json",
+        "results/ci/github_actions_full_receipt.json",
+        "results/ci/github_actions_receipt.json",
+        "results/ci/github_observation.json",
+        "results/ci/run_attempts/w13/RUN_ATTEMPTS.json",
+        "results/ci/run_attempts/w13/attempts_observation.json",
+        "results/ci/run_attempts/w13/receipts/15783615684.json",
+        "results/ci/run_attempts/w13/receipts/15788233171.json",
+        "results/ci/skip_profile/replay_c928b7f80f1f.json",
+        "results/ci/slot_guard/experiment_c51f9cbf88af_4a2db80b694d.json",
+        "results/ci/slot_guard/probe_da66ec445818.json",
+        "results/ci/slot_handover/HANDOVER.json",
+        "results/ci/slot_handover/w14/HANDOVER.json",
+        "results/ci/slot_transition/TRANSITION.json",
+        "results/ci/validation_receipt.json",
+        "results/ci/w10/final_push/github_actions_full_receipt.json",
+        "results/ci/w10/final_push/github_actions_receipt.json",
+        "results/ci/w10/final_push_observation.json",
+        "results/ci/w10/fresh_clone_run.json",
+        "results/ci/w10/github_actions_full_receipt.json",
+        "results/ci/w10/github_actions_receipt.json",
+        "results/ci/w10/github_observation.json",
+        "results/ci/w10/validation_receipt.json",
+        "results/ci/w11/final_push/github_actions_full_receipt.json",
+        "results/ci/w11/final_push/github_actions_receipt.json",
+        "results/ci/w11/final_push_observation.json",
+        "results/ci/w11/fresh_clone_run.json",
+        "results/ci/w11/github_actions_full_receipt.json",
+        "results/ci/w11/github_actions_receipt.json",
+        "results/ci/w11/github_observation.json",
+        "results/ci/w11/validation_receipt.json",
+        "results/ci/w13/final_push/github_actions_full_receipt.json",
+        "results/ci/w13/final_push/github_actions_receipt.json",
+        "results/ci/w13/final_push_observation.json",
+        "results/ci/w13/fresh_clone_run.json",
+        "results/ci/w13/github_actions_full_receipt.json",
+        "results/ci/w13/github_actions_receipt.json",
+        "results/ci/w13/github_observation.json",
+        "results/ci/w13/validation_receipt.json",
+        "results/ci/w14/final_push/github_actions_full_receipt.json",
+        "results/ci/w14/final_push/github_actions_receipt.json",
+        "results/ci/w14/final_push_observation.json",
+        "results/ci/w14/fresh_clone_run.json",
+        "results/ci/w14/github_actions_full_receipt.json",
+        "results/ci/w14/github_actions_receipt.json",
+        "results/ci/w14/github_observation.json",
+        "results/ci/w14/validation_receipt.json",
+        "results/ci/w15/final_push/github_actions_full_receipt.json",
+        "results/ci/w15/final_push/github_actions_receipt.json",
+        "results/ci/w15/final_push_observation.json",
+        "results/ci/w15/fresh_clone_run.json",
+        "results/ci/w15/github_actions_full_receipt.json",
+        "results/ci/w15/github_actions_receipt.json",
+        "results/ci/w15/github_observation.json",
+        "results/ci/w15/validation_receipt.json",
+        "results/ci/w16/final_push/github_actions_full_receipt.json",
+        "results/ci/w16/final_push/github_actions_receipt.json",
+        "results/ci/w16/final_push_observation.json",
+        "results/ci/w16/fresh_clone_run.json",
+        "results/ci/w16/github_actions_full_receipt.json",
+        "results/ci/w16/github_actions_receipt.json",
+        "results/ci/w16/github_observation.json",
+        "results/ci/w16/validation_receipt.json",
+        "results/ci/w4/github_actions_full_receipt.json",
+        "results/ci/w4/github_actions_receipt.json",
+        "results/ci/w4/github_observation.json",
+        "results/ci/w5/final_push/github_actions_full_receipt.json",
+        "results/ci/w5/final_push/github_actions_receipt.json",
+        "results/ci/w5/final_push_observation.json",
+        "results/ci/w5/fresh_clone_run.json",
+        "results/ci/w5/github_actions_full_receipt.json",
+        "results/ci/w5/github_actions_receipt.json",
+        "results/ci/w5/github_observation.json",
+        "results/ci/w5/validation_receipt.json",
+        "results/ci/w6/final_push/github_actions_full_receipt.json",
+        "results/ci/w6/final_push/github_actions_receipt.json",
+        "results/ci/w6/final_push_observation.json",
+        "results/ci/w7/fresh_clone_run.json",
+        "results/ci/w7/github_actions_full_receipt.json",
+        "results/ci/w7/github_actions_receipt.json",
+        "results/ci/w7/github_observation.json",
+        "results/ci/w7/validation_receipt.json",
+        "results/ci/w8/final_push/github_actions_full_receipt.json",
+        "results/ci/w8/final_push/github_actions_receipt.json",
+        "results/ci/w8/final_push_observation.json",
+        "results/ci/w8/fresh_clone_run.json",
+        "results/ci/w8/github_actions_full_receipt.json",
+        "results/ci/w8/github_actions_receipt.json",
+        "results/ci/w8/github_observation.json",
+        "results/ci/w8/validation_receipt.json",
+        "results/ci/w9/final_push/github_actions_full_receipt.json",
+        "results/ci/w9/final_push/github_actions_receipt.json",
+        "results/ci/w9/final_push_observation.json",
+        "results/ci/w9/fresh_clone_run.json",
+        "results/ci/w9/github_actions_full_receipt.json",
+        "results/ci/w9/github_actions_receipt.json",
+        "results/ci/w9/github_observation.json",
+        "results/ci/w9/validation_receipt.json",
+        "results/ci/walks/w10.jsonl",
+        "results/ci/walks/w11.jsonl",
+        "results/ci/walks/w11/walk-4/failed-local_receipt/ebd588d522f3-validation_receipt.json",
+        "results/ci/walks/w11/walk-4/failed-local_receipt/eda4df5b39a5-fresh_clone_run.json",
+        "results/ci/walks/w13.jsonl",
+        "results/ci/walks/w14.jsonl",
+        "results/ci/walks/w14/walk-1/superseded-slot/fresh_clone_run.json",
+        "results/ci/walks/w14/walk-1/superseded-slot/github_actions_full_receipt.json",
+        "results/ci/walks/w14/walk-1/superseded-slot/github_actions_receipt.json",
+        "results/ci/walks/w14/walk-1/superseded-slot/github_observation.json",
+        "results/ci/walks/w14/walk-1/superseded-slot/validation_receipt.json",
+        "results/ci/walks/w14/walk-2/failed-local_receipt/5f3dbe00dbc8-validation_receipt.json",
+        "results/ci/walks/w14/walk-2/failed-local_receipt/ae57347480be-fresh_clone_run.json",
+        "results/ci/walks/w15.jsonl",
+        "results/ci/walks/w16.jsonl",
+        "results/ci/walks/w16/walk-3/failed-local_receipt/4bf282db5c4c-validation_receipt.json",
+        "results/ci/walks/w16/walk-3/failed-local_receipt/5b72be6fa42f-fresh_clone_run.json",
+        "results/ci/walks/w9.jsonl"
+      ],
+      "opens_results_ci": true,
+      "program_blobs": {
+        "scripts/revenue_field_lineage.py": "c5c7fdd694c1694427cce5ace3b6a76b3288ea90"
+      },
+      "target": "revenue-field-lineage-census-check"
+    },
+    {
+      "commands": [
+        "scripts/revenue_field_decision_deepening.py execute"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/revenue_field_decision_deepening.py": "e6418ed9a71bb3d692be6911437a774d8f6982a2"
+      },
+      "target": "revenue-field-no-adoption"
+    },
+    {
+      "commands": [
+        "results/ci/run_attempts.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {
+        "archive": 7,
+        "generated_directory": 20,
         "program": 1
       },
       "opened_under_results_ci": [
         "results/ci/__pycache__/final_head_evidence.cpython-312.pyc",
-        "results/ci/__pycache__/final_head_export.cpython-312.pyc",
         "results/ci/__pycache__/final_head_tests.cpython-312.pyc",
-        "results/ci/final_head_transport.py",
-        "results/ci/final_head_transport/CLOSURE_SCOPE.md",
-        "results/ci/final_head_transport/observations/0bd8fb03f46aabee.json",
-        "results/ci/final_head_transport/observations/6f9c723da3f95358.json",
-        "results/ci/final_head_transport/observations/c93dccad6dcfbffc.json"
+        "results/ci/final_head/w11/final_push_observation.json",
+        "results/ci/final_head/w13/final_push_observation.json",
+        "results/ci/final_head/w14/final_push_observation.json",
+        "results/ci/final_head/w15/final_push_observation.json",
+        "results/ci/final_head/w16/final_push_observation.json",
+        "results/ci/final_head/w8/final_push_observation.json",
+        "results/ci/final_head/w9/final_push_observation.json",
+        "results/ci/final_head_tests/w10/final_push_observation.json",
+        "results/ci/final_head_tests/w17/final_push_observation.json",
+        "results/ci/final_head_tests/w18/final_push_observation.json",
+        "results/ci/run_attempts.py",
+        "results/ci/run_attempts/w13/RUN_ATTEMPTS.json",
+        "results/ci/run_attempts/w13/RUN_ATTEMPTS.md",
+        "results/ci/run_attempts/w13/attempts_observation.json",
+        "results/ci/run_attempts/w13/receipts/15783615684.json",
+        "results/ci/run_attempts/w13/receipts/15788233171.json",
+        "results/ci/run_attempts/w17/RUN_ATTEMPTS.json",
+        "results/ci/run_attempts/w17/RUN_ATTEMPTS.md",
+        "results/ci/run_attempts/w17/attempts_observation.json",
+        "results/ci/run_attempts/w17/receipts/15971469937.json",
+        "results/ci/run_attempts/w17/receipts/15971951840.json",
+        "results/ci/run_attempts/w18/RUN_ATTEMPTS.json",
+        "results/ci/run_attempts/w18/RUN_ATTEMPTS.md",
+        "results/ci/run_attempts/w18/attempts_observation.json",
+        "results/ci/run_attempts/w18/receipts/15977409451.json",
+        "results/ci/run_attempts/w18/receipts/15977636745.json"
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "results/ci/final_head_transport.py": "4431bfdaa338fec5c105b66642c9afce17dbd943"
+        "results/ci/run_attempts.py": "1be3a146cfdb7672d07d2f69ea02374f02f8403d"
       },
-      "target": "final-head-transport-scope-check"
+      "target": "run-attempts-check"
+    },
+    {
+      "commands": [
+        "scripts/v3x_seed521_blast_radius.py build --check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {
+        "ledger": 7
+      },
+      "opened_under_results_ci": [
+        "results/ci/walks/w10.jsonl",
+        "results/ci/walks/w11.jsonl",
+        "results/ci/walks/w13.jsonl",
+        "results/ci/walks/w14.jsonl",
+        "results/ci/walks/w15.jsonl",
+        "results/ci/walks/w16.jsonl",
+        "results/ci/walks/w9.jsonl"
+      ],
+      "opens_results_ci": true,
+      "program_blobs": {
+        "scripts/v3x_seed521_blast_radius.py": "f0341aba8365765f98fc02de73761b0a79a69acd"
+      },
+      "target": "seed521-blast-radius-build-check"
+    },
+    {
+      "commands": [
+        "scripts/v3x_seed521_blast_radius.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/v3x_seed521_blast_radius.py": "f0341aba8365765f98fc02de73761b0a79a69acd"
+      },
+      "target": "seed521-blast-radius-check"
     },
     {
       "commands": [
@@ -1441,6 +1496,272 @@
         "scripts/v3x_seed521_execution_readiness.py": "ca304253fa3fa85debe0b5d9fcf2434580fc107e"
       },
       "target": "seed521-execution-readiness-check"
+    },
+    {
+      "commands": [
+        "scripts/v3x_seed521_owner_readiness.py build --check"
+      ],
+      "exit_code": 1,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/v3x_seed521_owner_readiness.py": "6eccd99c8378687190a8d1c2a996b5e5a1643fb1"
+      },
+      "target": "seed521-owner-readiness-build-check"
+    },
+    {
+      "commands": [
+        "scripts/v3x_seed521_owner_readiness.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/v3x_seed521_owner_readiness.py": "6eccd99c8378687190a8d1c2a996b5e5a1643fb1"
+      },
+      "target": "seed521-owner-readiness-check"
+    },
+    {
+      "commands": [
+        "results/ci/slot_handover.py rehearse --check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {
+        "generated_directory": 6,
+        "program": 1
+      },
+      "opened_under_results_ci": [
+        "results/ci/__pycache__/closing_record.cpython-312.pyc",
+        "results/ci/__pycache__/final_head_evidence.cpython-312.pyc",
+        "results/ci/__pycache__/final_head_export.cpython-312.pyc",
+        "results/ci/__pycache__/final_head_tests.cpython-312.pyc",
+        "results/ci/__pycache__/receipt_index.cpython-312.pyc",
+        "results/ci/__pycache__/slot_transition.cpython-312.pyc",
+        "results/ci/slot_handover.py"
+      ],
+      "opens_results_ci": true,
+      "program_blobs": {
+        "results/ci/slot_handover.py": "cd1f2cfd0074edb25456ff8d90720818320ed9c3"
+      },
+      "target": "slot-handover-rehearsal-check"
+    },
+    {
+      "commands": [
+        "results/ci/slot_transition.py --check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {
+        "generated_directory": 4,
+        "program": 1
+      },
+      "opened_under_results_ci": [
+        "results/ci/__pycache__/closing_record.cpython-312.pyc",
+        "results/ci/__pycache__/receipt_index.cpython-312.pyc",
+        "results/ci/slot_transition.py",
+        "results/ci/slot_transition/README.md",
+        "results/ci/slot_transition/TRANSITION.json"
+      ],
+      "opens_results_ci": true,
+      "program_blobs": {
+        "results/ci/slot_transition.py": "7357edc334f74c94ae444b9370c2000d35d3cb03"
+      },
+      "target": "slot-transition-check"
+    },
+    {
+      "commands": [
+        "results/ci/slot_transition.py gate"
+      ],
+      "exit_code": 2,
+      "opened_by_kind": {
+        "generated_directory": 3,
+        "program": 1,
+        "slot": 3
+      },
+      "opened_under_results_ci": [
+        "results/ci/__pycache__/closing_record.cpython-312.pyc",
+        "results/ci/__pycache__/receipt_index.cpython-312.pyc",
+        "results/ci/github_actions_full_receipt.json",
+        "results/ci/github_actions_receipt.json",
+        "results/ci/slot_transition.py",
+        "results/ci/slot_transition/TRANSITION.json",
+        "results/ci/validation_receipt.json"
+      ],
+      "opens_results_ci": true,
+      "program_blobs": {
+        "results/ci/slot_transition.py": "affb220d1cf1de007b0e1b9f059c466fd4322dcc"
+      },
+      "target": "slot-transition-gate"
+    },
+    {
+      "commands": [
+        "scripts/thirdparty_execution_proof.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/thirdparty_execution_proof.py": "f5ddb1735a5415d886459532a1bbd7384db83f2e"
+      },
+      "target": "thirdparty-execution-proof-check"
+    },
+    {
+      "commands": [
+        "scripts/thirdparty_w21_readiness.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/thirdparty_w21_readiness.py": "39e1470c761a8531b3c6b91d0a073d7b3ef4360f"
+      },
+      "target": "thirdparty-w21-readiness-check"
+    },
+    {
+      "commands": [
+        "scripts/w12_adversarial_audit.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {
+        "archive": 19,
+        "closing_record": 18,
+        "generated_directory": 10,
+        "generated_top_level": 3,
+        "ledger": 1,
+        "program": 13
+      },
+      "opened_under_results_ci": [
+        "results/ci/README.md",
+        "results/ci/RELEASE_CLOSURE.md",
+        "results/ci/SKIP_RECONCILIATION.md",
+        "results/ci/W10_CLOSING.md",
+        "results/ci/W10_CLOSING_OUTCOME.md",
+        "results/ci/W11_CLOSING.md",
+        "results/ci/W11_CLOSING_OUTCOME.md",
+        "results/ci/W13_CLOSING.md",
+        "results/ci/W13_CLOSING_OUTCOME.md",
+        "results/ci/W14_CLOSING.md",
+        "results/ci/W14_CLOSING_OUTCOME.md",
+        "results/ci/W15_CLOSING.md",
+        "results/ci/W15_CLOSING_OUTCOME.md",
+        "results/ci/W16_CLOSING.md",
+        "results/ci/W16_CLOSING_OUTCOME.md",
+        "results/ci/W4_CLOSING.md",
+        "results/ci/W5_CLOSING.md",
+        "results/ci/W7_CLOSING.md",
+        "results/ci/W8_CLOSING.md",
+        "results/ci/W9_CLOSING.md",
+        "results/ci/W9_CLOSING_OUTCOME.md",
+        "results/ci/closing_record.py",
+        "results/ci/closure_fixedpoint.py",
+        "results/ci/closure_runbook.py",
+        "results/ci/evidence_atomicity.py",
+        "results/ci/evidence_atomicity/README.md",
+        "results/ci/final_head/w11/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head/w13/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head/w14/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head/w15/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head/w16/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head/w8/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head/w9/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head_evidence.py",
+        "results/ci/final_head_export.py",
+        "results/ci/final_head_export_tracking.py",
+        "results/ci/final_head_export_tracking/W16_EXPORT_TRACKING.md",
+        "results/ci/final_head_tests.py",
+        "results/ci/final_head_tests/w10/FINAL_HEAD_TESTS.md",
+        "results/ci/final_head_transport.py",
+        "results/ci/final_head_transport/CLOSURE_SCOPE.md",
+        "results/ci/receipt_index.py",
+        "results/ci/run_attempts.py",
+        "results/ci/run_attempts/w13/RUN_ATTEMPTS.md",
+        "results/ci/skip_profile/README.md",
+        "results/ci/slot_guard/README.md",
+        "results/ci/slot_handover.py",
+        "results/ci/slot_handover/README.md",
+        "results/ci/slot_handover/w14/README.md",
+        "results/ci/slot_transition.py",
+        "results/ci/slot_transition/README.md",
+        "results/ci/w10/README.md",
+        "results/ci/w11/README.md",
+        "results/ci/w13/README.md",
+        "results/ci/w14/README.md",
+        "results/ci/w15/README.md",
+        "results/ci/w16/README.md",
+        "results/ci/w4/README.md",
+        "results/ci/w5/README.md",
+        "results/ci/w6/README.md",
+        "results/ci/w7/README.md",
+        "results/ci/w8/README.md",
+        "results/ci/w9/README.md",
+        "results/ci/walks/w14/walk-1/superseded-slot/README.md"
+      ],
+      "opens_results_ci": true,
+      "program_blobs": {
+        "scripts/w12_adversarial_audit.py": "d7dc1e94c3180f6ea7eca02e643c2e3b8db43e03"
+      },
+      "target": "w12-adversarial-audit-check"
+    },
+    {
+      "commands": [
+        "scripts/w13_adversarial_audit.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {
+        "archive": 17,
+        "generated_directory": 5
+      },
+      "opened_under_results_ci": [
+        "results/ci/__pycache__/final_head_evidence.cpython-312.pyc",
+        "results/ci/__pycache__/final_head_export.cpython-312.pyc",
+        "results/ci/__pycache__/final_head_tests.cpython-312.pyc",
+        "results/ci/final_head/w11/final_push_observation.json",
+        "results/ci/final_head/w13/final_push_observation.json",
+        "results/ci/final_head/w14/final_push_observation.json",
+        "results/ci/final_head/w15/final_push_observation.json",
+        "results/ci/final_head/w16/final_push_observation.json",
+        "results/ci/final_head/w8/final_push_observation.json",
+        "results/ci/final_head/w9/final_push_observation.json",
+        "results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json",
+        "results/ci/final_head_tests/w10/final_push_observation.json",
+        "results/ci/w10/final_push_observation.json",
+        "results/ci/w11/final_push_observation.json",
+        "results/ci/w13/final_push_observation.json",
+        "results/ci/w14/final_push_observation.json",
+        "results/ci/w15/final_push_observation.json",
+        "results/ci/w16/final_push_observation.json",
+        "results/ci/w5/final_push_observation.json",
+        "results/ci/w6/final_push_observation.json",
+        "results/ci/w8/final_push_observation.json",
+        "results/ci/w9/final_push_observation.json"
+      ],
+      "opens_results_ci": true,
+      "program_blobs": {
+        "scripts/w13_adversarial_audit.py": "2a4755d7809108175818aff59c6313dc771a1070"
+      },
+      "target": "w13-adversarial-audit-check"
+    },
+    {
+      "commands": [
+        "scripts/w14_adversarial_audit.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {
+        "generated_directory": 3
+      },
+      "opened_under_results_ci": [
+        "results/ci/__pycache__/final_head_evidence.cpython-312.pyc",
+        "results/ci/__pycache__/final_head_export.cpython-312.pyc",
+        "results/ci/__pycache__/final_head_tests.cpython-312.pyc"
+      ],
+      "opens_results_ci": true,
+      "program_blobs": {
+        "scripts/w14_adversarial_audit.py": "00e77ba48d4605c3f193d9beaf1e6279b6247c5d"
+      },
+      "target": "w14-adversarial-audit-check"
     },
     {
       "commands": [
@@ -1476,108 +1797,6 @@
     },
     {
       "commands": [
-        "results/ci/final_head_export_tracking.py check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {
-        "generated_directory": 15,
-        "program": 1
-      },
-      "opened_under_results_ci": [
-        "results/ci/__pycache__/final_head_evidence.cpython-312.pyc",
-        "results/ci/__pycache__/final_head_export.cpython-312.pyc",
-        "results/ci/__pycache__/final_head_tests.cpython-312.pyc",
-        "results/ci/__pycache__/final_head_transport.cpython-312.pyc",
-        "results/ci/final_head_export_tracking.py",
-        "results/ci/final_head_export_tracking/W16_EXPORT_TRACKING.json",
-        "results/ci/final_head_export_tracking/W16_EXPORT_TRACKING.md",
-        "results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json",
-        "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json",
-        "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/e2279b896e69798c.json",
-        "results/ci/final_head_local/b881778410975b6e172cf2c6d17b8ab668ac1cb4/50103f83d2c99900.json",
-        "results/ci/final_head_local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb.json",
-        "results/ci/final_head_local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9.json",
-        "results/ci/final_head_local/fb33f4917dcae57e57dde80903ae62dcb063365a/711052ca793f8435.json",
-        "results/ci/final_head_transport/observations/6f9c723da3f95358.json",
-        "results/ci/final_head_transport/observations/c93dccad6dcfbffc.json"
-      ],
-      "opens_results_ci": true,
-      "program_blobs": {
-        "results/ci/final_head_export_tracking.py": "17480b0be6d1aec82ea59c1cf8ae22991f4baf68"
-      },
-      "target": "final-head-export-tracking-check"
-    },
-    {
-      "commands": [
-        "scripts/owner_decision_execution_dossier.py --check",
-        "scripts/owner_operator_evidence_packet.py --check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/owner_decision_execution_dossier.py": "2522562555ec196bce78450c361aebdcf936e2d8",
-        "scripts/owner_operator_evidence_packet.py": "2545b3d7fa41e1403cc3687ef56053691f3ac4f8"
-      },
-      "target": "owner-decision-dossier-check"
-    },
-    {
-      "commands": [
-        "scripts/posthoc_h5_statistical.py --check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/posthoc_h5_statistical.py": "bd1e6b8aa7b0e84a6272fa9df3b4e906ccc13e24"
-      },
-      "target": "h5-statistical-check"
-    },
-    {
-      "commands": [
-        "results/ci/closure_endgame.py check --wave w17"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {
-        "generated_directory": 8,
-        "program": 3
-      },
-      "opened_under_results_ci": [
-        "results/ci/__pycache__/closing_record.cpython-312.pyc",
-        "results/ci/__pycache__/closure_fixedpoint.cpython-312.pyc",
-        "results/ci/__pycache__/closure_runbook.cpython-312.pyc",
-        "results/ci/__pycache__/final_head_evidence.cpython-312.pyc",
-        "results/ci/__pycache__/run_attempts.cpython-312.pyc",
-        "results/ci/closure_endgame.py",
-        "results/ci/closure_endgame/w17/ENDGAME.json",
-        "results/ci/closure_endgame/w17/OPERATOR_COMMANDS.md",
-        "results/ci/closure_endgame/w17/README.md",
-        "results/ci/closure_fixedpoint.py",
-        "results/ci/closure_runbook.py"
-      ],
-      "opens_results_ci": true,
-      "program_blobs": {
-        "results/ci/closure_endgame.py": "3c509a8d043805bbedae809f77a0fbf43dec0151"
-      },
-      "target": "closure-endgame-check"
-    },
-    {
-      "commands": [
-        "scripts/repro_pool_container_readiness.py check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/repro_pool_container_readiness.py": "130d59d1c1b136c99bd098b98f44c3e6e2734065"
-      },
-      "target": "repro-pool-container-readiness-check"
-    },
-    {
-      "commands": [
         "scripts/w17_adversarial_audit.py check"
       ],
       "exit_code": 0,
@@ -1594,19 +1813,6 @@
         "scripts/w17_adversarial_audit.py": "b221438fd6cb23f90412b414b4080ae970a2893b"
       },
       "target": "w17-adversarial-audit-check"
-    },
-    {
-      "commands": [
-        "scripts/repro_pool_execution_packet.py check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/repro_pool_execution_packet.py": "055d90049d0ca9252567a3f1593650cadf5ccb48"
-      },
-      "target": "repro-pool-execution-packet-check"
     },
     {
       "commands": [
@@ -1633,58 +1839,6 @@
     },
     {
       "commands": [
-        "scripts/lane_closedwave_debt.py check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/lane_closedwave_debt.py": "92a17b6841733a73a4583a59c929fd6af9db5468"
-      },
-      "target": "lane-closedwave-debt-check"
-    },
-    {
-      "commands": [
-        "scripts/lane_closedwave_readiness.py check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/lane_closedwave_readiness.py": "cea5e50a9a76745fcefd9ec97ab983d247f4246d"
-      },
-      "target": "lane-closedwave-readiness-check"
-    },
-    {
-      "commands": [
-        "scripts/repro_pool_operator_execution.py check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/repro_pool_operator_execution.py": "391316bfbb690e01ad36056c2a3754e8b7c2ef35"
-      },
-      "target": "repro-pool-operator-execution-check"
-    },
-    {
-      "commands": [
-        "scripts/fp_adjudication_execution_packet.py verify"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/fp_adjudication_execution_packet.py": "049fd1070d2fd6191ce7e034c89b8855afef3397"
-      },
-      "target": "fp-adjudication-execution-packet-verify"
-    },
-    {
-      "commands": [
         "scripts/w19_ready_verifier_audit.py check"
       ],
       "exit_code": 0,
@@ -1695,145 +1849,6 @@
         "scripts/w19_ready_verifier_audit.py": "77ca34a3acc1c03b55cf45c39ebafbdc58cf8b56"
       },
       "target": "w19-ready-verifier-audit-check"
-    },
-    {
-      "commands": [
-        "results/ci/ci_receipt_closure.py check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {
-        "generated_directory": 4,
-        "program": 1
-      },
-      "opened_under_results_ci": [
-        "results/ci/ci_receipt_closure.py",
-        "results/ci/ci_receipt_closure/CI_RECEIPT_CLOSURE.json",
-        "results/ci/ci_receipt_closure/OPERATOR_COMMANDS.md",
-        "results/ci/ci_receipt_closure/README.md",
-        "results/ci/ci_receipt_closure/W19_EXACT_FETCH_DRY_RUN.json"
-      ],
-      "opens_results_ci": true,
-      "program_blobs": {
-        "results/ci/ci_receipt_closure.py": "b68e94edd0ab8c8e2d4457c26804e4614d1a595d"
-      },
-      "target": "ci-receipt-closure-check"
-    },
-    {
-      "commands": [
-        "scripts/publication_evidence_package.py check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/publication_evidence_package.py": "39c6c14291a4d7a587a22e8cba2ad17daa2dd53c"
-      },
-      "target": "publication-evidence-package-check"
-    },
-    {
-      "commands": [
-        "scripts/fp_adjudication_execution_packet.py --check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/fp_adjudication_execution_packet.py": "049fd1070d2fd6191ce7e034c89b8855afef3397"
-      },
-      "target": "fp-adjudication-execution-packet-check"
-    },
-    {
-      "commands": [
-        "scripts/repro_pool_w20_currenthead_evidence.py check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/repro_pool_w20_currenthead_evidence.py": "c098fef1f941c54187fb09de4a32319a5842d241"
-      },
-      "target": "repro-pool-w20-currenthead-evidence-check"
-    },
-    {
-      "commands": [
-        "scripts/repro_pool_w21_currenthead_evidence.py check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/repro_pool_w21_currenthead_evidence.py": "fdef5de86ae4e43278a0fa24262e1f6fa2a6a3a1"
-      },
-      "target": "repro-pool-w21-currenthead-evidence-check"
-    },
-    {
-      "commands": [
-        "scripts/thirdparty_w21_readiness.py check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/thirdparty_w21_readiness.py": "39e1470c761a8531b3c6b91d0a073d7b3ef4360f"
-      },
-      "target": "thirdparty-w21-readiness-check"
-    },
-    {
-      "commands": [
-        "scripts/fp_adjudication_blind_workflow.py verify"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/fp_adjudication_blind_workflow.py": "180c2af74ae6ab2620d400d8258ebaeece0ce297"
-      },
-      "target": "fp-adjudication-blind-workflow-verify"
-    },
-    {
-      "commands": [
-        "scripts/repro_pool_w22_currenthead_evidence.py check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/repro_pool_w22_currenthead_evidence.py": "20c891566409031bffa10d65704060638eb90ecf"
-      },
-      "target": "repro-pool-w22-currenthead-evidence-check"
-    },
-    {
-      "commands": [
-        "scripts/hosted_container_dispatch_intake.py check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/hosted_container_dispatch_intake.py": "43652370eb287e342fb63faf6599044853e00706"
-      },
-      "target": "hosted-container-dispatch-intake-check"
-    },
-    {
-      "commands": [
-        "scripts/thirdparty_execution_proof.py check"
-      ],
-      "exit_code": 0,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/thirdparty_execution_proof.py": "f5ddb1735a5415d886459532a1bbd7384db83f2e"
-      },
-      "target": "thirdparty-execution-proof-check"
     }
   ],
   "what": "each check target's recipe run as `python <program> <args>` under an audit hook that lists the files under results/ci/ opened by that process and by every Python process it started (the hook of D167, scripts/slot_guard.py); not a validation run"

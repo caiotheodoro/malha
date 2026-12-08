@@ -1,0 +1,86 @@
+name: repro-pool-container-w24-worker
+
+# Branch-scoped hosted execution for the wave-24 worker lane
+# HEAVY_ALLOWED-container-hosted-thirdparty-reproduction. This is deliberately
+# not workflow_dispatch machinery: GitHub does not register a manual workflow
+# that exists only on this worker branch. The push trigger is confined to this
+# worker branch, and the job is further gated by an explicit commit-message
+# token so ordinary evidence-preservation pushes do not rerun the container.
+# The job runs the sample scope only with one pool worker. It never claims
+# third-party execution; the uploaded receipt is evidence only after intake.
+
+on:
+  push:
+    branches:
+      - "hillclimb/w24/malha-HEAVY_ALLOWED-container-hosted-thirdparty-reproduction"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repro-pool-container-w24-worker-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  hosted-container-sample:
+    if: contains(github.event.head_commit.message, '[hosted-container-sample]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate the exact execution boundary
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          test "${{ github.ref }}" = "refs/heads/hillclimb/w24/malha-HEAVY_ALLOWED-container-hosted-thirdparty-reproduction"
+          grep -q '^HARNESS_VERSION = 3$' scripts/repro_pool_container.py
+
+      - name: Build the exact-commit image
+        run: python3 scripts/repro_pool_container.py build
+
+      - name: Run the sample pool check in the exact inspected image
+        id: container_run
+        continue-on-error: true
+        run: |
+          mkdir -p results/generated/repro_pool_container
+          python3 scripts/repro_pool_container.py run --cpus 2 --workers 1 \
+            --out results/generated/repro_pool_container/hosted_container_receipt.json
+
+      - name: Validate the receipt shape
+        if: always()
+        run: |
+          test -f results/generated/repro_pool_container/hosted_container_receipt.json
+          python3 scripts/repro_pool_container.py check \
+            --receipt results/generated/repro_pool_container/hosted_container_receipt.json
+
+      - name: Enforce the hosted sample outcome
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("results/generated/repro_pool_container/hosted_container_receipt.json")
+          receipt = json.loads(path.read_text())
+          if receipt.get("outcome") != "reproduced_sample":
+              raise SystemExit(f"container outcome is {receipt.get('outcome')!r}, not 'reproduced_sample'")
+          if receipt.get("pool_scope") != "sample":
+              raise SystemExit("the receipt is not sample-scoped")
+          if (receipt.get("runner") or {}).get("kind") != "github-actions":
+              raise SystemExit("the receipt does not carry GitHub-hosted runner metadata")
+          if ((receipt.get("run") or {}).get("workers")) != 1:
+              raise SystemExit("the receipt does not record the one-worker execution boundary")
+          PY
+
+      - name: Upload the hosted container receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: w24-worker-container-sample-receipt-${{ github.sha }}-${{ github.run_id }}
+          path: results/generated/repro_pool_container/
+          if-no-files-found: error

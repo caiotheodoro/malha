@@ -62,7 +62,7 @@ def test_the_committed_wave20_operator_artifacts_are_bound_and_exact():
     assert binding["counts_as"]["third_party_execution"] is False
 
 
-def test_the_wave20_matrix_records_exact_sample_and_keeps_full_hosted_thirdparty_absent():
+def test_the_wave20_matrix_records_exact_sample_and_separates_later_hosted_evidence():
     assert W.matrix_problems() == []
     assert W.semantic_problems() == []
     matrix = json.loads(W.MATRIX.read_text())
@@ -71,11 +71,11 @@ def test_the_wave20_matrix_records_exact_sample_and_keeps_full_hosted_thirdparty
     assert claims["exact_reference_sample_local_container_reproduction"] is True
     assert claims["exact_reference_full_pool_local_container_reproduction"] is False
     assert claims["any_tracked_full_pool_container_reproduction"] is True
-    assert claims["hosted_container_reproduction_in_tracked_container_receipts"] is False
+    assert claims["hosted_container_reproduction_in_tracked_container_receipts"] is True
     assert claims["third_party_container_reproduction_in_tracked_container_receipts"] is False
     absent = claims["tracked_container_evidence_absent_at_reference"]
     assert "full_pool_container_reproduction" in absent
-    assert "hosted_execution" in absent
+    assert "hosted_execution" not in absent
     assert "third_party_execution" in absent
     row = next(r for r in matrix["rows"] if r["file"].endswith("container_receipt_w20_operator_sample.json"))
     assert row["reference_relation"] == "exact_reference_commit"
@@ -84,6 +84,12 @@ def test_the_wave20_matrix_records_exact_sample_and_keeps_full_hosted_thirdparty
     assert "full_pool_reproduction" in row["never_evidence_for"]
     assert "hosted_execution" in row["never_evidence_for"]
     assert "third_party_execution" in row["never_evidence_for"]
+    hosted = next(r for r in matrix["rows"] if r["file"].endswith("container_receipt_w24_hosted_sample.json"))
+    assert hosted["runner_kind"] == "github-actions"
+    assert hosted["reference_relation"] == "same_inputs_as_reference"
+    assert hosted["evidence_class"] == "current_input_sample_hosted_container"
+    assert hosted["counts_as_full_pool_reproduction"] is False
+    assert "third_party_execution" in hosted["never_evidence_for"]
 
 
 def test_the_lane_check_cli_is_offline_green_and_the_custom_packet_dry_run_creates_nothing(tmp_path):
@@ -92,7 +98,8 @@ def test_the_lane_check_cli_is_offline_green_and_the_custom_packet_dry_run_creat
                        capture_output=True, text=True, check=False)
     assert r.returncode == 0, r.stderr
     assert "exact wave-20-head local sample" in r.stdout
-    assert "exact-reference full-pool evidence, hosted execution and third-party execution remain absent" in r.stdout
+    assert "exact-reference full-pool and third-party evidence remain absent" in r.stdout
+    assert "separate wave-24 hosted sample remains current-input non-exact" in r.stdout
 
     operator = ROOT / "scripts" / "repro_pool_operator_execution.py"
     workdir = tmp_path / "scratch"

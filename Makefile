@@ -9,6 +9,7 @@
         repro-pool-w20-currenthead-evidence-build repro-pool-w20-currenthead-evidence-check \
         repro-pool-w21-currenthead-evidence-build repro-pool-w21-currenthead-evidence-check \
         repro-pool-w22-currenthead-evidence-build repro-pool-w22-currenthead-evidence-check repro-pool-w22-currenthead-local-full \
+        hosted-container-push-execution-check \
         hosted-container-dispatch-intake-observe hosted-container-dispatch-intake hosted-container-dispatch-intake-check \
         thirdparty-w21-readiness thirdparty-w21-readiness-check \
         thirdparty-execution-proof thirdparty-execution-proof-check \
@@ -215,13 +216,13 @@ repro-pool-operator-execution-check:  ## D273: the committed wave-18 local sampl
 repro-pool-w20-currenthead-evidence-build:  ## D286: write the exact wave-20-head execution packet and evidence matrix only; runs no docker, no API and no world regeneration
 	uv run python scripts/repro_pool_w20_currenthead_evidence.py write-static-inputs
 
-repro-pool-w20-currenthead-evidence-check:  ## D286: exact wave-20-head local sample evidence is bound and full-pool/hosted/third-party evidence stays absent; runs no docker, no API and no world regeneration
+repro-pool-w20-currenthead-evidence-check:  ## D286/D315: exact wave-20-head local sample evidence is bound, exact full-pool/third-party absences hold, and the wave-24 hosted row stays non-exact sample evidence; offline
 	uv run python scripts/repro_pool_w20_currenthead_evidence.py check
 
 repro-pool-w21-currenthead-evidence-build:  ## D298: write the exact wave-21-head execution packet and evidence matrix only; runs no docker, no API and no world regeneration
 	uv run python scripts/repro_pool_w21_currenthead_evidence.py write-static-inputs
 
-repro-pool-w21-currenthead-evidence-check:  ## D298: exact wave-21-head local sample evidence is bound and full-pool/hosted/third-party evidence stays absent; runs no docker, no API and no world regeneration
+repro-pool-w21-currenthead-evidence-check:  ## D298/D315: exact wave-21-head local sample evidence is bound, exact full-pool/third-party absences hold, and the wave-24 hosted row stays non-exact sample evidence; offline
 	uv run python scripts/repro_pool_w21_currenthead_evidence.py check
 
 hosted-container-dispatch-intake-observe:  ## D311: read-only pinned observation of GitHub workflow registration and remote heads; never dispatches, writes a remote ref or starts a container
@@ -230,7 +231,7 @@ hosted-container-dispatch-intake-observe:  ## D311: read-only pinned observation
 hosted-container-dispatch-intake:  ## D311: write the deterministic hosted/manual container dispatch intake report from the pinned observation; no network, docker or world regeneration
 	uv run python scripts/hosted_container_dispatch_intake.py write
 
-hosted-container-dispatch-intake-check:  ## D311: intake artifacts are the deterministic readiness-only rendering; no hosted container execution or pool reproduction is claimed
+hosted-container-dispatch-intake-check:  ## D311: intake artifacts are the deterministic readiness-only rendering; the intake itself claims no hosted execution or pool reproduction
 	uv run python scripts/hosted_container_dispatch_intake.py check
 
 thirdparty-w21-readiness:  ## D298: write the exact wave-21-head third-party replication readiness packet only; clones nothing, runs no validation, docker, container or world
@@ -242,11 +243,14 @@ thirdparty-w21-readiness-check:  ## D298: exact wave-21-head third-party readine
 repro-pool-w22-currenthead-evidence-build:  ## D310: write the exact wave-22-head execution packet, prior-sample harvest and evidence matrix only; runs no docker, no API and no world regeneration
 	uv run python scripts/repro_pool_w22_currenthead_evidence.py write-static-inputs
 
-repro-pool-w22-currenthead-evidence-check:  ## D310: exact wave-22-head bounded local full-pool evidence is bound; prior sample is never promoted and hosted/third-party evidence stays absent; runs no docker, no API and no world regeneration
+repro-pool-w22-currenthead-evidence-check:  ## D310/D315: exact wave-22-head bounded local full-pool evidence is bound; prior sample is never promoted, third-party evidence stays absent, and the wave-24 hosted row stays non-exact sample evidence; offline
 	uv run python scripts/repro_pool_w22_currenthead_evidence.py check
 
 repro-pool-w22-currenthead-local-full:  ## D310: execute the exact wave-22-head bounded local full-pool container measurement (heavy; explicit; CPUS/WORKERS capped at 2 in the lane wrapper)
 	uv run python scripts/repro_pool_w22_currenthead_evidence.py local-full --execute --cpus $${CPUS:-2} --workers $${WORKERS:-2}
+
+hosted-container-push-execution-check:  ## D315: the preserved GitHub-hosted exact-commit sample container receipt is bound to completed successful Actions observations; never full-pool or third-party evidence; offline
+	uv run python scripts/hosted_container_push_execution.py check
 
 thirdparty-execution-proof:  ## D312: write the third-party packet execution-proof contract only; clones nothing, runs no validation, docker, container, world or rehearsal
 	uv run python scripts/thirdparty_execution_proof.py write

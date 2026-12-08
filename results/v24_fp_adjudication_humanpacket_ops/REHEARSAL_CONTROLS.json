@@ -1,0 +1,113 @@
+{
+ "decision": "D315",
+ "evidential_status": "temporary fixture control evidence; no human label, adjudication or owner decision exists",
+ "fixture_boundary": {
+  "aliases_hashed_before_use": true,
+  "no_file_content_read_by_path_scanner": true,
+  "no_real_item_id_used": true,
+  "repository_review_files_written": 0
+ },
+ "generated_by": "scripts/fp_adjudication_humanpacket_ops.py",
+ "kind": "humanpacket_operational_rehearsal_controls",
+ "ok": true,
+ "rows": [
+  {
+   "id": "R01_valid_custody_chain",
+   "observed": {
+    "n_events": 4,
+    "problem_count": 0,
+    "writes": []
+   },
+   "ok": true,
+   "what": "a fixture issue/acknowledge/return/retire chain validates by hash order"
+  },
+  {
+   "id": "R02_raw_recipient_alias_refused",
+   "observed": {
+    "problem_codes": [
+     "C09"
+    ]
+   },
+   "ok": true,
+   "what": "a non-digest recipient identifier is refused before custody use"
+  },
+  {
+   "id": "R03_judgment_field_refused",
+   "observed": {
+    "problem_codes": [
+     "C02",
+     "C04"
+    ]
+   },
+   "ok": true,
+   "what": "a custody event carrying a judgment-shaped field is outside the contract"
+  },
+  {
+   "id": "R04_out_of_order_chain_refused",
+   "observed": {
+    "problem_codes": [
+     "H03",
+     "H04",
+     "H07"
+    ]
+   },
+   "ok": true,
+   "what": "swapping issue and acknowledgment breaks the custody hash chain"
+  },
+  {
+   "id": "R05_clean_adjudicator_tree_shape",
+   "observed": {
+    "n_files": 4,
+    "problem_count": 0,
+    "reads_file_content": false
+   },
+   "ok": true,
+   "what": "a path-only adjudicator handoff shape with no key/truth/review file passes preflight"
+  },
+  {
+   "id": "R06_contaminated_adjudicator_tree_refused",
+   "observed": {
+    "problem_codes": [
+     "P02",
+     "P03",
+     "P06",
+     "P07"
+    ]
+   },
+   "ok": true,
+   "what": "truth and reconciliation contamination is refused by the adjudicator preflight"
+  },
+  {
+   "id": "R07_cross_role_material_refused",
+   "observed": {
+    "problem_codes": [
+     "P04",
+     "P05"
+    ]
+   },
+   "ok": true,
+   "what": "adjudication key/worksheet material cannot ride in a first-rater packet handoff"
+  },
+  {
+   "id": "R08_live_tree_remains_pre_label",
+   "observed": {
+    "current_state": "no_human_review_started",
+    "n_present_triggers": 0,
+    "pre_label_state": true
+   },
+   "ok": true,
+   "what": "the rehearsal leaves and finds the real tree without owner/rater/review files"
+  },
+  {
+   "id": "R09_cascade_control_matrix_holds",
+   "observed": {
+    "control_count": 6,
+    "failed_control_count": 0
+   },
+   "ok": true,
+   "what": "trigger mapping, monotonic refresh obligations and never-automatic boundaries hold"
+  }
+ ],
+ "schema": "malha-w24-fp-adjudication-humanpacket-ops-1",
+ "status": "post_hoc"
+}

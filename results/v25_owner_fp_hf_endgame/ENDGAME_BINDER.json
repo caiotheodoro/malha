@@ -1096,13 +1096,13 @@
    "sha256": "fdfccc976f3124ccb550236b1634c5750a41966d2f3eff30f50c56c940881707"
   },
   "release_exact_finalhead_alignment": {
-   "bytes": 46310,
+   "bytes": 334924,
    "decision": "D308",
    "generated_by": "scripts/release_exact_finalhead_alignment.py",
    "path": "results/release/exact_finalhead_alignment.json",
    "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
    "schema": "malha-release-exact-finalhead-alignment/2",
-   "sha256": "cebb1bbd2116db3eb8661b6fdb698fe7ee694af34d5c5047e618f1cf7be63948"
+   "sha256": "56f38dd5828007607fff63b3790c8f6082daafb514c08a0bc941b009c73f4c1a"
   },
   "release_publication_evidence_package": {
    "bytes": 62818,

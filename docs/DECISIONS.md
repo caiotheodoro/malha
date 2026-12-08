@@ -25417,3 +25417,74 @@ does not erase or rewrite stored red or green evidence as evidence, close or
 validate any wave, execute reproduction or an experiment, adjudicate a false
 positive, make an owner decision, or perform a release, tag, upload,
 publication or pull-request action.
+
+## D338 — wave-26 lane `hf-exactfinalhead-releasealignment-endgame` — POST HOC: the exact-final-head cascade/provenance is refreshed after the terminal green hosted validation of the wave-25 integrated head, while the release/HF artifacts remain ancestor-source artifacts that are not exact-final-head publication evidence, and nothing is uploaded, tagged, published or decided (2026-12-08)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no owner decision,
+human adjudication, external attestation, tag, upload, publication, arXiv
+submission or pull request was made, and no registered point, interval,
+decision or scientific status changes. The lane pushed only its own worker
+branch. It did not move `main`, a release ref, an integrated branch or the
+wave-17 branch.
+
+- **Verifier finding addressed.** The independent wave-25 verifier report's
+  nonblocking finding 6 records that the release/HF artifacts intentionally
+  name ancestor source `ff47424db0b703f8fad47f864426ba9cdaf36010` and are not
+  exact-final-head publication evidence, and its nonblocking finding 10 records
+  that successor documents must use the terminal green run `48049938119`
+  rather than the cutoff-pending state. This lane refreshes the
+  exact-final-head cascade/provenance to that terminal green state. It does
+  not republish, rebuild, retag or redescribe the release/HF artifacts, and it
+  does not close the finding: the artifacts remain ancestor-source artifacts
+  by design until an authorized owner act outside the repository says
+  otherwise, which did not occur.
+- **Byte-stored green intake evidence.** GitHub Actions run `48049938119` of
+  the `repro` workflow completed successfully at exactly the wave-25
+  integrated final head `888beb69f653aeb1b3b4a30112df14af17df563c`. The lane's
+  intake program `scripts/hosted_validation_w25_exactfinalhead_green_evidence.py`
+  read only the GitHub REST API, validated artifact zip digests against the
+  API metadata and receipt commit/content pins, and stored the two uploaded
+  validation receipt files byte-for-byte under
+  `results/repro/hosted_validation_w25_exactfinalhead_green/`. The offline
+  binding recomputes both tier verdicts from those bytes: both tiers green,
+  zero failing tests, zero steps not passed, zero jobs not succeeded. Every
+  count in the binding is generated from the stored receipt bytes; none is
+  transcribed. E-mail addresses inside pinned API payloads are redacted by the
+  intake program. The binding is green hosted validation evidence of that
+  exact commit only: it is not container reproduction evidence, not
+  third-party or independent-operator execution, not release-order closure,
+  not exact-final-head publication evidence for the release/HF artifacts, and
+  not evidence for any other commit.
+- **Cascade/provenance refresh.** `scripts/release_exact_finalhead_alignment.py`
+  gains the D338 wave-25 cascade section in
+  `results/release/exact_finalhead_alignment.json` and
+  `docs/EXACT_FINALHEAD_ALIGNMENT.md`. The section measures the immutable git
+  relation between the ancestor source and the wave-25 exact final head,
+  exposes the per-commit integration cascade as neutral evidence, reads the
+  HF builder fixed-point receipt and publication-package boundary stored
+  inside that head, and cross-checks the green binding: the pinned run is the
+  terminal run of the exact commit, the recomputed content-tree hash matches
+  the commit, and every owner/publication execution flag remains false. The
+  measurement is honestly negative where it is negative: the D107 source
+  digests of the ancestor source and the wave-25 head are not equal, because
+  non-release paths moved across the intervening waves, so the release input
+  is not even D107-source-aligned with the wave-25 head. That negative state
+  is reported, not hidden, and it strengthens rather than weakens the boundary
+  that the committed artifacts are not exact-final-head publication evidence.
+- **Boundaries preserved.** Nothing in this lane moves release source or index
+  bytes, transfers a preserved receipt slot, closes release ordering or any
+  wave, redeems the wave-24 red evidence, manufactures third-party or
+  independent execution, or authorizes publication. Release ordering remains
+  STALE/OPEN; wave 17 remains open; owner decisions, attestations,
+  external-evidence slots and human false-positive adjudication remain open.
+  The lane read the GitHub API read-only for intake; it wrote nothing remote
+  beyond its own worker branch.
+
+Reversal clause: revert this lane's commits and this entry, restoring the
+wave-25 integrated head. Reversal does not erase or rewrite stored red or
+green evidence as evidence, close or validate any wave, execute reproduction
+or an experiment, adjudicate a false positive, make an owner decision, or
+perform a release, tag, upload, publication or pull-request action.

@@ -337,3 +337,116 @@ def test_wave24_validate_refuses_cascade_overclaims_and_inconsistent_derivations
         "status"
     ] = "contradicted"
     assert any("release_input_is_d107_source_aligned" in e for e in aln.validate_wave24_cascade(bad))
+
+
+W25_HEAD = "888beb69f653aeb1b3b4a30112df14af17df563c"
+W25_SOURCE = "ff47424db0b703f8fad47f864426ba9cdaf36010"
+CASCADE25 = REPORT["wave25_exact_finalhead_green_cascade"]
+
+
+def test_wave25_cascade_measures_the_ff474_relation_honestly_without_publication_evidence():
+    assert CASCADE25["decision"] == "D338"
+    assert CASCADE25["lane"] == "hf-exactfinalhead-releasealignment-endgame"
+    assert CASCADE25["exact_final_head"]["commit"] == W25_HEAD
+    assert CASCADE25["artifact_source_reading"]["source_commit"] == W25_SOURCE
+    assert CASCADE25["artifact_source_reading"]["github_and_hf_indexes_name_same_source"] is True
+    assert CASCADE25["artifact_source_reading"]["indexes_are_read_from_the_exact_final_head_git_object"] is True
+
+    rel = CASCADE25["relation"]
+    assert rel["source_is_ancestor_of_exact_final_head"] is True
+    assert rel["same_commit"] is False
+    assert rel["same_tree"] is False
+    assert rel["commit_count_from_source_to_exact_final_head"] == len(
+        rel["commits_from_source_to_exact_final_head"]
+    )
+    # The wave-25 measurement is honestly negative: many non-release paths
+    # moved between ff474 and the integrated head, so the release input is
+    # not D107-source-aligned with it.  The negative state stays visible.
+    assert rel["d107_source_digest"]["equal"] is False
+    assert rel["packaged_tree_digest"]["equal"] is False
+    assert rel["alignment_state"] == "not_aligned_as_measured_here"
+    assert rel["unclassified_source_movements"]
+    assert rel["all_changes_are_release_layers_or_downstream_evidence"] is False
+    assert CASCADE25["evidence_meaning"]["exact_final_head_publication_evidence"] is False
+    assert CASCADE25["evidence_meaning"]["hypothetical_exact_head_rebuild_byte_equality"] is False
+    claims = CASCADE25["claim_boundary"]
+    assert claims["release_artifacts_are_exact_final_head_publication_evidence"]["status"] == "contradicted"
+    assert claims["alignment_evidence_closes_the_release_order"]["status"] == "contradicted"
+    assert claims["owner_action_or_upload_is_authorized"]["status"] == "contradicted"
+
+
+def test_wave25_green_binding_is_terminal_exact_head_and_never_publication_or_owner_evidence():
+    green = CASCADE25["green_validation_binding"]
+    assert green["schema"] == "malha-hosted-validation-w25-exactfinalhead-green/1"
+    assert green["decision"] == "D338"
+    assert green["run"]["id"] == 48049938119
+    assert green["run"]["commit"] == W25_HEAD
+    assert green["run"]["conclusion"] == "success"
+    assert green["verdict"] == "green"
+    assert green["tests_verdict"] == "green"
+    assert green["failing_test_count"] == 0
+    assert green["steps_not_passed"] == []
+    assert green["jobs_not_succeeded"] == []
+    assert len(green["tiers"]) == 2
+    assert all(t["receipt_stored"] and t["green"] and t["tests_green"] for t in green["tiers"])
+    assert all(isinstance(t["tests_passed"], int) for t in green["tiers"])
+    counts = green["counts_as"]
+    assert counts["green_validation_evidence"] is True
+    assert counts["red_validation_evidence"] is False
+    assert counts["container_reproduction_evidence"] is False
+    assert counts["exact_final_head_publication_evidence_for_release_artifacts"] is False
+    assert counts["evidence_for_any_other_commit"] is False
+    assert counts["independent_or_third_party_execution"] is False
+    assert counts["release_order_closure"] is False
+    assert counts["upload_tag_publication_or_owner_decision"] is False
+    assert green["binding_is_post_head_intake_evidence_not_a_head_object"] is True
+
+    agreement = CASCADE25["cross_artifact_agreement"]
+    assert agreement["green_binding_is_for_the_exact_final_head"] is True
+    assert agreement["green_binding_run_is_the_terminal_hosted_run"] is True
+    assert agreement["green_binding_verdict_is_green_in_both_tiers"] is True
+    assert agreement["green_binding_content_tree_matches_the_exact_final_head"] is True
+    assert agreement["green_evidence_is_not_publication_container_closure_or_owner_evidence"] is True
+    assert agreement["no_owner_action_or_publication_state_is_true"] is True
+    assert agreement["publication_package_names_the_same_ancestor_source"] is True
+
+
+def test_wave25_per_commit_cascade_is_explicit_and_owner_boundary_is_false():
+    chain = CASCADE25["commit_cascade"]
+    assert chain["commits_are_read_from_immutable_git_objects"] is True
+    rows = chain["rows"]
+    assert len(rows) == CASCADE25["relation"]["commit_count_from_source_to_exact_final_head"]
+    assert rows[-1]["commit"] == W25_HEAD
+    assert all(value is False for value in CASCADE25["owner_and_upload_boundary"].values())
+    reading = CASCADE25["reading"]
+    joined = " ".join(reading["does_not_support"])
+    assert "exact-final-head publication evidence" in joined
+    assert "release-order closure" in joined
+    assert "owner authorization" in joined
+    assert "container reproduction" in joined
+
+
+def test_wave25_validate_refuses_green_or_publication_overclaims():
+    bad = copy.deepcopy(REPORT)
+    bad["wave25_exact_finalhead_green_cascade"]["green_validation_binding"]["verdict"] = "red"
+    assert aln.validate_report(bad)
+
+    bad = copy.deepcopy(REPORT)
+    bad["wave25_exact_finalhead_green_cascade"]["green_validation_binding"]["counts_as"][
+        "exact_final_head_publication_evidence_for_release_artifacts"
+    ] = True
+    assert aln.validate_report(bad)
+
+    bad = copy.deepcopy(REPORT)
+    bad["wave25_exact_finalhead_green_cascade"]["green_validation_binding"]["counts_as"][
+        "release_order_closure"
+    ] = True
+    assert aln.validate_report(bad)
+
+    bad = copy.deepcopy(REPORT)
+    bad["wave25_exact_finalhead_green_cascade"]["owner_and_upload_boundary"]["huggingface_uploaded"] = True
+    assert aln.validate_report(bad)
+
+    bad = copy.deepcopy(REPORT)
+    del bad["wave25_exact_finalhead_green_cascade"]
+    assert any("wave-25" in e for e in aln.validate_report(bad))

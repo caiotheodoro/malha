@@ -24755,3 +24755,69 @@ red or green evidence as evidence, close or validate any wave, execute
 reproduction or an experiment, adjudicate a false positive, make an owner
 decision, or perform a release, tag, upload, publication or pull-request
 action.
+## D327 — wave-25 lane `thirdparty-executionproof-stale-cascade-repair` — POST HOC: the wave-21 third-party execution-proof cascade is lawfully regenerated against the refreshed readiness input without hiding red hosted evidence (2026-12-08)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no owner decision,
+human adjudication, attestation, external-evidence slot, tag, upload,
+publication, arXiv submission or pull request was made, and no registered point,
+interval, decision or scientific status changes. This entry does not close wave
+17, wave 23 or wave 24, does not transfer a receipt slot, does not close release
+ordering, and does not manufacture hosted, third-party, other-machine or
+exact-current-head reproduction evidence.
+
+- **Authoritative defect.** The wave-24 independent verifier report
+  `w24-reports/malha-verifier.md` was read first and treated as authoritative
+  for this lane. Its second numbered blocking finding is accepted: final commit
+  `b19087098e62f84b787a640edf77c242f09b812b` refreshed
+  `results/repro/thirdparty_readiness_w21/THIRD_PARTY_REPLICATION_READINESS.json`,
+  changing that input's SHA-256 to
+  `22407bfdc7654b6474244c6b60a0cff7786e5b2339d568a9c3f9ee5b946e4c83`, while the
+  committed execution proof still embedded
+  `8a4646b9ab59c1df5348e90bb9120b6fc1428af6e9edd4ec2c7d47a024157be7`. That made
+  `scripts/thirdparty_execution_proof.py check` red and made the receipt-tier
+  member `thirdparty-execution-proof-check` red. This was a generated-cascade
+  staleness defect, not third-party execution evidence and not an environmental
+  failure.
+- **Lawful regeneration.** `results/repro/thirdparty_execution_proof/THIRD_PARTY_EXECUTION_PROOF.json`
+  was regenerated only by the owning program,
+  `python3 scripts/thirdparty_execution_proof.py write`. No proof byte was
+  edited by hand. The regenerated proof embeds the actual readiness hash
+  `22407bfdc7654b6474244c6b60a0cff7786e5b2339d568a9c3f9ee5b946e4c83`; its
+  readiness state remains `readiness_only_not_executed`, and every evidence
+  boundary remains non-promoting. The generated index byte-count fixed point is
+  exact: the committed index's `index_file.bytes` field equals the file size.
+- **Controls repaired, not weakened.** The pre-existing proof controls were not
+  removed or relaxed. The stale/overclaiming artifact control, deterministic
+  byte comparison, synthetic scratch rehearsal, negative intake controls and
+  lane-tier placement rules remain intact. The focused member probe of
+  `thirdparty-execution-proof-check` now exits zero and opens nothing under
+  `results/ci/`; this is a focused control result, not a full receipt-tier run.
+- **Red evidence preserved.** The terminal red hosted evidence for wave 23 and
+  wave 24 remains stored and disclosed. Nothing in this lane rewrites a red
+  receipt as green, deletes a hosted observation, or treats regeneration of a
+  later proof contract as validation of any earlier red head.
+- **Focused validation boundary.** Focused commands run for this lane were:
+  `python3 scripts/thirdparty_execution_proof.py check`,
+  `python3 scripts/thirdparty_w21_readiness.py check`,
+  `python -m pytest -q tests/test_thirdparty_execution_proof.py` with the
+  existing sibling virtual-environment interpreter (read-only reuse; no dependency
+  installation), `python3 scripts/lane_check_tier.py --check`,
+  `python3 scripts/lane_check_tier.py probe --only thirdparty-execution-proof-check`,
+  and the decision-metadata, append-only, frozen-base and provider-id hygiene
+  gates with the same sibling interpreter. They passed in this worker checkout.
+  A first attempt at the decision-metadata gate under the system Python is not
+  evidence either way: that interpreter is too old for the gate's `datetime.UTC`
+  use, so the gate was rerun with the existing sibling Python 3.12 environment.
+  No full test suite, broad validation, multi-clone reproduction, container
+  execution, provider call, owner action or hosted mutation was run. Exact-head
+  validation of this repaired wave-25 lane head remains owed to integration.
+
+Reversal clause: delete this entry and restore
+`results/repro/thirdparty_execution_proof/THIRD_PARTY_EXECUTION_PROOF.json` to
+its wave-24 integrated bytes. Reversal does not erase or rewrite stored red or
+green evidence as evidence, close or validate any wave, execute reproduction or
+an experiment, adjudicate a false positive, make an owner decision, or perform a
+release, tag, upload, publication or pull-request action.

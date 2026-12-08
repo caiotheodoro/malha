@@ -351,6 +351,34 @@
     "other_machines",
     "third_party_execution"
    ]
+  },
+  {
+   "file": "results/repro/pool_env/container_receipt_w26_hosted_full.json",
+   "receipt_sha256": "3af913927242ea2b8206a8a4517c4cd5a3e8b409d3ca491e638a41784761ccaf",
+   "receipt_problems": [],
+   "git_commit": "537ea1fefc3de9433682fb43659dba851e30799f",
+   "harness_version": 3,
+   "outcome": "reproduced_full",
+   "requested_scope": "full",
+   "effective_scope": "full",
+   "runner_kind": "github-actions",
+   "worlds_regenerated": 270,
+   "worlds_matching": 270,
+   "exact_inspected_image_reference": true,
+   "counts_as_full_pool_reproduction": true,
+   "reference_relation": "same_inputs_as_reference",
+   "exact_reference_commit": false,
+   "inputs_current_at_reference": true,
+   "input_changes_at_reference": [],
+   "evidence_class": "current_input_full_hosted_container",
+   "may_be_cited_as": [
+    "current_input_full_hosted_container"
+   ],
+   "never_evidence_for": [
+    "commits_later_than_the_receipt",
+    "other_machines",
+    "third_party_execution"
+   ]
   }
  ],
  "claims": {
@@ -376,7 +404,7 @@
   "Same inputs means none of input_paths differs between the receipt commit and the reference; it does not mean the container was built or run at the reference commit.",
   "Exact reference evidence requires the receipt's git_commit to equal the reference commit; a current-input receipt of an earlier commit is not exact evidence.",
   "Exact and current-input full-pool aggregates are runner-specific; an any-runner aggregate never reattributes hosted execution as local or local execution as hosted.",
-  "Hosted and third-party fields here describe container evidence in the tracked container receipts. They do not judge Actions API corroboration, which the D321, D336 and D342 bindings handle separately.",
+  "Hosted and third-party fields here describe container evidence in the tracked container receipts. They do not judge Actions API corroboration, which the D321, D336, D342 and D356 bindings handle separately.",
   "The matrix does not judge non-container pool reports or hosted validation receipts; its full-pool absence is specifically the absence of full-pool container evidence."
  ]
 }

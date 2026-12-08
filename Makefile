@@ -262,6 +262,9 @@ hosted-container-exactw24-full-execution-check:  ## D336: the preserved GitHub-h
 hosted-validation-w25-trigger-red-evidence-check:  ## D336: the byte-stored ordinary repro run of the wave-25 trigger commit is red validation evidence only; never green, container, wave-24 or later-commit evidence; offline
 	uv run python scripts/hosted_validation_w25_trigger_red_evidence.py check
 
+hosted-validation-w25-exactfinalhead-green-evidence-check:  ## D338: the byte-stored ordinary repro run of the wave-25 exact final head is green validation evidence only; never container, publication, release-closure, other-commit or owner evidence; offline
+	uv run python scripts/hosted_validation_w25_exactfinalhead_green_evidence.py check
+
 thirdparty-execution-proof:  ## D312: write the third-party packet execution-proof contract only; clones nothing, runs no validation, docker, container, world or rehearsal
 	uv run python scripts/thirdparty_execution_proof.py write
 

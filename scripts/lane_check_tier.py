@@ -274,6 +274,11 @@ TABLE = [
         "final-head machinery under results/ci/, so it is blocked from the receipt tier it otherwise fits; "
         "runs no network or validation; seconds",
         wanted=RECEIPT),
+    row("hosted-validation-w25-exactfinalhead-green-evidence-check", "D338", CHECK, WORKER,
+        "read-only offline check of the byte-stored green ordinary-validation evidence of the exact "
+        "wave-25 final head; the intake imports final-head machinery under results/ci/, so it is blocked "
+        "from the receipt tier it otherwise fits; runs no network or validation; seconds",
+        wanted=RECEIPT),
     # D312: the synthetic scratch execution-proof contract of that packet
     row("thirdparty-execution-proof-check", "D312", CHECK, RECEIPT,
         "recomputes the execution-proof contract and keeps capture/intake rehearsal, synthetic schema fixture, "
@@ -661,6 +666,7 @@ WORKER_JUSTIFICATIONS = {
     "hosted-container-dispatch-intake": {"kind": BUILDER_WRITES},
     "hosted-container-dispatch-intake-observe": {"kind": TOOL_HOST_OR_NETWORK},
     "hosted-validation-w25-trigger-red-evidence-check": {"kind": RECEIPT_BLOCKED_BY_RESULTS_CI},
+    "hosted-validation-w25-exactfinalhead-green-evidence-check": {"kind": RECEIPT_BLOCKED_BY_RESULTS_CI},
     "thirdparty-w21-readiness": {"kind": BUILDER_WRITES},
     "thirdparty-execution-proof": {"kind": BUILDER_WRITES},
     "paper-pdf": {"kind": BUILDER_WRITES},
@@ -965,6 +971,7 @@ def _own_path(rel: str) -> bool:
                             "results/repro/pool_env/hosted_container_w24_sample/",
                             "results/repro/pool_env/hosted_container_w25_exactw24_full/",
                             "results/repro/hosted_validation_w25_trigger_red/",
+                            "results/repro/hosted_validation_w25_exactfinalhead_green/",
                             "results/repro/thirdparty_readiness_w21/",
                             "results/repro/thirdparty_execution_proof/",
                             "results/v24_fp_adjudication_humanpacket_ops/",
@@ -983,6 +990,8 @@ def _own_path(rel: str) -> bool:
                        "tests/test_hosted_container_exactw24_full_execution.py",
                        "scripts/hosted_validation_w25_trigger_red_evidence.py",
                        "tests/test_hosted_validation_w25_trigger_red_evidence.py",
+                       "scripts/hosted_validation_w25_exactfinalhead_green_evidence.py",
+                       "tests/test_hosted_validation_w25_exactfinalhead_green_evidence.py",
                        "scripts/repro_pool_w21_currenthead_evidence.py",
                        "tests/test_repro_pool_w21_currenthead_evidence.py",
                        "scripts/repro_pool_w22_currenthead_evidence.py",

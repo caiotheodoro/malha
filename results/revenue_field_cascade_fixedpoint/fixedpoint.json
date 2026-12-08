@@ -5,13 +5,26 @@
   {
    "command": [
     "make",
+    "revenue-field-rehearsal"
+   ],
+   "exit_code": 0,
+   "output_bytes_committed": false,
+   "round": 1,
+   "stage": "rehearsal",
+   "stderr_line_count": 0,
+   "stdout_line_count": 2,
+   "target": "revenue-field-rehearsal"
+  },
+  {
+   "command": [
+    "make",
     "revenue-field-deepening"
    ],
    "exit_code": 0,
    "output_bytes_committed": false,
    "round": 1,
    "stage": "deepening",
-   "stderr_line_count": 20,
+   "stderr_line_count": 0,
    "stdout_line_count": 1,
    "target": "revenue-field-deepening"
   },
@@ -70,18 +83,19 @@
     "seed521_execution_readiness"
    ],
    "directly_stale_stages": [
-    "deepening"
+    "rehearsal",
+    "deepening",
+    "execution"
    ],
    "rebuild_order": [
+    "rehearsal",
     "deepening",
     "execution"
    ],
    "rebuild_order_valid": true,
    "round": 1,
    "scratch_ordering_rehearsal_passed": true,
-   "stale_by_inheritance_only": [
-    "execution"
-   ]
+   "stale_by_inheritance_only": []
   },
   {
    "control_problem_count": 0,

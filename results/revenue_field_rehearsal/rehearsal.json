@@ -22,7 +22,7 @@
   "migration/revenue_field_draft/contracts_option_W.patch": "06f3ee66f7a34f48d791e074d1617ca7adfd77c8",
   "migration/revenue_field_draft/test_revenue_entry_points.py": "457a8894fa8562b80818bb13b970b609b99aa96a",
   "pyproject.toml": "49f3e1c3ed73e223ed3856f88e4c4d1e4891c929",
-  "results/provenance/frozen_bases.json": "a7362b30edccda39e289b402e182de6f9c422c1d",
+  "results/provenance/frozen_bases.json": "bfd7c94561897a4e4e332560c9cb22b6e7ae2de2",
   "results/revenue_field_lineage/lineage.json": "a5a0321d28e1ad2ff652d613f788137ecb6860cb",
   "results/v22/design/confirmatory_601_660.json": "3454fd40a5c6654ff394b72f309ebe809a4a041d",
   "results/v22/design/subtle_701_730.json": "9a837ff701e51aa27e548c7da03ad80c3281ead5",
@@ -820,12 +820,10 @@
   "trees": {
    "frozen": {
     "existing_files": {
-     "pytest_exit_code": 1,
+     "pytest_exit_code": 0,
      "tests": 24,
-     "passed": 23,
-     "failed": [
-      "tests.test_v22_runner::test_quota_breaker_leaves_cells_pending"
-     ],
+     "passed": 24,
+     "failed": [],
      "errors": [],
      "skipped": [],
      "same_outcome_test_by_test_as_the_frozen_source": true
@@ -839,7 +837,7 @@
      "failed": [],
      "errors": [],
      "skipped": [],
-     "same_outcome_test_by_test_as_the_frozen_source": false
+     "same_outcome_test_by_test_as_the_frozen_source": true
     },
     "draft_gate_test": {
      "pytest_exit_code": 1,
@@ -859,7 +857,7 @@
      "failed": [],
      "errors": [],
      "skipped": [],
-     "same_outcome_test_by_test_as_the_frozen_source": false
+     "same_outcome_test_by_test_as_the_frozen_source": true
     },
     "draft_gate_test": {
      "pytest_exit_code": 0,
@@ -877,7 +875,7 @@
      "failed": [],
      "errors": [],
      "skipped": [],
-     "same_outcome_test_by_test_as_the_frozen_source": false
+     "same_outcome_test_by_test_as_the_frozen_source": true
     },
     "draft_gate_test": {
      "pytest_exit_code": 0,
@@ -1155,7 +1153,7 @@
    "option_C_changes_no_malha_eval_default_output_on_any_world": true,
    "the_entry_points_agree_by_default_on_every_world_under_W_and_under_C": true,
    "a_flag_reproduces_the_frozen_loss_of_each_entry_point_under_every_option": true,
-   "the_existing_focused_tests_have_the_same_outcome_on_every_tree": false,
+   "the_existing_focused_tests_have_the_same_outcome_on_every_tree": true,
    "gate: the_gate_passes_at_the_start": true,
    "gate: the_gate_fails_on_every_migrated_head": true,
    "gate: listing_the_migrated_head_makes_the_gate_pass": false,

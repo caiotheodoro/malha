@@ -107,7 +107,7 @@
   },
   "matrix": {
    "path": "results/repro/pool_env/container_evidence_matrix_w21.json",
-   "sha256": "0a07cd0560ce2fe264e9ee470de0e0c4ce8d994fdb051708065ee9ea3e7815f6",
+   "sha256": "109f04960916974f57775b455dc1e9d02ab58d624372732d5c003d87ac22e252",
    "exact_reference_sample_local_container_reproduction": true
   },
   "counts_as": {

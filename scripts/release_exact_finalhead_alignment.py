@@ -60,12 +60,12 @@ W22_FINAL_HEAD = "76a3876505b24e3b76c41c9696735d62ab21eb9f"
 W23_FINAL_HEAD = "811a912bd6594648034bf5be738e4c2973ff6bb4"
 W23_EXPECTED_SOURCE = "ff47424db0b703f8fad47f864426ba9cdaf36010"
 # The wave-25 integrated final head whose exact hosted validation is now
-# terminally green in both tiers (D338).  The release/HF artifacts still name
+# terminally green in both tiers (D341).  The release/HF artifacts still name
 # the same ancestor source; the green binding is read from the committed
 # intake evidence, never transcribed.
 W25_FINAL_HEAD = "888beb69f653aeb1b3b4a30112df14af17df563c"
 W25_EXPECTED_SOURCE = "ff47424db0b703f8fad47f864426ba9cdaf36010"
-DECISION_W25 = "D338"
+DECISION_W25 = "D341"
 LANE_W25 = "hf-exactfinalhead-releasealignment-endgame"
 GREEN_BINDING_REL = "results/repro/hosted_validation_w25_exactfinalhead_green/EXACTFINALHEAD_GREEN_VALIDATION_BINDING.json"
 GREEN_BINDING = ROOT / GREEN_BINDING_REL
@@ -393,7 +393,7 @@ def wave24_cascade_evidence(w23_measurement: dict[str, Any]) -> dict[str, Any]:
 
 
 def green_binding_state(head: str) -> dict[str, Any]:
-    """Read the committed green hosted-validation intake binding (D338).
+    """Read the committed green hosted-validation intake binding (D341).
 
     The binding is post-head evidence committed by the owning intake script; it
     is read from the working tree, not from the immutable head object, because
@@ -451,7 +451,7 @@ def green_binding_state(head: str) -> dict[str, Any]:
 
 
 def wave25_cascade_evidence(w25_measurement: dict[str, Any]) -> dict[str, Any]:
-    """D338 follow-up evidence for the wave-25 exact final head after green validation."""
+    """D341 follow-up evidence for the wave-25 exact final head after green validation."""
     head = w25_measurement["exact_final_head"]["commit"]
     source = w25_measurement["artifact_source_reading"]["source_commit"]
     rows = cascade_commit_rows(source, head)
@@ -841,14 +841,14 @@ def build(head: str = W22_FINAL_HEAD, *, include_wave24_cascade: bool = True,
         }
         report["wave24_exact_finalhead_cascade"] = wave24_cascade_evidence(w23_measurement)
     if include_wave25_cascade:
-        # D338 is additive evidence about the already-integrated wave-25 head
+        # D341 is additive evidence about the already-integrated wave-25 head
         # after its terminal green hosted validation.  The measurement is only
         # a measurement input; it is not validation of either head and it moves
         # no release input, receipt slot or publication state.
         w25_measurement = build(W25_FINAL_HEAD, include_wave24_cascade=False, include_wave25_cascade=False)
         w25_measurement["exact_final_head"] = {
             **w25_measurement["exact_final_head"],
-            "scope": "the immutable wave-25 integrated final head measured by the D338 cascade section after green validation; not validation of that head beyond the byte-stored binding",
+            "scope": "the immutable wave-25 integrated final head measured by the D341 cascade section after green validation; not validation of that head beyond the byte-stored binding",
         }
         report["wave25_exact_finalhead_green_cascade"] = wave25_cascade_evidence(w25_measurement)
     errors = validate_report(report, require_wave24_cascade=include_wave24_cascade,
@@ -1081,10 +1081,10 @@ def validate_wave24_cascade(cascade: dict[str, Any]) -> list[str]:
 
 
 def validate_wave25_cascade(cascade: dict[str, Any]) -> list[str]:
-    """Static internal-consistency validation of the D338 cascade section."""
+    """Static internal-consistency validation of the D341 cascade section."""
     errors: list[str] = []
     if cascade.get("decision") != DECISION_W25:
-        errors.append("wave-25 cascade decision is not D338")
+        errors.append("wave-25 cascade decision is not D341")
     if cascade.get("lane") != LANE_W25:
         errors.append("wave-25 cascade lane is not the ff474 exact-final-head lane")
     head = (cascade.get("exact_final_head") or {}).get("commit", "")
@@ -1298,7 +1298,7 @@ def validate_wave25_cascade(cascade: dict[str, Any]) -> list[str]:
     if green.get("schema") != "malha-hosted-validation-w25-exactfinalhead-green/1":
         errors.append("wave-25 green binding is not the exact-final-head green intake schema")
     if green.get("decision") != DECISION_W25:
-        errors.append("wave-25 green binding decision is not D338")
+        errors.append("wave-25 green binding decision is not D341")
     run = green.get("run") or {}
     if run.get("id") != GREEN_RUN_ID or run.get("commit") != head:
         errors.append("wave-25 green binding does not pin the terminal run of the exact final head")
@@ -1683,7 +1683,7 @@ def render(report: dict[str, Any]) -> str:
         green = cascade25["green_validation_binding"]
         lines += [
             "",
-            "## Wave-25 exact-final-head cascade after green validation (D338)",
+            "## Wave-25 exact-final-head cascade after green validation (D341)",
             "",
             "This section refreshes the exact-final-head cascade/provenance for the wave-25 integrated final head after its hosted validation completed terminally green. It reads immutable git objects, the proof/publication artifacts stored inside that head, and the committed byte-stored green-validation intake binding. It is additive alignment and provenance evidence only: it does not rebuild the release, refresh a receipt slot, close release ordering or any wave, choose a tag, authorize an owner action or upload anything.",
             "",

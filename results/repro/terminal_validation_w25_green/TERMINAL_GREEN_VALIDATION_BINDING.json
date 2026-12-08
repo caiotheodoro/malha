@@ -1,11 +1,11 @@
 {
  "schema": "malha-terminal-green-validation-w25/1",
- "decision": "D338",
+ "decision": "D340",
  "lane": "terminalgreen-integration-report-cascade-update",
  "what": "offline binding of the terminal green ordinary repro validation run at the exact wave-25 integration head",
  "generator": {
   "path": "scripts/terminalgreen_validation_cascade.py",
-  "sha256": "7b69f7713c5392565bfca12782ed5be8c8c7eada0bff4c2a02b732d974663017"
+  "sha256": "a87ea3e349bb01ac905a0d21b74648c6317e84622320b18f56ae095c050048cf"
  },
  "observation": {
   "path": "results/repro/terminal_validation_w25_green/final_push_observation.json",

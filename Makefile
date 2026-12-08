@@ -262,13 +262,13 @@ hosted-container-push-execution-check:  ## D321: the preserved GitHub-hosted exa
 hosted-container-exactw24-full-execution-check:  ## D336: the preserved GitHub-hosted exact wave-24 full-pool container receipt is bound to completed successful Actions observations; never third-party, independent-operator, arbitrary-machine or later-commit evidence; offline
 	uv run python scripts/hosted_container_exactw24_full_execution.py check
 
-hosted-container-exactw25-full-execution-check:  ## D338: the preserved GitHub-hosted exact wave-25 full-pool container receipt is bound to completed successful Actions observations; never third-party, independent-operator, arbitrary-machine or later-commit evidence; offline
+hosted-container-exactw25-full-execution-check:  ## D342: the preserved GitHub-hosted exact wave-25 full-pool container receipt is bound to completed successful Actions observations; never third-party, independent-operator, arbitrary-machine or later-commit evidence; offline
 	uv run python scripts/hosted_container_exactw25_full_execution.py check
 
 hosted-validation-w25-trigger-red-evidence-check:  ## D336: the byte-stored ordinary repro run of the wave-25 trigger commit is red validation evidence only; never green, container, wave-24 or later-commit evidence; offline
 	uv run python scripts/hosted_validation_w25_trigger_red_evidence.py check
 
-hosted-validation-w25-exactfinalhead-green-evidence-check:  ## D338: the byte-stored ordinary repro run of the wave-25 exact final head is green validation evidence only; never container, publication, release-closure, other-commit or owner evidence; offline
+hosted-validation-w25-exactfinalhead-green-evidence-check:  ## D341: the byte-stored ordinary repro run of the wave-25 exact final head is green validation evidence only; never container, publication, release-closure, other-commit or owner evidence; offline
 	uv run python scripts/hosted_validation_w25_exactfinalhead_green_evidence.py check
 
 thirdparty-execution-proof:  ## D312: write the third-party packet execution-proof contract only; clones nothing, runs no validation, docker, container, world or rehearsal
@@ -277,10 +277,10 @@ thirdparty-execution-proof:  ## D312: write the third-party packet execution-pro
 thirdparty-execution-proof-check:  ## D312: the execution-proof contract is deterministic and keeps synthetic rehearsal, attestation and third-party evidence boundaries distinct; runs no rehearsal or container
 	uv run python scripts/thirdparty_execution_proof.py check
 
-external-replication-endgame:  ## D338: write the exact wave-25 external replication packet format, custody/consequence controls and exact negative state only; executes nothing
+external-replication-endgame:  ## D343: write the exact wave-25 external replication packet format, custody/consequence controls and exact negative state only; executes nothing
 	uv run python scripts/external_replication_endgame.py write
 
-external-replication-endgame-check:  ## D338: external replication packet artifacts are deterministic, mutation controls reject evidence overclaims, and no third-party/independent/arbitrary-machine evidence is claimed; offline
+external-replication-endgame-check:  ## D343: external replication packet artifacts are deterministic, mutation controls reject evidence overclaims, and no third-party/independent/arbitrary-machine evidence is claimed; offline
 	uv run python scripts/external_replication_endgame.py check
 
 realism-audit:  ## D068: rebuild the generator texture audit and the v3 overlay diagnostics (minutes; no API)
@@ -1385,10 +1385,10 @@ owner-fp-hf-endgame:  ## D335: write the cross-cascade owner/FP/HF external-deci
 owner-fp-hf-endgame-check:  ## D335: regenerate in memory and byte-check the endgame binder; verify open states, upstream pins, boundaries and negative controls
 	uv run python scripts/owner_fp_hf_endgame.py --check
 
-owner-fp-execution-barrier:  ## D338: write the executable hash-only owner/FP admission, blind-transition and cascade barrier harness; makes no decision, label, attestation, capture or authorization
+owner-fp-execution-barrier:  ## D344: write the executable hash-only owner/FP admission, blind-transition and cascade barrier harness; makes no decision, label, attestation, capture or authorization
 	uv run python scripts/owner_fp_execution_barrier_harness.py
 
-owner-fp-execution-barrier-check:  ## D338: regenerate in memory and byte-check the barrier harness; verify phase gates, transition refusals, cascade shapes, upstream pins and negative controls
+owner-fp-execution-barrier-check:  ## D344: regenerate in memory and byte-check the barrier harness; verify phase gates, transition refusals, cascade shapes, upstream pins and negative controls
 	uv run python scripts/owner_fp_execution_barrier_harness.py --check
 
 fp-status:   ## D082: progress of the hand audit per filed sheet (counts only, no code)

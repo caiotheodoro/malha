@@ -1,4 +1,4 @@
-"""D338: executable shape-only owner/FP admission and cascade barrier harness.
+"""D344: executable shape-only owner/FP admission and cascade barrier harness.
 
 The tests read committed generated evidence and exercise evaluators with synthetic
 hashes only. They make no owner decision, create no label or attestation, capture no
@@ -30,7 +30,7 @@ def test_committed_harness_artifacts_are_current_and_machine_valid():
     assert harness.pin_problems(REPORT) == []
     assert harness.check() == []
     assert REPORT["schema"] == harness.SCHEMA
-    assert REPORT["decision"] == "D338"
+    assert REPORT["decision"] == "D344"
     assert REPORT["lane"] == "owner-fp-externaldecision-evidence-endgame"
     assert REPORT["generated_artifact"] is True
     assert REPORT["post_hoc"] is True

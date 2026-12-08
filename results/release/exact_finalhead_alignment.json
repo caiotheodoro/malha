@@ -365,7 +365,7 @@
  "schema": "malha-release-exact-finalhead-alignment/2",
  "semantic_inputs_sha256": {
   "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
-  "scripts/release_exact_finalhead_alignment.py": "443e591a77420f262cf47e4b1dc10aecc48e1dcc21ff87078b76b8bf32cfc512",
+  "scripts/release_exact_finalhead_alignment.py": "a870187a4883cd20aec8ad0ef4ba6f256fe1df67ed930c97250fa0bb87eb6f09",
   "scripts/release_ordering.py": "2648168855fc0e6ee3d1f2eb9e5248af91bda19577e3f62a580d1c612a3a89e8"
  },
  "wave24_exact_finalhead_cascade": {
@@ -8702,7 +8702,7 @@
    "publication_package_disclaims_exact_final_head_upload_plan": true,
    "publication_package_names_the_same_ancestor_source": true
   },
-  "decision": "D338",
+  "decision": "D341",
   "evidence_meaning": {
    "alignment_state": "not_aligned_as_measured_here",
    "does_not_support": [
@@ -8721,7 +8721,7 @@
   },
   "exact_final_head": {
    "commit": "888beb69f653aeb1b3b4a30112df14af17df563c",
-   "scope": "the immutable wave-25 integrated final head measured by the D338 cascade section after green validation; not validation of that head beyond the byte-stored binding",
+   "scope": "the immutable wave-25 integrated final head measured by the D341 cascade section after green validation; not validation of that head beyond the byte-stored binding",
    "tree": "305afa3ca36d1a7aaf8f71b31f4d6433240cf3c7",
    "validation_is_not_measured_or_implied": true
   },
@@ -8739,7 +8739,7 @@
     "release_order_closure": false,
     "upload_tag_publication_or_owner_decision": false
    },
-   "decision": "D338",
+   "decision": "D341",
    "failing_test_count": 0,
    "jobs_not_succeeded": [],
    "path": "results/repro/hosted_validation_w25_exactfinalhead_green/EXACTFINALHEAD_GREEN_VALIDATION_BINDING.json",
@@ -8751,7 +8751,7 @@
     "workflow_file": ".github/workflows/repro.yml"
    },
    "schema": "malha-hosted-validation-w25-exactfinalhead-green/1",
-   "sha256": "80826f47f79cab7132d9fddc8c621ded4723f62e2c0544e6e0a3637a713e1060",
+   "sha256": "ebc574e1fe3f46b6e74fee9f63513f5ee92301fd2afdda11c737491eabc8157b",
    "steps_not_passed": [],
    "tests_verdict": "green",
    "tiers": [

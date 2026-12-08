@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Endgame packet format for independent external replication evidence (D338).
+"""Endgame packet format for independent external replication evidence (D343).
 
     uv run python scripts/external_replication_endgame.py write
     uv run python scripts/external_replication_endgame.py check
@@ -36,7 +36,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT_REL = "scripts/external_replication_endgame.py"
-DECISION = "D338"
+DECISION = "D343"
 LANE = "thirdparty-independentoperator-evidence-packet-endgame"
 W25_INTEGRATED_HEAD = "888beb69f653aeb1b3b4a30112df14af17df563c"
 W25_LABEL = "wave-25 integrated head"
@@ -62,6 +62,9 @@ INPUTS = {
     "w24_hosted_receipt": "results/repro/pool_env/container_receipt_w24_hosted_full.json",
     "w24_hosted_binding": "results/repro/pool_env/hosted_container_w25_exactw24_full/HOSTED_CONTAINER_EXACTW24_FULL_BINDING.json",
     "w24_matrix": "results/repro/pool_env/container_evidence_matrix_w24.json",
+    "w25_hosted_receipt": "results/repro/pool_env/container_receipt_w25_hosted_full.json",
+    "w25_hosted_binding": "results/repro/pool_env/hosted_container_w26_exactw25_full/HOSTED_CONTAINER_EXACTW25_FULL_BINDING.json",
+    "w25_matrix": "results/repro/pool_env/container_evidence_matrix_w25.json",
 }
 
 ARTIFACT_KEYS = (
@@ -236,6 +239,8 @@ def evidence_negative_state(objects: dict[str, dict[str, Any]], inventory: dict[
     w24_boundary = objects["w24_hosted_binding"].get("evidence_boundary") or {}
     w22_matrix_claims = objects["w22_matrix"].get("claims") or {}
     w24_matrix_claims = objects["w24_matrix"].get("claims") or {}
+    w25_counts = objects["w25_hosted_binding"].get("counts_as") or {}
+    w25_boundary = objects["w25_hosted_binding"].get("evidence_boundary") or {}
     entries = [
         {
             "id": "third_party_execution",
@@ -302,12 +307,22 @@ def evidence_negative_state(objects: dict[str, dict[str, Any]], inventory: dict[
         },
         {
             "id": "wave25_integrated_head_container_execution",
-            "exact_state": "absent",
+            "exact_state": "present_but_github_control_plane_one_machine_not_independent",
             "machine_basis": {
                 "tracked_receipt_rows_at_exact_head_count": len(inventory["rows_at_exact_wave25_integrated_head"]),
                 "target_commit": W25_INTEGRATED_HEAD,
+                "classification": objects["w25_hosted_binding"].get("classification"),
+                "outcome": (objects["w25_hosted_binding"].get("receipt_facts") or {}).get("outcome"),
+                "pool_scope": (objects["w25_hosted_binding"].get("receipt_facts") or {}).get("pool_scope"),
+                "runner_kind": (objects["w25_hosted_binding"].get("receipt_facts") or {}).get("runner_kind"),
+                "third_party_execution_counted": w25_counts.get("third_party_execution"),
+                "independent_operator_execution_counted": w25_counts.get("independent_operator_execution"),
+                "arbitrary_machine_execution_counted": w25_counts.get("arbitrary_machine_execution"),
+                "evidence_for_later_commits_counted": w25_counts.get("evidence_for_later_commits"),
+                "whole_repository_validation_counted": w25_counts.get("whole_repository_validation"),
+                "one_github_machine_is_not_arbitrary_machine_evidence": w25_boundary.get("one_github_machine_is_not_arbitrary_machine_evidence"),
             },
-            "negative_statement": "no tracked container receipt in this tree names the exact wave-25 integrated head",
+            "negative_statement": "the exact wave-25 hosted full-pool receipt is corroborated GitHub-hosted evidence but not third-party, independent-operator, arbitrary-machine, later-commit or whole-repository validation evidence",
         },
         {
             "id": "wave23_exact_head_container_execution",
@@ -824,8 +839,8 @@ def build_index() -> dict[str, Any]:
         ],
         "reading": [
             "This endgame narrows the open debt only by making a future external submission machine-checkable and by pinning the exact current negative state.",
-            "The wave-22 full-pool receipt remains repository-local one-machine evidence; the wave-24 hosted full-pool receipt remains GitHub-control-plane one-machine evidence.",
-            "Neither existing positive row is third-party, independent-operator, arbitrary-machine or later-commit evidence.",
+            "The wave-22 full-pool receipt remains repository-local one-machine evidence; the wave-24 and wave-25 hosted full-pool receipts remain GitHub-control-plane one-machine evidence.",
+            "No existing positive row is third-party, independent-operator or arbitrary-machine evidence; the hosted rows are not later-commit or whole-repository validation evidence.",
             "A future machine-consistent packet still enters quarantine as unverified/untracked until independent review and a dated preservation decision.",
         ],
     }
@@ -873,7 +888,7 @@ def validate_core(idx: dict[str, Any]) -> list[str]:
     if idx.get("schema") != SCHEMA_INDEX:
         bad.append("the endgame index has the wrong schema")
     if idx.get("decision") != DECISION or idx.get("lane") != LANE:
-        bad.append("the endgame index does not carry the D338 lane identity")
+        bad.append("the endgame index does not carry the D343 lane identity")
     if idx.get("execution_state") != "packet_format_and_negative_state_only_not_executed":
         bad.append("the endgame index is not typed packet-format/negative-state only")
     boundary = idx.get("evidence_boundary") or {}
@@ -895,7 +910,7 @@ def validate_core(idx: dict[str, Any]) -> list[str]:
         "arbitrary_machine_execution": "absent",
         "wave22_full_pool_receipt_boundary": "present_but_local_one_machine_not_independent",
         "wave24_hosted_full_receipt_boundary": "present_but_github_control_plane_one_machine_not_independent",
-        "wave25_integrated_head_container_execution": "absent",
+        "wave25_integrated_head_container_execution": "present_but_github_control_plane_one_machine_not_independent",
         "wave23_exact_head_container_execution": "absent",
     }
     if set(entries) != set(expected_states):
@@ -915,8 +930,14 @@ def validate_core(idx: dict[str, Any]) -> list[str]:
     if arbitrary.get("w24_binding_counts_as") is not False or arbitrary.get("w22_extends_to_other_machines") is not False:
         bad.append("the arbitrary-machine negative state is not exactly absent")
     w25 = entries.get("wave25_integrated_head_container_execution", {}).get("machine_basis") or {}
-    if w25.get("tracked_receipt_rows_at_exact_head_count") != 0 or w25.get("target_commit") != W25_INTEGRATED_HEAD:
-        bad.append("the wave-25 container negative state is not exact")
+    if (w25.get("tracked_receipt_rows_at_exact_head_count") != 1 or w25.get("target_commit") != W25_INTEGRATED_HEAD
+            or w25.get("runner_kind") != "github-actions" or w25.get("outcome") != "reproduced_full"
+            or w25.get("third_party_execution_counted") is not False
+            or w25.get("independent_operator_execution_counted") is not False
+            or w25.get("arbitrary_machine_execution_counted") is not False
+            or w25.get("evidence_for_later_commits_counted") is not False
+            or w25.get("whole_repository_validation_counted") is not False):
+        bad.append("the wave-25 container bounded-positive state is not exact")
     consequences = idx.get("consequence_controls") or {}
     automatic = consequences.get("automatic_consequences_never_follow") or {}
     for key in ("counts_as_third_party_execution", "counts_as_independent_operator_evidence",
@@ -1291,7 +1312,7 @@ def mutation_index(kind: str) -> dict[str, Any]:
     elif kind == "arbitrary_overclaim":
         idx["exact_negative_state"]["entries"][2]["machine_basis"]["w24_binding_counts_as"] = True
     elif kind == "wave25_execution_overclaim":
-        idx["exact_negative_state"]["entries"][5]["machine_basis"]["tracked_receipt_rows_at_exact_head_count"] = 1
+        idx["exact_negative_state"]["entries"][5]["machine_basis"]["third_party_execution_counted"] = True
     elif kind == "signature_verification_overclaim":
         idx["consequence_controls"]["cryptographic_signature_verification_performed"] = True
     elif kind == "automatic_promotion_overclaim":
@@ -1307,7 +1328,7 @@ def negative_controls() -> list[dict[str, Any]]:
         ("third_party_overclaim", "tracked third-party execution is asserted"),
         ("independent_overclaim", "independent-operator evidence is asserted present"),
         ("arbitrary_overclaim", "the arbitrary-machine negative state is flipped"),
-        ("wave25_execution_overclaim", "a wave-25 exact-head receipt is invented"),
+        ("wave25_execution_overclaim", "the exact wave-25 hosted receipt is promoted to third-party evidence"),
         ("signature_verification_overclaim", "a hash is represented as cryptographic verification"),
         ("automatic_promotion_overclaim", "machine consistency is represented as automatic evidence promotion"),
     ):

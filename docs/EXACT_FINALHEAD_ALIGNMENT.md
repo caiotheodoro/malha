@@ -103,7 +103,7 @@ The immutable publication package at the same head states the ancestor-source cl
 
 This deepens the explanation of why the artifacts name `ff47424db0b7`: the wave-23 cascade was source-aligned under D107, while the packaged tree still differed and the artifact identity metadata still names the ancestor. None of that makes the committed release/HF bytes exact-final-head publication evidence.
 
-## Wave-25 exact-final-head cascade after green validation (D338)
+## Wave-25 exact-final-head cascade after green validation (D341)
 
 This section refreshes the exact-final-head cascade/provenance for the wave-25 integrated final head after its hosted validation completed terminally green. It reads immutable git objects, the proof/publication artifacts stored inside that head, and the committed byte-stored green-validation intake binding. It is additive alignment and provenance evidence only: it does not rebuild the release, refresh a receipt slot, close release ordering or any wave, choose a tag, authorize an owner action or upload anything.
 
@@ -128,7 +128,7 @@ Unlike the wave-23 measurement, the wave-25 cascade spans integration merge comm
 | measurement | value |
 |---|---|
 | binding | `results/repro/hosted_validation_w25_exactfinalhead_green/EXACTFINALHEAD_GREEN_VALIDATION_BINDING.json` |
-| binding sha256 | `80826f47f79cab7132d9fddc8c621ded4723f62e2c0544e6e0a3637a713e1060` |
+| binding sha256 | `ebc574e1fe3f46b6e74fee9f63513f5ee92301fd2afdda11c737491eabc8157b` |
 | hosted run | `48049938119` |
 | run conclusion | `success` |
 | verdict | `green` |

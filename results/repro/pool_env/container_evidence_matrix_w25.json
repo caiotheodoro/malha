@@ -375,7 +375,7 @@
   "Same inputs means none of input_paths differs between the receipt commit and the reference; it does not mean the container was built or run at the reference commit.",
   "Exact reference evidence requires the receipt's git_commit to equal the reference commit; a current-input receipt of an earlier commit is not exact evidence.",
   "Exact and current-input full-pool aggregates are runner-specific; an any-runner aggregate never reattributes hosted execution as local or local execution as hosted.",
-  "Hosted and third-party fields here describe container evidence in the tracked container receipts. They do not judge Actions API corroboration, which the D321, D336 and D338 bindings handle separately.",
+  "Hosted and third-party fields here describe container evidence in the tracked container receipts. They do not judge Actions API corroboration, which the D321, D336 and D342 bindings handle separately.",
   "The matrix does not judge non-container pool reports or hosted validation receipts; its full-pool absence is specifically the absence of full-pool container evidence."
  ]
 }

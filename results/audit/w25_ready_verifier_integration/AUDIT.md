@@ -9,7 +9,7 @@ Audited head: `888beb69f653aeb1b3b4a30112df14af17df563c` on `hillclimb/w25-integ
 - Terminal hosted run `48049938119` is exactly at the audited head, completed success in both expected jobs, with no other run listed at that head; receipt-level corroboration: `True`.
 - The integration report was honestly cutoff-pending, but terminal success postdates the cutoff; this successor artifact does not repeat the pending state.
 - Accepted lanes: `10`; net-diff shared evidence-control paths excluding the decision log: `13` (verifier report count `14`, a visible one-path count/method discrepancy); scientific/sealed paths moved by accepted lanes: `0`.
-- Job-aware correction: container run `48030398149` is not-green list `[]`, jobs-unobserved list `[48030398149]`; ordinary validation remains red.
+- Job-aware correction: container run `48030398149` is observed-not-green list `[]`, job-detail-unstored/not-proven-green list `[48030398149]` under binding schema `malha-hosted-validation-w25-trigger-red/2`; ordinary validation remains red.
 
 ## Guards
 

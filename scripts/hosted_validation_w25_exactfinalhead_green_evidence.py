@@ -1,4 +1,4 @@
-"""Intake for the green ordinary-validation run of the wave-25 exact final head (D338).
+"""Intake for the green ordinary-validation run of the wave-25 exact final head (D341).
 
     uv run python scripts/hosted_validation_w25_exactfinalhead_green_evidence.py collect
     uv run python scripts/hosted_validation_w25_exactfinalhead_green_evidence.py write
@@ -27,7 +27,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D338"
+DECISION = "D341"
 LANE = "hf-exactfinalhead-releasealignment-endgame"
 BRANCH = "hillclimb/w25-integrated-malha"
 EXACT_FINAL_HEAD = "888beb69f653aeb1b3b4a30112df14af17df563c"

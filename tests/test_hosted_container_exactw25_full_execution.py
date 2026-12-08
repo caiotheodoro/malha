@@ -54,7 +54,7 @@ def test_the_committed_binding_is_current_and_exactly_bounded():
     binding = _binding()
     receipt = _receipt()
     assert binding["schema"] == H.SCHEMA_BINDING
-    assert binding["decision"] == "D338"
+    assert binding["decision"] == "D342"
     assert receipt["git_commit"] == H.W25_INTEGRATED_HEAD
     ref = binding["execution_reference"]
     assert ref["reproduction_commit"] == receipt["git_commit"]

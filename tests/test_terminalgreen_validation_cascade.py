@@ -51,7 +51,7 @@ def rebuilt() -> tuple[dict, str, dict]:
 
 def test_terminal_green_evidence_is_exact_head_and_never_closure_or_third_party(binding):
     assert binding["schema"] == M.BINDING_SCHEMA
-    assert binding["decision"] == "D338"
+    assert binding["decision"] == "D340"
     assert binding["run"]["id"] == 48049938119
     assert binding["run"]["commit"] == "888beb69f653aeb1b3b4a30112df14af17df563c"
     assert binding["run"]["branch"] == "hillclimb/w25-integrated-malha"
@@ -197,7 +197,7 @@ def test_normalized_sources_do_not_reintroduce_privacy_shapes():
 
 def test_decision_entry_records_posthoc_control_and_reversal():
     text = (REPO / "docs/DECISIONS.md").read_text()
-    start = text.index("## D338")
+    start = text.index("## D340")
     end = text.find("\n## D", start + 1)
     entry = text[start:] if end < 0 else text[start:end]
     assert "terminalgreen-integration-report-cascade-update" in entry

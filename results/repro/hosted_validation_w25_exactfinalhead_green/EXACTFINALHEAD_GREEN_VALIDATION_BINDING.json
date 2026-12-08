@@ -1,11 +1,11 @@
 {
  "schema": "malha-hosted-validation-w25-exactfinalhead-green/1",
- "decision": "D338",
+ "decision": "D341",
  "lane": "hf-exactfinalhead-releasealignment-endgame",
  "what": "offline binding of the ordinary repro workflow's completed green hosted validation run at the exact wave-25 integrated final head",
  "generator": {
   "path": "scripts/hosted_validation_w25_exactfinalhead_green_evidence.py",
-  "sha256": "df9a01d78c72ebb268206707fdb6559109c8d633bd85219e41a9ff4183ee7dce"
+  "sha256": "1e85dd2956b08ed7d917f44e9231b2736148b7e24ab65d086ea1929ebabd7c04"
  },
  "observation": {
   "path": "results/repro/hosted_validation_w25_exactfinalhead_green/final_push_observation.json",

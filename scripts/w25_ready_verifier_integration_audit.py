@@ -1,4 +1,4 @@
-"""Hostile audit of the wave-25 integrated ready verdict and verifier (D338, post hoc).
+"""Hostile audit of the wave-25 integrated ready verdict and verifier (D346, post hoc).
 
     uv run python scripts/w25_ready_verifier_integration_audit.py         # write AUDIT.json/md
     uv run python scripts/w25_ready_verifier_integration_audit.py --check # write nothing; fail if stale
@@ -32,7 +32,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D338"
+DECISION = "D346"
 LANE = "adversarial-w25-ready-verifier-integration-audit"
 AUDITED_HEAD = "888beb69f653aeb1b3b4a30112df14af17df563c"
 WAVE24_HEAD = "b19087098e62f84b787a640edf77c242f09b812b"
@@ -502,12 +502,22 @@ def job_aware_correction_audit() -> dict:
               "jobs": [{"name": "fresh-clone", "conclusion": "failure"}]}
     pin = {"run_id": TRIGGER_RED_RUN_ID, "final_head": "x"}
     j = ft.judge([pinned, legacy_success], {}, pin, "0" * 64)
+    other_block = binding.get("other_runs_of_the_commit") or {}
+    schema2 = binding.get("schema") == "malha-hosted-validation-w25-trigger-red/2"
+    observed_not_green = (other_block.get("observed_not_green") if schema2
+                          else binding.get("other_runs_of_the_commit_not_green"))
+    jobs_unobserved = (other_block.get("success_with_job_detail_not_stored") if schema2
+                       else binding.get("other_runs_of_the_commit_jobs_unobserved"))
+    not_shown_green = (other_block.get("not_proven_green_at_job_detail_standard") if schema2
+                       else binding.get("other_runs_of_the_commit_not_shown_green"))
     return {
         "trigger_binding_artifact_problems": trigger_mod.artifact_problems(),
-        "binding_other_runs_not_green": binding.get("other_runs_of_the_commit_not_green"),
-        "binding_other_runs_jobs_unobserved": binding.get("other_runs_of_the_commit_jobs_unobserved"),
-        "binding_other_runs_not_shown_green": binding.get("other_runs_of_the_commit_not_shown_green"),
-        "successful_container_run_not_misnamed_not_green": CONTAINER_RUN_ID not in (binding.get("other_runs_of_the_commit_not_green") or []),
+        "trigger_binding_schema": binding.get("schema"),
+        "trigger_binding_legacy_field_replaced": schema2 and "other_runs_of_the_commit_not_green" not in binding,
+        "binding_other_runs_not_green": observed_not_green,
+        "binding_other_runs_jobs_unobserved": jobs_unobserved,
+        "binding_other_runs_not_shown_green": not_shown_green,
+        "successful_container_run_not_misnamed_not_green": CONTAINER_RUN_ID not in (observed_not_green or []),
         "legacy_success_classification_in_memory": {
             "not_green": j.get("other_runs_of_the_commit_not_green"),
             "jobs_unobserved": j.get("other_runs_of_the_commit_jobs_unobserved"),
@@ -674,7 +684,7 @@ def render(h: dict) -> str:
         f"- Terminal hosted run `{TERMINAL_RUN_ID}` is exactly at the audited head, completed success in both expected jobs, with no other run listed at that head; receipt-level corroboration: `{term['exact_terminal_green_corroborated']}`.",
         f"- The integration report was honestly cutoff-pending, but terminal success postdates the cutoff; this successor artifact does not repeat the pending state.",
         f"- Accepted lanes: `{overlap['accepted_checkpoint_row_count']}`; net-diff shared evidence-control paths excluding the decision log: `{overlap['shared_evidence_control_path_count']}` (verifier report count `{overlap['verifier_reported_shared_path_count']}`, a visible one-path count/method discrepancy); scientific/sealed paths moved by accepted lanes: `{sum(len(r['scientific_source_or_sealed_result_paths_changed']) for r in overlap['accepted_checkpoint_rows'])}`.",
-        f"- Job-aware correction: container run `{CONTAINER_RUN_ID}` is not-green list `{jobaware['binding_other_runs_not_green']}`, jobs-unobserved list `{jobaware['binding_other_runs_jobs_unobserved']}`; ordinary validation remains red.",
+        f"- Job-aware correction: container run `{CONTAINER_RUN_ID}` is observed-not-green list `{jobaware['binding_other_runs_not_green']}`, job-detail-unstored/not-proven-green list `{jobaware['binding_other_runs_jobs_unobserved']}` under binding schema `{jobaware['trigger_binding_schema']}`; ordinary validation remains red.",
         "",
         "## Guards",
         "",

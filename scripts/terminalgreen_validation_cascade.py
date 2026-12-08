@@ -1,4 +1,4 @@
-"""Terminal-green wave-25 validation evidence and successor-report cascade control (D338).
+"""Terminal-green wave-25 validation evidence and successor-report cascade control (D340).
 
     uv run python scripts/terminalgreen_validation_cascade.py collect
     uv run python scripts/terminalgreen_validation_cascade.py write
@@ -31,7 +31,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D338"
+DECISION = "D340"
 LANE = "terminalgreen-integration-report-cascade-update"
 BRANCH = "hillclimb/w25-integrated-malha"
 FINAL_HEAD = "888beb69f653aeb1b3b4a30112df14af17df563c"

@@ -1,6 +1,6 @@
 {
  "schema": "malha.external_replication_endgame/1",
- "decision": "D338",
+ "decision": "D343",
  "lane": "thirdparty-independentoperator-evidence-packet-endgame",
  "what": "external replication packet schemas, custody/attestation/consequence controls and exact negative state for the open third-party/independent-operator/arbitrary-machine boundary; preparation and intake machinery only",
  "reference": {
@@ -10,7 +10,7 @@
  },
  "generator": {
   "path": "scripts/external_replication_endgame.py",
-  "sha256": "9c146dd69bd2dde7714836ce934e9dfb5f9a54465a00d6d3283b6b9d602eb203"
+  "sha256": "330b07dffd0dbb7ea57d979b9cfb1d016e09d2c69accd1b5e94b9fd64bb70082"
  },
  "target_contained_capture_and_intake": {
   "scripts/thirdparty_capture.py": {
@@ -36,7 +36,7 @@
  },
  "post_target_validator": {
   "path": "scripts/external_replication_endgame.py",
-  "sha256": "9c146dd69bd2dde7714836ce934e9dfb5f9a54465a00d6d3283b6b9d602eb203",
+  "sha256": "330b07dffd0dbb7ea57d979b9cfb1d016e09d2c69accd1b5e94b9fd64bb70082",
   "reason": "the exact wave-25 target predates this packet format; packet validation is post-target intake tooling and never part of the executed target",
   "custody_rule": "a validator_bytes_verified event must name this script hash when this validator is used"
  },
@@ -75,8 +75,8 @@
   },
   "w22_matrix": {
    "path": "results/repro/pool_env/container_evidence_matrix_w22.json",
-   "sha256": "af09201b4f1aea7733228442728d9f1862a964096f7cc524f896d0363bb57266",
-   "bytes": 12960,
+   "sha256": "2db1b3b9c0f9db5eb5a8477e29057493a86c1686151f912d2849da99c69651c0",
+   "bytes": 13955,
    "schema": "malha.repro_pool_container_evidence/1",
    "decision": null,
    "pin_meaning": "byte pin of the upstream artifact as read by this deterministic endgame binder"
@@ -99,8 +99,32 @@
   },
   "w24_matrix": {
    "path": "results/repro/pool_env/container_evidence_matrix_w24.json",
-   "sha256": "766b7adba891db95275d8ca7c2ca76a332c367e75f9167cfedee73bca26bbe73",
-   "bytes": 12961,
+   "sha256": "0c5bcad167ad9c63f31fecc09a0cce50f7f8ea7eff58dc7f00846872c216855e",
+   "bytes": 13956,
+   "schema": "malha.repro_pool_container_evidence/1",
+   "decision": null,
+   "pin_meaning": "byte pin of the upstream artifact as read by this deterministic endgame binder"
+  },
+  "w25_hosted_receipt": {
+   "path": "results/repro/pool_env/container_receipt_w25_hosted_full.json",
+   "sha256": "2068580fd4b0a2663d48963afb5b189abb264ce8fd587ccd5b993fd9a3b7be88",
+   "bytes": 8989,
+   "schema": "malha.repro_pool_container/1",
+   "decision": null,
+   "pin_meaning": "byte pin of the upstream artifact as read by this deterministic endgame binder"
+  },
+  "w25_hosted_binding": {
+   "path": "results/repro/pool_env/hosted_container_w26_exactw25_full/HOSTED_CONTAINER_EXACTW25_FULL_BINDING.json",
+   "sha256": "54c4e5bd2dadf55b27a3b144697f585d0ab31167699a92e6df4690c9b17ec869",
+   "bytes": 7060,
+   "schema": "malha.hosted_container_exactw25_full_execution/1",
+   "decision": "D342",
+   "pin_meaning": "byte pin of the upstream artifact as read by this deterministic endgame binder"
+  },
+  "w25_matrix": {
+   "path": "results/repro/pool_env/container_evidence_matrix_w25.json",
+   "sha256": "74b987fa022436854023a31a2df96d5a3cb6ec8e22678ac1767e17f9da053a1d",
+   "bytes": 13956,
    "schema": "malha.repro_pool_container_evidence/1",
    "decision": null,
    "pin_meaning": "byte pin of the upstream artifact as read by this deterministic endgame binder"
@@ -108,7 +132,7 @@
  },
  "tracked_container_inventory": {
   "inventory_rule": "paths selected by git ls-files under results/repro/pool_env/container_receipt*.json in this tree",
-  "receipt_file_count": 10,
+  "receipt_file_count": 11,
   "rows": [
    {
     "path": "results/repro/pool_env/container_receipt.json",
@@ -229,9 +253,23 @@
     "network": "none",
     "worlds_regenerated": 12,
     "worlds_matching": 12
+   },
+   {
+    "path": "results/repro/pool_env/container_receipt_w25_hosted_full.json",
+    "readable": true,
+    "sha256": "2068580fd4b0a2663d48963afb5b189abb264ce8fd587ccd5b993fd9a3b7be88",
+    "git_commit": "888beb69f653aeb1b3b4a30112df14af17df563c",
+    "pool_scope": "full",
+    "outcome": "reproduced_full",
+    "runner_kind": "github-actions",
+    "network": "none",
+    "worlds_regenerated": 270,
+    "worlds_matching": 270
    }
   ],
-  "rows_at_exact_wave25_integrated_head": [],
+  "rows_at_exact_wave25_integrated_head": [
+   "results/repro/pool_env/container_receipt_w25_hosted_full.json"
+  ],
   "rows_with_runner_kind_third_party": [],
   "rows_with_runner_kind_independent_operator": []
  },
@@ -244,7 +282,7 @@
   },
   "inventory": {
    "inventory_rule": "paths selected by git ls-files under results/repro/pool_env/container_receipt*.json in this tree",
-   "receipt_file_count": 10,
+   "receipt_file_count": 11,
    "rows": [
     {
      "path": "results/repro/pool_env/container_receipt.json",
@@ -365,9 +403,23 @@
      "network": "none",
      "worlds_regenerated": 12,
      "worlds_matching": 12
+    },
+    {
+     "path": "results/repro/pool_env/container_receipt_w25_hosted_full.json",
+     "readable": true,
+     "sha256": "2068580fd4b0a2663d48963afb5b189abb264ce8fd587ccd5b993fd9a3b7be88",
+     "git_commit": "888beb69f653aeb1b3b4a30112df14af17df563c",
+     "pool_scope": "full",
+     "outcome": "reproduced_full",
+     "runner_kind": "github-actions",
+     "network": "none",
+     "worlds_regenerated": 270,
+     "worlds_matching": 270
     }
    ],
-   "rows_at_exact_wave25_integrated_head": [],
+   "rows_at_exact_wave25_integrated_head": [
+    "results/repro/pool_env/container_receipt_w25_hosted_full.json"
+   ],
    "rows_with_runner_kind_third_party": [],
    "rows_with_runner_kind_independent_operator": []
   },
@@ -437,12 +489,22 @@
    },
    {
     "id": "wave25_integrated_head_container_execution",
-    "exact_state": "absent",
+    "exact_state": "present_but_github_control_plane_one_machine_not_independent",
     "machine_basis": {
-     "tracked_receipt_rows_at_exact_head_count": 0,
-     "target_commit": "888beb69f653aeb1b3b4a30112df14af17df563c"
+     "tracked_receipt_rows_at_exact_head_count": 1,
+     "target_commit": "888beb69f653aeb1b3b4a30112df14af17df563c",
+     "classification": "github_api_observed_github_hosted_exact_wave25_full_container_reproduction_tracked",
+     "outcome": "reproduced_full",
+     "pool_scope": "full",
+     "runner_kind": "github-actions",
+     "third_party_execution_counted": false,
+     "independent_operator_execution_counted": false,
+     "arbitrary_machine_execution_counted": false,
+     "evidence_for_later_commits_counted": false,
+     "whole_repository_validation_counted": false,
+     "one_github_machine_is_not_arbitrary_machine_evidence": true
     },
-    "negative_statement": "no tracked container receipt in this tree names the exact wave-25 integrated head"
+    "negative_statement": "the exact wave-25 hosted full-pool receipt is corroborated GitHub-hosted evidence but not third-party, independent-operator, arbitrary-machine, later-commit or whole-repository validation evidence"
    },
    {
     "id": "wave23_exact_head_container_execution",
@@ -556,17 +618,17 @@
  ],
  "reading": [
   "This endgame narrows the open debt only by making a future external submission machine-checkable and by pinning the exact current negative state.",
-  "The wave-22 full-pool receipt remains repository-local one-machine evidence; the wave-24 hosted full-pool receipt remains GitHub-control-plane one-machine evidence.",
-  "Neither existing positive row is third-party, independent-operator, arbitrary-machine or later-commit evidence.",
+  "The wave-22 full-pool receipt remains repository-local one-machine evidence; the wave-24 and wave-25 hosted full-pool receipts remain GitHub-control-plane one-machine evidence.",
+  "No existing positive row is third-party, independent-operator or arbitrary-machine evidence; the hosted rows are not later-commit or whole-repository validation evidence.",
   "A future machine-consistent packet still enters quarantine as unverified/untracked until independent review and a dated preservation decision."
  ],
  "files": {
   "CUSTODY_EVENT.schema.json": {
-   "sha256": "e3b9d040ebb6ffb60061d47c89b9e5cc37a856cca444db05c9ab28c6727064d5",
+   "sha256": "4919423e8b6f88b4f543d97fc7b47456a809e40d8278cb5f17c7690ca48378f3",
    "bytes": 1454
   },
   "EXTERNAL_REPLICATION_PACKET.schema.json": {
-   "sha256": "36e5f96dd973bf29260609dfc10d44b898e1af4d8c955eb84ae8e18f639cff9a",
+   "sha256": "a6fc1f0b3b7b00f47ed986e3013f27c8a65910e671c9a155193f2c610c847ed5",
    "bytes": 13443
   },
   "EXTERNAL_REPLICATION_PACKET.template.json": {
@@ -574,7 +636,7 @@
    "bytes": 3988
   },
   "OPERATOR_PROCEDURE.md": {
-   "sha256": "b3545a0b23c54f181684a43e0cf4bb0d646b62bc7843be0000f6fc3e4b15b6eb",
+   "sha256": "113b65ef0eb3877e22ec2d262511023acae091944de7b30b01311bf4bc8ccf33",
    "bytes": 6373
   },
   "README.md": {
@@ -584,7 +646,7 @@
  },
  "index_file": {
   "path": "EXTERNAL_REPLICATION_ENDGAME.json",
-  "bytes": 24720,
+  "bytes": 27678,
   "hash_policy": "not self-hashed; artifact_problems byte-compares the exact deterministic rendering"
  }
 }

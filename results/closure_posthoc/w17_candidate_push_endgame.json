@@ -11,7 +11,7 @@
   "runs_exact_head_validation": false,
   "uses_wave13_or_wave16_archive_bytes_as_current_byte_evidence": false
  },
- "decision": "D338",
+ "decision": "D339",
  "exact_machine_visible_blocker": {
   "admission_first_unheld_precondition": "wave17_branch_at_fixedpoint_candidate",
   "blocking_command_not_run": "git push origin HEAD:refs/heads/hillclimb/w17-integrated-malha",

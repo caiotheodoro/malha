@@ -1,6 +1,6 @@
 {
  "schema": "malha-terminal-validation-cascade-control/1",
- "decision": "D338",
+ "decision": "D340",
  "lane": "terminalgreen-integration-report-cascade-update",
  "generated_by": "scripts/terminalgreen_validation_cascade.py",
  "status": "post_hoc_terminal_validation_reporting_control",
@@ -17,7 +17,7 @@
  },
  "terminal_evidence_binding": {
   "path": "results/repro/terminal_validation_w25_green/TERMINAL_GREEN_VALIDATION_BINDING.json",
-  "sha256": "6a081c8edc5d8cd782d106f70a6b1232c5e8b9c3c9e0d13f8b9c35f70a67fec4",
+  "sha256": "dbc91ecb7898840db7662364804e7882e40efcafa642106d39e6f87c352996ab",
   "schema": "malha-terminal-green-validation-w25/1",
   "run_id": 48049938119,
   "final_head": "888beb69f653aeb1b3b4a30112df14af17df563c",

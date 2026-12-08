@@ -269,8 +269,8 @@ TABLE = [
         "recomputes the preserved GitHub-hosted exact wave-24 full-pool container binding against the pinned "
         "read-only Actions observations and keeps it neither third-party, independent-operator, arbitrary-machine "
         "nor later-commit evidence; runs no network, docker, Tesseract or world regeneration; seconds"),
-    # D338: executed branch-scoped GitHub-hosted exact wave-25 full-pool evidence
-    row("hosted-container-exactw25-full-execution-check", "D338", CHECK, RECEIPT,
+    # D342: executed branch-scoped GitHub-hosted exact wave-25 full-pool evidence
+    row("hosted-container-exactw25-full-execution-check", "D342", CHECK, RECEIPT,
         "recomputes the preserved GitHub-hosted exact wave-25 full-pool container binding against the pinned "
         "read-only Actions observations and keeps it neither third-party, independent-operator, arbitrary-machine "
         "nor later-commit evidence; runs no network, docker, Tesseract or world regeneration; seconds"),
@@ -279,7 +279,7 @@ TABLE = [
         "final-head machinery under results/ci/, so it is blocked from the receipt tier it otherwise fits; "
         "runs no network or validation; seconds",
         wanted=RECEIPT),
-    row("hosted-validation-w25-exactfinalhead-green-evidence-check", "D338", CHECK, WORKER,
+    row("hosted-validation-w25-exactfinalhead-green-evidence-check", "D341", CHECK, WORKER,
         "read-only offline check of the byte-stored green ordinary-validation evidence of the exact "
         "wave-25 final head; the intake imports final-head machinery under results/ci/, so it is blocked "
         "from the receipt tier it otherwise fits; runs no network or validation; seconds",
@@ -291,12 +291,12 @@ TABLE = [
         "validation tier or world regeneration; seconds"),
     row("thirdparty-execution-proof", "D312", BUILDER, WORKER,
         "writes only the execution-proof contract, never the scratch rehearsal or a schema fixture"),
-    # D338: exact wave-25 external replication packet format and negative-state endgame
-    row("external-replication-endgame-check", "D338", CHECK, RECEIPT,
+    # D343: exact wave-25 external replication packet format and negative-state endgame
+    row("external-replication-endgame-check", "D343", CHECK, RECEIPT,
         "recomputes the exact wave-25 external replication packet schemas, custody/consequence controls "
         "and exact negative state, and runs mutation controls in memory; clones nothing, runs no network, "
         "docker, validation tier, rehearsal or world regeneration; seconds"),
-    row("external-replication-endgame", "D338", BUILDER, WORKER,
+    row("external-replication-endgame", "D343", BUILDER, WORKER,
         "writes only the external replication packet artifacts, never an attestation, capture rehearsal or submission"),
     # D203: the hand-over of the slot
     row("slot-handover-rehearsal-check", "D203", CHECK, WORKER,
@@ -452,12 +452,12 @@ TABLE = [
         "file-name boundary and every synthetic negative control"),
     row("owner-fp-hf-endgame", "D335", BUILDER, WORKER,
         "writes the cross-cascade endgame binder, rendering and README; makes no decision or capture"),
-    # D338: executable phase-aware owner/FP admission, blind-transition and cascade barriers
-    row("owner-fp-execution-barrier-check", "D338", CHECK, RECEIPT,
+    # D344: executable phase-aware owner/FP admission, blind-transition and cascade barriers
+    row("owner-fp-execution-barrier-check", "D344", CHECK, RECEIPT,
         "read-only, seconds: regenerates the hash-only owner-action admission, blind-stage transition "
         "and human-packet cascade barrier harness in memory, byte-checks it, verifies upstream pins, "
         "open states, synthetic drills and negative controls; opens nothing under results/ci/"),
-    row("owner-fp-execution-barrier", "D338", BUILDER, WORKER,
+    row("owner-fp-execution-barrier", "D344", BUILDER, WORKER,
         "writes the barrier harness, rendering and README; makes no decision, label, attestation, "
         "capture, review or authorization"),
     # D220: the execution package of the revenue-field choice, deepened

@@ -1,4 +1,4 @@
-"""Wave-25 ready verifier/integration hostile-audit artifact controls (D338).
+"""Wave-25 ready verifier/integration hostile-audit artifact controls (D346).
 
 These tests read and rebuild the committed audit artifact. They run no model,
 provider, network, container, episode or broad validation tier.
@@ -44,7 +44,7 @@ def test_committed_audit_is_current_and_every_guard_holds(committed, rebuilt):
     assert rebuilt == committed
     assert M.DOC.read_text() == M.outputs()[M.DOC]
     assert all(row["holds"] for row in committed["guards"])
-    assert committed["schema"] == M.SCHEMA and committed["decision"] == "D338"
+    assert committed["schema"] == M.SCHEMA and committed["decision"] == "D346"
 
 
 def test_terminal_green_evidence_is_exact_and_narrow(committed):
@@ -136,6 +136,8 @@ def test_release_container_owner_and_job_aware_boundaries_hold(committed):
     assert jobaware["trigger_binding_artifact_problems"] == []
     assert jobaware["binding_other_runs_not_green"] == []
     assert jobaware["binding_other_runs_jobs_unobserved"] == [48030398149]
+    assert jobaware["trigger_binding_schema"] == "malha-hosted-validation-w25-trigger-red/2"
+    assert jobaware["trigger_binding_legacy_field_replaced"] is True
     assert jobaware["ordinary_validation_red_verdict_preserved"] is True
     assert jobaware["fresh_intake_reads_other_run_jobs"] is True
 

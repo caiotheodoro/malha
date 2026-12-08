@@ -38,7 +38,7 @@ later checkout, record and verify the validator script SHA-256 in the custody
 chain. The validator bytes expected for this packet format are:
 
 ```text
-9c146dd69bd2dde7714836ce934e9dfb5f9a54465a00d6d3283b6b9d602eb203
+330b07dffd0dbb7ea57d979b9cfb1d016e09d2c69accd1b5e94b9fd64bb70082
 ```
 
 ## 2. Capture the operator machine declaration before execution
@@ -121,7 +121,7 @@ become an undeclared packet file:
 
 ```sh
 VALIDATOR=/path/to/post-target-checkout/scripts/external_replication_endgame.py
-test "$(sha256sum "$VALIDATOR" | cut -d' ' -f1)" = 9c146dd69bd2dde7714836ce934e9dfb5f9a54465a00d6d3283b6b9d602eb203
+test "$(sha256sum "$VALIDATOR" | cut -d' ' -f1)" = 330b07dffd0dbb7ea57d979b9cfb1d016e09d2c69accd1b5e94b9fd64bb70082
 python3 "$VALIDATOR" validate-packet \
   results/generated/external-replication \
   --out results/generated/external-replication-validation-report.json

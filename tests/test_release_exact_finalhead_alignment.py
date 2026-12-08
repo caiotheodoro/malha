@@ -345,7 +345,7 @@ CASCADE25 = REPORT["wave25_exact_finalhead_green_cascade"]
 
 
 def test_wave25_cascade_measures_the_ff474_relation_honestly_without_publication_evidence():
-    assert CASCADE25["decision"] == "D338"
+    assert CASCADE25["decision"] == "D341"
     assert CASCADE25["lane"] == "hf-exactfinalhead-releasealignment-endgame"
     assert CASCADE25["exact_final_head"]["commit"] == W25_HEAD
     assert CASCADE25["artifact_source_reading"]["source_commit"] == W25_SOURCE
@@ -378,7 +378,7 @@ def test_wave25_cascade_measures_the_ff474_relation_honestly_without_publication
 def test_wave25_green_binding_is_terminal_exact_head_and_never_publication_or_owner_evidence():
     green = CASCADE25["green_validation_binding"]
     assert green["schema"] == "malha-hosted-validation-w25-exactfinalhead-green/1"
-    assert green["decision"] == "D338"
+    assert green["decision"] == "D341"
     assert green["run"]["id"] == 48049938119
     assert green["run"]["commit"] == W25_HEAD
     assert green["run"]["conclusion"] == "success"

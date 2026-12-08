@@ -1,4 +1,4 @@
-"""Focused offline tests for the external replication endgame packet (D338).
+"""Focused offline tests for the external replication endgame packet (D343).
 
 The packet fixture built here is synthetic scratch data. It is not an external
 attestation, not evidence of an independent operator or machine, and not a
@@ -204,7 +204,7 @@ def test_committed_endgame_artifacts_are_deterministic_and_keep_the_exact_negati
     assert E.artifact_problems() == []
     idx = json.loads((E.OUT_ROOT / E.INDEX_FILE).read_text())
     assert idx["schema"] == E.SCHEMA_INDEX
-    assert idx["decision"] == "D338"
+    assert idx["decision"] == "D343"
     assert idx["lane"] == "thirdparty-independentoperator-evidence-packet-endgame"
     assert idx["reference"]["commit"] == E.W25_INTEGRATED_HEAD
     assert idx["reference"]["tree"] == E.target_tree()
@@ -219,7 +219,13 @@ def test_committed_endgame_artifacts_are_deterministic_and_keep_the_exact_negati
     assert entries["arbitrary_machine_execution"]["exact_state"] == "absent"
     assert entries["wave22_full_pool_receipt_boundary"]["exact_state"] == "present_but_local_one_machine_not_independent"
     assert entries["wave24_hosted_full_receipt_boundary"]["exact_state"] == "present_but_github_control_plane_one_machine_not_independent"
-    assert entries["wave25_integrated_head_container_execution"]["machine_basis"]["tracked_receipt_rows_at_exact_head_count"] == 0
+    wave25 = entries["wave25_integrated_head_container_execution"]
+    assert wave25["exact_state"] == "present_but_github_control_plane_one_machine_not_independent"
+    assert wave25["machine_basis"]["tracked_receipt_rows_at_exact_head_count"] == 1
+    assert wave25["machine_basis"]["runner_kind"] == "github-actions"
+    assert wave25["machine_basis"]["third_party_execution_counted"] is False
+    assert wave25["machine_basis"]["independent_operator_execution_counted"] is False
+    assert wave25["machine_basis"]["arbitrary_machine_execution_counted"] is False
     automatic = idx["consequence_controls"]["automatic_consequences_never_follow"]
     assert all(value is False for value in automatic.values())
     assert idx["consequence_controls"]["cryptographic_signature_verification_performed"] is False

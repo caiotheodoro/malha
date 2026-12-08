@@ -403,7 +403,7 @@
   "verifier_identifies_cutoff_stale_not_misreporting": true,
   "verifier_identifies_wording_blemish": true
  },
- "decision": "D338",
+ "decision": "D346",
  "five_repaired_defects_challenge": {
   "all_exact_regression_node_functions_present": true,
   "exact_regression_nodes": [
@@ -539,7 +539,9 @@
   },
   "ordinary_validation_red_verdict_preserved": true,
   "successful_container_run_not_misnamed_not_green": true,
-  "trigger_binding_artifact_problems": []
+  "trigger_binding_artifact_problems": [],
+  "trigger_binding_legacy_field_replaced": true,
+  "trigger_binding_schema": "malha-hosted-validation-w25-trigger-red/2"
  },
  "lane": "adversarial-w25-ready-verifier-integration-audit",
  "release_container_owner_boundaries": {

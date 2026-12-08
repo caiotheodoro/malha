@@ -287,9 +287,9 @@ def cutoff_report_audit(terminal: dict) -> dict:
     verifier = read(W25_VERIFIER)
     cutoff_m = re.search(r"report cutoff of \*\*([0-9T:.-]+Z)\*\*", integration)
     cutoff_text = cutoff_m.group(1) if cutoff_m else None
-    cutoff = dt.datetime.fromisoformat(cutoff_text.replace("Z", "+00:00")) if cutoff_text else None
+    cutoff = dt.datetime.fromisoformat(cutoff_text) if cutoff_text else None
     updated_text = (terminal.get("run") or {}).get("updated_at")
-    updated = dt.datetime.fromisoformat(updated_text.replace("Z", "+00:00")) if updated_text else None
+    updated = dt.datetime.fromisoformat(updated_text) if updated_text else None
     return {
         "integration_report_cutoff_utc": cutoff_text,
         "terminal_run_updated_utc": updated_text,
@@ -382,7 +382,7 @@ def repaired_defects_audit(terminal: dict) -> dict:
         red_failing = red.get("failing_tests")
         red_failing_cli = [receipt_node_id(x) for x in red_failing or []]
         red_verdict = red.get("verdict")
-    except Exception as exc:  # defensive: the audit records rather than hides the failure
+    except (OSError, ValueError, RuntimeError, KeyError, TypeError, AttributeError, subprocess.SubprocessError) as exc:  # defensive: the audit records rather than hides the failure
         red_problems, red_failing, red_failing_cli, red_verdict = [f"{type(exc).__name__}: {exc}"], None, None, None
     return {
         "exact_regression_nodes": node_rows,
@@ -682,7 +682,7 @@ def render(h: dict) -> str:
         "## Hostile readings made machine-visible",
         "",
         f"- Terminal hosted run `{TERMINAL_RUN_ID}` is exactly at the audited head, completed success in both expected jobs, with no other run listed at that head; receipt-level corroboration: `{term['exact_terminal_green_corroborated']}`.",
-        f"- The integration report was honestly cutoff-pending, but terminal success postdates the cutoff; this successor artifact does not repeat the pending state.",
+        "- The integration report was honestly cutoff-pending, but terminal success postdates the cutoff; this successor artifact does not repeat the pending state.",
         f"- Accepted lanes: `{overlap['accepted_checkpoint_row_count']}`; net-diff shared evidence-control paths excluding the decision log: `{overlap['shared_evidence_control_path_count']}` (verifier report count `{overlap['verifier_reported_shared_path_count']}`, a visible one-path count/method discrepancy); scientific/sealed paths moved by accepted lanes: `{sum(len(r['scientific_source_or_sealed_result_paths_changed']) for r in overlap['accepted_checkpoint_rows'])}`.",
         f"- Job-aware correction: container run `{CONTAINER_RUN_ID}` is observed-not-green list `{jobaware['binding_other_runs_not_green']}`, job-detail-unstored/not-proven-green list `{jobaware['binding_other_runs_jobs_unobserved']}` under binding schema `{jobaware['trigger_binding_schema']}`; ordinary validation remains red.",
         "",

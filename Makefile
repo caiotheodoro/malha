@@ -15,6 +15,7 @@
         hosted-container-dispatch-intake-observe hosted-container-dispatch-intake hosted-container-dispatch-intake-check \
         thirdparty-w21-readiness thirdparty-w21-readiness-check \
         thirdparty-execution-proof thirdparty-execution-proof-check \
+        external-replication-endgame external-replication-endgame-check \
         provenance-gate frozen-gate append-only-gate decision-metadata decision-metadata-check \
         decision-metadata-gate decision-merge-order export-check release release-check release-index \
         realism-audit realism-check arxiv-package arxiv-check \
@@ -274,6 +275,12 @@ thirdparty-execution-proof:  ## D312: write the third-party packet execution-pro
 
 thirdparty-execution-proof-check:  ## D312: the execution-proof contract is deterministic and keeps synthetic rehearsal, attestation and third-party evidence boundaries distinct; runs no rehearsal or container
 	uv run python scripts/thirdparty_execution_proof.py check
+
+external-replication-endgame:  ## D338: write the exact wave-25 external replication packet format, custody/consequence controls and exact negative state only; executes nothing
+	uv run python scripts/external_replication_endgame.py write
+
+external-replication-endgame-check:  ## D338: external replication packet artifacts are deterministic, mutation controls reject evidence overclaims, and no third-party/independent/arbitrary-machine evidence is claimed; offline
+	uv run python scripts/external_replication_endgame.py check
 
 realism-audit:  ## D068: rebuild the generator texture audit and the v3 overlay diagnostics (minutes; no API)
 	uv run python scripts/audit_generator_realism.py

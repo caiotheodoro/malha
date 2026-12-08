@@ -1,0 +1,170 @@
+{
+ "schema": "malha.external_replication_packet/1",
+ "packet_version": 1,
+ "packet_id": "REPLACE_WITH_UNIQUE_PACKET_ID",
+ "created_utc": null,
+ "target": {
+  "repository_url": "https://github.com/caiotheodoro/malha.git",
+  "commit": "888beb69f653aeb1b3b4a30112df14af17df563c",
+  "tree": "305afa3ca36d1a7aaf8f71b31f4d6433240cf3c7",
+  "label": "wave-25 integrated head"
+ },
+ "operator": {
+  "operator_id": "REPLACE_WITH_PSEUDONYMOUS_OPERATOR_ID",
+  "independent_of_repository_authors": null,
+  "independent_of_hosted_runner_control_plane": null,
+  "conflict_of_interest_disclosure": "REPLACE_WITH_NONE_OR_A_DISCLOSURE",
+  "machine_relationship_disclosure": "REPLACE_WITH_MACHINE_OWNERSHIP_CONTROL_DISCLOSURE"
+ },
+ "execution_claim": {
+  "mode": "container_pool_full",
+  "pool_scope": "full",
+  "outcome": null,
+  "started_utc": null,
+  "finished_utc": null,
+  "capture_dir": "capture",
+  "exact_target_commit_executed": null,
+  "one_command_one_capture": null,
+  "no_step_rerun": null,
+  "interrupted": null
+ },
+ "artifacts": {
+  "environment_manifest": {
+   "path": null,
+   "sha256": null,
+   "bytes": null
+  },
+  "attestation": {
+   "path": null,
+   "sha256": null,
+   "bytes": null
+  },
+  "receipt": {
+   "path": null,
+   "sha256": null,
+   "bytes": null
+  },
+  "capture_run_manifest": {
+   "path": null,
+   "sha256": null,
+   "bytes": null
+  },
+  "capture_events": {
+   "path": null,
+   "sha256": null,
+   "bytes": null
+  },
+  "capture_log": {
+   "path": null,
+   "sha256": null,
+   "bytes": null
+  },
+  "capture_environment_raw": {
+   "path": null,
+   "sha256": null,
+   "bytes": null
+  },
+  "capture_outcome": {
+   "path": null,
+   "sha256": null,
+   "bytes": null
+  },
+  "capture_lock": {
+   "path": null,
+   "sha256": null,
+   "bytes": null
+  },
+  "intake_report": {
+   "path": null,
+   "sha256": null,
+   "bytes": null
+  },
+  "additional_files": []
+ },
+ "custody": {
+  "chain_id": "REPLACE_WITH_UNIQUE_CUSTODY_CHAIN_ID",
+  "events": [
+   {
+    "sequence": 1,
+    "event": "packet_initialized",
+    "time_utc": null,
+    "actor": "operator",
+    "note": "REPLACE_WITH_CUSTODY_NOTE"
+   },
+   {
+    "sequence": 2,
+    "event": "validator_bytes_verified",
+    "time_utc": null,
+    "actor": "operator",
+    "note": "REPLACE_WITH_CUSTODY_NOTE"
+   },
+   {
+    "sequence": 3,
+    "event": "target_clone_verified",
+    "time_utc": null,
+    "actor": "operator",
+    "note": "REPLACE_WITH_CUSTODY_NOTE"
+   },
+   {
+    "sequence": 4,
+    "event": "environment_captured",
+    "time_utc": null,
+    "actor": "operator",
+    "note": "REPLACE_WITH_CUSTODY_NOTE"
+   },
+   {
+    "sequence": 5,
+    "event": "execution_started",
+    "time_utc": null,
+    "actor": "operator",
+    "note": "REPLACE_WITH_CUSTODY_NOTE"
+   },
+   {
+    "sequence": 6,
+    "event": "execution_finished",
+    "time_utc": null,
+    "actor": "operator",
+    "note": "REPLACE_WITH_CUSTODY_NOTE"
+   },
+   {
+    "sequence": 7,
+    "event": "artifacts_hashed",
+    "time_utc": null,
+    "actor": "operator",
+    "note": "REPLACE_WITH_CUSTODY_NOTE"
+   },
+   {
+    "sequence": 8,
+    "event": "attestation_completed",
+    "time_utc": null,
+    "actor": "operator",
+    "note": "REPLACE_WITH_CUSTODY_NOTE"
+   },
+   {
+    "sequence": 9,
+    "event": "packet_sealed",
+    "time_utc": null,
+    "actor": "operator",
+    "note": "REPLACE_WITH_CUSTODY_NOTE"
+   }
+  ],
+  "chain_complete": null,
+  "negative_or_interrupted_state_preserved": null
+ },
+ "consequence_acknowledgement": {
+  "schema_validity_is_not_verification": null,
+  "machine_consistency_is_not_operator_truth": null,
+  "not_tracked_until_review_and_decision": null,
+  "sample_is_not_full_pool": null,
+  "full_pool_is_not_validation": null,
+  "one_machine_is_not_arbitrary_machine": null,
+  "signed_hash_is_not_signature_verification": null,
+  "negative_or_interrupted_result_preserved": null,
+  "no_frozen_input_modified": null,
+  "no_registered_result_rescored": null
+ },
+ "authentication": {
+  "packet_signature_method": "none",
+  "packet_signature_sha256": null
+ }
+}

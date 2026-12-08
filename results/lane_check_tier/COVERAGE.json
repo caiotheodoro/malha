@@ -17,14 +17,14 @@
     "the tiers run leaf recipes in table order and never themselves; the closed-head tier is ordered before the suite gates, and the negative controls cover recursion, ordering, worker-only promotion, experiment sharding and superseded program bytes"
   ],
   "schema": "malha-lane-check-aggregate-coverage/1",
-  "targets": 173,
+  "targets": 174,
   "what": "the aggregate-coverage reading of the lane-check table: which rows run in the receipt or closed-head tier, an existing gate or the suite, and why each worker-only row is outside; derived from scripts/lane_check_tier.py, with no typed count",
   "worker_only": {
     "by_kind": {
       "awaiting_closed_experiment": 1,
-      "builder_writes_artifacts": 47,
+      "builder_writes_artifacts": 48,
       "covered_strong_check": 6,
-      "receipt_blocked_by_results_ci": 2,
+      "receipt_blocked_by_results_ci": 1,
       "tool_clone_state": 2,
       "tool_host_or_network": 14,
       "tool_needs_argument": 14,
@@ -32,8 +32,8 @@
       "tool_superseded_aggregate": 1
     },
     "by_role": {
-      "builder": 47,
-      "check": 9,
+      "builder": 48,
+      "check": 8,
       "tool": 48
     },
     "check_rows": [
@@ -55,12 +55,6 @@
         "decision": "D336",
         "kind": "receipt_blocked_by_results_ci",
         "target": "hosted-validation-w25-trigger-red-evidence-check",
-        "wanted": "receipt_tier"
-      },
-      {
-        "decision": "D338",
-        "kind": "receipt_blocked_by_results_ci",
-        "target": "hosted-validation-w25-exactfinalhead-green-evidence-check",
         "wanted": "receipt_tier"
       },
       {
@@ -98,8 +92,8 @@
         "wanted": null
       }
     ],
-    "checks": 9,
-    "non_checks": 95,
+    "checks": 8,
+    "non_checks": 96,
     "total": 104
   }
 }

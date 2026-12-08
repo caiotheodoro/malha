@@ -1,5 +1,6 @@
 """Machine-visible wave-17 candidate-push blocker and consequence evidence.
 
+    uv run python scripts/w17_candidate_push_endgame.py observe-wave25-validation
     uv run python scripts/w17_candidate_push_endgame.py write
     uv run python scripts/w17_candidate_push_endgame.py check
     uv run python scripts/w17_candidate_push_endgame.py scan
@@ -14,6 +15,7 @@ current-byte evidence.
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import hashlib
 import importlib.util
 import json
@@ -27,8 +29,8 @@ OUT_DIR = ROOT / "results" / "closure_posthoc"
 JSON_PATH = OUT_DIR / "w17_candidate_push_endgame.json"
 MD_PATH = OUT_DIR / "w17_candidate_push_endgame.md"
 
-DECISION = "D334"
-SCHEMA = "malha-w17-candidate-push-endgame/4"
+DECISION = "D338"
+SCHEMA = "malha-w17-candidate-push-endgame/5"
 WAVE = "w17"
 WAVE_BRANCH = "hillclimb/w17-integrated-malha"
 WAVE_REF = f"refs/heads/{WAVE_BRANCH}"
@@ -39,6 +41,17 @@ W21_INTEGRATED_HEAD = "16671503b1ac61336ab27584fafa1973010d8dcc"
 W22_INTEGRATED_HEAD = "76a3876505b24e3b76c41c9696735d62ab21eb9f"
 W23_INTEGRATED_HEAD = "811a912bd6594648034bf5be738e4c2973ff6bb4"
 W24_INTEGRATED_HEAD = "b19087098e62f84b787a640edf77c242f09b812b"
+W25_INTEGRATED_HEAD = "888beb69f653aeb1b3b4a30112df14af17df563c"
+W25_BRANCH = "hillclimb/w25-integrated-malha"
+W25_VALIDATION_RUN_ID = 48049938119
+W25_VALIDATION_PIN = {
+    "branch": W25_BRANCH,
+    "final_head": W25_INTEGRATED_HEAD,
+    "run_id": W25_VALIDATION_RUN_ID,
+}
+W25_EVIDENCE_DIR = OUT_DIR / "w25_terminal_green_validation"
+W25_OBS_PATH = W25_EVIDENCE_DIR / "final_push_observation.json"
+W25_RECEIPT_DIR = W25_EVIDENCE_DIR / "final_push"
 CONTROL_SURFACE_EXACT = ("Makefile", "docs/DECISIONS.md", "pyproject.toml", "uv.lock")
 CONTROL_SURFACE_PREFIXES = (".github/", "scripts/", "tests/")
 BLOCKING_PUSH_COMMAND = "git push origin HEAD:refs/heads/hillclimb/w17-integrated-malha"
@@ -53,6 +66,8 @@ def _load_script(module_name: str, relpath: str):
 
 adm = _load_script("_w17_candidate_push_endgame_admission", "scripts/w17_closure_resume_admission.py")
 release_gate = _load_script("_w17_candidate_push_endgame_release_gate", "scripts/release_gate.py")
+ft = _load_script("_w17_candidate_push_endgame_final_head_tests", "results/ci/final_head_tests.py")
+ci = ft.ci
 FROZEN_PATHS = tuple(release_gate.FROZEN_PATHS)
 SEALED_PATHS = tuple(release_gate.SEALED_PATHS)
 FROZEN_OR_SEALED = FROZEN_PATHS + SEALED_PATHS
@@ -270,6 +285,207 @@ def certification_input_candidates() -> list[str]:
     )
 
 
+def utcnow() -> str:
+    return dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def gh_api(path: str):
+    endpoint = path.lstrip("/")
+    p = subprocess.run(["gh", "api", endpoint], capture_output=True, check=False)
+    if p.returncode:
+        raise RuntimeError(
+            "gh api failed for " + endpoint + ": " + p.stderr.decode(errors="replace").strip()
+        )
+    return json.loads(p.stdout.decode())
+
+
+def gh_download(artifact_id: int) -> bytes:
+    p = subprocess.run(
+        ["gh", "api", f"repos/{ci.REPO}/actions/artifacts/{artifact_id}/zip"],
+        capture_output=True,
+        check=False,
+    )
+    if p.returncode:
+        raise RuntimeError(
+            f"gh artifact download failed for {artifact_id}: "
+            + p.stderr.decode(errors="replace").strip()
+        )
+    return p.stdout
+
+
+def wave25_receipt_files() -> dict[str, bytes]:
+    return {p.name: p.read_bytes() for p in sorted(W25_RECEIPT_DIR.glob("*.json"))}
+
+
+def wave25_validation() -> tuple[dict, list[str]]:
+    """Offline judgment of the pinned terminal wave-25 validation evidence."""
+    problems: list[str] = []
+    try:
+        obs = json.loads(W25_OBS_PATH.read_text())
+    except (OSError, ValueError) as exc:
+        return {}, [f"the pinned wave-25 validation observation is absent or invalid: {exc}"]
+    files = wave25_receipt_files()
+    try:
+        content = ci.content_tree_sha256(W25_INTEGRATED_HEAD)
+    except (RuntimeError, subprocess.SubprocessError) as exc:
+        return {}, [f"the wave-25 content tree cannot be recomputed: {exc}"]
+
+    runs = obs.get("runs") or []
+    run = next((r for r in runs if r.get("id") == W25_VALIDATION_RUN_ID), None)
+    problems.extend(ft.run_integrity(run, W25_VALIDATION_PIN))
+    if obs.get("commit") != W25_INTEGRATED_HEAD:
+        problems.append("the wave-25 observation names a commit other than the integrated head")
+    if obs.get("branch") != W25_BRANCH:
+        problems.append("the wave-25 observation names a branch other than the integrated branch")
+    if obs.get("pinned_run_id") != W25_VALIDATION_RUN_ID:
+        problems.append("the wave-25 observation pins the wrong validation run")
+    if obs.get("remote_head_of_branch_at_observation") != W25_INTEGRATED_HEAD:
+        problems.append("the wave-25 branch did not point at the integrated head at observation")
+    if run is not None and run.get("conclusion") != "success":
+        problems.append("the pinned wave-25 validation run is not a completed success")
+
+    expected_names = {Path(dest).name for dest in ci.ACTIONS_RECEIPTS.values()}
+    if set(files) != expected_names:
+        problems.append("the stored wave-25 validation receipts are not exactly the extended and full tiers")
+    for tier, dest in ci.ACTIONS_RECEIPTS.items():
+        name = Path(dest).name
+        if name in files:
+            problems.extend(ft.receipt_integrity(tier, files[name], W25_VALIDATION_PIN, content))
+
+    try:
+        judgment = ft.judge(runs, files, W25_VALIDATION_PIN, content)
+    except (ValueError, TypeError) as exc:
+        return {}, [f"the pinned wave-25 validation evidence cannot be judged: {exc}"]
+    if judgment.get("verdict") != "green":
+        problems.append("the pinned wave-25 hosted validation evidence does not recompute green")
+    if judgment.get("tests_verdict") != "green":
+        problems.append("the pinned wave-25 hosted test tiers do not recompute green")
+    if judgment.get("jobs_not_succeeded"):
+        problems.append("a pinned wave-25 validation job did not succeed")
+    if judgment.get("steps_not_passed"):
+        problems.append("a pinned wave-25 validation step did not pass")
+
+    stored_rows = {x.get("path"): x for x in obs.get("receipts") or []}
+    expected_rows = {
+        str((W25_RECEIPT_DIR / name).relative_to(ROOT)): name for name in expected_names
+    }
+    if set(stored_rows) != set(expected_rows):
+        problems.append("the wave-25 observation does not pin exactly the stored receipt paths")
+    for path, name in expected_rows.items():
+        row = stored_rows.get(path) or {}
+        if name in files and row.get("sha256") != sha256(files[name]):
+            problems.append(f"the wave-25 observation hash does not bind {path}")
+        if row.get("run_id") != W25_VALIDATION_RUN_ID:
+            problems.append(f"the wave-25 observation does not bind {path} to the pinned run")
+        if not str(row.get("artifact_zip_digest") or "").startswith("sha256:"):
+            problems.append(f"the wave-25 observation lacks an artifact zip digest for {path}")
+
+    tiers = []
+    for row in judgment.get("tiers") or []:
+        if not row.get("receipt_stored"):
+            tiers.append(row)
+            continue
+        name = row.get("file")
+        path = str((W25_RECEIPT_DIR / str(name)).relative_to(ROOT))
+        meta = stored_rows.get(path) or {}
+        tiers.append({
+            **row,
+            "path": path,
+            "stored_receipt_sha256": sha256(files[str(name)]) if str(name) in files else None,
+            "artifact": meta.get("artifact"),
+            "artifact_zip_digest": meta.get("artifact_zip_digest"),
+        })
+
+    data = {
+        "integrated_head": W25_INTEGRATED_HEAD,
+        "branch": W25_BRANCH,
+        "run_id": W25_VALIDATION_RUN_ID,
+        "observation": {
+            "path": str(W25_OBS_PATH.relative_to(ROOT)),
+            "sha256": sha256(W25_OBS_PATH.read_bytes()),
+            "observed_at_utc": obs.get("observed_at_utc"),
+            "remote_head_of_branch_at_observation": obs.get(
+                "remote_head_of_branch_at_observation"
+            ),
+        },
+        "content_tree_sha256": content,
+        "verdict": judgment.get("verdict"),
+        "tests_verdict": judgment.get("tests_verdict"),
+        "run_conclusion": judgment.get("run_conclusion"),
+        "jobs_not_succeeded": judgment.get("jobs_not_succeeded"),
+        "other_runs_of_the_commit_not_green": judgment.get(
+            "other_runs_of_the_commit_not_green"
+        ),
+        "failing_tests": judgment.get("failing_tests"),
+        "steps_not_passed": judgment.get("steps_not_passed"),
+        "tiers": tiers,
+        "counts_as": {
+            "completed_hosted_validation_run_evidence_at_wave25_integrated_head": True,
+            "green_validation_evidence_at_wave25_integrated_head": judgment.get("verdict") == "green",
+            "evidence_for_wave17_fixedpoint_candidate": False,
+            "wave17_closure_evidence": False,
+            "fixedpoint_descendant_certification_input": False,
+            "container_reproduction_evidence": False,
+            "third_party_or_independent_operator_execution": False,
+        },
+        "boundary": {
+            "exact_head_green_validation_does_not_transfer_to_wave17_closure": True,
+            "does_not_certify_a_fixedpoint_descendant": True,
+            "does_not_push_or_close_any_wave_branch": True,
+        },
+    }
+    return data, sorted(set(problems))
+
+
+def observe_wave25_validation() -> int:
+    """Collect the already-completed hosted evidence; this never reruns validation."""
+    try:
+        branch = gh_api(f"/repos/{ci.REPO}/branches/{W25_BRANCH}")
+        remote_head = ((branch.get("commit") or {}).get("sha"))
+        obs, files = ft.collect(
+            W25_VALIDATION_PIN,
+            gh_api,
+            gh_download,
+            remote_head,
+            utcnow(),
+            wave=None,
+        )
+        content = ci.content_tree_sha256(W25_INTEGRATED_HEAD)
+        judgment = ft.judge(obs["runs"], files, W25_VALIDATION_PIN, content)
+        if judgment["verdict"] != "green":
+            raise RuntimeError(
+                "the pinned wave-25 validation evidence is not green; refusing to store it as green evidence"
+            )
+    except (ft.Refused, RuntimeError, json.JSONDecodeError) as exc:
+        problems = exc.problems if isinstance(exc, ft.Refused) else [str(exc)]
+        for problem in problems:
+            print("observe-wave25-validation: refused: " + problem, file=sys.stderr)
+        print("observe-wave25-validation: nothing was written", file=sys.stderr)
+        return 3
+
+    for row in obs.get("receipts") or []:
+        name = Path(str(row.get("path"))).name
+        row["path"] = str((W25_RECEIPT_DIR / name).relative_to(ROOT))
+    obs["evidence_scope"] = (
+        "already-completed wave-25 exact-head hosted validation evidence only; "
+        "not wave-17 closure evidence and not a validation rerun"
+    )
+    W25_RECEIPT_DIR.mkdir(parents=True, exist_ok=True)
+    W25_OBS_PATH.write_text(dumps(obs))
+    for name, data in files.items():
+        (W25_RECEIPT_DIR / name).write_bytes(data)
+    data, problems = wave25_validation()
+    if problems:
+        for problem in problems:
+            print("observe-wave25-validation: installed evidence does not check: " + problem, file=sys.stderr)
+        return 1
+    print(
+        "observe-wave25-validation: stored pinned green validation evidence of run "
+        f"{W25_VALIDATION_RUN_ID} at {W25_INTEGRATED_HEAD[:12]}; no validation was rerun"
+    )
+    return 0
+
+
 def collect() -> tuple[dict, list[str]]:
     problems: list[str] = []
     observation, observation_problems = adm.load_observation()
@@ -288,6 +504,8 @@ def collect() -> tuple[dict, list[str]]:
         problems.append("the committed admission artifact is absent or is not D285")
     if not isinstance(handoff_doc, dict) or handoff_doc.get("decision") != "D270":
         problems.append("the committed execution-prefix handoff is absent or is not D270")
+    wave25_evidence, wave25_problems = wave25_validation()
+    problems.extend(f"wave-25 terminal green validation evidence: {p}" for p in wave25_problems)
 
     object_facts = {
         "candidate_present": adm.has_commit(CANDIDATE),
@@ -322,6 +540,13 @@ def collect() -> tuple[dict, list[str]]:
         "wave24_integrated_head_is_descendant_of_candidate": is_ancestor(
             CANDIDATE, W24_INTEGRATED_HEAD
         ),
+        "wave25_integrated_head_present": adm.has_commit(W25_INTEGRATED_HEAD),
+        "wave25_integrated_head_is_ancestor_of_this_worktree": is_ancestor(
+            W25_INTEGRATED_HEAD, git_text("rev-parse", "HEAD").strip()
+        ),
+        "wave25_integrated_head_is_descendant_of_candidate": is_ancestor(
+            CANDIDATE, W25_INTEGRATED_HEAD
+        ),
     }
     for key in (
         "candidate_present",
@@ -342,6 +567,9 @@ def collect() -> tuple[dict, list[str]]:
         "wave24_integrated_head_present",
         "wave24_integrated_head_is_ancestor_of_this_worktree",
         "wave24_integrated_head_is_descendant_of_candidate",
+        "wave25_integrated_head_present",
+        "wave25_integrated_head_is_ancestor_of_this_worktree",
+        "wave25_integrated_head_is_descendant_of_candidate",
     ):
         if not object_facts[key]:
             problems.append(f"{key} is false")
@@ -365,6 +593,11 @@ def collect() -> tuple[dict, list[str]]:
     wave24_move = diff_summary(CANDIDATE, W24_INTEGRATED_HEAD)
     wave24_control_surface_paths = sorted(
         x["path"] for x in wave24_move["files"] if control_surface(x["path"])
+    )
+    wave25_ledger = ledger_summary(W25_INTEGRATED_HEAD)
+    wave25_move = diff_summary(CANDIDATE, W25_INTEGRATED_HEAD)
+    wave25_control_surface_paths = sorted(
+        x["path"] for x in wave25_move["files"] if control_surface(x["path"])
     )
     head = git_text("rev-parse", "HEAD").strip()
     head_is_candidate = head == CANDIDATE
@@ -448,6 +681,12 @@ def collect() -> tuple[dict, list[str]]:
                 "authoritative_operator_commands": (handoff_doc or {}).get(
                     "authoritative_operator_commands"
                 ),
+            },
+            "wave25_terminal_green_validation": {
+                "path": str(W25_OBS_PATH.relative_to(ROOT)),
+                "sha256": sha256(W25_OBS_PATH.read_bytes()) if W25_OBS_PATH.exists() else None,
+                "receipt_directory": str(W25_RECEIPT_DIR.relative_to(ROOT)),
+                "run_id": W25_VALIDATION_RUN_ID,
             },
         },
         "wave21_reevaluation": {
@@ -544,6 +783,35 @@ def collect() -> tuple[dict, list[str]]:
                 "and_no_certification_input_exists"
             ),
         },
+        "wave25_reevaluation": {
+            "wave25_integrated_head": W25_INTEGRATED_HEAD,
+            "wave25_integrated_head_is_ancestor_of_this_worktree": object_facts[
+                "wave25_integrated_head_is_ancestor_of_this_worktree"
+            ],
+            "wave25_integrated_head_is_descendant_of_candidate": object_facts[
+                "wave25_integrated_head_is_descendant_of_candidate"
+            ],
+            "wave17_ledger_bytes_equal_candidate_at_wave25": (
+                wave25_ledger["sha256"] == candidate_ledger["sha256"]
+            ),
+            "candidate_to_wave25_diff": compact_diff(wave25_move),
+            "fixedpoint_control_surface_changes": {
+                "exact_paths": list(CONTROL_SURFACE_EXACT),
+                "prefixes": list(CONTROL_SURFACE_PREFIXES),
+                "results_ci_python_files": True,
+                "changed_count": len(wave25_control_surface_paths),
+                "changed_paths": wave25_control_surface_paths,
+            },
+            "terminal_green_validation": wave25_evidence,
+            "certified_descendant_input_filename_candidates": certification_candidates,
+            "accepted_as_certified_fixedpoint_descendant_by_this_gate": False,
+            "substitutes_for_exact_candidate_push": False,
+            "exact_head_green_evidence_transfers_to_wave17_closure": False,
+            "reason_code": (
+                "candidate_descendant_changes_fixedpoint_control_surfaces_"
+                "and_exact_head_green_validation_is_not_fixedpoint_certification"
+            ),
+        },
         "lawful_action_lattice": {
             "reobserve_remote_refs_and_regenerate_posthoc_evidence": {
                 "worker_lawful": True,
@@ -632,6 +900,13 @@ def collect() -> tuple[dict, list[str]]:
             },
             "certified_descendant_input_present": bool(certification_candidates),
             "certified_descendant_input_filename_candidates": certification_candidates,
+            "wave25_terminal_green_validation": {
+                "run_id": W25_VALIDATION_RUN_ID,
+                "integrated_head": W25_INTEGRATED_HEAD,
+                "verdict": wave25_evidence.get("verdict"),
+                "transfers_to_wave17_closure": False,
+                "certifies_fixedpoint_descendant": False,
+            },
         },
         "hypothetical_rollback_consequences": [
             rollback_consequence(RED_OPEN_HEAD, "pre_candidate_red_open_head", candidate_ledger),
@@ -645,6 +920,7 @@ def collect() -> tuple[dict, list[str]]:
             "red, interrupted and refused ledger rows are preservation evidence, not validation",
             "the wave-21 verifier report is context for this reevaluation, not a machine input",
             "the wave-24 descendant analysis is non-substitution evidence, not a judgment that wave 24 is valid or green",
+            "the wave-25 terminal green validation evidence is exact evidence for the wave-25 integrated head only, not wave-17 closure evidence",
         ],
     }
     return data, problems
@@ -664,6 +940,8 @@ def render_md(data: dict, problems: list[str]) -> str:
     )
     wave22 = data["wave22_reevaluation"]
     wave24 = data["wave24_reevaluation"]
+    wave25 = data["wave25_reevaluation"]
+    wave25_green = wave25["terminal_green_validation"]
     lattice = data["lawful_action_lattice"]
     exactness = blocker["literal_head_push_source_exactness"]
     rollback_rows = "\n".join(
@@ -758,6 +1036,30 @@ candidates. The wave-24 descendant is not a substitute for the exact candidate
 push: **{wave24['substitutes_for_exact_candidate_push']}**, and later exact-head
 green evidence would not transfer into wave-17 closure:
 **{wave24['exact_head_green_evidence_transfers_to_wave17_closure']}**.
+
+## Why terminal green wave-25 validation still does not substitute
+
+The wave-25 integrated head this lane descends from is also a descendant of the
+fixed-point candidate: **{wave25['wave25_integrated_head_is_descendant_of_candidate']}**.
+The wave-17 ledger bytes there still equal the candidate ledger:
+**{wave25['wave17_ledger_bytes_equal_candidate_at_wave25']}**. The pinned hosted
+validation run `{wave25_green['run_id']}` of exactly `{wave25_green['integrated_head']}`
+recomputes from the stored observation and receipt bytes as verdict
+**`{wave25_green['verdict']}`** with test verdict **`{wave25_green['tests_verdict']}`**.
+That is terminal green exact-head validation evidence for wave 25 only. It is not
+evidence for the wave-17 fixed-point candidate, not fixed-point-descendant
+certification, not container reproduction, not third-party or independent-operator
+execution, and not wave-17 closure evidence.
+
+The candidate-to-wave-25 move changes
+**{wave25['fixedpoint_control_surface_changes']['changed_count']}**
+fixed-point control or validation surfaces under the same conservative rule, and
+the certification-input filename tripwire finds
+**{len(wave25['certified_descendant_input_filename_candidates'])}**
+candidates. The wave-25 descendant is not a substitute for the exact candidate
+push: **{wave25['substitutes_for_exact_candidate_push']}**, and its exact-head
+green evidence does not transfer into wave-17 closure:
+**{wave25['exact_head_green_evidence_transfers_to_wave17_closure']}**.
 
 ## Lawful action lattice
 
@@ -859,8 +1161,10 @@ def check() -> int:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=("write", "check", "scan"))
+    ap.add_argument("cmd", choices=("observe-wave25-validation", "write", "check", "scan"))
     args = ap.parse_args(argv)
+    if args.cmd == "observe-wave25-validation":
+        return observe_wave25_validation()
     if args.cmd == "write":
         return write()
     if args.cmd == "scan":

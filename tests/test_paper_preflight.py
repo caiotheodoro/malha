@@ -172,3 +172,36 @@ def test_static_preflight_has_a_passing_v1_rederivation_row():
     m.static(c)
     row = next(r for r in c.rows if "five v1 tables" in r["check"])
     assert row["status"] == "pass"
+
+
+def test_observation_triage_is_generated_for_every_known_row_and_keeps_the_two_real_defects_distinct():
+    m = _load()
+    report = json.loads(m.REPORT.read_text())
+    rows = {r["check"]: r for r in report["checks"]}
+    triage = report["facts"]["observation_triage"]
+    assert len(triage) == len(m.OBSERVATION_TRIAGE) == 11
+    assert all(t["check"] in rows for t in triage)
+    assert all(t["current_status"] == rows[t["check"]]["status"] for t in triage)
+
+    by_class = {t["classification"]: t for t in triage}
+    macros = by_class["intentional_generated_bytes"]
+    assert "generated macros defined and not used" in macros["check"]
+    assert macros["defect"] == "no"
+
+    type3 = by_class["genuine_package_defect_when_present"]
+    assert type3["current_status"] == "pass"
+    assert rows[type3["check"]]["detail"] == []
+
+    hyphen = by_class["real_cosmetic_defect_unrepaired"]
+    assert hyphen["current_status"] == "note"
+    assert hyphen["defect"] == "yes_cosmetic_not_scientific"
+    assert rows[hyphen["check"]]["detail"]["hyphen"] > 0
+
+
+def test_figure_5_pdf_has_embedded_truetype_outlines_and_no_type3_font():
+    import subprocess
+
+    out = subprocess.run(["pdffonts", str(REPO / "paper/figures/fig5_v21_noise_crossover.pdf")],
+                         check=True, capture_output=True, text=True).stdout
+    assert "Type 3" not in out
+    assert "TrueType" in out

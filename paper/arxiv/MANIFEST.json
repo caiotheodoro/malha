@@ -20,8 +20,8 @@
         "sha256": "99a9a4006ba40db3bfb26888cb86206861d4e814e0b2d56e8e34cd0408bc5573"
       },
       "figures/fig5_v21_noise_crossover.pdf": {
-        "bytes": 28275,
-        "sha256": "a315ca2740b7e942e6b3c8495aa499ea4bf2c51f06880cc042493af86e2f7b8d"
+        "bytes": 21583,
+        "sha256": "03bf2fe830dd0bbde5aab112f8505bfac36220b45a3240993d9bd424d62d14d4"
       },
       "figures/fig6_v22_ladder.pdf": {
         "bytes": 27231,
@@ -53,7 +53,7 @@
       },
       "tables/provenance_macros.tex": {
         "bytes": 1441,
-        "sha256": "60fcf05d6fac36e3a75a7f1d69465de9061f3e24550f6835db02ba220822a29a"
+        "sha256": "df79e4e5c4239e28f2a3af1dcd91eb478affd07bca328759bd74c16c685644cd"
       },
       "tables/provenance_tags.tex": {
         "bytes": 670,
@@ -245,8 +245,8 @@
       }
     },
     "main": "malha.tex",
-    "tarball_bytes": 282470,
-    "tarball_sha256": "a681a5d715aefa98a15a18490f298315e46e4541cececdbee94a49d88bd79f5f",
+    "tarball_bytes": 281481,
+    "tarball_sha256": "a20a06d7f1d4f7720b8d971243912ddacd9494e2e122f5b01fde5f08bbab9d78",
     "transformations": {
       "generated_macro_pruning": {
         "defined": 526,
@@ -275,8 +275,8 @@
             "defined": 11,
             "pruned": 1,
             "retained": 10,
-            "sha256_after": "60fcf05d6fac36e3a75a7f1d69465de9061f3e24550f6835db02ba220822a29a",
-            "sha256_before": "5b97d4b1ac7e4365aa45ec7d68081d4fc2cb31a9cfb232114ac3e00741c534c0"
+            "sha256_after": "df79e4e5c4239e28f2a3af1dcd91eb478affd07bca328759bd74c16c685644cd",
+            "sha256_before": "17d27e42c8337b35d99c6613c54b561f3a9429ff0876fde53c1d380564027451"
           },
           "tables/v22_art12_macros.tex": {
             "bytes_after": 756,
@@ -353,7 +353,7 @@
   "schema": 1,
   "verification": {
     "bbl_reproduced_by_bibtex": true,
-    "committed_pdf_sha256": "82fe3a6048284e23a98a527c34615b6c30a25a4146dbb820d851a23b412458b2",
+    "committed_pdf_sha256": "7ae437fe57d2a4f19c9b09e22a25b72173949c21ed7d8ad9ccfe01b19d25964b",
     "committed_pdf_text_equal": true,
     "deterministic_rebuild": true,
     "engines": {

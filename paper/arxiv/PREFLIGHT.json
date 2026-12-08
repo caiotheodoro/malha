@@ -89,8 +89,8 @@
     {
       "check": "decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md",
       "detail": {
-        "decisions_md": "D338",
-        "paper": "D338"
+        "decisions_md": "D339",
+        "paper": "D339"
       },
       "group": "metadata",
       "status": "pass"
@@ -599,7 +599,7 @@
     },
     {
       "check": "arXiv manifest names the committed paper/malha.pdf",
-      "detail": "82fe3a6048284e23a98a527c34615b6c30a25a4146dbb820d851a23b412458b2",
+      "detail": "7ae437fe57d2a4f19c9b09e22a25b72173949c21ed7d8ad9ccfe01b19d25964b",
       "group": "package",
       "status": "pass"
     },
@@ -621,6 +621,8 @@
         "release/hf-v2.2": {
           "paper_changed_since": [
             "paper/arxiv/MANIFEST.json",
+            "paper/figures/fig5_v21_noise_crossover.pdf",
+            "paper/figures/fig5_v21_noise_crossover.png",
             "paper/malha.pdf",
             "paper/malha_v22_draft.pdf",
             "paper/tables/provenance_macros.tex"
@@ -630,6 +632,8 @@
         "release/v22-exploratory": {
           "paper_changed_since": [
             "paper/arxiv/MANIFEST.json",
+            "paper/figures/fig5_v21_noise_crossover.pdf",
+            "paper/figures/fig5_v21_noise_crossover.png",
             "paper/malha.pdf",
             "paper/malha_v22_draft.pdf",
             "paper/tables/provenance_macros.tex"
@@ -765,7 +769,7 @@
     {
       "check": "fonts: all embedded",
       "detail": {
-        "fonts": 45,
+        "fonts": 44,
         "not_embedded": []
       },
       "group": "layout",
@@ -773,12 +777,9 @@
     },
     {
       "check": "fonts: Type 3 (bitmap or procedure fonts; here from figure files, embedded)",
-      "detail": [
-        "GALARA+DejaVuSans",
-        "SYHPJG+DejaVuSans"
-      ],
+      "detail": [],
       "group": "layout",
-      "status": "note"
+      "status": "pass"
     },
     {
       "check": "ink of every page stays 54pt inside the sides and top and 36pt above the foot (rendered at 36 dpi)",
@@ -849,10 +850,89 @@
         "title": "Priced, not passed: what accounting agents actually lose in a SPED-native audit environment"
       }
     },
+    "observation_triage": [
+      {
+        "check": "arXiv abstract field: the paper's own abstract, approximate length from extracted PDF text, against 1920 characters (it does not fit; the exact copy-ready field is checked statically)",
+        "classification": "intentional_packaging_boundary",
+        "current_status": "note",
+        "defect": "no",
+        "disposition": "The paper abstract and the submission-form abstract are different objects. The copy-ready CITATION.cff abstract is exact and fits; the author still chooses the submitted text."
+      },
+      {
+        "check": "generated macros defined and not used by the source (they print nothing; the arXiv package omits them)",
+        "classification": "intentional_generated_bytes",
+        "current_status": "note",
+        "defect": "no",
+        "disposition": "Complete generated macro families are retained in the paper tree as derivation artifacts. The arXiv package omits unused definitions by an independently recomputed output-invariant pruning."
+      },
+      {
+        "check": "tables read by the source with no copy under results/ and no generator header (legacy files not covered by a derivation)",
+        "classification": "conditional_provenance_control",
+        "current_status": "note",
+        "defect": "only_if_non_empty",
+        "disposition": "An empty list is a clean control, not a defect. A named file would be a real provenance gap because the paper would read a table with neither a results copy nor a generator header."
+      },
+      {
+        "check": "files under paper/tables and paper/figures the source does not read (not in the arXiv package)",
+        "classification": "intentional_nonpackage_artifacts",
+        "current_status": "note",
+        "defect": "no",
+        "disposition": "Tracked hook, diagnostic or twin files may exist outside the paper source. Because the package contains only files the source reads, they are not package contamination."
+      },
+      {
+        "check": "paper/malha_v22_draft.pdf is byte-identical to paper/malha.pdf (the wrapper compiles the same source)",
+        "classification": "intentional_compatibility_convention",
+        "current_status": "note",
+        "defect": "no",
+        "disposition": "The duplicate draft PDF is a repository compatibility convention outside the arXiv source package. It is redundant bytes, not a scientific or package defect."
+      },
+      {
+        "check": "release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper)",
+        "classification": "intentional_evidence_boundary",
+        "current_status": "note",
+        "defect": "no_current_package_defect",
+        "disposition": "A non-empty diff correctly means an ancestor release index does not describe this paper. That preserves the open publication-evidence boundary; it is not a defect in the current arXiv package."
+      },
+      {
+        "check": "log: underfull boxes (loose lines; the source is \\sloppy)",
+        "classification": "accepted_typesetting_tradeoff",
+        "current_status": "note",
+        "defect": "cosmetic_only",
+        "disposition": "The source chooses loose lines over overfull boxes. Underfull boxes are cosmetic and do not affect package reproducibility or scientific content."
+      },
+      {
+        "check": "PDF bookmarks: subsections",
+        "classification": "informational_navigation_measure",
+        "current_status": "note",
+        "defect": "no",
+        "disposition": "This is a count, not a requirement. The gating navigation checks are that sections have bookmarks and references resolve."
+      },
+      {
+        "check": "PDF link annotations (uncompressed objects only; pdfTeX would warn of a missing destination, and the log has no warning)",
+        "classification": "measurement_limitation",
+        "current_status": "note",
+        "defect": "no",
+        "disposition": "The raw scan sees only uncompressed objects. Zero raw hits in a compressed PDF is not evidence of missing links; the meaningful control is the absence of missing-destination warnings."
+      },
+      {
+        "check": "fonts: Type 3 (bitmap or procedure fonts; here from figure files, embedded)",
+        "classification": "genuine_package_defect_when_present",
+        "current_status": "pass",
+        "defect": "yes_when_present",
+        "disposition": "Type 3 fonts are embedded and compile, but TrueType outlines are the safer arXiv package form. The figure-5 generator now requests TrueType output; this row passes only while no Type 3 font remains."
+      },
+      {
+        "check": "typography: negative numbers set with a hyphen instead of a minus sign, by page (all inside generated tables; the prose macros use a minus)",
+        "classification": "real_cosmetic_defect_unrepaired",
+        "current_status": "note",
+        "defect": "yes_cosmetic_not_scientific",
+        "disposition": "Hyphen-for-minus in generated numeric tables is real typography debt, but the sign and value are unambiguous, so it is not a scientific-content defect. This lane does not rewrite those table bytes because their byte-copy relation to frozen/sealed result trees is a provenance control; repair needs an authorized regeneration cascade that preserves that relation."
+      }
+    ],
     "package": {
       "arxiv_files": 60,
-      "arxiv_tarball_sha256": "a681a5d715aefa98a15a18490f298315e46e4541cececdbee94a49d88bd79f5f",
-      "committed_pdf_sha256": "82fe3a6048284e23a98a527c34615b6c30a25a4146dbb820d851a23b412458b2",
+      "arxiv_tarball_sha256": "a20a06d7f1d4f7720b8d971243912ddacd9494e2e122f5b01fde5f08bbab9d78",
+      "committed_pdf_sha256": "7ae437fe57d2a4f19c9b09e22a25b72173949c21ed7d8ad9ccfe01b19d25964b",
       "malha_tex_sha256": "08f6d06a5e5404e8e1137297f8c647c5b2377421981a5068743fb9e5847f0bb7"
     }
   },

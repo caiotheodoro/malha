@@ -11,6 +11,11 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 
+# Matplotlib's default PDF Type 3 fonts are valid but needlessly brittle in a
+# source package. Embed TrueType outlines instead; the data and layout are unchanged.
+plt.rcParams["pdf.fonttype"] = 42
+plt.rcParams["ps.fonttype"] = 42
+
 ANALYSIS = Path("results/v2/analysis.json")
 OUT_PDF = Path("paper/figures/fig5_v21_noise_crossover.pdf")
 OUT_PNG = Path("paper/figures/fig5_v21_noise_crossover.png")

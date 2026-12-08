@@ -5,12 +5,32 @@ Nothing was submitted, uploaded or deposited. No result of the paper is read or
 compared here: these are checks of the document and its package.
 
 - Source `paper/malha.tex`: sha256 `08f6d06a5e5404e8e1137297f8c647c5b2377421981a5068743fb9e5847f0bb7`
-- Committed `paper/malha.pdf`: sha256 `82fe3a6048284e23a98a527c34615b6c30a25a4146dbb820d851a23b412458b2`
-- arXiv source package (`paper/arxiv/MANIFEST.json`): 60 files, tarball sha256 `a681a5d715aefa98a15a18490f298315e46e4541cececdbee94a49d88bd79f5f`
+- Committed `paper/malha.pdf`: sha256 `7ae437fe57d2a4f19c9b09e22a25b72173949c21ed7d8ad9ccfe01b19d25964b`
+- arXiv source package (`paper/arxiv/MANIFEST.json`): 60 files, tarball sha256 `a20a06d7f1d4f7720b8d971243912ddacd9494e2e122f5b01fde5f08bbab9d78`
 - Built: 61 pages, 6 figures, 40 tables; page size 612 x 792 pts (letter)
 - Engines: pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian); pdftotext version 22.02.0
 
-Checks: 55 pass, 0 fail, 11 observations (an observation gates nothing).
+Checks: 56 pass, 0 fail, 10 observations (an observation gates nothing).
+
+## Observation triage
+
+The wave-25 verifier asked whether the observations were genuine scientific or
+package defects. This generated table is a disposition, not a gate: no observation
+becomes a pass/fail check here, and no failure elsewhere is reclassified.
+
+| status now | defect? | classification | check | disposition |
+|---|---|---|---|---|
+| note | no | intentional_packaging_boundary | arXiv abstract field: the paper's own abstract, approximate length from extracted PDF text, against 1920 characters (it does not fit; the exact copy-ready field is checked statically) | The paper abstract and the submission-form abstract are different objects. The copy-ready CITATION.cff abstract is exact and fits; the author still chooses the submitted text. |
+| note | no | intentional_generated_bytes | generated macros defined and not used by the source (they print nothing; the arXiv package omits them) | Complete generated macro families are retained in the paper tree as derivation artifacts. The arXiv package omits unused definitions by an independently recomputed output-invariant pruning. |
+| note | only_if_non_empty | conditional_provenance_control | tables read by the source with no copy under results/ and no generator header (legacy files not covered by a derivation) | An empty list is a clean control, not a defect. A named file would be a real provenance gap because the paper would read a table with neither a results copy nor a generator header. |
+| note | no | intentional_nonpackage_artifacts | files under paper/tables and paper/figures the source does not read (not in the arXiv package) | Tracked hook, diagnostic or twin files may exist outside the paper source. Because the package contains only files the source reads, they are not package contamination. |
+| note | no | intentional_compatibility_convention | paper/malha_v22_draft.pdf is byte-identical to paper/malha.pdf (the wrapper compiles the same source) | The duplicate draft PDF is a repository compatibility convention outside the arXiv source package. It is redundant bytes, not a scientific or package defect. |
+| note | no_current_package_defect | intentional_evidence_boundary | release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper) | A non-empty diff correctly means an ancestor release index does not describe this paper. That preserves the open publication-evidence boundary; it is not a defect in the current arXiv package. |
+| note | cosmetic_only | accepted_typesetting_tradeoff | log: underfull boxes (loose lines; the source is \sloppy) | The source chooses loose lines over overfull boxes. Underfull boxes are cosmetic and do not affect package reproducibility or scientific content. |
+| note | no | informational_navigation_measure | PDF bookmarks: subsections | This is a count, not a requirement. The gating navigation checks are that sections have bookmarks and references resolve. |
+| note | no | measurement_limitation | PDF link annotations (uncompressed objects only; pdfTeX would warn of a missing destination, and the log has no warning) | The raw scan sees only uncompressed objects. Zero raw hits in a compressed PDF is not evidence of missing links; the meaningful control is the absence of missing-destination warnings. |
+| pass | yes_when_present | genuine_package_defect_when_present | fonts: Type 3 (bitmap or procedure fonts; here from figure files, embedded) | Type 3 fonts are embedded and compile, but TrueType outlines are the safer arXiv package form. The figure-5 generator now requests TrueType output; this row passes only while no Type 3 font remains. |
+| note | yes_cosmetic_not_scientific | real_cosmetic_defect_unrepaired | typography: negative numbers set with a hyphen instead of a minus sign, by page (all inside generated tables; the prose macros use a minus) | Hyphen-for-minus in generated numeric tables is real typography debt, but the sign and value are unambiguous, so it is not a scientific-content defect. This lane does not rewrite those table bytes because their byte-copy relation to frozen/sealed result trees is a provenance control; repair needs an authorized regeneration cascade that preserves that relation. |
 
 ## metadata
 
@@ -25,7 +45,7 @@ Checks: 55 pass, 0 fail, 11 observations (an observation gates nothing).
 | pass | citations: every \cite key is in refs.bib and every entry is cited | `{"cited": 19, "entries": 19, "missing": [], "uncited": []}` |
 | pass | .zenodo.json references are the entries of refs.bib (author, title, venue, year), in order; regenerate with --write-zenodo | `{"differ": [], "entries": 19}` |
 | pass | .zenodo.json related_identifiers cite the arXiv identifiers of refs.bib | `{"only_bib": [], "only_zenodo": [], "refs_bib": 11, "zenodo": 11}` |
-| pass | decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md | `{"decisions_md": "D338", "paper": "D338"}` |
+| pass | decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md | `{"decisions_md": "D339", "paper": "D339"}` |
 | pass | arXiv abstract field: CITATION.cff abstract fits 1920 characters | `{"characters": 1526}` |
 | pass | arXiv abstract field: paper/arxiv/ABSTRACT_FIELD.txt is exactly the CITATION.cff abstract, measured character-for-character, and fits | `{"characters_exact": 1526, "file_present": true, "limit": 1920, "sha256": "916318d3e46c85bc162bcf49e33cac6d523941343cfa6b158b6e7ef197bfbe51"}` |
 | pass | PDF Info: Title and Author equal the source | `{"Author": "Caio Theodoro, Matheus Theodoro", "Title": "Priced, not passed: what accounting agents actually lose in a SPED-native audit environment"}` |
@@ -70,10 +90,10 @@ Checks: 55 pass, 0 fail, 11 observations (an observation gates nothing).
 | status | check | detail |
 |---|---|---|
 | pass | arXiv manifest matches the tracked sources (verify_arxiv_package.py --static) | `"arxiv manifest matches the paper sources in the tree, with generated macro pruning accounted for"` |
-| pass | arXiv manifest names the committed paper/malha.pdf | `"82fe3a6048284e23a98a527c34615b6c30a25a4146dbb820d851a23b412458b2"` |
+| pass | arXiv manifest names the committed paper/malha.pdf | `"7ae437fe57d2a4f19c9b09e22a25b72173949c21ed7d8ad9ccfe01b19d25964b"` |
 | pass | arXiv manifest hashes the present paper/malha.tex | `"08f6d06a5e5404e8e1137297f8c647c5b2377421981a5068743fb9e5847f0bb7"` |
 | note | paper/malha_v22_draft.pdf is byte-identical to paper/malha.pdf (the wrapper compiles the same source) | `true` |
-| note | release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper) | `{"release/hf-v2.2": {"paper_changed_since": ["paper/arxiv/MANIFEST.json", "paper/malha.pdf", "paper/malha_v22_draft.pdf", "paper/tables/provenance_macros.tex"], "source_commit": "ff47424db0b703f8fad47f864426ba9cdaf36010"}, "release/v22-exploratory": {"paper_changed_since": ["paper/arxiv/MANIFEST....` |
+| note | release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper) | `{"release/hf-v2.2": {"paper_changed_since": ["paper/arxiv/MANIFEST.json", "paper/figures/fig5_v21_noise_crossover.pdf", "paper/figures/fig5_v21_noise_crossover.png", "paper/malha.pdf", "paper/malha_v22_draft.pdf", "paper/tables/provenance_macros.tex"], "source_commit": "ff47424db0b703f8fad47f8644...` |
 | pass | the committed PDF has the text and page count of a build of this source | `{"pages_built": 61, "pages_committed": 61}` |
 | pass | page count equals the arXiv manifest's | `61` |
 
@@ -98,8 +118,8 @@ Checks: 55 pass, 0 fail, 11 observations (an observation gates nothing).
 | pass | PDF text: no 'TODO' | `0` |
 | pass | PDF text: no 'FIXME' | `0` |
 | pass | all pages have one size | `["612 x 792 pts (letter)"]` |
-| pass | fonts: all embedded | `{"fonts": 45, "not_embedded": []}` |
-| note | fonts: Type 3 (bitmap or procedure fonts; here from figure files, embedded) | `["GALARA+DejaVuSans", "SYHPJG+DejaVuSans"]` |
+| pass | fonts: all embedded | `{"fonts": 44, "not_embedded": []}` |
+| pass | fonts: Type 3 (bitmap or procedure fonts; here from figure files, embedded) | `[]` |
 | pass | ink of every page stays 54pt inside the sides and top and 36pt above the foot (rendered at 36 dpi) | `{"pages": 61, "smallest": {"bottom": 44, "left": 72, "right": 70, "top": 70}, "tight": []}` |
 | note | typography: negative numbers set with a hyphen instead of a minus sign, by page (all inside generated tables; the prose macros use a minus) | `{"by_page": {"14": 27, "47": 74, "48": 56, "49": 126, "55": 10, "57": 11}, "hyphen": 304, "minus": 681}` |
 

@@ -124,6 +124,7 @@ def test_closure_container_lane_owner_and_scientific_debt_are_not_overclaimed():
     assert frozen["no_registered_result_moved_in_wave19"] is True
     assert frozen["decision_log_deleted_lines_in_wave19_range"] == 0
     findings = {x["id"]: x for x in REC["findings"]}
+    assert findings["container_reproduction_debt_open"]["state"].startswith("at the audited wave-19 head")
     for key in ("wave17_closure_open", "release_ordering_ci_layer_open", "container_reproduction_debt_open",
                 "lane_aggregation_incomplete", "owner_decisions_open",
                 "generated_fixedpoints_are_not_third_party_reproduction"):

@@ -103,7 +103,7 @@
   "packet_execution_state": "prepared_not_executed",
   "packet_reference_commit": "911a404e1a251889a5eb555436d31235933eef99",
   "packet_reference_is_wave19_head": false,
-  "reading": "container evidence remains preparation or earlier-head/sample evidence; lane aggregation is explicit but incomplete. These are machine-disclosed limits, not hidden failures",
+  "reading": "at the audited wave-19 head, container evidence remained preparation or earlier-head/sample evidence; later evidence does not rewrite that historical scope. Lane aggregation is explicit but incomplete. These are machine-disclosed limits, not hidden failures",
   "worker_only_by_kind": {
    "awaiting_closed_experiment": 4,
    "builder_writes_artifacts": 33,
@@ -180,7 +180,7 @@
    "closed_here": false,
    "id": "container_reproduction_debt_open",
    "severity": "reproduction_debt",
-   "state": "packets are prepared_not_executed; no full-pool/hosted/third-party execution"
+   "state": "at the audited wave-19 head the packets were prepared_not_executed and no full-pool/hosted/third-party execution had been tracked there"
   },
   {
    "closed_here": false,
@@ -1234,7 +1234,7 @@
    "results/v22"
   ],
   "last_decision_at_audited_head": "D269",
-  "last_decision_in_this_tree": "D326",
+  "last_decision_in_this_tree": "D327",
   "no_registered_result_moved_in_wave19": true,
   "registered_analysis_files": {
    "results/v2/analysis.json": {

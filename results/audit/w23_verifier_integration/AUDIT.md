@@ -20,7 +20,7 @@ Transport scope current: yes; closed-wave debt outputs current: yes; the test di
 
 ## 5. Reproduction and owner boundaries
 
-The wave-22 container reference is the wave-22 head: yes; execution state `executed_local_full_reproduced`. Hosted intake execution state is `not_executed_no_hosted_container_replication_evidence`. The container boundary holds: yes. The wave-22 full-pool result is real only as bounded one-machine local exact-commit evidence; hosted, third-party, other-machine and wave-23 portability remain absent
+The wave-22 container reference is the wave-22 head: yes; execution state `executed_local_full_reproduced`. Hosted intake execution state is `not_executed_no_hosted_container_replication_evidence`. The container boundary holds: yes. At the audited wave-23 head the wave-22 full-pool result is real only as bounded one-machine local exact-commit evidence; hosted, third-party, other-machine and wave-23 portability were absent there
 
 Owner decision made: no; upload performed: no; HF uploaded: no; GitHub release created: no; owner decision files present: none; no attestation supplied: yes. Owner questions, attestations, uploads and adjudication remain open
 
@@ -37,7 +37,7 @@ At the audited head D314 says each checkpoint is not a new registered measuremen
 | `d313_closedwave_classification_contradiction` | `blocking_logical_test` | reproduced at the audited head; live suite placement and pinned historical non-applicability are distinguished here | yes |
 | `measurement_depth_decision_traceability_missing` | `traceability` | top-level D306 metadata is added through the owning generator here | yes |
 | `accepted_checkpoints_not_independent_science` | `scope` | ten lane heads are ancestors, but the checkpoints overlap evidence/post-hoc work; D325 makes that explicit | yes |
-| `container_reproduction_debt_substantial` | `evidence_gap` | bounded local wave-22 evidence exists; hosted, third-party, other-machine and wave-23 evidence remain absent | no |
+| `container_reproduction_debt_substantial` | `evidence_gap` | at the audited wave-23 head bounded local wave-22 evidence existed while hosted, third-party, other-machine and wave-23 evidence were absent | no |
 | `owner_decisions_and_adjudication_open` | `owner_decision` | no owner decision, attestation, upload, release or human adjudication exists | no |
 | `integration_report_mapping_and_command_omissions` | `reporting_discipline` | finding-11 mapping and exact focused pytest command lines remain absent from the external integration report but are disclosed here | yes |
 | `no_exact_green_validation_of_audited_or_repaired_head` | `evidence_gap` | red evidence is not validation; this lane owes exact-head validation to integration | no |

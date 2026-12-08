@@ -22,7 +22,7 @@ The release source commit is `8798b700fc193045fe64b394b8b9f308fa6a7103`, not the
 
 Slot receipts at the audited head are stale moved wave-16 receipts: yes. The generic `RELEASE_CLOSURE.json` has verdict `closed` but source commit `4ac7c7f6ad411feb8a75ffd1c44ea2afe3c548b8`, so it is not wave-19 closure evidence. Wave-17 closing record present: no; outcome present: no. exact-head hosted green is not wave closure: the slot receipts are stale moved wave-16 receipts, the generic RELEASE_CLOSURE.json is about an older source commit, and the wave-17 endgame artifacts expressly make no close
 
-Execution packets: 2 at `911a404e1a251889a5eb555436d31235933eef99`, state `prepared_not_executed`. Lane targets: 122; worker-only total 72 (7 checks, 65 non-checks). Closed-wave state `waiting_for_closed_wave_pair`; awaiting targets: `slot-transition-check`, `slot-handover-rehearsal-check`, `run-attempts-check`, `revenue-field-cascade-check`. container evidence remains preparation or earlier-head/sample evidence; lane aggregation is explicit but incomplete. These are machine-disclosed limits, not hidden failures
+Execution packets: 2 at `911a404e1a251889a5eb555436d31235933eef99`, state `prepared_not_executed`. Lane targets: 122; worker-only total 72 (7 checks, 65 non-checks). Closed-wave state `waiting_for_closed_wave_pair`; awaiting targets: `slot-transition-check`, `slot-handover-rehearsal-check`, `run-attempts-check`, `revenue-field-cascade-check`. at the audited wave-19 head, container evidence remained preparation or earlier-head/sample evidence; later evidence does not rewrite that historical scope. Lane aggregation is explicit but incomplete. These are machine-disclosed limits, not hidden failures
 
 ## 5. Frozen inputs, scientific claims and owner evidence
 
@@ -45,7 +45,7 @@ The workflow mapping is `fresh-clone`→`extended` and `fresh-clone-tex`→`full
 | `release_artifacts_name_ancestor_source_commit` | `overreading_risk` | clarified: the ancestor is the last source commit and later commits are evidence layers | yes |
 | `wave17_closure_open` | `blocking_wave_closure` | intentionally open and expressly not closed by readiness | no |
 | `release_ordering_ci_layer_open` | `blocking_wave_closure` | open because slot receipts are stale moved wave-16 receipts | no |
-| `container_reproduction_debt_open` | `reproduction_debt` | packets are prepared_not_executed; no full-pool/hosted/third-party execution | no |
+| `container_reproduction_debt_open` | `reproduction_debt` | at the audited wave-19 head the packets were prepared_not_executed and no full-pool/hosted/third-party execution had been tracked there | no |
 | `lane_aggregation_incomplete` | `aggregation_coverage` | worker-only rows remain machine-disclosed; four checks await closed-wave experiments | no |
 | `owner_decisions_open` | `owner_decision` | intentionally open; no owner action is taken or inferred | no |
 | `generated_fixedpoints_are_not_third_party_reproduction` | `evidence_scope` | bounded; internal fixed-point consistency is not independent reproduction | no |

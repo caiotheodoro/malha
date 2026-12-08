@@ -161,9 +161,9 @@ def receipt_row(path: Path, reference: str) -> dict:
     }
 
 
-def _any(rows: list[dict], *, exact: bool | None, outcome: str, runner: str = "local") -> bool:
+def _any(rows: list[dict], *, exact: bool | None, outcome: str, runner: str | None = "local") -> bool:
     return any(
-        row["outcome"] == outcome and row["runner_kind"] == runner
+        row["outcome"] == outcome and (runner is None or row["runner_kind"] == runner)
         and (exact is None or row["exact_reference_commit"] is exact)
         for row in rows
     )
@@ -182,16 +182,25 @@ def build_matrix(reference_commit: str, reference_label: str = "the reference co
         detail = "; ".join(f"{f}: {', '.join(p)}" for f, p in problems)
         raise ValueError(f"tracked container receipt problems: {detail}")
 
-    exact_sample = _any(rows, exact=True, outcome="reproduced_sample")
-    exact_full = _any(rows, exact=True, outcome="reproduced_full")
-    current_full = any(
+    exact_sample_local = _any(rows, exact=True, outcome="reproduced_sample", runner="local")
+    exact_sample_hosted = _any(rows, exact=True, outcome="reproduced_sample", runner="github-actions")
+    exact_full_local = _any(rows, exact=True, outcome="reproduced_full", runner="local")
+    exact_full_hosted = _any(rows, exact=True, outcome="reproduced_full", runner="github-actions")
+    exact_full_any = _any(rows, exact=True, outcome="reproduced_full", runner=None)
+    current_full_local = any(
+        r["outcome"] == "reproduced_full" and r["inputs_current_at_reference"]
+        and r["runner_kind"] == "local" for r in rows)
+    current_full_hosted = any(
+        r["outcome"] == "reproduced_full" and r["inputs_current_at_reference"]
+        and r["runner_kind"] == "github-actions" for r in rows)
+    current_full_any = any(
         r["outcome"] == "reproduced_full" and r["inputs_current_at_reference"] for r in rows)
     any_full = any(r["outcome"] == "reproduced_full" for r in rows)
     hosted_repro = any(
         r["outcome"] in ("reproduced_sample", "reproduced_full")
         and r["runner_kind"] == "github-actions" for r in rows)
     absent = []
-    if not exact_full:
+    if not exact_full_any:
         absent.append("full_pool_container_reproduction")
     if not hosted_repro:
         absent.append("hosted_execution")
@@ -208,9 +217,14 @@ def build_matrix(reference_commit: str, reference_label: str = "the reference co
         "input_paths": list(C.POOL_INPUT_PATHS),
         "rows": rows,
         "claims": {
-            "exact_reference_sample_local_container_reproduction": exact_sample,
-            "exact_reference_full_pool_local_container_reproduction": exact_full,
-            "current_input_full_pool_local_container_reproduction_at_reference": current_full,
+            "exact_reference_sample_local_container_reproduction": exact_sample_local,
+            "exact_reference_sample_hosted_container_reproduction": exact_sample_hosted,
+            "exact_reference_full_pool_local_container_reproduction": exact_full_local,
+            "exact_reference_full_pool_hosted_container_reproduction": exact_full_hosted,
+            "exact_reference_full_pool_container_reproduction_any_runner": exact_full_any,
+            "current_input_full_pool_local_container_reproduction_at_reference": current_full_local,
+            "current_input_full_pool_hosted_container_reproduction_at_reference": current_full_hosted,
+            "current_input_full_pool_container_reproduction_at_reference_any_runner": current_full_any,
             "any_tracked_full_pool_container_reproduction": any_full,
             "hosted_container_reproduction_in_tracked_container_receipts": hosted_repro,
             "third_party_container_reproduction_in_tracked_container_receipts": False,
@@ -225,6 +239,8 @@ def build_matrix(reference_commit: str, reference_label: str = "the reference co
              "reference; it does not mean the container was built or run at the reference commit."),
             ("Exact reference evidence requires the receipt's git_commit to equal the reference "
              "commit; a current-input receipt of an earlier commit is not exact evidence."),
+            ("Exact and current-input full-pool aggregates are runner-specific; an any-runner "
+             "aggregate never reattributes hosted execution as local or local execution as hosted."),
             ("Hosted and third-party fields here describe container evidence in the tracked "
              "container receipts. They do not judge Actions API corroboration, which the "
              "D321 binding handles separately."),
@@ -274,12 +290,41 @@ def semantic_problems(m: dict) -> list[str]:
         and r.get("runner_kind") == "github-actions" for r in rows)
     if claims.get("hosted_container_reproduction_in_tracked_container_receipts") != hosted_repro:
         bad.append("the hosted-reproduction aggregate does not follow from the rows")
-    exact_full = any(
-        r.get("exact_reference_commit") and r.get("outcome") == "reproduced_full"
-        and r.get("effective_scope") == "full" for r in rows)
-    if claims.get("exact_reference_full_pool_local_container_reproduction") != exact_full:
-        bad.append("the exact-reference full-pool aggregate does not follow from the rows")
-    if exact_full and "full_pool_container_reproduction" in claims.get(
+    def exact_full(runner: str | None) -> bool:
+        return any(
+            r.get("exact_reference_commit") and r.get("outcome") == "reproduced_full"
+            and r.get("effective_scope") == "full"
+            and (runner is None or r.get("runner_kind") == runner) for r in rows)
+
+    def current_full(runner: str | None) -> bool:
+        return any(
+            r.get("outcome") == "reproduced_full" and r.get("inputs_current_at_reference")
+            and (runner is None or r.get("runner_kind") == runner) for r in rows)
+
+    def exact_sample(runner: str | None) -> bool:
+        return any(
+            r.get("exact_reference_commit") and r.get("outcome") == "reproduced_sample"
+            and (runner is None or r.get("runner_kind") == runner) for r in rows)
+
+    exact_aggregates = (
+        ("exact_reference_sample_local_container_reproduction", exact_sample("local")),
+        ("exact_reference_sample_hosted_container_reproduction", exact_sample("github-actions")),
+        ("exact_reference_full_pool_local_container_reproduction", exact_full("local")),
+        ("exact_reference_full_pool_hosted_container_reproduction", exact_full("github-actions")),
+        ("exact_reference_full_pool_container_reproduction_any_runner", exact_full(None)),
+    )
+    for key, want in exact_aggregates:
+        if claims.get(key) is not want:
+            bad.append(f"the {key} aggregate does not follow from the rows")
+    current_aggregates = (
+        ("current_input_full_pool_local_container_reproduction_at_reference", current_full("local")),
+        ("current_input_full_pool_hosted_container_reproduction_at_reference", current_full("github-actions")),
+        ("current_input_full_pool_container_reproduction_at_reference_any_runner", current_full(None)),
+    )
+    for key, want in current_aggregates:
+        if claims.get(key) is not want:
+            bad.append(f"the {key} aggregate does not follow from the rows")
+    if exact_full(None) and "full_pool_container_reproduction" in claims.get(
             "tracked_container_evidence_absent_at_reference", []):
         bad.append("full-pool evidence is both present and listed absent")
     return bad
@@ -322,9 +367,11 @@ def cmd_write(a) -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(render(m))
     exact = m["claims"]["exact_reference_sample_local_container_reproduction"]
-    full = m["claims"]["exact_reference_full_pool_local_container_reproduction"]
-    print(f"repro_pool_evidence: wrote {out}; exact-reference sample {exact}, "
-          f"exact-reference full-pool {full}; sample is not counted as full-pool evidence")
+    full_local = m["claims"]["exact_reference_full_pool_local_container_reproduction"]
+    full_hosted = m["claims"]["exact_reference_full_pool_hosted_container_reproduction"]
+    print(f"repro_pool_evidence: wrote {out}; exact-reference local sample {exact}, "
+          f"exact-reference full-pool local {full_local}, hosted {full_hosted}; "
+          "sample is not counted as full-pool evidence")
     return 0
 
 
@@ -347,9 +394,10 @@ def cmd_check(a) -> int:
         m = json.loads(path.read_text())
         c = m["claims"]
         print(f"repro_pool_evidence check: ok: {path.name}; reference "
-              f"{m['reference']['commit'][:12]}; exact-reference sample "
+              f"{m['reference']['commit'][:12]}; exact-reference local sample "
               f"{c['exact_reference_sample_local_container_reproduction']}, exact-reference "
-              f"full-pool {c['exact_reference_full_pool_local_container_reproduction']}; "
+              f"full-pool local {c['exact_reference_full_pool_local_container_reproduction']}, "
+              f"hosted {c['exact_reference_full_pool_hosted_container_reproduction']}; "
               "no sample row counts as full-pool reproduction")
     return 1 if failed else 0
 

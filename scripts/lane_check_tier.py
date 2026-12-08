@@ -264,6 +264,16 @@ TABLE = [
         "recomputes the preserved GitHub-hosted exact-commit sample container binding against the pinned "
         "read-only Actions observations and keeps it neither full-pool nor third-party evidence; runs no "
         "network, docker, Tesseract or world regeneration; seconds"),
+    # D327: executed branch-scoped GitHub-hosted exact wave-24 full-pool evidence
+    row("hosted-container-exactw24-full-execution-check", "D327", CHECK, RECEIPT,
+        "recomputes the preserved GitHub-hosted exact wave-24 full-pool container binding against the pinned "
+        "read-only Actions observations and keeps it neither third-party, independent-operator, arbitrary-machine "
+        "nor later-commit evidence; runs no network, docker, Tesseract or world regeneration; seconds"),
+    row("hosted-validation-w25-trigger-red-evidence-check", "D327", CHECK, WORKER,
+        "read-only offline check of the byte-stored red ordinary-validation evidence; the intake imports "
+        "final-head machinery under results/ci/, so it is blocked from the receipt tier it otherwise fits; "
+        "runs no network or validation; seconds",
+        wanted=RECEIPT),
     # D312: the synthetic scratch execution-proof contract of that packet
     row("thirdparty-execution-proof-check", "D312", CHECK, RECEIPT,
         "recomputes the execution-proof contract and keeps capture/intake rehearsal, synthetic schema fixture, "
@@ -650,6 +660,7 @@ WORKER_JUSTIFICATIONS = {
     "repro-pool-w22-currenthead-local-full": {"kind": TOOL_HOST_OR_NETWORK},
     "hosted-container-dispatch-intake": {"kind": BUILDER_WRITES},
     "hosted-container-dispatch-intake-observe": {"kind": TOOL_HOST_OR_NETWORK},
+    "hosted-validation-w25-trigger-red-evidence-check": {"kind": RECEIPT_BLOCKED_BY_RESULTS_CI},
     "thirdparty-w21-readiness": {"kind": BUILDER_WRITES},
     "thirdparty-execution-proof": {"kind": BUILDER_WRITES},
     "paper-pdf": {"kind": BUILDER_WRITES},
@@ -943,6 +954,7 @@ def _own_path(rel: str) -> bool:
     return (rel.startswith((OUT_DIR + "/", "results/ci/final_head_export_tracking/", "results/v22_h5_statistical/",
                             "results/owner_decision_execution_dossier/",
                             "results/audit/w19_ready_verifier/",
+                            "results/audit/w23_verifier_integration/",
                             "results/repro/pool_env/execution_packet_w20/",
                             "results/repro/pool_env/operator_execution_w20/",
                             "results/repro/pool_env/execution_packet_w21/",
@@ -951,6 +963,8 @@ def _own_path(rel: str) -> bool:
                             "results/repro/pool_env/operator_execution_w22_full/",
                             "results/repro/pool_env/hosted_container_dispatch_intake_w22/",
                             "results/repro/pool_env/hosted_container_w24_sample/",
+                            "results/repro/pool_env/hosted_container_w25_exactw24_full/",
+                            "results/repro/hosted_validation_w25_trigger_red/",
                             "results/repro/thirdparty_readiness_w21/",
                             "results/repro/thirdparty_execution_proof/",
                             "results/v24_fp_adjudication_humanpacket_ops/",
@@ -962,7 +976,13 @@ def _own_path(rel: str) -> bool:
                        "scripts/hosted_container_push_execution.py",
                        "tests/test_hosted_container_push_execution.py",
                        ".github/workflows/repro-pool-container-w24-worker.yml",
+                       ".github/workflows/repro-pool-container-w25-exactw24-full.yml",
                        "results/repro/pool_env/container_receipt_w24_hosted_sample.json",
+                       "results/repro/pool_env/container_receipt_w24_hosted_full.json",
+                       "scripts/hosted_container_exactw24_full_execution.py",
+                       "tests/test_hosted_container_exactw24_full_execution.py",
+                       "scripts/hosted_validation_w25_trigger_red_evidence.py",
+                       "tests/test_hosted_validation_w25_trigger_red_evidence.py",
                        "scripts/repro_pool_w21_currenthead_evidence.py",
                        "tests/test_repro_pool_w21_currenthead_evidence.py",
                        "scripts/repro_pool_w22_currenthead_evidence.py",
@@ -989,6 +1009,7 @@ def _own_path(rel: str) -> bool:
                        "results/repro/pool_env/container_evidence_matrix_w21.json",
                        "results/repro/pool_env/container_evidence_matrix_w22.json",
                        "results/repro/pool_env/container_evidence_matrix_w23.json",
+                       "results/repro/pool_env/container_evidence_matrix_w24.json",
                        "results/repro/pool_env/container_receipt_w21_operator_sample.json",
                        "results/repro/pool_env/container_receipt_w22_operator_full.json",
                        "results/repro/pool_env/container_evidence_readiness_w17.json",
@@ -998,6 +1019,7 @@ def _own_path(rel: str) -> bool:
                        "scripts/repro_pool_w20_currenthead_evidence.py",
                        "tests/test_repro_pool_w20_currenthead_evidence.py",
                        "scripts/w19_ready_verifier_audit.py", "tests/test_w19_ready_verifier_audit.py",
+                       "scripts/w23_verifier_integration_audit.py", "tests/test_w23_verifier_integration_audit.py",
                        "scripts/lane_closedwave_debt.py", "tests/test_lane_closedwave_debt.py",
                        "scripts/lane_closedwave_readiness.py", "tests/test_lane_closedwave_readiness.py",
                        "scripts/lane_closedwave_experiment.py", "tests/test_lane_closedwave_experiment.py",

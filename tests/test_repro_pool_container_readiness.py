@@ -44,6 +44,7 @@ def test_evidence_and_procedure_are_separate_and_no_sample_becomes_full_pool():
     assert ev["exact_reference_sample_local_container"] is False
     assert ev["current_input_sample_local_container"] is True
     assert ev["exact_reference_full_pool_local_container"] is False
+    assert ev["current_input_full_pool_hosted_container"] is True
     assert ev["hosted_container_reproduction"] is True
     assert ev["third_party_container_reproduction"] is False
 
@@ -62,12 +63,19 @@ def test_evidence_and_procedure_are_separate_and_no_sample_becomes_full_pool():
     assert w24["evidence_class"] == "current_input_sample_hosted_container"
     assert w24["counts_as_full_pool_reproduction"] is False
     assert "third_party_execution" in w24["never_evidence_for"]
+    w24_full = rows["container_receipt_w24_hosted_full.json"]
+    assert w24_full["runner_kind"] == "github-actions"
+    assert w24_full["reference_relation"] == "same_inputs_as_reference"
+    assert w24_full["evidence_class"] == "current_input_full_hosted_container"
+    assert w24_full["counts_as_full_pool_reproduction"] is True
+    assert "third_party_execution" in w24_full["never_evidence_for"]
 
     st = report["status"]
     assert st["local_sample_container_at_reference"] == "current_input_evidence_not_exact"
     assert st["local_full_pool_container"] == "procedure_ready_not_executed"
     assert st["manual_hosted_container"] == "procedure_ready_not_run"
     assert st["tracked_hosted_container_evidence"] == "tracked_evidence_present"
+    assert st["current_input_full_pool_hosted_container"] == "current_input_evidence_not_exact"
     assert st["manual_hosted_container_at_wave17_reference_commit"] == (
         "not_ready_reference_harness_predates_hosted_runner_metadata")
     assert st["third_party_container"] == "absent_no_submission_or_independent_attestation"
@@ -140,7 +148,9 @@ def test_the_full_pool_scope_is_priced_as_every_committed_world_but_not_run():
     assert "procedure_ready_not_executed" in md and "not a reproduction receipt" in md
     assert "sample rows never count as full-pool reproduction" in md
     assert "tracked wave-24 GitHub-hosted sample row" in md
+    assert "tracked GitHub-hosted full-pool rows" in md
     assert "not exact wave-17 execution or third-party evidence" in md
+    assert "independent-operator evidence or arbitrary-machine evidence" in md
 
 
 def test_semantic_guards_reject_overclaiming():

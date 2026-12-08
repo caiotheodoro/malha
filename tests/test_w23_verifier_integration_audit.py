@@ -111,6 +111,8 @@ def test_container_reproduction_owner_and_reporting_boundaries_remain_visible():
     assert omit["integration_report_wave22_mapping_omits_finding_11"] is True
     assert omit["integration_report_exact_focused_pytest_command_lines_absent"] is True
     assert omit["external_verifier_and_integration_reports_are_not_repository_evidence"] is True
+    finding_rows = {x["id"]: x for x in REC["findings"]}
+    assert finding_rows["container_reproduction_debt_substantial"]["state"].startswith("at the audited wave-23 head")
     states = {x["id"]: x["closed_here"] for x in REC["findings"]}
     assert states["d307_transport_scope_stale"] is True
     assert states["d313_closedwave_classification_contradiction"] is True

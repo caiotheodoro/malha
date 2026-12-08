@@ -22,8 +22,9 @@
   "worker_only": {
     "by_kind": {
       "awaiting_closed_experiment": 1,
-      "builder_writes_artifacts": 47,
+      "builder_writes_artifacts": 46,
       "covered_strong_check": 5,
+      "receipt_blocked_by_results_ci": 1,
       "tool_clone_state": 2,
       "tool_host_or_network": 14,
       "tool_needs_argument": 14,
@@ -31,8 +32,8 @@
       "tool_superseded_aggregate": 1
     },
     "by_role": {
-      "builder": 47,
-      "check": 6,
+      "builder": 46,
+      "check": 7,
       "tool": 48
     },
     "check_rows": [
@@ -42,6 +43,12 @@
         "kind": "covered_strong_check",
         "target": "seed521-blast-radius-build-check",
         "wanted": null
+      },
+      {
+        "decision": "D327",
+        "kind": "receipt_blocked_by_results_ci",
+        "target": "hosted-validation-w25-trigger-red-evidence-check",
+        "wanted": "receipt_tier"
       },
       {
         "decision": "D203",
@@ -78,8 +85,8 @@
         "wanted": null
       }
     ],
-    "checks": 6,
-    "non_checks": 95,
+    "checks": 7,
+    "non_checks": 94,
     "total": 101
   }
 }

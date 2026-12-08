@@ -120,7 +120,7 @@
    "proves_registration_impossible_after_observation": false
   },
   "hosted_intake_execution_state": "not_executed_no_hosted_container_replication_evidence",
-  "reading": "The wave-22 full-pool result is real only as bounded one-machine local exact-commit evidence; hosted, third-party, other-machine and wave-23 portability remain absent",
+  "reading": "At the audited wave-23 head the wave-22 full-pool result is real only as bounded one-machine local exact-commit evidence; hosted, third-party, other-machine and wave-23 portability were absent there",
   "thirdparty_proof_boundary": {
    "capture_or_intake_proof_repairs_container_debt": false,
    "external_attestation_present": false,
@@ -262,7 +262,7 @@
    "closed_here": false,
    "id": "container_reproduction_debt_substantial",
    "severity": "evidence_gap",
-   "state": "bounded local wave-22 evidence exists; hosted, third-party, other-machine and wave-23 evidence remain absent"
+   "state": "at the audited wave-23 head bounded local wave-22 evidence existed while hosted, third-party, other-machine and wave-23 evidence were absent"
   },
   {
    "closed_here": false,

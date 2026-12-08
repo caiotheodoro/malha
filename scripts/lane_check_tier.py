@@ -465,6 +465,14 @@ TABLE = [
     row("owner-fp-execution-barrier", "D344", BUILDER, WORKER,
         "writes the barrier harness, rendering and README; makes no decision, label, attestation, "
         "capture, review or authorization"),
+    # D357: exhaustive endgame orchestration over the still-open owner/FP evidence machinery
+    row("owner-fp-endgame-orchestration-check", "D357", CHECK, RECEIPT,
+        "read-only, seconds: regenerates the owner-option shape matrix, conditional blind routes, "
+        "cascade fixture states and operator-card boundary in memory, byte-checks them, verifies "
+        "upstream pins, open states, synthetic simulations and negative controls; opens nothing under results/ci/"),
+    row("owner-fp-endgame-orchestration", "D357", BUILDER, WORKER,
+        "writes the endgame orchestration, rendering, README and verification shell; makes no decision, "
+        "label, attestation, capture, review or authorization"),
     # D220: the execution package of the revenue-field choice, deepened
     row("revenue-field-execution-check", "D220", CHECK, SUITE,
         "the suite runs the same function on the committed tree; the scan opens no file under results/ci/ "
@@ -750,6 +758,7 @@ WORKER_JUSTIFICATIONS = {
     "fp-adjudication-humanpacket-export": {"kind": TOOL_NEEDS_ARGUMENT},
     "owner-fp-hf-endgame": {"kind": BUILDER_WRITES},
     "owner-fp-execution-barrier": {"kind": BUILDER_WRITES},
+    "owner-fp-endgame-orchestration": {"kind": BUILDER_WRITES},
     "revenue-field-cascade": {"kind": BUILDER_WRITES},
     "seed521-decision-consequence": {"kind": BUILDER_WRITES},
     "w15-adversarial-audit": {"kind": BUILDER_WRITES},
@@ -1006,7 +1015,8 @@ def _own_path(rel: str) -> bool:
                             "results/repro/external_replication_endgame/",
                             "results/v24_fp_adjudication_humanpacket_ops/",
                             "results/v25_owner_fp_hf_endgame/",
-                            "results/v26_owner_fp_execution_barrier/"))
+                            "results/v26_owner_fp_execution_barrier/",
+                            "results/v27_owner_fp_endgame_orchestration/"))
             or rel in (DOC, "scripts/lane_check_tier.py", "tests/test_lane_check_tier.py",
                        "docs/REPRO_POOL_RUNBOOK.md",
                        "scripts/hosted_container_dispatch_intake.py",
@@ -1052,8 +1062,11 @@ def _own_path(rel: str) -> bool:
                        "tests/test_owner_fp_hf_endgame.py",
                        "scripts/owner_fp_execution_barrier_harness.py",
                        "tests/test_owner_fp_execution_barrier_harness.py",
+                       "scripts/owner_fp_endgame_orchestration.py",
+                       "tests/test_owner_fp_endgame_orchestration.py",
                        "docs/OWNER_FP_HF_ENDGAME.md",
                        "docs/OWNER_FP_EXECUTION_BARRIER_HARNESS.md",
+                       "docs/OWNER_FP_ENDGAME_ORCHESTRATION.md",
                        "docs/W24_FP_ADJUDICATION_HUMANPACKET_OPERATIONALIZATION_REPORT.md",
                        "results/provenance/frozen_bases.json",
                        "results/repro/pool_env/container_evidence_matrix_w16.json",

@@ -5,7 +5,7 @@
  "what": "offline binding of one preserved GitHub-hosted exact-wave-26 full-pool container receipt to the read-only Actions run observations that corroborate it",
  "generator": {
   "path": "scripts/hosted_container_exactw26_full_execution.py",
-  "sha256": "ea4e2b9c664bdbb4cb3cc1bc9b317677661cacd4f3fc6b847da0553101d7ff5c"
+  "sha256": "9a162aa7b01fb735d195915b468b4b187fd7536b5f69810c1b6208ee2c4045d3"
  },
  "execution_reference": {
   "label": "wave-27 worker push trigger reproducing the exact wave-26 integrated head",

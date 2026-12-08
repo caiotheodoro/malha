@@ -48,7 +48,7 @@ A preflight that says no-go for want of an owner decision is the expected state 
 | design `smoke_101_105.json`, digest | `603aa092dbb29e1784f5ec625c2d980df89c31c7df9ffd246aba5521e082c0f9` |
 | design `subtle_701_730.json`, digest | `30bc95055cf2374dfc1b40bbb96fe60d08db731c9685f59c72115d87b0a3f2e9` |
 | findings digest (what an owner decision binds to) | `df5c20981cc53e4ca5e6696004952343ac59e9c3a29837912e1a2f12b7027345` |
-| evidence list, SHA-256 of the `sha256sum` listing | `5f9985a59d78462fa21f1e843dabb596146c48e82bd755b168378f431bd4d751` |
+| evidence list, SHA-256 of the `sha256sum` listing | `eef69d4ac57f0e24bb3c58183f6547a82072942a008b03ed900cd9844147b2b4` |
 
 The tag reaches 2 commits and 52 trees with 264 distinct files; files of generator-2.2 pools, shards, trajectories or episodes among them: 0.
 
@@ -219,7 +219,7 @@ After either choice, a dated entry in `docs/DECISIONS.md` says:
 
 ## 8. The evidence, with hashes
 
-63 files, 1934288 bytes. `bundle --out FILE` writes them into one tar file with the listing as `MANIFEST.sha256`; `bundle --verify FILE` compares such a file with this list. The files under `results/provenance/prereg_v3_closure_blobs/` are in the package file and are summed in one row here.
+66 files, 2117968 bytes. `bundle --out FILE` writes them into one tar file with the listing as `MANIFEST.sha256`; `bundle --verify FILE` compares such a file with this list. The files under `results/provenance/prereg_v3_closure_blobs/` are in the package file and are summed in one row here.
 
 | File | Bytes | SHA-256 |
 |---|---|---|
@@ -235,13 +235,13 @@ After either choice, a dated entry in `docs/DECISIONS.md` says:
 | `results/v22/generation_reports/git_state_at_generation.txt` | 111 | `500486abb2f4d93bfaa0b330e5daaa3f183250207fba7f18e8f6b4fa42792fa1` |
 | `results/provenance/prereg_v3_proof.json` | 12558 | `dd8be7e8c9a046a6e167a2eb182d332a2b988446def922b6535ff6b90d13f471` |
 | `results/provenance/prereg_v3_objects.json` | 4656 | `376a2bcff9ecd62919cab389947eb40e821913dea4fb470d76f18b047333db78` |
-| `results/provenance/prereg_v3_closure.json` | 97827 | `54ad3e1fd30dfe4aa2a1dc0d6ac550e324ea70f72db7b8683cda28017ce419a4` |
+| `results/provenance/prereg_v3_closure.json` | 98438 | `23d885916a8f4166e5bd3776bce93a2c0a63140b11b17e2f7f59467b83abcb10` |
 | `results/provenance/prereg_v3_remote_anchor.json` | 2531 | `7d71d16f2d8b40daf22d80f93757fad4c74f445c5eaea72cc0857d39bff9b77b` |
 | `results/provenance/tag_audit.json` | 3062 | `785f6137794e3f86dabafe5ea9298a89bc63ac95f3c469e757f8b82e892bf035` |
 | `scripts/prereg_v3_proof.py` | 39215 | `8a2b1fc6e4ff249cca272f7c85b9c0980a27195042bd1d4dc4f329d9b9413f66` |
 | `scripts/prereg_v3_closure.py` | 32180 | `1f1d5cf9e0e433309598427d55d50ac2a8b5f2d5df0c78b9534c69a81af4ee9f` |
 | `scripts/prereg_v3_remote_anchor.py` | 14130 | `eea4d9323bf7d9260a7d577aa73cb1448efd0cae9386e74ccf3c834874319f49` |
-| `results/provenance/prereg_v3_closure_blobs/` (45 files; SHA-256 of their listing lines) | 1652369 | `064b47e251fd09d4f8379e42157984f665696f79b597326658e8d5c09a64322b` |
+| `results/provenance/prereg_v3_closure_blobs/` (48 files; SHA-256 of their listing lines) | 1835438 | `662f52ffea8283581871002f0a2c357c34161820a0b52f151c899c6577f0415c` |
 
 Not in the list, and why:
 

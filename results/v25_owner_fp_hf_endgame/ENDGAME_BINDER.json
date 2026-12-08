@@ -1075,7 +1075,7 @@
    "path": "results/owner_decision_execution_dossier/DOSSIER.json",
    "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
    "schema": "malha-owner-decision-execution-dossier/1",
-   "sha256": "140d2edcc161dcb09407d3c02f16830636b4696819a45e496f18a4dd415a0790"
+   "sha256": "74f5a5622c22adb2416b717d992b582ebf9e66a1791730d1b2295955ce3cc87a"
   },
   "owner_external_evidence_deepening": {
    "bytes": 512534,
@@ -1084,7 +1084,7 @@
    "path": "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
    "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
    "schema": "malha-owner-external-evidence-deepening/1",
-   "sha256": "071340aa053f1ec1dc1ce42eff50a3fe1b58e26877ba65d63afed28675a956f0"
+   "sha256": "68cf21eef24df6a5113adbbb0ae3d93335ba1a1e3bd6dfdb9c88b4bb9c466413"
   },
   "owner_operator_evidence_packet": {
    "bytes": 306320,
@@ -1093,7 +1093,7 @@
    "path": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
    "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
    "schema": "malha-owner-operator-evidence-packet/1",
-   "sha256": "747ae3f00fbf3fd396a139603769bbc7dfe555b585dca81c4f7c3e34ec00c78b"
+   "sha256": "7009d00c393bd8de65f0d0ebdeff0c71c389cabd6fd95716803f0eb7c463ff95"
   },
   "release_exact_finalhead_alignment": {
    "bytes": 334924,

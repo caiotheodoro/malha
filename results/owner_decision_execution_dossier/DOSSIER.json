@@ -110,8 +110,8 @@
   "migration/revenue_field_draft/DECISION_PACKAGE.json": "81563497cc51702be1b577f242f3467f4892d3a48725df25860cae81189bf35a",
   "migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json": "9b5e64196bac61d60d7952821d19bda746311a2c55dc84f48fd3e095f10bf37c",
   "paper/arxiv/ABSTRACT_FIELD.txt": "916318d3e46c85bc162bcf49e33cac6d523941343cfa6b158b6e7ef197bfbe51",
-  "results/provenance/prereg_v3_execution_pack.json": "c0b79b743f70974c00b958ad6f0dbdfa4b29db2198432a4db6599877c7b42286",
-  "results/provenance/prereg_v3_owner_execution_packet.json": "2e1dd9c30311ec1a643b6ceecbee2d41b9ce3414e826306872a1d93af8bf69a7",
+  "results/provenance/prereg_v3_execution_pack.json": "a3da54bb0610caf4d9ec7f03ca21f06489111becca90ad9152842893dcd01099",
+  "results/provenance/prereg_v3_owner_execution_packet.json": "14ad8e69b0c56fdaf576fdb4295950a4e062f8cd187a7c946f2f2a46bc386d06",
   "results/revenue_field_cascade/cascade.json": "4e3a9c5fc6679aa85c9f1a3b573aa9e9165a3b6028be01112020ebe67ef1a497",
   "results/revenue_field_execution/execution.json": "a76442c2610798a5ecd7f2d2afa9f050c6184a0894bbb483df249a9ceec8b41a",
   "results/v22/fp_audit/execution/OWNER_DECISION.template.json": "d155d18c649528d6b92f54f96e6acfdf8d4b040c7a70193ad7f7433832143012",
@@ -1704,15 +1704,15 @@
      "sha256": "230fa32bb292353db398863fa6ef7796ea87e6839197a07a2e314581308fd0b0"
     },
     {
-     "bytes": 97827,
+     "bytes": 98438,
      "exists": true,
      "expected": "present",
      "matches_packet_manifest": true,
-     "packet_manifest_sha256": "54ad3e1fd30dfe4aa2a1dc0d6ac550e324ea70f72db7b8683cda28017ce419a4",
+     "packet_manifest_sha256": "23d885916a8f4166e5bd3776bce93a2c0a63140b11b17e2f7f59467b83abcb10",
      "path": "results/provenance/prereg_v3_closure.json",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "artifact pinned by the prereg-v3 owner execution packet manifest",
-     "sha256": "54ad3e1fd30dfe4aa2a1dc0d6ac550e324ea70f72db7b8683cda28017ce419a4"
+     "sha256": "23d885916a8f4166e5bd3776bce93a2c0a63140b11b17e2f7f59467b83abcb10"
     },
     {
      "bytes": 4656,
@@ -1748,70 +1748,70 @@
      "sha256": "785f6137794e3f86dabafe5ea9298a89bc63ac95f3c469e757f8b82e892bf035"
     },
     {
-     "bytes": 32185,
+     "bytes": 32998,
      "exists": true,
      "expected": "present",
      "matches_packet_manifest": true,
-     "packet_manifest_sha256": "653490daa2c5d99d08214acab6a9e4d5acc68712f5c485a543d7aabb6dfa747e",
+     "packet_manifest_sha256": "06152e1bb6ea4a1cc320391fa6ed5a55735f2273e6f1ee1629397fd4be20f2a1",
      "path": "results/provenance/prereg_v3_owner_package.json",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "artifact pinned by the prereg-v3 owner execution packet manifest",
-     "sha256": "653490daa2c5d99d08214acab6a9e4d5acc68712f5c485a543d7aabb6dfa747e"
+     "sha256": "06152e1bb6ea4a1cc320391fa6ed5a55735f2273e6f1ee1629397fd4be20f2a1"
     },
     {
      "bytes": 18277,
      "exists": true,
      "expected": "present",
      "matches_packet_manifest": true,
-     "packet_manifest_sha256": "1ef8136d7f9b06dd0f02f622d13f93dc2c868b0de7066b19e78c35ff7e70244f",
+     "packet_manifest_sha256": "763ec32d8ac285311e659670a9bcfe709ba479e99798ce0674c9a7cffa589371",
      "path": "docs/PREREG_V3_OWNER_PACKAGE.md",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "artifact pinned by the prereg-v3 owner execution packet manifest",
-     "sha256": "1ef8136d7f9b06dd0f02f622d13f93dc2c868b0de7066b19e78c35ff7e70244f"
+     "sha256": "763ec32d8ac285311e659670a9bcfe709ba479e99798ce0674c9a7cffa589371"
     },
     {
      "bytes": 13324,
      "exists": true,
      "expected": "present",
      "matches_packet_manifest": true,
-     "packet_manifest_sha256": "c0b79b743f70974c00b958ad6f0dbdfa4b29db2198432a4db6599877c7b42286",
+     "packet_manifest_sha256": "a3da54bb0610caf4d9ec7f03ca21f06489111becca90ad9152842893dcd01099",
      "path": "results/provenance/prereg_v3_execution_pack.json",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "artifact pinned by the prereg-v3 owner execution packet manifest",
-     "sha256": "c0b79b743f70974c00b958ad6f0dbdfa4b29db2198432a4db6599877c7b42286"
+     "sha256": "a3da54bb0610caf4d9ec7f03ca21f06489111becca90ad9152842893dcd01099"
     },
     {
      "bytes": 13055,
      "exists": true,
      "expected": "present",
      "matches_packet_manifest": true,
-     "packet_manifest_sha256": "65d77f0fa3519059b4d31d0a2f792cc9bfda7e0c29484bf92c0883988e6df5fe",
+     "packet_manifest_sha256": "b4f838706f7179b9c396e44c01a010951ceeea0c377e8fabf28fe4c6fac6565b",
      "path": "docs/PREREG_V3_EXECUTION_PACK.md",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "artifact pinned by the prereg-v3 owner execution packet manifest",
-     "sha256": "65d77f0fa3519059b4d31d0a2f792cc9bfda7e0c29484bf92c0883988e6df5fe"
+     "sha256": "b4f838706f7179b9c396e44c01a010951ceeea0c377e8fabf28fe4c6fac6565b"
     },
     {
      "bytes": 16048,
      "exists": true,
      "expected": "present",
      "matches_packet_manifest": true,
-     "packet_manifest_sha256": "6dc1936aee896c29bb8c1b3ff9304018b9700278120fd33fcca5d15c4a407944",
+     "packet_manifest_sha256": "d314911873f72911f98fb725b5993dbba9fae8ae48fdba48c48df0f10731af47",
      "path": "results/provenance/prereg_v3_execution_certificate.json",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "artifact pinned by the prereg-v3 owner execution packet manifest",
-     "sha256": "6dc1936aee896c29bb8c1b3ff9304018b9700278120fd33fcca5d15c4a407944"
+     "sha256": "d314911873f72911f98fb725b5993dbba9fae8ae48fdba48c48df0f10731af47"
     },
     {
      "bytes": 11780,
      "exists": true,
      "expected": "present",
      "matches_packet_manifest": true,
-     "packet_manifest_sha256": "2181f0a843d89779eafa59c79508dcaed3f0fdfe54c9c3ae01f84a7c60b0560c",
+     "packet_manifest_sha256": "20b3f94dfc5eda84cca17301e50206e77e432cbda4f81e32a7f8fc852c7559a6",
      "path": "docs/PREREG_V3_EXECUTION_CERTIFICATE.md",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "artifact pinned by the prereg-v3 owner execution packet manifest",
-     "sha256": "2181f0a843d89779eafa59c79508dcaed3f0fdfe54c9c3ae01f84a7c60b0560c"
+     "sha256": "20b3f94dfc5eda84cca17301e50206e77e432cbda4f81e32a7f8fc852c7559a6"
     },
     {
      "bytes": 2292,
@@ -1859,11 +1859,11 @@
      "exists": true,
      "expected": "present",
      "matches_packet_manifest": true,
-     "packet_manifest_sha256": "ef17e2684008b3e97560f103c83f59ecdd2a2ed28f49281b9b286e545f53e40b",
+     "packet_manifest_sha256": "f8cb85d4e5eefc02b98b87b27e4c48bb8c43953940473e0c12751fa596cf13fc",
      "path": "docs/PREREG_V3_TAG_RUNBOOK.md",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "artifact pinned by the prereg-v3 owner execution packet manifest",
-     "sha256": "ef17e2684008b3e97560f103c83f59ecdd2a2ed28f49281b9b286e545f53e40b"
+     "sha256": "f8cb85d4e5eefc02b98b87b27e4c48bb8c43953940473e0c12751fa596cf13fc"
     },
     {
      "bytes": 15397,
@@ -1883,7 +1883,7 @@
      "path": "results/provenance/prereg_v3_owner_execution_packet.json",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "machine-readable consolidated prereg-v3 owner execution packet",
-     "sha256": "2e1dd9c30311ec1a643b6ceecbee2d41b9ce3414e826306872a1d93af8bf69a7"
+     "sha256": "14ad8e69b0c56fdaf576fdb4295950a4e062f8cd187a7c946f2f2a46bc386d06"
     },
     {
      "bytes": 43011,
@@ -1892,7 +1892,7 @@
      "path": "docs/PREREG_V3_OWNER_EXECUTION_PACKET.md",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "human rendering of the prereg-v3 owner execution packet",
-     "sha256": "36b9f01aa15e3022a898ae47179d163893f3fa7c96d179350df418ac79d9e821"
+     "sha256": "74f4233c8d8b25d33911b334deee991e9aa4f005fee38a57be0a71d3bb747749"
     },
     {
      "exists": true,

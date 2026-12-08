@@ -80,6 +80,7 @@
    "not_resolved": "the fields do not resolve the proposition"
   }
  },
+ "decision": "D306",
  "evidential_status": "exploratory",
  "execution_boundary": {
   "episode_run": false,
@@ -136,6 +137,11 @@
     "holds": true,
     "id": "two_field_context_copied_exactly",
     "what": "the two-field scope context is copied exactly from the committed revenue artifact"
+   },
+   {
+    "holds": true,
+    "id": "top_level_decision_traceability_matches_owning_entry",
+    "what": "the artifact carries its owning D306 decision and the decision entry names this lane and script"
    },
    {
     "holds": true,

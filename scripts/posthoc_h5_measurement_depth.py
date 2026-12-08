@@ -37,6 +37,7 @@ getcontext().prec = 28
 REPO = Path(__file__).resolve().parent.parent
 SCRIPT = "scripts/posthoc_h5_measurement_depth.py"
 SCHEMA = "malha-v23-posthoc-h5-measurement-depth-1"
+DECISION = "D306"
 LANE = "scientific-measurement-depth-continuation"
 OUT_DIR = REPO / "results" / "v23_h5_measurement_depth"
 OUT = OUT_DIR / "measurement_depth.json"
@@ -132,6 +133,16 @@ def episode_rows() -> list[dict]:
 def input_hashes() -> dict:
     return {name: {"path": rel(path), "sha256": sha256_file(path)}
             for name, path in INPUTS.items()}
+
+
+def decision_entry_owns_lane() -> bool:
+    text = (REPO / "docs/DECISIONS.md").read_text()
+    start = text.find(f"## {DECISION}")
+    if start < 0:
+        return False
+    end = text.find("\n## D", start + 1)
+    entry = text[start:] if end < 0 else text[start:end]
+    return LANE in entry and SCRIPT in entry
 
 
 # ---------------------------------------------------------------------------
@@ -727,6 +738,9 @@ def guard_report(h: dict) -> list[dict]:
                     for part in read_json(REVENUE_ART)["C_committed_rows"].values()
                     for row in part["moved_rows"]}),
          "the two-field scope context is copied exactly from the committed revenue artifact"),
+        ("top_level_decision_traceability_matches_owning_entry",
+         h.get("decision") == DECISION and decision_entry_owns_lane(),
+         "the artifact carries its owning D306 decision and the decision entry names this lane and script"),
         ("no_episode_world_model_verdict_or_owner_action",
          all(h["execution_boundary"][key] is False for key in (
              "episode_run", "world_built", "model_or_provider_called",
@@ -746,6 +760,7 @@ def build() -> dict:
     reg = read_json(REGISTERED)
     h = {
         "schema": SCHEMA,
+        "decision": DECISION,
         "generated_by": SCRIPT,
         "lane": LANE,
         "status": "post_hoc",

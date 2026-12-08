@@ -80,8 +80,8 @@ def test_wave22_descendant_non_substitution_is_machine_visible() -> None:
 
 def test_wave23_descendant_non_substitution_is_machine_visible() -> None:
     data = artifact()
-    assert data["schema"] == "malha-w17-candidate-push-endgame/5"
-    assert data["decision"] == "D339"
+    assert data["schema"] == "malha-w17-candidate-push-endgame/6"
+    assert data["decision"] == "D355"
     wave23 = data["wave23_reevaluation"]
     assert wave23["wave23_integrated_head"] == "811a912bd6594648034bf5be738e4c2973ff6bb4"
     assert wave23["wave23_integrated_head_is_descendant_of_candidate"] is True
@@ -183,12 +183,81 @@ def test_wave25_terminal_green_validation_does_not_substitute_or_transfer() -> N
     assert blocker["certifies_fixedpoint_descendant"] is False
 
 
+def test_wave26_terminal_red_validation_sharpens_blocker_without_transfer() -> None:
+    data = artifact()
+    wave26 = data["wave26_reevaluation"]
+    assert wave26["wave26_integrated_head"] == "537ea1fefc3de9433682fb43659dba851e30799f"
+    assert wave26["wave26_integrated_head_is_descendant_of_candidate"] is True
+    assert wave26["wave26_integrated_head_is_ancestor_of_this_worktree"] is True
+    assert wave26["wave17_ledger_bytes_equal_candidate_at_wave26"] is True
+    assert wave26["candidate_to_wave26_diff"]["commits"] == 298
+    assert wave26["candidate_to_wave26_diff"]["merge_commits"] == 68
+    assert wave26["candidate_to_wave26_diff"]["file_count"] == 476
+    assert wave26["candidate_to_wave26_diff"]["frozen_or_sealed_paths"] == []
+    control = wave26["fixedpoint_control_surface_changes"]
+    assert control["results_ci_python_files"] is True
+    assert control["changed_count"] == 126
+    assert ".github/workflows/repro-pool-container-w26-exactw25-full.yml" in control["changed_paths"]
+    assert "scripts/w17_candidate_push_endgame.py" in control["changed_paths"]
+    assert "tests/test_w17_candidate_push_endgame.py" in control["changed_paths"]
+    assert "Makefile" in control["changed_paths"]
+    assert wave26["certified_descendant_input_filename_candidates"] == []
+    assert wave26["accepted_as_certified_fixedpoint_descendant_by_this_gate"] is False
+    assert wave26["substitutes_for_exact_candidate_push"] is False
+    assert wave26["exact_head_validation_evidence_transfers_to_wave17_closure"] is False
+
+    red = wave26["terminal_red_validation"]
+    assert red["run_id"] == 48109241008
+    assert red["integrated_head"] == wave26["wave26_integrated_head"]
+    assert red["verdict"] == "red"
+    assert red["tests_verdict"] == "red"
+    assert red["run_conclusion"] == "failure"
+    assert red["jobs_not_succeeded"] == ["fresh-clone", "fresh-clone-tex"]
+    assert red["missing_receipt_tiers"] == ["extended"]
+    assert red["extended_receipt_stored"] is False
+    assert red["full_receipt_stored"] is True
+    assert red["steps_not_passed"] == ["test"]
+    assert len(red["failing_tests"]) == 8
+    assert red["counts_as"]["completed_hosted_validation_workflow_run_evidence_at_wave26_integrated_head"] is True
+    assert red["counts_as"]["complete_validation_evidence_at_wave26_integrated_head"] is False
+    assert red["counts_as"]["green_validation_evidence_at_wave26_integrated_head"] is False
+    assert red["counts_as"]["red_or_incomplete_validation_evidence_at_wave26_integrated_head"] is True
+    assert red["counts_as"]["wave17_closure_evidence"] is False
+    assert red["counts_as"]["fixedpoint_descendant_certification_input"] is False
+    assert red["boundary"]["terminal_red_or_incomplete_evidence_is_negative_exact_head_evidence_only"] is True
+    assert red["boundary"]["missing_extended_tier_receipt_is_not_passing_evidence"] is True
+    tiers = {x["tier"]: x for x in red["tiers"]}
+    assert tiers["extended"]["receipt_stored"] is False
+    assert tiers["full"]["sha256"] == "af041ecce609d0e25dcfbbec3235e9dbb12f1b93c76161b914e1bb4ca4bfdbbd"
+    assert tiers["full"]["artifact_zip_digest"] == (
+        "sha256:fa0c86a2dce876bfcc78a4b8244efa582fc44f43c707fb4d734b3e77b5ebaab1"
+    )
+    assert tiers["full"]["tests"]["collected"] == 3290
+    assert tiers["full"]["tests"]["passed"] == 3282
+    assert len(tiers["full"]["tests"]["failed"]) == 8
+    assert tiers["full"]["tests"]["skipped"] == 0
+    blocker = data["exact_machine_visible_blocker"]["wave26_terminal_red_validation"]
+    assert blocker["verdict"] == "red"
+    assert blocker["tests_verdict"] == "red"
+    assert blocker["full_tier_failing_test_count"] == 8
+    assert blocker["missing_receipt_tiers"] == ["extended"]
+    assert blocker["extended_receipt_stored"] is False
+    assert blocker["transfers_to_wave17_closure"] is False
+    assert blocker["certifies_fixedpoint_descendant"] is False
+    assert blocker["is_positive_validation_evidence"] is False
+
+
 def test_lawful_action_lattice_leaves_worker_with_evidence_only() -> None:
     lattice = artifact()["lawful_action_lattice"]
     renew = lattice["reobserve_remote_refs_and_regenerate_posthoc_evidence"]
     assert renew["worker_lawful"] is True
     assert renew["performed_in_this_update"] is True
     assert renew["closes_wave17"] is False
+    collect = lattice["collect_already_completed_wave26_terminal_validation_evidence"]
+    assert collect["worker_lawful"] is True
+    assert collect["performed_in_this_update"] is True
+    assert collect["reran_validation"] is False
+    assert collect["closes_wave17"] is False
     push = lattice["push_fixedpoint_candidate_once_after_manual_integration_review"]
     assert push["worker_lawful"] is False
     assert push["integration_lawful_only_after_manual_review"] is True
@@ -254,10 +323,17 @@ def test_rendering_keeps_blocker_overlap_and_negative_evidence_visible() -> None
     assert "Why the wave-24 descendant does not substitute either" in text
     assert "Why terminal green wave-25 validation still does not substitute" in text
     assert "terminal green exact-head validation evidence for wave 25 only" in text
+    assert "Why terminal red/incomplete wave-26 validation sharpens the blocker" in text
+    assert "terminal red/incomplete exact-head evidence for wave 26 only" in text
+    assert "positive validation evidence for wave 26" in text
     assert "not wave-17 closure evidence" in text
     assert "Lawful action lattice" in text
     assert "changes\n**60** fixed-point control" in text
     assert "candidate-to-wave-23 move changes\n**78**" in text
     assert "candidate-to-wave-24 move changes\n**93**" in text
     assert "candidate-to-wave-25 move changes\n**108**" in text
+    assert "candidate-to-wave-26 move changes\n**126**" in text
+    assert "missing receipt tiers in this pinned evidence: **extended**" in text
+    assert "collect already-completed wave-26 terminal validation evidence: worker lawful **True**" in text
+    assert "reran validation **False**" in text
     assert "push this worker head to wave 17: lawful **False**" in text

@@ -6,11 +6,11 @@ compared here: these are checks of the document and its package.
 
 - Source `paper/malha.tex`: sha256 `08f6d06a5e5404e8e1137297f8c647c5b2377421981a5068743fb9e5847f0bb7`
 - Committed `paper/malha.pdf`: sha256 `9e871e52ee08da57e0e9be2bc1a6f70b91e743158695b94d9c8dfcbceb56ac5b`
-- arXiv source package (`paper/arxiv/MANIFEST.json`): 60 files, tarball sha256 `c8e902396551203e54ed3cce9dbc3d24e8ff83f97555edc259c8158006ac3419`
+- arXiv source package (`paper/arxiv/MANIFEST.json`): 60 files, tarball sha256 `293309dc11f22b8b9965da8f7141c8d2eadf6576edffa8c9ebd4e311cb1103b1`
 - Built: 61 pages, 6 figures, 40 tables; page size 612 x 792 pts (letter)
 - Engines: pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian); pdftotext version 22.02.0
 
-Checks: 55 pass, 2 fail, 9 observations (an observation gates nothing).
+Checks: 57 pass, 0 fail, 9 observations (an observation gates nothing).
 
 ## Observation triage
 
@@ -89,8 +89,8 @@ becomes a pass/fail check here, and no failure elsewhere is reclassified.
 
 | status | check | detail |
 |---|---|---|
-| FAIL | arXiv manifest matches the tracked sources (verify_arxiv_package.py --static) | `"rerun: uv run python scripts/verify_arxiv_package.py"` |
-| FAIL | arXiv manifest names the committed paper/malha.pdf | `"9e871e52ee08da57e0e9be2bc1a6f70b91e743158695b94d9c8dfcbceb56ac5b"` |
+| pass | arXiv manifest matches the tracked sources (verify_arxiv_package.py --static) | `"arxiv manifest matches the paper sources in the tree, with generated macro pruning accounted for"` |
+| pass | arXiv manifest names the committed paper/malha.pdf | `"9e871e52ee08da57e0e9be2bc1a6f70b91e743158695b94d9c8dfcbceb56ac5b"` |
 | pass | arXiv manifest hashes the present paper/malha.tex | `"08f6d06a5e5404e8e1137297f8c647c5b2377421981a5068743fb9e5847f0bb7"` |
 | note | paper/malha_v22_draft.pdf is byte-identical to paper/malha.pdf (the wrapper compiles the same source) | `true` |
 | note | release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper) | `{"release/hf-v2.2": {"paper_changed_since": ["paper/arxiv/MANIFEST.json", "paper/figures/fig5_v21_noise_crossover.pdf", "paper/figures/fig5_v21_noise_crossover.png", "paper/malha.pdf", "paper/malha_v22_draft.pdf", "paper/tables/provenance_macros.tex"], "source_commit": "ff47424db0b703f8fad47f8644...` |

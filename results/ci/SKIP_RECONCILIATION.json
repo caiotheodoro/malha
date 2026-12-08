@@ -8108,6 +8108,50 @@
   },
   {
    "commits": [
+    "537ea1fefc3de9433682fb43659dba851e30799f"
+   ],
+   "content_tree_sha256": "8dc5d1072087b0d4c0bc66d71ca1d5155d3d8fa15cb214f957006519241d6420",
+   "differences": [],
+   "every_difference_explained": true,
+   "receipts": [
+    {
+     "clone_profile": "hosted",
+     "collected": 3290,
+     "commit": "537ea1fefc3de9433682fb43659dba851e30799f",
+     "file": "results/ci/final_head_tests/w26/final_push/github_actions_full_receipt.json",
+     "n_skipped": 0,
+     "passed": 3282,
+     "runner": "github-actions",
+     "skipped_by_axis": {
+      "ci_layer": 0,
+      "clone": 0,
+      "content": 0,
+      "machine": 0
+     },
+     "tier": "full"
+    },
+    {
+     "clone_profile": "hosted",
+     "collected": 3290,
+     "commit": "537ea1fefc3de9433682fb43659dba851e30799f",
+     "file": "results/ci/release_ci_exacthead_red/hosted_receipts/github_actions_full_receipt.json",
+     "n_skipped": 0,
+     "passed": 3282,
+     "runner": "github-actions",
+     "skipped_by_axis": {
+      "ci_layer": 0,
+      "clone": 0,
+      "content": 0,
+      "machine": 0
+     },
+     "tier": "full"
+    }
+   ],
+   "skip_counts_differ": false,
+   "skips_the_content_decides_are_equal": true
+  },
+  {
+   "commits": [
     "888beb69f653aeb1b3b4a30112df14af17df563c"
    ],
    "content_tree_sha256": "ba072dc7b3d635f33ebe33ba18b18c00323e4154876e36a950b63e8dd1082023",
@@ -10279,6 +10323,32 @@
      "0"
     ],
     "profile": "hosted",
+    "workflow": "537ea1fefc3d:.github/workflows/repro.yml",
+    "workflow_read": true
+   },
+   "collected": 3290,
+   "commit": "537ea1fefc3de9433682fb43659dba851e30799f",
+   "content_tree_sha256": "8dc5d1072087b0d4c0bc66d71ca1d5155d3d8fa15cb214f957006519241d6420",
+   "file": "results/ci/final_head_tests/w26/final_push/github_actions_full_receipt.json",
+   "frozen_base_commit": "888beb69f653aeb1b3b4a30112df14af17df563c",
+   "n_skipped": 0,
+   "not_passed": 8,
+   "passed": 3282,
+   "runner": "github-actions",
+   "sha256": "af041ecce609d0e25dcfbbec3235e9dbb12f1b93c76161b914e1bb4ca4bfdbbd",
+   "skipped": [],
+   "tests_recorded": true,
+   "tier": "full"
+  },
+  {
+   "clone": {
+    "checkout_steps": 2,
+    "every_checkout_fetches_all_refs": true,
+    "fetch_depth": [
+     "0",
+     "0"
+    ],
+    "profile": "hosted",
     "workflow": "888beb69f653:.github/workflows/repro.yml",
     "workflow_read": true
    },
@@ -10340,6 +10410,32 @@
    ],
    "tests_recorded": true,
    "tier": "extended"
+  },
+  {
+   "clone": {
+    "checkout_steps": 2,
+    "every_checkout_fetches_all_refs": true,
+    "fetch_depth": [
+     "0",
+     "0"
+    ],
+    "profile": "hosted",
+    "workflow": "537ea1fefc3d:.github/workflows/repro.yml",
+    "workflow_read": true
+   },
+   "collected": 3290,
+   "commit": "537ea1fefc3de9433682fb43659dba851e30799f",
+   "content_tree_sha256": "8dc5d1072087b0d4c0bc66d71ca1d5155d3d8fa15cb214f957006519241d6420",
+   "file": "results/ci/release_ci_exacthead_red/hosted_receipts/github_actions_full_receipt.json",
+   "frozen_base_commit": "888beb69f653aeb1b3b4a30112df14af17df563c",
+   "n_skipped": 0,
+   "not_passed": 8,
+   "passed": 3282,
+   "runner": "github-actions",
+   "sha256": "af041ecce609d0e25dcfbbec3235e9dbb12f1b93c76161b914e1bb4ca4bfdbbd",
+   "skipped": [],
+   "tests_recorded": true,
+   "tier": "full"
   },
   {
    "clone": {

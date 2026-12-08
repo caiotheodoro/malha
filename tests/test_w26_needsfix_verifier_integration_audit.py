@@ -102,7 +102,7 @@ def test_command_manifest_defect_is_exact_and_not_retroactively_hidden(committed
     assert validation["expected_finding_numbers"] == list(range(1, 12))
     assert validation["mapped_finding_numbers"] == list(range(1, 12))
     assert command["sole_problem_is_focused_command_selection"] is True
-    assert validation["problems"] == ["focused_pytest_command_lacks_test_selection"]
+    assert validation["problems"] == ["focused_pytest_evidence_lacks_exact_commands_or_manifest"]
     assert command["only_extracted_pytest_command_is_broad_nonterminal_no_selection"] is True
     assert validation["exact_pytest_commands_without_test_selection"] == [".venv/bin/python -m pytest -q -x"]
     correction = command["smallest_correction_in_this_lane"]

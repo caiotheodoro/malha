@@ -1,4 +1,4 @@
-"""Intake for the red ordinary-validation run of the wave-25 trigger commit (D327).
+"""Intake for the red ordinary-validation run of the wave-25 trigger commit (D336).
 
     uv run python scripts/hosted_validation_w25_trigger_red_evidence.py collect
     uv run python scripts/hosted_validation_w25_trigger_red_evidence.py write
@@ -26,7 +26,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D327"
+DECISION = "D336"
 LANE = "HEAVY_ALLOWED-container-fullpool-exactw24-reproduction"
 BRANCH = "hillclimb/w25/malha-HEAVY_ALLOWED-container-fullpool-exactw24-reproduction"
 TRIGGER_COMMIT = "8f7e23f1f43065fb82fa0e6718d68e03e39b50bb"

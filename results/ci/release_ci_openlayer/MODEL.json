@@ -40,7 +40,7 @@
    ]
   }
  },
- "decision": "D327",
+ "decision": "D333",
  "dependency_model": {
   "edges": [
    {
@@ -268,7 +268,7 @@
     "type": "evidence_input_not_sufficient"
    },
    {
-    "authority": "D327",
+    "authority": "D333",
     "from": "integration_exact_head_validation_evidence",
     "id": "e_integration_exact_evidence_not_source_refresh",
     "meaning": "integration-head validation is scoped evidence and does not refresh a stale source index or restart the release-order cascade",
@@ -276,7 +276,7 @@
     "type": "evidence_input_not_sufficient"
    },
    {
-    "authority": "D327",
+    "authority": "D333",
     "from": "integration_exact_head_validation_evidence",
     "id": "e_integration_exact_evidence_not_slot_credit",
     "meaning": "integration-head validation does not write, satisfy or refresh any active receipt slot",
@@ -556,7 +556,7 @@
  "generated_artifact": true,
  "generated_by": {
   "path": "results/ci/release_ci_openlayer_model.py",
-  "sha256": "f118866604b471aef24f46b5bd1f284b225932aa6650acf62ab28438e728d4d0"
+  "sha256": "b283c8081fc46873cbca9daff3c3f13f54af2adf271d032c80f0c14275a3a9e1"
  },
  "lane": "releaseci-stale-openlayer-receipt-repair",
  "lawful_integration_moves": [
@@ -959,10 +959,10 @@
   "results/ci/closing_record.py": "2d695c5fbc7f577eff0e32f08997951ab710c9be7c20d42a14eaa2104befe9c9",
   "results/ci/closure_fixedpoint.py": "ba21689b3a1711a94455f502de6f66b9df05e4c7cb5f3dafd05dfa0e9965e7dc",
   "results/ci/closure_runbook.py": "89fda4a9a605576809294cd4caa79c868acd06962056e85c21a4715684525fa2",
-  "results/ci/final_head_export.py": "f726e16e074cb37ab1b1950b7d8b6386f81cc8eab046fe63feefdd11aa9c49dc",
-  "results/ci/final_head_tests.py": "80c122446aca04861ea74cb8fc78c377aeeb14e4c3b15904d119f5f0268cbcad",
+  "results/ci/final_head_export.py": "7b41cd8cb8ebc874f481b5f0fc37c1ae83a66c607ce1d4fbdff7e4c72e9801f0",
+  "results/ci/final_head_tests.py": "6375d54d7bea9e7365ead806fc7a3943a1c4b2d56246702425c32d0be4113d4e",
   "results/ci/slot_transition.py": "3077f0968717ae726c30086b8a55607a3e0a6da30fd4b56ddf3b06010c616d89",
-  "results/closure_posthoc/w17_execution_resume_admission.json": "c681f7ddda0ba905252730779d6c0571a4b02c0508262aeb19d56394e33592ca",
+  "results/closure_posthoc/w17_execution_resume_admission.json": "7ab675ce053d35a5ce3cd91bb61950b97851e0ae510f81ce343aeffccbe67458",
   "scripts/ci_validate.py": "33e4fcc17b4241544a5f93f0ea044dddf19d775f975c12f85d6620b84b7ef213",
   "scripts/release_ordering.py": "2648168855fc0e6ee3d1f2eb9e5248af91bda19577e3f62a580d1c612a3a89e8"
  },
@@ -979,7 +979,7 @@
    "verdict": "blocked_before_first_candidate_push"
   },
   "artifact": "results/closure_posthoc/w17_execution_resume_admission.json",
-  "artifact_sha256": "c681f7ddda0ba905252730779d6c0571a4b02c0508262aeb19d56394e33592ca",
+  "artifact_sha256": "7ab675ce053d35a5ce3cd91bb61950b97851e0ae510f81ce343aeffccbe67458",
   "candidate_commit": "5afbd59db9a6447e36a65735417397c73a844b92",
   "downstream_closure_completion_evidence": {
    "closing_record_and_outcome_at_candidate": {

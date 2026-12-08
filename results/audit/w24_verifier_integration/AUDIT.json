@@ -506,7 +506,7 @@
   },
   "owning_d327_entry_present": true
  },
- "decision": "D327",
+ "decision": "D328",
  "guards": [
   {
    "holds": true,
@@ -561,7 +561,7 @@
   {
    "holds": true,
    "id": "container_and_checkpoint_claims_remain_bounded",
-   "what": "sample container evidence is not upgraded, checkpoint overlap remains explicit, and D327 owns this audit"
+   "what": "sample container evidence is not upgraded, checkpoint overlap remains explicit, and D328 owns this audit"
   },
   {
    "holds": true,

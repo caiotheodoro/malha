@@ -1,6 +1,6 @@
 {
  "artifact_meaning": "a machine-checked join of existing owner-decision, human-FP, external-evidence and release/HF boundary cascades; it is not a decision, label, attestation, external evidence capture, validation receipt, release closure, upload or publication",
- "decision": "D327",
+ "decision": "D335",
  "fp_human_review_boundary": {
   "access_matrix": {
    "per_role": {

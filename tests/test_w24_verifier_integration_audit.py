@@ -1,4 +1,4 @@
-"""Wave-24 hostile verifier/integration audit artifact controls (D327).
+"""Wave-24 hostile verifier/integration audit artifact controls (D328).
 
 These tests read and rebuild the committed audit artifact. They run no model,
 provider, network, container, episode or broad validation tier.
@@ -44,7 +44,7 @@ def test_committed_audit_is_current_and_every_guard_holds(committed, rebuilt):
     assert rebuilt == committed
     assert M.DOC.read_text() == M.outputs()[M.DOC]
     assert all(row["holds"] for row in committed["guards"])
-    assert committed["schema"] == M.SCHEMA and committed["decision"] == "D327"
+    assert committed["schema"] == M.SCHEMA and committed["decision"] == "D328"
 
 
 def test_red_exact_head_evidence_and_scope_are_not_hidden(committed):

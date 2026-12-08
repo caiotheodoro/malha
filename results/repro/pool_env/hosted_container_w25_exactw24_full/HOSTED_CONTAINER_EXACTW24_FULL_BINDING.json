@@ -1,11 +1,11 @@
 {
  "schema": "malha.hosted_container_exactw24_full_execution/1",
- "decision": "D327",
+ "decision": "D336",
  "lane": "HEAVY_ALLOWED-container-fullpool-exactw24-reproduction",
  "what": "offline binding of one preserved GitHub-hosted exact-wave-24 full-pool container receipt to the read-only Actions run observations that corroborate it",
  "generator": {
   "path": "scripts/hosted_container_exactw24_full_execution.py",
-  "sha256": "e047f1e78aac5dc77ecbc9b2a4f304a253d57ca3837f9a9be494ffad01becf90"
+  "sha256": "6391faaf3f60c8cc3f2c9652d2e1fceb4216a8b1b3c6f5a188719c683ec71035"
  },
  "execution_reference": {
   "label": "wave-25 worker push trigger reproducing the exact wave-24 integrated head",

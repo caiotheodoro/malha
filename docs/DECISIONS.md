@@ -24518,7 +24518,8 @@ portable archived copy and these narrow repairs; it does not make run
 sealed inputs, close a wave or release, execute reproduction or an experiment,
 adjudicate a false positive, make an owner decision, upload, tag, publish or
 open a pull request.
-## D327 — wave-25 lane `adversarial-w24-verifier-integration-audit` — POST HOC: the wave-24 terminal red evidence is audited, the three reproducible blocking defects receive smallest corrections, and the report-mapping defect plus one verifier omission become machine-visible (2026-12-08)
+
+## D328 — wave-25 lane `adversarial-w24-verifier-integration-audit` — POST HOC: the wave-24 terminal red evidence is audited, the three reproducible blocking defects receive smallest corrections, and the report-mapping defect plus one verifier omission become machine-visible (2026-12-08)
 
 Post-freeze hostile-audit and repair entry. No frozen file is edited: nothing
 under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
@@ -24644,7 +24645,8 @@ wave-23 red bundle, validate any head, archive the wave-24 red run, close a
 wave or release, execute reproduction or an experiment, edit frozen files or
 sealed inputs, make an owner decision or adjudication, or perform a tag,
 upload, publication, arXiv or pull-request action.
-## D327 — wave-25 worker — POST HOC: the final-head export rehearsal negative control is repaired for already-red hosted rows and the store rehearsal is regenerated honestly (2026-12-08)
+
+## D329 — wave-25 worker — POST HOC: the final-head export rehearsal negative control is repaired for already-red hosted rows and the store rehearsal is regenerated honestly (2026-12-08)
 
 Post-freeze worker entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -24696,7 +24698,8 @@ bytes. Reversal would restore the stale rehearsal and vacuous control defect;
 it would not make the wave-23 hosted bundle green, erase red evidence, close a
 wave or release, run validation or reproduction, adjudicate a false positive,
 make an owner decision, upload, tag, publish or open a pull request.
-## D327 — wave-25 lane `quota-clockisolation-missingcells-repair` — POST HOC: the window-probe journal stamp is the command's logical clock, so the missing-cells quota ledger is a function of committed rows rather than the machine's wall-clock date (2026-12-08)
+
+## D330 — wave-25 lane `quota-clockisolation-missingcells-repair` — POST HOC: the window-probe journal stamp is the command's logical clock, so the missing-cells quota ledger is a function of committed rows rather than the machine's wall-clock date (2026-12-08)
 
 Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
 under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
@@ -24755,7 +24758,8 @@ red or green evidence as evidence, close or validate any wave, execute
 reproduction or an experiment, adjudicate a false positive, make an owner
 decision, or perform a release, tag, upload, publication or pull-request
 action.
-## D327 — wave-25 lane `thirdparty-executionproof-stale-cascade-repair` — POST HOC: the wave-21 third-party execution-proof cascade is lawfully regenerated against the refreshed readiness input without hiding red hosted evidence (2026-12-08)
+
+## D331 — wave-25 lane `thirdparty-executionproof-stale-cascade-repair` — POST HOC: the wave-21 third-party execution-proof cascade is lawfully regenerated against the refreshed readiness input without hiding red hosted evidence (2026-12-08)
 
 Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -24821,7 +24825,8 @@ its wave-24 integrated bytes. Reversal does not erase or rewrite stored red or
 green evidence as evidence, close or validate any wave, execute reproduction or
 an experiment, adjudicate a false positive, make an owner decision, or perform a
 release, tag, upload, publication or pull-request action.
-## D327 — focusedcommand-manifest-traceability-closure — POST HOC: focused pytest claims require exact machine-readable selections or schema-conformant manifests, and verifier-finding mappings require exact source excerpts with overlap diagnostics (2026-12-08)
+
+## D332 — focusedcommand-manifest-traceability-closure — POST HOC: focused pytest claims require exact machine-readable selections or schema-conformant manifests, and verifier-finding mappings require exact source excerpts with overlap diagnostics (2026-12-08)
 
 Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -24898,7 +24903,8 @@ edit or erase the external wave-24 reports, invalidate the independent verifier'
 finding, run an experiment or validation, close a wave or release, reproduce a
 container, adjudicate a false positive, make an owner decision, upload, tag,
 publish or open a pull request.
-## D327 — wave-25 lane `releaseci-stale-openlayer-receipt-repair` — POST HOC: open-layer freshness and exact-head evidence advancement are machine-separated, while stale source ordering still restarts at the index and no slot, red-evidence or closure boundary moves (2026-12-08)
+
+## D333 — wave-25 lane `releaseci-stale-openlayer-receipt-repair` — POST HOC: open-layer freshness and exact-head evidence advancement are machine-separated, while stale source ordering still restarts at the index and no slot, red-evidence or closure boundary moves (2026-12-08)
 
 Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -24980,7 +24986,8 @@ Reversal removes only this semantic repair and lane bookkeeping; it does not
 alter a frozen file, sealed input, scientific result, historical receipt,
 exact-head evidence row, external hosted run, wave closure, owner decision,
 upload, tag, submission or pull request.
-## D327 — wave-25 lane `wave17-closure-lawful-endgame` — POST HOC: renewed reobservation keeps wave 17 blocked before the first reviewed candidate push, and the machine-visible blocker now excludes wave-24-descendant substitution too (2026-12-08)
+
+## D334 — wave-25 lane `wave17-closure-lawful-endgame` — POST HOC: renewed reobservation keeps wave 17 blocked before the first reviewed candidate push, and the machine-visible blocker now excludes wave-24-descendant substitution too (2026-12-08)
 
 Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -25059,7 +25066,8 @@ blocker sharpening; it does not rewrite the wave-17 ledger, delete red,
 interrupted or refused evidence, validate or close a wave, replace a receipt,
 use archive bytes as current-byte evidence, move a remote ref or perform an
 owner action.
-## D327 — wave-25 lane `owner-fp-hf-externaldecision-evidence-endgame` — POST HOC: a hash-pinned cross-cascade binder joins open owner decisions, unfilled external evidence slots, missing attestations, pre-label FP adjudication and the ff474 HF boundary without deciding or publishing anything (2026-12-08)
+
+## D335 — wave-25 lane `owner-fp-hf-externaldecision-evidence-endgame` — POST HOC: a hash-pinned cross-cascade binder joins open owner decisions, unfilled external evidence slots, missing attestations, pre-label FP adjudication and the ff474 HF boundary without deciding or publishing anything (2026-12-08)
 
 Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -25169,7 +25177,8 @@ not edit frozen files, rewrite or erase red validation evidence, validate any
 head, close a wave or release layer, adjudicate a false positive, make an owner
 decision, supply an attestation, fill external evidence, or perform a tag,
 upload, publication, arXiv or pull-request action.
-## D327 — wave-25 lane `HEAVY_ALLOWED-container-fullpool-exactw24-reproduction` — POST HOC: exact wave-24 GitHub-hosted full-pool container evidence is executed, observed and bound; third-party, independent-operator, arbitrary-machine and exact wave-23 reproduction remain open (2026-12-08)
+
+## D336 — wave-25 lane `HEAVY_ALLOWED-container-fullpool-exactw24-reproduction` — POST HOC: exact wave-24 GitHub-hosted full-pool container evidence is executed, observed and bound; third-party, independent-operator, arbitrary-machine and exact wave-23 reproduction remain open (2026-12-08)
 
 Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -25289,7 +25298,7 @@ did not push a container image anywhere.
   scientific result, not a frozen-file violation and not validation evidence.
 - **Decision-currency rows.** As in prior post-integration worker lanes, generated
   artifacts that print the last decision entry still read D326 while this log
-  ends at D327; the paper preflight decision-range row is one example and the
+  ends at D336; the paper preflight decision-range row is one example and the
   tag statement is another. Rebuilding those cascades rebuilds paper/arXiv or
   release evidence and is an integration-phase act. This row is disclosed
   rather than hidden, and no partial byte edit is made.
@@ -25339,3 +25348,72 @@ not alter frozen files, erase the
 fact that the GitHub run occurred as a remote historical event, claim
 third-party or independent evidence, close exact wave-23 reproduction, or
 perform any release, tag, upload, publication or pull-request action.
+
+## D337 — wave-25 integration — POST HOC: ten bounded evidence-engineering checkpoints are integrated, colliding lane entries are renumbered D327-D336, the wave-24 exact-head defects remain repaired without erasing red evidence, generated consequences are rebuilt, and no wave, release, reproduction, owner or adjudication debt is closed (2026-12-08)
+
+Post-freeze integration entry. No frozen file is edited: nothing under `src/`,
+no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no owner decision,
+human adjudication, attestation, external-evidence slot, tag, upload,
+publication, arXiv submission or pull request was made, and no registered point,
+interval, decision or scientific status changes. This entry does not close wave
+17, wave 24, release ordering, container reproduction debt, owner evidence debt
+or false-positive adjudication debt.
+
+- **Checkpoint integration.** Ten wave-25 worker checkpoints are integrated as
+  merges of their exact worker heads. The three narrow blocking-defect lanes are
+  preserved in the ancestry and decision log even where the broader adversarial
+  audit lane supplies the stronger reconciled implementation of the same repair.
+  The exact-head lane supplies the portable terminal red wave-24 run archive;
+  the adversarial lane supplies the hostile audit, stronger hosted-red negative
+  control and lane-tier consequence; the focused-command lane supplies durable
+  reporting controls; the release-CI, wave-17, owner/FP/HF and exact wave-24
+  hosted-container lanes supply their own explicitly bounded evidence machinery.
+- **Decision renumbering.** Every worker independently appended its post-hoc
+  entry as D327. Those ten colliding entries are renumbered in integration merge
+  order as D327 through D336, and references owned by each lane move with that
+  lane's number. No wave-24-or-earlier entry is renumbered or edited. This
+  integration entry is D337. The renumbering is documentation consistency only;
+  it does not change any scientific status, evidence boundary or frozen input.
+- **Overlap resolution.** Where lanes edited the same repair, integration keeps
+  the stronger semantics rather than stacking contradictory tests: the hosted-red
+  mutation normalizes every hosted-verdict input except the single tier fact
+  under test, and the missing-cells probe stamp follows the invocation's logical
+  clock when `--now` is injected while retaining production wall-clock behavior.
+  The weaker intermediate worker formulations remain visible in their merged
+  lane entries and branch ancestry. Red hosted bytes are preserved as red
+  evidence and are not rewritten as green.
+- **Generated-cascade discipline.** Generated lane-tier, owner, wave-17,
+  release-CI, traceability, audit, provenance, paper and reproduction artifacts
+  whose inputs changed through the merges or decision renumbering must be rebuilt
+  by their owning programs or fixed-point writers. Hand-editing generated output
+  to hide staleness is forbidden; where a cascade cannot lawfully be refreshed in
+  this integration phase, its red/stale state must remain explicit. In
+  particular, exact-head evidence does not refresh release source/index bytes,
+  transfer receipt slots, close wave 17, manufacture third-party or independent
+  operator execution, or authorize publication/upload.
+- **Evidence boundaries preserved.** Wave 24 remains terminally red evidence at
+  exact head `b19087098e62f84b787a640edf77c242f09b812b`; the archived run and
+  copied receipts do not become green by later repair. The exact wave-24 hosted
+  full-pool container evidence remains one GitHub-hosted execution of the pinned
+  reproduction commit and is not third-party, independent-operator,
+  arbitrary-machine, exact wave-23, or later-commit evidence. Owner decisions,
+  attestations, external-evidence slots and human false-positive adjudication
+  remain open. Release/HF artifacts remain non-exact-final-head publication
+  evidence unless separately republished by an authorized owner act, which did
+  not occur.
+- **Validation boundary.** Integration validation is reported in the wave-25
+  integration report and must be read exactly: focused tests, static gates and
+  generated fixed-point checks at this head are evidence only for what they
+  name. No green exact-head validation claim is made unless a completed broad
+  hosted or lawful local final-head run names exactly the later pushed
+  integration commit. Queued, in-progress, cancelled, interrupted or ancestor
+  validation is not a substitute.
+
+Reversal clause: revert this integration merge series and this entry, restoring
+the wave-24 integrated head and the original worker-branch separation. Reversal
+does not erase or rewrite stored red or green evidence as evidence, close or
+validate any wave, execute reproduction or an experiment, adjudicate a false
+positive, make an owner decision, or perform a release, tag, upload,
+publication or pull-request action.

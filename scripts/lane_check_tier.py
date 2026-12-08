@@ -264,12 +264,12 @@ TABLE = [
         "recomputes the preserved GitHub-hosted exact-commit sample container binding against the pinned "
         "read-only Actions observations and keeps it neither full-pool nor third-party evidence; runs no "
         "network, docker, Tesseract or world regeneration; seconds"),
-    # D327: executed branch-scoped GitHub-hosted exact wave-24 full-pool evidence
-    row("hosted-container-exactw24-full-execution-check", "D327", CHECK, RECEIPT,
+    # D336: executed branch-scoped GitHub-hosted exact wave-24 full-pool evidence
+    row("hosted-container-exactw24-full-execution-check", "D336", CHECK, RECEIPT,
         "recomputes the preserved GitHub-hosted exact wave-24 full-pool container binding against the pinned "
         "read-only Actions observations and keeps it neither third-party, independent-operator, arbitrary-machine "
         "nor later-commit evidence; runs no network, docker, Tesseract or world regeneration; seconds"),
-    row("hosted-validation-w25-trigger-red-evidence-check", "D327", CHECK, WORKER,
+    row("hosted-validation-w25-trigger-red-evidence-check", "D336", CHECK, WORKER,
         "read-only offline check of the byte-stored red ordinary-validation evidence; the intake imports "
         "final-head machinery under results/ci/, so it is blocked from the receipt tier it otherwise fits; "
         "runs no network or validation; seconds",
@@ -428,12 +428,12 @@ TABLE = [
         "needs ROLE=<first|second|adjudicator> and ROOT=<dir>; non-writing path-boundary preflight"),
     row("fp-adjudication-humanpacket-export", "D323", TOOL, WORKER,
         "needs PACKET_OUT=<new dir>; writes a local operations card export"),
-    # D327: cross-cascade open owner/FP/HF/external-evidence endgame binder
-    row("owner-fp-hf-endgame-check", "D327", CHECK, RECEIPT,
+    # D335: cross-cascade open owner/FP/HF/external-evidence endgame binder
+    row("owner-fp-hf-endgame-check", "D335", CHECK, RECEIPT,
         "read-only, seconds: regenerates the cross-cascade binder in memory, byte-checks it, verifies upstream "
         "pins, open owner/slot/attestation states, the non-publication HF boundary, the live pre-label FP "
         "file-name boundary and every synthetic negative control"),
-    row("owner-fp-hf-endgame", "D327", BUILDER, WORKER,
+    row("owner-fp-hf-endgame", "D335", BUILDER, WORKER,
         "writes the cross-cascade endgame binder, rendering and README; makes no decision or capture"),
     # D220: the execution package of the revenue-field choice, deepened
     row("revenue-field-execution-check", "D220", CHECK, SUITE,

@@ -1,4 +1,4 @@
-"""Durable focused-command manifests and verifier-finding traceability controls (D327, post hoc).
+"""Durable focused-command manifests and verifier-finding traceability controls (D332, post hoc).
 
     uv run python scripts/focused_command_manifest.py          # artifact + addendum
     uv run python scripts/focused_command_manifest.py --check  # write nothing; fail if stale
@@ -41,7 +41,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D327"
+DECISION = "D332"
 LANE = "focusedcommand-manifest-traceability-closure"
 SCRIPT = "scripts/focused_command_manifest.py"
 SCHEMA = "malha-focused-command-traceability-control/1"

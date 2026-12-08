@@ -256,10 +256,10 @@ repro-pool-w22-currenthead-local-full:  ## D310: execute the exact wave-22-head 
 hosted-container-push-execution-check:  ## D321: the preserved GitHub-hosted exact-commit sample container receipt is bound to completed successful Actions observations; never full-pool or third-party evidence; offline
 	uv run python scripts/hosted_container_push_execution.py check
 
-hosted-container-exactw24-full-execution-check:  ## D327: the preserved GitHub-hosted exact wave-24 full-pool container receipt is bound to completed successful Actions observations; never third-party, independent-operator, arbitrary-machine or later-commit evidence; offline
+hosted-container-exactw24-full-execution-check:  ## D336: the preserved GitHub-hosted exact wave-24 full-pool container receipt is bound to completed successful Actions observations; never third-party, independent-operator, arbitrary-machine or later-commit evidence; offline
 	uv run python scripts/hosted_container_exactw24_full_execution.py check
 
-hosted-validation-w25-trigger-red-evidence-check:  ## D327: the byte-stored ordinary repro run of the wave-25 trigger commit is red validation evidence only; never green, container, wave-24 or later-commit evidence; offline
+hosted-validation-w25-trigger-red-evidence-check:  ## D336: the byte-stored ordinary repro run of the wave-25 trigger commit is red validation evidence only; never green, container, wave-24 or later-commit evidence; offline
 	uv run python scripts/hosted_validation_w25_trigger_red_evidence.py check
 
 thirdparty-execution-proof:  ## D312: write the third-party packet execution-proof contract only; clones nothing, runs no validation, docker, container, world or rehearsal
@@ -1364,10 +1364,10 @@ owner-decision-dossier-check:  ## D241/D244/D262/D275: regenerate in memory and 
 	uv run python scripts/owner_decision_execution_dossier.py --check
 	uv run python scripts/owner_operator_evidence_packet.py --check
 
-owner-fp-hf-endgame:  ## D327: write the cross-cascade owner/FP/HF external-decision endgame binder; makes no decision, label, attestation, capture, upload or publication
+owner-fp-hf-endgame:  ## D335: write the cross-cascade owner/FP/HF external-decision endgame binder; makes no decision, label, attestation, capture, upload or publication
 	uv run python scripts/owner_fp_hf_endgame.py
 
-owner-fp-hf-endgame-check:  ## D327: regenerate in memory and byte-check the endgame binder; verify open states, upstream pins, boundaries and negative controls
+owner-fp-hf-endgame-check:  ## D335: regenerate in memory and byte-check the endgame binder; verify open states, upstream pins, boundaries and negative controls
 	uv run python scripts/owner_fp_hf_endgame.py --check
 
 fp-status:   ## D082: progress of the hand audit per filed sheet (counts only, no code)

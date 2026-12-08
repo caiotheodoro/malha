@@ -1,4 +1,4 @@
-"""Hostile audit of the wave-24 integrated head, its verifier and the smallest repairs (D327, post hoc).
+"""Hostile audit of the wave-24 integrated head, its verifier and the smallest repairs (D328, post hoc).
 
     uv run python scripts/w24_verifier_integration_audit.py         # write AUDIT.json/md
     uv run python scripts/w24_verifier_integration_audit.py --check # write nothing; fail if stale
@@ -26,7 +26,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D327"
+DECISION = "D328"
 LANE = "adversarial-w24-verifier-integration-audit"
 AUDITED_HEAD = "b19087098e62f84b787a640edf77c242f09b812b"
 WAVE23_HEAD = "811a912bd6594648034bf5be738e4c2973ff6bb4"
@@ -424,7 +424,7 @@ def claim_boundary_audit() -> dict:
             and boundary.get("github_hosted_is_not_third_party") is True,
         "d326_explicitly_admits_checkpoint_overlap": "overlap" in d326.lower()
             and "not ten independent scientific measurements" in d326,
-        "owning_d327_entry_present": bool(decision_entry("D327")),
+        "owning_d327_entry_present": bool(decision_entry("D328")),
     }
 
 
@@ -495,7 +495,7 @@ def guards(h: dict) -> list[dict]:
          and h["claim_boundaries"]["hosted_container_claims_remain_bounded"] is True
          and h["claim_boundaries"]["d326_explicitly_admits_checkpoint_overlap"] is True
          and h["claim_boundaries"]["owning_d327_entry_present"] is True,
-         "sample container evidence is not upgraded, checkpoint overlap remains explicit, and D327 owns this audit"),
+         "sample container evidence is not upgraded, checkpoint overlap remains explicit, and D328 owns this audit"),
         ("normalized_sources_have_no_email_or_machine_home_shapes",
          all(row["email_shape_count"] == 0 and row["machine_home_path_count"] == 0
              for row in h["sources"].values()),

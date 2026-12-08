@@ -254,7 +254,7 @@ def test_addendum_carries_manifest_misalignment_contract_and_boundary():
 
 def test_decision_entry_records_posthoc_control_and_reversal():
     text = (REPO / "docs/DECISIONS.md").read_text()
-    start = text.index("## D327")
+    start = text.index("## D332")
     end = text.find("\n## D", start + 1)
     entry = text[start:] if end < 0 else text[start:end]
     assert "focusedcommand-manifest-traceability-closure" in entry

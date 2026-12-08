@@ -32,7 +32,7 @@ Audited head: `b19087098e62f84b787a640edf77c242f09b812b` on `hillclimb/w24-integ
 - `export_rehearsal_and_hosted_red_control_current`: **holds** — the regenerated rehearsal covers all eight bundles and the red hosted negative control really refuses
 - `missing_cells_clock_isolated`: **holds** — the journalled window probe uses the injected invocation clock rather than wall time
 - `lane_tier_consequence_is_explicit_and_current`: **holds** — superseded closed-head experiment bytes are not reused; suite coverage and the covered strong check are explicit
-- `container_and_checkpoint_claims_remain_bounded`: **holds** — sample container evidence is not upgraded, checkpoint overlap remains explicit, and D327 owns this audit
+- `container_and_checkpoint_claims_remain_bounded`: **holds** — sample container evidence is not upgraded, checkpoint overlap remains explicit, and D328 owns this audit
 - `normalized_sources_have_no_email_or_machine_home_shapes`: **holds** — the committed report copies do not reintroduce privacy-shaped strings
 
 ## Boundary

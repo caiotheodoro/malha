@@ -1,4 +1,4 @@
-"""D327: owner/FP/HF external-decision evidence endgame binder.
+"""D335: owner/FP/HF external-decision evidence endgame binder.
 
 The tests read committed generated evidence and mutate it only in memory. They make
 no owner decision, create no label or attestation, capture no external evidence,
@@ -30,7 +30,7 @@ def test_committed_endgame_artifacts_are_current_and_machine_valid():
     assert endgame.pin_problems(REPORT) == []
     assert endgame.check() == []
     assert REPORT["schema"] == endgame.SCHEMA
-    assert REPORT["decision"] == "D327"
+    assert REPORT["decision"] == "D335"
     assert REPORT["lane"] == "owner-fp-hf-externaldecision-evidence-endgame"
     assert REPORT["generated_artifact"] is True
     assert REPORT["post_hoc"] is True

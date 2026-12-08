@@ -1,11 +1,11 @@
 {
  "schema": "malha-hosted-validation-w25-trigger-red/1",
- "decision": "D327",
+ "decision": "D336",
  "lane": "HEAVY_ALLOWED-container-fullpool-exactw24-reproduction",
  "what": "offline binding of the ordinary repro workflow's completed red hosted validation run at the exact wave-25 trigger commit",
  "generator": {
   "path": "scripts/hosted_validation_w25_trigger_red_evidence.py",
-  "sha256": "9c4b3130404616ab06a18a4c2a2ee81466194d7af71a89724b3567c9ce1bb83a"
+  "sha256": "6d089fa99a0ca5033170472fda9b7a2e3b55f91f19647359b2473793e869bfaa"
  },
  "observation": {
   "path": "results/repro/hosted_validation_w25_trigger_red/final_push_observation.json",

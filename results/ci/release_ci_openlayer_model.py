@@ -54,7 +54,7 @@ MODEL_PATH = OUT_DIR / "MODEL.json"
 README_PATH = OUT_DIR / "README.md"
 SCHEMA = "malha-release-ci-openlayer-dependency-model/4"
 PROBE_SCHEMA = "malha-release-ci-openlayer-probe/4"
-DECISION = "D327"
+DECISION = "D333"
 LANE = "releaseci-stale-openlayer-receipt-repair"
 W17_ADMISSION = "results/closure_posthoc/w17_execution_resume_admission.json"
 SLOT_FILES = tuple(f"{ci.CI_DIR}/{Path(p).name}" for p in cf.SLOT_FILES)
@@ -119,9 +119,9 @@ EDGE_SPECS = (
     ("e_integration_exact_evidence_not_wave17_tail", "integration_exact_head_validation_evidence", "wave17_fixedpoint_complete", "evidence_input_not_sufficient",
      "integration-head validation is not the wave-17 tail-step evidence owed by D285, even when green", "D285/D295"),
     ("e_integration_exact_evidence_not_source_refresh", "integration_exact_head_validation_evidence", "release_index_current", "evidence_input_not_sufficient",
-     "integration-head validation is scoped evidence and does not refresh a stale source index or restart the release-order cascade", "D327"),
+     "integration-head validation is scoped evidence and does not refresh a stale source index or restart the release-order cascade", "D333"),
     ("e_integration_exact_evidence_not_slot_credit", "integration_exact_head_validation_evidence", "ci_receipts_current", "evidence_input_not_sufficient",
-     "integration-head validation does not write, satisfy or refresh any active receipt slot", "D327"),
+     "integration-head validation does not write, satisfy or refresh any active receipt slot", "D333"),
     ("e_tracked_export_not_release_closure", "tracked_exact_head_export_evidence", "release_order_closed_claim", "evidence_input_not_sufficient",
      "a tracked exact-head export is scoped historical/transport evidence and is not release-order closure", "D238/D320"),
     ("e_tracked_export_not_wave17_tail", "tracked_exact_head_export_evidence", "wave17_fixedpoint_complete", "evidence_input_not_sufficient",
@@ -454,7 +454,7 @@ def receipt_slot_credit_semantics() -> dict:
 
 
 def open_layer_freshness_advancement_semantics() -> dict:
-    """Fixed semantics for the live freshness/advancement reading (D327)."""
+    """Fixed semantics for the live freshness/advancement reading (D333)."""
     return {
         "status_derivation": "derived from scripts/release_ordering.py status; never an independent release verdict",
         "verdict_readings": {

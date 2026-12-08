@@ -1,0 +1,1124 @@
+{
+ "artifact_meaning": "a machine-checked join of existing owner-decision, human-FP, external-evidence and release/HF boundary cascades; it is not a decision, label, attestation, external evidence capture, validation receipt, release closure, upload or publication",
+ "decision": "D327",
+ "fp_human_review_boundary": {
+  "access_matrix": {
+   "per_role": {
+    "adjudicator": {
+     "may_receive_count": 3,
+     "must_not_receive_count": 11
+    },
+    "first": {
+     "may_receive_count": 3,
+     "must_not_receive_count": 12
+    },
+    "second": {
+     "may_receive_count": 3,
+     "must_not_receive_count": 12
+    }
+   },
+   "roles": [
+    "adjudicator",
+    "first",
+    "second"
+   ],
+   "scan_is_before_not_instead_of_semantic_verification": true
+  },
+  "access_matrix_status": "post_hoc",
+  "cascade_current_state": "no_human_review_started",
+  "cascade_ok": true,
+  "custody_contract": {
+   "chain_rule_count": 6,
+   "event_types": [
+    "issue",
+    "acknowledge",
+    "return",
+    "revoke",
+    "retire"
+   ],
+   "no_real_review_custody_event": true,
+   "optional_key_count": 2,
+   "packet_roles": [
+    "first",
+    "second",
+    "adjudicator"
+   ],
+   "required_key_count": 10
+  },
+  "custody_contract_status": "post_hoc",
+  "explicit_non_actions": [
+   "do not fill the owner decision template programmatically",
+   "do not paste model output into a human sheet or treat it as human truth",
+   "do not copy key.csv, truth files, population rows, other-rater sheets or closure output into a blind packet",
+   "do not treat custody shape as proof of authorship or of what a person read",
+   "do not edit generated artifacts; refresh them with their owning programs"
+  ],
+  "humanpacket_current_state": "no_human_review_started",
+  "humanpacket_runbook_ok": true,
+  "humanpacket_runbook_status": "post_hoc",
+  "live_file_name_boundary": {
+   "any_owner_or_human_review_file_present": false,
+   "counts": {
+    "adjudication_files": 0,
+    "attestation_files": 0,
+    "closure_files": 0,
+    "origin_guess_files": 0,
+    "owner_decision_files": 0,
+    "reconciliation_lock_files": 0,
+    "reconciliation_worksheet_files": 0,
+    "session_log_files": 0,
+    "verdict_csv_files": 0
+   },
+   "names": {
+    "adjudication_files": [],
+    "attestation_files": [],
+    "closure_files": [],
+    "origin_guess_files": [],
+    "owner_decision_files": [],
+    "reconciliation_lock_files": [],
+    "reconciliation_worksheet_files": [],
+    "session_log_files": [],
+    "verdict_csv_files": []
+   },
+   "pre_label_state": true,
+   "scan_reads_file_names_only": true,
+   "state_label": "no_human_review_started"
+  },
+  "scientific_consequences_never_automatic": [
+   "registered H5, any registered input or any registered point/interval",
+   "README, paper prose, release wording or a publication artifact",
+   "an independent label, origin guess, adjudication answer or owner decision",
+   "the primacy of independent labels over reconciliation or adjudication"
+  ],
+  "state": "pre_label_no_owner_or_human_review_file_present"
+ },
+ "generated_artifact": true,
+ "generated_by": "scripts/owner_fp_hf_endgame.py",
+ "hf_release_boundary": {
+  "alignment_state": "d107_source_aligned_but_not_exact_final_head_bytes",
+  "artifact_source_commit": "ff47424db0b703f8fad47f864426ba9cdaf36010",
+  "boundary_state": "ancestor_source_alignment_only_not_exact_final_head_publication_evidence",
+  "claim_statuses": {
+   "alignment_evidence_closes_the_release_order": "contradicted",
+   "owner_action_or_upload_is_authorized": "contradicted",
+   "release_artifacts_are_exact_final_head_publication_evidence": "contradicted"
+  },
+  "cross_artifact_agreement": {
+   "hf_builder_cascade_fixed_point": true,
+   "indexes_and_hf_builder_nodes_name_the_same_ancestor_source": true,
+   "no_owner_action_or_publication_state_is_true": true,
+   "publication_package_disclaims_exact_final_head_upload_plan": true,
+   "publication_package_names_the_same_ancestor_source": true
+  },
+  "exact_final_head_commit": "811a912bd6594648034bf5be738e4c2973ff6bb4",
+  "exact_final_head_publication_evidence": false,
+  "github_and_hf_indexes_name_same_source": true,
+  "hf_builder_fixed_point": true,
+  "hf_builder_uploaded": false,
+  "hypothetical_exact_head_rebuild_byte_equality": false,
+  "publication_state": {
+   "credential_embedded": false,
+   "credential_value_read": false,
+   "github_release_created": false,
+   "huggingface_uploaded": false,
+   "owner_decision_made": false,
+   "package_is_authorization": false,
+   "upload_performed": false
+  },
+  "same_commit": false,
+  "same_tree": false,
+  "source_is_ancestor_of_exact_final_head": true
+ },
+ "lane": "owner-fp-hf-externaldecision-evidence-endgame",
+ "negative_controls": [
+  {
+   "first_refusals": [
+    "prereg_v3_push/owner_choice_authorship: attestation is not required-not-supplied/absent",
+    "owner summary count required_not_supplied_attestation_count does not follow from the item rows"
+   ],
+   "id": "attestation_supplied",
+   "rejected": true,
+   "synthetic_in_memory_only": true,
+   "what_the_mutation_tries": "a human attestation is represented as supplied"
+  },
+  {
+   "first_refusals": [
+    "a real-review custody event is overclaimed"
+   ],
+   "id": "custody_event_overclaim",
+   "rejected": true,
+   "synthetic_in_memory_only": true,
+   "what_the_mutation_tries": "the real human review is represented as having a custody event"
+  },
+  {
+   "first_refusals": [
+    "prereg_v3_push: an owner-decision file is represented as present",
+    "owner summary count decision_file_present_count does not follow from the item rows"
+   ],
+   "id": "decision_file_present",
+   "rejected": true,
+   "synthetic_in_memory_only": true,
+   "what_the_mutation_tries": "an owner-decision file is represented as present"
+  },
+  {
+   "first_refusals": [
+    "prereg_v3_push/prereg_remote_before: external evidence slot is not unfilled/absent",
+    "owner summary count unfilled_external_evidence_slot_count does not follow from the item rows"
+   ],
+   "id": "external_slot_filled",
+   "rejected": true,
+   "synthetic_in_memory_only": true,
+   "what_the_mutation_tries": "an external evidence slot is represented as filled"
+  },
+  {
+   "first_refusals": [
+    "the live FP file-name boundary contains an owner or human-review file",
+    "the live FP boundary says an owner/human-review file is present"
+   ],
+   "id": "human_file_present_but_prelabel_claimed",
+   "rejected": true,
+   "synthetic_in_memory_only": true,
+   "what_the_mutation_tries": "a human-review file exists while the pre-label state is still claimed"
+  },
+  {
+   "first_refusals": [
+    "prereg_v3_push: owner item is not explicitly undecided",
+    "owner summary count undecided_item_count does not follow from the item rows"
+   ],
+   "id": "owner_item_closed",
+   "rejected": true,
+   "synthetic_in_memory_only": true,
+   "what_the_mutation_tries": "an open owner item is represented as decided"
+  },
+  {
+   "first_refusals": [
+    "exact-final-head publication evidence is overclaimed"
+   ],
+   "id": "publication_overclaim",
+   "rejected": true,
+   "synthetic_in_memory_only": true,
+   "what_the_mutation_tries": "ancestor-source alignment is represented as exact-final-head publication evidence"
+  },
+  {
+   "first_refusals": [
+    "prereg_v3_push: one owner option is represented as recommended",
+    "owner summary count recommended_option_count does not follow from the item rows"
+   ],
+   "id": "recommendation_introduced",
+   "rejected": true,
+   "synthetic_in_memory_only": true,
+   "what_the_mutation_tries": "one owner option is represented as recommended"
+  },
+  {
+   "first_refusals": [
+    "HF/release claim alignment_evidence_closes_the_release_order is not contradicted"
+   ],
+   "id": "release_closure_overclaim",
+   "rejected": true,
+   "synthetic_in_memory_only": true,
+   "what_the_mutation_tries": "alignment is represented as release-order closure"
+  },
+  {
+   "first_refusals": [
+    "publication state upload_performed is not false"
+   ],
+   "id": "upload_action_overclaim",
+   "rejected": true,
+   "synthetic_in_memory_only": true,
+   "what_the_mutation_tries": "the publication state is represented as an performed upload"
+  }
+ ],
+ "non_actions": {
+  "adjudication_answer_created": false,
+  "arxiv_submission_made": false,
+  "attestation_supplied_or_filled": false,
+  "credential_read": false,
+  "external_evidence_slot_captured": false,
+  "human_label_created": false,
+  "network_contacted": false,
+  "owner_decision_written": false,
+  "publication_made": false,
+  "pull_request_opened": false,
+  "release_closed": false,
+  "tag_created_or_moved": false,
+  "upload_performed": false
+ },
+ "owner_decision_vacuum_summary": {
+  "decision_file_present_count": 0,
+  "external_evidence_slot_count": 24,
+  "human_attestation_row_count": 22,
+  "owner_item_count": 7,
+  "recommended_option_count": 0,
+  "required_not_supplied_attestation_count": 22,
+  "selected_option_count": 0,
+  "slot_phase_counts": {
+   "before_reliance": 1,
+   "execution": 4,
+   "post_execution": 6,
+   "pre_execution": 12,
+   "rollback_only": 1
+  },
+  "state": "all_owner_items_open_all_external_slots_unfilled_all_attestations_unsupplied",
+  "undecided_item_count": 7,
+  "unfilled_external_evidence_slot_count": 24
+ },
+ "owner_items": [
+  {
+   "decision_file_exists": false,
+   "decision_file_path": "results/provenance/prereg_v3_owner_decision.json",
+   "external_evidence_slots": [
+    {
+     "captured_state": "absent_not_executed",
+     "conditional_on": "push_with_waiver or decline_push being executed",
+     "exact_rule_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "hash_rule_sha256": "f4fb9842fc23f536cc6b8df3ca97d9b69978caa0d063e6b1a9079c0c018ad460",
+     "id": "prereg_remote_before",
+     "matrix_option_applicability": [
+      "decline_push",
+      "push_with_waiver"
+     ],
+     "minimum_contents_count": 3,
+     "owner_item": "prereg_v3_push",
+     "phase": "pre_execution",
+     "redaction_rule_sha256": "a962dddf00b6acc0e4e94fa4494c34c10ae60301e0c16368326916f64d84b377",
+     "status": "unfilled_no_execution"
+    },
+    {
+     "captured_state": "absent_not_executed",
+     "conditional_on": "the corresponding owner option being executed",
+     "exact_rule_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "hash_rule_sha256": "0b2a63f50e488fe81ba04144519599ded449b86cb536212ede662d1b076b7cf9",
+     "id": "prereg_decision_file_hash",
+     "matrix_option_applicability": [
+      "decline_push",
+      "push_with_waiver"
+     ],
+     "minimum_contents_count": 3,
+     "owner_item": "prereg_v3_push",
+     "phase": "pre_execution",
+     "redaction_rule_sha256": "a962dddf00b6acc0e4e94fa4494c34c10ae60301e0c16368326916f64d84b377",
+     "status": "unfilled_no_execution"
+    },
+    {
+     "captured_state": "absent_not_executed",
+     "conditional_on": "push_with_waiver",
+     "exact_rule_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "hash_rule_sha256": "7127fe2d8f4baa27c6b86c93bca4c549c21cacb1612836fd3c6d1b0fc3542afe",
+     "id": "prereg_push_output",
+     "matrix_option_applicability": [
+      "push_with_waiver"
+     ],
+     "minimum_contents_count": 4,
+     "owner_item": "prereg_v3_push",
+     "phase": "execution",
+     "redaction_rule_sha256": "a962dddf00b6acc0e4e94fa4494c34c10ae60301e0c16368326916f64d84b377",
+     "status": "unfilled_no_execution"
+    },
+    {
+     "captured_state": "absent_not_executed",
+     "conditional_on": "push_with_waiver",
+     "exact_rule_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "hash_rule_sha256": "34c299ac80be2661e12ebc7491b20292c4c2c3630fa7813be7810fe098c59664",
+     "id": "prereg_remote_after",
+     "matrix_option_applicability": [
+      "push_with_waiver"
+     ],
+     "minimum_contents_count": 3,
+     "owner_item": "prereg_v3_push",
+     "phase": "post_execution",
+     "redaction_rule_sha256": "a962dddf00b6acc0e4e94fa4494c34c10ae60301e0c16368326916f64d84b377",
+     "status": "unfilled_no_execution"
+    },
+    {
+     "captured_state": "absent_not_executed",
+     "conditional_on": "a rollback state occurring",
+     "exact_rule_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "hash_rule_sha256": "85f477841eb5d5dd750651f8f095722999dbb75378f2e91744a147cc86383a63",
+     "id": "prereg_rollback_output",
+     "matrix_option_applicability": [
+      "push_with_waiver"
+     ],
+     "minimum_contents_count": 3,
+     "owner_item": "prereg_v3_push",
+     "phase": "rollback_only",
+     "redaction_rule_sha256": "a962dddf00b6acc0e4e94fa4494c34c10ae60301e0c16368326916f64d84b377",
+     "status": "unfilled_no_execution"
+    }
+   ],
+   "human_attestations": [
+    {
+     "applies_to_count": 5,
+     "captured_state": "absent_not_executed",
+     "exact_statement_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "id": "owner_choice_authorship",
+     "required_before": "execution",
+     "statement_sha256": "52aa410bfaecf2d7b2b4d4f629312354ce12c2581a4bc6c5089d2a680cdbb88c",
+     "status": "required_not_supplied",
+     "who_must_attest_sha256": "2742583da1578969cadc112bf28ece326f50b3de07750b99c6afab19998c6b61"
+    },
+    {
+     "applies_to_count": 7,
+     "captured_state": "absent_not_executed",
+     "exact_statement_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "id": "rollback_boundary_acknowledgment",
+     "required_before": "execution",
+     "statement_sha256": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519",
+     "status": "required_not_supplied",
+     "who_must_attest_sha256": "2742583da1578969cadc112bf28ece326f50b3de07750b99c6afab19998c6b61"
+    }
+   ],
+   "matrix_option_count": 2,
+   "no_option_recommended": true,
+   "no_option_selected": true,
+   "not_decided": true,
+   "option_order": [
+    "decline_push",
+    "push_with_waiver"
+   ],
+   "owner_item": "prereg_v3_push",
+   "owner_question": "push the recorded `prereg-v3` tag object, or decline that push",
+   "status": "open_no_owner_decision"
+  },
+  {
+   "decision_file_exists": false,
+   "decision_file_path": null,
+   "external_evidence_slots": [
+    {
+     "captured_state": "absent_not_executed",
+     "conditional_on": "the corresponding owner option being executed",
+     "exact_rule_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "hash_rule_sha256": "3c786f6bc399959db774ae4f400221f623221ac3f809e5cf8b1f18bf09f34f8a",
+     "id": "hf_remote_compare_before",
+     "matrix_option_applicability": [
+      "do_not_publish",
+      "publish_at_a_closed_release_head"
+     ],
+     "minimum_contents_count": 4,
+     "owner_item": "huggingface_upload",
+     "phase": "pre_execution",
+     "redaction_rule_sha256": "a962dddf00b6acc0e4e94fa4494c34c10ae60301e0c16368326916f64d84b377",
+     "status": "unfilled_no_execution"
+    },
+    {
+     "captured_state": "absent_not_executed",
+     "conditional_on": "the corresponding owner option being executed",
+     "exact_rule_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "hash_rule_sha256": "d7b8152c88b91b30d676422071382656e5a333fac1a8bb08f845ff3bcf09cd24",
+     "id": "hf_dry_run_plan_at_head",
+     "matrix_option_applicability": [
+      "do_not_publish",
+      "publish_at_a_closed_release_head"
+     ],
+     "minimum_contents_count": 4,
+     "owner_item": "huggingface_upload",
+     "phase": "pre_execution",
+     "redaction_rule_sha256": "a962dddf00b6acc0e4e94fa4494c34c10ae60301e0c16368326916f64d84b377",
+     "status": "unfilled_no_execution"
+    },
+    {
+     "captured_state": "absent_not_executed",
+     "conditional_on": "publish_at_a_closed_release_head",
+     "exact_rule_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "hash_rule_sha256": "7e3a0bfcc7546199950ed5a1bb3d6f6dde63f5386bf187631ea0f351b42bf058",
+     "id": "hf_publish_audit",
+     "matrix_option_applicability": [
+      "publish_at_a_closed_release_head"
+     ],
+     "minimum_contents_count": 4,
+     "owner_item": "huggingface_upload",
+     "phase": "execution",
+     "redaction_rule_sha256": "a962dddf00b6acc0e4e94fa4494c34c10ae60301e0c16368326916f64d84b377",
+     "status": "unfilled_no_execution"
+    },
+    {
+     "captured_state": "absent_not_executed",
+     "conditional_on": "publish_at_a_closed_release_head",
+     "exact_rule_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "hash_rule_sha256": "e18ab8c7f67c621127ea1f6efe3cec5d1a0921e4fdccab5a42c61125a7570702",
+     "id": "hf_postpublish_roundtrip",
+     "matrix_option_applicability": [
+      "publish_at_a_closed_release_head"
+     ],
+     "minimum_contents_count": 4,
+     "owner_item": "huggingface_upload",
+     "phase": "post_execution",
+     "redaction_rule_sha256": "a962dddf00b6acc0e4e94fa4494c34c10ae60301e0c16368326916f64d84b377",
+     "status": "unfilled_no_execution"
+    }
+   ],
+   "human_attestations": [
+    {
+     "applies_to_count": 1,
+     "captured_state": "absent_not_executed",
+     "exact_statement_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "id": "hf_account_and_token_scope",
+     "required_before": "the first upload step",
+     "statement_sha256": "edbd280c53e6cc97948cd0d154d4845625c34e3f539a913b6b04301a9f7e0048",
+     "status": "required_not_supplied",
+     "who_must_attest_sha256": "2742583da1578969cadc112bf28ece326f50b3de07750b99c6afab19998c6b61"
+    },
+    {
+     "applies_to_count": 1,
+     "captured_state": "absent_not_executed",
+     "exact_statement_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "id": "hf_public_irreversibility_acknowledgment",
+     "required_before": "the first upload step",
+     "statement_sha256": "65c8205f0e4170bbbb4e16e3cda47580e0fb0ecceef931b32139de6d3ddf81ee",
+     "status": "required_not_supplied",
+     "who_must_attest_sha256": "2742583da1578969cadc112bf28ece326f50b3de07750b99c6afab19998c6b61"
+    },
+    {
+     "applies_to_count": 7,
+     "captured_state": "absent_not_executed",
+     "exact_statement_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "id": "rollback_boundary_acknowledgment",
+     "required_before": "execution",
+     "statement_sha256": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519",
+     "status": "required_not_supplied",
+     "who_must_attest_sha256": "2742583da1578969cadc112bf28ece326f50b3de07750b99c6afab19998c6b61"
+    }
+   ],
+   "matrix_option_count": 2,
+   "no_option_recommended": true,
+   "no_option_selected": true,
+   "not_decided": true,
+   "option_order": [
+    "do_not_publish",
+    "publish_at_a_closed_release_head"
+   ],
+   "owner_item": "huggingface_upload",
+   "owner_question": "upload the v2.2 exploratory artifacts to the public Hugging Face dataset",
+   "status": "open_not_uploaded_in_committed_plan"
+  },
+  {
+   "decision_file_exists": false,
+   "decision_file_path": null,
+   "external_evidence_slots": [
+    {
+     "captured_state": "absent_not_executed",
+     "conditional_on": "the corresponding owner option being executed",
+     "exact_rule_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "hash_rule_sha256": "ae0dc19133b1431136503c1538ed75032d7e82a637306d550d695d7afd0a39c2",
+     "id": "arxiv_package_at_submission_head",
+     "matrix_option_applicability": [
+      "do_not_submit",
+      "submit_after_repair_and_recheck"
+     ],
+     "minimum_contents_count": 3,
+     "owner_item": "arxiv_submission",
+     "phase": "pre_execution",
+     "redaction_rule_sha256": "a962dddf00b6acc0e4e94fa4494c34c10ae60301e0c16368326916f64d84b377",
+     "status": "unfilled_no_execution"
+    },
+    {
+     "captured_state": "absent_not_executed",
+     "conditional_on": "the corresponding owner option being executed",
+     "exact_rule_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "hash_rule_sha256": "9afb504140abec95028cc4bfa10446877ed672d0102f2f880f845647b0d1746b",
+     "id": "arxiv_owner_preview_approval",
+     "matrix_option_applicability": [
+      "do_not_submit",
+      "submit_after_repair_and_recheck"
+     ],
+     "minimum_contents_count": 3,
+     "owner_item": "arxiv_submission",
+     "phase": "pre_execution",
+     "redaction_rule_sha256": "a962dddf00b6acc0e4e94fa4494c34c10ae60301e0c16368326916f64d84b377",
+     "status": "unfilled_no_execution"
+    },
+    {
+     "captured_state": "absent_not_executed",
+     "conditional_on": "submit_after_repair_and_recheck",
+     "exact_rule_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "hash_rule_sha256": "9bf44934a5067a95e415c37fb0c40d40f83f943b100295b99ed1f40269a62c04",
+     "id": "arxiv_submission_confirmation",
+     "matrix_option_applicability": [
+      "submit_after_repair_and_recheck"
+     ],
+     "minimum_contents_count": 4,
+     "owner_item": "arxiv_submission",
+     "phase": "post_execution",
+     "redaction_rule_sha256": "a962dddf00b6acc0e4e94fa4494c34c10ae60301e0c16368326916f64d84b377",
+     "status": "unfilled_no_execution"
+    }
+   ],
+   "human_attestations": [
+    {
+     "applies_to_count": 1,
+     "captured_state": "absent_not_executed",
+     "exact_statement_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "id": "arxiv_preview_and_metadata_approval",
+     "required_before": "final submission approval",
+     "statement_sha256": "dce1adf979df3dc7f75d9d1c2701dc0e847f3c731c045a80a9ed8b8ef8ec83d1",
+     "status": "required_not_supplied",
+     "who_must_attest_sha256": "2742583da1578969cadc112bf28ece326f50b3de07750b99c6afab19998c6b61"
+    },
+    {
+     "applies_to_count": 1,
+     "captured_state": "absent_not_executed",
+     "exact_statement_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "id": "arxiv_public_irreversibility_acknowledgment",
+     "required_before": "final submission approval",
+     "statement_sha256": "bcaec31ac08016b84ba546672d3d70127e9d3f35aabd3fcde60a6f89e60ac816",
+     "status": "required_not_supplied",
+     "who_must_attest_sha256": "2742583da1578969cadc112bf28ece326f50b3de07750b99c6afab19998c6b61"
+    },
+    {
+     "applies_to_count": 7,
+     "captured_state": "absent_not_executed",
+     "exact_statement_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "id": "rollback_boundary_acknowledgment",
+     "required_before": "execution",
+     "statement_sha256": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519",
+     "status": "required_not_supplied",
+     "who_must_attest_sha256": "2742583da1578969cadc112bf28ece326f50b3de07750b99c6afab19998c6b61"
+    }
+   ],
+   "matrix_option_count": 2,
+   "no_option_recommended": true,
+   "no_option_selected": true,
+   "not_decided": true,
+   "option_order": [
+    "do_not_submit",
+    "submit_after_repair_and_recheck"
+   ],
+   "owner_item": "arxiv_submission",
+   "owner_question": "submit the paper source package to arXiv",
+   "status": "open_not_submitted"
+  },
+  {
+   "decision_file_exists": false,
+   "decision_file_path": "results/v22/fp_audit/execution/OWNER_DECISION.json",
+   "external_evidence_slots": [
+    {
+     "captured_state": "absent_not_executed",
+     "conditional_on": "the corresponding owner option being executed",
+     "exact_rule_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "hash_rule_sha256": "f2cced5cc05049fc1c71c5881dde643c744fab849ee2029836a56ef828a8bae5",
+     "id": "fp_owner_decision_file_hash",
+     "matrix_option_applicability": [
+      "single_rater",
+      "two_raters",
+      "unresolved_across_boundary_adjudicate",
+      "unresolved_across_boundary_leave"
+     ],
+     "minimum_contents_count": 4,
+     "owner_item": "human_fp_adjudication",
+     "phase": "pre_execution",
+     "redaction_rule_sha256": "a962dddf00b6acc0e4e94fa4494c34c10ae60301e0c16368326916f64d84b377",
+     "status": "unfilled_no_execution"
+    },
+    {
+     "captured_state": "absent_not_executed",
+     "conditional_on": "the corresponding owner option being executed",
+     "exact_rule_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "hash_rule_sha256": "6bd2467a4f1d2ad963552830747c9ca9048a6a5a32fa62a7bc87791f4c3b65cd",
+     "id": "fp_issued_sheet_manifest",
+     "matrix_option_applicability": [
+      "single_rater",
+      "two_raters",
+      "unresolved_across_boundary_adjudicate",
+      "unresolved_across_boundary_leave"
+     ],
+     "minimum_contents_count": 5,
+     "owner_item": "human_fp_adjudication",
+     "phase": "execution",
+     "redaction_rule_sha256": "a962dddf00b6acc0e4e94fa4494c34c10ae60301e0c16368326916f64d84b377",
+     "status": "unfilled_no_execution"
+    },
+    {
+     "captured_state": "absent_not_executed",
+     "conditional_on": "the corresponding owner option being executed",
+     "exact_rule_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "hash_rule_sha256": "e573bf0ef3aeb61b611e8d5d2baa360e87c94799ac16a2e9e452eca6a09e3857",
+     "id": "fp_returned_csv_and_validation",
+     "matrix_option_applicability": [
+      "single_rater",
+      "two_raters",
+      "unresolved_across_boundary_adjudicate",
+      "unresolved_across_boundary_leave"
+     ],
+     "minimum_contents_count": 4,
+     "owner_item": "human_fp_adjudication",
+     "phase": "execution",
+     "redaction_rule_sha256": "a962dddf00b6acc0e4e94fa4494c34c10ae60301e0c16368326916f64d84b377",
+     "status": "unfilled_no_execution"
+    },
+    {
+     "captured_state": "absent_not_executed",
+     "conditional_on": "the corresponding owner option being executed",
+     "exact_rule_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "hash_rule_sha256": "87110d5198d3b9b752265f896afdcec477dceb7f222542e089e464da8c68adcf",
+     "id": "fp_rater_attestation",
+     "matrix_option_applicability": [
+      "single_rater",
+      "two_raters",
+      "unresolved_across_boundary_adjudicate",
+      "unresolved_across_boundary_leave"
+     ],
+     "minimum_contents_count": 4,
+     "owner_item": "human_fp_adjudication",
+     "phase": "before_reliance",
+     "redaction_rule_sha256": "a962dddf00b6acc0e4e94fa4494c34c10ae60301e0c16368326916f64d84b377",
+     "status": "unfilled_no_execution"
+    }
+   ],
+   "human_attestations": [
+    {
+     "applies_to_count": 5,
+     "captured_state": "absent_not_executed",
+     "exact_statement_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "id": "owner_choice_authorship",
+     "required_before": "execution",
+     "statement_sha256": "52aa410bfaecf2d7b2b4d4f629312354ce12c2581a4bc6c5089d2a680cdbb88c",
+     "status": "required_not_supplied",
+     "who_must_attest_sha256": "2742583da1578969cadc112bf28ece326f50b3de07750b99c6afab19998c6b61"
+    },
+    {
+     "applies_to_count": 2,
+     "captured_state": "absent_not_executed",
+     "exact_statement_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "id": "fp_rater_independence_and_identity",
+     "required_before": "importing any returned sheet",
+     "statement_sha256": "e8016ba8eab6d96c532502ff4c778b1799089ba0b115082afb485c3a15755be1",
+     "status": "required_not_supplied",
+     "who_must_attest_sha256": "2742583da1578969cadc112bf28ece326f50b3de07750b99c6afab19998c6b61"
+    },
+    {
+     "applies_to_count": 7,
+     "captured_state": "absent_not_executed",
+     "exact_statement_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "id": "rollback_boundary_acknowledgment",
+     "required_before": "execution",
+     "statement_sha256": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519",
+     "status": "required_not_supplied",
+     "who_must_attest_sha256": "2742583da1578969cadc112bf28ece326f50b3de07750b99c6afab19998c6b61"
+    }
+   ],
+   "matrix_option_count": 4,
+   "no_option_recommended": true,
+   "no_option_selected": true,
+   "not_decided": true,
+   "option_order": [
+    "single_rater",
+    "two_raters",
+    "unresolved_across_boundary_adjudicate",
+    "unresolved_across_boundary_leave"
+   ],
+   "owner_item": "human_fp_adjudication",
+   "owner_question": "run the human false-positive adjudication review",
+   "status": "open_no_owner_decision_no_human_verdict"
+  },
+  {
+   "decision_file_exists": false,
+   "decision_file_path": "migration/revenue_field_draft/OWNER_DECISION.json",
+   "external_evidence_slots": [
+    {
+     "captured_state": "absent_not_executed",
+     "conditional_on": "the corresponding owner option being executed",
+     "exact_rule_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "hash_rule_sha256": "9bbf46e75bff832205646d80d89f8b1d46fc880a5faa05c6239c10f2491433d5",
+     "id": "revenue_owner_decision_and_entry",
+     "matrix_option_applicability": [
+      "B",
+      "C",
+      "K",
+      "W"
+     ],
+     "minimum_contents_count": 4,
+     "owner_item": "revenue_field_choice",
+     "phase": "pre_execution",
+     "redaction_rule_sha256": "a962dddf00b6acc0e4e94fa4494c34c10ae60301e0c16368326916f64d84b377",
+     "status": "unfilled_no_execution"
+    },
+    {
+     "captured_state": "absent_not_executed",
+     "conditional_on": "the corresponding owner option being executed",
+     "exact_rule_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "hash_rule_sha256": "8df99d85cbf526a908c7d662fd7b8459aad70a1f12cb754db988519a438618b6",
+     "id": "revenue_patch_and_cascade_receipts",
+     "matrix_option_applicability": [
+      "B",
+      "C",
+      "K",
+      "W"
+     ],
+     "minimum_contents_count": 5,
+     "owner_item": "revenue_field_choice",
+     "phase": "post_execution",
+     "redaction_rule_sha256": "a962dddf00b6acc0e4e94fa4494c34c10ae60301e0c16368326916f64d84b377",
+     "status": "unfilled_no_execution"
+    }
+   ],
+   "human_attestations": [
+    {
+     "applies_to_count": 5,
+     "captured_state": "absent_not_executed",
+     "exact_statement_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "id": "owner_choice_authorship",
+     "required_before": "execution",
+     "statement_sha256": "52aa410bfaecf2d7b2b4d4f629312354ce12c2581a4bc6c5089d2a680cdbb88c",
+     "status": "required_not_supplied",
+     "who_must_attest_sha256": "2742583da1578969cadc112bf28ece326f50b3de07750b99c6afab19998c6b61"
+    },
+    {
+     "applies_to_count": 3,
+     "captured_state": "absent_not_executed",
+     "exact_statement_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "id": "frozen_edit_owner_authorization",
+     "required_before": "any edit under a frozen path or any reversal of the guarded-close wiring",
+     "statement_sha256": "7be8646ee008b27a73ed74fe65c80dec57e147c0da29c09835e738e52d39e4e7",
+     "status": "required_not_supplied",
+     "who_must_attest_sha256": "2742583da1578969cadc112bf28ece326f50b3de07750b99c6afab19998c6b61"
+    },
+    {
+     "applies_to_count": 7,
+     "captured_state": "absent_not_executed",
+     "exact_statement_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "id": "rollback_boundary_acknowledgment",
+     "required_before": "execution",
+     "statement_sha256": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519",
+     "status": "required_not_supplied",
+     "who_must_attest_sha256": "2742583da1578969cadc112bf28ece326f50b3de07750b99c6afab19998c6b61"
+    }
+   ],
+   "matrix_option_count": 4,
+   "no_option_recommended": true,
+   "no_option_selected": true,
+   "not_decided": true,
+   "option_order": [
+    "B",
+    "C",
+    "K",
+    "W"
+   ],
+   "owner_item": "revenue_field_choice",
+   "owner_question": "choose which revenue field prices new runs, or keep and declare the discrepancy",
+   "status": "open_no_owner_decision_no_adoption_in_force"
+  },
+  {
+   "decision_file_exists": false,
+   "decision_file_path": "migration/seed521_owner/OWNER_DECISION.json",
+   "external_evidence_slots": [
+    {
+     "captured_state": "absent_not_executed",
+     "conditional_on": "the corresponding owner option being executed",
+     "exact_rule_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "hash_rule_sha256": "ccb900368348468f1e5c408a56c6ce62e2c0800f7fbbbf6d375c96319f2548c7",
+     "id": "seed521_owner_decision_and_entry",
+     "matrix_option_applicability": [
+      "G_adopt_gen3",
+      "K_keep",
+      "P_patch",
+      "W_withdraw"
+     ],
+     "minimum_contents_count": 4,
+     "owner_item": "seed521_choice",
+     "phase": "pre_execution",
+     "redaction_rule_sha256": "a962dddf00b6acc0e4e94fa4494c34c10ae60301e0c16368326916f64d84b377",
+     "status": "unfilled_no_execution"
+    },
+    {
+     "captured_state": "absent_not_executed",
+     "conditional_on": "the corresponding owner option being executed",
+     "exact_rule_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "hash_rule_sha256": "47e393242af2fd990d9d2884d57857ac94dcdb900c272f397a9792be7ed55289",
+     "id": "seed521_readiness_at_execution_head",
+     "matrix_option_applicability": [
+      "G_adopt_gen3",
+      "K_keep",
+      "P_patch",
+      "W_withdraw"
+     ],
+     "minimum_contents_count": 4,
+     "owner_item": "seed521_choice",
+     "phase": "pre_execution",
+     "redaction_rule_sha256": "a962dddf00b6acc0e4e94fa4494c34c10ae60301e0c16368326916f64d84b377",
+     "status": "unfilled_no_execution"
+    },
+    {
+     "captured_state": "absent_not_executed",
+     "conditional_on": "the corresponding owner option being executed",
+     "exact_rule_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "hash_rule_sha256": "addc61923dd4d2b6ac06627c264c05476f6070e3a21b3fa2641f421a918aee4e",
+     "id": "seed521_execution_or_refusal_receipt",
+     "matrix_option_applicability": [
+      "G_adopt_gen3",
+      "K_keep",
+      "P_patch",
+      "W_withdraw"
+     ],
+     "minimum_contents_count": 4,
+     "owner_item": "seed521_choice",
+     "phase": "post_execution",
+     "redaction_rule_sha256": "a962dddf00b6acc0e4e94fa4494c34c10ae60301e0c16368326916f64d84b377",
+     "status": "unfilled_no_execution"
+    }
+   ],
+   "human_attestations": [
+    {
+     "applies_to_count": 5,
+     "captured_state": "absent_not_executed",
+     "exact_statement_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "id": "owner_choice_authorship",
+     "required_before": "execution",
+     "statement_sha256": "52aa410bfaecf2d7b2b4d4f629312354ce12c2581a4bc6c5089d2a680cdbb88c",
+     "status": "required_not_supplied",
+     "who_must_attest_sha256": "2742583da1578969cadc112bf28ece326f50b3de07750b99c6afab19998c6b61"
+    },
+    {
+     "applies_to_count": 3,
+     "captured_state": "absent_not_executed",
+     "exact_statement_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "id": "frozen_edit_owner_authorization",
+     "required_before": "any edit under a frozen path or any reversal of the guarded-close wiring",
+     "statement_sha256": "7be8646ee008b27a73ed74fe65c80dec57e147c0da29c09835e738e52d39e4e7",
+     "status": "required_not_supplied",
+     "who_must_attest_sha256": "2742583da1578969cadc112bf28ece326f50b3de07750b99c6afab19998c6b61"
+    },
+    {
+     "applies_to_count": 1,
+     "captured_state": "absent_not_executed",
+     "exact_statement_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "id": "seed521_negative_result_preservation",
+     "required_before": "choosing P_patch, G_adopt_gen3 or W_withdraw",
+     "statement_sha256": "04bfd977b8dd16ed3b0a86f9d987e2e98ae995b0ecad51bce9f5a15a82367c80",
+     "status": "required_not_supplied",
+     "who_must_attest_sha256": "2742583da1578969cadc112bf28ece326f50b3de07750b99c6afab19998c6b61"
+    },
+    {
+     "applies_to_count": 7,
+     "captured_state": "absent_not_executed",
+     "exact_statement_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "id": "rollback_boundary_acknowledgment",
+     "required_before": "execution",
+     "statement_sha256": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519",
+     "status": "required_not_supplied",
+     "who_must_attest_sha256": "2742583da1578969cadc112bf28ece326f50b3de07750b99c6afab19998c6b61"
+    }
+   ],
+   "matrix_option_count": 4,
+   "no_option_recommended": true,
+   "no_option_selected": true,
+   "not_decided": true,
+   "option_order": [
+    "G_adopt_gen3",
+    "K_keep",
+    "P_patch",
+    "W_withdraw"
+   ],
+   "owner_item": "seed521_choice",
+   "owner_question": "choose what to do with the seed-521 generator/correction design",
+   "status": "open_no_owner_decision_negative_result_preserved"
+  },
+  {
+   "decision_file_exists": false,
+   "decision_file_path": "results/v22/fp_audit/execution/OWNER_DECISION.json",
+   "external_evidence_slots": [
+    {
+     "captured_state": "absent_not_executed",
+     "conditional_on": "the corresponding owner option being executed",
+     "exact_rule_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "hash_rule_sha256": "7e9ca953dbd2a4e9c35815a7ede65bb5fb1a49af3f8c7256a0f7495fb72dede0",
+     "id": "guarded_close_policy_file_hash",
+     "matrix_option_applicability": [
+      "keep_guarded_close",
+      "return_to_unguarded_close"
+     ],
+     "minimum_contents_count": 3,
+     "owner_item": "guarded_close_choice",
+     "phase": "pre_execution",
+     "redaction_rule_sha256": "a962dddf00b6acc0e4e94fa4494c34c10ae60301e0c16368326916f64d84b377",
+     "status": "unfilled_no_execution"
+    },
+    {
+     "captured_state": "absent_not_executed",
+     "conditional_on": "the corresponding owner option being executed",
+     "exact_rule_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "hash_rule_sha256": "c289f762972844726ce0fb52f053b4f2a3204c47c298ccf8c59f2a1ef40b79a4",
+     "id": "guarded_close_dry_run_and_audit",
+     "matrix_option_applicability": [
+      "keep_guarded_close",
+      "return_to_unguarded_close"
+     ],
+     "minimum_contents_count": 3,
+     "owner_item": "guarded_close_choice",
+     "phase": "pre_execution",
+     "redaction_rule_sha256": "a962dddf00b6acc0e4e94fa4494c34c10ae60301e0c16368326916f64d84b377",
+     "status": "unfilled_no_execution"
+    },
+    {
+     "captured_state": "absent_not_executed",
+     "conditional_on": "the corresponding owner option being executed",
+     "exact_rule_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "hash_rule_sha256": "0214b6dd931699d1976d756adbe5a23b37ef29f80a4c70c0dd598d97fafe785c",
+     "id": "guarded_close_closure_record",
+     "matrix_option_applicability": [
+      "keep_guarded_close",
+      "return_to_unguarded_close"
+     ],
+     "minimum_contents_count": 3,
+     "owner_item": "guarded_close_choice",
+     "phase": "post_execution",
+     "redaction_rule_sha256": "a962dddf00b6acc0e4e94fa4494c34c10ae60301e0c16368326916f64d84b377",
+     "status": "unfilled_no_execution"
+    }
+   ],
+   "human_attestations": [
+    {
+     "applies_to_count": 5,
+     "captured_state": "absent_not_executed",
+     "exact_statement_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "id": "owner_choice_authorship",
+     "required_before": "execution",
+     "statement_sha256": "52aa410bfaecf2d7b2b4d4f629312354ce12c2581a4bc6c5089d2a680cdbb88c",
+     "status": "required_not_supplied",
+     "who_must_attest_sha256": "2742583da1578969cadc112bf28ece326f50b3de07750b99c6afab19998c6b61"
+    },
+    {
+     "applies_to_count": 3,
+     "captured_state": "absent_not_executed",
+     "exact_statement_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "id": "frozen_edit_owner_authorization",
+     "required_before": "any edit under a frozen path or any reversal of the guarded-close wiring",
+     "statement_sha256": "7be8646ee008b27a73ed74fe65c80dec57e147c0da29c09835e738e52d39e4e7",
+     "status": "required_not_supplied",
+     "who_must_attest_sha256": "2742583da1578969cadc112bf28ece326f50b3de07750b99c6afab19998c6b61"
+    },
+    {
+     "applies_to_count": 2,
+     "captured_state": "absent_not_executed",
+     "exact_statement_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "id": "fp_rater_independence_and_identity",
+     "required_before": "importing any returned sheet",
+     "statement_sha256": "e8016ba8eab6d96c532502ff4c778b1799089ba0b115082afb485c3a15755be1",
+     "status": "required_not_supplied",
+     "who_must_attest_sha256": "2742583da1578969cadc112bf28ece326f50b3de07750b99c6afab19998c6b61"
+    },
+    {
+     "applies_to_count": 7,
+     "captured_state": "absent_not_executed",
+     "exact_statement_location": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "id": "rollback_boundary_acknowledgment",
+     "required_before": "execution",
+     "statement_sha256": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519",
+     "status": "required_not_supplied",
+     "who_must_attest_sha256": "2742583da1578969cadc112bf28ece326f50b3de07750b99c6afab19998c6b61"
+    }
+   ],
+   "matrix_option_count": 2,
+   "no_option_recommended": true,
+   "no_option_selected": true,
+   "not_decided": true,
+   "option_order": [
+    "keep_guarded_close",
+    "return_to_unguarded_close"
+   ],
+   "owner_item": "guarded_close_choice",
+   "owner_question": "whether `make fp-close` stays pointed at the guarded close",
+   "status": "open_currently_wired_to_guarded_close_no_owner_choice"
+  }
+ ],
+ "post_hoc": true,
+ "schema": "malha-w25-owner-fp-hf-endgame/1",
+ "status": "open_owner_fp_hf_external_evidence_endgame_bound_no_action",
+ "upstream_input_pins": {
+  "fp_humanpacket_cascade_controls": {
+   "bytes": 7587,
+   "decision": "D323",
+   "generated_by": "scripts/fp_adjudication_humanpacket_ops.py",
+   "path": "results/v24_fp_adjudication_humanpacket_ops/CASCADE_CONTROLS.json",
+   "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
+   "schema": "malha-w24-fp-adjudication-humanpacket-ops-1",
+   "sha256": "7c0aa908bb115d12a5c53bc51ecd59789c403ece4f996024840cf21f500f8915"
+  },
+  "fp_humanpacket_runbook": {
+   "bytes": 5125,
+   "decision": "D323",
+   "generated_by": "scripts/fp_adjudication_humanpacket_ops.py",
+   "path": "results/v24_fp_adjudication_humanpacket_ops/HUMAN_PACKET_RUNBOOK.json",
+   "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
+   "schema": "malha-w24-fp-adjudication-humanpacket-ops-1",
+   "sha256": "f18b404005d620530183dabd3dcb74cf64a4de186bed20ff0aec26465f4f3347"
+  },
+  "fp_packet_access_matrix": {
+   "bytes": 2382,
+   "decision": "D323",
+   "generated_by": "scripts/fp_adjudication_humanpacket_ops.py",
+   "path": "results/v24_fp_adjudication_humanpacket_ops/PACKET_ACCESS_MATRIX.json",
+   "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
+   "schema": "malha-w24-fp-adjudication-humanpacket-ops-1",
+   "sha256": "dde692c95693bcff9909fe41f2b4c6e98681330c9408063c07ff2744c429d5aa"
+  },
+  "fp_packet_custody_contract": {
+   "bytes": 1932,
+   "decision": "D323",
+   "generated_by": "scripts/fp_adjudication_humanpacket_ops.py",
+   "path": "results/v24_fp_adjudication_humanpacket_ops/PACKET_CUSTODY_CONTRACT.json",
+   "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
+   "schema": "malha-w24-fp-adjudication-humanpacket-ops-1",
+   "sha256": "1c3a07c3a52ad1e8c130bd7b5b38e5a6eb3f20573a101139ca0790f0981de219"
+  },
+  "hf_builder_cascade": {
+   "bytes": 10467,
+   "decision": "D268",
+   "generated_by": null,
+   "path": "results/release/hf_builder_cascade.json",
+   "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
+   "schema": "malha-hf-builder-cascade/1",
+   "sha256": "ec0649aadab9dcd5bec2eea2fa173803066b6ef49edd3411e1de8fec4ba540f1"
+  },
+  "owner_decision_execution_dossier": {
+   "bytes": 233491,
+   "decision": "D241",
+   "generated_by": "scripts/owner_decision_execution_dossier.py",
+   "path": "results/owner_decision_execution_dossier/DOSSIER.json",
+   "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
+   "schema": "malha-owner-decision-execution-dossier/1",
+   "sha256": "bea004df3dfa4ba3c666de08143024fc27f1b16cdf083e3828e67ea0f1d14604"
+  },
+  "owner_external_evidence_deepening": {
+   "bytes": 511966,
+   "decision": "D288",
+   "generated_by": "scripts/owner_external_evidence_deepening.py",
+   "path": "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
+   "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
+   "schema": "malha-owner-external-evidence-deepening/1",
+   "sha256": "26306c16278bf5998e767968f943f878b13aab9967379c558b9d45b94d79f04a"
+  },
+  "owner_operator_evidence_packet": {
+   "bytes": 306180,
+   "decision": "D275",
+   "generated_by": "scripts/owner_operator_evidence_packet.py",
+   "path": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+   "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
+   "schema": "malha-owner-operator-evidence-packet/1",
+   "sha256": "ce3bc3ed1ded4a95c81ea5f20028109f5739dd4f9a8ba919740da628c1418287"
+  },
+  "release_exact_finalhead_alignment": {
+   "bytes": 46310,
+   "decision": "D308",
+   "generated_by": "scripts/release_exact_finalhead_alignment.py",
+   "path": "results/release/exact_finalhead_alignment.json",
+   "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
+   "schema": "malha-release-exact-finalhead-alignment/2",
+   "sha256": "cebb1bbd2116db3eb8661b6fdb698fe7ee694af34d5c5047e618f1cf7be63948"
+  },
+  "release_publication_evidence_package": {
+   "bytes": 62818,
+   "decision": "D277",
+   "generated_by": "scripts/publication_evidence_package.py",
+   "path": "results/release/publication_evidence_package.json",
+   "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
+   "schema": "malha-publication-evidence-package/1",
+   "sha256": "ad2723c3898e1fbfb9d351a61e903834d15d380d610044c2839c258fe277ac32"
+  }
+ },
+ "verification": {
+  "builder_is_deterministic_for_fixed_committed_inputs": true,
+  "check_compares_committed_bytes_with_a_regeneration_in_memory": true,
+  "file_name_boundary_scans_names_only_never_file_contents": true,
+  "upstream_cascades_are_pinned_not_reexecuted": true,
+  "validator_is_static_over_the_report_object": true
+ }
+}

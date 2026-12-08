@@ -415,6 +415,13 @@ TABLE = [
         "needs ROLE=<first|second|adjudicator> and ROOT=<dir>; non-writing path-boundary preflight"),
     row("fp-adjudication-humanpacket-export", "D323", TOOL, WORKER,
         "needs PACKET_OUT=<new dir>; writes a local operations card export"),
+    # D327: cross-cascade open owner/FP/HF/external-evidence endgame binder
+    row("owner-fp-hf-endgame-check", "D327", CHECK, RECEIPT,
+        "read-only, seconds: regenerates the cross-cascade binder in memory, byte-checks it, verifies upstream "
+        "pins, open owner/slot/attestation states, the non-publication HF boundary, the live pre-label FP "
+        "file-name boundary and every synthetic negative control"),
+    row("owner-fp-hf-endgame", "D327", BUILDER, WORKER,
+        "writes the cross-cascade endgame binder, rendering and README; makes no decision or capture"),
     # D220: the execution package of the revenue-field choice, deepened
     row("revenue-field-execution-check", "D220", CHECK, SUITE,
         "the suite runs the same function on the committed tree; the scan opens no file under results/ci/ "
@@ -693,6 +700,7 @@ WORKER_JUSTIFICATIONS = {
     "fp-adjudication-humanpacket-custody-event": {"kind": TOOL_NEEDS_ARGUMENT},
     "fp-adjudication-humanpacket-scan-packet": {"kind": TOOL_NEEDS_ARGUMENT},
     "fp-adjudication-humanpacket-export": {"kind": TOOL_NEEDS_ARGUMENT},
+    "owner-fp-hf-endgame": {"kind": BUILDER_WRITES},
     "revenue-field-cascade": {"kind": BUILDER_WRITES},
     "seed521-decision-consequence": {"kind": BUILDER_WRITES},
     "w15-adversarial-audit": {"kind": BUILDER_WRITES},
@@ -940,7 +948,8 @@ def _own_path(rel: str) -> bool:
                             "results/repro/pool_env/hosted_container_w24_sample/",
                             "results/repro/thirdparty_readiness_w21/",
                             "results/repro/thirdparty_execution_proof/",
-                            "results/v24_fp_adjudication_humanpacket_ops/"))
+                            "results/v24_fp_adjudication_humanpacket_ops/",
+                            "results/v25_owner_fp_hf_endgame/"))
             or rel in (DOC, "scripts/lane_check_tier.py", "tests/test_lane_check_tier.py",
                        "docs/REPRO_POOL_RUNBOOK.md",
                        "scripts/hosted_container_dispatch_intake.py",
@@ -964,6 +973,9 @@ def _own_path(rel: str) -> bool:
                        "tests/test_thirdparty_execution_proof.py",
                        "scripts/fp_adjudication_humanpacket_ops.py",
                        "tests/test_fp_adjudication_humanpacket_ops.py",
+                       "scripts/owner_fp_hf_endgame.py",
+                       "tests/test_owner_fp_hf_endgame.py",
+                       "docs/OWNER_FP_HF_ENDGAME.md",
                        "docs/W24_FP_ADJUDICATION_HUMANPACKET_OPERATIONALIZATION_REPORT.md",
                        "results/provenance/frozen_bases.json",
                        "results/repro/pool_env/container_evidence_matrix_w16.json",

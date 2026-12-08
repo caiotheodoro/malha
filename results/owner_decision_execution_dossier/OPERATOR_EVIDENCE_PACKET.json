@@ -649,7 +649,7 @@
   }
  ],
  "input_dossier": {
-  "canonical_sha256": "2cc0eaca6aa0eaba5de8e407f49ff6c4d86214331301b29cde9d253a2f14c9af",
+  "canonical_sha256": "bea004df3dfa4ba3c666de08143024fc27f1b16cdf083e3828e67ea0f1d14604",
   "currency_rule": "the committed dossier must byte-equal the dossier rebuilt from current inputs before this packet is accepted",
   "generated_by": "scripts/owner_decision_execution_dossier.py",
   "path": "results/owner_decision_execution_dossier/DOSSIER.json",
@@ -1241,13 +1241,13 @@
       "sha256": "4a5a48b8fcc1cdeee5ba0843ae11d18a3fab01083d0ccaf2199fe1c8f3327728"
      },
      {
-      "bytes": 125040,
+      "bytes": 125530,
       "exists": true,
       "expected": "present",
       "path": "Makefile",
       "pinning": "byte_pinned_stable_input_or_upstream_artifact",
       "role": "current wiring of `make fp-close`",
-      "sha256": "87aefaf0210b64a8c84e94144242913d95b779e879a7b4bf82c122ce3ca982fe"
+      "sha256": "2b2b0f6deec17b5a1d413f570c88afc22a57bbbcc9797da3bfa06a6880446b1a"
      }
     ],
     "unclassified_not_byte_pinned": [],

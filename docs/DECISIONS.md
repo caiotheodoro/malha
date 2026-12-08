@@ -23415,3 +23415,84 @@ the wave-22 integrated head. Reversal does not erase or rewrite stored red or
 green evidence as evidence, close or validate any wave, execute reproduction or
 an experiment, adjudicate a false positive, make an owner decision, or perform a
 release, tag, upload, publication or pull-request action.
+
+
+## D315 — wave-24 lane `d313-laneclosedwave-classification-contradiction-repair` — POST HOC: the closed-wave debt test is reconciled with the D313 suite placement of `revenue-field-cascade-check`; the placement stands on evidence, no check is weakened and no experiment evidence is manufactured (2026-12-08)
+
+Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
+under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. Nothing under `results/v2/` or
+`results/v22/` is changed. No agent episode was run or rescored, no provider
+was called, no owner decision file was written, nothing was tagged, uploaded,
+submitted or opened as a pull request, and no registered point, interval,
+decision or status changes. This entry neither closes wave 17 nor manufactures
+closed-wave experiment evidence.
+
+- **The contradiction.** The wave-23 independent verifier found the exact
+  integrated head red in both hosted tiers:
+  `tests/test_lane_closedwave_debt.py::test_the_record_proves_non_applicability_without_turning_it_into_experiment_evidence`
+  iterated over both `slot-handover-rehearsal-check` and
+  `revenue-field-cascade-check` and asserted each remains `worker_only` with
+  `wanted == closed_head_tier`, while the live lane-tier table classifies
+  `revenue-field-cascade-check` as `suite` since D313 (worker commit
+  `27addce7e6397d1dad7564801aa9b3d4cd353f41`). The tree could not hold both.
+- **The placement is semantically correct, on evidence, so the test is what
+  was repaired.** The evidence, each item machine-checked in this tree:
+  the make target `revenue-field-cascade-check` runs
+  `scripts/revenue_field_execution_deepening.py cascade-check`, which is the
+  function `check_cascade()`; the suite test
+  `tests/test_revenue_field_execution_deepening.py::test_the_cascade_report_is_what_the_script_writes_now`
+  asserts the same module's `check_cascade()` is clean on the committed tree —
+  one check, not a substitute. That suite byte-check predates wave 23 (it
+  enters in commit `54d00b26a`, the D229-era cascade automation), so the
+  worker-only row was a misclassification, not missing coverage later
+  invented. `scripts/lane_check_tier.py --check` passes: the suite row names a
+  test function of the tree, and because the probe of the program opens
+  `results/ci/`, the gate holds the test file to membership in the
+  closing-dependent tier of D167 — the same check therefore also runs at a
+  closed head, continuously rather than as a one-shot two-commit experiment.
+  `scripts/lane_closedwave_debt.py check` passes unmodified: the pinned D253
+  record is immutable history about the wave-17 pin, regenerated from git
+  objects, and says of itself that it is evidence about that commit, not a
+  live closure gate. Every other test that reads the placement
+  (`tests/test_lane_check_tier.py`, `tests/test_lane_closedwave_readiness.py`)
+  already expected the suite row; only the debt test was stale.
+- **The repair.** The test keeps every pin-time assertion for both targets
+  unchanged, keeps every `slot-handover-rehearsal-check` placement assertion
+  unchanged (still `worker_only`, `wanted == closed_head_tier`,
+  `AWAITING_CLOSED_EXPERIMENT`), and now asserts of
+  `revenue-field-cascade-check`: placement `suite` with nothing further
+  wanted; the named test is exactly the cascade byte-check; the make recipe is
+  exactly the same program and subcommand; the test file carries the function
+  and the `check_cascade()` call. The negative controls against false
+  promotion are preserved, not weakened: the check is asserted not to be in
+  the closed-head tier, which only a `holds_at_both` experiment of current
+  bytes opens, and no worker-only justification awaits such an experiment for
+  it; the false-record refusal test is unchanged; the pinned non-applicability
+  rows are still asserted non-applicable at the pin. Suite placement is
+  aggregate coverage under the D167 rule; it neither uses nor claims
+  closed-wave experiment evidence, so the D253 false-promotion refusal is not
+  contradicted by it.
+- **What was not done.** The lane-tier table, the probe, the pinned debt
+  record and every generated artifact are unchanged: the machine
+  classification was already self-consistent, so no artifact regeneration was
+  needed or done. No check, strong check, test expectation or negative control
+  was removed. No full test suite, broad validation, lane-check experiment,
+  scratch-clone execution, multi-clone reproduction, world build, provider
+  call or hosted action was run in this worker phase; validation was the
+  focused single-file runs of `tests/test_lane_closedwave_debt.py` and the
+  closed-wave readiness/activation test files, plus the static
+  `lane_check_tier.py --check` and `lane_closedwave_debt.py check` gates.
+- **Limits.** This repair reconciles one of the two logical defects the
+  wave-23 verifier named. The stale generated
+  `results/ci/final_head_transport/CLOSURE_SCOPE.md` (the D307 cascade
+  omission) is outside this lane. Exact-head validation of any repaired head
+  remains future evidence this lane does not create.
+
+Reversal clause: delete this entry and restore the wave-23 bytes of
+`tests/test_lane_closedwave_debt.py`. Reversal reinstates the contradiction
+the verifier named: the restored test fails against the live lane-tier table
+exactly as the wave-23 hosted tiers recorded. Reversal does not edit a frozen
+file or sealed input, does not move any lane-tier placement, does not close or
+validate any wave, and does not create or erase any experiment, reproduction,
+owner or adjudication evidence, because this lane created none.

@@ -25500,3 +25500,99 @@ Reversal removes only this scoped evidence binding and semantic repair; it does
 not alter a frozen file, sealed input, scientific result, active or historical
 receipt, external hosted-run fact, wave closure, owner decision, upload, tag,
 submission or pull request.
+
+## D338 — wave-26 lane `wave17-closure-lawful-endgame` — POST HOC: terminal green wave-25 exact-head evidence is pinned as non-transferring, wave 17 remains blocked before the first reviewed candidate push, and wave-25-descendant substitution is machine-excluded (2026-12-08)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no owner decision,
+human adjudication, attestation, external-evidence slot, tag, upload,
+publication, arXiv submission or pull request was made, and no registered point,
+interval, decision or scientific status changes. This worker did not push or
+otherwise move `hillclimb/w17-integrated-malha`.
+
+- **Current re-evaluation.** The wave-25 independent verifier leaves wave 17
+  open and blocked before the first manually reviewed candidate push. The D285
+  remote observation mode was rerun for the two refs it pins. It still observes
+  `hillclimb/w17-integrated-malha` at the red open head
+  `f1caac4fde598019c4f8f1ccfe5b17b289c3f495`, not the D270 fixed-point candidate
+  `5afbd59db9a6447e36a65735417397c73a844b92`; the pinned wave-20 worker branch
+  still carries the candidate. The regenerated D285 admission therefore remains
+  `blocked_before_first_candidate_push`. The candidate ledger still parses as a
+  chain, preserves red, interrupted and refused rows, and contains no
+  `receipts_closed` row. Exact-head validation, hosted tail observation,
+  closure verification and receipt replacement remain later steps, not missing
+  evidence to backfill.
+- **Exact wave-25 evidence re-evaluated.** The successor lane does not repeat
+  the wave-25 integration report's cutoff-pending validation state. It uses the
+  terminal completed hosted run `48049938119` of exact wave-25 integrated head
+  `888beb69f653aeb1b3b4a30112df14af17df563c`. The worker only collected the
+  already-completed GitHub Actions observation and uploaded receipt bytes into
+  `results/closure_posthoc/w25_terminal_green_validation/`; it did not rerun
+  validation. The owning wave-17 endgame script recomputes the pinned run,
+  commit, content hash, job outcomes, step outcomes, test outcomes and stored
+  receipt hashes offline and records the evidence as green for that exact
+  wave-25 head only. It is not evidence for the wave-17 fixed-point candidate,
+  not fixed-point-descendant certification input, not container reproduction,
+  not third-party or independent-operator execution and not wave-17 closure
+  evidence.
+- **Frozen-base bookkeeping.** `results/provenance/frozen_bases.json` appends
+  the wave-25 integrated head `888beb69f653aeb1b3b4a30112df14af17df563c` as the
+  previous integrated head for wave-26 work, as D111 requires of a lane
+  descending from it. This is append-only provenance bookkeeping; it does not
+  close wave 25, edit a frozen file or sealed input, erase the preserved red
+  evidence of earlier heads, or transfer validation into wave 17.
+- **Only lawful worker step executed.** The lawful-action lattice already makes
+  remote reobservation and regeneration of this post hoc evidence the only
+  worker-executable refresh. That step was executed. The worker did not run the
+  recorded candidate push command, push this worker head to the wave branch,
+  resume the fixed point, replace receipts, use archive bytes as current-byte
+  evidence, perform rollback, observe a post-push hosted tail or verify closure.
+- **Sharpened machine-visible blocker.** The endgame artifact is regenerated
+  by `scripts/w17_candidate_push_endgame.py` as schema
+  `malha-w17-candidate-push-endgame/5` under this entry. In addition to the
+  wave-22, wave-23 and wave-24 non-substitution layers, it evaluates the exact
+  wave-25 integrated head this lane descends from. That head is a descendant of
+  the candidate and preserves the same wave-17 ledger bytes, but neither fact
+  certifies it as a fixed-point descendant. The generated artifact records the
+  exact candidate-to-wave-25 diff and control/validation-surface change set
+  rather than transcribing those counts here. Schema 5 explicitly binds the
+  terminal green wave-25 validation evidence while marking it non-transferring
+  to wave-17 closure and non-certifying for any fixed-point descendant. The
+  certification-input filename tripwire remains a conservative negative scan,
+  not a positive certification rule. The worker-executable next step remains
+  `none_evidence_only`; the integration-executable next step remains manual
+  review, merge/fast-forward-only inspection, and then at most one exact
+  candidate push from a checkout whose head is exactly the candidate.
+- **Focused evidence.** Focused validation in this lane is limited to the two
+  owning artifact checks, the focused pytest files
+  `tests/test_w17_closure_resume_admission.py` and
+  `tests/test_w17_candidate_push_endgame.py`, focused Ruff on the changed
+  script/test, and the frozen-base/append-only/decision-metadata/privacy gates.
+  No full test suite, broad validation, exact-head validation rerun,
+  multi-clone reproduction, hosted tail observation, receipt replacement,
+  closure verification, fixed-point resumption, rollback or wave-branch push
+  was run in this worker phase.
+- **Limits.** The pinned wave-17 remote observation remains starting-state
+  evidence, not a live monitor. The wave-25 validation evidence is exact and
+  terminal for the pinned wave-25 integrated head, but it does not validate the
+  wave-17 candidate, certify a descendant, substitute for the first manually
+  reviewed candidate push, close wave 17, make release ordering hold, or create
+  third-party/independent reproduction evidence. This entry does not close any
+  wave or perform an owner action.
+
+Reversal clause: delete this entry; restore
+`scripts/w17_candidate_push_endgame.py`,
+`tests/test_w17_candidate_push_endgame.py`,
+`results/closure_posthoc/w17_candidate_push_endgame.*`,
+`results/closure_posthoc/w17_execution_resume_admission.*` and
+`results/closure_posthoc/w17_execution_resume_remote_observation.json` to their
+immediately preceding bytes; remove
+`results/closure_posthoc/w25_terminal_green_validation/`; and remove the
+wave-25 append from `results/provenance/frozen_bases.json` when no other
+retained wave-26 work requires that bookkeeping. Reversal removes only this
+post hoc reevaluation, exact-evidence intake and blocker sharpening; it does
+not rewrite the wave-17 ledger, delete red, interrupted, refused or green
+evidence as evidence, validate or close a wave, replace a receipt, use archive
+bytes as current-byte evidence, move a remote ref or perform an owner action.

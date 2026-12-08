@@ -80,8 +80,8 @@ def test_wave22_descendant_non_substitution_is_machine_visible() -> None:
 
 def test_wave23_descendant_non_substitution_is_machine_visible() -> None:
     data = artifact()
-    assert data["schema"] == "malha-w17-candidate-push-endgame/4"
-    assert data["decision"] == "D334"
+    assert data["schema"] == "malha-w17-candidate-push-endgame/5"
+    assert data["decision"] == "D338"
     wave23 = data["wave23_reevaluation"]
     assert wave23["wave23_integrated_head"] == "811a912bd6594648034bf5be738e4c2973ff6bb4"
     assert wave23["wave23_integrated_head_is_descendant_of_candidate"] is True
@@ -128,6 +128,59 @@ def test_wave24_descendant_non_substitution_is_machine_visible() -> None:
     assert wave24["accepted_as_certified_fixedpoint_descendant_by_this_gate"] is False
     assert wave24["substitutes_for_exact_candidate_push"] is False
     assert wave24["exact_head_green_evidence_transfers_to_wave17_closure"] is False
+
+
+def test_wave25_terminal_green_validation_does_not_substitute_or_transfer() -> None:
+    data = artifact()
+    wave25 = data["wave25_reevaluation"]
+    assert wave25["wave25_integrated_head"] == "888beb69f653aeb1b3b4a30112df14af17df563c"
+    assert wave25["wave25_integrated_head_is_descendant_of_candidate"] is True
+    assert wave25["wave25_integrated_head_is_ancestor_of_this_worktree"] is True
+    assert wave25["wave17_ledger_bytes_equal_candidate_at_wave25"] is True
+    assert wave25["candidate_to_wave25_diff"]["commits"] == 254
+    assert wave25["candidate_to_wave25_diff"]["merge_commits"] == 58
+    assert wave25["candidate_to_wave25_diff"]["file_count"] == 401
+    assert wave25["candidate_to_wave25_diff"]["frozen_or_sealed_paths"] == []
+    control = wave25["fixedpoint_control_surface_changes"]
+    assert control["results_ci_python_files"] is True
+    assert control["changed_count"] == 108
+    assert ".github/workflows/repro-pool-container-w25-exactw24-full.yml" in control["changed_paths"]
+    assert "scripts/hosted_validation_w25_trigger_red_evidence.py" in control["changed_paths"]
+    assert "scripts/w17_candidate_push_endgame.py" in control["changed_paths"]
+    assert "tests/test_w17_candidate_push_endgame.py" in control["changed_paths"]
+    assert "Makefile" in control["changed_paths"]
+    assert wave25["certified_descendant_input_filename_candidates"] == []
+    assert wave25["accepted_as_certified_fixedpoint_descendant_by_this_gate"] is False
+    assert wave25["substitutes_for_exact_candidate_push"] is False
+    assert wave25["exact_head_green_evidence_transfers_to_wave17_closure"] is False
+
+    green = wave25["terminal_green_validation"]
+    assert green["run_id"] == 48049938119
+    assert green["integrated_head"] == wave25["wave25_integrated_head"]
+    assert green["verdict"] == "green"
+    assert green["tests_verdict"] == "green"
+    assert green["run_conclusion"] == "success"
+    assert green["jobs_not_succeeded"] == []
+    assert green["other_runs_of_the_commit_not_green"] == []
+    assert green["failing_tests"] == []
+    assert green["steps_not_passed"] == []
+    assert green["counts_as"]["green_validation_evidence_at_wave25_integrated_head"] is True
+    assert green["counts_as"]["wave17_closure_evidence"] is False
+    assert green["counts_as"]["fixedpoint_descendant_certification_input"] is False
+    assert green["boundary"]["exact_head_green_validation_does_not_transfer_to_wave17_closure"] is True
+    tiers = {x["tier"]: x for x in green["tiers"]}
+    assert tiers["extended"]["sha256"] == "16eab1f4c393155de18cb437cfc44322831061937b18206739046ff9c97a12f6"
+    assert tiers["full"]["sha256"] == "6d463d7bb5d47d695eca85110208177d89ad6e6b5a368b02bab25170d7555f30"
+    assert tiers["extended"]["tests"] == {
+        "collected": 3228, "passed": 3226, "failed": [], "errors": [], "skipped": 2
+    }
+    assert tiers["full"]["tests"] == {
+        "collected": 3228, "passed": 3228, "failed": [], "errors": [], "skipped": 0
+    }
+    blocker = data["exact_machine_visible_blocker"]["wave25_terminal_green_validation"]
+    assert blocker["verdict"] == "green"
+    assert blocker["transfers_to_wave17_closure"] is False
+    assert blocker["certifies_fixedpoint_descendant"] is False
 
 
 def test_lawful_action_lattice_leaves_worker_with_evidence_only() -> None:
@@ -199,8 +252,12 @@ def test_rendering_keeps_blocker_overlap_and_negative_evidence_visible() -> None
     assert "Why the wave-22 descendant does not substitute" in text
     assert "Why the wave-23 descendant does not substitute either" in text
     assert "Why the wave-24 descendant does not substitute either" in text
+    assert "Why terminal green wave-25 validation still does not substitute" in text
+    assert "terminal green exact-head validation evidence for wave 25 only" in text
+    assert "not wave-17 closure evidence" in text
     assert "Lawful action lattice" in text
     assert "changes\n**60** fixed-point control" in text
     assert "candidate-to-wave-23 move changes\n**78**" in text
     assert "candidate-to-wave-24 move changes\n**93**" in text
+    assert "candidate-to-wave-25 move changes\n**108**" in text
     assert "push this worker head to wave 17: lawful **False**" in text

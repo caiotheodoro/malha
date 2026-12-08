@@ -452,10 +452,26 @@ def receipt_integrity(tier: str, data: bytes, pin: dict, content: str) -> list[s
     return bad
 
 
+def run_job_state(run: dict) -> str:
+    """`green`, `not_green` or `jobs_unobserved` for one run.
+
+    Older stored observations carry job detail only for the pinned run and use an empty
+    list as a collection omission for every other run. Such a successful non-validation
+    workflow is not evidence of failure, but it is not shown green either. Fresh intake
+    sets `jobs_observed` after asking the API for that run's jobs, so an empty list there
+    really is a run with no successful job evidence.
+    """
+    if run.get("status") != "completed" or run.get("conclusion") != "success":
+        return "not_green"
+    jobs = run.get("jobs")
+    observed = run.get("jobs_observed") is True or bool(jobs)
+    if not observed:
+        return "jobs_unobserved"
+    return "green" if jobs and all(j.get("conclusion") == "success" for j in jobs) else "not_green"
+
+
 def run_green(run: dict) -> bool:
-    return (run.get("status") == "completed" and run.get("conclusion") == "success"
-            and bool(run.get("jobs"))
-            and all(j.get("conclusion") == "success" for j in run.get("jobs", [])))
+    return run_job_state(run) == "green"
 
 
 def judge(runs: list[dict], receipts: dict[str, bytes], pin: dict, content: str) -> dict:
@@ -484,13 +500,20 @@ def judge(runs: list[dict], receipts: dict[str, bytes], pin: dict, content: str)
     failing = sorted({n for t in stored if t["tests"] for n in t["tests"]["failed"] + t["tests"]["errors"]})
     tests_verdict = ("red" if any(not t["tests_green"] for t in stored)
                      else "green" if len(stored) == len(tiers) else "not_recorded")
-    green = (run_green(run) and all(run_green(r) for r in others)
+    other_states = {r.get("id"): run_job_state(r) for r in others}
+    green = (run_green(run) and all(state == "green" for state in other_states.values())
              and all(t["green"] and t["tests_green"] for t in tiers))
+    not_green = sorted(rid for rid, state in other_states.items() if state == "not_green")
+    unobserved = sorted(rid for rid, state in other_states.items() if state == "jobs_unobserved")
     return {"verdict": "green" if green else "red", "tests_verdict": tests_verdict,
             "run_conclusion": run.get("conclusion"),
             "jobs_not_succeeded": [j.get("name") for j in run.get("jobs", [])
                                    if j.get("conclusion") != "success"],
-            "other_runs_of_the_commit_not_green": [r.get("id") for r in others if not run_green(r)],
+            "other_runs_of_the_commit_not_green": not_green,
+            "other_runs_of_the_commit_jobs_unobserved": unobserved,
+            "other_runs_of_the_commit_not_shown_green": sorted(not_green + unobserved),
+            "other_runs_of_the_commit_green": sorted(rid for rid, state in other_states.items()
+                                                     if state == "green"),
             "failing_tests": failing,
             "steps_not_passed": sorted({s for t in stored for s in t["steps_not_passed"]}),
             "tiers": tiers}
@@ -512,9 +535,11 @@ def collect(pin: dict, api, download, remote_head: str | None, now: str,
     listed = api(f"/repos/{ci.REPO}/actions/runs?head_sha={final}&per_page=100")
     heads = {r.get("id"): r for r in listed.get("workflow_runs", []) if r.get("head_sha") == final}
     heads.setdefault(one.get("id"), one)
-    runs = [{**{k: r.get(k) for k in ci.RUN_KEYS},
-             **(fe._detail(rid, api) if r.get("id") == rid else {"jobs": [], "artifacts": []})}
-            for r in heads.values()]
+    runs = []
+    for r in heads.values():
+        detail = fe._detail(r.get("id"), api)
+        detail["jobs_observed"] = True
+        runs.append({**{k: r.get(k) for k in ci.RUN_KEYS}, **detail})
     run = next((r for r in runs if r["id"] == rid), None)
     problems += run_integrity(run, pin)
     if problems:                               # no artifact of a run that is refused is read
@@ -688,7 +713,10 @@ def evidence(wave: str, ci_dir: Path = HERE) -> dict:
                         "which no hosted tier uploads")
     j = judge(runs, files, pin, content)
     out.update({k: j[k] for k in ("tests_verdict", "run_conclusion", "jobs_not_succeeded",
-                                  "other_runs_of_the_commit_not_green", "failing_tests",
+                                  "other_runs_of_the_commit_not_green",
+                                  "other_runs_of_the_commit_jobs_unobserved",
+                                  "other_runs_of_the_commit_not_shown_green",
+                                  "other_runs_of_the_commit_green", "failing_tests",
                                   "steps_not_passed", "tiers")})
     for t in out["tiers"]:
         if t["receipt_stored"]:

@@ -49,6 +49,9 @@
   "fresh-clone"
  ],
  "other_runs_of_the_commit_not_green": [],
+ "other_runs_of_the_commit_jobs_unobserved": [],
+ "other_runs_of_the_commit_not_shown_green": [],
+ "other_runs_of_the_commit_green": [],
  "failing_tests": [
   "tests.test_final_head_export::test_the_committed_store_holds_and_its_rehearsal_is_about_it",
   "tests.test_thirdparty_execution_proof::test_check_cli_is_offline_green",

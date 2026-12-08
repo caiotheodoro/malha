@@ -24,6 +24,10 @@ def test_the_stored_red_validation_binding_is_current_and_exactly_scoped():
     assert BINDING["run"]["commit"] == "8f7e23f1f43065fb82fa0e6718d68e03e39b50bb"
     assert BINDING["run"]["branch"] == H.BRANCH
     assert set(BINDING["jobs_not_succeeded"]) == {"fresh-clone", "fresh-clone-tex"}
+    assert BINDING["other_runs_of_the_commit_not_green"] == []
+    assert BINDING["other_runs_of_the_commit_jobs_unobserved"] == [48030398149]
+    assert BINDING["other_runs_of_the_commit_not_shown_green"] == [48030398149]
+    assert BINDING["other_runs_of_the_commit_green"] == []
     assert len(BINDING["tiers"]) == 2
     assert all(t["receipt_stored"] is True for t in BINDING["tiers"])
     assert all(t["commit"] == BINDING["run"]["commit"] for t in BINDING["tiers"])

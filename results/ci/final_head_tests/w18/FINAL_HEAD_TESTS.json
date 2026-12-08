@@ -49,6 +49,9 @@
   "fresh-clone-tex"
  ],
  "other_runs_of_the_commit_not_green": [],
+ "other_runs_of_the_commit_jobs_unobserved": [],
+ "other_runs_of_the_commit_not_shown_green": [],
+ "other_runs_of_the_commit_green": [],
  "failing_tests": [
   "tests.test_arxiv_package::test_committed_manifest_matches_the_paper_sources",
   "tests.test_hf_offline_proof::test_check_refuses_a_forged_receipt_stale_builders_and_a_dropped_residual",

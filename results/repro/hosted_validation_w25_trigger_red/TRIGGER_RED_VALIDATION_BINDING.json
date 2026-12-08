@@ -5,7 +5,7 @@
  "what": "offline binding of the ordinary repro workflow's completed red hosted validation run at the exact wave-25 trigger commit",
  "generator": {
   "path": "scripts/hosted_validation_w25_trigger_red_evidence.py",
-  "sha256": "6d089fa99a0ca5033170472fda9b7a2e3b55f91f19647359b2473793e869bfaa"
+  "sha256": "0d0350e5cc64ad991926f075e292a22c8f52ba8e2f0ef5823b14b9d557cbbfba"
  },
  "observation": {
   "path": "results/repro/hosted_validation_w25_trigger_red/final_push_observation.json",
@@ -27,9 +27,14 @@
   "fresh-clone",
   "fresh-clone-tex"
  ],
- "other_runs_of_the_commit_not_green": [
+ "other_runs_of_the_commit_not_green": [],
+ "other_runs_of_the_commit_jobs_unobserved": [
   48030398149
  ],
+ "other_runs_of_the_commit_not_shown_green": [
+  48030398149
+ ],
+ "other_runs_of_the_commit_green": [],
  "failing_tests": [
   "tests.test_final_head_export::test_the_committed_store_holds_and_its_rehearsal_is_about_it",
   "tests.test_frozen_base::test_committed_record_against_this_clone",
@@ -124,11 +129,13 @@
   "red_evidence_is_not_green_validation": true,
   "ordinary_repro_failure_does_not_negate_separate_container_reproduction_scope": true,
   "container_success_does_not_make_this_validation_run_green": true,
-  "point_in_time_remote_head_observation_is_not_a_current_branch_claim": true
+  "point_in_time_remote_head_observation_is_not_a_current_branch_claim": true,
+  "successful_nonvalidation_runs_with_unobserved_jobs_are_not_misnamed_not_green": true
  },
  "reading": [
   "This is byte-stored hosted red validation evidence of the exact wave-25 worker trigger commit, not a validation pass.",
   "The ordinary repro workflow failed in both hosted tiers at that trigger commit; the separate exact-wave-24 container workflow succeeded with a deliberately narrower full-pool container scope.",
-  "Neither hosted result may be silently substituted for the other: validation red evidence is not container reproduction evidence, and container reproduction is not whole-repository validation evidence."
+  "Neither hosted result may be silently substituted for the other: validation red evidence is not container reproduction evidence, and container reproduction is not whole-repository validation evidence.",
+  "The legacy observation did not carry job detail for non-pinned runs. The successful container workflow is therefore jobs-unobserved/not-shown-green, never misnamed not-green; fresh intake now reads job detail for every run of the commit."
  ]
 }

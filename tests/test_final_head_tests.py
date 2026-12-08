@@ -64,8 +64,9 @@ def _zip(data: bytes) -> bytes:
 class Hosted:
     """The REST answers of the pinned run, built from the committed observation."""
 
-    def __init__(self, red: bool = True, **over):
+    def __init__(self, red: bool = True, others: list[dict] | None = None, **over):
         self.run = copy.deepcopy(next(r for r in OBS["runs"] if r["id"] == RID))
+        self.others = copy.deepcopy(others or [])
         self.receipts = {n: (_red(b) if red else b) for n, b in STORED.items()}
         if red:
             self.run["conclusion"] = "failure"
@@ -77,16 +78,26 @@ class Hosted:
                      if a["name"] == fe.ARTIFACT_PREFIX[t] + FINAL}
         self.downloads = []
 
+    def _top(self, run: dict) -> dict:
+        return {k: run.get(k) for k in ci.RUN_KEYS}
+
+    def _run(self, run_id: int) -> dict:
+        if run_id == RID:
+            return self.run
+        return next(r for r in self.others if r["id"] == run_id)
+
     def api(self, path: str) -> dict:
-        top = {k: self.run.get(k) for k in ci.RUN_KEYS}
+        top = self._top(self.run)
         if path.endswith(f"/actions/runs/{RID}"):
             return top
         if "head_sha=" in path:
-            return {"workflow_runs": [top]}
-        if path.endswith("/jobs?per_page=100"):
-            return {"jobs": [{**j, "labels": [j.get("runner_os_label")]} for j in self.run["jobs"]]}
-        if path.endswith("/artifacts?per_page=100"):
-            return {"artifacts": [{**a, "digest": None} for a in self.run["artifacts"]]}
+            return {"workflow_runs": [top] + [self._top(r) for r in self.others]}
+        m = re.search(r"/actions/runs/(\d+)/(jobs|artifacts)\?per_page=100$", path)
+        if m:
+            run = self._run(int(m.group(1)))
+            if m.group(2) == "jobs":
+                return {"jobs": [{**j, "labels": [j.get("runner_os_label")]} for j in run.get("jobs", [])]}
+            return {"artifacts": [{**a, "digest": None} for a in run.get("artifacts", [])]}
         raise AssertionError(path)
 
     def download(self, artifact_id: int) -> bytes:
@@ -387,6 +398,42 @@ def test_an_archived_wave_in_neither_table_fails_both_checks(monkeypatch):
     assert ft.coverage_problems(archive) == []
     early = {"w7": {"branch": "b", "integrated_head": "7" * 40}}
     assert ft.coverage_problems(early) == []                 # before the first stored run
+
+
+def test_other_run_classification_is_job_aware_and_legacy_empty_jobs_are_not_misnamed():
+    pinned = {"id": RID, "head_sha": FINAL, "status": "completed", "conclusion": "failure",
+              "jobs": [{"name": "fresh-clone", "conclusion": "failure"}]}
+    legacy_success = {"id": RID + 1, "head_sha": FINAL, "status": "completed",
+                      "conclusion": "success", "jobs": []}
+    detailed_success = {"id": RID + 2, "head_sha": FINAL, "status": "completed",
+                        "conclusion": "success", "jobs_observed": True,
+                        "jobs": [{"name": "container", "conclusion": "success"}]}
+    detailed_failure = {"id": RID + 3, "head_sha": FINAL, "status": "completed",
+                        "conclusion": "success", "jobs_observed": True,
+                        "jobs": [{"name": "container", "conclusion": "failure"}]}
+    j = ft.judge([pinned, legacy_success, detailed_success, detailed_failure], {}, PIN, "0" * 64)
+    assert j["other_runs_of_the_commit_not_green"] == [RID + 3]
+    assert j["other_runs_of_the_commit_jobs_unobserved"] == [RID + 1]
+    assert j["other_runs_of_the_commit_not_shown_green"] == sorted([RID + 1, RID + 3])
+    assert j["other_runs_of_the_commit_green"] == [RID + 2]
+    assert RID + 1 not in j["other_runs_of_the_commit_not_green"]
+
+
+def test_fresh_collect_observes_the_jobs_of_other_runs_of_the_commit():
+    other = copy.deepcopy(next(r for r in OBS["runs"] if r["id"] == RID))
+    other.update(id=RID + 10, path=".github/workflows/repro-pool-container.yml",
+                 conclusion="success", artifacts=[])
+    other["jobs"] = [{"name": "hosted-container", "status": "completed", "conclusion": "success",
+                      "started_at": None, "completed_at": None, "runner_os_label": "ubuntu-24.04",
+                      "steps": []}]
+    h = Hosted(others=[other])
+    obs, _files = ft.collect(PIN, h.api, h.download, FINAL, NOW, WAVE)
+    got = next(r for r in obs["runs"] if r["id"] == RID + 10)
+    assert got["jobs_observed"] is True
+    assert [j["name"] for j in got["jobs"]] == ["hosted-container"]
+    j = ft.judge(obs["runs"], _files, PIN, ci.content_tree_sha256(FINAL))
+    assert j["other_runs_of_the_commit_green"] == [RID + 10]
+    assert j["other_runs_of_the_commit_not_green"] == []
 
 
 def test_the_wave18_exact_head_red_run_is_stored_and_disclosed_as_failure_evidence():

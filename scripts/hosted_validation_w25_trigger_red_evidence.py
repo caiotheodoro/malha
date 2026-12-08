@@ -136,6 +136,9 @@ def build_binding() -> dict:
         "tests_verdict": j.get("tests_verdict"),
         "jobs_not_succeeded": j.get("jobs_not_succeeded"),
         "other_runs_of_the_commit_not_green": j.get("other_runs_of_the_commit_not_green"),
+        "other_runs_of_the_commit_jobs_unobserved": j.get("other_runs_of_the_commit_jobs_unobserved"),
+        "other_runs_of_the_commit_not_shown_green": j.get("other_runs_of_the_commit_not_shown_green"),
+        "other_runs_of_the_commit_green": j.get("other_runs_of_the_commit_green"),
         "failing_tests": j.get("failing_tests"),
         "steps_not_passed": j.get("steps_not_passed"),
         "tiers": tiers,
@@ -153,11 +156,13 @@ def build_binding() -> dict:
             "ordinary_repro_failure_does_not_negate_separate_container_reproduction_scope": True,
             "container_success_does_not_make_this_validation_run_green": True,
             "point_in_time_remote_head_observation_is_not_a_current_branch_claim": True,
+            "successful_nonvalidation_runs_with_unobserved_jobs_are_not_misnamed_not_green": True,
         },
         "reading": [
             "This is byte-stored hosted red validation evidence of the exact wave-25 worker trigger commit, not a validation pass.",
             "The ordinary repro workflow failed in both hosted tiers at that trigger commit; the separate exact-wave-24 container workflow succeeded with a deliberately narrower full-pool container scope.",
             "Neither hosted result may be silently substituted for the other: validation red evidence is not container reproduction evidence, and container reproduction is not whole-repository validation evidence.",
+            "The legacy observation did not carry job detail for non-pinned runs. The successful container workflow is therefore jobs-unobserved/not-shown-green, never misnamed not-green; fresh intake now reads job detail for every run of the commit.",
         ],
     }
 
@@ -219,6 +224,10 @@ def semantic_problems(binding: dict) -> list[str]:
         bad.append("the red validation evidence has no failing tests")
     if set(j.get("jobs_not_succeeded") or []) != {"fresh-clone", "fresh-clone-tex"}:
         bad.append("the red run does not show both hosted validation jobs not succeeding")
+    if 48030398149 in (j.get("other_runs_of_the_commit_not_green") or []):
+        bad.append("the successful container workflow is misclassified as a not-green run")
+    if 48030398149 not in (j.get("other_runs_of_the_commit_jobs_unobserved") or []):
+        bad.append("the legacy container workflow row is not classified as job-unobserved")
     counts = binding.get("counts_as") or {}
     for key, want in (
         ("completed_hosted_validation_run_evidence_at_trigger_commit", True),
@@ -235,7 +244,8 @@ def semantic_problems(binding: dict) -> list[str]:
     for key in ("red_evidence_is_not_green_validation",
                 "ordinary_repro_failure_does_not_negate_separate_container_reproduction_scope",
                 "container_success_does_not_make_this_validation_run_green",
-                "point_in_time_remote_head_observation_is_not_a_current_branch_claim"):
+                "point_in_time_remote_head_observation_is_not_a_current_branch_claim",
+                "successful_nonvalidation_runs_with_unobserved_jobs_are_not_misnamed_not_green"):
         if boundary.get(key) is not True:
             bad.append(f"evidence boundary does not keep {key} true")
     return sorted(set(bad))

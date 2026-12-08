@@ -174,7 +174,7 @@ def test_static_preflight_has_a_passing_v1_rederivation_row():
     assert row["status"] == "pass"
 
 
-def test_observation_triage_is_generated_for_every_known_row_and_keeps_the_two_real_defects_distinct():
+def test_observation_triage_is_generated_for_every_known_row_and_keeps_the_real_defects_distinct():
     m = _load()
     report = json.loads(m.REPORT.read_text())
     rows = {r["check"]: r for r in report["checks"]}
@@ -192,10 +192,44 @@ def test_observation_triage_is_generated_for_every_known_row_and_keeps_the_two_r
     assert type3["current_status"] == "pass"
     assert rows[type3["check"]]["detail"] == []
 
+    links = by_class["machine_measurement_repaired"]
+    assert links["current_status"] == "pass"
+    assert links["defect"] == "yes_machine_measurement_defect_repaired"
+    assert rows[links["check"]]["detail"]["link_annotations"] > 0
+    assert rows[links["check"]]["detail"]["object_stream_errors"] == []
+
     hyphen = by_class["real_cosmetic_defect_unrepaired"]
     assert hyphen["current_status"] == "note"
     assert hyphen["defect"] == "yes_cosmetic_not_scientific"
     assert rows[hyphen["check"]]["detail"]["hyphen"] > 0
+
+
+def test_pdf_link_scanner_reads_flate_object_streams_and_fails_closed_on_bad_streams(tmp_path):
+    import zlib
+
+    m = _load()
+    first_object = b"<</Type/Annot/Subtype/Link/A<</S/URI>>>>"
+    second_object = b"<</Type/Annot/Subtype/URI>>"
+    offsets = [0, len(first_object)]
+    header = f"11 0 12 {offsets[1]} ".encode()
+    decoded = header + first_object + second_object
+    payload = zlib.compress(decoded)
+    data = (b"%PDF-1.5\n1 0 obj\n"
+            + f"<</Type/ObjStm/N 2/First {len(header)}/Length {len(payload)}/Filter/FlateDecode>>\n".encode()
+            + b"stream\n" + payload + b"\nendstream\nendobj\n%%EOF\n")
+    pdf = tmp_path / "links.pdf"
+    pdf.write_bytes(data)
+    scan = m.pdf_link_annotation_scan(pdf)
+    assert scan["object_stream_errors"] == []
+    assert scan["compressed_objects_scanned"] == 2
+    assert scan["annotation_objects"] == 2
+    assert scan["link_annotations"] == 1
+
+    bad = tmp_path / "bad.pdf"
+    bad.write_bytes(data.replace(payload, b"not-zlib"))
+    scan = m.pdf_link_annotation_scan(bad)
+    assert scan["object_stream_errors"]
+    assert scan["link_annotations"] == 0
 
 
 def test_figure_5_pdf_has_embedded_truetype_outlines_and_no_type3_font():

@@ -586,10 +586,18 @@
       "status": "note"
     },
     {
-      "check": "PDF link annotations (uncompressed objects only; pdfTeX would warn of a missing destination, and the log has no warning)",
-      "detail": 0,
+      "check": "PDF link annotations: object-stream-aware scan finds hyperlinks (pdfTeX would warn of a missing destination, and the log has no warning)",
+      "detail": {
+        "annotation_objects": 249,
+        "compressed_objects_scanned": 881,
+        "indirect_object_records_scanned": 1067,
+        "link_annotations": 249,
+        "object_stream_errors": [],
+        "object_streams_seen": 9,
+        "scanner_scope": "unencrypted pdfTeX indirect objects and Flate object streams; references are not resolved"
+      },
       "group": "navigation",
-      "status": "note"
+      "status": "pass"
     },
     {
       "check": "arXiv manifest matches the tracked sources (verify_arxiv_package.py --static)",
@@ -908,11 +916,11 @@
         "disposition": "This is a count, not a requirement. The gating navigation checks are that sections have bookmarks and references resolve."
       },
       {
-        "check": "PDF link annotations (uncompressed objects only; pdfTeX would warn of a missing destination, and the log has no warning)",
-        "classification": "measurement_limitation",
-        "current_status": "note",
-        "defect": "no",
-        "disposition": "The raw scan sees only uncompressed objects. Zero raw hits in a compressed PDF is not evidence of missing links; the meaningful control is the absence of missing-destination warnings."
+        "check": "PDF link annotations: object-stream-aware scan finds hyperlinks (pdfTeX would warn of a missing destination, and the log has no warning)",
+        "classification": "machine_measurement_repaired",
+        "current_status": "pass",
+        "defect": "yes_machine_measurement_defect_repaired",
+        "disposition": "The earlier raw byte scan saw only uncompressed objects, so zero hits in this compressed PDF were not evidence either way. The scanner now decompresses pdfTeX object streams and counts Link annotation objects; missing-destination warnings remain a separate gated log check."
       },
       {
         "check": "fonts: Type 3 (bitmap or procedure fonts; here from figure files, embedded)",

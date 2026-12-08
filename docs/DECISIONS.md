@@ -26411,3 +26411,104 @@ erase or rewrite stored red or green evidence as evidence, erase the exact
 wave-25 hosted container receipt, close or validate any wave, execute
 reproduction or an experiment, adjudicate a false positive, make an owner
 decision, or perform a release, tag, upload, publication or pull-request action.
+
+## D351 — wave-27 lane `hfexactfinalhead-arxivpreflight-residual-endgame` — POST HOC: terminal red wave-26 exact-head evidence is byte-stored, exact release/HF alignment is negatively bound, and the arXiv link-annotation measurement is repaired without publication, upload, tag or owner decision (2026-12-08)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider or model was called, no owner
+decision, human adjudication, external attestation, tag, upload, publication,
+arXiv submission or pull request was made, and no registered point, interval,
+decision or scientific status changes. The lane pushed only its own worker
+branch. It did not move `main`, a release ref, an integrated branch or the
+wave-17 branch.
+
+- **Frozen-base bookkeeping.** `results/provenance/frozen_bases.json` appends
+  the wave-26 integrated head `537ea1fefc3de9433682fb43659dba851e30799f` as the
+  previous integrated head for wave-27 work, by the owning append-only mechanism.
+  This is provenance bookkeeping only: it neither validates that head nor erases
+  its terminal red validation evidence, and it edits no frozen file or sealed
+  input.
+- **Verifier finding addressed without closure.** The wave-26 independent
+  verifier report is authoritative for this lane: the release/HF artifacts
+  intentionally name ancestor source `ff47424db0b703f8fad47f864426ba9cdaf36010`,
+  not exact-final-head publication evidence, and arXiv preflight still carried
+  non-gating residual observations. This lane repairs only a real machine
+  measurement defect and makes the provenance boundary machine-explicit. It
+  does not republish, rebuild, retag or redescribe the release/HF artifacts,
+  and it does not close the publication boundary: no byte-exact final-head
+  publication artifact exists.
+- **Terminal red exact-head intake.** `scripts/hosted_validation_w26_exactfinalhead_red_evidence.py`
+  read only the GitHub REST API for completed run `48109241008` of the exact
+  wave-26 integrated head. It validated the artifact zip digest and receipt
+  commit/content pins and byte-stored the full-tier validation receipt under
+  `results/repro/hosted_validation_w26_exactfinalhead_red/`; the extended-tier
+  receipt remains honestly absent because that job did not produce one. The
+  generated binding recomputes the red verdict, failing-test names, failed step
+  and unsuccessful jobs from the stored bytes and observation. Those details
+  remain visible rather than being hidden, averaged over or converted into
+  green evidence. This is exact-wave-26 hosted validation evidence only: it is
+  not evidence for this later worker commit, not container reproduction, not
+  third-party or independent execution, not release-order closure and not
+  publication evidence.
+- **Exact-final-head/release residual binding.**
+  `scripts/w26_exactfinalhead_arxiv_residual.py` writes
+  `results/release/w26_exactfinalhead_arxiv_residual.json` and
+  `docs/W26_EXACTFINALHEAD_ARXIV_RESIDUAL.md`. It reads immutable git objects
+  through the existing exact-final-head alignment machinery, the byte-stored
+  red binding and the generated arXiv preflight report. The measured wave-26
+  relation is negative and is reported as such: the indexes at the exact head
+  both name the ff474 ancestor, the head descends from it, but the D107 source
+  and packaged-tree equality conditions do not hold for that later head. The
+  artifact therefore strengthens rather than weakens the boundary that the
+  committed release/HF artifacts are not exact-final-head publication evidence.
+  The two generated output paths are exactly named release-derived downstream
+  evidence in `scripts/release_ordering.py`; the hosted receipt inputs remain
+  outside that exception.
+- **Real arXiv machine defect repaired.** The preflight's old link-annotation
+  row scanned raw PDF bytes and explicitly could not see annotations compressed
+  inside pdfTeX object streams. `scripts/paper_preflight.py` now decodes Flate
+  object streams by their object-stream dictionaries, counts Link annotation
+  objects fail-closed when a stream cannot be decoded, and keeps the existing
+  missing-destination log gate separate. The generated preflight is refreshed;
+  the former measurement-limitation observation is now a passing machine check.
+- **Residuals intentionally not rewritten.** Complete generated macro families
+  remain derivation artifacts in the paper tree while the arXiv package's
+  output-invariant pruning is separately gated. The ancestor-source release-index
+  diff remains an intentional evidence boundary, not a current-package defect.
+  Hyphen-for-minus typography in generated numeric tables remains visible as a
+  real cosmetic defect: this lane does not rewrite table bytes whose byte-copy
+  relation to frozen result trees is a provenance control, and it does not use
+  a typesetting hook to make the PDF disagree with the generated bytes. No
+  scientific result or sealed input moves.
+- **Focused evidence.** Worker-phase validation is limited to the owning
+  artifact checks, focused pytest files for the changed intake/residual/preflight
+  machinery, focused Ruff/py_compile checks, the frozen-base/append-only/
+  decision-metadata/privacy gates, and the lane-scoped paper preflight rebuild.
+  The hosted API use was read-only artifact intake of an already completed run,
+  not a validation run. No full test suite, broad validation, multi-shard
+  dataset mutation test, multi-clone reproduction, container experiment or
+  SDE/torch job is claimed by this entry.
+- **Boundary.** This lane does not close release ordering, wave 17, wave 26 or
+  any other wave; does not repair the eight generated-cascade failures recorded
+  by the terminal red wave-26 receipt; does not validate the later worker head;
+  does not start or mutate a hosted run; does not rebuild release/HF artifacts;
+  does not upload; does not make an owner decision; and does not prepare or make
+  an arXiv submission. The red evidence remains red evidence.
+
+Reversal clause: delete this entry; restore `scripts/paper_preflight.py`,
+`tests/test_paper_preflight.py`, `scripts/release_ordering.py`,
+`results/provenance/frozen_bases.json` and the generated paper/arXiv downstream
+files to their wave-26 integrated forms; remove
+`scripts/hosted_validation_w26_exactfinalhead_red_evidence.py`,
+`tests/test_hosted_validation_w26_exactfinalhead_red_evidence.py`,
+`results/repro/hosted_validation_w26_exactfinalhead_red/`,
+`scripts/w26_exactfinalhead_arxiv_residual.py`,
+`tests/test_w26_exactfinalhead_arxiv_residual.py`,
+`results/release/w26_exactfinalhead_arxiv_residual.json` and
+`docs/W26_EXACTFINALHEAD_ARXIV_RESIDUAL.md`. Reversal removes only this post hoc
+intake, measurement repair and binding; it does not rewrite the external hosted
+run, erase red or green evidence as evidence, alter frozen files or sealed
+inputs, validate or close a wave, rebuild or upload an artifact, make an owner
+decision, or perform a tag, publication, arXiv or pull-request action.

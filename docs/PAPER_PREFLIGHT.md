@@ -10,7 +10,7 @@ compared here: these are checks of the document and its package.
 - Built: 61 pages, 6 figures, 40 tables; page size 612 x 792 pts (letter)
 - Engines: pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian); pdftotext version 22.02.0
 
-Checks: 56 pass, 0 fail, 10 observations (an observation gates nothing).
+Checks: 57 pass, 0 fail, 9 observations (an observation gates nothing).
 
 ## Observation triage
 
@@ -28,7 +28,7 @@ becomes a pass/fail check here, and no failure elsewhere is reclassified.
 | note | no_current_package_defect | intentional_evidence_boundary | release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper) | A non-empty diff correctly means an ancestor release index does not describe this paper. That preserves the open publication-evidence boundary; it is not a defect in the current arXiv package. |
 | note | cosmetic_only | accepted_typesetting_tradeoff | log: underfull boxes (loose lines; the source is \sloppy) | The source chooses loose lines over overfull boxes. Underfull boxes are cosmetic and do not affect package reproducibility or scientific content. |
 | note | no | informational_navigation_measure | PDF bookmarks: subsections | This is a count, not a requirement. The gating navigation checks are that sections have bookmarks and references resolve. |
-| note | no | measurement_limitation | PDF link annotations (uncompressed objects only; pdfTeX would warn of a missing destination, and the log has no warning) | The raw scan sees only uncompressed objects. Zero raw hits in a compressed PDF is not evidence of missing links; the meaningful control is the absence of missing-destination warnings. |
+| pass | yes_machine_measurement_defect_repaired | machine_measurement_repaired | PDF link annotations: object-stream-aware scan finds hyperlinks (pdfTeX would warn of a missing destination, and the log has no warning) | The earlier raw byte scan saw only uncompressed objects, so zero hits in this compressed PDF were not evidence either way. The scanner now decompresses pdfTeX object streams and counts Link annotation objects; missing-destination warnings remain a separate gated log check. |
 | pass | yes_when_present | genuine_package_defect_when_present | fonts: Type 3 (bitmap or procedure fonts; here from figure files, embedded) | Type 3 fonts are embedded and compile, but TrueType outlines are the safer arXiv package form. The figure-5 generator now requests TrueType output; this row passes only while no Type 3 font remains. |
 | note | yes_cosmetic_not_scientific | real_cosmetic_defect_unrepaired | typography: negative numbers set with a hyphen instead of a minus sign, by page (all inside generated tables; the prose macros use a minus) | Hyphen-for-minus in generated numeric tables is real typography debt, but the sign and value are unambiguous, so it is not a scientific-content defect. This lane does not rewrite those table bytes because their byte-copy relation to frozen/sealed result trees is a provenance control; repair needs an authorized regeneration cascade that preserves that relation. |
 
@@ -83,7 +83,7 @@ becomes a pass/fail check here, and no failure elsewhere is reclassified.
 | pass | the appendix guide is on the page the introduction names | `39` |
 | pass | every section heading, the reference list included, has a PDF bookmark | `{"bookmarks_level_1": 19, "plus_reference_list": 1, "section_headings_in_source": 18}` |
 | note | PDF bookmarks: subsections | `2` |
-| note | PDF link annotations (uncompressed objects only; pdfTeX would warn of a missing destination, and the log has no warning) | `0` |
+| pass | PDF link annotations: object-stream-aware scan finds hyperlinks (pdfTeX would warn of a missing destination, and the log has no warning) | `{"annotation_objects": 249, "compressed_objects_scanned": 881, "indirect_object_records_scanned": 1067, "link_annotations": 249, "object_stream_errors": [], "object_streams_seen": 9, "scanner_scope": "unencrypted pdfTeX indirect objects and Flate object streams; references are not resolved"}` |
 
 ## package
 

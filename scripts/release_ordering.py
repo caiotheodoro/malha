@@ -140,6 +140,12 @@ PROOF_DOWNSTREAM = (
     # input, a closure layer, a validation receipt or owner authorization.
     "results/release/exact_finalhead_alignment.json",
     "docs/EXACT_FINALHEAD_ALIGNMENT.md",
+    # D351: the wave-26 exact-final-head/arXiv residual binding is release-derived
+    # downstream evidence. It explains the ancestor-source and preflight boundary
+    # after the proof layer; it is not a source input, closure layer, validation
+    # receipt or owner authorization.
+    "results/release/w26_exactfinalhead_arxiv_residual.json",
+    "docs/W26_EXACTFINALHEAD_ARXIV_RESIDUAL.md",
 )
 # These files are release-derived evidence, not a D107 layer and not source. They
 # are regenerated after the proof layer and before the CI receipts; their own byte

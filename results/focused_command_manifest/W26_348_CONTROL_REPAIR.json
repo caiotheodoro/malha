@@ -1,0 +1,524 @@
+{
+ "authoritative_wave26_blocker_3": {
+  "exact_text": "**The integration report fails the repository's durable focused-command traceability control.** The numbered-finding mapping itself is exact, but `focused_command_manifest.py validate` exits 1 with `focused_pytest_command_lacks_test_selection`: the 348-test focused-battery claim has no exact selector set or machine-generated manifest in the report. A successor report must either include the exact focused invocation in machine-readable form or cite a conformant manifest, and must not leave only a count.",
+  "sha256": "5140762225e188a2c48e727d4b0a62bd1b2c41f480b4d8d13b5b3152ac8b65fe"
+ },
+ "decision": "D351",
+ "execution_boundary": {
+  "episode_run": false,
+  "external_wave26_reports_edited_in_place": false,
+  "frozen_file_or_sealed_input_edited": false,
+  "historical_348_count_independently_verified": false,
+  "missing_historical_focused_invocation_invented": false,
+  "model_or_provider_called": false,
+  "owner_decision_made": false,
+  "world_built": false
+ },
+ "generated_by": "scripts/w26_focused_command_control_repair.py",
+ "guards": {
+  "report": [
+   {
+    "holds": true,
+    "id": "wave26_blocker_3_is_pinned",
+    "what": "the artifact is anchored in the independent verifier's exact blocking finding"
+   },
+   {
+    "holds": true,
+    "id": "wave26_focused_battery_claim_is_line_locally_recognized",
+    "what": "the count/exit shape is machine-visible even though the invocation is absent"
+   },
+   {
+    "holds": true,
+    "id": "historical_report_fails_for_missing_exact_focused_evidence",
+    "what": "the historical defect remains visible under the accurate durable problem class"
+   },
+   {
+    "holds": true,
+    "id": "broad_nonterminal_pytest_is_not_misclassified_as_focused",
+    "what": "the broad command no longer produces the misleading focused-selection problem"
+   },
+   {
+    "holds": true,
+    "id": "old_focused_selection_problem_is_absent_for_broad_context",
+    "what": "the wave-26 broad command is not treated as a malformed focused command"
+   },
+   {
+    "holds": true,
+    "id": "wave26_report_has_no_machine_manifest_or_selecting_command",
+    "what": "the missing historical evidence is machine-visible rather than invented"
+   },
+   {
+    "holds": true,
+    "id": "wave27_worker_execution_manifest_is_valid_and_exact",
+    "what": "this lane's recorder produced a conformant hash-only direct-execution manifest"
+   },
+   {
+    "holds": true,
+    "id": "successor_snippet_positive_control_passes",
+    "what": "a synthetic successor report citing a valid manifest and machine snippet is conformant"
+   },
+   {
+    "holds": true,
+    "id": "normalized_sources_have_no_email_or_machine_home_shapes",
+    "what": "committed evidence copies do not reintroduce privacy shapes"
+   },
+   {
+    "holds": true,
+    "id": "noninvention_boundary_is_explicit",
+    "what": "the artifact refuses to manufacture the missing historical invocation"
+   }
+  ],
+  "route": "a failed guard requires regeneration by the owning program"
+ },
+ "inputs": {
+  "durable_validator_program": {
+   "normalization": "not applicable",
+   "path": "scripts/focused_command_manifest.py",
+   "sha256": "44d16182285d3e9d35ae9137ca4b06a49761842a75e96ce0c224b43626ee5c70"
+  },
+  "wave25_verifier_normalized_copy_existing_evidence": {
+   "normalization": "existing normalized evidence copy committed for the terminal-green cascade",
+   "path": "results/repro/terminal_validation_w25_green/sources/w25_verifier.normalized.md",
+   "sha256": "2f2f08db8c42d950f7c757f5b14e5e4e1ca556277a906f0e52dc4f109e567f4c"
+  },
+  "wave26_integration_report_normalized_copy": {
+   "normalization": "machine home path prefixes are replaced by `$HOME` and e-mail-shaped strings by `[email-redacted]`",
+   "path": "results/focused_command_manifest/sources/w26_integration.normalized.md",
+   "sha256": "812bcc421eac0997aa315e87a9cf6f245fd1b5b1b5f471ff86645595916ce7b8"
+  },
+  "wave26_verifier_normalized_copy": {
+   "normalization": "machine home path prefixes are replaced by `$HOME` and e-mail-shaped strings by `[email-redacted]`",
+   "path": "results/focused_command_manifest/sources/w26_verifier.normalized.md",
+   "sha256": "b07380e918f4d6443c33a4228778ea8d2a823a4c32e4266ca8a39eff76cc3b7f"
+  },
+  "wave27_worker_direct_execution_manifest": {
+   "normalization": "machine home path prefixes in argv are replaced by `$HOME`; output text is hash-only",
+   "path": "results/focused_command_manifest/W27_WORKER_FOCUSED_RUN.json",
+   "sha256": "442d90a7471fa61816bf24ad539d0e39b2d64e0581c023e1ea1854a1dc3b0c49"
+  }
+ },
+ "lane": "focusedcommand348-manifest-control-repair",
+ "limits": [
+  "the wave-26 integration report is external evidence and is not edited in place",
+  "the normalized copies are reporting evidence inputs, not validation receipts",
+  "the historical 348-test count remains unverified because its exact invocation was not preserved",
+  "the control validates machine traceability, not whether a reported selection was scientifically appropriate",
+  "the direct-execution manifest used in the positive control is this lane's focused worker-phase evidence, not broad validation"
+ ],
+ "machine_reading": {
+  "claimed_exit": 0,
+  "claimed_tests_collected": 348,
+  "exact_test_selecting_focused_commands_present": false,
+  "focused_claim_rows": [
+   {
+    "claimed_exit": 0,
+    "claimed_tests_collected": 348,
+    "line": 107,
+    "text": "- focused wave-26 affected-surface pytest battery: **348 tests collected; exit 0**;"
+   }
+  ],
+  "historical_invocation_reconstructed": false,
+  "historical_selector_set_available": false,
+  "machine_generated_manifest_references": [],
+  "pytest_command_context_rows": [
+   {
+    "classified_as_focused_evidence_context": false,
+    "command": ".venv/bin/python -m pytest -q -x",
+    "command_sha256": "956b83c73f82c1e48b5b80ab54554cffc96fd60b29b1353251c36af51afa5774",
+    "heading_path": [
+     "malha wave-26 integration report",
+     "Validation evidence at the integration head",
+     "Broad and hosted validation at the report cutoff"
+    ],
+    "source_line": 128,
+    "test_selector_count": 0
+   }
+  ]
+ },
+ "privacy_shape_scan": {
+  "wave26_integration_report_normalized_copy": {
+   "email_shape_count": 0,
+   "machine_home_path_count": 0
+  },
+  "wave26_verifier_normalized_copy": {
+   "email_shape_count": 0,
+   "machine_home_path_count": 0
+  }
+ },
+ "schema": "malha-w26-focused-command-348-control-repair/1",
+ "status": "historical_defect_preserved_successor_control_implemented",
+ "successor_report_control": {
+  "broad_commands_rule": "a broad or unfiltered pytest invocation in a broad-validation context is disclosed as broad evidence but neither satisfies nor obstructs a properly pinned focused battery",
+  "noninvention_rule": "when the historical invocation was not preserved, later machinery must mark the count unverified rather than reconstructing selectors from inclination or outcome",
+  "positive_control": {
+   "holds": true,
+   "manifest_reference": "results/focused_command_manifest/W27_WORKER_FOCUSED_RUN.json",
+   "scientific_boundary": "the control proves machine traceability only; it does not judge whether the manifest's selection is the battery a real report describes",
+   "snippet_sha256": "d84e2e5b2343996fd6f856848b6782de49f1ab4888b7b53c009bb741d8a7828e",
+   "validator_problems": []
+  },
+  "recording_recipe": "uv run python scripts/focused_command_manifest.py record --output MANIFEST.json --label LABEL -- python -m pytest -q TEST_SELECTOR...",
+  "required_shape": "a focused pytest battery claim must carry exact test-selecting pytest invocations or cite a schema-conformant machine-generated command manifest",
+  "snippet_recipe": "uv run python scripts/focused_command_manifest.py snippet --manifest MANIFEST.json --output FOCUSED_EVIDENCE.md"
+ },
+ "wave26_integration_validation_against_wave25_verifier": {
+  "duplicate_finding_numbers": [],
+  "exact_pytest_commands": [
+   {
+    "argv": [
+     ".venv/bin/python",
+     "-m",
+     "pytest",
+     "-q",
+     "-x"
+    ],
+    "command": ".venv/bin/python -m pytest -q -x",
+    "command_sha256": "956b83c73f82c1e48b5b80ab54554cffc96fd60b29b1353251c36af51afa5774",
+    "executable": "python -m pytest",
+    "pytest_args": [
+     "-q",
+     "-x"
+    ],
+    "pytest_executable_argv": [
+     ".venv/bin/python",
+     "-m",
+     "pytest",
+     "-q",
+     "-x"
+    ],
+    "reported_exit": null,
+    "source_line": 128,
+    "test_selection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test_selectors": []
+   }
+  ],
+  "exact_pytest_commands_without_test_selection": [
+   ".venv/bin/python -m pytest -q -x"
+  ],
+  "expected_finding_numbers": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "focused_pytest_evidence_is_claimed": true,
+  "holds": false,
+  "low_overlap_finding_numbers": [],
+  "machine_generated_manifest_references": [],
+  "machine_generated_manifest_validation": [],
+  "malformed_finding_numbers": [],
+  "mapped_finding_numbers": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "missing_finding_numbers": [],
+  "overlap_rows": [
+   {
+    "exact_source_excerpt_present": true,
+    "number": 1,
+    "score": 1.0,
+    "shared_tokens": [
+     "close",
+     "green",
+     "hold",
+     "layer",
+     "open",
+     "ordering",
+     "receipt",
+     "release",
+     "slots",
+     "stale",
+     "transfer",
+     "validation"
+    ],
+    "source_token_count": 12
+   },
+   {
+    "exact_source_excerpt_present": true,
+    "number": 2,
+    "score": 1.0,
+    "shared_tokens": [
+     "before",
+     "blocked",
+     "candidate",
+     "first",
+     "manually",
+     "open",
+     "push",
+     "reviewed"
+    ],
+    "source_token_count": 8
+   },
+   {
+    "exact_source_excerpt_present": true,
+    "number": 3,
+    "score": 1.0,
+    "shared_tokens": [
+     "arbitrary",
+     "commit",
+     "container",
+     "debt",
+     "despite",
+     "execution",
+     "independent",
+     "later",
+     "machine",
+     "operator",
+     "party",
+     "progress",
+     "real",
+     "reproduction",
+     "substantial",
+     "third"
+    ],
+    "source_token_count": 16
+   },
+   {
+    "exact_source_excerpt_present": true,
+    "number": 4,
+    "score": 1.0,
+    "shared_tokens": [
+     "container",
+     "d336",
+     "full",
+     "local",
+     "machine",
+     "pool",
+     "receipt",
+     "reported",
+     "self",
+     "upgrade"
+    ],
+    "source_token_count": 10
+   },
+   {
+    "exact_source_excerpt_present": true,
+    "number": 5,
+    "score": 1.0,
+    "shared_tokens": [
+     "adjudication",
+     "attestations",
+     "decision",
+     "decisions",
+     "exists",
+     "external",
+     "false",
+     "human",
+     "label",
+     "open",
+     "owner",
+     "positive",
+     "slots"
+    ],
+    "source_token_count": 13
+   },
+   {
+    "exact_source_excerpt_present": true,
+    "number": 6,
+    "score": 1.0,
+    "shared_tokens": [
+     "ancestor",
+     "artifacts",
+     "ff47424db0b703f8fad47f864426ba9cdaf36010",
+     "final",
+     "intentionally",
+     "name",
+     "publication",
+     "release",
+     "source"
+    ],
+    "source_token_count": 9
+   },
+   {
+    "exact_source_excerpt_present": true,
+    "number": 7,
+    "score": 1.0,
+    "shared_tokens": [
+     "accepted",
+     "checkpoints",
+     "engineering",
+     "hoc",
+     "independent",
+     "measurements",
+     "overlap",
+     "post",
+     "scientific",
+     "work"
+    ],
+    "source_token_count": 10
+   },
+   {
+    "exact_source_excerpt_present": true,
+    "number": 8,
+    "score": 1.0,
+    "shared_tokens": [
+     "blank",
+     "blemishes",
+     "byte",
+     "cosmetic",
+     "debt",
+     "eof",
+     "fabrication",
+     "generated",
+     "historical",
+     "intentionally",
+     "line",
+     "preserved",
+     "shape",
+     "trailing",
+     "whitespace"
+    ],
+    "source_token_count": 15
+   },
+   {
+    "exact_source_excerpt_present": true,
+    "number": 9,
+    "score": 1.0,
+    "shared_tokens": [
+     "138",
+     "455",
+     "458",
+     "48030398149",
+     "515",
+     "517",
+     "array",
+     "arrays",
+     "aware",
+     "binding",
+     "carries",
+     "cause",
+     "commit",
+     "conservative",
+     "container",
+     "copied",
+     "d336",
+     "empty",
+     "even",
+     "field",
+     "final",
+     "green",
+     "hosted",
+     "independently",
+     "inherited",
+     "instance",
+     "intake",
+     "job",
+     "jobs",
+     "machinery",
+     "made",
+     "misclassification",
+     "misleading",
+     "name",
+     "non",
+     "ordinary",
+     "other",
+     "pinned",
+     "red",
+     "renamed",
+     "requires",
+     "results",
+     "run",
+     "runs",
+     "scripts",
+     "should",
+     "stored",
+     "successful",
+     "successor",
+     "tests",
+     "though",
+     "trigger",
+     "unaffected",
+     "validation",
+     "verdict",
+     "visible",
+     "w25",
+     "work",
+     "workflow"
+    ],
+    "source_token_count": 59
+   },
+   {
+    "exact_source_excerpt_present": true,
+    "number": 10,
+    "score": 1.0,
+    "shared_tokens": [
+     "07z",
+     "08t11",
+     "2026",
+     "48049938119",
+     "accurate",
+     "any",
+     "closure",
+     "cutoff",
+     "document",
+     "green",
+     "must",
+     "pending",
+     "rather",
+     "readiness",
+     "repeat",
+     "run",
+     "says",
+     "state",
+     "successor",
+     "terminal",
+     "use",
+     "validation"
+    ],
+    "source_token_count": 22
+   },
+   {
+    "exact_source_excerpt_present": true,
+    "number": 11,
+    "score": 1.0,
+    "shared_tokens": [
+     "arxiv",
+     "block",
+     "byte",
+     "fonts",
+     "gating",
+     "generated",
+     "hyphen",
+     "including",
+     "macros",
+     "minus",
+     "non",
+     "observations",
+     "package",
+     "passes",
+     "preflight",
+     "reports",
+     "reproducible",
+     "tables",
+     "type",
+     "typography",
+     "unused"
+    ],
+    "source_token_count": 21
+   }
+  ],
+  "overlap_threshold": 0.15,
+  "problems": [
+   "focused_pytest_evidence_lacks_exact_commands_or_manifest"
+  ],
+  "rows_without_exact_source_excerpt": [],
+  "unknown_finding_numbers": []
+ },
+ "what": "machine control for the wave-26 348-test focused-battery reporting defect: the historical invocation is not invented, the broad pytest command is not misclassified as a focused command, and successor reports get a conformant record-plus-snippet path"
+}

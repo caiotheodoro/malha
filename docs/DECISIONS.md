@@ -26411,3 +26411,70 @@ erase or rewrite stored red or green evidence as evidence, erase the exact
 wave-25 hosted container receipt, close or validate any wave, execute
 reproduction or an experiment, adjudicate a false positive, make an owner
 decision, or perform a release, tag, upload, publication or pull-request action.
+
+## D351 — wave-27 lane `focusedcommand348-manifest-control-repair` — POST HOC: the wave-26 focused-command reporting control is repaired without inventing the missing 348-test invocation (2026-12-08)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no owner decision,
+human adjudication, attestation, external-evidence slot, tag, upload,
+publication, arXiv submission or pull request was made, and no registered point,
+interval, decision or scientific status changes. This entry does not close wave
+17, wave 26, release ordering, reproduction debt, owner debt, validation debt or
+either other wave-26 blocking finding.
+
+- **Authoritative input.** The independent wave-26 verifier report was read
+  first. Its blocking finding 3 is accepted: the wave-26 integration report's
+  focused-battery count had no exact selector set or schema-conformant
+  machine-generated command manifest. Privacy-normalized evidence copies of the
+  wave-26 integration and verifier reports are committed under
+  `results/focused_command_manifest/sources/`; the external reports are not
+  edited in place.
+- **No historical invention.** The missing historical invocation is not
+  reconstructed from intent, outcome, affected files or a later guess, and the
+  control does not invent one. The machine-generated
+  `results/focused_command_manifest/W26_348_CONTROL_REPAIR.json` therefore keeps
+  explicit the boundary that the historical 348-test count remains unverified:
+  the count is machine-visible as a report claim, not independently verified
+  execution evidence.
+- **Validator repair.** `scripts/focused_command_manifest.py` now recognizes
+  line-local focused-battery count/exit spellings, including the wave-26
+  affected-surface wording, and classifies whether an exact pytest invocation is
+  presented in a focused or broad validation context. The broad nonterminal
+  pytest invocation in the wave-26 report is no longer misclassified as a
+  malformed focused command. The historical report still fails, now under the
+  accurate problem class `focused_pytest_evidence_lacks_exact_commands_or_manifest`.
+- **Successor-report control.** The same script gains a `snippet` command that
+  validates a schema-conformant command manifest and emits machine-generated
+  markdown carrying the exact command, exact selectors, manifest reference and
+  manifest hash while distinguishing direct observed exits from report-derived
+  exits. `scripts/w26_focused_command_control_repair.py` pins positive and
+  negative controls in `results/focused_command_manifest/W26_348_CONTROL_REPAIR.json`
+  and renders `docs/W26_FOCUSED_COMMAND_348_CONTROL_REPAIR.md`. The recorder was
+  genuinely exercised on this lane's focused test file;
+  `results/focused_command_manifest/W27_WORKER_FOCUSED_RUN.json` is the exact
+  hash-only direct-execution manifest with observed exit zero and no copied
+  output text. A successor report must record a focused battery before writing
+  its count, then embed the snippet or cite the repository-relative manifest;
+  broad/unfiltered commands remain broad evidence and neither satisfy nor
+  obstruct a properly pinned focused battery.
+- **Validation boundary.** Only focused single-file tests and owning-program
+  static checks are in scope for this worker lane. No full test suite, broad
+  validation, multi-clone reproduction, container execution, provider call,
+  owner action or hosted mutation was run. This lane does not make the red
+  wave-26 head green, does not validate this later head, and does not erase the
+  terminal-red or missing-extended-tier evidence.
+
+Reversal clause: delete this entry; revert `scripts/focused_command_manifest.py`,
+`scripts/w26_focused_command_control_repair.py`,
+`tests/test_w26_focused_command_control_repair.py`,
+`results/focused_command_manifest/W26_348_CONTROL_REPAIR.json`,
+`results/focused_command_manifest/W27_WORKER_FOCUSED_RUN.json`,
+`results/focused_command_manifest/sources/w26_integration.normalized.md`,
+`results/focused_command_manifest/sources/w26_verifier.normalized.md` and
+`docs/W26_FOCUSED_COMMAND_348_CONTROL_REPAIR.md` to their wave-26 integrated
+bytes or absence. Reversal does not edit or erase the external wave-26 reports,
+invent the missing historical invocation, erase red or green evidence, close or
+validate any wave, execute reproduction or an experiment, adjudicate a false
+positive, make an owner decision, upload, tag, publish or open a pull request.

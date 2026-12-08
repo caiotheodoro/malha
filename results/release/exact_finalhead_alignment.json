@@ -362,10 +362,853 @@
   "source_is_ancestor_of_exact_final_head": true,
   "unclassified_source_movements": []
  },
- "schema": "malha-release-exact-finalhead-alignment/1",
+ "schema": "malha-release-exact-finalhead-alignment/2",
  "semantic_inputs_sha256": {
   "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
-  "scripts/release_exact_finalhead_alignment.py": "97e5a7d660df5a630e2bc6437e03c616a843276f43d22e82f53b051c04065d0a",
+  "scripts/release_exact_finalhead_alignment.py": "921c67034aaef1cab2f54c5aa7a506d784621fb0fbc5daf87c533da0524f1185",
   "scripts/release_ordering.py": "2648168855fc0e6ee3d1f2eb9e5248af91bda19577e3f62a580d1c612a3a89e8"
+ },
+ "wave24_exact_finalhead_cascade": {
+  "artifact_source_reading": {
+   "github_and_hf_indexes_name_same_source": true,
+   "github_and_hf_indexes_name_same_tree": true,
+   "github_index_at_exact_final_head": "release/v22-exploratory/RELEASE.json",
+   "hf_index_at_exact_final_head": "release/hf-v2.2/MANIFEST.json",
+   "indexes_are_read_from_the_exact_final_head_git_object": true,
+   "not_the_working_tree_index_after_later_commits": true,
+   "source_commit": "ff47424db0b703f8fad47f864426ba9cdaf36010",
+   "source_commit_time_epoch": 1796634463,
+   "source_tree": "47ba9a6007aea54fdd38bbec329300302c583222"
+  },
+  "changed_paths": [
+   {
+    "bundle_if_packaged": "source",
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": true,
+    "path": "docs/HF_BUILDER_CASCADE.md",
+    "release_order_class": "offline_proof",
+    "slim_rule": null,
+    "slim_snapshot_input_before_dangling_link_adjustment": true
+   },
+   {
+    "bundle_if_packaged": "source",
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": true,
+    "path": "docs/HF_CROSS_GZIP.md",
+    "release_order_class": "cross_gzip",
+    "slim_rule": null,
+    "slim_snapshot_input_before_dangling_link_adjustment": true
+   },
+   {
+    "bundle_if_packaged": "source",
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": true,
+    "path": "docs/HF_OFFLINE_PROOF.md",
+    "release_order_class": "offline_proof",
+    "slim_rule": null,
+    "slim_snapshot_input_before_dangling_link_adjustment": true
+   },
+   {
+    "bundle_if_packaged": "source",
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": true,
+    "path": "docs/PAPER_PREFLIGHT.md",
+    "release_order_class": "preflight",
+    "slim_rule": null,
+    "slim_snapshot_input_before_dangling_link_adjustment": true
+   },
+   {
+    "bundle_if_packaged": "source",
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": true,
+    "path": "docs/PUBLICATION_EVIDENCE_PACKAGE.md",
+    "release_order_class": "downstream_evidence",
+    "slim_rule": null,
+    "slim_snapshot_input_before_dangling_link_adjustment": true
+   },
+   {
+    "bundle_if_packaged": "paper",
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": true,
+    "path": "paper/arxiv/PREFLIGHT.json",
+    "release_order_class": "preflight",
+    "slim_rule": null,
+    "slim_snapshot_input_before_dangling_link_adjustment": true
+   },
+   {
+    "bundle_if_packaged": null,
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": false,
+    "path": "release/hf-v2.2/BUILDINFO.json",
+    "release_order_class": "index",
+    "slim_rule": "release_index",
+    "slim_snapshot_input_before_dangling_link_adjustment": false
+   },
+   {
+    "bundle_if_packaged": null,
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": false,
+    "path": "release/hf-v2.2/MANIFEST.json",
+    "release_order_class": "index",
+    "slim_rule": "release_index",
+    "slim_snapshot_input_before_dangling_link_adjustment": false
+   },
+   {
+    "bundle_if_packaged": null,
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": false,
+    "path": "release/hf-v2.2/README.md",
+    "release_order_class": "index",
+    "slim_rule": "release_index",
+    "slim_snapshot_input_before_dangling_link_adjustment": false
+   },
+   {
+    "bundle_if_packaged": null,
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": false,
+    "path": "release/hf-v2.2/REMOTE_STATE.json",
+    "release_order_class": "index",
+    "slim_rule": "release_index",
+    "slim_snapshot_input_before_dangling_link_adjustment": false
+   },
+   {
+    "bundle_if_packaged": null,
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": false,
+    "path": "release/hf-v2.2/SHA256SUMS",
+    "release_order_class": "index",
+    "slim_rule": "release_index",
+    "slim_snapshot_input_before_dangling_link_adjustment": false
+   },
+   {
+    "bundle_if_packaged": null,
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": false,
+    "path": "release/hf-v2.2/UPLOAD_PLAN.json",
+    "release_order_class": "index",
+    "slim_rule": "release_index",
+    "slim_snapshot_input_before_dangling_link_adjustment": false
+   },
+   {
+    "bundle_if_packaged": null,
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": false,
+    "path": "release/hf-v2.2/UPLOAD_PLAN.md",
+    "release_order_class": "index",
+    "slim_rule": "release_index",
+    "slim_snapshot_input_before_dangling_link_adjustment": false
+   },
+   {
+    "bundle_if_packaged": null,
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": false,
+    "path": "release/hf-v2.2/VERSIONS.json",
+    "release_order_class": "index",
+    "slim_rule": "release_index",
+    "slim_snapshot_input_before_dangling_link_adjustment": false
+   },
+   {
+    "bundle_if_packaged": null,
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": false,
+    "path": "release/v22-exploratory/BUILDINFO.json",
+    "release_order_class": "index",
+    "slim_rule": "release_index",
+    "slim_snapshot_input_before_dangling_link_adjustment": false
+   },
+   {
+    "bundle_if_packaged": null,
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": false,
+    "path": "release/v22-exploratory/README.md",
+    "release_order_class": "index",
+    "slim_rule": "release_index",
+    "slim_snapshot_input_before_dangling_link_adjustment": false
+   },
+   {
+    "bundle_if_packaged": null,
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": false,
+    "path": "release/v22-exploratory/RELEASE.json",
+    "release_order_class": "index",
+    "slim_rule": "release_index",
+    "slim_snapshot_input_before_dangling_link_adjustment": false
+   },
+   {
+    "bundle_if_packaged": null,
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": false,
+    "path": "release/v22-exploratory/SHA256SUMS",
+    "release_order_class": "index",
+    "slim_rule": "release_index",
+    "slim_snapshot_input_before_dangling_link_adjustment": false
+   },
+   {
+    "bundle_if_packaged": "results-v1",
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": true,
+    "path": "results/owner_decision_execution_dossier/DOSSIER.json",
+    "release_order_class": "downstream_evidence",
+    "slim_rule": null,
+    "slim_snapshot_input_before_dangling_link_adjustment": true
+   },
+   {
+    "bundle_if_packaged": "results-v1",
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": true,
+    "path": "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
+    "release_order_class": "downstream_evidence",
+    "slim_rule": null,
+    "slim_snapshot_input_before_dangling_link_adjustment": true
+   },
+   {
+    "bundle_if_packaged": "results-v1",
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": true,
+    "path": "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json",
+    "release_order_class": "downstream_evidence",
+    "slim_rule": null,
+    "slim_snapshot_input_before_dangling_link_adjustment": true
+   },
+   {
+    "bundle_if_packaged": "results-v1",
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": true,
+    "path": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+    "release_order_class": "downstream_evidence",
+    "slim_rule": null,
+    "slim_snapshot_input_before_dangling_link_adjustment": true
+   },
+   {
+    "bundle_if_packaged": "results-v1",
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": true,
+    "path": "results/release/hf_builder_cascade.json",
+    "release_order_class": "offline_proof",
+    "slim_rule": null,
+    "slim_snapshot_input_before_dangling_link_adjustment": true
+   },
+   {
+    "bundle_if_packaged": "results-v1",
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": true,
+    "path": "results/release/hf_cross_gzip.json",
+    "release_order_class": "cross_gzip",
+    "slim_rule": null,
+    "slim_snapshot_input_before_dangling_link_adjustment": true
+   },
+   {
+    "bundle_if_packaged": "results-v1",
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": true,
+    "path": "results/release/hf_offline_proof.json",
+    "release_order_class": "offline_proof",
+    "slim_rule": null,
+    "slim_snapshot_input_before_dangling_link_adjustment": true
+   },
+   {
+    "bundle_if_packaged": "results-v1",
+    "git_status": "M",
+    "is_source_movement_under_d107": false,
+    "packaged_by_build_release": true,
+    "path": "results/release/publication_evidence_package.json",
+    "release_order_class": "downstream_evidence",
+    "slim_rule": null,
+    "slim_snapshot_input_before_dangling_link_adjustment": true
+   }
+  ],
+  "claim_boundary": {
+   "a_hypothetical_exact_final_head_rebuild_would_have_the_same_bytes": {
+    "meaning": "the committed indexes name the ancestor while a rebuild would name the final head, deterministic archive member time is the source commit time, and in this measurement the packaged tree also differs",
+    "status": "contradicted"
+   },
+   "alignment_evidence_closes_the_release_order": {
+    "meaning": "make release-order and make release-closure-check remain the only authorities",
+    "status": "contradicted"
+   },
+   "alignment_evidence_validates_the_exact_final_head": {
+    "meaning": "this artifact reads git topology and object identities, not a validation receipt",
+    "status": "not_measured_here"
+   },
+   "ancestor_source_label_is_a_defect_by_itself": {
+    "meaning": "under D107 an ancestor source label is the fixed-point design when only layer/downstream evidence moved; the byte-exactness boundary remains separate",
+    "status": "contradicted"
+   },
+   "owner_action_or_upload_is_authorized": {
+    "meaning": "owner choice, scoped credentials and the release-order gates remain outside this artifact",
+    "status": "contradicted"
+   },
+   "packaged_input_tree_is_byte_identical_at_source_and_final_head": {
+    "meaning": "build_release packages tracked non-release/ files, including regenerated proof and downstream-evidence files",
+    "status": "contradicted"
+   },
+   "release_artifacts_are_exact_final_head_publication_evidence": {
+    "meaning": "the committed indexes name an ancestor source commit, and this alignment artifact is not a rebuild, upload receipt or release-order closure",
+    "status": "contradicted"
+   },
+   "release_input_is_d107_source_aligned_with_the_exact_final_head": {
+    "meaning": "the commits differ only in D107 layer paths or exactly named release-derived downstream evidence",
+    "status": "supported"
+   }
+  },
+  "commit_cascade": {
+   "commits_are_read_from_immutable_git_objects": true,
+   "forms_single_parent_chain_from_source_to_exact_final_head": true,
+   "index_layer_commit_positions": [
+    1,
+    4
+   ],
+   "index_layer_revisitation_after_first_proof_commit": true,
+   "proof_layer_commit_positions": [
+    3
+   ],
+   "rows": [
+    {
+     "changed_path_count": 12,
+     "changed_path_count_by_release_order_class": {
+      "index": 12
+     },
+     "changed_paths": [
+      {
+       "bundle_if_packaged": null,
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": false,
+       "path": "release/hf-v2.2/BUILDINFO.json",
+       "release_order_class": "index",
+       "slim_rule": "release_index",
+       "slim_snapshot_input_before_dangling_link_adjustment": false
+      },
+      {
+       "bundle_if_packaged": null,
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": false,
+       "path": "release/hf-v2.2/MANIFEST.json",
+       "release_order_class": "index",
+       "slim_rule": "release_index",
+       "slim_snapshot_input_before_dangling_link_adjustment": false
+      },
+      {
+       "bundle_if_packaged": null,
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": false,
+       "path": "release/hf-v2.2/README.md",
+       "release_order_class": "index",
+       "slim_rule": "release_index",
+       "slim_snapshot_input_before_dangling_link_adjustment": false
+      },
+      {
+       "bundle_if_packaged": null,
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": false,
+       "path": "release/hf-v2.2/REMOTE_STATE.json",
+       "release_order_class": "index",
+       "slim_rule": "release_index",
+       "slim_snapshot_input_before_dangling_link_adjustment": false
+      },
+      {
+       "bundle_if_packaged": null,
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": false,
+       "path": "release/hf-v2.2/SHA256SUMS",
+       "release_order_class": "index",
+       "slim_rule": "release_index",
+       "slim_snapshot_input_before_dangling_link_adjustment": false
+      },
+      {
+       "bundle_if_packaged": null,
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": false,
+       "path": "release/hf-v2.2/UPLOAD_PLAN.json",
+       "release_order_class": "index",
+       "slim_rule": "release_index",
+       "slim_snapshot_input_before_dangling_link_adjustment": false
+      },
+      {
+       "bundle_if_packaged": null,
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": false,
+       "path": "release/hf-v2.2/UPLOAD_PLAN.md",
+       "release_order_class": "index",
+       "slim_rule": "release_index",
+       "slim_snapshot_input_before_dangling_link_adjustment": false
+      },
+      {
+       "bundle_if_packaged": null,
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": false,
+       "path": "release/hf-v2.2/VERSIONS.json",
+       "release_order_class": "index",
+       "slim_rule": "release_index",
+       "slim_snapshot_input_before_dangling_link_adjustment": false
+      },
+      {
+       "bundle_if_packaged": null,
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": false,
+       "path": "release/v22-exploratory/BUILDINFO.json",
+       "release_order_class": "index",
+       "slim_rule": "release_index",
+       "slim_snapshot_input_before_dangling_link_adjustment": false
+      },
+      {
+       "bundle_if_packaged": null,
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": false,
+       "path": "release/v22-exploratory/README.md",
+       "release_order_class": "index",
+       "slim_rule": "release_index",
+       "slim_snapshot_input_before_dangling_link_adjustment": false
+      },
+      {
+       "bundle_if_packaged": null,
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": false,
+       "path": "release/v22-exploratory/RELEASE.json",
+       "release_order_class": "index",
+       "slim_rule": "release_index",
+       "slim_snapshot_input_before_dangling_link_adjustment": false
+      },
+      {
+       "bundle_if_packaged": null,
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": false,
+       "path": "release/v22-exploratory/SHA256SUMS",
+       "release_order_class": "index",
+       "slim_rule": "release_index",
+       "slim_snapshot_input_before_dangling_link_adjustment": false
+      }
+     ],
+     "commit": "398e737e522a2004d06cf06625ef26e6105553ad",
+     "parent_is_previous_cascade_commit": true,
+     "parents": [
+      "ff47424db0b703f8fad47f864426ba9cdaf36010"
+     ],
+     "position": 1,
+     "subject": "integration: refresh release indexes for wave-23 source",
+     "touches_source_path_under_d107": false
+    },
+    {
+     "changed_path_count": 2,
+     "changed_path_count_by_release_order_class": {
+      "preflight": 2
+     },
+     "changed_paths": [
+      {
+       "bundle_if_packaged": "source",
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": true,
+       "path": "docs/PAPER_PREFLIGHT.md",
+       "release_order_class": "preflight",
+       "slim_rule": null,
+       "slim_snapshot_input_before_dangling_link_adjustment": true
+      },
+      {
+       "bundle_if_packaged": "paper",
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": true,
+       "path": "paper/arxiv/PREFLIGHT.json",
+       "release_order_class": "preflight",
+       "slim_rule": null,
+       "slim_snapshot_input_before_dangling_link_adjustment": true
+      }
+     ],
+     "commit": "16d9ff64b4a98ad42d10660b6637c3e42fb3c0b9",
+     "parent_is_previous_cascade_commit": true,
+     "parents": [
+      "398e737e522a2004d06cf06625ef26e6105553ad"
+     ],
+     "position": 2,
+     "subject": "integration: refresh wave-23 paper preflight evidence",
+     "touches_source_path_under_d107": false
+    },
+    {
+     "changed_path_count": 6,
+     "changed_path_count_by_release_order_class": {
+      "cross_gzip": 2,
+      "offline_proof": 4
+     },
+     "changed_paths": [
+      {
+       "bundle_if_packaged": "source",
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": true,
+       "path": "docs/HF_BUILDER_CASCADE.md",
+       "release_order_class": "offline_proof",
+       "slim_rule": null,
+       "slim_snapshot_input_before_dangling_link_adjustment": true
+      },
+      {
+       "bundle_if_packaged": "source",
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": true,
+       "path": "docs/HF_CROSS_GZIP.md",
+       "release_order_class": "cross_gzip",
+       "slim_rule": null,
+       "slim_snapshot_input_before_dangling_link_adjustment": true
+      },
+      {
+       "bundle_if_packaged": "source",
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": true,
+       "path": "docs/HF_OFFLINE_PROOF.md",
+       "release_order_class": "offline_proof",
+       "slim_rule": null,
+       "slim_snapshot_input_before_dangling_link_adjustment": true
+      },
+      {
+       "bundle_if_packaged": "results-v1",
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": true,
+       "path": "results/release/hf_builder_cascade.json",
+       "release_order_class": "offline_proof",
+       "slim_rule": null,
+       "slim_snapshot_input_before_dangling_link_adjustment": true
+      },
+      {
+       "bundle_if_packaged": "results-v1",
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": true,
+       "path": "results/release/hf_cross_gzip.json",
+       "release_order_class": "cross_gzip",
+       "slim_rule": null,
+       "slim_snapshot_input_before_dangling_link_adjustment": true
+      },
+      {
+       "bundle_if_packaged": "results-v1",
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": true,
+       "path": "results/release/hf_offline_proof.json",
+       "release_order_class": "offline_proof",
+       "slim_rule": null,
+       "slim_snapshot_input_before_dangling_link_adjustment": true
+      }
+     ],
+     "commit": "b41c03a288c3acd080fccf3f10bb3298bc74ce40",
+     "parent_is_previous_cascade_commit": true,
+     "parents": [
+      "16d9ff64b4a98ad42d10660b6637c3e42fb3c0b9"
+     ],
+     "position": 3,
+     "subject": "integration: refresh wave-23 hugging-face proof evidence",
+     "touches_source_path_under_d107": false
+    },
+    {
+     "changed_path_count": 3,
+     "changed_path_count_by_release_order_class": {
+      "index": 3
+     },
+     "changed_paths": [
+      {
+       "bundle_if_packaged": null,
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": false,
+       "path": "release/hf-v2.2/REMOTE_STATE.json",
+       "release_order_class": "index",
+       "slim_rule": "release_index",
+       "slim_snapshot_input_before_dangling_link_adjustment": false
+      },
+      {
+       "bundle_if_packaged": null,
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": false,
+       "path": "release/hf-v2.2/UPLOAD_PLAN.json",
+       "release_order_class": "index",
+       "slim_rule": "release_index",
+       "slim_snapshot_input_before_dangling_link_adjustment": false
+      },
+      {
+       "bundle_if_packaged": null,
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": false,
+       "path": "release/hf-v2.2/UPLOAD_PLAN.md",
+       "release_order_class": "index",
+       "slim_rule": "release_index",
+       "slim_snapshot_input_before_dangling_link_adjustment": false
+      }
+     ],
+     "commit": "cae42a77d138c84e66828bd3c7438b3005c27287",
+     "parent_is_previous_cascade_commit": true,
+     "parents": [
+      "b41c03a288c3acd080fccf3f10bb3298bc74ce40"
+     ],
+     "position": 4,
+     "subject": "integration: refresh wave-23 publication dry-run remote state",
+     "touches_source_path_under_d107": false
+    },
+    {
+     "changed_path_count": 6,
+     "changed_path_count_by_release_order_class": {
+      "downstream_evidence": 6
+     },
+     "changed_paths": [
+      {
+       "bundle_if_packaged": "source",
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": true,
+       "path": "docs/PUBLICATION_EVIDENCE_PACKAGE.md",
+       "release_order_class": "downstream_evidence",
+       "slim_rule": null,
+       "slim_snapshot_input_before_dangling_link_adjustment": true
+      },
+      {
+       "bundle_if_packaged": "results-v1",
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": true,
+       "path": "results/owner_decision_execution_dossier/DOSSIER.json",
+       "release_order_class": "downstream_evidence",
+       "slim_rule": null,
+       "slim_snapshot_input_before_dangling_link_adjustment": true
+      },
+      {
+       "bundle_if_packaged": "results-v1",
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": true,
+       "path": "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
+       "release_order_class": "downstream_evidence",
+       "slim_rule": null,
+       "slim_snapshot_input_before_dangling_link_adjustment": true
+      },
+      {
+       "bundle_if_packaged": "results-v1",
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": true,
+       "path": "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json",
+       "release_order_class": "downstream_evidence",
+       "slim_rule": null,
+       "slim_snapshot_input_before_dangling_link_adjustment": true
+      },
+      {
+       "bundle_if_packaged": "results-v1",
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": true,
+       "path": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+       "release_order_class": "downstream_evidence",
+       "slim_rule": null,
+       "slim_snapshot_input_before_dangling_link_adjustment": true
+      },
+      {
+       "bundle_if_packaged": "results-v1",
+       "git_status": "M",
+       "is_source_movement_under_d107": false,
+       "packaged_by_build_release": true,
+       "path": "results/release/publication_evidence_package.json",
+       "release_order_class": "downstream_evidence",
+       "slim_rule": null,
+       "slim_snapshot_input_before_dangling_link_adjustment": true
+      }
+     ],
+     "commit": "811a912bd6594648034bf5be738e4c2973ff6bb4",
+     "parent_is_previous_cascade_commit": true,
+     "parents": [
+      "cae42a77d138c84e66828bd3c7438b3005c27287"
+     ],
+     "position": 5,
+     "subject": "integration: refresh wave-23 downstream release evidence",
+     "touches_source_path_under_d107": false
+    }
+   ]
+  },
+  "cross_artifact_agreement": {
+   "hf_builder_cascade_fixed_point": true,
+   "indexes_and_hf_builder_nodes_name_the_same_ancestor_source": true,
+   "no_owner_action_or_publication_state_is_true": true,
+   "publication_package_disclaims_exact_final_head_upload_plan": true,
+   "publication_package_names_the_same_ancestor_source": true
+  },
+  "decision": "D315",
+  "evidence_meaning": {
+   "alignment_state": "d107_source_aligned_but_not_exact_final_head_bytes",
+   "does_not_support": [
+    "exact-final-head publication evidence",
+    "byte equality of a hypothetical final-head rebuild",
+    "release-order closure",
+    "validation of the final head",
+    "owner authorization, credential scope, tag choice or upload success"
+   ],
+   "exact_final_head_publication_evidence": false,
+   "hypothetical_exact_head_rebuild_byte_equality": false,
+   "supports": [
+    "the exact final head descends from the source commit named by both release indexes",
+    "under the D107 release-order source definition, no source path moved between those commits",
+    "every changed path is a release-order layer path or exactly named downstream evidence",
+    "the packaged input tree nevertheless differs, because downstream/proof files are inside the release payload"
+   ],
+   "why_byte_exactness_is_separate": "D107 source equality deliberately excludes layer and downstream-evidence paths so the release fixed point can exist. build_release still packages tracked non-release/ files, so changes in those generated evidence files are real payload differences even when they are not source movement under D107."
+  },
+  "exact_final_head": {
+   "commit": "811a912bd6594648034bf5be738e4c2973ff6bb4",
+   "scope": "the immutable wave-23 integrated final head measured by the D315 cascade section; not validation of that head",
+   "tree": "d645d34872d1b6a30f5987d471a7a025d6dffa5b",
+   "validation_is_not_measured_or_implied": true
+  },
+  "hf_builder_cascade_at_exact_final_head": {
+   "action_count": 2,
+   "decision": "D268",
+   "fixed_point": true,
+   "manual_hash_edits": 0,
+   "nodes": [
+    {
+     "index_source_commit": "ff47424db0b703f8fad47f864426ba9cdaf36010",
+     "measured_source_commit": "ff47424db0b703f8fad47f864426ba9cdaf36010",
+     "name": "cross_gzip",
+     "native_bad": [],
+     "stale_builders": []
+    },
+    {
+     "index_source_commit": "ff47424db0b703f8fad47f864426ba9cdaf36010",
+     "measured_source_commit": "ff47424db0b703f8fad47f864426ba9cdaf36010",
+     "name": "offline_proof",
+     "native_bad": [],
+     "stale_builders": []
+    }
+   ],
+   "path": "results/release/hf_builder_cascade.json",
+   "schema": "malha-hf-builder-cascade/1",
+   "uploaded": false
+  },
+  "lane": "release-hf-source-ff474-exactfinalhead-alignment",
+  "owner_and_upload_boundary": {
+   "arxiv_submission_prepared_or_made": false,
+   "github_release_created": false,
+   "github_tag_chosen": false,
+   "huggingface_tag_created": false,
+   "huggingface_uploaded": false,
+   "owner_action_authorized": false,
+   "owner_decision_made": false,
+   "pull_request_opened": false
+  },
+  "publication_package_at_exact_final_head": {
+   "decision": "D277",
+   "path": "results/release/publication_evidence_package.json",
+   "publication_state": {
+    "credential_embedded": false,
+    "credential_value_read": false,
+    "github_release_created": false,
+    "huggingface_uploaded": false,
+    "owner_decision_made": false,
+    "package_is_authorization": false,
+    "upload_performed": false
+   },
+   "schema": "malha-publication-evidence-package/1",
+   "source_provenance": {
+    "finding_10_clarification": "the release/HF artifacts intentionally name an ancestor source commit; this package does not redescribe that as an exact-final-head upload plan",
+    "generation_head_descends_from_source_commit": true,
+    "hf_manifest_names_same_commit": true,
+    "hf_plan_names_same_commit": true,
+    "release_source_commit": "ff47424db0b703f8fad47f864426ba9cdaf36010",
+    "release_source_tree": "47ba9a6007aea54fdd38bbec329300302c583222",
+    "source_commit_is_the_release_input_not_necessarily_the_package_commit": true
+   }
+  },
+  "reading": {
+   "does_not_support": [
+    "exact-final-head publication evidence",
+    "byte equality of a hypothetical final-head rebuild",
+    "release-order closure or validation of the wave-23 final head",
+    "owner authorization, credential scope, tag choice, upload success or publication"
+   ],
+   "index_revisit_meaning": "the cascade exposes an index-layer remote-state refresh after the first proof-layer commit; that ordering is evidence about what was regenerated, not a release-order verdict",
+   "supports": [
+    "the wave-23 release/HF indexes stored at the exact final head intentionally name the ancestor source commit ff47424db0b7",
+    "the exact final head descends from that source and no D107 source path moved between them",
+    "the immutable cascade commits, HF builder fixed-point receipt and publication-package boundary agree on that ancestor-source reading"
+   ]
+  },
+  "relation": {
+   "alignment_state": "d107_source_aligned_but_not_exact_final_head_bytes",
+   "all_changes_are_release_layers_or_downstream_evidence": true,
+   "changed_packaged_path_count": 14,
+   "changed_path_count": 26,
+   "changed_path_count_by_release_order_class": {
+    "cross_gzip": 2,
+    "downstream_evidence": 6,
+    "index": 12,
+    "offline_proof": 4,
+    "preflight": 2
+   },
+   "changed_release_index_path_count": 12,
+   "commit_count_from_source_to_exact_final_head": 5,
+   "commit_time_epoch": {
+    "artifact_source": 1796634463,
+    "equal": false,
+    "exact_final_head": 1796635247
+   },
+   "commits_from_source_to_exact_final_head": [
+    "398e737e522a2004d06cf06625ef26e6105553ad",
+    "16d9ff64b4a98ad42d10660b6637c3e42fb3c0b9",
+    "b41c03a288c3acd080fccf3f10bb3298bc74ce40",
+    "cae42a77d138c84e66828bd3c7438b3005c27287",
+    "811a912bd6594648034bf5be738e4c2973ff6bb4"
+   ],
+   "d107_source_digest": {
+    "at_artifact_source": "9b8bf5b84e37c3680dc5c030b8f2f828d24e00e23ce49816398a1f5e88533160",
+    "at_exact_final_head": "9b8bf5b84e37c3680dc5c030b8f2f828d24e00e23ce49816398a1f5e88533160",
+    "definition": "scripts/release_ordering.py source_digest: git object identities outside every D107 layer and downstream evidence",
+    "equal": true
+   },
+   "packaged_tree_digest": {
+    "at_artifact_source": "a9f34dccde3e0a217b0c5068f395ffba9972e6ce52c23d384f77bd54ddd4f5ed",
+    "at_exact_final_head": "f159d0dc3b39bfc9dc4143488f103d42ecc82b4ed4b5df001c8748f619f46618",
+    "definition": "git object identities under every tracked path except release/, before slim-snapshot exclusions",
+    "equal": false
+   },
+   "same_commit": false,
+   "same_tree": false,
+   "source_is_ancestor_of_exact_final_head": true,
+   "unclassified_source_movements": []
+  }
  }
 }

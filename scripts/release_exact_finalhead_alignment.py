@@ -39,9 +39,11 @@ import release_ordering as ro
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = "scripts/release_exact_finalhead_alignment.py"
-SCHEMA = "malha-release-exact-finalhead-alignment/1"
+SCHEMA = "malha-release-exact-finalhead-alignment/2"
 DECISION = "D308"
+DECISION_W24 = "D315"
 LANE = "release-hf-exactfinalhead-artifact-alignment"
+LANE_W24 = "release-hf-source-ff474-exactfinalhead-alignment"
 REPORT_REL = "results/release/exact_finalhead_alignment.json"
 DOC_REL = "docs/EXACT_FINALHEAD_ALIGNMENT.md"
 REPORT = ROOT / REPORT_REL
@@ -51,6 +53,12 @@ DOC = ROOT / DOC_REL
 # ancestor-source boundary.  The source commit is not typed here: it is read
 # from the two release indexes stored in this immutable commit.
 W22_FINAL_HEAD = "76a3876505b24e3b76c41c9696735d62ab21eb9f"
+# The wave-23 integrated final head named by the independent verifier.  The
+# source commit is still read from immutable release-index objects, never
+# assumed.  D315 deepens the cascade evidence for that already-integrated head;
+# it does not validate the head and does not move the release input.
+W23_FINAL_HEAD = "811a912bd6594648034bf5be738e4c2973ff6bb4"
+W23_EXPECTED_SOURCE = "ff47424db0b703f8fad47f864426ba9cdaf36010"
 SEMANTIC_INPUTS = (
     SCRIPT,
     "scripts/release_ordering.py",
@@ -135,23 +143,7 @@ def diff_rows(source: str, head: str) -> list[dict[str, Any]]:
         if not line:
             continue
         parts = line.split("\t")
-        status = parts[0]
-        path = parts[-1]
-        layer = ro.layer_of(path) or "source"
-        packaged = not path.startswith(br.EXCLUDE_PREFIX)
-        rule = slim_rule(path) if packaged else "release_index"
-        rows.append(
-            {
-                "path": path,
-                "git_status": status,
-                "release_order_class": layer,
-                "packaged_by_build_release": packaged,
-                "bundle_if_packaged": br.bundle_of(path) if packaged else None,
-                "slim_rule": rule,
-                "slim_snapshot_input_before_dangling_link_adjustment": packaged and rule is None,
-                "is_source_movement_under_d107": layer == "source",
-            }
-        )
+        rows.append(classify_changed_path(parts[0], parts[-1]))
     return rows
 
 
@@ -166,6 +158,227 @@ def classify_changes(rows: list[dict[str, Any]]) -> dict[str, int]:
         key = row["release_order_class"]
         out[key] = out.get(key, 0) + 1
     return dict(sorted(out.items()))
+
+
+def classify_changed_path(status: str, path: str) -> dict[str, Any]:
+    """Classify one git name-status row with the same rules as diff_rows."""
+    layer = ro.layer_of(path) or "source"
+    packaged = not path.startswith(br.EXCLUDE_PREFIX)
+    rule = slim_rule(path) if packaged else "release_index"
+    return {
+        "path": path,
+        "git_status": status,
+        "release_order_class": layer,
+        "packaged_by_build_release": packaged,
+        "bundle_if_packaged": br.bundle_of(path) if packaged else None,
+        "slim_rule": rule,
+        "slim_snapshot_input_before_dangling_link_adjustment": packaged and rule is None,
+        "is_source_movement_under_d107": layer == "source",
+    }
+
+
+def cascade_commit_rows(source: str, head: str) -> list[dict[str, Any]]:
+    """Enumerate the immutable commit cascade from source to head.
+
+    This is deliberately neutral evidence: it exposes the exact layer sequence,
+    including any index-layer revisit, rather than calling the sequence a proof
+    that the D107 close held or that validation passed.
+    """
+    commits = git("rev-list", "--reverse", f"{source}..{head}").splitlines()
+    rows: list[dict[str, Any]] = []
+    previous = source
+    for position, commit in enumerate(commits, 1):
+        meta = git("show", "-s", "--format=%P%x00%s", commit).rstrip("\n")
+        parent_text, subject = meta.split("\x00", 1)
+        parents = parent_text.split() if parent_text else []
+        raw = git("diff-tree", "--no-commit-id", "--name-status", "-r", commit)
+        changed: list[dict[str, Any]] = []
+        for line in raw.splitlines():
+            if not line:
+                continue
+            parts = line.split("\t")
+            changed.append(classify_changed_path(parts[0], parts[-1]))
+        rows.append(
+            {
+                "position": position,
+                "commit": commit,
+                "subject": subject,
+                "parents": parents,
+                "parent_is_previous_cascade_commit": parents == [previous],
+                "changed_path_count": len(changed),
+                "changed_path_count_by_release_order_class": classify_changes(changed),
+                "touches_source_path_under_d107": any(
+                    row["is_source_movement_under_d107"] for row in changed
+                ),
+                "changed_paths": changed,
+            }
+        )
+        previous = commit
+    return rows
+
+
+def immutable_hf_builder_cascade_state(head: str) -> dict[str, Any]:
+    """Read the HF builder fixed-point receipt stored in one immutable commit."""
+    receipt = show_json(head, "results/release/hf_builder_cascade.json")
+    nodes = []
+    for row in (receipt.get("final_scan") or {}).get("nodes") or []:
+        nodes.append(
+            {
+                "name": row.get("name"),
+                "index_source_commit": row.get("index_source_commit"),
+                "measured_source_commit": row.get("measured_source_commit"),
+                "stale_builders": row.get("stale_builders"),
+                "native_bad": row.get("native_bad"),
+            }
+        )
+    return {
+        "path": "results/release/hf_builder_cascade.json",
+        "schema": receipt.get("schema"),
+        "decision": receipt.get("decision"),
+        "fixed_point": receipt.get("fixed_point"),
+        "manual_hash_edits": receipt.get("manual_hash_edits"),
+        "uploaded": receipt.get("uploaded"),
+        "action_count": len(receipt.get("actions") or []),
+        "nodes": nodes,
+    }
+
+
+def immutable_publication_package_state(head: str) -> dict[str, Any]:
+    """Read only the owner/publication boundary fields pinned at the exact head."""
+    package = show_json(head, "results/release/publication_evidence_package.json")
+    provenance = package.get("source_provenance") or {}
+    publication = package.get("publication_state") or {}
+    return {
+        "path": "results/release/publication_evidence_package.json",
+        "schema": package.get("schema"),
+        "decision": package.get("decision"),
+        "source_provenance": {
+            key: provenance.get(key)
+            for key in (
+                "release_source_commit",
+                "release_source_tree",
+                "generation_head_descends_from_source_commit",
+                "hf_manifest_names_same_commit",
+                "hf_plan_names_same_commit",
+                "source_commit_is_the_release_input_not_necessarily_the_package_commit",
+                "finding_10_clarification",
+            )
+        },
+        "publication_state": {
+            key: publication.get(key)
+            for key in (
+                "owner_decision_made",
+                "github_release_created",
+                "huggingface_uploaded",
+                "upload_performed",
+                "credential_value_read",
+                "credential_embedded",
+                "package_is_authorization",
+            )
+        },
+    }
+
+
+def wave24_cascade_evidence(w23_measurement: dict[str, Any]) -> dict[str, Any]:
+    """D315 follow-up evidence for the wave-23 ff474 ancestor-source boundary."""
+    head = w23_measurement["exact_final_head"]["commit"]
+    source = w23_measurement["artifact_source_reading"]["source_commit"]
+    rows = cascade_commit_rows(source, head)
+    hf_state = immutable_hf_builder_cascade_state(head)
+    publication = immutable_publication_package_state(head)
+    index_positions = [
+        row["position"]
+        for row in rows
+        if row["changed_path_count_by_release_order_class"].get("index")
+    ]
+    proof_positions = [
+        row["position"]
+        for row in rows
+        if row["changed_path_count_by_release_order_class"].get("cross_gzip")
+        or row["changed_path_count_by_release_order_class"].get("offline_proof")
+    ]
+    index_revisit = bool(
+        index_positions and proof_positions and max(index_positions) > min(proof_positions)
+    )
+    hf_nodes_measure_source = bool(hf_state["nodes"]) and all(
+        node["index_source_commit"] == source
+        and node["measured_source_commit"] == source
+        and node["stale_builders"] == []
+        and node["native_bad"] == []
+        for node in hf_state["nodes"]
+    )
+    prov = publication["source_provenance"]
+    pub = publication["publication_state"]
+    return {
+        "decision": DECISION_W24,
+        "lane": LANE_W24,
+        "exact_final_head": w23_measurement["exact_final_head"],
+        "artifact_source_reading": w23_measurement["artifact_source_reading"],
+        "relation": w23_measurement["relation"],
+        "changed_paths": w23_measurement["changed_paths"],
+        "claim_boundary": w23_measurement["claim_boundary"],
+        "evidence_meaning": w23_measurement["evidence_meaning"],
+        "commit_cascade": {
+            "commits_are_read_from_immutable_git_objects": True,
+            "forms_single_parent_chain_from_source_to_exact_final_head": bool(rows)
+            and rows[-1]["commit"] == head
+            and all(row["parent_is_previous_cascade_commit"] for row in rows),
+            "index_layer_commit_positions": index_positions,
+            "proof_layer_commit_positions": proof_positions,
+            "index_layer_revisitation_after_first_proof_commit": index_revisit,
+            "rows": rows,
+        },
+        "hf_builder_cascade_at_exact_final_head": hf_state,
+        "publication_package_at_exact_final_head": publication,
+        "cross_artifact_agreement": {
+            "indexes_and_hf_builder_nodes_name_the_same_ancestor_source": hf_nodes_measure_source,
+            "publication_package_names_the_same_ancestor_source": prov.get("release_source_commit") == source,
+            "publication_package_disclaims_exact_final_head_upload_plan": (
+                "does not redescribe" in str(prov.get("finding_10_clarification"))
+                and "exact-final-head upload plan" in str(prov.get("finding_10_clarification"))
+            ),
+            "hf_builder_cascade_fixed_point": hf_state["fixed_point"] is True,
+            "no_owner_action_or_publication_state_is_true": all(
+                pub.get(key) is False
+                for key in (
+                    "owner_decision_made",
+                    "github_release_created",
+                    "huggingface_uploaded",
+                    "upload_performed",
+                    "credential_value_read",
+                    "credential_embedded",
+                    "package_is_authorization",
+                )
+            ),
+        },
+        "reading": {
+            "supports": [
+                "the wave-23 release/HF indexes stored at the exact final head intentionally name the ancestor source commit ff47424db0b7",
+                "the exact final head descends from that source and no D107 source path moved between them",
+                "the immutable cascade commits, HF builder fixed-point receipt and publication-package boundary agree on that ancestor-source reading",
+            ],
+            "does_not_support": [
+                "exact-final-head publication evidence",
+                "byte equality of a hypothetical final-head rebuild",
+                "release-order closure or validation of the wave-23 final head",
+                "owner authorization, credential scope, tag choice, upload success or publication",
+            ],
+            "index_revisit_meaning": (
+                "the cascade exposes an index-layer remote-state refresh after the first proof-layer commit; "
+                "that ordering is evidence about what was regenerated, not a release-order verdict"
+            ),
+        },
+        "owner_and_upload_boundary": {
+            "owner_decision_made": False,
+            "owner_action_authorized": False,
+            "github_release_created": False,
+            "github_tag_chosen": False,
+            "huggingface_uploaded": False,
+            "huggingface_tag_created": False,
+            "arxiv_submission_prepared_or_made": False,
+            "pull_request_opened": False,
+        },
+    }
 
 
 def claim_rows(rel: dict[str, Any]) -> dict[str, dict[str, Any]]:
@@ -230,7 +443,7 @@ def claim_rows(rel: dict[str, Any]) -> dict[str, dict[str, Any]]:
     }
 
 
-def build(head: str = W22_FINAL_HEAD) -> dict[str, Any]:
+def build(head: str = W22_FINAL_HEAD, *, include_wave24_cascade: bool = True) -> dict[str, Any]:
     if not HEX40.fullmatch(head):
         raise SystemExit("--head must be a full lowercase commit id")
     if not has_commit(head):
@@ -398,7 +611,18 @@ def build(head: str = W22_FINAL_HEAD) -> dict[str, Any]:
             "pull_request_opened": False,
         },
     }
-    errors = validate_report(report)
+    if include_wave24_cascade:
+        # D315 is additive evidence about the already-integrated wave-23 head.
+        # The recursive measurement is only a measurement input here; the
+        # follow-up section extracts it and adds the per-commit/cross-artifact
+        # cascade evidence.  It is not validation of either head.
+        w23_measurement = build(W23_FINAL_HEAD, include_wave24_cascade=False)
+        w23_measurement["exact_final_head"] = {
+            **w23_measurement["exact_final_head"],
+            "scope": "the immutable wave-23 integrated final head measured by the D315 cascade section; not validation of that head",
+        }
+        report["wave24_exact_finalhead_cascade"] = wave24_cascade_evidence(w23_measurement)
+    errors = validate_report(report, require_wave24_cascade=include_wave24_cascade)
     if errors:
         raise SystemExit("generated invalid alignment report:\n" + "\n".join(errors))
     return report
@@ -409,7 +633,224 @@ def scan_secrets(obj: Any) -> list[str]:
     return sorted(set(SECRET_SHAPE.findall(text)))
 
 
-def validate_report(report: dict[str, Any]) -> list[str]:
+def validate_wave24_cascade(cascade: dict[str, Any]) -> list[str]:
+    """Static internal-consistency validation of the D315 cascade section."""
+    errors: list[str] = []
+    if cascade.get("decision") != DECISION_W24:
+        errors.append("wave-24 cascade decision is not D315")
+    if cascade.get("lane") != LANE_W24:
+        errors.append("wave-24 cascade lane is not the ff474 exact-final-head lane")
+    head = (cascade.get("exact_final_head") or {}).get("commit", "")
+    source = (cascade.get("artifact_source_reading") or {}).get("source_commit", "")
+    if not HEX40.fullmatch(head):
+        errors.append("wave-23 cascade exact final head is not a full commit id")
+    if not HEX40.fullmatch(source):
+        errors.append("wave-23 cascade source is not a full commit id")
+    if head and head != W23_FINAL_HEAD:
+        errors.append("wave-23 cascade exact final head is not the pinned integrated head")
+    if source and source != W23_EXPECTED_SOURCE:
+        errors.append("wave-23 cascade source is not the pinned ff474 ancestor source")
+
+    rel = cascade.get("relation") or {}
+    changed_paths = cascade.get("changed_paths") or []
+    ancestor = rel.get("source_is_ancestor_of_exact_final_head")
+    if not isinstance(ancestor, bool):
+        errors.append("wave-23 cascade artifact-source ancestry is not a boolean")
+    if rel.get("same_commit") is not (head == source):
+        errors.append("wave-23 cascade same_commit does not follow from the two commit ids")
+    dig = rel.get("d107_source_digest") or {}
+    digests_valid = all(
+        HEX64.fullmatch(str(dig.get(key, "")))
+        for key in ("at_artifact_source", "at_exact_final_head")
+    )
+    if not digests_valid:
+        errors.append("wave-23 cascade D107 source digests are not sha256 values")
+    source_digests_equal = bool(
+        digests_valid and dig.get("at_artifact_source") == dig.get("at_exact_final_head")
+    )
+    if dig.get("equal") is not source_digests_equal:
+        errors.append("wave-23 cascade D107 digest equality does not follow from its digests")
+    pack = rel.get("packaged_tree_digest") or {}
+    pack_valid = all(
+        HEX64.fullmatch(str(pack.get(key, "")))
+        for key in ("at_artifact_source", "at_exact_final_head")
+    )
+    if not pack_valid:
+        errors.append("wave-23 cascade packaged-tree digests are not sha256 values")
+    pack_digests_equal = bool(
+        pack_valid and pack.get("at_artifact_source") == pack.get("at_exact_final_head")
+    )
+    if pack.get("equal") is not pack_digests_equal:
+        errors.append("wave-23 cascade packaged-tree equality does not follow from its digests")
+    packaged = [row for row in changed_paths if row.get("packaged_by_build_release") is True]
+    if rel.get("changed_path_count") != len(changed_paths):
+        errors.append("wave-23 cascade changed-path count does not match the rows")
+    if rel.get("changed_packaged_path_count") != len(packaged):
+        errors.append("wave-23 cascade changed packaged-path count does not match the rows")
+    if pack_digests_equal and packaged:
+        errors.append("wave-23 cascade packaged equality is asserted despite changed packaged paths")
+    source_rows = [row for row in changed_paths if row.get("release_order_class") == "source"]
+    if sorted(row.get("path") for row in source_rows) != sorted(
+        rel.get("unclassified_source_movements") or []
+    ):
+        errors.append("wave-23 cascade source movements do not match the source-class rows")
+    if rel.get("changed_path_count_by_release_order_class") != classify_changes(changed_paths):
+        errors.append("wave-23 cascade changed-path class counts do not follow from the rows")
+    all_layer_or_downstream = not source_rows
+    if rel.get("all_changes_are_release_layers_or_downstream_evidence") is not all_layer_or_downstream:
+        errors.append("wave-23 cascade layer/downstream summary does not follow from the rows")
+    aligned = bool(ancestor and source_digests_equal and all_layer_or_downstream)
+    expected_state = (
+        "d107_source_aligned_but_not_exact_final_head_bytes"
+        if aligned
+        else "not_aligned_as_measured_here"
+    )
+    if rel.get("alignment_state") != expected_state:
+        errors.append("wave-23 cascade alignment state is not the computed state")
+
+    rows = (cascade.get("commit_cascade") or {}).get("rows") or []
+    commit_list = rel.get("commits_from_source_to_exact_final_head") or []
+    if rel.get("commit_count_from_source_to_exact_final_head") != len(commit_list):
+        errors.append("wave-23 cascade commit count does not match its commit list")
+    if len(rows) != len(commit_list):
+        errors.append("wave-23 cascade row count does not match its commit list")
+    if [row.get("commit") for row in rows] != commit_list:
+        errors.append("wave-23 cascade rows are not in the exact source-to-head commit order")
+    expected_chain = bool(rows) and rows[-1].get("commit") == head and all(
+        row.get("parent_is_previous_cascade_commit") is True for row in rows
+    )
+    chain = cascade.get("commit_cascade") or {}
+    if chain.get("forms_single_parent_chain_from_source_to_exact_final_head") is not expected_chain:
+        errors.append("wave-23 cascade single-parent-chain summary does not follow from the rows")
+    for position, row in enumerate(rows, 1):
+        if row.get("position") != position:
+            errors.append("wave-23 cascade row positions are not consecutive")
+        changed = row.get("changed_paths") or []
+        if row.get("changed_path_count") != len(changed):
+            errors.append("wave-23 cascade per-commit changed-path count does not match rows")
+        if row.get("changed_path_count_by_release_order_class") != classify_changes(changed):
+            errors.append("wave-23 cascade per-commit class counts do not match rows")
+        if row.get("touches_source_path_under_d107") is not any(
+            item.get("release_order_class") == "source" for item in changed
+        ):
+            errors.append("wave-23 cascade source-touch flag does not match rows")
+    index_positions = [
+        row.get("position")
+        for row in rows
+        if (row.get("changed_path_count_by_release_order_class") or {}).get("index")
+    ]
+    proof_positions = [
+        row.get("position")
+        for row in rows
+        if (row.get("changed_path_count_by_release_order_class") or {}).get("cross_gzip")
+        or (row.get("changed_path_count_by_release_order_class") or {}).get("offline_proof")
+    ]
+    if chain.get("index_layer_commit_positions") != index_positions:
+        errors.append("wave-23 cascade index positions do not follow from the rows")
+    if chain.get("proof_layer_commit_positions") != proof_positions:
+        errors.append("wave-23 cascade proof positions do not follow from the rows")
+    expected_revisit = bool(
+        index_positions and proof_positions and max(index_positions) > min(proof_positions)
+    )
+    if chain.get("index_layer_revisitation_after_first_proof_commit") is not expected_revisit:
+        errors.append("wave-23 cascade index-revisit flag does not follow from the rows")
+
+    hf = cascade.get("hf_builder_cascade_at_exact_final_head") or {}
+    nodes = hf.get("nodes") or []
+    expected_hf_agreement = bool(nodes) and all(
+        node.get("index_source_commit") == source
+        and node.get("measured_source_commit") == source
+        and node.get("stale_builders") == []
+        and node.get("native_bad") == []
+        for node in nodes
+    )
+    publication = cascade.get("publication_package_at_exact_final_head") or {}
+    prov = publication.get("source_provenance") or {}
+    pub = publication.get("publication_state") or {}
+    expected_publication_source = prov.get("release_source_commit") == source
+    clarification = str(prov.get("finding_10_clarification"))
+    expected_disclaimer = (
+        "does not redescribe" in clarification and "exact-final-head upload plan" in clarification
+    )
+    owner_false_keys = (
+        "owner_decision_made",
+        "github_release_created",
+        "huggingface_uploaded",
+        "upload_performed",
+        "credential_value_read",
+        "credential_embedded",
+        "package_is_authorization",
+    )
+    expected_no_owner = all(pub.get(key) is False for key in owner_false_keys)
+    agreement = cascade.get("cross_artifact_agreement") or {}
+    expected_agreement = {
+        "indexes_and_hf_builder_nodes_name_the_same_ancestor_source": expected_hf_agreement,
+        "publication_package_names_the_same_ancestor_source": expected_publication_source,
+        "publication_package_disclaims_exact_final_head_upload_plan": expected_disclaimer,
+        "hf_builder_cascade_fixed_point": hf.get("fixed_point") is True,
+        "no_owner_action_or_publication_state_is_true": expected_no_owner,
+    }
+    for key, expected in expected_agreement.items():
+        if agreement.get(key) is not expected:
+            errors.append(f"wave-23 cascade agreement {key} does not follow from the pinned states")
+
+    meaning = cascade.get("evidence_meaning") or {}
+    if meaning.get("exact_final_head_publication_evidence") is not False:
+        errors.append("wave-23 cascade claims exact-final-head publication evidence")
+    if meaning.get("hypothetical_exact_head_rebuild_byte_equality") is not False:
+        errors.append("wave-23 cascade claims exact-head rebuild byte equality")
+    for phrase in (
+        "exact-final-head publication evidence",
+        "release-order closure",
+        "validation of the final head",
+        "owner authorization",
+    ):
+        if not any(phrase in row for row in (meaning.get("does_not_support") or [])):
+            errors.append(f"wave-23 cascade evidence non-support boundary missing: {phrase}")
+    claims = cascade.get("claim_boundary") or {}
+    expected_claims = {
+        "release_input_is_d107_source_aligned_with_the_exact_final_head": (
+            "supported" if aligned else "contradicted"
+        ),
+        "release_artifacts_are_exact_final_head_publication_evidence": "contradicted",
+        "packaged_input_tree_is_byte_identical_at_source_and_final_head": (
+            "supported" if pack_digests_equal else "contradicted"
+        ),
+        "a_hypothetical_exact_final_head_rebuild_would_have_the_same_bytes": "contradicted",
+        "alignment_evidence_closes_the_release_order": "contradicted",
+        "alignment_evidence_validates_the_exact_final_head": "not_measured_here",
+        "owner_action_or_upload_is_authorized": "contradicted",
+        "ancestor_source_label_is_a_defect_by_itself": (
+            "contradicted" if aligned else "not_measured_here"
+        ),
+    }
+    for key, status in expected_claims.items():
+        if (claims.get(key) or {}).get("status") != status:
+            errors.append(f"wave-23 cascade claim boundary {key} is not {status}")
+    for key in (
+        "owner_decision_made",
+        "owner_action_authorized",
+        "github_release_created",
+        "github_tag_chosen",
+        "huggingface_uploaded",
+        "huggingface_tag_created",
+        "arxiv_submission_prepared_or_made",
+        "pull_request_opened",
+    ):
+        if (cascade.get("owner_and_upload_boundary") or {}).get(key) is not False:
+            errors.append(f"wave-23 cascade owner/upload boundary {key} is not false")
+    reading = cascade.get("reading") or {}
+    for phrase in (
+        "exact-final-head publication evidence",
+        "release-order closure or validation",
+        "owner authorization",
+    ):
+        if not any(phrase in row for row in (reading.get("does_not_support") or [])):
+            errors.append(f"wave-23 cascade non-support boundary missing: {phrase}")
+    return errors
+
+
+def validate_report(report: dict[str, Any], *, require_wave24_cascade: bool = True) -> list[str]:
     """Static integrity validation. This function deliberately reads no git object."""
     errors: list[str] = []
     if report.get("schema") != SCHEMA:
@@ -540,6 +981,14 @@ def validate_report(report: dict[str, Any]) -> list[str]:
     ):
         if net.get(key) is not False:
             errors.append(f"network/credential boundary {key} is not false")
+    cascade = report.get("wave24_exact_finalhead_cascade")
+    if require_wave24_cascade:
+        if not isinstance(cascade, dict):
+            errors.append("wave-24 exact-final-head cascade section is absent or not an object")
+        else:
+            errors += validate_wave24_cascade(cascade)
+    elif cascade is not None:
+        errors.append("an internal single-head measurement unexpectedly carries the wave-24 cascade")
     if scan_secrets(report):
         errors.append("credential-shaped material appears in the report")
     return errors
@@ -547,6 +996,10 @@ def validate_report(report: dict[str, Any]) -> list[str]:
 
 def fmt_bool(value: bool) -> str:
     return "yes" if value else "no"
+
+
+def md_cell(value: Any) -> str:
+    return str(value).replace("|", "\\|")
 
 
 def render(report: dict[str, Any]) -> str:
@@ -580,7 +1033,7 @@ def render(report: dict[str, Any]) -> str:
     lines = [
         "# Exact-final-head alignment of the release/HF artifacts",
         "",
-        "Generated by `scripts/release_exact_finalhead_alignment.py` (D308). This is post hoc evidence engineering. It validates nothing, rebuilds nothing, uploads nothing and decides nothing.",
+        "Generated by `scripts/release_exact_finalhead_alignment.py` (D308, deepened by D315). This is post hoc evidence engineering. It validates nothing, rebuilds nothing, uploads nothing and decides nothing.",
         "",
         "## Verdict",
         "",
@@ -624,6 +1077,89 @@ def render(report: dict[str, Any]) -> str:
     ]
     for key, row in sorted(report["claim_boundary"].items()):
         lines.append(f"| `{key}` | {row['status']} |")
+
+    cascade = report.get("wave24_exact_finalhead_cascade")
+    if cascade:
+        crel = cascade["relation"]
+        csource = cascade["artifact_source_reading"]["source_commit"]
+        chead = cascade["exact_final_head"]["commit"]
+        chain = cascade["commit_cascade"]
+        agreement = cascade["cross_artifact_agreement"]
+        lines += [
+            "",
+            "## Wave-23 ff474 cascade deepening (D315)",
+            "",
+            "This section reads immutable git objects and the proof/publication artifacts stored inside the wave-23 integrated final head. It is additive alignment evidence only: it does not validate that head, rebuild the release, refresh a proof, choose a tag, authorize an owner action or upload anything.",
+            "",
+            "| measurement | value |",
+            "|---|---|",
+            f"| wave-23 exact final head | `{chead}` |",
+            f"| ancestor source named by both indexes | `{csource}` |",
+            f"| source is ancestor of final head | {fmt_bool(crel['source_is_ancestor_of_exact_final_head'])} |",
+            f"| D107 source digests equal | {fmt_bool(crel['d107_source_digest']['equal'])} |",
+            f"| packaged-tree digests equal | {fmt_bool(crel['packaged_tree_digest']['equal'])} |",
+            f"| commits from source to final head | {crel['commit_count_from_source_to_exact_final_head']} |",
+            f"| changed paths | {crel['changed_path_count']} |",
+            f"| changed packaged paths | {crel['changed_packaged_path_count']} |",
+            f"| source movements under D107 | {len(crel['unclassified_source_movements'])} |",
+            f"| single-parent cascade chain | {fmt_bool(chain['forms_single_parent_chain_from_source_to_exact_final_head'])} |",
+            f"| index-layer revisit after first proof commit | {fmt_bool(chain['index_layer_revisitation_after_first_proof_commit'])} |",
+            "",
+            "The index-layer revisit is shown rather than hidden: one later commit refreshed `release/hf-v2.2` remote-state/upload-plan index files after the first Hugging Face proof refresh. That ordering is evidence about what was regenerated; it is not itself a release-order verdict, a validation receipt or publication evidence.",
+            "",
+            "### Per-commit cascade",
+            "",
+            "| position | commit | subject | layer counts | source movement |",
+            "|---|---|---|---|---|",
+        ]
+        for row in chain["rows"]:
+            class_text = ", ".join(
+                f"{name}: {count}"
+                for name, count in sorted(row["changed_path_count_by_release_order_class"].items())
+            ) or "none"
+            lines.append(
+                f"| {row['position']} | `{row['commit']}` | {md_cell(row['subject'])} | "
+                f"{md_cell(class_text)} | {fmt_bool(row['touches_source_path_under_d107'])} |"
+            )
+        lines += [
+            "",
+            "### Cross-artifact cascade agreement at the wave-23 head",
+            "",
+            "| agreement check | value |",
+            "|---|---|",
+        ]
+        for key, value in sorted(agreement.items()):
+            lines.append(f"| `{key}` | {fmt_bool(value)} |")
+        hf = cascade["hf_builder_cascade_at_exact_final_head"]
+        lines += [
+            "",
+            "The immutable HF builder-cascade receipt at that head has these nodes:",
+            "",
+            "| node | index source | measured source | stale builders | native check problems |",
+            "|---|---|---|---|---|",
+        ]
+        for node in hf["nodes"]:
+            lines.append(
+                f"| `{node['name']}` | `{node['index_source_commit']}` | `{node['measured_source_commit']}` | "
+                f"{len(node['stale_builders'])} | {len(node['native_bad'])} |"
+            )
+        pub = cascade["publication_package_at_exact_final_head"]["publication_state"]
+        lines += [
+            "",
+            (
+                "The immutable publication package at the same head states the ancestor-source "
+                "clarification and keeps every owner/publication execution flag false. In particular: "
+                f"owner decision {fmt_bool(pub['owner_decision_made'])}, GitHub release created "
+                f"{fmt_bool(pub['github_release_created'])}, Hugging Face uploaded "
+                f"{fmt_bool(pub['huggingface_uploaded'])}, upload performed "
+                f"{fmt_bool(pub['upload_performed'])}, credential read "
+                f"{fmt_bool(pub['credential_value_read'])}, credential embedded "
+                f"{fmt_bool(pub['credential_embedded'])}, package is authorization "
+                f"{fmt_bool(pub['package_is_authorization'])}."
+            ),
+            "",
+            "This deepens the explanation of why the artifacts name `ff47424db0b7`: the wave-23 cascade was source-aligned under D107, while the packaged tree still differed and the artifact identity metadata still names the ancestor. None of that makes the committed release/HF bytes exact-final-head publication evidence.",
+        ]
     lines += [
         "",
         "## Owner and upload boundary",

@@ -329,3 +329,35 @@ def test_a_bundle_of_hosted_rows_only_has_controls_of_its_own_and_is_rehearsed(t
     for name, x in muts:
         res = fx.verify(fx._dump(x), repo)
         assert res["state"] != "consistent", name
+
+
+def test_the_hosted_tests_green_control_still_changes_a_row_that_is_already_red(tmp_path):
+    """Wave-24 final-head defect: the wave-23 hosted bundle is consistently red, so the
+    old control's one flip of tests_green was no adversarial edit at all."""
+    repo = _repo(tmp_path)
+    commit, tree = ft.head_of(repo)
+    tier = {"tier": "extended", "commit": commit, "green": False, "tests_green": False,
+            "receipt_stored": True, "sha256": "0" * 64,
+            "tests": {"collected": 3, "passed": 2, "failed": ["tests.t::t0"],
+                      "errors": [], "skipped": 0}}
+    ft.append_row({"schema": ft.RUN_SCHEMA, "source": "hosted", "commit": commit, "tree": tree,
+                   "full": True, "run_id": 1, "verdict": "red",
+                   "finished_utc": "2000-01-01T00:00:00Z",
+                   "hosted": {"verdict": "red", "run_conclusion": "failure", "tiers": [tier],
+                              "jobs_not_succeeded": ["job"], "failing_tests": ["tests.t::t0"],
+                              "other_runs_of_the_commit_not_green": []}}, repo)
+    rc, dest, lines = _export(repo, tmp_path)
+    assert rc == fx.OK, lines
+    before = json.loads(dest.read_bytes())
+    res = fx.verify(dest.read_bytes(), repo)
+    assert res["state"] == "consistent" and res["verdict"] == "red"
+    other = _git(repo, "commit-tree", f"{commit}^{{tree}}", "-m", "another")
+    changed = dict(fx._mutations(before, other))[
+        "a hosted row has a tier whose tests are not green and still says green, rows re-hashed"]
+    row = fx.parse_rows(changed["rows_file"]["text"])[0]
+    assert row["verdict"] == "green" and row["hosted"]["verdict"] == "green"
+    assert row["hosted"]["tiers"][0]["tests_green"] is False
+    res = fx.verify(fx._dump(changed), repo)
+    assert fx.exit_of(res) == fx.REFUSED
+    assert any("hosted block says green and its tiers, jobs and runs give red" in p
+               for p in res["problems"])

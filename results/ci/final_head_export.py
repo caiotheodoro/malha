@@ -704,7 +704,13 @@ def _mutations(b: dict, other_commit: str) -> list[tuple[str, dict]]:
     if "hosted" in has and (hosted(rows_of(b)).get("hosted") or {}).get("tiers"):
         x = copy()
         rows = rows_of(x)
+        row = hosted(rows)
         tier(rows)["tests_green"] = False
+        # A consistent red hosted row already has tests_green false, so flipping that one
+        # field changes nothing there. The adversarial case is the claim, not the colour of
+        # the evidence: make the row and its hosted block say green while the tier stays red.
+        row["verdict"] = "green"
+        row["hosted"]["verdict"] = "green"
         out.append((("a hosted row has a tier whose tests are not green and still says green, "
                     "rows re-hashed"), put(x, rows)))
         x = copy()

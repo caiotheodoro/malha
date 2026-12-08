@@ -1,0 +1,538 @@
+{
+ "control_contract": {
+  "focused_pytest_commands": {
+   "counts_without_commands_or_manifests_are_insufficient": true,
+   "direct_execution_manifests_record_exit_and_output_hashes_not_output_text": true,
+   "each_command_must_name_a_test_file_or_node_selection": true,
+   "rule": "a focused pytest claim must carry exact pytest invocations or a valid machine-generated command manifest",
+   "shell_backslash_continuations_are_reconstructed_before_validation": true
+  },
+  "numbered_finding_traceability": {
+   "each_row_must_carry_an_exact_source_excerpt_of_at_least_32_characters_and_5_words": true,
+   "low_overlap_is_refused_when_no_exact_source_excerpt_anchors_the_row": true,
+   "overlap_threshold": 0.15,
+   "rule": "every prior verifier numbered nonblocking finding must appear exactly once, with no unknown row numbers",
+   "token_overlap_is_a_mechanical_tripwire_not_semantic_adjudication": true
+  }
+ },
+ "control_self_test": {
+  "complete_mapping_with_exact_multiline_command_passes": true,
+  "count_only_focused_pytest_is_refused": true,
+  "low_overlap_mapping_is_refused": true
+ },
+ "decision": "D327",
+ "execution_boundary": {
+  "episode_run": false,
+  "external_wave24_reports_edited_in_place": false,
+  "frozen_file_or_sealed_input_edited": false,
+  "missing_original_commands_invented": false,
+  "model_or_provider_called": false,
+  "owner_decision_made": false,
+  "world_built": false
+ },
+ "generated_by": "scripts/focused_command_manifest.py",
+ "guards": {
+  "report": [
+   {
+    "holds": true,
+    "id": "wave23_verifier_has_ten_contiguous_numbered_findings",
+    "what": "the prior verifier input parse sees findings 1 through 10 exactly"
+   },
+   {
+    "holds": true,
+    "id": "wave24_mapping_rows_are_recognized_despite_numbered_heading",
+    "what": "the durable parser does not miss the mapping merely because the heading contains the word numbered"
+   },
+   {
+    "holds": true,
+    "id": "wave24_unknown_row_11_is_machine_visible",
+    "what": "the extra wave-22 omission row is refused as unknown in a mapping of wave-23 findings"
+   },
+   {
+    "holds": true,
+    "id": "wave24_low_overlap_rows_match_the_verifier_misalignment",
+    "what": "the mechanical overlap tripwire exposes the same misaligned row set named by the wave-24 verifier"
+   },
+   {
+    "holds": true,
+    "id": "mapping_rows_lack_exact_source_excerpts",
+    "what": "the wave-24 table predates the exact-excerpt contract and is visibly non-conformant"
+   },
+   {
+    "holds": true,
+    "id": "multiline_focused_pytest_commands_are_reconstructed",
+    "what": "shell continuations become exact machine-readable test selections rather than ambiguous prose"
+   },
+   {
+    "holds": true,
+    "id": "focused_command_reporting_defect_is_not_overclaimed",
+    "what": "the wave-24 report did pin test-selecting pytest commands; the defect is mapping traceability and machine manifest absence"
+   },
+   {
+    "holds": true,
+    "id": "machine_manifest_schema_and_hashes_hold",
+    "what": "the example manifest is schema-conformant and its command/selection hashes recompute"
+   },
+   {
+    "holds": true,
+    "id": "worker_execution_manifest_is_referenced_without_fixedpoint_circularity",
+    "what": "the direct execution manifest is validated by tests without hashing it into the byte-fixed control artifact"
+   },
+   {
+    "holds": true,
+    "id": "wave24_verifier_assessment_is_pinned",
+    "what": "the artifact is anchored in the independent verifier's own misalignment assessment"
+   },
+   {
+    "holds": true,
+    "id": "control_negative_and_positive_self_tests_hold",
+    "what": "the validator accepts a synthetic compliant report and refuses count-only or low-overlap mutations"
+   },
+   {
+    "holds": true,
+    "id": "normalized_sources_have_no_email_or_machine_home_shapes",
+    "what": "the evidence copies do not reintroduce privacy-shape findings"
+   }
+  ],
+  "route": "a failed guard requires a dated decision entry and regeneration, not silent prose repair"
+ },
+ "inputs": {
+  "wave23_verifier_normalized_copy_d324": {
+   "path": "results/integration_report_traceability/sources/w23_verifier.normalized.md",
+   "privacy_normalization": "existing normalized D324 evidence copy",
+   "sha256": "f1d2cda0e5be9f0fd5b65e7b69c58d63c4107f9d85b233230e5251300f6d7639"
+  },
+  "wave24_integration_report_normalized_copy": {
+   "path": "results/focused_command_manifest/sources/w24_integration.normalized.md",
+   "privacy_normalization": "machine home path prefixes are replaced by `$HOME` and e-mail-shaped strings by `[email-redacted]`; findings, tables, hashes, validation status and command structure are otherwise the report text used here",
+   "sha256": "251625082ec77ecebdce76daccd10353a5d21849626bf9f830bbddfced01634d"
+  },
+  "wave24_verifier_normalized_copy": {
+   "path": "results/focused_command_manifest/sources/w24_verifier.normalized.md",
+   "privacy_normalization": "machine home path prefixes are replaced by `$HOME` and e-mail-shaped strings by `[email-redacted]`; findings, tables, hashes, validation status and command structure are otherwise the report text used here",
+   "sha256": "22dbeb87a476966a262da5ca992801c72680d073253498a3fca4b0023331d097"
+  }
+ },
+ "lane": "focusedcommand-manifest-traceability-closure",
+ "limits": [
+  "the control validates traceability and command preservation, not whether a disposition is scientifically adequate",
+  "the external wave-24 integration and verifier reports are evidence inputs; neither is edited in place",
+  "normalization replaces machine home paths and e-mail-shaped strings only in the committed copies",
+  "token overlap is a tripwire that exposed the wave-24 mapping defect; a low score is not by itself a verifier verdict",
+  "the manifest is generated from the report copy and does not rerun or validate the commands"
+ ],
+ "machine_generated_focused_command_manifest": {
+  "commands": [
+   {
+    "argv": [
+     "$HOME/repos/malha/.venv/bin/python",
+     "-m",
+     "pytest",
+     "-q",
+     "tests/test_final_head_transport.py",
+     "tests/test_lane_closedwave_debt.py",
+     "tests/test_final_head_tests.py",
+     "tests/test_release_ci_openlayer_model.py",
+     "tests/test_hosted_container_push_execution.py",
+     "tests/test_release_exact_finalhead_alignment.py",
+     "tests/test_fp_adjudication_humanpacket_ops.py",
+     "tests/test_integration_report_traceability.py",
+     "tests/test_posthoc_h5_measurement_depth.py",
+     "tests/test_w23_verifier_integration_audit.py",
+     "tests/test_w17_candidate_push_endgame.py"
+    ],
+    "command": "$HOME/repos/malha/.venv/bin/python -m pytest -q tests/test_final_head_transport.py tests/test_lane_closedwave_debt.py tests/test_final_head_tests.py tests/test_release_ci_openlayer_model.py tests/test_hosted_container_push_execution.py tests/test_release_exact_finalhead_alignment.py tests/test_fp_adjudication_humanpacket_ops.py tests/test_integration_report_traceability.py tests/test_posthoc_h5_measurement_depth.py tests/test_w23_verifier_integration_audit.py tests/test_w17_candidate_push_endgame.py",
+    "command_sha256": "e3ff3a37580f34d72194526441b5741b70e961130a6bc3ad43dd9f1c30bbd75c",
+    "executable": "python -m pytest",
+    "id": "focused-pytest-01",
+    "pytest_args": [
+     "-q",
+     "tests/test_final_head_transport.py",
+     "tests/test_lane_closedwave_debt.py",
+     "tests/test_final_head_tests.py",
+     "tests/test_release_ci_openlayer_model.py",
+     "tests/test_hosted_container_push_execution.py",
+     "tests/test_release_exact_finalhead_alignment.py",
+     "tests/test_fp_adjudication_humanpacket_ops.py",
+     "tests/test_integration_report_traceability.py",
+     "tests/test_posthoc_h5_measurement_depth.py",
+     "tests/test_w23_verifier_integration_audit.py",
+     "tests/test_w17_candidate_push_endgame.py"
+    ],
+    "pytest_executable_argv": [
+     "$HOME/repos/malha/.venv/bin/python",
+     "-m",
+     "pytest",
+     "-q",
+     "tests/test_final_head_transport.py",
+     "tests/test_lane_closedwave_debt.py",
+     "tests/test_final_head_tests.py",
+     "tests/test_release_ci_openlayer_model.py",
+     "tests/test_hosted_container_push_execution.py",
+     "tests/test_release_exact_finalhead_alignment.py",
+     "tests/test_fp_adjudication_humanpacket_ops.py",
+     "tests/test_integration_report_traceability.py",
+     "tests/test_posthoc_h5_measurement_depth.py",
+     "tests/test_w23_verifier_integration_audit.py",
+     "tests/test_w17_candidate_push_endgame.py"
+    ],
+    "reported_exit": 0,
+    "source_line": 181,
+    "test_selection_sha256": "3d08344aa8605d21ea87b85913e75a05da19303fcf7305e9a48817f66a9af41b",
+    "test_selectors": [
+     "tests/test_final_head_transport.py",
+     "tests/test_lane_closedwave_debt.py",
+     "tests/test_final_head_tests.py",
+     "tests/test_release_ci_openlayer_model.py",
+     "tests/test_hosted_container_push_execution.py",
+     "tests/test_release_exact_finalhead_alignment.py",
+     "tests/test_fp_adjudication_humanpacket_ops.py",
+     "tests/test_integration_report_traceability.py",
+     "tests/test_posthoc_h5_measurement_depth.py",
+     "tests/test_w23_verifier_integration_audit.py",
+     "tests/test_w17_candidate_push_endgame.py"
+    ]
+   },
+   {
+    "argv": [
+     "$HOME/repos/malha/.venv/bin/python",
+     "-m",
+     "pytest",
+     "-q",
+     "tests/test_lane_check_tier.py"
+    ],
+    "command": "$HOME/repos/malha/.venv/bin/python -m pytest -q tests/test_lane_check_tier.py",
+    "command_sha256": "96e6457f3d66bfced320e55fb55c36c0504ff71b1bd6abd54db2372f6f8f3bd5",
+    "executable": "python -m pytest",
+    "id": "focused-pytest-02",
+    "pytest_args": [
+     "-q",
+     "tests/test_lane_check_tier.py"
+    ],
+    "pytest_executable_argv": [
+     "$HOME/repos/malha/.venv/bin/python",
+     "-m",
+     "pytest",
+     "-q",
+     "tests/test_lane_check_tier.py"
+    ],
+    "reported_exit": 0,
+    "source_line": 313,
+    "test_selection_sha256": "3bb941bdba7bfd40eae7542eae74e1cd0f07a74bd6190d8aa9f89af98ac72ac7",
+    "test_selectors": [
+     "tests/test_lane_check_tier.py"
+    ]
+   }
+  ],
+  "generated_by": "scripts/focused_command_manifest.py",
+  "machine_generated": true,
+  "normalization": "machine home paths in the evidence copy are replaced by `$HOME`; command spelling, pytest arguments and test selectors are otherwise machine-parsed from shell logical lines",
+  "schema": "malha-focused-command-manifest/1",
+  "source_report": {
+   "path": "results/focused_command_manifest/sources/w24_integration.normalized.md",
+   "sha256": "251625082ec77ecebdce76daccd10353a5d21849626bf9f830bbddfced01634d"
+  }
+ },
+ "machine_generated_focused_command_manifest_problems": [],
+ "privacy_shape_scan": {
+  "wave23_verifier_normalized_copy_d324": {
+   "email_shape_count": 0,
+   "machine_home_path_count": 0
+  },
+  "wave24_integration_report_normalized_copy": {
+   "email_shape_count": 0,
+   "machine_home_path_count": 0
+  },
+  "wave24_verifier_normalized_copy": {
+   "email_shape_count": 0,
+   "machine_home_path_count": 0
+  }
+ },
+ "schema": "malha-focused-command-traceability-control/1",
+ "status": "post_hoc_reporting_control",
+ "wave24_integration_validation_against_wave23_verifier": {
+  "duplicate_finding_numbers": [],
+  "exact_pytest_commands": [
+   {
+    "argv": [
+     "$HOME/repos/malha/.venv/bin/python",
+     "-m",
+     "pytest",
+     "-q",
+     "tests/test_final_head_transport.py",
+     "tests/test_lane_closedwave_debt.py",
+     "tests/test_final_head_tests.py",
+     "tests/test_release_ci_openlayer_model.py",
+     "tests/test_hosted_container_push_execution.py",
+     "tests/test_release_exact_finalhead_alignment.py",
+     "tests/test_fp_adjudication_humanpacket_ops.py",
+     "tests/test_integration_report_traceability.py",
+     "tests/test_posthoc_h5_measurement_depth.py",
+     "tests/test_w23_verifier_integration_audit.py",
+     "tests/test_w17_candidate_push_endgame.py"
+    ],
+    "command": "$HOME/repos/malha/.venv/bin/python -m pytest -q tests/test_final_head_transport.py tests/test_lane_closedwave_debt.py tests/test_final_head_tests.py tests/test_release_ci_openlayer_model.py tests/test_hosted_container_push_execution.py tests/test_release_exact_finalhead_alignment.py tests/test_fp_adjudication_humanpacket_ops.py tests/test_integration_report_traceability.py tests/test_posthoc_h5_measurement_depth.py tests/test_w23_verifier_integration_audit.py tests/test_w17_candidate_push_endgame.py",
+    "command_sha256": "e3ff3a37580f34d72194526441b5741b70e961130a6bc3ad43dd9f1c30bbd75c",
+    "executable": "python -m pytest",
+    "pytest_args": [
+     "-q",
+     "tests/test_final_head_transport.py",
+     "tests/test_lane_closedwave_debt.py",
+     "tests/test_final_head_tests.py",
+     "tests/test_release_ci_openlayer_model.py",
+     "tests/test_hosted_container_push_execution.py",
+     "tests/test_release_exact_finalhead_alignment.py",
+     "tests/test_fp_adjudication_humanpacket_ops.py",
+     "tests/test_integration_report_traceability.py",
+     "tests/test_posthoc_h5_measurement_depth.py",
+     "tests/test_w23_verifier_integration_audit.py",
+     "tests/test_w17_candidate_push_endgame.py"
+    ],
+    "pytest_executable_argv": [
+     "$HOME/repos/malha/.venv/bin/python",
+     "-m",
+     "pytest",
+     "-q",
+     "tests/test_final_head_transport.py",
+     "tests/test_lane_closedwave_debt.py",
+     "tests/test_final_head_tests.py",
+     "tests/test_release_ci_openlayer_model.py",
+     "tests/test_hosted_container_push_execution.py",
+     "tests/test_release_exact_finalhead_alignment.py",
+     "tests/test_fp_adjudication_humanpacket_ops.py",
+     "tests/test_integration_report_traceability.py",
+     "tests/test_posthoc_h5_measurement_depth.py",
+     "tests/test_w23_verifier_integration_audit.py",
+     "tests/test_w17_candidate_push_endgame.py"
+    ],
+    "reported_exit": 0,
+    "source_line": 181,
+    "test_selection_sha256": "3d08344aa8605d21ea87b85913e75a05da19303fcf7305e9a48817f66a9af41b",
+    "test_selectors": [
+     "tests/test_final_head_transport.py",
+     "tests/test_lane_closedwave_debt.py",
+     "tests/test_final_head_tests.py",
+     "tests/test_release_ci_openlayer_model.py",
+     "tests/test_hosted_container_push_execution.py",
+     "tests/test_release_exact_finalhead_alignment.py",
+     "tests/test_fp_adjudication_humanpacket_ops.py",
+     "tests/test_integration_report_traceability.py",
+     "tests/test_posthoc_h5_measurement_depth.py",
+     "tests/test_w23_verifier_integration_audit.py",
+     "tests/test_w17_candidate_push_endgame.py"
+    ]
+   },
+   {
+    "argv": [
+     "$HOME/repos/malha/.venv/bin/python",
+     "-m",
+     "pytest",
+     "-q",
+     "tests/test_lane_check_tier.py"
+    ],
+    "command": "$HOME/repos/malha/.venv/bin/python -m pytest -q tests/test_lane_check_tier.py",
+    "command_sha256": "96e6457f3d66bfced320e55fb55c36c0504ff71b1bd6abd54db2372f6f8f3bd5",
+    "executable": "python -m pytest",
+    "pytest_args": [
+     "-q",
+     "tests/test_lane_check_tier.py"
+    ],
+    "pytest_executable_argv": [
+     "$HOME/repos/malha/.venv/bin/python",
+     "-m",
+     "pytest",
+     "-q",
+     "tests/test_lane_check_tier.py"
+    ],
+    "reported_exit": 0,
+    "source_line": 313,
+    "test_selection_sha256": "3bb941bdba7bfd40eae7542eae74e1cd0f07a74bd6190d8aa9f89af98ac72ac7",
+    "test_selectors": [
+     "tests/test_lane_check_tier.py"
+    ]
+   }
+  ],
+  "exact_pytest_commands_without_test_selection": [],
+  "expected_finding_numbers": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "focused_pytest_evidence_is_claimed": true,
+  "holds": false,
+  "low_overlap_finding_numbers": [
+   4,
+   5,
+   6,
+   8,
+   9,
+   10
+  ],
+  "machine_generated_manifest_references": [],
+  "machine_generated_manifest_validation": [],
+  "malformed_finding_numbers": [],
+  "mapped_finding_numbers": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "missing_finding_numbers": [],
+  "overlap_rows": [
+   {
+    "exact_source_excerpt_present": false,
+    "number": 1,
+    "score": 0.556,
+    "shared_tokens": [
+     "hold",
+     "open",
+     "ordering",
+     "release",
+     "transfer"
+    ],
+    "source_token_count": 9
+   },
+   {
+    "exact_source_excerpt_present": false,
+    "number": 2,
+    "score": 0.25,
+    "shared_tokens": [
+     "candidate",
+     "open"
+    ],
+    "source_token_count": 8
+   },
+   {
+    "exact_source_excerpt_present": false,
+    "number": 3,
+    "score": 0.714,
+    "shared_tokens": [
+     "container",
+     "debt",
+     "execution",
+     "hosted",
+     "machine",
+     "party",
+     "progress",
+     "reproduction",
+     "substantial",
+     "third"
+    ],
+    "source_token_count": 14
+   },
+   {
+    "exact_source_excerpt_present": false,
+    "number": 4,
+    "score": 0.083,
+    "shared_tokens": [
+     "receipt"
+    ],
+    "source_token_count": 12
+   },
+   {
+    "exact_source_excerpt_present": false,
+    "number": 5,
+    "score": 0.0,
+    "shared_tokens": [],
+    "source_token_count": 13
+   },
+   {
+    "exact_source_excerpt_present": false,
+    "number": 6,
+    "score": 0.1,
+    "shared_tokens": [
+     "intentionally"
+    ],
+    "source_token_count": 10
+   },
+   {
+    "exact_source_excerpt_present": false,
+    "number": 7,
+    "score": 0.2,
+    "shared_tokens": [
+     "checkpoints",
+     "work"
+    ],
+    "source_token_count": 10
+   },
+   {
+    "exact_source_excerpt_present": false,
+    "number": 8,
+    "score": 0.042,
+    "shared_tokens": [
+     "byte"
+    ],
+    "source_token_count": 24
+   },
+   {
+    "exact_source_excerpt_present": false,
+    "number": 9,
+    "score": 0.0,
+    "shared_tokens": [],
+    "source_token_count": 14
+   },
+   {
+    "exact_source_excerpt_present": false,
+    "number": 10,
+    "score": 0.0,
+    "shared_tokens": [],
+    "source_token_count": 18
+   },
+   {
+    "exact_source_excerpt_present": false,
+    "number": 11,
+    "score": 0.0,
+    "shared_tokens": [],
+    "source_token_count": 0
+   }
+  ],
+  "overlap_threshold": 0.15,
+  "problems": [
+   "unknown_numbered_nonblocking_finding_rows",
+   "numbered_finding_mapping_lacks_exact_source_excerpt",
+   "numbered_finding_mapping_overlap_below_threshold"
+  ],
+  "rows_without_exact_source_excerpt": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "unknown_finding_numbers": [
+   11
+  ]
+ },
+ "wave24_verifier_misalignment_assessment": {
+  "machine_reading": {
+   "mentions_d324_validator_failure": true,
+   "mentions_misaligned_mapping": true
+  },
+  "section_present": true,
+  "section_sha256": "b11646a4409219347b24adb21936440ffea00228b39c6c1cb970ff9f2ac86576"
+ },
+ "what": "machine control joining exact focused-pytest command reconstruction, machine-generated command manifests, and exact-excerpt verifier-finding traceability",
+ "worker_focused_execution_manifest_reference": {
+  "path": "results/focused_command_manifest/WORKER_FOCUSED_RUN.json",
+  "relationship": "standalone direct-execution evidence validated by the owning test file; not embedded here because a byte-fixed control artifact must not hash the manifest produced by running that same test file"
+ }
+}

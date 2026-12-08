@@ -1,4 +1,4 @@
-"""Human-packet custody/access operational controls (D315).
+"""Human-packet custody/access operational controls (D323).
 
 The tests use fixture aliases and temporary directory trees only. They create no verdict,
 origin guess, adjudication answer, owner decision or review file in the repository.

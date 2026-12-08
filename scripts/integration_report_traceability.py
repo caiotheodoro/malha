@@ -1,4 +1,4 @@
-"""Machine control for integration-report traceability omissions (D315, post hoc).
+"""Machine control for integration-report traceability omissions (D324, post hoc).
 
     uv run python scripts/integration_report_traceability.py          # artifact + addendum
     uv run python scripts/integration_report_traceability.py --check  # write nothing; fail if stale
@@ -32,7 +32,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D315"
+DECISION = "D324"
 LANE = "reporting-traceability-measurement-discipline-repair"
 SCRIPT = "scripts/integration_report_traceability.py"
 SCHEMA = "malha-integration-report-traceability-control/1"

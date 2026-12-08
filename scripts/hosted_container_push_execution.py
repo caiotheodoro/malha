@@ -1,4 +1,4 @@
-"""Intake for the branch-scoped push-triggered hosted container sample (D315).
+"""Intake for the branch-scoped push-triggered hosted container sample (D321).
 
     uv run python scripts/hosted_container_push_execution.py collect --run-id ID
     uv run python scripts/hosted_container_push_execution.py write
@@ -26,7 +26,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D315"
+DECISION = "D321"
 LANE = "HEAVY_ALLOWED-container-hosted-thirdparty-reproduction"
 BRANCH = "hillclimb/w24/malha-HEAVY_ALLOWED-container-hosted-thirdparty-reproduction"
 REF = f"refs/heads/{BRANCH}"

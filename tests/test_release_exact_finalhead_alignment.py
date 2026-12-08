@@ -214,7 +214,7 @@ def test_check_command_is_read_only_and_current(capsys):
 
 
 def test_wave24_cascade_measures_the_wave23_ff474_alignment_without_publication_evidence():
-    assert CASCADE["decision"] == "D315"
+    assert CASCADE["decision"] == "D322"
     assert CASCADE["lane"] == "release-hf-source-ff474-exactfinalhead-alignment"
     assert CASCADE["exact_final_head"]["commit"] == W23_HEAD
     assert CASCADE["artifact_source_reading"]["source_commit"] == W23_SOURCE
@@ -299,7 +299,7 @@ def test_wave24_cross_artifact_agreement_preserves_owner_and_upload_boundaries()
 
 
 def test_wave24_markdown_discloses_cascade_and_nonpublication_boundary():
-    assert "## Wave-23 ff474 cascade deepening (D315)" in DOC
+    assert "## Wave-23 ff474 cascade deepening (D322)" in DOC
     assert W23_HEAD in DOC
     assert W23_SOURCE in DOC
     assert "index-layer revisit" in DOC

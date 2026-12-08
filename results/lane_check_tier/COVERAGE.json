@@ -72,7 +72,7 @@
       },
       {
         "covered_by": "fp-adjudication-humanpacket-ops-verify",
-        "decision": "D315",
+        "decision": "D323",
         "kind": "covered_strong_check",
         "target": "fp-adjudication-humanpacket-ops-check",
         "wanted": null

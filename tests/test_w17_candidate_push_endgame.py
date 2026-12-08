@@ -81,7 +81,7 @@ def test_wave22_descendant_non_substitution_is_machine_visible() -> None:
 def test_wave23_descendant_non_substitution_is_machine_visible() -> None:
     data = artifact()
     assert data["schema"] == "malha-w17-candidate-push-endgame/3"
-    assert data["decision"] == "D315"
+    assert data["decision"] == "D319"
     wave23 = data["wave23_reevaluation"]
     assert wave23["wave23_integrated_head"] == "811a912bd6594648034bf5be738e4c2973ff6bb4"
     assert wave23["wave23_integrated_head_is_descendant_of_candidate"] is True

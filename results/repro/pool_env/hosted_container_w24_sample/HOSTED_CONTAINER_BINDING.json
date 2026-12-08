@@ -1,11 +1,11 @@
 {
  "schema": "malha.hosted_container_push_execution/1",
- "decision": "D315",
+ "decision": "D321",
  "lane": "HEAVY_ALLOWED-container-hosted-thirdparty-reproduction",
  "what": "offline binding of one preserved GitHub-hosted exact-commit sample container receipt to the read-only Actions run observations that corroborate it",
  "generator": {
   "path": "scripts/hosted_container_push_execution.py",
-  "sha256": "ad829a62346af88b1c391fd8f31eb1c5f5bcfddbe41d181369eb7259162e8b11"
+  "sha256": "680d95bf198107a61a45d26bfe05df043f76a32a48a5c778a3696f48f1b63474"
  },
  "execution_reference": {
   "label": "wave-24 worker push-trigger commit",

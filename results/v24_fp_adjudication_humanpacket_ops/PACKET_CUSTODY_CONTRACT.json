@@ -10,7 +10,7 @@
  "commands": {
   "validate_event": "uv run python scripts/fp_adjudication_humanpacket_ops.py validate-custody-event --event <event-or-chain.json>"
  },
- "decision": "D315",
+ "decision": "D323",
  "event_schema": {
   "channel_classes": [
    "in_person_sealed",

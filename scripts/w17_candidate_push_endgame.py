@@ -27,7 +27,7 @@ OUT_DIR = ROOT / "results" / "closure_posthoc"
 JSON_PATH = OUT_DIR / "w17_candidate_push_endgame.json"
 MD_PATH = OUT_DIR / "w17_candidate_push_endgame.md"
 
-DECISION = "D315"
+DECISION = "D319"
 SCHEMA = "malha-w17-candidate-push-endgame/3"
 WAVE = "w17"
 WAVE_BRANCH = "hillclimb/w17-integrated-malha"

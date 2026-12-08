@@ -1,4 +1,4 @@
-"""D315 (post hoc): the hostile audit of the wave-23 integration/verifier outcome."""
+"""D325 (post hoc): the hostile audit of the wave-23 integration/verifier outcome."""
 from __future__ import annotations
 
 import copy
@@ -89,8 +89,8 @@ def test_the_smallest_corrections_are_current_and_do_not_validate_the_audited_he
     assert corr["frozen_or_sealed_content_unchanged_by_this_lane"] is True
     assert corr["wave23_red_pin_present"] is True
     assert corr["wave23_red_evidence_stored"] is True
-    assert corr["d315_names_audited_head_and_red"] is True
-    assert corr["d315_explicitly_corrects_checkpoint_overlap_framing"] is True
+    assert corr["d325_names_audited_head_and_red"] is True
+    assert corr["d325_explicitly_corrects_checkpoint_overlap_framing"] is True
     assert corr["smallest_corrections_implemented"] is True
     assert "does not make the audited head green" in corr["reading"]
 

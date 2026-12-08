@@ -218,13 +218,13 @@ repro-pool-operator-execution-check:  ## D273: the committed wave-18 local sampl
 repro-pool-w20-currenthead-evidence-build:  ## D286: write the exact wave-20-head execution packet and evidence matrix only; runs no docker, no API and no world regeneration
 	uv run python scripts/repro_pool_w20_currenthead_evidence.py write-static-inputs
 
-repro-pool-w20-currenthead-evidence-check:  ## D286/D315: exact wave-20-head local sample evidence is bound, exact full-pool/third-party absences hold, and the wave-24 hosted row stays non-exact sample evidence; offline
+repro-pool-w20-currenthead-evidence-check:  ## D286/D321: exact wave-20-head local sample evidence is bound, exact full-pool/third-party absences hold, and the wave-24 hosted row stays non-exact sample evidence; offline
 	uv run python scripts/repro_pool_w20_currenthead_evidence.py check
 
 repro-pool-w21-currenthead-evidence-build:  ## D298: write the exact wave-21-head execution packet and evidence matrix only; runs no docker, no API and no world regeneration
 	uv run python scripts/repro_pool_w21_currenthead_evidence.py write-static-inputs
 
-repro-pool-w21-currenthead-evidence-check:  ## D298/D315: exact wave-21-head local sample evidence is bound, exact full-pool/third-party absences hold, and the wave-24 hosted row stays non-exact sample evidence; offline
+repro-pool-w21-currenthead-evidence-check:  ## D298/D321: exact wave-21-head local sample evidence is bound, exact full-pool/third-party absences hold, and the wave-24 hosted row stays non-exact sample evidence; offline
 	uv run python scripts/repro_pool_w21_currenthead_evidence.py check
 
 hosted-container-dispatch-intake-observe:  ## D311: read-only pinned observation of GitHub workflow registration and remote heads; never dispatches, writes a remote ref or starts a container
@@ -245,13 +245,13 @@ thirdparty-w21-readiness-check:  ## D298: exact wave-21-head third-party readine
 repro-pool-w22-currenthead-evidence-build:  ## D310: write the exact wave-22-head execution packet, prior-sample harvest and evidence matrix only; runs no docker, no API and no world regeneration
 	uv run python scripts/repro_pool_w22_currenthead_evidence.py write-static-inputs
 
-repro-pool-w22-currenthead-evidence-check:  ## D310/D315: exact wave-22-head bounded local full-pool evidence is bound; prior sample is never promoted, third-party evidence stays absent, and the wave-24 hosted row stays non-exact sample evidence; offline
+repro-pool-w22-currenthead-evidence-check:  ## D310/D321: exact wave-22-head bounded local full-pool evidence is bound; prior sample is never promoted, third-party evidence stays absent, and the wave-24 hosted row stays non-exact sample evidence; offline
 	uv run python scripts/repro_pool_w22_currenthead_evidence.py check
 
 repro-pool-w22-currenthead-local-full:  ## D310: execute the exact wave-22-head bounded local full-pool container measurement (heavy; explicit; CPUS/WORKERS capped at 2 in the lane wrapper)
 	uv run python scripts/repro_pool_w22_currenthead_evidence.py local-full --execute --cpus $${CPUS:-2} --workers $${WORKERS:-2}
 
-hosted-container-push-execution-check:  ## D315: the preserved GitHub-hosted exact-commit sample container receipt is bound to completed successful Actions observations; never full-pool or third-party evidence; offline
+hosted-container-push-execution-check:  ## D321: the preserved GitHub-hosted exact-commit sample container receipt is bound to completed successful Actions observations; never full-pool or third-party evidence; offline
 	uv run python scripts/hosted_container_push_execution.py check
 
 thirdparty-execution-proof:  ## D312: write the third-party packet execution-proof contract only; clones nothing, runs no validation, docker, container, world or rehearsal
@@ -1330,22 +1330,22 @@ fp-adjudication-blind-workflow-cascade-preview:  ## D309: read-only current cons
 fp-adjudication-blind-workflow-owner-packet:  ## D309: PACKET_OUT=<new dir>: write a local owner packet copy; makes no decision and writes no review file
 	uv run python scripts/fp_adjudication_blind_workflow.py owner-packet --out "$(PACKET_OUT)"
 
-fp-adjudication-humanpacket-ops:  ## D315: write hash-only packet custody/access controls, cascade controls, scratch rehearsal and human-packet runbook
+fp-adjudication-humanpacket-ops:  ## D323: write hash-only packet custody/access controls, cascade controls, scratch rehearsal and human-packet runbook
 	uv run python scripts/fp_adjudication_humanpacket_ops.py
 
-fp-adjudication-humanpacket-ops-check:  ## D315: the same controls; fails unless committed files are what the script writes
+fp-adjudication-humanpacket-ops-check:  ## D323: the same controls; fails unless committed files are what the script writes
 	uv run python scripts/fp_adjudication_humanpacket_ops.py --check
 
-fp-adjudication-humanpacket-ops-verify:  ## D315: read-only, seconds: committed human-packet controls current, scratch negative controls hold, no item id or fixture alias copied
+fp-adjudication-humanpacket-ops-verify:  ## D323: read-only, seconds: committed human-packet controls current, scratch negative controls hold, no item id or fixture alias copied
 	uv run python scripts/fp_adjudication_humanpacket_ops.py verify
 
-fp-adjudication-humanpacket-custody-event:  ## D315: EVENT=<json>: validate one hash-only packet custody event object or chain array; writes nothing
+fp-adjudication-humanpacket-custody-event:  ## D323: EVENT=<json>: validate one hash-only packet custody event object or chain array; writes nothing
 	uv run python scripts/fp_adjudication_humanpacket_ops.py validate-custody-event --event "$(EVENT)"
 
-fp-adjudication-humanpacket-scan-packet:  ## D315: ROLE=<first|second|adjudicator> ROOT=<dir>: non-writing path-boundary preflight of a handoff tree
+fp-adjudication-humanpacket-scan-packet:  ## D323: ROLE=<first|second|adjudicator> ROOT=<dir>: non-writing path-boundary preflight of a handoff tree
 	uv run python scripts/fp_adjudication_humanpacket_ops.py scan-packet-tree --role "$(ROLE)" --root "$(ROOT)"
 
-fp-adjudication-humanpacket-export:  ## D315: PACKET_OUT=<new dir>: write a local operations card export; makes no decision and writes no review file
+fp-adjudication-humanpacket-export:  ## D323: PACKET_OUT=<new dir>: write a local operations card export; makes no decision and writes no review file
 	uv run python scripts/fp_adjudication_humanpacket_ops.py export-packet --out "$(PACKET_OUT)"
 
 owner-decision-dossier:  ## D241/D244/D262/D275: write the consolidated owner-decision execution dossier across prereg-v3, Hugging Face, arXiv, human FP adjudication, revenue field, seed-521 and the guarded close, plus the scratch fixed-point rehearsal and operator external-evidence packet; makes no decision

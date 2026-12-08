@@ -649,7 +649,7 @@
   }
  ],
  "input_dossier": {
-  "canonical_sha256": "f21f4d471b36f983e8ab2e867e30fdb52b9f7bbb40ef05cf11f328bb9cde38c7",
+  "canonical_sha256": "2cc0eaca6aa0eaba5de8e407f49ff6c4d86214331301b29cde9d253a2f14c9af",
   "currency_rule": "the committed dossier must byte-equal the dossier rebuilt from current inputs before this packet is accepted",
   "generated_by": "scripts/owner_decision_execution_dossier.py",
   "path": "results/owner_decision_execution_dossier/DOSSIER.json",
@@ -1241,13 +1241,13 @@
       "sha256": "4a5a48b8fcc1cdeee5ba0843ae11d18a3fab01083d0ccaf2199fe1c8f3327728"
      },
      {
-      "bytes": 122891,
+      "bytes": 125040,
       "exists": true,
       "expected": "present",
       "path": "Makefile",
       "pinning": "byte_pinned_stable_input_or_upstream_artifact",
       "role": "current wiring of `make fp-close`",
-      "sha256": "c7f4fd9f84d096e75e3c1b3162fe1ba61038de5243b9009aedfca2f0f8ec63c8"
+      "sha256": "87aefaf0210b64a8c84e94144242913d95b779e879a7b4bf82c122ce3ca982fe"
      }
     ],
     "unclassified_not_byte_pinned": [],
@@ -3831,7 +3831,7 @@
       "path": "results/revenue_field_execution/execution.json",
       "pinning": "byte_pinned_stable_input_or_upstream_artifact",
       "role": "execution consequences and transcripts of the revenue-field choice",
-      "sha256": "2c71ecbb9124ec3b7472d38e561588593073dedf34a1058827323c861bf35317"
+      "sha256": "b066bdca0acc3d80c88ea12b6337ef451a1920563692662a44fa39a33718b3e2"
      },
      {
       "bytes": 21631,
@@ -3894,7 +3894,7 @@
       "path": "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
       "pinning": "byte_pinned_stable_input_or_upstream_artifact",
       "role": "decision deepening",
-      "sha256": "b343ab6dbddbbc9420f2d4af1bfea3d624cbae1550a01c20cf4cdb74c6ae8ae3"
+      "sha256": "9a15b5c59f49408fb2feaca2610adee30b7be5b431debb3cd89456d11a208986"
      },
      {
       "bytes": 32034,

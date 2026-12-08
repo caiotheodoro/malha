@@ -365,7 +365,7 @@
  "schema": "malha-release-exact-finalhead-alignment/2",
  "semantic_inputs_sha256": {
   "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
-  "scripts/release_exact_finalhead_alignment.py": "921c67034aaef1cab2f54c5aa7a506d784621fb0fbc5daf87c533da0524f1185",
+  "scripts/release_exact_finalhead_alignment.py": "7ad3bc1e0db21ec90ec43fe6d4fd6189b4645bb1afe5e3040d82a26bf10c3dd5",
   "scripts/release_ordering.py": "2648168855fc0e6ee3d1f2eb9e5248af91bda19577e3f62a580d1c612a3a89e8"
  },
  "wave24_exact_finalhead_cascade": {
@@ -1068,7 +1068,7 @@
    "publication_package_disclaims_exact_final_head_upload_plan": true,
    "publication_package_names_the_same_ancestor_source": true
   },
-  "decision": "D315",
+  "decision": "D322",
   "evidence_meaning": {
    "alignment_state": "d107_source_aligned_but_not_exact_final_head_bytes",
    "does_not_support": [
@@ -1090,7 +1090,7 @@
   },
   "exact_final_head": {
    "commit": "811a912bd6594648034bf5be738e4c2973ff6bb4",
-   "scope": "the immutable wave-23 integrated final head measured by the D315 cascade section; not validation of that head",
+   "scope": "the immutable wave-23 integrated final head measured by the D322 cascade section; not validation of that head",
    "tree": "d645d34872d1b6a30f5987d471a7a025d6dffa5b",
    "validation_is_not_measured_or_implied": true
   },

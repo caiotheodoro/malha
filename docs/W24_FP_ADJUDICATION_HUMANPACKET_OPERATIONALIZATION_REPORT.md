@@ -1,6 +1,6 @@
 # Wave 24, lane `fp-adjudication-humanpacket-operationalization` — report
 
-Decision entry: D315 (the number is the integration's to settle). Branch:
+Decision entry: D323 after integration renumbering. Branch:
 `hillclimb/w24/malha-fp-adjudication-humanpacket-operationalization`, from
 `hillclimb/w23-integrated-malha` at `811a912bd6594648034bf5be738e4c2973ff6bb4`.
 No human verdict, origin guess, adjudication answer, owner decision, model verdict,
@@ -22,8 +22,8 @@ program can supply the owner, the raters or the adjudicator.
 | `results/v24_fp_adjudication_humanpacket_ops/` | generated custody contract, access matrix, rehearsal controls, cascade controls, runbook and read-only check shell |
 | `tests/test_fp_adjudication_humanpacket_ops.py` | new focused offline tests |
 | `Makefile` | builder/check/verify, custody validation, packet scan and export targets |
-| `scripts/lane_check_tier.py`, `tests/test_lane_check_tier.py`, `docs/LANE_CHECK_TIER.md`, `results/lane_check_tier/` | D315 rows; the verify target is receipt-tier after a focused probe opened nothing under `results/ci/` |
-| `docs/DECISIONS.md` | D315, appended |
+| `scripts/lane_check_tier.py`, `tests/test_lane_check_tier.py`, `docs/LANE_CHECK_TIER.md`, `results/lane_check_tier/` | D323 rows; the verify target is receipt-tier after a focused probe opened nothing under `results/ci/` |
+| `docs/DECISIONS.md` | D323, appended |
 | `results/provenance/frozen_bases.json` | wave-23 integrated head appended as this lane's previous integrated head |
 
 Not changed: `src/`, `taxonomy.json`, `CONTRACTS.md`, `AGENTS.md`, any pre-registration,

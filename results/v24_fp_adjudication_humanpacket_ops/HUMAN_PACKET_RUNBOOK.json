@@ -1,6 +1,6 @@
 {
  "current_state": "no_human_review_started",
- "decision": "D315",
+ "decision": "D323",
  "evidential_status": "operator readiness card only; it does not issue a packet or make the owner decision",
  "explicit_non_actions": [
   "do not fill the owner decision template programmatically",

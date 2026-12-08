@@ -227,7 +227,7 @@ def build_matrix(reference_commit: str, reference_label: str = "the reference co
              "commit; a current-input receipt of an earlier commit is not exact evidence."),
             ("Hosted and third-party fields here describe container evidence in the tracked "
              "container receipts. They do not judge Actions API corroboration, which the "
-             "D315 binding handles separately."),
+             "D321 binding handles separately."),
             ("The matrix does not judge non-container pool reports or hosted validation receipts; "
              "its full-pool absence is specifically the absence of full-pool container evidence."),
         ],

@@ -26,7 +26,7 @@
   "count_only_focused_pytest_is_refused": true,
   "missing_findings_are_refused": true
  },
- "decision": "D315",
+ "decision": "D324",
  "execution_boundary": {
   "episode_run": false,
   "frozen_file_or_sealed_input_edited": false,

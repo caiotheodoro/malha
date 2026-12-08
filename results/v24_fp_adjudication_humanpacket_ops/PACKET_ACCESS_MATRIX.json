@@ -1,5 +1,5 @@
 {
- "decision": "D315",
+ "decision": "D323",
  "evidential_status": "operational access contract over packet paths; it is not a semantic packet verification",
  "generated_by": "scripts/fp_adjudication_humanpacket_ops.py",
  "kind": "human_packet_access_matrix",

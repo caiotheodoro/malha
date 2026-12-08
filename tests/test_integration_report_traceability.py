@@ -168,7 +168,7 @@ def test_addendum_corrects_the_omission_and_preserves_no_backfill_boundary():
 
 def test_decision_entry_records_posthoc_control_and_reversal():
     text = (REPO / "docs/DECISIONS.md").read_text()
-    start = text.index("## D315")
+    start = text.index("## D324")
     end = text.find("\n## D", start + 1)
     entry = text[start:] if end < 0 else text[start:end]
     assert "reporting-traceability-measurement-discipline-repair" in entry

@@ -256,8 +256,8 @@ TABLE = [
     row("repro-pool-w22-currenthead-local-full", "D310", TOOL, WORKER,
         "executes the exact wave-22-head full pool in Docker bounded to two CPUs/workers and installs a receipt; "
         "needs the exact image or one network-using image build, starts a container and regenerates every selected world"),
-    # D315: executed branch-scoped GitHub-hosted sample evidence, still sample-only
-    row("hosted-container-push-execution-check", "D315", CHECK, RECEIPT,
+    # D321: executed branch-scoped GitHub-hosted sample evidence, still sample-only
+    row("hosted-container-push-execution-check", "D321", CHECK, RECEIPT,
         "recomputes the preserved GitHub-hosted exact-commit sample container binding against the pinned "
         "read-only Actions observations and keeps it neither full-pool nor third-party evidence; runs no "
         "network, docker, Tesseract or world regeneration; seconds"),
@@ -402,18 +402,18 @@ TABLE = [
         "prints the current read-only consequence preview; depends on the review state and is for the operator"),
     row("fp-adjudication-blind-workflow-owner-packet", "D309", TOOL, WORKER,
         "needs PACKET_OUT=<new dir>; writes a local owner packet copy"),
-    # D315: hash-only human-packet custody/access controls and rehearsal deepened
-    row("fp-adjudication-humanpacket-ops-verify", "D315", CHECK, RECEIPT,
+    # D323: hash-only human-packet custody/access controls and rehearsal deepened
+    row("fp-adjudication-humanpacket-ops-verify", "D323", CHECK, RECEIPT,
         "read-only, seconds: committed custody/access/cascade/runbook artifacts are current, scratch negative controls hold and no item id or fixture alias is copied"),
-    row("fp-adjudication-humanpacket-ops-check", "D315", CHECK, WORKER,
+    row("fp-adjudication-humanpacket-ops-check", "D323", CHECK, WORKER,
         "recomputes the same scratch custody/access/cascade controls and compares bytes; the verify target is the tier member"),
-    row("fp-adjudication-humanpacket-ops", "D315", BUILDER, WORKER,
+    row("fp-adjudication-humanpacket-ops", "D323", BUILDER, WORKER,
         "writes the packet custody/access controls, cascade controls, rehearsal controls and operations runbook"),
-    row("fp-adjudication-humanpacket-custody-event", "D315", TOOL, WORKER,
+    row("fp-adjudication-humanpacket-custody-event", "D323", TOOL, WORKER,
         "needs EVENT=<json>; validates one hash-only custody event object or chain array and writes nothing"),
-    row("fp-adjudication-humanpacket-scan-packet", "D315", TOOL, WORKER,
+    row("fp-adjudication-humanpacket-scan-packet", "D323", TOOL, WORKER,
         "needs ROLE=<first|second|adjudicator> and ROOT=<dir>; non-writing path-boundary preflight"),
-    row("fp-adjudication-humanpacket-export", "D315", TOOL, WORKER,
+    row("fp-adjudication-humanpacket-export", "D323", TOOL, WORKER,
         "needs PACKET_OUT=<new dir>; writes a local operations card export"),
     # D220: the execution package of the revenue-field choice, deepened
     row("revenue-field-execution-check", "D220", CHECK, SUITE,

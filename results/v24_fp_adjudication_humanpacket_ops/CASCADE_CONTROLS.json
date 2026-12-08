@@ -32,7 +32,7 @@
   }
  ],
  "current_state": "no_human_review_started",
- "decision": "D315",
+ "decision": "D323",
  "evidential_status": "operational refresh-control evidence; it neither refreshes nor decides anything",
  "fixture_state_simulations": [
   {
@@ -51,7 +51,7 @@
     "D228_missing_data_and_operator_preconditions",
     "D240_dependency_cascade",
     "D309_blind_workflow_owner_packet",
-    "D315_humanpacket_operations"
+    "D323_humanpacket_operations"
    ]
   },
   {
@@ -65,7 +65,7 @@
     "D228_missing_data_and_operator_preconditions",
     "D240_dependency_cascade",
     "D309_blind_workflow_owner_packet",
-    "D315_humanpacket_operations"
+    "D323_humanpacket_operations"
    ]
   },
   {
@@ -81,7 +81,7 @@
     "D228_missing_data_and_operator_preconditions",
     "D240_dependency_cascade",
     "D309_blind_workflow_owner_packet",
-    "D315_humanpacket_operations",
+    "D323_humanpacket_operations",
     "D309_reconciliation_lock_contract"
    ]
   },
@@ -100,7 +100,7 @@
     "D228_missing_data_and_operator_preconditions",
     "D240_dependency_cascade",
     "D309_blind_workflow_owner_packet",
-    "D315_humanpacket_operations",
+    "D323_humanpacket_operations",
     "D309_reconciliation_lock_contract"
    ]
   },
@@ -122,7 +122,7 @@
     "D228_missing_data_and_operator_preconditions",
     "D240_dependency_cascade",
     "D309_blind_workflow_owner_packet",
-    "D315_humanpacket_operations",
+    "D323_humanpacket_operations",
     "D309_reconciliation_lock_contract",
     "post_closure_seal_and_reveal_readiness"
    ]

@@ -40,7 +40,7 @@
    ]
   }
  },
- "decision": "D315",
+ "decision": "D320",
  "dependency_model": {
   "edges": [
    {
@@ -268,7 +268,7 @@
     "type": "evidence_input_not_sufficient"
    },
    {
-    "authority": "D238/D315",
+    "authority": "D238/D320",
     "from": "tracked_exact_head_export_evidence",
     "id": "e_tracked_export_not_release_closure",
     "meaning": "a tracked exact-head export is scoped historical/transport evidence and is not release-order closure",
@@ -276,7 +276,7 @@
     "type": "evidence_input_not_sufficient"
    },
    {
-    "authority": "D285/D315",
+    "authority": "D285/D320",
     "from": "tracked_exact_head_export_evidence",
     "id": "e_tracked_export_not_wave17_tail",
     "meaning": "a tracked exact-head export is not the wave-17 tail-step evidence owed by D285, even when green",
@@ -540,7 +540,7 @@
  "generated_artifact": true,
  "generated_by": {
   "path": "results/ci/release_ci_openlayer_model.py",
-  "sha256": "6be34353011bac3db40b0a13ce441d9ada722804eb05e28a6979e983e091a285"
+  "sha256": "9dbdfcd2fb8cde3e99f23a62d376bbb2d75b63fb743582900adfd19b2e0afe99"
  },
  "lane": "release-ci-openlayer-receipt-repair",
  "lawful_integration_moves": [
@@ -910,9 +910,9 @@
   "results/ci/closure_fixedpoint.py": "ba21689b3a1711a94455f502de6f66b9df05e4c7cb5f3dafd05dfa0e9965e7dc",
   "results/ci/closure_runbook.py": "89fda4a9a605576809294cd4caa79c868acd06962056e85c21a4715684525fa2",
   "results/ci/final_head_export.py": "f726e16e074cb37ab1b1950b7d8b6386f81cc8eab046fe63feefdd11aa9c49dc",
-  "results/ci/final_head_tests.py": "54d9289016f1ea5a64da30c8ea51e21effc0034197508cf12d54673adc42fdd4",
+  "results/ci/final_head_tests.py": "80c122446aca04861ea74cb8fc78c377aeeb14e4c3b15904d119f5f0268cbcad",
   "results/ci/slot_transition.py": "3077f0968717ae726c30086b8a55607a3e0a6da30fd4b56ddf3b06010c616d89",
-  "results/closure_posthoc/w17_execution_resume_admission.json": "3362be55265f8763aebe020be85886966d6d87b5d3e6f2b880f57113408cde1c",
+  "results/closure_posthoc/w17_execution_resume_admission.json": "c681f7ddda0ba905252730779d6c0571a4b02c0508262aeb19d56394e33592ca",
   "scripts/ci_validate.py": "33e4fcc17b4241544a5f93f0ea044dddf19d775f975c12f85d6620b84b7ef213",
   "scripts/release_ordering.py": "2648168855fc0e6ee3d1f2eb9e5248af91bda19577e3f62a580d1c612a3a89e8"
  },
@@ -929,7 +929,7 @@
    "verdict": "blocked_before_first_candidate_push"
   },
   "artifact": "results/closure_posthoc/w17_execution_resume_admission.json",
-  "artifact_sha256": "3362be55265f8763aebe020be85886966d6d87b5d3e6f2b880f57113408cde1c",
+  "artifact_sha256": "c681f7ddda0ba905252730779d6c0571a4b02c0508262aeb19d56394e33592ca",
   "candidate_commit": "5afbd59db9a6447e36a65735417397c73a844b92",
   "downstream_closure_completion_evidence": {
    "closing_record_and_outcome_at_candidate": {

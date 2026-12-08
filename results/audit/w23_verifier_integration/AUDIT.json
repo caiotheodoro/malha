@@ -147,9 +147,9 @@
   "closedwave_debt_outputs_current": true,
   "closedwave_record_no_longer_freezes_live_placement": true,
   "closedwave_test_distinguishes_suite_from_worker_debt": true,
-  "d315_entry_present": true,
-  "d315_explicitly_corrects_checkpoint_overlap_framing": true,
-  "d315_names_audited_head_and_red": true,
+  "d325_entry_present": true,
+  "d325_explicitly_corrects_checkpoint_overlap_framing": true,
+  "d325_names_audited_head_and_red": true,
   "frozen_base_advanced_to_audited_wave23_head": true,
   "frozen_or_sealed_content_unchanged_by_this_lane": true,
   "generated_and_classification_corrections_current": true,
@@ -161,7 +161,7 @@
   "wave23_red_evidence_stored": true,
   "wave23_red_pin_present": true
  },
- "decision": "D315",
+ "decision": "D325",
  "depends_on_head": true,
  "exact_red_classification": {
   "all_non_test_steps_passed_in_both_receipts": true,
@@ -256,7 +256,7 @@
    "closed_here": true,
    "id": "accepted_checkpoints_not_independent_science",
    "severity": "scope",
-   "state": "ten lane heads are ancestors, but the checkpoints overlap evidence/post-hoc work; D315 makes that explicit"
+   "state": "ten lane heads are ancestors, but the checkpoints overlap evidence/post-hoc work; D325 makes that explicit"
   },
   {
    "closed_here": false,

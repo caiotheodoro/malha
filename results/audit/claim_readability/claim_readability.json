@@ -85,7 +85,7 @@
         "scripts/plot_v21_crossover.py"
       ],
       "included": true,
-      "sha256": "a315ca2740b7e942e6b3c8495aa499ea4bf2c51f06880cc042493af86e2f7b8d"
+      "sha256": "03bf2fe830dd0bbde5aab112f8505bfac36220b45a3240993d9bd424d62d14d4"
     },
     {
       "declared": "PNG twin of the included PDF",
@@ -94,7 +94,7 @@
         "scripts/plot_v21_crossover.py"
       ],
       "included": false,
-      "sha256": "374272976e978902879ba2740e9e5776135d7a44f1a06aea8e5b34cdce53d191"
+      "sha256": "de0b5b361c82615664fc4885e246f7d2f719777914d60db378a9e73efd47ebee"
     },
     {
       "file": "fig6_v22_ladder.pdf",

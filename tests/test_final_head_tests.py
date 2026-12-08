@@ -448,3 +448,30 @@ def test_the_wave23_exact_head_red_run_is_completed_failure_evidence_for_the_ver
     assert tiers["extended"]["tests"]["passed"] == 3136
     assert len(tiers["extended"]["tests"]["failed"]) == 2 and tiers["extended"]["tests"]["skipped"] == 2
     assert all(t["receipt_stored"] and t["commit"] == pin["final_head"] for t in e["tiers"])
+
+
+def test_the_wave24_exact_head_red_run_is_completed_failure_evidence_for_the_verified_five_tests():
+    pin = ft.RED_FINAL_HEADS["w24"]
+    assert pin["final_head"] == "b19087098e62f84b787a640edf77c242f09b812b"
+    assert pin["run_id"] == 48014244814
+    assert ft.disclosure_problems("w24") == []
+    e = ft.evidence("w24")
+    assert e["verdict"] == "final_head_run_red_stored"
+    assert e["run"]["status"] == "completed" and e["run"]["run_attempt"] == 1
+    assert e["run_conclusion"] == "failure" and e["tests_verdict"] == "red"
+    assert e["jobs_not_succeeded"] == ["fresh-clone-tex", "fresh-clone"]
+    assert e["failing_tests"] == [
+        "tests.test_final_head_export::test_the_committed_store_holds_and_its_rehearsal_is_about_it",
+        "tests.test_thirdparty_execution_proof::test_check_cli_is_offline_green",
+        "tests.test_thirdparty_execution_proof::test_committed_proof_contract_is_deterministic_and_never_execution_evidence",
+        "tests.test_thirdparty_execution_proof::test_stale_or_overclaiming_committed_artifact_is_rejected",
+        "tests.test_v22_missing_cells_quota::test_wait_within_the_bound_sleeps_once_until_the_later_bound_then_asks_once",
+    ]
+    tiers = {t["tier"]: t for t in e["tiers"]}
+    assert tiers["full"]["tests"]["collected"] == 3184
+    assert tiers["full"]["tests"]["passed"] == 3179
+    assert len(tiers["full"]["tests"]["failed"]) == 5 and tiers["full"]["tests"]["skipped"] == 0
+    assert tiers["extended"]["tests"]["collected"] == 3184
+    assert tiers["extended"]["tests"]["passed"] == 3177
+    assert len(tiers["extended"]["tests"]["failed"]) == 5 and tiers["extended"]["tests"]["skipped"] == 2
+    assert all(t["receipt_stored"] and t["commit"] == pin["final_head"] for t in e["tiers"])

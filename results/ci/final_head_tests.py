@@ -150,6 +150,16 @@ RED_FINAL_HEADS = {
             "final_head": "811a912bd6594648034bf5be738e4c2973ff6bb4",
             "run_id": 47789911563,
             "disclosed_in": "D317"},
+    # the pushed head of the wave-24 integration and the hosted run that completed red
+    # there (wave-24 verifier, blocking findings 1-4: a stale third-party execution
+    # proof cascade, a stale final-head export rehearsal with a vacuous hosted-red
+    # negative control, and wall-clock leakage in the missing-cells quota test).
+    # Storing it discloses failure evidence; it is not a close of wave 24 and not
+    # validation evidence for any repaired later head.
+    "w24": {"branch": "hillclimb/w24-integrated-malha",
+            "final_head": "b19087098e62f84b787a640edf77c242f09b812b",
+            "run_id": 48014244814,
+            "disclosed_in": "D327"},
 }
 
 

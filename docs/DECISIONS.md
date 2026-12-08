@@ -24391,3 +24391,130 @@ the wave-23 integrated head. Reversal does not erase or rewrite stored red or
 green evidence as evidence, close or validate any wave, execute reproduction or
 an experiment, adjudicate a false positive, make an owner decision, or perform a
 release, tag, upload, publication or pull-request action.
+
+## D327 — wave-25 lane `exacthead-hosted-red-validation-endgame` — POST HOC: the completed wave-24 final hosted run is archived as red evidence, the five reproduced failures are repaired at their generated/control/clock roots, and exact validation remains owed only after integration cascade repair (2026-12-08)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no owner decision,
+human adjudication, attestation, external-evidence slot, tag, upload,
+publication, arXiv submission or pull request was made, and no registered point,
+interval, decision or scientific status changes. The only network use of this
+lane was read-only harvesting of the already-terminal hosted run and its
+uploaded artifact bytes. This entry does not close wave 24, does not transfer a
+receipt slot, does not close release ordering, and is not validation of this or
+any later repaired head.
+
+- **Authoritative input.** The independent wave-24 verifier report at
+  `w24-reports/malha-verifier.md` was read first and treated as authoritative.
+  Its verdict is accepted: hosted run `48014244814` of exact pushed head
+  `b19087098e62f84b787a640edf77c242f09b812b` terminated completed/failure in
+  both tiers. That is exact-head red evidence, not runner noise and not a
+  validation absence that can be argued away.
+- **Frozen-base bookkeeping.** `results/provenance/frozen_bases.json` appends
+  the wave-24 integrated head as the previous integrated head for wave-25
+  descendants, as D111 requires when work begins on a new integrated base.
+  This is provenance bookkeeping only; it does not validate the red wave-24
+  head. The wave-24 red pin in `results/ci/final_head_tests.py` is disclosed by
+  this entry.
+- **Portable red evidence.** The read-only fetch stored the observation and
+  both uploaded receipt byte copies under `results/ci/final_head_tests/w24/` and
+  regenerated `FINAL_HEAD_TESTS.json` and `.md` from those bytes and git. The
+  stored artifact zip digests and inner receipt hashes are the ones the verifier
+  reported; the generated record is the canonical place to read them. The run's
+  test step was red in both tiers, and both tiers also record the lane-tier
+  step as not passed because the `thirdparty-execution-proof-check` member was
+  red. Storing this evidence changes no outcome and must never be read as a
+  green or close-out receipt.
+- **Failure analysis, all five reproduced tests.** The five hosted pytest
+  failures were reproduced locally before repair in this worker checkout; the
+  durable command output is in the lane's untracked git log directory. Their
+  root causes are three logical/generated-artifact defects:
+  1. `tests.test_final_head_export::test_the_committed_store_holds_and_its_rehearsal_is_about_it`:
+     the wave-23 red hosted-only bundle added by D320 was absent from the
+     committed rehearsal because the rehearsal cascade was not regenerated. A
+     fresh rehearsal also exposed that the hosted negative control was vacuous
+     for an already-red bundle: it flipped `tests_green` false in a row whose
+     hosted verdict was already red, so the inconsistent-green case named by
+     the control was never constructed and verification returned consistent-red
+     rather than refusal.
+  2. `tests.test_thirdparty_execution_proof::test_check_cli_is_offline_green`:
+     the committed generated execution-proof artifact still embedded the prior
+     wave-21 readiness-packet hash after the final readiness input changed, so
+     the owning offline byte-comparison correctly refused it as stale.
+  3. `tests.test_thirdparty_execution_proof::test_committed_proof_contract_is_deterministic_and_never_execution_evidence`:
+     the same stale committed artifact failed direct deterministic-artifact
+     comparison. This is the same root cause as the CLI failure, not another
+     scientific result.
+  4. `tests.test_thirdparty_execution_proof::test_stale_or_overclaiming_committed_artifact_is_rejected`:
+     the negative-control test copies the committed packet expecting the
+     unmutated copy to pass before its deliberate overclaim mutation; because
+     the committed packet was already stale, the control never reached its
+     intended mutation. This is also the same readiness-hash cascade omission.
+  5. `tests.test_v22_missing_cells_quota::test_wait_within_the_bound_sleeps_once_until_the_later_bound_then_asks_once`:
+     the test evaluates quota statements at fixed synthetic December 2026
+     times, but journaled probe rows were stamped with the real wall clock.
+     Once real time passed the synthetic statement, the successful probe was
+     later than that statement, killed the synthetic live episode, and the
+     verdict became `open_unknown` instead of `statement_expired`. This was a
+     latent clock-isolation defect exposed by time, not an environmental flake.
+- **Repairs made narrowly.** `scripts/v22_missing_cells.py` now makes the
+  journal clock injectable and, when `cmd_window` is evaluated at an explicit
+  logical time, writes rows made by that command on the same logical timeline;
+  without an explicit logical time the injected/default clock is read as
+  before. `results/ci/final_head_export.py` now makes the hosted control first
+  construct the false-green hosted row it names and then break exactly the tier
+  flag under test, so a stored red bundle rehearses a real inconsistent-green
+  refusal rather than a vacuous mutation. `results/ci/final_head_local/REHEARSAL.json`
+  was regenerated by its owning rehearsal program and now includes the red
+  wave-23 bundle with every step as expected. `results/repro/thirdparty_execution_proof/`
+  was regenerated by its owning writer; the substantive byte change is the
+  binding to the current readiness-packet hash. No test expectation was weakened,
+  no red bundle was rewritten as green, and no failure was hidden.
+- **Worker validation boundary.** Only focused single-file tests, direct
+  owning-program checks and the generated final-head rehearsal were run in this
+  worker phase. They are regression evidence for the defects they name only.
+  No full test suite, broad validation, multi-clone reproduction, container
+  execution, provider call or hosted mutation was run. This worker head is not
+  green-validated by those checks.
+- **Lane-tier consequence disclosed.** Repairing `results/ci/final_head_export.py`
+  necessarily changes the entry-program bytes of `final-head-local-check` and
+  `final-head-export-rehearsal-check`. The static lane-tier gate now exits red:
+  their probe rows name superseded bytes, no current-byte closed-head experiment
+  record exists, and the rendered lane-tier document is stale. Worker rules forbid
+  the multi-clone experiment that can repair that placement, so this debt is left
+  explicit for integration. Neither target is demoted, removed or weakened.
+- **Exact post-repair validation plan.** Exact validation may be claimed only
+  in this order: first integration must canonically regenerate every generated
+  cascade made stale by the frozen-base append, this decision entry and any
+  sibling lane entries. In particular, the focused worker check of
+  `scripts/revenue_field_cascade_fixedpoint.py check` after the wave-24 base
+  append exits red and names the rehearsal/deepening/execution rebuild order;
+  `scripts/provenance_consistency.py check` also exits red on the decision-range
+  tag statement and provenance macros. Those generated-evidence debts are left
+  visible rather than copied or patched by hand, because their downstream paper
+  and lane-tier cascades are integration-phase acts. Then the exact repaired
+  pushed integration head must
+  complete broad validation, either by the hosted workflow of that same commit
+  with receipts naming it or by a full local final-head run of that same commit
+  where lawful. Focused worker tests, green ancestor slots, content-hash
+  equality, and green runs of any other commit are not substitutes. The red
+  wave-24 run remains red evidence regardless of what a later exact head does.
+- **Completion discipline.** A queued or in-progress run is no result, a
+  cancelled run is cancellation evidence, an interrupted local run is not
+  validation, and this completed failure is red evidence. No green claim is
+  made here or may be made later without completed validation of exactly the
+  commit being claimed, with evidence that itself names that commit.
+
+Reversal clause: revert this entry, the wave-24 red pin and stored evidence,
+the wave-24 frozen-base append, the logical-clock injection in
+`scripts/v22_missing_cells.py`, the strengthened hosted-red control in
+`results/ci/final_head_export.py`, the regenerated final-head rehearsal record,
+the regenerated third-party execution-proof artifact, and the added wave-24
+evidence assertions in `tests/test_final_head_tests.py`. Reversal removes the
+portable archived copy and these narrow repairs; it does not make run
+`48014244814` green, erase the external verifier report, alter frozen files or
+sealed inputs, close a wave or release, execute reproduction or an experiment,
+adjudicate a false positive, make an owner decision, upload, tag, publish or
+open a pull request.

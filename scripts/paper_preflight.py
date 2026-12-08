@@ -68,6 +68,90 @@ MIN_FOOT_PT = 36              # 0.5in at the foot, where the page number sits
 RENDER_DPI = 36
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
+# The verifier's wave-25 nonblocking finding asked whether the non-gating
+# observations were genuine scientific/package defects or intentional generated
+# bytes.  Keep the disposition beside the generated report rather than in an
+# unattributed narrative.  These rows do not make an observation gating, and a
+# FAIL elsewhere is never reclassified here.
+OBSERVATION_TRIAGE = [
+    {
+        "check": "arXiv abstract field: the paper's own abstract, approximate length from extracted PDF text, against 1920 characters (it does not fit; the exact copy-ready field is checked statically)",
+        "classification": "intentional_packaging_boundary",
+        "defect": "no",
+        "disposition": "The paper abstract and the submission-form abstract are different objects. The copy-ready CITATION.cff abstract is exact and fits; the author still chooses the submitted text.",
+    },
+    {
+        "check": "generated macros defined and not used by the source (they print nothing; the arXiv package omits them)",
+        "classification": "intentional_generated_bytes",
+        "defect": "no",
+        "disposition": "Complete generated macro families are retained in the paper tree as derivation artifacts. The arXiv package omits unused definitions by an independently recomputed output-invariant pruning.",
+    },
+    {
+        "check": "tables read by the source with no copy under results/ and no generator header (legacy files not covered by a derivation)",
+        "classification": "conditional_provenance_control",
+        "defect": "only_if_non_empty",
+        "disposition": "An empty list is a clean control, not a defect. A named file would be a real provenance gap because the paper would read a table with neither a results copy nor a generator header.",
+    },
+    {
+        "check": "files under paper/tables and paper/figures the source does not read (not in the arXiv package)",
+        "classification": "intentional_nonpackage_artifacts",
+        "defect": "no",
+        "disposition": "Tracked hook, diagnostic or twin files may exist outside the paper source. Because the package contains only files the source reads, they are not package contamination.",
+    },
+    {
+        "check": "paper/malha_v22_draft.pdf is byte-identical to paper/malha.pdf (the wrapper compiles the same source)",
+        "classification": "intentional_compatibility_convention",
+        "defect": "no",
+        "disposition": "The duplicate draft PDF is a repository compatibility convention outside the arXiv source package. It is redundant bytes, not a scientific or package defect.",
+    },
+    {
+        "check": "release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper)",
+        "classification": "intentional_evidence_boundary",
+        "defect": "no_current_package_defect",
+        "disposition": "A non-empty diff correctly means an ancestor release index does not describe this paper. That preserves the open publication-evidence boundary; it is not a defect in the current arXiv package.",
+    },
+    {
+        "check": "log: underfull boxes (loose lines; the source is \\sloppy)",
+        "classification": "accepted_typesetting_tradeoff",
+        "defect": "cosmetic_only",
+        "disposition": "The source chooses loose lines over overfull boxes. Underfull boxes are cosmetic and do not affect package reproducibility or scientific content.",
+    },
+    {
+        "check": "PDF bookmarks: subsections",
+        "classification": "informational_navigation_measure",
+        "defect": "no",
+        "disposition": "This is a count, not a requirement. The gating navigation checks are that sections have bookmarks and references resolve.",
+    },
+    {
+        "check": "PDF link annotations (uncompressed objects only; pdfTeX would warn of a missing destination, and the log has no warning)",
+        "classification": "measurement_limitation",
+        "defect": "no",
+        "disposition": "The raw scan sees only uncompressed objects. Zero raw hits in a compressed PDF is not evidence of missing links; the meaningful control is the absence of missing-destination warnings.",
+    },
+    {
+        "check": "fonts: Type 3 (bitmap or procedure fonts; here from figure files, embedded)",
+        "classification": "genuine_package_defect_when_present",
+        "defect": "yes_when_present",
+        "disposition": "Type 3 fonts are embedded and compile, but TrueType outlines are the safer arXiv package form. The figure-5 generator now requests TrueType output; this row passes only while no Type 3 font remains.",
+    },
+    {
+        "check": "typography: negative numbers set with a hyphen instead of a minus sign, by page (all inside generated tables; the prose macros use a minus)",
+        "classification": "real_cosmetic_defect_unrepaired",
+        "defect": "yes_cosmetic_not_scientific",
+        "disposition": "Hyphen-for-minus in generated numeric tables is real typography debt, but the sign and value are unambiguous, so it is not a scientific-content defect. This lane does not rewrite those table bytes because their byte-copy relation to frozen/sealed result trees is a provenance control; repair needs an authorized regeneration cascade that preserves that relation.",
+    },
+]
+
+
+def observation_triage(rows: list[dict]) -> list[dict]:
+    """The verifier-requested disposition of each known non-gating observation."""
+    by_check = {r["check"]: r for r in rows}
+    out = []
+    for rec in OBSERVATION_TRIAGE:
+        row = by_check.get(rec["check"])
+        out.append({**rec, "current_status": row["status"] if row else "missing"})
+    return out
+
 
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
@@ -680,7 +764,7 @@ def check_built(c: Checks, tex: str, tmp: Path) -> dict:
     type3 = [ln.split()[0] for ln in fonts if "Type 3" in ln]
     c.add(g, "fonts: all embedded", not not_emb, {"fonts": len(fonts), "not_embedded": not_emb})
     c.add(g, "fonts: Type 3 (bitmap or procedure fonts; here from figure files, embedded)",
-          None, type3)
+          None if type3 else True, type3)
 
     margins = ink_margins(PDF, tmp)
     tight = [m for m in margins if min(m["left"], m["right"], m["top"]) < MIN_MARGIN_PT
@@ -779,6 +863,23 @@ def render_doc(report: dict) -> str:
                 f"- Engines: {b['engines']['pdflatex']}; {b['engines']['pdftotext']}"]
     out += ["", (f"Checks: {n['pass']} pass, {n['FAIL']} fail, {n['note']} observations "
                 "(an observation gates nothing)."), ""]
+    triage = report["facts"].get("observation_triage", [])
+    if triage:
+        out += [
+            "## Observation triage",
+            "",
+            "The wave-25 verifier asked whether the observations were genuine scientific or",
+            "package defects. This generated table is a disposition, not a gate: no observation",
+            "becomes a pass/fail check here, and no failure elsewhere is reclassified.",
+            "",
+            "| status now | defect? | classification | check | disposition |",
+            "|---|---|---|---|---|",
+        ]
+        for t in triage:
+            vals = [t["current_status"], t["defect"], t["classification"], t["check"],
+                    t["disposition"]]
+            out.append("| " + " | ".join(v.replace("|", "\\|") for v in vals) + " |")
+        out.append("")
     group = None
     for r in rows:
         if r["group"] != group:
@@ -848,6 +949,7 @@ def main(argv=None) -> int:
             facts["built"] = check_built(c, tex, Path(tmp))
     order = {g: i for i, g in enumerate(("metadata", "macros", "navigation", "package", "layout"))}
     rows = sorted(c.rows, key=lambda r: order[r["group"]])
+    facts["observation_triage"] = observation_triage(rows)
     for r in rows:
         if r["status"] != "pass" or a.static:
             print(f"{r['status']:4}  [{r['group']}] {r['check']}: "

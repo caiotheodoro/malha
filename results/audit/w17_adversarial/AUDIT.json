@@ -182,7 +182,7 @@
   "causality_reading": "both stored hosted tiers fail the same logical tests; no stored failure message contains ENOSPC or 'No space left'. This does not prove every part of the hosted environment was ideal, but the final-head red is not explained by the local disk exhaustion seen in the interrupted verifier clone",
   "enospc_or_no_space_rows": [],
   "evidence": "results/ci/final_head_tests/w17/FINAL_HEAD_TESTS.json",
-  "evidence_sha256": "9a8dcd5550563320be55d00b2bf9701f9456e3e3bec0b89216bf71a95df58f09",
+  "evidence_sha256": "06f350b5ca1f24b00b59eb991a436a3c62a3e5dac52b163c4258758977aa7431",
   "failing_test_set_is_identical_across_stored_tiers": true,
   "failing_tests": [
    "tests.test_owner_decision_execution_dossier::test_committed_report_and_rendering_are_exactly_what_the_script_writes",

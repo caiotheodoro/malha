@@ -1,44 +1,18 @@
 {
-  "commit": "56ccd8482870a8e249a1a0a82dd2db009d35d915",
+  "commit": "811a912bd6594648034bf5be738e4c2973ff6bb4",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
     "The exit code is recorded as it was on this machine; for a row outside a tier it is not this record's subject.",
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
-  "paths_changed_outside_this_lane_s_files": [
-    "docs/EXACT_FINALHEAD_ALIGNMENT.md",
-    "docs/W23_FP_ADJUDICATION_BLIND_WORKFLOW_REPORT.md",
-    "results/ci/release_ci_openlayer/MODEL.json",
-    "results/ci/release_ci_openlayer/README.md",
-    "results/ci/release_ci_openlayer_model.py",
-    "results/release/exact_finalhead_alignment.json",
-    "results/v23_fp_adjudication_blind_workflow/BLIND_WORKFLOW.json",
-    "results/v23_fp_adjudication_blind_workflow/BLIND_WORKFLOW.md",
-    "results/v23_fp_adjudication_blind_workflow/CONSEQUENCE_CASCADE.json",
-    "results/v23_fp_adjudication_blind_workflow/CONSEQUENCE_CASCADE.md",
-    "results/v23_fp_adjudication_blind_workflow/IMPORT_VALIDATION.json",
-    "results/v23_fp_adjudication_blind_workflow/IMPORT_VALIDATION.md",
-    "results/v23_fp_adjudication_blind_workflow/OWNER_PACKET.json",
-    "results/v23_fp_adjudication_blind_workflow/OWNER_PACKET.md",
-    "results/v23_fp_adjudication_blind_workflow/OWNER_PACKET.sh",
-    "results/v23_fp_adjudication_blind_workflow/README.md",
-    "results/v23_fp_adjudication_blind_workflow/RECONCILIATION_LOCKS.json",
-    "results/v23_fp_adjudication_blind_workflow/RECONCILIATION_LOCKS.md",
-    "results/v23_fp_adjudication_blind_workflow/WORKFLOW_REHEARSAL.json",
-    "results/v23_fp_adjudication_blind_workflow/WORKFLOW_REHEARSAL.md",
-    "scripts/fp_adjudication_blind_workflow.py",
-    "scripts/release_exact_finalhead_alignment.py",
-    "scripts/release_ordering.py",
-    "tests/test_fp_adjudication_blind_workflow.py",
-    "tests/test_posthoc_h5_measurement_depth.py",
-    "tests/test_release_ci_openlayer_model.py",
-    "tests/test_release_exact_finalhead_alignment.py"
-  ],
+  "paths_changed_outside_this_lane_s_files": [],
   "rows_probed_at": {
     "ci-receipt-closure-check": "481fa7eb808fa5810dc1afb2750f6920b854c115",
     "closure-endgame-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "final-head-export-tracking-check": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
+    "final-head-transport-check": "811a912bd6594648034bf5be738e4c2973ff6bb4",
+    "final-head-transport-scope-check": "811a912bd6594648034bf5be738e4c2973ff6bb4",
     "fp-adjudication-blind-workflow-verify": "56ccd8482870a8e249a1a0a82dd2db009d35d915",
     "fp-adjudication-execution-packet-check": "481fa7eb808fa5810dc1afb2750f6920b854c115",
     "fp-adjudication-execution-packet-verify": "481fa7eb808fa5810dc1afb2750f6920b854c115",
@@ -1395,7 +1369,7 @@
       ],
       "exit_code": 0,
       "opened_by_kind": {
-        "generated_directory": 8,
+        "generated_directory": 10,
         "program": 1
       },
       "opened_under_results_ci": [
@@ -1406,12 +1380,14 @@
         "results/ci/final_head_local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb.json",
         "results/ci/final_head_local/fb33f4917dcae57e57dde80903ae62dcb063365a/711052ca793f8435.json",
         "results/ci/final_head_transport.py",
+        "results/ci/final_head_transport/CLOSURE_SCOPE.md",
+        "results/ci/final_head_transport/observations/0bd8fb03f46aabee.json",
         "results/ci/final_head_transport/observations/6f9c723da3f95358.json",
         "results/ci/final_head_transport/observations/c93dccad6dcfbffc.json"
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "results/ci/final_head_transport.py": "2b60ea64fd3110ac4ccdbbe4af33d79cb603542f"
+        "results/ci/final_head_transport.py": "4431bfdaa338fec5c105b66642c9afce17dbd943"
       },
       "target": "final-head-transport-check"
     },
@@ -1421,7 +1397,7 @@
       ],
       "exit_code": 0,
       "opened_by_kind": {
-        "generated_directory": 6,
+        "generated_directory": 7,
         "program": 1
       },
       "opened_under_results_ci": [
@@ -1430,12 +1406,13 @@
         "results/ci/__pycache__/final_head_tests.cpython-312.pyc",
         "results/ci/final_head_transport.py",
         "results/ci/final_head_transport/CLOSURE_SCOPE.md",
+        "results/ci/final_head_transport/observations/0bd8fb03f46aabee.json",
         "results/ci/final_head_transport/observations/6f9c723da3f95358.json",
         "results/ci/final_head_transport/observations/c93dccad6dcfbffc.json"
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "results/ci/final_head_transport.py": "2b60ea64fd3110ac4ccdbbe4af33d79cb603542f"
+        "results/ci/final_head_transport.py": "4431bfdaa338fec5c105b66642c9afce17dbd943"
       },
       "target": "final-head-transport-scope-check"
     },

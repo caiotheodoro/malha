@@ -165,6 +165,39 @@ def test_pinning_is_content_addressed_and_a_red_observation_is_not_dropped(tmp_p
     assert pinned.read_bytes() == edited.read_bytes() and pinned != dest
 
 
+def test_pinning_cascades_scope_and_check_refuses_a_stale_rendering(tmp_path):
+    repo, bundle = _made(tmp_path)
+    remote, _ref = _remote_with_ref(tmp_path, repo, bundle)
+    assert fx.store(bundle, repo, out=lambda _: None) == fx.OK
+    obs = tr.observe(str(remote), repo, now="2000-01-01T00:00:00Z")
+    data = tr.dump(obs)
+    f = tmp_path / "observation.json"
+    f.write_bytes(data)
+
+    lines: list[str] = []
+    assert tr.pin(f, repo, out=lines.append) == tr.OK
+    scope = repo / tr.SCOPE_REL
+    assert scope.is_file(), "pinning did not regenerate the owned closure-scope cascade"
+    observations = []
+    for path in tr.pinned_files(repo):
+        pinned = json.loads(path.read_text())
+        observations.append((path, pinned))
+    assert scope.read_text() == tr.scope_text(sorted(observations, key=tr.observation_key))
+    assert tr.pinned_name(data) in scope.read_text()
+    current = scope.read_text()
+
+    lines = []
+    assert tr.check(repo=repo, out=lines.append) == tr.OK, lines
+    scope.write_text("# a stale hand-written rendering\n")
+    lines = []
+    assert tr.check(repo=repo, out=lines.append) == tr.RED
+    assert any("CLOSURE_SCOPE.md" in line and "render" in line for line in lines)
+
+    lines = []
+    assert tr.pin(f, repo, out=lines.append) == tr.OK
+    assert scope.read_text() == current, "re-pinning the same bytes did not repair the cascade"
+
+
 def test_the_committed_pin_scope_and_red_final_head_rows_hold():
     files = tr.pinned_files()
     assert files, "no pinned transport observation is committed"
@@ -181,6 +214,8 @@ def test_the_committed_pin_scope_and_red_final_head_rows_hold():
                 assert (ROOT / row["stored_path"]).is_file()
     assert sum((obs.get("summary") or {}).get("red_verdict_rows", 0) for _, obs in observations) >= 1
     assert tr.SCOPE.read_text() == tr.scope_text(sorted(observations, key=tr.observation_key))
+    scope_lines: list[str] = []
+    assert tr.scope_cmd("--check", out=scope_lines.append) == tr.OK, scope_lines
     text = tr.SCOPE.read_text()
     assert "mutable transport refs" in text and "cannot prove" in text
     assert "not read by `closure-fixedpoint-check`" in text

@@ -147,11 +147,16 @@ def test_the_coverage_artifact_distinguishes_worker_checks_from_builders_and_too
     # rehearsal check still awaiting a lawful current-byte closed-wave experiment.
     assert {"w13-adversarial-audit-check",
             "w14-adversarial-audit-check", "w15-adversarial-audit-check",
-            "final-head-transport-check", "final-head-transport-scope-check",
             "revenue-field-deepening-check"} <= {r["target"] for r in lt.members(lt.CLOSED)}
     assert "fp-adjudication-execution-automation-check" in {r["target"] for r in lt.members(lt.RECEIPT)}
     assert {"slot-transition-check", "run-attempts-check", "revenue-field-cascade-check"} <= {
         r["target"] for r in lt.TABLE if r["placement"] == lt.SUITE}
+    # wave-24 transport cascade repair: the repaired program bytes are controlled by the
+    # committed-tree suite test in the D167 tier. The old closed-wave experiment rows remain
+    # visible as rows about superseded bytes, not as current-byte evidence.
+    transport = {"final-head-transport-check", "final-head-transport-scope-check"}
+    assert transport <= {r["target"] for r in lt.TABLE if r["placement"] == lt.SUITE}
+    assert not transport & {r["target"] for r in lt.members(lt.CLOSED)}
     assert {r["target"] for r in worker["check_rows"]} == {
         "slot-handover-rehearsal-check",
         "seed521-blast-radius-build-check", "seed521-owner-readiness-build-check",

@@ -4,10 +4,10 @@
   "decision": "D233",
   "extends": "D202",
   "placements": {
-    "closed_head_tier": 9,
+    "closed_head_tier": 7,
     "existing_gate": 1,
     "receipt_tier": 40,
-    "suite": 16,
+    "suite": 18,
     "worker_only": 95
   },
   "reading": [

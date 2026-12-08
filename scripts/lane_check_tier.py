@@ -432,16 +432,18 @@ TABLE = [
         "needs a remote advertisement and writes one dated observation outside the tree; evidence collection, "
         "not a validation gate"),
     row("final-head-transport-pin", "D227", TOOL, WORKER,
-        "needs OBSERVATION=<file> and writes the pinned observation into the tree"),
-    row("final-head-transport-check", "D227", CHECK, CLOSED,
-        "reads the pinned observations and tracked final-head store under results/ci/, so no receipt covers it; "
-        "the wave-16 experiment saw it hold at the receipt commit and at the closed head; "
-        "tests/test_final_head_transport.py reads the committed pins"),
+        "needs OBSERVATION=<file> and writes the pinned observation plus its owned closure-scope cascade into the tree"),
+    row("final-head-transport-check", "D227", CHECK, SUITE,
+        "the suite runs the same committed-pin check, which now also requires the closure-scope rendering current; "
+        "it reads git objects, the tracked final-head store and results/ci/final_head_transport/, so it is not a "
+        "receipt-tier step, and the test file is in the tier of D167",
+        test="tests/test_final_head_transport.py::test_the_committed_pin_scope_and_red_final_head_rows_hold"),
     row("final-head-transport-scope", "D227", BUILDER, WORKER,
         "writes the closure-scope rendering"),
-    row("final-head-transport-scope-check", "D227", CHECK, CLOSED,
-        "reads the pinned observations under results/ci/ and compares their rendering; the wave-16 experiment "
-        "saw it hold at the receipt commit and at the closed head"),
+    row("final-head-transport-scope-check", "D227", CHECK, SUITE,
+        "the suite runs the same pinned-observation rendering comparison; it reads results/ci/final_head_transport/, "
+        "so it is not a receipt-tier step, and the test file is in the tier of D167",
+        test="tests/test_final_head_transport.py::test_the_committed_pin_scope_and_red_final_head_rows_hold"),
     # D230: the seed-521 decision-consequence ledger
     row("seed521-decision-consequence-check", "D230", CHECK, RECEIPT,
         "read-only, seconds: regenerates the consequence ledger in memory, resolves every evidence pointer, "
@@ -954,8 +956,11 @@ def _own_path(rel: str) -> bool:
                        "tests/test_owner_decision_execution_dossier.py",
                        "scripts/posthoc_h5_statistical.py", "tests/test_posthoc_h5_statistical.py",
                        "results/ci/final_head_export_tracking.py",
+                       "results/ci/final_head_transport.py",
+                       "results/ci/final_head_transport/CLOSURE_SCOPE.md",
                        "results/ci/final_head_transport/observations/0bd8fb03f46aabee.json",
-                       "tests/test_final_head_export_tracking.py"))
+                       "tests/test_final_head_export_tracking.py",
+                       "tests/test_final_head_transport.py"))
 
 
 # ------------------------------------------------------------------ the experiment

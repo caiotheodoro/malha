@@ -1023,10 +1023,10 @@ final-head-carry-in:  ## D203: read every ref under refs/malha/final-head-local/
 final-head-transport-observe:  ## D227: observe the mutable final-head transport refs of REMOTE (default origin), bind each advertised ref to its immutable object id and bundle hash, keep malformed or red rows as rows, and write one observation outside the tree or to OUT=<file>; no branch or transport ref of this clone moves
 	@uv run python results/ci/final_head_transport.py observe --remote $(if $(REMOTE),$(REMOTE),origin) $(if $(OUT),--out $(OUT),)
 
-final-head-transport-pin:  ## D227: OBSERVATION=<file>; pin a transport observation, green or red, under results/ci/final_head_transport/observations/<16 hex of its SHA-256>.json; never replaced
+final-head-transport-pin:  ## D227: OBSERVATION=<file>; pin a transport observation, green or red, under results/ci/final_head_transport/observations/<16 hex of its SHA-256>.json and regenerate the owned closure-scope rendering in the same write cascade; pins are never replaced
 	@uv run python results/ci/final_head_transport.py pin $(OBSERVATION)
 
-final-head-transport-check:  ## D227: recompute every pinned transport observation from git and the tracked bundle store, hold the pin directory append-only, and detect refs moved or no longer advertised across pins; REMOTE=<name> also compares a live advertisement; no network without REMOTE
+final-head-transport-check:  ## D227: recompute every pinned transport observation from git and the tracked bundle store, hold the pin directory append-only, require the closure-scope rendering current, and detect refs moved or no longer advertised across pins; REMOTE=<name> also compares a live advertisement; no network without REMOTE
 	@uv run python results/ci/final_head_transport.py check $(if $(REMOTE),--remote $(REMOTE),)
 
 final-head-transport-scope:  ## D227: regenerate results/ci/final_head_transport/CLOSURE_SCOPE.md from the pinned observations and the fixed-point boundary this layer does not cross

@@ -23779,3 +23779,98 @@ blocker sharpening; it does not rewrite the wave-17 ledger, delete red,
 interrupted or refused evidence, validate or close a wave, replace a receipt,
 use archive bytes as current-byte evidence, move a remote ref or perform an
 owner action.
+
+## D320 — wave-24 lane `release-ci-openlayer-receipt-repair` — POST HOC: tracked exact-head exports are scoped transport evidence rather than gate rows or slot credit, and the terminal red wave-23 hosted row is stored without slot transfer or closure (2026-12-08)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no hosted workflow
+was started, no owner decision was made, and nothing was tagged, uploaded,
+released, submitted or opened as a pull request. No registered point, interval,
+decision or scientific status changes.
+
+- **Frozen-base bookkeeping.** `results/provenance/frozen_bases.json` appends
+  the wave-23 integrated head `811a912bd6594648034bf5be738e4c2973ff6bb4` as the
+  previous integrated head for wave-24 work. This is append-only provenance
+  bookkeeping required by D111 once a lane descends from that head; it does not
+  validate the wave-23 head, hide its terminal red hosted evidence, or edit a
+  frozen file or sealed input.
+- **Verifier finding addressed without closure.** This lane continues the
+  wave-23 verifier's nonblocking finding 1: release ordering remains OPEN at
+  the CI receipt layer. The repair is exact semantics plus lawful evidence
+  advancement. It does not make the CI layer hold, does not transfer the active
+  slot, and does not claim release or wave closure.
+- **Exact-head evidence advanced lawfully.** Before any tree edit, the clean
+  worker checkout was exactly the wave-23 integrated head. The owning
+  `final_head_tests.py observe` command read the already-terminal hosted run
+  `47789911563` of that commit and appended a clone-local row. The row is red:
+  the hosted block records failure evidence for
+  `tests.test_final_head_transport::test_the_committed_pin_scope_and_red_final_head_rows_hold`
+  and
+  `tests.test_lane_closedwave_debt::test_the_record_proves_non_applicability_without_turning_it_into_experiment_evidence`.
+  No tests were rerun for this observation and no broad validation is claimed.
+- **Negative evidence transported, not promoted.** The row was exported by
+  `final_head_export.py export`, recomputed as consistent but red by
+  `final_head_export.py verify` (whose exit 1 is the program's consistent-red
+  result), and stored byte-for-byte as
+  `results/ci/final_head_local/811a912bd6594648034bf5be738e4c2973ff6bb4/33991a48f14a3769.json`.
+  The bundle contains one hosted full row, no local row and no JUnit export.
+  It makes the negative exact-head evidence reviewable in another clone while
+  remaining evidence only of commit
+  `811a912bd6594648034bf5be738e4c2973ff6bb4` and the tree named inside the
+  bundle. It is not evidence of this lane's descendant head.
+- **Semantic defect repaired.** D305 separated exact-head rows from slot
+  credit, but the open-layer probe read only clone-local gate-input rows. A
+  tracked export could therefore be invisible to the probe, or worse be
+  misread as if committed transport evidence were a current row of the
+  descendant head. Schema version 3 of
+  `results/ci/release_ci_openlayer_model.py` now classifies every tracked
+  `final_head_local` bundle separately: subject commit/tree, verification
+  state, verdict, source, ancestry relation to HEAD, exactness, red visibility,
+  and the explicit absence of gate-input, slot-transfer, release-closure and
+  wave-17-tail effects.
+- **Non-substitution strengthened.** The model now carries the explicit rule
+  `tracked_exact_head_export_is_not_a_gate_row`. A tracked export is
+  content-addressed review/transport evidence; the final-head gate still reads
+  only rows in the git directory of the clone where the gate runs. A consistent
+  red bundle is preserved failure evidence, not validation. Neither green nor
+  red tracked evidence writes or satisfies an active receipt slot, validates a
+  descendant, supplies wave-17 tail evidence, or closes release ordering.
+- **Open state preserved.** The live pre-commit probe still reported the CI
+  layer as not holding, all three active receipt rows without slot-layer
+  credit, `transfer_active_slot` unlawful, and wave-17 resumption blocked by
+  the pinned admission state. The stored wave-23 bundle was consistent red
+  transport evidence and exactly scoped to the wave-23 base only while the
+  checkout was still that base. After the commit carrying it, it is ancestor
+  evidence and does not transfer to the new head.
+- **Checks.** Focused validation in this lane is limited to the owning export,
+  model and receipt-index checks, the focused
+  `tests/test_release_ci_openlayer_model.py`, Ruff on the changed Python files,
+  frozen/append-only/decision/privacy gate components, and read-only probe
+  inspection. The integration-wide generated provenance/paper cascade that every
+  new decision heading triggers is left to integration rather than compiled in
+  the worker phase. No full test suite, hosted validation run, reproduction,
+  multi-clone rehearsal, container experiment or SDE/torch job is claimed by
+  this entry.
+- **Boundary.** This lane does not close release ordering, wave 17, wave 21,
+  wave 22 or wave 23; does not repair the two failing wave-23 tests; does not
+  push the wave-17 branch; does not copy, replace, archive or delete any active
+  receipt; does not treat archived wave-16 bytes as current; does not validate
+  the current tree; does not start or mutate a hosted run; does not read or
+  write a credential beyond the token-backed read-only API access made by the
+  owning observation program; does not upload; and does not make an owner
+  decision.
+
+Reversal clause: revert this entry; restore
+`results/ci/release_ci_openlayer_model.py`,
+`results/ci/release_ci_openlayer/MODEL.json`,
+`results/ci/release_ci_openlayer/README.md`,
+`tests/test_release_ci_openlayer_model.py` and
+`results/provenance/frozen_bases.json` to their wave-23 integrated forms; and
+remove
+`results/ci/final_head_local/811a912bd6594648034bf5be738e4c2973ff6bb4/33991a48f14a3769.json`.
+Reversal removes only this semantic repair, transport copy and lane
+bookkeeping; it does not alter a frozen file, sealed input, scientific result,
+historical receipt, the external hosted run, a wave closure, owner decision,
+upload, tag, submission or pull request.

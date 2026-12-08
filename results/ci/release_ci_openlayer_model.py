@@ -1,4 +1,4 @@
-"""Machine-readable dependency model for an open release-order CI layer (D295, repaired in D305).
+"""Machine-readable dependency model for an open release-order CI layer (D295, repaired in D305 and D315).
 
     uv run python results/ci/release_ci_openlayer_model.py write   # committed model + rendering
     uv run python results/ci/release_ci_openlayer_model.py check   # byte and semantic check
@@ -45,15 +45,16 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import ci_validate as ci
 import closing_record as cr
 import closure_fixedpoint as cf
+import final_head_export as fx
 import final_head_tests as fht
 import release_ordering as ro
 
 OUT_DIR = HERE / "release_ci_openlayer"
 MODEL_PATH = OUT_DIR / "MODEL.json"
 README_PATH = OUT_DIR / "README.md"
-SCHEMA = "malha-release-ci-openlayer-dependency-model/2"
-PROBE_SCHEMA = "malha-release-ci-openlayer-probe/2"
-DECISION = "D305"
+SCHEMA = "malha-release-ci-openlayer-dependency-model/3"
+PROBE_SCHEMA = "malha-release-ci-openlayer-probe/3"
+DECISION = "D315"
 LANE = "release-ci-openlayer-receipt-repair"
 W17_ADMISSION = "results/closure_posthoc/w17_execution_resume_admission.json"
 SLOT_FILES = tuple(f"{ci.CI_DIR}/{Path(p).name}" for p in cf.SLOT_FILES)
@@ -117,6 +118,10 @@ EDGE_SPECS = (
      "integration-head validation is evidence about that exact commit and tree, but it is not sufficient for release-order closure", "D168/D272"),
     ("e_integration_exact_evidence_not_wave17_tail", "integration_exact_head_validation_evidence", "wave17_fixedpoint_complete", "evidence_input_not_sufficient",
      "integration-head validation is not the wave-17 tail-step evidence owed by D285, even when green", "D285/D295"),
+    ("e_tracked_export_not_release_closure", "tracked_exact_head_export_evidence", "release_order_closed_claim", "evidence_input_not_sufficient",
+     "a tracked exact-head export is scoped historical/transport evidence and is not release-order closure", "D238/D315"),
+    ("e_tracked_export_not_wave17_tail", "tracked_exact_head_export_evidence", "wave17_fixedpoint_complete", "evidence_input_not_sufficient",
+     "a tracked exact-head export is not the wave-17 tail-step evidence owed by D285, even when green", "D285/D315"),
 )
 REQUIRED_EDGES = tuple((source, target, typ) for _id, source, target, typ, _meaning, _authority in EDGE_SPECS)
 REQUIRED_NON_SUBSTITUTIONS = (
@@ -127,6 +132,7 @@ REQUIRED_NON_SUBSTITUTIONS = (
     "red_wave17_evidence_is_failure_evidence",
     "integration_exact_head_evidence_is_not_wave17_tail_evidence",
     "wave17_exact_head_evidence_is_not_integration_head_validation",
+    "tracked_exact_head_export_is_not_a_gate_row",
 )
 
 
@@ -250,6 +256,8 @@ def dependency_nodes() -> list[dict]:
              "a full exact-head row of the wave-17 closing commit and tree made at the wave-17 tail step"),
         node("integration_exact_head_validation_evidence", "evidence", "integration",
              "stored exact-head local or hosted validation evidence of an integration head; scoped to that exact commit and tree, never a slot receipt"),
+        node("tracked_exact_head_export_evidence", "evidence", "integration",
+             "a verified tracked final-head export bundle; historical/transport evidence of its subject commit and tree, never a current gate row or slot receipt"),
         node("wave21_wave_closure_claim", "claim", "wave21",
              "a wave-21 wave-closure claim with a registry entry, receipts, record, outcome and fixed-point check"),
     ]
@@ -286,6 +294,10 @@ def non_substitution_rules() -> list[dict]:
          "rule": "wave-17 tail exact-head evidence is not validation of a later integration head",
          "because": "a later integration head has a different commit and usually different contents, and exact-head rows do not transfer across either one",
          "enforced_by": ["results/ci/final_head_tests.py", "scripts/release_ordering.py"]},
+        {"id": "tracked_exact_head_export_is_not_a_gate_row",
+         "rule": "a verified bundle in results/ci/final_head_local is scoped transport evidence, not a row in the clone-local gate input",
+         "because": "final-head rows are written in the git directory for the exact commit before a head is closed; exporting and storing them in a descendant makes them reviewable without making them current evidence of that descendant",
+         "enforced_by": ["results/ci/final_head_export.py", "results/ci/final_head_tests.py"]},
         {"id": "red_wave17_evidence_is_failure_evidence",
          "rule": "stored red wave-17 hosted evidence is preserved failure evidence and validates no candidate",
          "because": "the D285 admission artifact labels it present_as_failure_evidence",
@@ -373,7 +385,18 @@ def exact_head_evidence_semantics() -> dict:
     return {
         "identity_keys_required": ["commit", "tree", "source", "full", "verdict"],
         "scope": "one exact commit and one exact tree, for the test-tier evidence the row records",
-        "row_storage": "rows are in the clone's git directory and are not themselves committed evidence",
+        "row_storage": "gate-input rows are in the clone's git directory and are not themselves committed evidence",
+        "tracked_export_store": {
+            "path": "results/ci/final_head_local",
+            "meaning": ("content-addressed committed transport copies of exact-head row bundles, "
+                         "verified for internal consistency and commit/tree binding by final_head_export.py"),
+            "may_support": "scoped historical or transport statements about the subject commit and tree named inside the bundle",
+            "may_not_substitute_for": ["a clone-local gate-input row of HEAD", "active slot receipts",
+                                        "RELEASE_CLOSURE.json", "wave-17 tail exact-head evidence",
+                                        "validation of any descendant head", "wave closure"],
+            "gate_effect": "none: final_head_tests.py gate reads only rows in the git directory of the clone where the gate runs",
+            "red_row_semantics": "a consistent red bundle is preserved failure evidence; storing it neither validates nor closes anything",
+        },
         "portability_by_source": {
             "local": "machine-local and self-reported; it cannot be reread from a hosted run",
             "hosted": "machine-local as a file, but naming a hosted run whose artifacts can be fetched again",
@@ -622,6 +645,11 @@ def model_problems(model: dict) -> list[str]:
     kinds = exact_sem.get("kinds", {})
     if "wave-17 tail exact-head evidence" not in kinds.get("integration_final_head", {}).get("may_not_substitute_for", []):
         bad.append("integration exact-head evidence is not barred from wave-17 tail substitution")
+    tracked = exact_sem.get("tracked_export_store", {})
+    if not str(tracked.get("gate_effect", "")).startswith("none:"):
+        bad.append("tracked exact-head exports are not barred from gate-input effect")
+    if "active slot receipts" not in tracked.get("may_not_substitute_for", []):
+        bad.append("tracked exact-head exports are not barred from slot substitution")
     receipt_sem = model.get("receipt_slot_credit_semantics", {})
     if receipt_sem.get("overwrite_guard_is_separate") is not True:
         bad.append("the overwrite guard is not separate from receipt credit")
@@ -675,6 +703,13 @@ def render(model: dict) -> str:
          "wave-17 tail evidence is not validation of a later integration head. A local row "
          "is machine-local/self-reported evidence, while a hosted row names a run that can "
          "be read again. Neither kind is a wave record, a slot receipt or release closure."),
+        "",
+        ("A verified bundle under `results/ci/final_head_local/` is different again: it is "
+         "content-addressed transport evidence that makes rows reviewable in another clone. "
+         "Because it is committed only by a descendant of its subject commit, it is never a "
+         "clone-local gate-input row of the descendant HEAD. Its verdict remains scoped to "
+         "the subject commit and tree inside the bundle; a consistent red bundle is preserved "
+         "failure evidence, not validation, not slot credit and not closure."),
         "",
         ("The live probe may report preservation and admission, but it cannot authorize a "
          "slot transfer: the third precondition is execution as the owning fixed-point slot "
@@ -794,6 +829,79 @@ def exact_row_scope(row: dict, index: int, head: str, tree: str) -> dict:
     }
 
 
+def ancestry_relation(commit: str, head: str) -> str:
+    """The git relation of a bundle's subject commit to HEAD, named narrowly."""
+    if commit == head:
+        return "head"
+    if subprocess.run(["git", "merge-base", "--is-ancestor", commit, head], cwd=ROOT,
+                      check=False, capture_output=True).returncode == 0:
+        return "ancestor_of_head"
+    if subprocess.run(["git", "merge-base", "--is-ancestor", head, commit], cwd=ROOT,
+                      check=False, capture_output=True).returncode == 0:
+        return "descendant_of_head"
+    return "not_in_head_history"
+
+
+def tracked_export_fact(rel: str, head: str, tree: str) -> dict:
+    """A compact probe fact for one tracked exact-head export, with no gate or slot credit."""
+    data = (ROOT / rel).read_bytes()
+    res = fx.verify(data, ROOT)
+    fact = {"path": rel, "sha256": sha256(data), "verification_state": res["state"],
+            "verification_verdict": res["verdict"], "problems": list(res["problems"])}
+    try:
+        bundle = json.loads(data)
+        rows = fx.parse_rows(bundle["rows_file"]["text"])
+    except (ValueError, KeyError, TypeError, AttributeError):
+        rows = []
+        bundle = {}
+    full = [r for r in rows if isinstance(r, dict) and r.get("full")]
+    latest = full[-1] if full else None
+    commit = bundle.get("commit") if isinstance(bundle, dict) else None
+    subject_tree = bundle.get("tree") if isinstance(bundle, dict) else None
+    fact.update({
+        "subject_commit": commit,
+        "subject_tree": subject_tree,
+        "rows": len(rows),
+        "full_rows": len(full),
+        "sources": sorted({str(r.get("source")) for r in rows if isinstance(r, dict)}),
+        "red_rows": sum(isinstance(r, dict) and r.get("verdict") != "green" for r in rows),
+        "latest_full_row": None if latest is None else {
+            "source": latest.get("source"), "verdict": latest.get("verdict"),
+            "finished_utc": latest.get("finished_utc"), "run_id": latest.get("run_id"),
+        },
+        "relation_to_head": ancestry_relation(commit, head) if isinstance(commit, str) else "unknown",
+        "exactly_current_head_and_tree": bool(commit == head and subject_tree == tree),
+        "gate_input_effect": "none_not_a_clone_local_gate_row",
+        "active_slot_write_effect": "none",
+        "release_order_closure_credit": "none_by_itself",
+        "wave17_tail_credit": "not_established_by_tracked_export_alone",
+        "evidence_scope": "the subject commit and tree inside the bundle only",
+    })
+    return fact
+
+
+def tracked_exact_head_exports(head: str, tree: str) -> dict:
+    """All committed exact-head export bundles visible in this tree, classified by scope."""
+    facts = [tracked_export_fact(rel, head, tree) for rel in fx.stored_files(ROOT)]
+    return {
+        "store": f"{ci.CI_DIR}/{fx.STORE}",
+        "verification_authority": "uv run python results/ci/final_head_export.py check",
+        "facts": facts,
+        "bundles": len(facts),
+        "consistent_bundles": sum(f["verification_state"] == "consistent" for f in facts),
+        "red_consistent_bundles": sum(f["verification_state"] == "consistent" and
+                                      f["verification_verdict"] == "red" for f in facts),
+        "exactly_current_head_bundles": sum(bool(f["exactly_current_head_and_tree"]) for f in facts),
+        "ancestor_subject_bundles": sum(f["relation_to_head"] == "ancestor_of_head" for f in facts),
+        "gate_effect": "none: the final-head gate reads only clone-local rows in the git directory",
+        "slot_transfer_effect": "none",
+        "release_order_closure_effect": "none_by_itself",
+        "wave17_tail_effect": "not_established_by_tracked_export_alone",
+        "boundary": ("a tracked export makes exact-head rows reviewable across clones; it does not make "
+                     "them rows of this HEAD, does not validate a descendant, and does not transfer to a slot"),
+    }
+
+
 def exact_head_evidence_probe(head: str, tree: str) -> dict:
     """Live rows of final_head_tests.py for HEAD, classified without transferring their scope."""
     logical_file = f"<git dir>/{fht.LOCAL_DIR}/{head}.jsonl"
@@ -802,10 +910,12 @@ def exact_head_evidence_probe(head: str, tree: str) -> dict:
     except (ValueError, TypeError):
         return {"state": "malformed_row_file_refused", "logical_file": logical_file,
                 "rows": [], "full_rows": [], "latest_full_row": None,
+                "tracked_export_bundles": tracked_exact_head_exports(head, tree),
                 "collection_effect": "run the exact-head command again after preserving the malformed file aside; no earlier row speaks over the malformed ending"}
     if not all(isinstance(row, dict) for row in rows):
         return {"state": "malformed_row_file_refused", "logical_file": logical_file,
                 "rows": [], "full_rows": [], "latest_full_row": None,
+                "tracked_export_bundles": tracked_exact_head_exports(head, tree),
                 "collection_effect": "run the exact-head command again after preserving the malformed file aside; no earlier row speaks over the malformed ending"}
     scoped = [exact_row_scope(row, i, head, tree) for i, row in enumerate(rows)]
     full = [row for row in scoped if row["full"]]
@@ -821,6 +931,7 @@ def exact_head_evidence_probe(head: str, tree: str) -> dict:
         "latest_full_row": latest,
         "green_exact_head_evidence_present": bool(latest and latest.get("verdict") == "green"),
         "red_exact_head_evidence_remains_visible": any(row.get("verdict") != "green" for row in full),
+        "tracked_export_bundles": tracked_exact_head_exports(head, tree),
         "slot_transfer_effect": "none",
         "release_order_closure_effect": "none_by_itself",
         "wave17_tail_effect": "not_established_by_row_alone",

@@ -102,6 +102,31 @@ def test_negative_control_substituting_wave17_for_wave21_is_invalid() -> None:
     assert any("wave17_closure_is_not_wave21_closure" in p for p in mod.model_problems(mutated))
 
 
+def test_negative_control_tracked_export_cannot_be_a_gate_or_slot_substitute() -> None:
+    sem = MODEL["exact_head_evidence_semantics"]["tracked_export_store"]
+    assert sem["gate_effect"].startswith("none:")
+    assert "active slot receipts" in sem["may_not_substitute_for"]
+    assert "validation of any descendant head" in sem["may_not_substitute_for"]
+    assert "red" in sem["red_row_semantics"] and "failure evidence" in sem["red_row_semantics"]
+
+    mutated = copy.deepcopy(MODEL)
+    mutated["exact_head_evidence_semantics"]["tracked_export_store"]["gate_effect"] = (
+        "may satisfy the final-head gate")
+    assert any("not barred from gate-input effect" in p for p in mod.model_problems(mutated))
+
+    mutated = copy.deepcopy(MODEL)
+    mutated["exact_head_evidence_semantics"]["tracked_export_store"]["may_not_substitute_for"] = []
+    assert any("not barred from slot substitution" in p for p in mod.model_problems(mutated))
+
+    mutated = copy.deepcopy(MODEL)
+    mutated["non_substitution_rules"] = [
+        r for r in mutated["non_substitution_rules"]
+        if r["id"] != "tracked_exact_head_export_is_not_a_gate_row"
+    ]
+    assert any("tracked_exact_head_export_is_not_a_gate_row" in p
+               for p in mod.model_problems(mutated))
+
+
 def test_negative_control_removing_exact_scope_separation_is_invalid() -> None:
     mutated = copy.deepcopy(MODEL)
     mutated["dependency_model"]["edges"] = [
@@ -271,7 +296,7 @@ def test_probe_is_machine_readable_and_separates_live_state_from_committed_model
     assert p.returncode == 0, p.stdout + p.stderr
     live = json.loads(p.stdout)
     assert live["schema"] == mod.PROBE_SCHEMA
-    assert live["schema"].endswith("/2")
+    assert live["schema"].endswith("/3")
     assert live["depends_on_head"] is True
     assert live["open_wave"] == "w17"
     assert len(live["slot_files"]) == len(mod.SLOT_FILES)
@@ -290,6 +315,21 @@ def test_probe_is_machine_readable_and_separates_live_state_from_committed_model
     assert exact["release_order_closure_effect"] == "none_by_itself"
     assert exact["wave17_tail_effect"] == "not_established_by_row_alone"
     assert exact["collection_is_lawful_evidence_advancement"] is True
+    tracked = exact["tracked_export_bundles"]
+    assert tracked["gate_effect"].startswith("none:")
+    assert tracked["slot_transfer_effect"] == "none"
+    assert tracked["release_order_closure_effect"] == "none_by_itself"
+    w23 = next(f for f in tracked["facts"]
+               if f["subject_commit"] == "811a912bd6594648034bf5be738e4c2973ff6bb4")
+    assert w23["verification_state"] == "consistent"
+    assert w23["verification_verdict"] == "red"
+    assert w23["latest_full_row"]["source"] == "hosted"
+    assert w23["latest_full_row"]["run_id"] == 47789911563
+    assert w23["active_slot_write_effect"] == "none"
+    assert w23["gate_input_effect"] == "none_not_a_clone_local_gate_row"
+    assert w23["release_order_closure_credit"] == "none_by_itself"
+    assert w23["wave17_tail_credit"] == "not_established_by_tracked_export_alone"
+    assert w23["exactly_current_head_and_tree"] is False
     evaluation = live["evaluation"]
     assert evaluation["historical_slot_bytes_preserved_elsewhere"] is True
     actions = {a["action"]: a for a in evaluation["actions"]}

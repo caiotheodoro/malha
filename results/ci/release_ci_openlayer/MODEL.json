@@ -40,7 +40,7 @@
    ]
   }
  },
- "decision": "D305",
+ "decision": "D315",
  "dependency_model": {
   "edges": [
    {
@@ -266,6 +266,22 @@
     "meaning": "integration-head validation is not the wave-17 tail-step evidence owed by D285, even when green",
     "to": "wave17_fixedpoint_complete",
     "type": "evidence_input_not_sufficient"
+   },
+   {
+    "authority": "D238/D315",
+    "from": "tracked_exact_head_export_evidence",
+    "id": "e_tracked_export_not_release_closure",
+    "meaning": "a tracked exact-head export is scoped historical/transport evidence and is not release-order closure",
+    "to": "release_order_closed_claim",
+    "type": "evidence_input_not_sufficient"
+   },
+   {
+    "authority": "D285/D315",
+    "from": "tracked_exact_head_export_evidence",
+    "id": "e_tracked_export_not_wave17_tail",
+    "meaning": "a tracked exact-head export is not the wave-17 tail-step evidence owed by D285, even when green",
+    "to": "wave17_fixedpoint_complete",
+    "type": "evidence_input_not_sufficient"
    }
   ],
   "fixedpoint_execution_order": [
@@ -453,6 +469,12 @@
     "scope": "integration"
    },
    {
+    "id": "tracked_exact_head_export_evidence",
+    "kind": "evidence",
+    "meaning": "a verified tracked final-head export bundle; historical/transport evidence of its subject commit and tree, never a current gate row or slot receipt",
+    "scope": "integration"
+   },
+   {
     "id": "wave21_wave_closure_claim",
     "kind": "claim",
     "meaning": "a wave-21 wave-closure claim with a registry entry, receipts, record, outcome and fixed-point check",
@@ -496,14 +518,29 @@
    "hosted": "machine-local as a file, but naming a hosted run whose artifacts can be fetched again",
    "local": "machine-local and self-reported; it cannot be reread from a hosted run"
   },
-  "row_storage": "rows are in the clone's git directory and are not themselves committed evidence",
+  "row_storage": "gate-input rows are in the clone's git directory and are not themselves committed evidence",
   "scope": "one exact commit and one exact tree, for the test-tier evidence the row records",
+  "tracked_export_store": {
+   "gate_effect": "none: final_head_tests.py gate reads only rows in the git directory of the clone where the gate runs",
+   "may_not_substitute_for": [
+    "a clone-local gate-input row of HEAD",
+    "active slot receipts",
+    "RELEASE_CLOSURE.json",
+    "wave-17 tail exact-head evidence",
+    "validation of any descendant head",
+    "wave closure"
+   ],
+   "may_support": "scoped historical or transport statements about the subject commit and tree named inside the bundle",
+   "meaning": "content-addressed committed transport copies of exact-head row bundles, verified for internal consistency and commit/tree binding by final_head_export.py",
+   "path": "results/ci/final_head_local",
+   "red_row_semantics": "a consistent red bundle is preserved failure evidence; storing it neither validates nor closes anything"
+  },
   "transfer_rule": "no exact-head row transfers to another commit, another tree, another wave or the active slot"
  },
  "generated_artifact": true,
  "generated_by": {
   "path": "results/ci/release_ci_openlayer_model.py",
-  "sha256": "88ef1f4330326e670db90a01cb3ebc940ff80dec98941d5a77b3c6fea92efcb4"
+  "sha256": "6be34353011bac3db40b0a13ce441d9ada722804eb05e28a6979e983e091a285"
  },
  "lane": "release-ci-openlayer-receipt-repair",
  "lawful_integration_moves": [
@@ -726,6 +763,15 @@
    "rule": "wave-17 tail exact-head evidence is not validation of a later integration head"
   },
   {
+   "because": "final-head rows are written in the git directory for the exact commit before a head is closed; exporting and storing them in a descendant makes them reviewable without making them current evidence of that descendant",
+   "enforced_by": [
+    "results/ci/final_head_export.py",
+    "results/ci/final_head_tests.py"
+   ],
+   "id": "tracked_exact_head_export_is_not_a_gate_row",
+   "rule": "a verified bundle in results/ci/final_head_local is scoped transport evidence, not a row in the clone-local gate input"
+  },
+  {
    "because": "the D285 admission artifact labels it present_as_failure_evidence",
    "enforced_by": [
     "scripts/w17_closure_resume_admission.py"
@@ -858,7 +904,7 @@
   "preflight_and_cross_gzip_may_be_swapped": true,
   "status_json_command": "uv run python scripts/release_ordering.py status --json <path>"
  },
- "schema": "malha-release-ci-openlayer-dependency-model/2",
+ "schema": "malha-release-ci-openlayer-dependency-model/3",
  "semantic_inputs_sha256": {
   "results/ci/closing_record.py": "2d695c5fbc7f577eff0e32f08997951ab710c9be7c20d42a14eaa2104befe9c9",
   "results/ci/closure_fixedpoint.py": "ba21689b3a1711a94455f502de6f66b9df05e4c7cb5f3dafd05dfa0e9965e7dc",

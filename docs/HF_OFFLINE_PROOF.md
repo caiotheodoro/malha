@@ -45,7 +45,7 @@ the environment and the committed `REMOTE_STATE.json` served page by page by the
 | exit | [0] |
 | remote paths listed, over tree pages | 5114, 6 |
 | listing equals the committed observation | true |
-| plan fields equal to the committed plan | effect, local, manifest_sha256, sha256sums_sha256, source_commit, target |
+| plan fields equal to the committed plan | blockers, effect, local, manifest_sha256, remote_state, sha256sums_sha256, source_commit, target |
 | planned commands equal the committed plan's | true |
 | requests | {"hosts": ["huggingface.co"], "methods": ["GET"], "n": 8, "with_authorization": 0, "with_body": 0} |
 | sockets opened by the process | 0 |

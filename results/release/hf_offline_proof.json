@@ -1283,7 +1283,7 @@
   "scripts/build_hf_artifacts.py": "1e08d613f01d8b52493c8185b71a4d18f87d749928bdea34a97776a7b8d0e4e8",
   "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
   "scripts/hf_offline_proof.py": "8eac1e6025016d5ea171a33165c7e100a84eacc07f5fa7335acd7c15366b38c6",
-  "scripts/release_ordering.py": "2648168855fc0e6ee3d1f2eb9e5248af91bda19577e3f62a580d1c612a3a89e8"
+  "scripts/release_ordering.py": "db234f96c9583128fa6726b581b22e5f8469ee85118c099c0ab26d8ed03b733c"
  },
  "decision": "D114, D129",
  "observed_on_this_machine": {
@@ -1434,9 +1434,11 @@
    "marked_token_in_output_or_files": false,
    "n_remote_paths": 5114,
    "plan_fields_equal_to_the_committed_plan": [
+    "blockers",
     "effect",
     "local",
     "manifest_sha256",
+    "remote_state",
     "sha256sums_sha256",
     "source_commit",
     "target"

@@ -104,7 +104,7 @@
  "inputs_sha256": {
   ".zenodo.json": "86b89210a43dc7aaf149beda68052cf4571ce9961af37573dbc1af9807d71afd",
   "CITATION.cff": "cfb3fa0611aec5ef48038795f47d89ef36776a53dd15cb26d30bb63114b7632f",
-  "Makefile": "1b5bb0f9e15a5a1456f5f3bfeee5827c7c69d030690764a8b36d0c3728d77ebc",
+  "Makefile": "f53c53f6b26dae4916ea1c499f096afa9706ed8c5f0cc05abea835bd2b89df6a",
   "docs/HF_UPLOAD_RUNBOOK.md": "e018d2d2311133d9153af49737a4f4e97b1638b52f6954264b1441d597c5518d",
   "docs/W14_FP_ADJUDICATION_GUARD_REPORT.md": "4a5a48b8fcc1cdeee5ba0843ae11d18a3fab01083d0ccaf2199fe1c8f3327728",
   "migration/revenue_field_draft/DECISION_PACKAGE.json": "81563497cc51702be1b577f242f3467f4892d3a48725df25860cae81189bf35a",
@@ -113,7 +113,7 @@
   "results/provenance/prereg_v3_execution_pack.json": "a3da54bb0610caf4d9ec7f03ca21f06489111becca90ad9152842893dcd01099",
   "results/provenance/prereg_v3_owner_execution_packet.json": "14ad8e69b0c56fdaf576fdb4295950a4e062f8cd187a7c946f2f2a46bc386d06",
   "results/revenue_field_cascade/cascade.json": "4e3a9c5fc6679aa85c9f1a3b573aa9e9165a3b6028be01112020ebe67ef1a497",
-  "results/revenue_field_execution/execution.json": "a76442c2610798a5ecd7f2d2afa9f050c6184a0894bbb483df249a9ceec8b41a",
+  "results/revenue_field_execution/execution.json": "212edb086322276cbc2133356c4a969d1023a4a22384dd4e716d3a51a39bad74",
   "results/v22/fp_audit/execution/OWNER_DECISION.template.json": "d155d18c649528d6b92f54f96e6acfdf8d4b040c7a70193ad7f7433832143012",
   "results/v22/h5_decomposition.json": "c650e75bbb0ee2c78c2d1e11efd9981dbfbe3c46c621b194b48d65c5a909c3c0",
   "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json": "5f2a2a970c9667f4b0b365cfdb1aae7d752ed4e54443921a4bdbd8f08e900aa9",
@@ -567,13 +567,13 @@
      "sha256": "4a5a48b8fcc1cdeee5ba0843ae11d18a3fab01083d0ccaf2199fe1c8f3327728"
     },
     {
-     "bytes": 128233,
+     "bytes": 129214,
      "exists": true,
      "expected": "present",
      "path": "Makefile",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "current wiring of `make fp-close`",
-     "sha256": "1b5bb0f9e15a5a1456f5f3bfeee5827c7c69d030690764a8b36d0c3728d77ebc"
+     "sha256": "f53c53f6b26dae4916ea1c499f096afa9706ed8c5f0cc05abea835bd2b89df6a"
     },
     {
      "exists": false,
@@ -2575,7 +2575,7 @@
      "path": "results/revenue_field_execution/execution.json",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "execution consequences and transcripts of the revenue-field choice",
-     "sha256": "a76442c2610798a5ecd7f2d2afa9f050c6184a0894bbb483df249a9ceec8b41a"
+     "sha256": "212edb086322276cbc2133356c4a969d1023a4a22384dd4e716d3a51a39bad74"
     },
     {
      "bytes": 22010,
@@ -2638,7 +2638,7 @@
      "path": "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "decision deepening",
-     "sha256": "936cfa1fc4bd59eec9e475922ade27614b1a960bb8861f52d1c05c99fe5e8eb1"
+     "sha256": "cd6fe4eb23a9df80ed195c1b702adf6211a70cef0137fa6592f9f09019dd00c2"
     },
     {
      "bytes": 32034,

@@ -157,7 +157,7 @@
     ".txt",
     ".cff"
    ],
-   "prose_files_read": 643,
+   "prose_files_read": 644,
    "not_read": [
     "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
     "migration/revenue_field_no_adoption/"
@@ -564,7 +564,7 @@
     "2 decimals, dot groups and decimal comma",
     "2 decimals, plain"
    ],
-   "prose_files_searched": 633,
+   "prose_files_searched": 634,
    "excluded": "the documents of the revenue-field lanes, which print both figures by construction, and this lane's own document and package",
    "not_counted_prefix": "results/ci/",
    "places_an_amount_is_printed": 70,

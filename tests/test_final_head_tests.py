@@ -424,3 +424,27 @@ def test_the_wave21_exact_head_red_run_is_completed_failure_evidence_not_a_green
         "tests.test_w19_ready_verifier_audit::test_the_record_is_wholly_compared_not_rendering_only",
     }
     assert all(t["receipt_stored"] and t["commit"] == pin["final_head"] for t in e["tiers"])
+
+
+def test_the_wave23_exact_head_red_run_is_completed_failure_evidence_for_the_verified_two_defects():
+    pin = ft.RED_FINAL_HEADS["w23"]
+    assert pin["final_head"] == "811a912bd6594648034bf5be738e4c2973ff6bb4"
+    assert pin["run_id"] == 47789911563
+    assert ft.disclosure_problems("w23") == []
+    e = ft.evidence("w23")
+    assert e["verdict"] == "final_head_run_red_stored"
+    assert e["run"]["status"] == "completed" and e["run"]["run_attempt"] == 1
+    assert e["run_conclusion"] == "failure" and e["tests_verdict"] == "red"
+    assert e["jobs_not_succeeded"] == ["fresh-clone-tex", "fresh-clone"]
+    assert e["failing_tests"] == [
+        "tests.test_final_head_transport::test_the_committed_pin_scope_and_red_final_head_rows_hold",
+        "tests.test_lane_closedwave_debt::test_the_record_proves_non_applicability_without_turning_it_into_experiment_evidence",
+    ]
+    tiers = {t["tier"]: t for t in e["tiers"]}
+    assert tiers["full"]["tests"]["collected"] == 3140
+    assert tiers["full"]["tests"]["passed"] == 3138
+    assert len(tiers["full"]["tests"]["failed"]) == 2 and tiers["full"]["tests"]["skipped"] == 0
+    assert tiers["extended"]["tests"]["collected"] == 3140
+    assert tiers["extended"]["tests"]["passed"] == 3136
+    assert len(tiers["extended"]["tests"]["failed"]) == 2 and tiers["extended"]["tests"]["skipped"] == 2
+    assert all(t["receipt_stored"] and t["commit"] == pin["final_head"] for t in e["tiers"])

@@ -56,6 +56,7 @@ def test_status_inputs_and_execution_boundary(committed):
     assert committed["evidential_status"] == "exploratory"
     assert committed["schema"] == M.SCHEMA
     assert committed["lane"] == M.LANE
+    assert committed["decision"] == "D306"
     assert "No registered point" in committed["not_a_registered_reading"]
     for name, value in committed["inputs"].items():
         assert M.sha256_file(REPO / value["path"]) == value["sha256"], name

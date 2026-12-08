@@ -1093,7 +1093,8 @@
    "scripts/w17_adversarial_audit.py",
    "scripts/w18_adversarial_audit.py",
    "scripts/w19_ready_verifier_audit.py",
-   "scripts/w21_verifier_integration_audit.py"
+   "scripts/w21_verifier_integration_audit.py",
+   "scripts/w23_verifier_integration_audit.py"
   ],
   "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json": [
    "scripts/lane_check_tier.py",
@@ -1104,7 +1105,8 @@
    "scripts/w17_adversarial_audit.py",
    "scripts/w18_adversarial_audit.py",
    "scripts/w19_ready_verifier_audit.py",
-   "scripts/w21_verifier_integration_audit.py"
+   "scripts/w21_verifier_integration_audit.py",
+   "scripts/w23_verifier_integration_audit.py"
   ],
   "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json": [
    "scripts/lane_check_tier.py",
@@ -1115,7 +1117,8 @@
    "scripts/w17_adversarial_audit.py",
    "scripts/w18_adversarial_audit.py",
    "scripts/w19_ready_verifier_audit.py",
-   "scripts/w21_verifier_integration_audit.py"
+   "scripts/w21_verifier_integration_audit.py",
+   "scripts/w23_verifier_integration_audit.py"
   ],
   "results/v22/posthoc_art12/art12_reading.json": [
    "scripts/posthoc_art12_reading.py",

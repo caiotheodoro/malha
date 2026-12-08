@@ -11,7 +11,7 @@
    "output_bytes_committed": false,
    "round": 1,
    "stage": "execution",
-   "stderr_line_count": 0,
+   "stderr_line_count": 19,
    "stdout_line_count": 1,
    "target": "revenue-field-execution"
   },

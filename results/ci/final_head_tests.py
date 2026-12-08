@@ -141,6 +141,13 @@ RED_FINAL_HEADS = {
             "final_head": "16671503b1ac61336ab27584fafa1973010d8dcc",
             "run_id": 47710382492,
             "disclosed_in": "D293"},
+    # the pushed head of the wave-23 integration and the hosted run that completed red
+    # there (wave-23 verifier, blocking finding 1). Storing it discloses failure evidence;
+    # it is not a close of wave 23 and not validation evidence for any repaired later head.
+    "w23": {"branch": "hillclimb/w23-integrated-malha",
+            "final_head": "811a912bd6594648034bf5be738e4c2973ff6bb4",
+            "run_id": 47789911563,
+            "disclosed_in": "D315"},
 }
 
 

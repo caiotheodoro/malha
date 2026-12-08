@@ -80,6 +80,7 @@
    "not_resolved": "the fields do not resolve the proposition"
   }
  },
+ "decision": "D306",
  "evidential_status": "exploratory",
  "execution_boundary": {
   "episode_run": false,

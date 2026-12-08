@@ -48,11 +48,21 @@ def test_the_record_proves_non_applicability_without_turning_it_into_experiment_
         old = [r for r in row["committed_experiment_rows_at_pin"] if r["verdict"] == "holds_at_both"]
         assert old and all(not r["applicable_to_pin_entry_bytes"] for r in old)
         assert any("entry_program_blob_differs" in r["not_applicable_because"] for r in old)
-        # no false promotion: the lane-tier table still leaves the check worker-only,
-        # waiting for a closed-head experiment of current bytes
-        tier_row = next(r for r in lt.TABLE if r["target"] == target)
-        assert tier_row["placement"] == lt.WORKER and tier_row["wanted"] == lt.CLOSED
-        assert lt.WORKER_JUSTIFICATIONS[target]["kind"] == lt.AWAITING_CLOSED_EXPERIMENT
+    # The pinned historical record does not freeze live lane placement. D313 lawfully
+    # moved the revenue cascade check into suite coverage, while the hand-over rehearsal
+    # remains the only one of the pair still awaiting a closed-head experiment of current
+    # bytes. Both placements must be justified independently of this non-applicability record.
+    slot = next(r for r in lt.TABLE if r["target"] == "slot-handover-rehearsal-check")
+    assert slot["placement"] == lt.WORKER and slot["wanted"] == lt.CLOSED
+    assert lt.WORKER_JUSTIFICATIONS["slot-handover-rehearsal-check"]["kind"] == lt.AWAITING_CLOSED_EXPERIMENT
+    revenue = next(r for r in lt.TABLE if r["target"] == "revenue-field-cascade-check")
+    assert revenue["placement"] == lt.SUITE and revenue["wanted"] is None
+    assert revenue["test"] == "tests/test_revenue_field_execution_deepening.py::test_the_cascade_report_is_what_the_script_writes_now"
+    assert "revenue-field-cascade-check" not in lt.WORKER_JUSTIFICATIONS
+    refusal = rec["reading"]["false_promotion_refused"]
+    assert "this record promotes neither target" in refusal
+    assert "Later suite placement may rest on independent suite coverage" in refusal
+    assert "closed-head-tier placement still requires" in refusal
 
 
 def test_a_changed_or_false_record_is_refused():

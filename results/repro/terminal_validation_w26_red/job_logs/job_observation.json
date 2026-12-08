@@ -1,0 +1,31 @@
+{
+ "schema": "malha-terminal-red-validation-job-logs-w26/1",
+ "repository": "caiotheodoro/malha",
+ "workflow_file": ".github/workflows/repro.yml",
+ "run_id": 48109241008,
+ "commit": "537ea1fefc3de9433682fb43659dba851e30799f",
+ "branch": "hillclimb/w26-integrated-malha",
+ "remote_head_of_branch_at_observation": "537ea1fefc3de9433682fb43659dba851e30799f",
+ "observed_at_utc": "2026-12-08T18:55:29Z",
+ "jobs": [
+  {
+   "id": 147629633562,
+   "name": "fresh-clone",
+   "status": "completed",
+   "conclusion": "failure",
+   "started_at": "2026-12-08T16:42:44Z",
+   "completed_at": "2026-12-08T16:44:30Z",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/48109241008/job/147629633562"
+  },
+  {
+   "id": 147629634328,
+   "name": "fresh-clone-tex",
+   "status": "completed",
+   "conclusion": "failure",
+   "started_at": "2026-12-08T16:42:43Z",
+   "completed_at": "2026-12-08T17:41:25Z",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/48109241008/job/147629634328"
+  }
+ ],
+ "note": "selected GitHub job metadata used only to name byte-stored public job logs; no secret is written"
+}

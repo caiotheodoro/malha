@@ -1,0 +1,234 @@
+{
+ "schema": "malha-terminal-red-validation-cascade-control/1",
+ "decision": "D351",
+ "lane": "terminalred-48109241008-harvest-reportcascade",
+ "generated_by": "scripts/terminalred_validation_cascade.py",
+ "status": "post_hoc_terminal_red_validation_reporting_control",
+ "what": "terminal-red/incomplete wave-26 validation evidence plus a machine lint that stops successor readiness documents from repeating the original cutoff-pending state as current or making a green claim",
+ "inputs": {
+  "wave26_integration_report_normalized_copy": {
+   "path": "results/repro/terminal_validation_w26_red/sources/w26_integration.normalized.md",
+   "sha256": "dfe3c96036aeee9e899aa60e352a23e6d852826fc52f84860fc1ad4f9d08d0f9"
+  },
+  "wave26_verifier_report_normalized_copy": {
+   "path": "results/repro/terminal_validation_w26_red/sources/w26_verifier.normalized.md",
+   "sha256": "f0b73288014ece5de6252fa950dda069de520be1b989a3ad480a396334253f88"
+  }
+ },
+ "terminal_evidence_binding": {
+  "path": "results/repro/terminal_validation_w26_red/TERMINAL_RED_VALIDATION_BINDING.json",
+  "sha256": "7f1ff0d790a5caac7c76c43d8d2280bb2daf1367369c05d4bc4a53eaf3958112",
+  "schema": "malha-terminal-red-validation-w26/1",
+  "run_id": 48109241008,
+  "final_head": "537ea1fefc3de9433682fb43659dba851e30799f",
+  "verdict": "red",
+  "tests_verdict": "red"
+ },
+ "original_wave26_integration_report_reading": {
+  "broad_hosted_cutoff_section_present": true,
+  "mentions_run_id": true,
+  "mentions_report_cutoff": true,
+  "mentions_full_validation_still_in_progress_at_cutoff": true,
+  "makes_no_terminal_green_claim_at_cutoff": true,
+  "extended_infrastructure_failure_disclosed_at_cutoff": true,
+  "exact_cutoff_section_excerpt": "\nThe exact-head broad local pytest command `.venv/bin/python -m pytest -q -x` was started only after the final commit `537ea1fefc3de9433682fb43659dba851e30799f` was pushed and the tree was clean. It had reached 74% of the collected 3,290 tests without a failure when it was deliberately stopped as a duplicate of the already-running broader hosted validation at the 2026-12-08T17:21Z report cutoff. Because it did not terminate, it is **not** terminal validation evidence and no pass claim is made from it.\n\nThe exact-head hosted `repro` run is `48109241008` for `537ea1fefc3de9433682fb43659dba851e30799f`. Its first `fresh-clone` (extended-tier) attempt failed before validation during bootstrap: the micromamba 2.10.0 download returned HTTP 500 at 2026-12-08T16:44:25Z, the archive was truncated, no validation receipt was written and no project test ran. That infrastructure-red attempt is disclosed rather than erased; the downloaded job log copy used during integration has SHA-256 `6f9e41f3e792445223cb09cc86641adf6cf5237a99e7cf844034f882c11b590c`. The `fresh-clone-tex` full-tier job bootstrapped successfully and its validation step was still in progress at the 2026-12-08T17:21Z report cutoff. A rerun of the failed extended job cannot be started until the containing workflow run terminates. Therefore **no terminal exact-wave-26 hosted green claim is made**. Earlier hosted runs for superseded integration commits `f2254c0cd`, `580d92d3d` and `394e912f6` were cancelled by concurrency when repair commits were pushed; none is final validation evidence.\n\nThis cutoff state is not hidden: the integration carries strong exact-head narrow/receipt evidence, but broad terminal evidence was not available at the cutoff. It is a validation limitation, not closure evidence.\n\n",
+  "edited_in_place": false
+ },
+ "wave26_verifier_reading": {
+  "terminal_red_section_present": true,
+  "blocking_finding_1_exact_text": "**Exact-head validation is terminal red.** Hosted run `48109241008` completed failure. The full-tier receipt is exact for `537ea1fefc3de9433682fb43659dba851e30799f` and content hash `8dc5d1072087b0d4c0bc66d71ca1d5155d3d8fa15cb214f957006519241d6420`; it records 8 failed and 3,282 passed of 3,290 tests. I reproduced all eight failures locally. The stale generated artifacts are `results/audit/w17_adversarial/AUDIT.json`, `results/audit/w18_adversarial/AUDIT.json`, `results/audit/w19_ready_verifier/AUDIT.json`, `results/audit/w21_verifier_integration/AUDIT.json` and `results/audit/w24_verifier_integration/AUDIT.json` / dependent renderings. These must be regenerated or otherwise lawfully repaired in a new commit, followed by exact validation.",
+  "blocking_finding_2_exact_text": "**There is no extended-tier validation evidence at the exact head.** The extended job failed before validation because the micromamba download returned HTTP 500; no project tests ran and no extended receipt exists. After the red generated-cascade defect is repaired, a fresh exact-head hosted run is required; the failed run must remain disclosed as red/incomplete evidence.",
+  "nonblocking_finding_10_exact_text": "The integration report was accurate at its cutoff, but any successor document must now describe run `48109241008` as terminal red, not pending.",
+  "finding_10_requires_successor_terminal_red_state": true
+ },
+ "successor_document_contract": {
+  "validator": "scripts/terminalred_validation_cascade.py validate-doc --document PATH",
+  "required_citation": "results/repro/terminal_validation_w26_red/TERMINAL_RED_VALIDATION_BINDING.json",
+  "required_run_id": 48109241008,
+  "required_final_head": "537ea1fefc3de9433682fb43659dba851e30799f",
+  "red_incomplete_extended_state_required": true,
+  "pending_wording_must_be_explicitly_historical": true,
+  "machine_does_not_judge_substantive_readiness": true
+ },
+ "generated_addendum_positive_control": {
+  "schema": "malha-terminal-red-validation-readiness-doc-lint/1",
+  "subject": {
+   "run_id": 48109241008,
+   "final_head": "537ea1fefc3de9433682fb43659dba851e30799f",
+   "binding": "results/repro/terminal_validation_w26_red/TERMINAL_RED_VALIDATION_BINDING.json"
+  },
+  "stale_pending_lines": [],
+  "overclaim_lines": [],
+  "problems": [],
+  "holds": true
+ },
+ "negative_controls": {
+  "rows": {
+   "current_pending_wording_is_refused": {
+    "schema": "malha-terminal-red-validation-readiness-doc-lint/1",
+    "subject": {
+     "run_id": 48109241008,
+     "final_head": "537ea1fefc3de9433682fb43659dba851e30799f",
+     "binding": "results/repro/terminal_validation_w26_red/TERMINAL_RED_VALIDATION_BINDING.json"
+    },
+    "stale_pending_lines": [
+     "The full-tier validation step is still in progress and no terminal exact-wave-26 hosted green claim is made."
+    ],
+    "overclaim_lines": [],
+    "problems": [
+     "cutoff_pending_state_repeated_as_current"
+    ],
+    "holds": false
+   },
+   "missing_binding_citation_is_refused": {
+    "schema": "malha-terminal-red-validation-readiness-doc-lint/1",
+    "subject": {
+     "run_id": 48109241008,
+     "final_head": "537ea1fefc3de9433682fb43659dba851e30799f",
+     "binding": "results/repro/terminal_validation_w26_red/TERMINAL_RED_VALIDATION_BINDING.json"
+    },
+    "stale_pending_lines": [],
+    "overclaim_lines": [],
+    "problems": [
+     "terminal_red_binding_not_cited"
+    ],
+    "holds": false
+   },
+   "missing_terminal_red_is_refused": {
+    "schema": "malha-terminal-red-validation-readiness-doc-lint/1",
+    "subject": {
+     "run_id": 48109241008,
+     "final_head": "537ea1fefc3de9433682fb43659dba851e30799f",
+     "binding": "results/repro/terminal_validation_w26_red/TERMINAL_RED_VALIDATION_BINDING.json"
+    },
+    "stale_pending_lines": [],
+    "overclaim_lines": [],
+    "problems": [
+     "terminal_completed_failure_state_missing"
+    ],
+    "holds": false
+   },
+   "wrong_or_missing_exact_head_is_refused": {
+    "schema": "malha-terminal-red-validation-readiness-doc-lint/1",
+    "subject": {
+     "run_id": 48109241008,
+     "final_head": "537ea1fefc3de9433682fb43659dba851e30799f",
+     "binding": "results/repro/terminal_validation_w26_red/TERMINAL_RED_VALIDATION_BINDING.json"
+    },
+    "stale_pending_lines": [],
+    "overclaim_lines": [],
+    "problems": [
+     "exact_head_missing"
+    ],
+    "holds": false
+   },
+   "missing_red_incomplete_state_is_refused": {
+    "schema": "malha-terminal-red-validation-readiness-doc-lint/1",
+    "subject": {
+     "run_id": 48109241008,
+     "final_head": "537ea1fefc3de9433682fb43659dba851e30799f",
+     "binding": "results/repro/terminal_validation_w26_red/TERMINAL_RED_VALIDATION_BINDING.json"
+    },
+    "stale_pending_lines": [],
+    "overclaim_lines": [],
+    "problems": [
+     "red_incomplete_extended_state_missing"
+    ],
+    "holds": false
+   },
+   "green_validation_overclaim_is_refused": {
+    "schema": "malha-terminal-red-validation-readiness-doc-lint/1",
+    "subject": {
+     "run_id": 48109241008,
+     "final_head": "537ea1fefc3de9433682fb43659dba851e30799f",
+     "binding": "results/repro/terminal_validation_w26_red/TERMINAL_RED_VALIDATION_BINDING.json"
+    },
+    "stale_pending_lines": [],
+    "overclaim_lines": [
+     {
+      "problem": "green_validation_overclaim",
+      "line": "Run 48109241008 is green validation for wave 26."
+     }
+    ],
+    "problems": [
+     "green_validation_overclaim"
+    ],
+    "holds": false
+   },
+   "wave26_closure_overclaim_is_refused": {
+    "schema": "malha-terminal-red-validation-readiness-doc-lint/1",
+    "subject": {
+     "run_id": 48109241008,
+     "final_head": "537ea1fefc3de9433682fb43659dba851e30799f",
+     "binding": "results/repro/terminal_validation_w26_red/TERMINAL_RED_VALIDATION_BINDING.json"
+    },
+    "stale_pending_lines": [],
+    "overclaim_lines": [
+     {
+      "problem": "wave26_closure_overclaim",
+      "line": "This closes wave 26."
+     }
+    ],
+    "problems": [
+     "wave26_closure_overclaim"
+    ],
+    "holds": false
+   }
+  },
+  "holds": true
+ },
+ "execution_boundary": {
+  "network_or_download_during_write_or_check": false,
+  "network_or_download_during_validate_doc": false,
+  "collect_is_the_only_network_command": true,
+  "episode_run": false,
+  "world_built": false,
+  "model_or_provider_called": false,
+  "frozen_file_or_sealed_input_edited": false,
+  "original_wave26_reports_edited_in_place": false,
+  "owner_decision_made": false,
+  "wave17_or_wave26_closed": false,
+  "release_tag_upload_publication_or_pull_request": false
+ },
+ "limits": [
+  "the document lint is a reporting tripwire, not a verdict that a readiness document is substantively correct",
+  "the terminal red run is exact-head hosted validation evidence only and does not close any wave or release boundary",
+  "the extended tier has no validation receipt, so the preserved evidence is red/incomplete rather than a complete red validation of both tiers",
+  "normalized report copies are evidence inputs; the external originals are not edited"
+ ],
+ "guards": {
+  "report": [
+   {
+    "id": "terminal_binding_is_red_exact_head_evidence",
+    "holds": true,
+    "what": "the stored receipt and Actions observation recompute to terminal red at the exact wave-26 integration head"
+   },
+   {
+    "id": "red_incomplete_evidence_shape_is_preserved",
+    "holds": true,
+    "what": "the extended missing receipt/infrastructure failure and the full red receipt are both explicit"
+   },
+   {
+    "id": "original_report_cutoff_pending_state_is_machine_visible",
+    "holds": true,
+    "what": "the original pending state is preserved as historical cutoff evidence rather than rewritten"
+   },
+   {
+    "id": "verifier_nonblocking_10_is_machine_visible",
+    "holds": true,
+    "what": "the verifier's successor-terminal-red instruction is anchored in an exact input copy"
+   },
+   {
+    "id": "generated_addendum_passes_the_successor_document_lint",
+    "holds": true,
+    "what": "the generated successor guidance itself cites the terminal binding, states terminal red/incomplete evidence and does not present cutoff-pending wording as current"
+   },
+   {
+    "id": "negative_controls_refuse_stale_missing_green_or_overclaiming_documents",
+    "holds": true,
+    "what": "current-pending, missing-citation, missing-terminal-red, wrong-head, missing-incomplete, green-overclaim and closure-overclaim mutations fail"
+   }
+  ],
+  "route": "a failed guard requires a dated decision entry and regeneration, not silent prose repair"
+ }
+}

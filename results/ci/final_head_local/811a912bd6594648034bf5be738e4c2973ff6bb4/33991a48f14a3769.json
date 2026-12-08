@@ -1,0 +1,15 @@
+{
+ "schema": "malha-final-head-export/1",
+ "what": "rows of <git dir>/final-head-tests/<commit>.jsonl as final_head_tests.py wrote them, byte for byte, and the id and outcome of every test case of the JUnit report beside them. A local row is a statement by whoever ran the suite; this file shows that the statement fits the commit, not that the run took place",
+ "commit": "811a912bd6594648034bf5be738e4c2973ff6bb4",
+ "tree": "d645d34872d1b6a30f5987d471a7a025d6dffa5b",
+ "content_tree_sha256": "186ffeaa17004aec1a218563c40d12c5fbc212f50581cfe6fd6388e523614349",
+ "said_by": "wave-24 release-ci-openlayer lawful evidence advancement; hosted row only, no slot transfer",
+ "rows_file": {
+  "name": "811a912bd6594648034bf5be738e4c2973ff6bb4.jsonl",
+  "sha256": "3891fdd8c12544e7f0f77a43d35ec7d9dd00acbc8a006217a3cabb5d2ac2f47c",
+  "rows": 1,
+  "text": "{\"commit\": \"811a912bd6594648034bf5be738e4c2973ff6bb4\", \"finished_utc\": \"2026-12-08T05:57:00Z\", \"full\": true, \"hosted\": {\"failing_tests\": [\"tests.test_final_head_transport::test_the_committed_pin_scope_and_red_final_head_rows_hold\", \"tests.test_lane_closedwave_debt::test_the_record_proves_non_applicability_without_turning_it_into_experiment_evidence\"], \"jobs_not_succeeded\": [\"fresh-clone-tex\", \"fresh-clone\"], \"other_runs_of_the_commit_not_green\": [], \"run_conclusion\": \"failure\", \"steps_not_passed\": [\"test\"], \"tests_verdict\": \"red\", \"tiers\": [{\"commit\": \"811a912bd6594648034bf5be738e4c2973ff6bb4\", \"file\": \"github_actions_receipt.json\", \"green\": false, \"platform\": \"Linux-7.0.0-1018-aws-x86_64-with-glibc2.39\", \"receipt_stored\": true, \"sha256\": \"8f7744845816101715da3db77fa298788dac91bf43fd0d4192fff4be937d2639\", \"steps\": 13, \"steps_not_passed\": [\"test\"], \"tests\": {\"collected\": 3140, \"errors\": [], \"failed\": [\"tests.test_final_head_transport::test_the_committed_pin_scope_and_red_final_head_rows_hold\", \"tests.test_lane_closedwave_debt::test_the_record_proves_non_applicability_without_turning_it_into_experiment_evidence\"], \"passed\": 3136, \"skipped\": 2}, \"tests_green\": false, \"tier\": \"extended\"}, {\"commit\": \"811a912bd6594648034bf5be738e4c2973ff6bb4\", \"file\": \"github_actions_full_receipt.json\", \"green\": false, \"platform\": \"Linux-6.8.0-1073-azure-x86_64-with-glibc2.35\", \"receipt_stored\": true, \"sha256\": \"9000318fb6ff46a01d4e4c682c6bb23acd89f542ba3c65445308d3c1d2781206\", \"steps\": 15, \"steps_not_passed\": [\"test\"], \"tests\": {\"collected\": 3140, \"errors\": [], \"failed\": [\"tests.test_final_head_transport::test_the_committed_pin_scope_and_red_final_head_rows_hold\", \"tests.test_lane_closedwave_debt::test_the_record_proves_non_applicability_without_turning_it_into_experiment_evidence\"], \"passed\": 3138, \"skipped\": 0}, \"tests_green\": false, \"tier\": \"full\"}], \"verdict\": \"red\"}, \"run_id\": 47789911563, \"run_ids_of_the_commit\": [47789911563], \"schema\": \"malha-final-head-test-run/1\", \"source\": \"hosted\", \"tree\": \"d645d34872d1b6a30f5987d471a7a025d6dffa5b\", \"verdict\": \"red\"}\n"
+ },
+ "junit": null
+}

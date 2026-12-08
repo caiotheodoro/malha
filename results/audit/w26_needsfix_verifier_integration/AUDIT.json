@@ -600,6 +600,7 @@
    "manifest_observed_exit_zero": true,
    "manifest_schema_problems": [],
    "manifest_selectors_are_exactly_the_eight_failed_nodes": true,
+   "manifest_sha256": "ecef8d41bf632cd45257b0203e4f7784fba2564436cacb155002670a8448e1f5",
    "method": "owning generator programs rebuilt the downstream artifacts; no red receipt or frozen input was edited"
   },
   "verifier_local_log_names_all_eight_failures": true,

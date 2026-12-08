@@ -86,6 +86,7 @@ def test_eight_failures_and_smallest_repair_are_machine_visible(committed):
     assert all(repairs["root_causes_named_by_verifier"].values())
     repair = repairs["smallest_repair"]
     assert repair["manifest_schema_problems"] == []
+    assert len(repair["manifest_sha256"]) == 64
     assert repair["manifest_observed_exit_zero"] is True
     assert repair["manifest_selectors_are_exactly_the_eight_failed_nodes"] is True
     assert repair["manifest_is_machine_generated"] is True

@@ -332,6 +332,7 @@ def generated_audit_failure_audit(terminal: dict) -> dict:
             "method": "owning generator programs rebuilt the downstream artifacts; no red receipt or frozen input was edited",
             "byte_repaired_audit_files": EXPECTED_REPAIRED_AUDITS,
             "focused_execution_manifest_path": str(REPAIR_MANIFEST.relative_to(ROOT)),
+            "manifest_sha256": sha256_file(REPAIR_MANIFEST),
             "manifest_schema_problems": fcm.validate_command_manifest(manifest),
             "manifest_observed_exit_zero": first.get("observed_exit") == 0,
             "manifest_selectors_are_exactly_the_eight_failed_nodes": first.get("test_selectors") == expected_cli,

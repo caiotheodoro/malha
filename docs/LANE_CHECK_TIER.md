@@ -11,7 +11,7 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 
 ## Aggregate coverage reading (D233)
 
-- `69` of `172` rows are in the receipt tier, the closed-head tier, an existing gate or the suite. The rest are not a pile of unaggregated checks: `95` of `103` worker-only rows are builders or tools, and `8` are checks.
+- `70` of `173` rows are in the receipt tier, the closed-head tier, an existing gate or the suite. The rest are not a pile of unaggregated checks: `95` of `103` worker-only rows are builders or tools, and `8` are checks.
 - Worker-only rows by machine-checked justification: `awaiting_closed_experiment` 1, `builder_writes_artifacts` 47, `covered_strong_check` 6, `receipt_blocked_by_results_ci` 1, `tool_clone_state` 2, `tool_host_or_network` 14, `tool_needs_argument` 14, `tool_operator_convenience` 17, `tool_superseded_aggregate` 1.
 - A `covered_strong_check` stays runnable by hand and names the aggregate check covering the same artifact; an `awaiting_closed_experiment` row names the closed-head tier and is refused once an experiment saw it hold at both commits; `receipt_blocked_by_results_ci` is permitted only while the probe still opens the closing layer.
 - Recursion and ordering are controlled rather than asserted: tiers run leaf recipes in table order, never themselves, and never stop at the first failure; the closed-head tier is wired before the suite gates. The controls below cover those rules, worker-only promotion, sharded experiments and superseded entry-program bytes.
@@ -77,6 +77,7 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 | `repro-pool-w22-currenthead-local-full` | D310 | tool | worker_only |  | not probed | not run | tool_host_or_network | executes the exact wave-22-head full pool in Docker bounded to two CPUs/workers and installs a receipt; needs the exact image or one network-using image build, starts a container and regenerates every selected world |
 | `hosted-container-push-execution-check` | D321 | check | receipt_tier | 0 | nothing | not run |  | recomputes the preserved GitHub-hosted exact-commit sample container binding against the pinned read-only Actions observations and keeps it neither full-pool nor third-party evidence; runs no network, docker, Tesseract or world regeneration; seconds |
 | `hosted-container-exactw24-full-execution-check` | D336 | check | receipt_tier | 0 | nothing | not run |  | recomputes the preserved GitHub-hosted exact wave-24 full-pool container binding against the pinned read-only Actions observations and keeps it neither third-party, independent-operator, arbitrary-machine nor later-commit evidence; runs no network, docker, Tesseract or world regeneration; seconds |
+| `hosted-container-exactw25-full-execution-check` | D338 | check | receipt_tier | 0 | nothing | not run |  | recomputes the preserved GitHub-hosted exact wave-25 full-pool container binding against the pinned read-only Actions observations and keeps it neither third-party, independent-operator, arbitrary-machine nor later-commit evidence; runs no network, docker, Tesseract or world regeneration; seconds |
 | `hosted-validation-w25-trigger-red-evidence-check` | D336 | check | worker_only (wants receipt_tier) | 0 | 2 generated_directory | not run | receipt_blocked_by_results_ci | read-only offline check of the byte-stored red ordinary-validation evidence; the intake imports final-head machinery under results/ci/, so it is blocked from the receipt tier it otherwise fits; runs no network or validation; seconds |
 | `thirdparty-execution-proof-check` | D312 | check | receipt_tier | 0 | nothing | not run |  | recomputes the execution-proof contract and keeps capture/intake rehearsal, synthetic schema fixture, attestation and third-party evidence boundaries distinct; clones nothing, runs no rehearsal, docker, validation tier or world regeneration; seconds |
 | `thirdparty-execution-proof` | D312 | builder | worker_only |  | not probed | not run | builder_writes_artifacts | writes only the execution-proof contract, never the scratch rehearsal or a schema fixture |
@@ -195,7 +196,7 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 ## The records
 
 - `results/lane_check_tier/COVERAGE.json`: the machine-readable form of the coverage reading above (`8` worker-only checks, `95` worker-only builders/tools).
-- `results/lane_check_tier/PROBE.json`: probed at `a2d9f76f39cd`; 24 of 75 programs opened a file under `results/ci/`.
+- `results/lane_check_tier/PROBE.json`: probed at `d154c0685a99`; 24 of 76 programs opened a file under `results/ci/`.
 - `results/lane_check_tier/experiment_0d78a2977afa_b88177841097.json`: receipt commit `0d78a2977afa`, closed head `b88177841097`, same contents outside `results/ci/`: yes; merged from 3 selected runs; holds_at_both 13. Flipped to fail: none.
 - `results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json`: receipt commit `2f202d1a5328`, closed head `d1f32ae39017`, same contents outside `results/ci/`: yes; flips_to_fail 1, flips_to_hold 1, holds_at_both 12. Flipped to fail: `revenue-field-deepening-check`.
 

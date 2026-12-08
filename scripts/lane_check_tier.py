@@ -269,6 +269,11 @@ TABLE = [
         "recomputes the preserved GitHub-hosted exact wave-24 full-pool container binding against the pinned "
         "read-only Actions observations and keeps it neither third-party, independent-operator, arbitrary-machine "
         "nor later-commit evidence; runs no network, docker, Tesseract or world regeneration; seconds"),
+    # D338: executed branch-scoped GitHub-hosted exact wave-25 full-pool evidence
+    row("hosted-container-exactw25-full-execution-check", "D338", CHECK, RECEIPT,
+        "recomputes the preserved GitHub-hosted exact wave-25 full-pool container binding against the pinned "
+        "read-only Actions observations and keeps it neither third-party, independent-operator, arbitrary-machine "
+        "nor later-commit evidence; runs no network, docker, Tesseract or world regeneration; seconds"),
     row("hosted-validation-w25-trigger-red-evidence-check", "D336", CHECK, WORKER,
         "read-only offline check of the byte-stored red ordinary-validation evidence; the intake imports "
         "final-head machinery under results/ci/, so it is blocked from the receipt tier it otherwise fits; "
@@ -964,6 +969,7 @@ def _own_path(rel: str) -> bool:
                             "results/repro/pool_env/hosted_container_dispatch_intake_w22/",
                             "results/repro/pool_env/hosted_container_w24_sample/",
                             "results/repro/pool_env/hosted_container_w25_exactw24_full/",
+                            "results/repro/pool_env/hosted_container_w26_exactw25_full/",
                             "results/repro/hosted_validation_w25_trigger_red/",
                             "results/repro/thirdparty_readiness_w21/",
                             "results/repro/thirdparty_execution_proof/",
@@ -977,10 +983,14 @@ def _own_path(rel: str) -> bool:
                        "tests/test_hosted_container_push_execution.py",
                        ".github/workflows/repro-pool-container-w24-worker.yml",
                        ".github/workflows/repro-pool-container-w25-exactw24-full.yml",
+                       ".github/workflows/repro-pool-container-w26-exactw25-full.yml",
                        "results/repro/pool_env/container_receipt_w24_hosted_sample.json",
                        "results/repro/pool_env/container_receipt_w24_hosted_full.json",
+                       "results/repro/pool_env/container_receipt_w25_hosted_full.json",
                        "scripts/hosted_container_exactw24_full_execution.py",
                        "tests/test_hosted_container_exactw24_full_execution.py",
+                       "scripts/hosted_container_exactw25_full_execution.py",
+                       "tests/test_hosted_container_exactw25_full_execution.py",
                        "scripts/hosted_validation_w25_trigger_red_evidence.py",
                        "tests/test_hosted_validation_w25_trigger_red_evidence.py",
                        "scripts/repro_pool_w21_currenthead_evidence.py",
@@ -1010,6 +1020,7 @@ def _own_path(rel: str) -> bool:
                        "results/repro/pool_env/container_evidence_matrix_w22.json",
                        "results/repro/pool_env/container_evidence_matrix_w23.json",
                        "results/repro/pool_env/container_evidence_matrix_w24.json",
+                       "results/repro/pool_env/container_evidence_matrix_w25.json",
                        "results/repro/pool_env/container_receipt_w21_operator_sample.json",
                        "results/repro/pool_env/container_receipt_w22_operator_full.json",
                        "results/repro/pool_env/container_evidence_readiness_w17.json",

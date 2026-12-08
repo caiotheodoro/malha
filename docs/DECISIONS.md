@@ -25417,3 +25417,146 @@ does not erase or rewrite stored red or green evidence as evidence, close or
 validate any wave, execute reproduction or an experiment, adjudicate a false
 positive, make an owner decision, or perform a release, tag, upload,
 publication or pull-request action.
+
+## D338 — wave-26 lane `HEAVY_ALLOWED-container-exactw25-fullpool-reproduction` — POST HOC: exact wave-25 GitHub-hosted full-pool container evidence is executed, observed and bound; third-party, independent-operator, arbitrary-machine and wave-22-upgrade boundaries remain open (2026-12-08)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no owner decision,
+human adjudication, external attestation, tag, upload, publication, arXiv
+submission or pull request was made, and no registered point, interval,
+decision or scientific status changes. The lane pushed only its own worker
+branch. It did not move `main`, a release ref, an integrated branch or the
+wave-17 branch, did not dispatch the registration-blocked manual workflow, and
+did not push a container image anywhere.
+
+- **Lawful exact hosted execution.** The lane adds a distinct push-triggered
+  workflow, `.github/workflows/repro-pool-container-w26-exactw25-full.yml`,
+  constrained to the exact worker branch and further gated by the literal
+  commit-message token `[hosted-container-exactw25-full]`. The token-bearing
+  trigger commit was `d154c0685a990535f6da8644fd9e2aeb4981a535`;
+  evidence-preservation commits without that token do not rerun the container.
+  The workflow checks out the exact wave-25 integrated head
+  `888beb69f653aeb1b3b4a30112df14af17df563c`, not the later trigger commit,
+  verifies that checkout and harness v3, builds the exact-commit image through
+  the existing harness, runs the full pool with one pool worker under
+  `--network none`, validates the receipt shape, requires the
+  `reproduced_full` outcome and uploads the receipt as an artifact.
+- **Executed and corroborated evidence.** GitHub Actions run `48062962817`
+  completed successfully on the worker branch. The lane downloaded exactly the
+  uploaded receipt artifact, preserved the receipt as
+  `results/repro/pool_env/container_receipt_w25_hosted_full.json`, pinned
+  read-only run/job/artifact-list API observations, and generated
+  `results/repro/pool_env/hosted_container_w26_exactw25_full/` with
+  `scripts/hosted_container_exactw25_full_execution.py`. The binding is
+  byte-checked offline. It compares the self-reported hosted metadata in the
+  receipt with the Actions API run id, trigger commit, branch ref, workflow
+  path, event, status, conclusion, successful job observation, exact artifact
+  name, artifact id, artifact digest and unexpired artifact-list observation.
+  It also keeps the trigger commit and reproduction commit distinct: the
+  Actions `head_sha` is the wave-26 trigger commit, while the receipt's
+  `git_commit`, image labels, in-container checkout and harness hash are bound
+  to the exact wave-25 integrated head. E-mail addresses inside pinned API
+  payloads are redacted by the intake program; raw response hashes are retained
+  and the redaction is explicit. This is GitHub-observed hosted evidence, not
+  an independent attestation.
+- **Worker-phase validation boundary.** The same push necessarily entered the
+  ordinary `repro` push wiring as run `48062962719`. Because this worker phase
+  forbade broad validation other than the lane's one heavyweight container
+  execution, cancellation of that automatic ordinary-validation side effect was
+  requested immediately; it terminated `cancelled` and uploaded no validation
+  receipt. It is neither green nor red validation evidence and is not used in
+  the container binding. The evidence-preservation commit carries `[skip ci]`
+  only after the container execution had completed, so the final evidence push
+  does not start a duplicate worker-phase broad validation or rerun the
+  container. This suppresses no test, gate or check in the tree and is not a
+  validation claim; integration still owes broad validation of the integrated
+  head.
+- **Scope and portability.** The receipt is exact full-pool container evidence
+  of commit `888beb69f653aeb1b3b4a30112df14af17df563c` on one GitHub-hosted
+  machine. Because the pool input path list is unchanged between the wave-24
+  and wave-25 integrated heads, the generated binding also classifies the
+  measurement as wave24-input-current, while explicitly not exact wave-24-head
+  execution. The new wave-25 container-evidence matrix classifies the row as
+  exact-reference full-pool hosted container evidence. The regenerated earlier
+  matrices classify it only as current-input hosted full-pool evidence where
+  the input paths are unchanged, never as exact evidence of those earlier
+  references. Full-pool reproduction means the selected pool worlds regenerated
+  to their committed hashes; it is not whole-repository validation evidence.
+- **Wave-22 boundary machine-preserved.** The binding pins the path, bytes and
+  local runner facts of `results/repro/pool_env/container_receipt_w22_operator_full.json`
+  and requires `upgraded_or_reexecuted_by_this_wave25_receipt` to be false. The
+  wave-22 full-pool receipt therefore remains exactly what it was: self-reported
+  one-machine local evidence. The hosted wave-25 row does not upgrade,
+  reexecute, replace or erase it.
+- **Cascade preservation.** The wave-16/17/20/21/22/23/24 matrices are
+  regenerated by their owning programs and a wave-25 matrix is added. The
+  wave-17 readiness artifact and wave-20/21/22 current-head static inputs are
+  regenerated by their owning programs. The lane-tier table gains one
+  receipt-tier check for the new container binding, its probe/coverage/document
+  records are refreshed, and `docs/REPRO_POOL_RUNBOOK.md` states the same narrow
+  boundary. No upstream receipt is rewritten and the D321 sample row remains
+  sample-only.
+- **Remaining debt.** This closes only the absence of exact wave-25/later-commit
+  hosted full-pool container execution by supplying exact wave-25-head hosted
+  full-pool container evidence on one GitHub-hosted machine. It does not close
+  third-party reproduction, independent-operator execution, arbitrary-machine
+  replication, exact wave-23-head container execution, or evidence for any
+  commit later than the wave-25 reproduction commit. GitHub hosting is not
+  third-party confirmation; the operator is not independent; one hosted machine
+  is not an arbitrary machine; and no external attestation exists. Release
+  ordering, wave 17, owner decisions and human adjudication remain untouched.
+- **Frozen-base bookkeeping.** As normal post-integration housekeeping for a
+  worker branch descending from wave 25,
+  `results/provenance/frozen_bases.json` is append-only advanced to the
+  wave-25 integrated head `888beb69f653aeb1b3b4a30112df14af17df563c`. No base
+  entry is rewritten; the gate compares the same frozen and sealed paths and
+  this bookkeeping does not itself change or waive any frozen content.
+- **Frozen-base cascade debt disclosed.** The wave-25 base append is also an
+  input to the revenue-field migration cascade. After it,
+  `scripts/revenue_field_cascade_fixedpoint.py check` reports that the cascade
+  requires rebuild in rehearsal, deepening and execution order, and
+  `scripts/revenue_field_migration_rehearsal.py check --no-recompute` fails
+  its currency check because `results/provenance/frozen_bases.json` changed
+  after that report was built. The lane does not hide that failure and does
+  not repair it by editing generated cascade bytes or hashes. The canonical
+  strong rebuild rehearses migrations, worlds and focused tests in scratch
+  clones and is outside this worker phase's heavyweight allowance; it remains
+  integration-phase generated-evidence debt. This disclosure is not a
+  scientific result, not a frozen-file violation and not validation evidence.
+- **Decision-currency rows.** As in prior post-integration worker lanes, generated
+  artifacts that print the last decision entry still read D337 while this log
+  ends at D338; the paper preflight decision-range row is one example and the
+  tag statement is another. Rebuilding those cascades rebuilds paper/arXiv or
+  release evidence and is an integration-phase act. This row is disclosed
+  rather than hidden, and no partial byte edit is made.
+- **Validation boundary.** The hosted container run itself is the lane's one
+  heavyweight execution and used one pool worker. Worker-phase local validation
+  is focused/static only: the new exact-full hosted-binding tests and affected
+  container evidence/readiness tests, the offline exact-full binding check,
+  container matrix check, wave-20/21/22 current-head checks, readiness check,
+  lane-table probe/build/static check, frozen gate, syntax/lint and
+  privacy-oriented checks. No full local test suite, local full-pool run,
+  multi-shard mutation test, fresh multi-clone reproduction or broad validation
+  was run in this worker phase. Because the tree carries the disclosed
+  revenue-cascade and decision-currency staleness, ordinary validation of the
+  evidence-preservation commit is expected to be red unless integration first
+  regenerates those cascades. No green validation claim is made here.
+
+Reversal clause: delete this entry; remove
+`.github/workflows/repro-pool-container-w26-exactw25-full.yml`,
+`scripts/hosted_container_exactw25_full_execution.py`,
+`tests/test_hosted_container_exactw25_full_execution.py`,
+`results/repro/pool_env/container_receipt_w25_hosted_full.json`,
+`results/repro/pool_env/container_evidence_matrix_w25.json` and
+`results/repro/pool_env/hosted_container_w26_exactw25_full/`; restore the prior
+container evidence matrices, readiness artifact, current-head static inputs,
+lane-tier table/artifacts, Makefile rows, focused matrix/readiness tests,
+`docs/REPRO_POOL_RUNBOOK.md` and the wave-25 append in
+`results/provenance/frozen_bases.json`. Reversal removes the tracked wave-25
+container evidence row and its binding but does not alter frozen files, erase
+the fact that the GitHub runs occurred as remote historical events, claim
+third-party or independent evidence, upgrade the wave-22 local receipt, close
+exact wave-23 reproduction, or perform any release, tag, upload, publication
+or pull-request action.

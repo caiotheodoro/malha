@@ -75,6 +75,8 @@
         fp-adjudication-blind-workflow fp-adjudication-blind-workflow-check fp-adjudication-blind-workflow-verify \
         fp-adjudication-blind-workflow-validate-rater-archive fp-adjudication-blind-workflow-validate-adjudication-csv \
         fp-adjudication-blind-workflow-cascade-preview fp-adjudication-blind-workflow-owner-packet \
+        fp-adjudication-humanpacket-ops fp-adjudication-humanpacket-ops-check fp-adjudication-humanpacket-ops-verify \
+        fp-adjudication-humanpacket-custody-event fp-adjudication-humanpacket-scan-packet fp-adjudication-humanpacket-export \
         seed521-design seed521-design-check \
         coverage-design coverage-design-check \
         seed521-overlay seed521-overlay-check seed521-overlay-world \
@@ -1327,6 +1329,24 @@ fp-adjudication-blind-workflow-cascade-preview:  ## D309: read-only current cons
 
 fp-adjudication-blind-workflow-owner-packet:  ## D309: PACKET_OUT=<new dir>: write a local owner packet copy; makes no decision and writes no review file
 	uv run python scripts/fp_adjudication_blind_workflow.py owner-packet --out "$(PACKET_OUT)"
+
+fp-adjudication-humanpacket-ops:  ## D315: write hash-only packet custody/access controls, cascade controls, scratch rehearsal and human-packet runbook
+	uv run python scripts/fp_adjudication_humanpacket_ops.py
+
+fp-adjudication-humanpacket-ops-check:  ## D315: the same controls; fails unless committed files are what the script writes
+	uv run python scripts/fp_adjudication_humanpacket_ops.py --check
+
+fp-adjudication-humanpacket-ops-verify:  ## D315: read-only, seconds: committed human-packet controls current, scratch negative controls hold, no item id or fixture alias copied
+	uv run python scripts/fp_adjudication_humanpacket_ops.py verify
+
+fp-adjudication-humanpacket-custody-event:  ## D315: EVENT=<json>: validate one hash-only packet custody event object or chain array; writes nothing
+	uv run python scripts/fp_adjudication_humanpacket_ops.py validate-custody-event --event "$(EVENT)"
+
+fp-adjudication-humanpacket-scan-packet:  ## D315: ROLE=<first|second|adjudicator> ROOT=<dir>: non-writing path-boundary preflight of a handoff tree
+	uv run python scripts/fp_adjudication_humanpacket_ops.py scan-packet-tree --role "$(ROLE)" --root "$(ROOT)"
+
+fp-adjudication-humanpacket-export:  ## D315: PACKET_OUT=<new dir>: write a local operations card export; makes no decision and writes no review file
+	uv run python scripts/fp_adjudication_humanpacket_ops.py export-packet --out "$(PACKET_OUT)"
 
 owner-decision-dossier:  ## D241/D244/D262/D275: write the consolidated owner-decision execution dossier across prereg-v3, Hugging Face, arXiv, human FP adjudication, revenue field, seed-521 and the guarded close, plus the scratch fixed-point rehearsal and operator external-evidence packet; makes no decision
 	uv run python scripts/owner_decision_execution_dossier.py

@@ -1,0 +1,133 @@
+{
+ "current_state": "no_human_review_started",
+ "decision": "D315",
+ "evidential_status": "operator readiness card only; it does not issue a packet or make the owner decision",
+ "explicit_non_actions": [
+  "do not fill the owner decision template programmatically",
+  "do not paste model output into a human sheet or treat it as human truth",
+  "do not copy key.csv, truth files, population rows, other-rater sheets or closure output into a blind packet",
+  "do not treat custody shape as proof of authorship or of what a person read",
+  "do not edit generated artifacts; refresh them with their owning programs"
+ ],
+ "first_owner_action": "The owner alone chooses the design, rater ids, adjudicator id and unresolved-disagreement policy and writes the owner decision. This runbook supplies none of those facts.",
+ "generated_by": "scripts/fp_adjudication_humanpacket_ops.py",
+ "kind": "humanpacket_operations_runbook",
+ "ok": true,
+ "operational_sequence": [
+  {
+   "actor": "owner",
+   "order": 1,
+   "program_gate": "owner-preconditions passes",
+   "step": "write the owner decision by hand"
+  },
+  {
+   "actor": "coordinator",
+   "order": 2,
+   "program_gate": "D116 packet verify passes",
+   "step": "build and semantically verify one blind packet for each rater role"
+  },
+  {
+   "actor": "coordinator",
+   "order": 3,
+   "program_gate": "scan-packet-tree exits 0",
+   "step": "run this layer's path preflight on the exact handoff tree"
+  },
+  {
+   "actor": "coordinator",
+   "order": 4,
+   "program_gate": "validate-custody-event exits 0",
+   "step": "record issue and acknowledgment as hash-only custody events"
+  },
+  {
+   "actor": "raters",
+   "order": 5,
+   "program_gate": "D309 stage W03 boundaries",
+   "step": "judge independently; no program supplies or inspects a code"
+  },
+  {
+   "actor": "coordinator",
+   "order": 6,
+   "program_gate": "D309 validate-rater-archive exits 0 first",
+   "step": "validate the sealed return archive without writing, then import only through the guarded importer"
+  },
+  {
+   "actor": "coordinator",
+   "order": 7,
+   "program_gate": "D116/D228/D276 gates in the D309 order",
+   "step": "lock, open, check and only then issue adjudication if needed"
+  },
+  {
+   "actor": "adjudicator",
+   "order": 8,
+   "program_gate": "adjudicator packet verify plus path preflight pass",
+   "step": "use only a blank adjudicator packet and post-lock disagreement notes"
+  },
+  {
+   "actor": "coordinator",
+   "order": 9,
+   "program_gate": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+   "step": "after any lawful artifact appearance, refresh owning generated artifacts"
+  }
+ ],
+ "rehearsal_rows": [
+  {
+   "id": "R01_valid_custody_chain",
+   "ok": true,
+   "what": "a fixture issue/acknowledge/return/retire chain validates by hash order"
+  },
+  {
+   "id": "R02_raw_recipient_alias_refused",
+   "ok": true,
+   "what": "a non-digest recipient identifier is refused before custody use"
+  },
+  {
+   "id": "R03_judgment_field_refused",
+   "ok": true,
+   "what": "a custody event carrying a judgment-shaped field is outside the contract"
+  },
+  {
+   "id": "R04_out_of_order_chain_refused",
+   "ok": true,
+   "what": "swapping issue and acknowledgment breaks the custody hash chain"
+  },
+  {
+   "id": "R05_clean_adjudicator_tree_shape",
+   "ok": true,
+   "what": "a path-only adjudicator handoff shape with no key/truth/review file passes preflight"
+  },
+  {
+   "id": "R06_contaminated_adjudicator_tree_refused",
+   "ok": true,
+   "what": "truth and reconciliation contamination is refused by the adjudicator preflight"
+  },
+  {
+   "id": "R07_cross_role_material_refused",
+   "ok": true,
+   "what": "adjudication key/worksheet material cannot ride in a first-rater packet handoff"
+  },
+  {
+   "id": "R08_live_tree_remains_pre_label",
+   "ok": true,
+   "what": "the rehearsal leaves and finds the real tree without owner/rater/review files"
+  },
+  {
+   "id": "R09_cascade_control_matrix_holds",
+   "ok": true,
+   "what": "trigger mapping, monotonic refresh obligations and never-automatic boundaries hold"
+  }
+ ],
+ "schema": "malha-w24-fp-adjudication-humanpacket-ops-1",
+ "status": "post_hoc",
+ "stop_conditions": [
+  "any key, truth, owner decision, verdict, origin guess, lock, closure or cross-role file in the wrong handoff",
+  "any custody event with a raw person identifier, item identifier, label-shaped field or broken hash chain",
+  "any semantic packet or return-archive validation failure",
+  "any post-lock mutation, open unresolved row, withdrawal/rollback inconsistency or failed seal"
+ ],
+ "validation_commands": {
+  "adjudicator_packet": "uv run python scripts/fp_adjudication_execution_packet.py packet-verify --packet <dir>",
+  "custody_event": "uv run python scripts/fp_adjudication_humanpacket_ops.py validate-custody-event --event <event-or-chain.json>",
+  "packet_path_scan": "uv run python scripts/fp_adjudication_humanpacket_ops.py scan-packet-tree --role <role> --root <dir>",
+  "rater_archive": "uv run python scripts/fp_adjudication_blind_workflow.py validate-rater-archive --archive <return.tar> --role <role> --auditor <id> --sha256 <hex>"
+ }
+}

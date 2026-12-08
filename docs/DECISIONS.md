@@ -24062,3 +24062,74 @@ branch's wave-24 base bookkeeping. It does not edit frozen files, rewrite or
 erase red validation evidence, validate any head, close a wave or release
 layer, rebuild or upload an artifact, make an owner decision, or perform a
 tag, publication, arXiv or pull-request action.
+
+## D323 — wave-24 fp-adjudication-humanpacket-operationalization — POST HOC: hash-only packet custody, role access preflight, rehearsal controls and monotonic cascade obligations deepen the blind human-review workflow without any label, adjudication or owner decision (2026-12-08)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no sealed
+result input. Nothing under `results/v2/` or `results/v22/` is changed. No agent
+episode was run or rescored, no provider was called, no owner decision, human verdict,
+origin guess, adjudication answer, attestation, external-evidence slot, release action,
+tag, upload, publication, arXiv submission or pull request was made, and no registered
+point, interval, decision or scientific status changes. This entry does not repair or
+reclassify the wave-23 exact-head hosted red evidence.
+
+The wave-23 verifier confirmed that D309 supplied executable pre-label machinery while
+human false-positive adjudication and owner decisions intentionally remained open. This
+lane deepens that machinery rather than closing the human item:
+
+- **Custody operationalization.** `scripts/fp_adjudication_humanpacket_ops.py` adds an
+  executable hash-only custody-event contract for future rater/adjudicator packet issue,
+  acknowledgment, return, revocation and retirement. It validates required fields,
+  digest-shaped aliases, dates, channel classes, event ordering and hash-chain linkage.
+  It refuses raw person identifiers, item identifiers, judgment-shaped fields, mixed
+  roles/digests and post-revocation use. Custody shape is explicitly not authorship
+  evidence and not evidence of what a person read.
+- **Packet access preflight.** The same program adds a role-specific, non-writing
+  packet-tree path scan before the semantic D116/D276 packet verifiers. It refuses
+  key, population, truth, world, owner-decision, independent-verdict, origin-guess,
+  lock, worksheet, closure and cross-role adjudication material in the wrong handoff.
+  It reads no item content and never substitutes for semantic packet verification,
+  return validation or guarded import.
+- **Rehearsal controls.** Temporary-scratch fixtures prove the positive custody chain
+  and the negative controls for raw aliases, judgment-shaped fields, broken chain order,
+  truth/reconciliation contamination and cross-role packet contamination. Fixture
+  aliases are hashed before use, no real item id is used, and committed artifacts keep
+  outcomes, counts and refusal codes only. The fixtures are interface/control evidence,
+  never pilot labels.
+- **Consequence cascade.** D240/D309 review-file triggers are grouped into owner,
+  rater-return, lock, worksheet, adjudication, closure, seal and estimate families.
+  Fixture-state simulations make generated-artifact refresh obligations monotonic as the
+  review deepens. Registered H5 or other inputs, semantic/format recall accounting,
+  README/paper/release wording, independent-label primacy, labels, adjudications and
+  owner decisions remain non-automatic consequences.
+- **Operations card.** The generated runbook binds the exact owner/coordinator sequence,
+  validators, stop conditions and non-actions. The first action remains the owner alone
+  writing the owner decision; this entry supplies no such decision and starts no review.
+
+The generated artifacts are `results/v24_fp_adjudication_humanpacket_ops/`, with focused
+offline tests in `tests/test_fp_adjudication_humanpacket_ops.py`. Makefile targets expose
+the builder, byte check, read-only verifier, custody validator, packet path scan and local
+export. The lane-tier table places the read-only verifier in the receipt tier after a
+focused probe opened nothing under `results/ci/`; the stronger byte-check remains covered
+by it, while builders and argument-needing tools remain worker-only. The wave-23
+integrated head is appended to `results/provenance/frozen_bases.json` as this lane's
+previous integrated head.
+
+Focused lane checks passed: artifact generation, byte check, read-only verify, the new
+single-file pytest file, the focused lane-tier probe/build/static check and frozen-base
+advance. `make validate`, the full suite and all broad validation were intentionally not
+run in this worker phase; integration owns exact-head validation. These checks do not
+repair the two wave-23 blocking validation defects, and this lane does not claim a green
+wave-23 or wave-24 head.
+
+Reversal clause: delete this entry; restore the wave-23 versions of `Makefile`,
+`scripts/lane_check_tier.py`, `tests/test_lane_check_tier.py`,
+`docs/LANE_CHECK_TIER.md`, `results/lane_check_tier/` and
+`results/provenance/frozen_bases.json`; delete `scripts/fp_adjudication_humanpacket_ops.py`,
+`tests/test_fp_adjudication_humanpacket_ops.py`,
+`docs/W24_FP_ADJUDICATION_HUMANPACKET_OPERATIONALIZATION_REPORT.md` and
+`results/v24_fp_adjudication_humanpacket_ops/`. Reversal removes this operational
+readiness layer but writes no review evidence, edits no frozen file, hides no red evidence,
+closes no wave, promotes no check, adjudicates no false positive and makes no owner
+decision.

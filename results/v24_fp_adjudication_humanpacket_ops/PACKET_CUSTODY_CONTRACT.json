@@ -1,0 +1,65 @@
+{
+ "chain_rules": [
+  "issue starts the chain; acknowledge, return and retire cite the exact prior event hash",
+  "one chain has one packet role and one packet digest",
+  "revocation terminates lawful use; later acknowledgment or return is invalid",
+  "retirement is terminal and no custody event may follow it",
+  "one chain cannot repeat an event type or mix recipient/coordinator aliases",
+  "a custody record carries aliases as hashes and never a label, answer or owner decision"
+ ],
+ "commands": {
+  "validate_event": "uv run python scripts/fp_adjudication_humanpacket_ops.py validate-custody-event --event <event-or-chain.json>"
+ },
+ "decision": "D315",
+ "event_schema": {
+  "channel_classes": [
+   "in_person_sealed",
+   "encrypted_owner_channel",
+   "read_only_workspace",
+   "return_sealed"
+  ],
+  "digest_fields": [
+   "packet_digest",
+   "recipient_alias_sha256",
+   "coordinator_alias_sha256"
+  ],
+  "event_types": [
+   "issue",
+   "acknowledge",
+   "return",
+   "revoke",
+   "retire"
+  ],
+  "optional_keys": [
+   "notes_sha256",
+   "prior_event_sha256"
+  ],
+  "packet_roles": [
+   "first",
+   "second",
+   "adjudicator"
+  ],
+  "required_keys": [
+   "coordinator_alias_sha256",
+   "custody_event_type",
+   "handoff_channel_class",
+   "kind",
+   "occurred_on",
+   "packet_digest",
+   "packet_role",
+   "recipient_alias_sha256",
+   "record_contains_no_labels",
+   "schema"
+  ]
+ },
+ "evidential_status": "operational custody contract; no custody event exists for the real review",
+ "generated_by": "scripts/fp_adjudication_humanpacket_ops.py",
+ "kind": "packet_custody_contract",
+ "limits": [
+  "a hash-chain proves tamper-evident ordering of records, not who physically held a packet",
+  "the coordinator must still run the semantic packet verifier and the return validator",
+  "no event is written by this program for the real review"
+ ],
+ "schema": "malha-w24-fp-adjudication-humanpacket-ops-1",
+ "status": "post_hoc"
+}

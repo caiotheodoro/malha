@@ -1,0 +1,77 @@
+{
+ "decision": "D315",
+ "evidential_status": "operational access contract over packet paths; it is not a semantic packet verification",
+ "generated_by": "scripts/fp_adjudication_humanpacket_ops.py",
+ "kind": "human_packet_access_matrix",
+ "roles": {
+  "adjudicator": {
+   "may_receive": [
+    "blank blind adjudication sheet",
+    "adjudicator item pages and scan images",
+    "disagreement notes after the lock"
+   ],
+   "must_not_receive": [
+    "OWNER_DECISION.json",
+    "OWNER_DECISION.template.json",
+    "defects.json",
+    "fp_population.jsonl",
+    "key.csv",
+    "world.json",
+    "independent verdict CSVs",
+    "origin guesses",
+    "reconciliation lock/key/trail files",
+    "closure or reveal output",
+    "owner-decision file"
+   ],
+   "semantic_verifier": "uv run python scripts/fp_adjudication_execution_packet.py packet-verify --packet <dir>"
+  },
+  "first": {
+   "may_receive": [
+    "first-rater blind packet",
+    "blank primary response form",
+    "own attestation/session/origin forms"
+   ],
+   "must_not_receive": [
+    "OWNER_DECISION.json",
+    "OWNER_DECISION.template.json",
+    "defects.json",
+    "fp_population.jsonl",
+    "key.csv",
+    "world.json",
+    "adjudication.key.json",
+    "adjudication.trail.json",
+    "adjudication_sheet.csv",
+    "the second rater packet",
+    "any other rater sheet",
+    "post-lock adjudication material"
+   ],
+   "semantic_verifier": "uv run python scripts/fp_protocol.py packet-verify --role first --packet <dir>"
+  },
+  "second": {
+   "may_receive": [
+    "second-rater blind packet",
+    "blank reliability response form",
+    "own attestation/session/origin forms"
+   ],
+   "must_not_receive": [
+    "OWNER_DECISION.json",
+    "OWNER_DECISION.template.json",
+    "defects.json",
+    "fp_population.jsonl",
+    "key.csv",
+    "world.json",
+    "adjudication.key.json",
+    "adjudication.trail.json",
+    "adjudication_sheet.csv",
+    "the first rater packet",
+    "any other rater sheet",
+    "post-lock adjudication material"
+   ],
+   "semantic_verifier": "uv run python scripts/fp_protocol.py packet-verify --role second --packet <dir>"
+  }
+ },
+ "scan_command": "uv run python scripts/fp_adjudication_humanpacket_ops.py scan-packet-tree --role <role> --root <dir>",
+ "scan_is_before_not_instead_of_semantic_verification": true,
+ "schema": "malha-w24-fp-adjudication-humanpacket-ops-1",
+ "status": "post_hoc"
+}

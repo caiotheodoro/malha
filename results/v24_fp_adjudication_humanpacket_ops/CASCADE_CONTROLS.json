@@ -1,0 +1,262 @@
+{
+ "controls": [
+  {
+   "id": "K01_current_state_pre_label",
+   "ok": true,
+   "what": "the live tree remains before owner/rater/review files"
+  },
+  {
+   "id": "K02_every_trigger_mapped",
+   "ok": true,
+   "what": "every D309/D240 trigger has one human-packet cascade group"
+  },
+  {
+   "id": "K03_appearance_requires_refresh",
+   "ok": true,
+   "what": "every owner-cascade trigger remains refresh-obligating"
+  },
+  {
+   "id": "K04_obligations_monotonic",
+   "ok": true,
+   "what": "deeper fixture states never drop an earlier generated-artifact refresh obligation"
+  },
+  {
+   "id": "K05_never_automatic_science",
+   "ok": true,
+   "what": "scientific and human facts are explicit non-automatic consequences"
+  },
+  {
+   "id": "K06_no_write_in_preview",
+   "ok": true,
+   "what": "the live consequence preview itself writes nothing"
+  }
+ ],
+ "current_state": "no_human_review_started",
+ "decision": "D315",
+ "evidential_status": "operational refresh-control evidence; it neither refreshes nor decides anything",
+ "fixture_state_simulations": [
+  {
+   "active_groups": [],
+   "id": "C00_no_review_file",
+   "n_obligations": 0,
+   "obligations": []
+  },
+  {
+   "active_groups": [
+    "owner"
+   ],
+   "id": "C01_owner_file_only",
+   "n_obligations": 4,
+   "obligations": [
+    "D228_missing_data_and_operator_preconditions",
+    "D240_dependency_cascade",
+    "D309_blind_workflow_owner_packet",
+    "D315_humanpacket_operations"
+   ]
+  },
+  {
+   "active_groups": [
+    "owner",
+    "rater_return"
+   ],
+   "id": "C02_one_rater_return",
+   "n_obligations": 4,
+   "obligations": [
+    "D228_missing_data_and_operator_preconditions",
+    "D240_dependency_cascade",
+    "D309_blind_workflow_owner_packet",
+    "D315_humanpacket_operations"
+   ]
+  },
+  {
+   "active_groups": [
+    "lock",
+    "owner",
+    "rater_return",
+    "worksheet"
+   ],
+   "id": "C03_lock_and_worksheet",
+   "n_obligations": 5,
+   "obligations": [
+    "D228_missing_data_and_operator_preconditions",
+    "D240_dependency_cascade",
+    "D309_blind_workflow_owner_packet",
+    "D315_humanpacket_operations",
+    "D309_reconciliation_lock_contract"
+   ]
+  },
+  {
+   "active_groups": [
+    "adjudication_issue",
+    "adjudication_return",
+    "lock",
+    "owner",
+    "rater_return",
+    "worksheet"
+   ],
+   "id": "C04_adjudication_branch",
+   "n_obligations": 5,
+   "obligations": [
+    "D228_missing_data_and_operator_preconditions",
+    "D240_dependency_cascade",
+    "D309_blind_workflow_owner_packet",
+    "D315_humanpacket_operations",
+    "D309_reconciliation_lock_contract"
+   ]
+  },
+  {
+   "active_groups": [
+    "adjudication_issue",
+    "adjudication_return",
+    "closure",
+    "estimate",
+    "lock",
+    "owner",
+    "rater_return",
+    "seal",
+    "worksheet"
+   ],
+   "id": "C05_closure_and_seals",
+   "n_obligations": 6,
+   "obligations": [
+    "D228_missing_data_and_operator_preconditions",
+    "D240_dependency_cascade",
+    "D309_blind_workflow_owner_packet",
+    "D315_humanpacket_operations",
+    "D309_reconciliation_lock_contract",
+    "post_closure_seal_and_reveal_readiness"
+   ]
+  }
+ ],
+ "generated_by": "scripts/fp_adjudication_humanpacket_ops.py",
+ "kind": "humanpacket_consequence_cascade_controls",
+ "n_present_triggers": 0,
+ "ok": true,
+ "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+ "schema": "malha-w24-fp-adjudication-humanpacket-ops-1",
+ "scientific_consequences_never_automatic": [
+  "registered H5, any registered input or any registered point/interval",
+  "README, paper prose, release wording or a publication artifact",
+  "an independent label, origin guess, adjudication answer or owner decision",
+  "the primacy of independent labels over reconciliation or adjudication"
+ ],
+ "status": "post_hoc",
+ "then_rebuild_blind_workflow": "uv run python scripts/fp_adjudication_blind_workflow.py",
+ "then_rebuild_this_layer": "uv run python scripts/fp_adjudication_humanpacket_ops.py",
+ "trigger_rows": [
+  {
+   "artifact": "owner decision file",
+   "group": "owner",
+   "key": "owner_decision_present",
+   "present_now": false,
+   "stage_effect": "the review leaves the waiting-for-owner stage only when the file is valid"
+  },
+  {
+   "artifact": "first rater's four-file return",
+   "group": "rater_return",
+   "key": "first_rater_fileset",
+   "present_now": false,
+   "stage_effect": "the review waits on the other rater or advances toward the lock"
+  },
+  {
+   "artifact": "second rater's four-file return",
+   "group": "rater_return",
+   "key": "second_rater_fileset",
+   "present_now": false,
+   "stage_effect": "the lock can be taken when both independent returns are complete"
+  },
+  {
+   "artifact": "independent-verdict lock",
+   "group": "lock",
+   "key": "reconciliation_lock",
+   "present_now": false,
+   "stage_effect": "the worksheet can be opened; independent files must not change afterwards"
+  },
+  {
+   "artifact": "reconciliation worksheet",
+   "group": "worksheet",
+   "key": "reconciliation_worksheet",
+   "present_now": false,
+   "stage_effect": "open across-boundary rows decide whether adjudication is issued"
+  },
+  {
+   "artifact": "adjudication sheet, key and trail",
+   "group": "adjudication_issue",
+   "key": "adjudication_issue_set",
+   "present_now": false,
+   "stage_effect": "the review waits on the adjudicator or on withdrawal"
+  },
+  {
+   "artifact": "returned adjudication CSV supplied to the operator",
+   "group": "adjudication_return",
+   "key": "adjudication_returned_csv_supplied",
+   "present_now": false,
+   "stage_effect": "the file is validated; validation alone writes nothing"
+  },
+  {
+   "artifact": "adjudicator's file in place",
+   "group": "adjudication_return",
+   "key": "adjudication_filled_in_place",
+   "present_now": false,
+   "stage_effect": "the worksheet carries the imported answers until closure or a rollback"
+  },
+  {
+   "artifact": "adjudication no-return record",
+   "group": "adjudication_return",
+   "key": "withdrawal_record",
+   "present_now": false,
+   "stage_effect": "the sheet is void and a late guarded import is refused"
+  },
+  {
+   "artifact": "ordinary adjudication reversal record",
+   "group": "adjudication_return",
+   "key": "ordinary_revert_record",
+   "present_now": false,
+   "stage_effect": "the worksheet returns to its issued bytes and the sheet is void"
+  },
+  {
+   "artifact": "late-file take-back record",
+   "group": "adjudication_return",
+   "key": "late_takeback_record",
+   "present_now": false,
+   "stage_effect": "the withdrawal state is restored before closure"
+  },
+  {
+   "artifact": "reconciliation check report",
+   "group": "worksheet",
+   "key": "reconciliation_report",
+   "present_now": false,
+   "stage_effect": "the guarded closure audit is next"
+  },
+  {
+   "artifact": "review closure",
+   "group": "closure",
+   "key": "closure_record",
+   "present_now": false,
+   "stage_effect": "rollback is no longer available; seals precede reveal"
+  },
+  {
+   "artifact": "review trail anchor",
+   "group": "seal",
+   "key": "review_trail_anchor",
+   "present_now": false,
+   "stage_effect": "the review trail must verify against immutable bytes"
+  },
+  {
+   "artifact": "adjudication trail anchor",
+   "group": "seal",
+   "key": "adjudication_anchor",
+   "present_now": false,
+   "stage_effect": "the post-closure reveal can run only after verification"
+  },
+  {
+   "artifact": "post-closure hand-audit estimate",
+   "group": "estimate",
+   "key": "hand_audit_estimate_recorded",
+   "present_now": false,
+   "stage_effect": "the review can move from estimate outstanding to complete"
+  }
+ ],
+ "ungrouped_trigger_keys": [],
+ "writes": []
+}

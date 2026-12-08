@@ -25417,3 +25417,73 @@ does not erase or rewrite stored red or green evidence as evidence, close or
 validate any wave, execute reproduction or an experiment, adjudicate a false
 positive, make an owner decision, or perform a release, tag, upload,
 publication or pull-request action.
+
+## D338 — wave-26 external-replication packet endgame — POST HOC: machine-checkable packet, custody, attestation and consequence controls for a future independent operator are added while the exact negative state stays absent and unfabricated (2026-12-08)
+
+Post-freeze worker entry for the wave-25 verifier's nonblocking third-party and
+independent-operator reproduction findings. No frozen file is edited: nothing
+under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. Nothing under `results/v2/` or
+`results/v22/` is changed. No repository clone was made for execution; apart
+from the prescribed worker clone/fetch/push transport, no network was contacted;
+no image was built, no container was started, no world was
+regenerated, no validation tier was run, no external party was contacted or
+invented, and no attestation, owner decision, evidence-slot fill, publication,
+upload, tag or pull request was made.
+
+- **Packet endgame.** `scripts/external_replication_endgame.py` now writes
+  `results/repro/external_replication_endgame/`, containing an exact wave-25-head
+  operator procedure, a packet-manifest schema, a custody-event schema, a fill-in
+  manifest and a deterministic binder. The binder pins the upstream readiness,
+  execution-proof, wave-22 local full-pool, wave-24 hosted full-pool and
+  container-matrix artifacts by hash. The future packet format byte-checks the
+  declared environment manifest, attestation, receipt, intake report, capture
+  files and additional signature bytes; checks custody sequence, ordering,
+  required events, artifact hashes and final sealing; and reuses the existing
+  non-promoting attestation intake semantics offline.
+- **Custody and consequence controls.** A machine-consistent packet is only a
+  machine-consistent packet. The validator performs no cryptographic signature
+  verification, proves no operator independence and proves no arbitrary machine;
+  its classifications are explicitly unverified and untracked. Automatic
+  consequences are machine-readable false rows: no third-party execution,
+  independent-operator evidence, arbitrary-machine evidence, container-debt
+  closure, whole-repository validation, registered-result change, owner evidence
+  slot fill, wave-17/release-ordering closure or publication/upload/arXiv
+  authorization follows. Even a future preserved packet would need separate
+  provenance review, signature verification under a disclosed trust policy and a
+  dated preservation decision. Sample/full scope confusion, interruption as a
+  partial pass, rerun merging, red-result replacement, privacy violations and
+  undeclared packet files are rejected or prohibited by the controls.
+- **Exact negative state.** The generated binder records the current state
+  exactly: no tracked third-party execution, independent-operator execution,
+  arbitrary-machine execution, exact wave-25-head container receipt or exact
+  wave-23-head container execution is present. The wave-22 full-pool receipt
+  remains visible as repository-local one-machine evidence; the wave-24 hosted
+  full-pool receipt remains visible as GitHub-control-plane one-machine evidence.
+  Neither becomes third-party, independent-operator, arbitrary-machine or
+  later-commit evidence. These are absence statements about tracked evidence in
+  this tree, not claims that no execution anywhere ever occurred.
+- **Controls and tier coverage.** Focused tests cover deterministic artifact
+  regeneration, schema/custody shape, a synthetic machine-consistent scratch
+  packet that is still not evidence, hash/custody/target/consequence/privacy
+  mutations, CLI wording and stale-artifact rejection. The check is added as
+  `external-replication-endgame-check` in the receipt lane-check tier; its probe
+  opened nothing under `results/ci/`. No broad test suite, multi-clone
+  reproduction, docker build, container run, hosted dispatch or validation run
+  was performed in this worker phase. As in prior worker-phase decision appends,
+  the downstream provenance/arXiv byte cascade is intentionally not refreshed
+  here because its fixed point requires committed paper sources and integration
+  will rebuild or explicitly red-report it; this entry is therefore no full-head
+  validation or publication-evidence claim.
+
+Reversal clause: delete this entry; remove
+`scripts/external_replication_endgame.py`,
+`tests/test_external_replication_endgame.py`,
+`results/repro/external_replication_endgame/`, the
+`external-replication-endgame` and `external-replication-endgame-check` Makefile
+rows, their lane-check-table rows, probe/coverage rendering changes and worker
+justification. Reversal removes only this packet-preparation machinery. It does
+not create or erase any external execution, attest a person or machine, change
+the bounded wave-22 or wave-24 evidence rows, close container-reproduction debt,
+close wave 17 or release ordering, fill an owner evidence slot, or perform a
+release, tag, upload, publication or pull-request action.

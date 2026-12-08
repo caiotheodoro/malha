@@ -1,0 +1,590 @@
+{
+ "schema": "malha.external_replication_endgame/1",
+ "decision": "D338",
+ "lane": "thirdparty-independentoperator-evidence-packet-endgame",
+ "what": "external replication packet schemas, custody/attestation/consequence controls and exact negative state for the open third-party/independent-operator/arbitrary-machine boundary; preparation and intake machinery only",
+ "reference": {
+  "label": "wave-25 integrated head",
+  "commit": "888beb69f653aeb1b3b4a30112df14af17df563c",
+  "tree": "305afa3ca36d1a7aaf8f71b31f4d6433240cf3c7"
+ },
+ "generator": {
+  "path": "scripts/external_replication_endgame.py",
+  "sha256": "9c146dd69bd2dde7714836ce934e9dfb5f9a54465a00d6d3283b6b9d602eb203"
+ },
+ "target_contained_capture_and_intake": {
+  "scripts/thirdparty_capture.py": {
+   "sha256": "53e93d85c3d85e63c3a76120591c7dd2f129466d138ba4f5049db63198aaddc1",
+   "bytes": 13914,
+   "tracked_at_wave25_target": true
+  },
+  "scripts/thirdparty_replication_readiness.py": {
+   "sha256": "2d04463346e5c7610b4a81d306217ba600fc61882487693ffe95726323ae0e51",
+   "bytes": 44912,
+   "tracked_at_wave25_target": true
+  },
+  "results/repro/thirdparty_readiness/HARDWARE_ENVIRONMENT_MANIFEST.template.json": {
+   "sha256": "bd1e0d8b4ce38b19c711f1ca7a63dbc7620687cb62396970e2bc31a8c989e02f",
+   "bytes": 1043,
+   "tracked_at_wave25_target": true
+  },
+  "results/repro/thirdparty_readiness/EXTERNAL_ATTESTATION.template.json": {
+   "sha256": "39311bac146cb1597902a478227803252f2ff3655f7ea31f29d28c994a43d488",
+   "bytes": 1622,
+   "tracked_at_wave25_target": true
+  }
+ },
+ "post_target_validator": {
+  "path": "scripts/external_replication_endgame.py",
+  "sha256": "9c146dd69bd2dde7714836ce934e9dfb5f9a54465a00d6d3283b6b9d602eb203",
+  "reason": "the exact wave-25 target predates this packet format; packet validation is post-target intake tooling and never part of the executed target",
+  "custody_rule": "a validator_bytes_verified event must name this script hash when this validator is used"
+ },
+ "upstream_input_pins": {
+  "w21_readiness": {
+   "path": "results/repro/thirdparty_readiness_w21/THIRD_PARTY_REPLICATION_READINESS.json",
+   "sha256": "d1837b5d434db2de9875fc284b3cc37653bc0d54cbaef68299cb14449608dd10",
+   "bytes": 5314,
+   "schema": "malha.thirdparty_replication_readiness_index/1",
+   "decision": "D298",
+   "pin_meaning": "byte pin of the upstream artifact as read by this deterministic endgame binder"
+  },
+  "execution_proof": {
+   "path": "results/repro/thirdparty_execution_proof/THIRD_PARTY_EXECUTION_PROOF.json",
+   "sha256": "6e337618989179d6f634d0ffa1115020c4f1626696a2d3a30bb3a79c30a3efcb",
+   "bytes": 6885,
+   "schema": "malha.thirdparty_execution_proof/1",
+   "decision": "D312",
+   "pin_meaning": "byte pin of the upstream artifact as read by this deterministic endgame binder"
+  },
+  "w22_full_receipt": {
+   "path": "results/repro/pool_env/container_receipt_w22_operator_full.json",
+   "sha256": "6e1f7bba452434ce727fb95ec51ecdabc6362b7861f66ded253087453a7647f9",
+   "bytes": 8583,
+   "schema": "malha.repro_pool_container/1",
+   "decision": null,
+   "pin_meaning": "byte pin of the upstream artifact as read by this deterministic endgame binder"
+  },
+  "w22_full_execution": {
+   "path": "results/repro/pool_env/operator_execution_w22_full/FULL_OPERATOR_EXECUTION.json",
+   "sha256": "bb05934605017b112447ed56ecbe2ae47e2cb6d963f1dc16efaae495e816893e",
+   "bytes": 4135,
+   "schema": "malha.repro_pool_w22_full_container_execution/1",
+   "decision": "D310",
+   "pin_meaning": "byte pin of the upstream artifact as read by this deterministic endgame binder"
+  },
+  "w22_matrix": {
+   "path": "results/repro/pool_env/container_evidence_matrix_w22.json",
+   "sha256": "af09201b4f1aea7733228442728d9f1862a964096f7cc524f896d0363bb57266",
+   "bytes": 12960,
+   "schema": "malha.repro_pool_container_evidence/1",
+   "decision": null,
+   "pin_meaning": "byte pin of the upstream artifact as read by this deterministic endgame binder"
+  },
+  "w24_hosted_receipt": {
+   "path": "results/repro/pool_env/container_receipt_w24_hosted_full.json",
+   "sha256": "99641dded061caf72cd2bb7fadcd82efbbb505268c2cf8e2d3dfbbfd86460269",
+   "bytes": 8989,
+   "schema": "malha.repro_pool_container/1",
+   "decision": null,
+   "pin_meaning": "byte pin of the upstream artifact as read by this deterministic endgame binder"
+  },
+  "w24_hosted_binding": {
+   "path": "results/repro/pool_env/hosted_container_w25_exactw24_full/HOSTED_CONTAINER_EXACTW24_FULL_BINDING.json",
+   "sha256": "c8957f03572986abdb98c83fe99455e92563a048296e3ea3124874a0b89cfa1b",
+   "bytes": 6373,
+   "schema": "malha.hosted_container_exactw24_full_execution/1",
+   "decision": "D336",
+   "pin_meaning": "byte pin of the upstream artifact as read by this deterministic endgame binder"
+  },
+  "w24_matrix": {
+   "path": "results/repro/pool_env/container_evidence_matrix_w24.json",
+   "sha256": "766b7adba891db95275d8ca7c2ca76a332c367e75f9167cfedee73bca26bbe73",
+   "bytes": 12961,
+   "schema": "malha.repro_pool_container_evidence/1",
+   "decision": null,
+   "pin_meaning": "byte pin of the upstream artifact as read by this deterministic endgame binder"
+  }
+ },
+ "tracked_container_inventory": {
+  "inventory_rule": "paths selected by git ls-files under results/repro/pool_env/container_receipt*.json in this tree",
+  "receipt_file_count": 10,
+  "rows": [
+   {
+    "path": "results/repro/pool_env/container_receipt.json",
+    "readable": true,
+    "sha256": "a260899c467d27beb78b41fa2b8552e37ff2320234e1379496bd4cffcef05b6c",
+    "git_commit": "d2c73825504477566154bb4124b94f6a791a2f7b",
+    "pool_scope": null,
+    "outcome": "reproduced_sample",
+    "runner_kind": "local",
+    "network": "none",
+    "worlds_regenerated": 12,
+    "worlds_matching": 12
+   },
+   {
+    "path": "results/repro/pool_env/container_receipt_w15.json",
+    "readable": true,
+    "sha256": "55bdd2a21b06e9a13f21861e8e4ce59c1b24ea720a02c60231356c4de5d3ce34",
+    "git_commit": "7806e4b85436c05cfe4b53bbd0f4565a19921fd1",
+    "pool_scope": "sample",
+    "outcome": "reproduced_sample",
+    "runner_kind": "local",
+    "network": "none",
+    "worlds_regenerated": 12,
+    "worlds_matching": 12
+   },
+   {
+    "path": "results/repro/pool_env/container_receipt_w16.json",
+    "readable": true,
+    "sha256": "f9ae6343d154194eeac448a97c70a0bab8c866342b861bd0b93b960a510f2425",
+    "git_commit": "00df87dc626cf1664900e883d12614b96ff67a0e",
+    "pool_scope": "sample",
+    "outcome": "reproduced_sample",
+    "runner_kind": "local",
+    "network": "none",
+    "worlds_regenerated": 12,
+    "worlds_matching": 12
+   },
+   {
+    "path": "results/repro/pool_env/container_receipt_w17.json",
+    "readable": true,
+    "sha256": "2bc5cb864c6a17fa27d36a6842a28a7a96966bfafc6e345863633572cd8e535d",
+    "git_commit": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+    "pool_scope": "sample",
+    "outcome": "reproduced_sample",
+    "runner_kind": "local",
+    "network": "none",
+    "worlds_regenerated": 12,
+    "worlds_matching": 12
+   },
+   {
+    "path": "results/repro/pool_env/container_receipt_w18_operator_sample.json",
+    "readable": true,
+    "sha256": "3d686534cb0ac1156cf7ae87134b77f925be8373959aa53f02cb2e351a7ff229",
+    "git_commit": "911a404e1a251889a5eb555436d31235933eef99",
+    "pool_scope": "sample",
+    "outcome": "reproduced_sample",
+    "runner_kind": "local",
+    "network": "none",
+    "worlds_regenerated": 12,
+    "worlds_matching": 12
+   },
+   {
+    "path": "results/repro/pool_env/container_receipt_w20_operator_sample.json",
+    "readable": true,
+    "sha256": "f3ca676733cbbc65f02e6389fd3f2ee1db6ed3fb61c6fc8cd751c8a5914ddbaf",
+    "git_commit": "d05f21e5daa9a988e6922c06ee51b2946735e984",
+    "pool_scope": "sample",
+    "outcome": "reproduced_sample",
+    "runner_kind": "local",
+    "network": "none",
+    "worlds_regenerated": 12,
+    "worlds_matching": 12
+   },
+   {
+    "path": "results/repro/pool_env/container_receipt_w21_operator_sample.json",
+    "readable": true,
+    "sha256": "68a04fa6c623eec38dea616496b6d9c79b0fcd1f03a3eb1c8746a75fe88e5a0a",
+    "git_commit": "16671503b1ac61336ab27584fafa1973010d8dcc",
+    "pool_scope": "sample",
+    "outcome": "reproduced_sample",
+    "runner_kind": "local",
+    "network": "none",
+    "worlds_regenerated": 12,
+    "worlds_matching": 12
+   },
+   {
+    "path": "results/repro/pool_env/container_receipt_w22_operator_full.json",
+    "readable": true,
+    "sha256": "6e1f7bba452434ce727fb95ec51ecdabc6362b7861f66ded253087453a7647f9",
+    "git_commit": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
+    "pool_scope": "full",
+    "outcome": "reproduced_full",
+    "runner_kind": "local",
+    "network": "none",
+    "worlds_regenerated": 270,
+    "worlds_matching": 270
+   },
+   {
+    "path": "results/repro/pool_env/container_receipt_w24_hosted_full.json",
+    "readable": true,
+    "sha256": "99641dded061caf72cd2bb7fadcd82efbbb505268c2cf8e2d3dfbbfd86460269",
+    "git_commit": "b19087098e62f84b787a640edf77c242f09b812b",
+    "pool_scope": "full",
+    "outcome": "reproduced_full",
+    "runner_kind": "github-actions",
+    "network": "none",
+    "worlds_regenerated": 270,
+    "worlds_matching": 270
+   },
+   {
+    "path": "results/repro/pool_env/container_receipt_w24_hosted_sample.json",
+    "readable": true,
+    "sha256": "d083ff518cf3c5beb2c27850cba9100a2fcf50bf84e9164749e47f7f4fab8b88",
+    "git_commit": "03420b25780b4d8e1c7c7872c921b2c87be75e55",
+    "pool_scope": "sample",
+    "outcome": "reproduced_sample",
+    "runner_kind": "github-actions",
+    "network": "none",
+    "worlds_regenerated": 12,
+    "worlds_matching": 12
+   }
+  ],
+  "rows_at_exact_wave25_integrated_head": [],
+  "rows_with_runner_kind_third_party": [],
+  "rows_with_runner_kind_independent_operator": []
+ },
+ "exact_negative_state": {
+  "state": "exact_negative_state_current_no_external_replication_evidence_tracked",
+  "as_of": {
+   "label": "wave-25 integrated head",
+   "commit": "888beb69f653aeb1b3b4a30112df14af17df563c",
+   "tree": "305afa3ca36d1a7aaf8f71b31f4d6433240cf3c7"
+  },
+  "inventory": {
+   "inventory_rule": "paths selected by git ls-files under results/repro/pool_env/container_receipt*.json in this tree",
+   "receipt_file_count": 10,
+   "rows": [
+    {
+     "path": "results/repro/pool_env/container_receipt.json",
+     "readable": true,
+     "sha256": "a260899c467d27beb78b41fa2b8552e37ff2320234e1379496bd4cffcef05b6c",
+     "git_commit": "d2c73825504477566154bb4124b94f6a791a2f7b",
+     "pool_scope": null,
+     "outcome": "reproduced_sample",
+     "runner_kind": "local",
+     "network": "none",
+     "worlds_regenerated": 12,
+     "worlds_matching": 12
+    },
+    {
+     "path": "results/repro/pool_env/container_receipt_w15.json",
+     "readable": true,
+     "sha256": "55bdd2a21b06e9a13f21861e8e4ce59c1b24ea720a02c60231356c4de5d3ce34",
+     "git_commit": "7806e4b85436c05cfe4b53bbd0f4565a19921fd1",
+     "pool_scope": "sample",
+     "outcome": "reproduced_sample",
+     "runner_kind": "local",
+     "network": "none",
+     "worlds_regenerated": 12,
+     "worlds_matching": 12
+    },
+    {
+     "path": "results/repro/pool_env/container_receipt_w16.json",
+     "readable": true,
+     "sha256": "f9ae6343d154194eeac448a97c70a0bab8c866342b861bd0b93b960a510f2425",
+     "git_commit": "00df87dc626cf1664900e883d12614b96ff67a0e",
+     "pool_scope": "sample",
+     "outcome": "reproduced_sample",
+     "runner_kind": "local",
+     "network": "none",
+     "worlds_regenerated": 12,
+     "worlds_matching": 12
+    },
+    {
+     "path": "results/repro/pool_env/container_receipt_w17.json",
+     "readable": true,
+     "sha256": "2bc5cb864c6a17fa27d36a6842a28a7a96966bfafc6e345863633572cd8e535d",
+     "git_commit": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+     "pool_scope": "sample",
+     "outcome": "reproduced_sample",
+     "runner_kind": "local",
+     "network": "none",
+     "worlds_regenerated": 12,
+     "worlds_matching": 12
+    },
+    {
+     "path": "results/repro/pool_env/container_receipt_w18_operator_sample.json",
+     "readable": true,
+     "sha256": "3d686534cb0ac1156cf7ae87134b77f925be8373959aa53f02cb2e351a7ff229",
+     "git_commit": "911a404e1a251889a5eb555436d31235933eef99",
+     "pool_scope": "sample",
+     "outcome": "reproduced_sample",
+     "runner_kind": "local",
+     "network": "none",
+     "worlds_regenerated": 12,
+     "worlds_matching": 12
+    },
+    {
+     "path": "results/repro/pool_env/container_receipt_w20_operator_sample.json",
+     "readable": true,
+     "sha256": "f3ca676733cbbc65f02e6389fd3f2ee1db6ed3fb61c6fc8cd751c8a5914ddbaf",
+     "git_commit": "d05f21e5daa9a988e6922c06ee51b2946735e984",
+     "pool_scope": "sample",
+     "outcome": "reproduced_sample",
+     "runner_kind": "local",
+     "network": "none",
+     "worlds_regenerated": 12,
+     "worlds_matching": 12
+    },
+    {
+     "path": "results/repro/pool_env/container_receipt_w21_operator_sample.json",
+     "readable": true,
+     "sha256": "68a04fa6c623eec38dea616496b6d9c79b0fcd1f03a3eb1c8746a75fe88e5a0a",
+     "git_commit": "16671503b1ac61336ab27584fafa1973010d8dcc",
+     "pool_scope": "sample",
+     "outcome": "reproduced_sample",
+     "runner_kind": "local",
+     "network": "none",
+     "worlds_regenerated": 12,
+     "worlds_matching": 12
+    },
+    {
+     "path": "results/repro/pool_env/container_receipt_w22_operator_full.json",
+     "readable": true,
+     "sha256": "6e1f7bba452434ce727fb95ec51ecdabc6362b7861f66ded253087453a7647f9",
+     "git_commit": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
+     "pool_scope": "full",
+     "outcome": "reproduced_full",
+     "runner_kind": "local",
+     "network": "none",
+     "worlds_regenerated": 270,
+     "worlds_matching": 270
+    },
+    {
+     "path": "results/repro/pool_env/container_receipt_w24_hosted_full.json",
+     "readable": true,
+     "sha256": "99641dded061caf72cd2bb7fadcd82efbbb505268c2cf8e2d3dfbbfd86460269",
+     "git_commit": "b19087098e62f84b787a640edf77c242f09b812b",
+     "pool_scope": "full",
+     "outcome": "reproduced_full",
+     "runner_kind": "github-actions",
+     "network": "none",
+     "worlds_regenerated": 270,
+     "worlds_matching": 270
+    },
+    {
+     "path": "results/repro/pool_env/container_receipt_w24_hosted_sample.json",
+     "readable": true,
+     "sha256": "d083ff518cf3c5beb2c27850cba9100a2fcf50bf84e9164749e47f7f4fab8b88",
+     "git_commit": "03420b25780b4d8e1c7c7872c921b2c87be75e55",
+     "pool_scope": "sample",
+     "outcome": "reproduced_sample",
+     "runner_kind": "github-actions",
+     "network": "none",
+     "worlds_regenerated": 12,
+     "worlds_matching": 12
+    }
+   ],
+   "rows_at_exact_wave25_integrated_head": [],
+   "rows_with_runner_kind_third_party": [],
+   "rows_with_runner_kind_independent_operator": []
+  },
+  "entries": [
+   {
+    "id": "third_party_execution",
+    "exact_state": "absent",
+    "machine_basis": {
+     "readiness_external_attestation_present": false,
+     "readiness_third_party_execution": false,
+     "execution_proof_third_party_execution": false,
+     "w22_matrix_third_party_claim": false,
+     "w24_matrix_third_party_claim": false,
+     "tracked_rows_with_runner_kind_third_party_count": 0
+    },
+    "negative_statement": "no tracked third-party container execution or external attestation is present"
+   },
+   {
+    "id": "independent_operator_execution",
+    "exact_state": "absent",
+    "machine_basis": {
+     "w24_binding_counts_as": false,
+     "w24_api_observation_is_not_independent_attestation": true,
+     "w22_execution_is_third_party_execution": false,
+     "tracked_rows_with_runner_kind_independent_operator_count": 0
+    },
+    "negative_statement": "no tracked independent-operator execution evidence is present"
+   },
+   {
+    "id": "arbitrary_machine_execution",
+    "exact_state": "absent",
+    "machine_basis": {
+     "w24_binding_counts_as": false,
+     "w24_one_github_machine_is_not_arbitrary_machine_evidence": true,
+     "w22_extends_to_other_machines": false
+    },
+    "negative_statement": "no tracked arbitrary-machine execution evidence is present"
+   },
+   {
+    "id": "wave22_full_pool_receipt_boundary",
+    "exact_state": "present_but_local_one_machine_not_independent",
+    "machine_basis": {
+     "receipt_outcome": "reproduced_full",
+     "receipt_scope": "full",
+     "runner_kind": "local",
+     "container_network": "none",
+     "execution_state": "executed_local_full_reproduced",
+     "extends_to_other_machines": false,
+     "third_party_execution_counted": false
+    },
+    "negative_statement": "the wave-22 full-pool receipt remains repository-local one-machine evidence and is not independent evidence"
+   },
+   {
+    "id": "wave24_hosted_full_receipt_boundary",
+    "exact_state": "present_but_github_control_plane_one_machine_not_independent",
+    "machine_basis": {
+     "classification": "github_api_observed_github_hosted_exact_wave24_full_container_reproduction_tracked",
+     "outcome": "reproduced_full",
+     "pool_scope": "full",
+     "runner_kind": "github-actions",
+     "third_party_execution_counted": false,
+     "independent_operator_execution_counted": false,
+     "arbitrary_machine_execution_counted": false,
+     "evidence_for_later_commits_counted": false
+    },
+    "negative_statement": "the wave-24 hosted full-pool receipt is corroborated GitHub-hosted evidence but not third-party, independent-operator, arbitrary-machine or later-commit evidence"
+   },
+   {
+    "id": "wave25_integrated_head_container_execution",
+    "exact_state": "absent",
+    "machine_basis": {
+     "tracked_receipt_rows_at_exact_head_count": 0,
+     "target_commit": "888beb69f653aeb1b3b4a30112df14af17df563c"
+    },
+    "negative_statement": "no tracked container receipt in this tree names the exact wave-25 integrated head"
+   },
+   {
+    "id": "wave23_exact_head_container_execution",
+    "exact_state": "absent",
+    "machine_basis": {
+     "w24_binding_counts_as": false,
+     "wave23_input_current_does_not_make_exact_head_execution": true
+    },
+    "negative_statement": "wave-23-input currency is not exact wave-23-head execution evidence"
+   }
+  ],
+  "reading": [
+   "These are absence statements about tracked evidence in this tree, not claims that no execution anywhere ever occurred.",
+   "A future packet can change this state only through preserved external bytes, review and a dated decision; this lane performs none of those acts.",
+   "Positive bounded evidence remains visible beside the negative state rather than being hidden or promoted."
+  ]
+ },
+ "custody_controls": {
+  "event_schema": "malha.external_replication_custody_event/1",
+  "event_types": [
+   "packet_initialized",
+   "validator_bytes_verified",
+   "target_clone_verified",
+   "environment_captured",
+   "execution_started",
+   "execution_finished",
+   "execution_interrupted",
+   "negative_or_interrupted_result_preserved",
+   "artifacts_hashed",
+   "attestation_completed",
+   "packet_sealed"
+  ],
+  "chain_rules": [
+   "sequences are contiguous integers starting at 1",
+   "timestamps are UTC and nondecreasing in sequence order",
+   "packet_initialized is first and packet_sealed is last",
+   "validator_bytes_verified names the SHA-256 of the unmodified validator script bytes being used",
+   "target_clone_verified, environment_captured, execution_started, artifacts_hashed and attestation_completed are present",
+   "exactly one of execution_finished or execution_interrupted is present and agrees with the attested outcome",
+   "an artifact-bearing custody event names the same SHA-256 as the packet artifact row for that path",
+   "every regular file in the sealed packet directory except the self-referential packet manifest is declared exactly once with hash and byte count",
+   "a supplied packet or attestation signature hash is backed by additional artifact bytes of that exact hash; backing bytes are not cryptographic verification",
+   "a negative, refused, mismatched or interrupted result is preserved rather than replaced"
+  ],
+  "prohibited_custody_actions": [
+   "deleting or editing an interrupted capture directory",
+   "rerunning inside a nonempty capture directory",
+   "replacing a red, mismatch, refusal or interrupted outcome with a later green one",
+   "copying capture or intake tooling into the target checkout outside ignored scratch",
+   "using a hostname, user identity, token or absolute home path in the packet",
+   "describing GitHub-hosted runner output as independent-operator output"
+  ],
+  "custody_chain_is_machine_checked_consistency_not_truth": true
+ },
+ "consequence_controls": {
+  "intake_exit_zero_means": "machine-consistent submitted bytes only",
+  "cryptographic_signature_verification_performed": false,
+  "operator_independence_verified": false,
+  "arbitrary_machine_verified": false,
+  "classifications_are_not_evidence_promoting": [
+   "packet_invalid_not_machine_consistent_not_evidence",
+   "packet_machine_consistent_unauthenticated_incomplete_not_verified_not_tracked",
+   "packet_machine_consistent_signed_signature_unverified_not_verified_not_tracked"
+  ],
+  "required_before_any_tracked_evidence_claim": [
+   "preservation of the exact packet bytes in the repository or another reviewable store",
+   "independent human or owner review of provenance, conflicts and machine custody",
+   "cryptographic signature verification under a separately disclosed trust policy when a signature is supplied",
+   "a dated DECISIONS entry stating exactly what the packet does and does not count as"
+  ],
+  "automatic_consequences_never_follow": {
+   "counts_as_third_party_execution": false,
+   "counts_as_independent_operator_evidence": false,
+   "counts_as_arbitrary_machine_evidence": false,
+   "closes_container_reproduction_debt": false,
+   "validates_the_whole_repository": false,
+   "changes_a_registered_result": false,
+   "fills_an_owner_external_evidence_slot": false,
+   "closes_wave17_or_release_ordering": false,
+   "authorizes_publication_upload_or_arxiv_action": false
+  },
+  "scope_consequences": {
+   "sample_packet_may_at_most_concern_sample_container_reproduction": true,
+   "full_packet_may_at_most_concern_full_pool_container_reproduction": true,
+   "neither_scope_is_whole_repository_validation": true,
+   "a_failure_mismatch_refusal_or_interruption_is_preservable_negative_evidence_never_a_partial_pass": true
+  }
+ },
+ "execution_state": "packet_format_and_negative_state_only_not_executed",
+ "evidence_boundary": {
+  "third_party_execution": false,
+  "independent_operator_execution": false,
+  "arbitrary_machine_execution": false,
+  "external_attestation_present": false,
+  "external_packet_submitted": false,
+  "external_evidence_fabricated": false,
+  "machine_consistency_is_not_verification": true,
+  "schema_validity_is_not_verification": true,
+  "signature_hash_is_not_signature_verification": true,
+  "sample_receipt_is_not_full_pool_evidence": true,
+  "full_pool_reproduction_is_not_whole_repository_validation": true,
+  "packet_format_repairs_no_container_debt_by_itself": true
+ },
+ "non_actions": [
+  "no repository clone was made by this generator",
+  "no network was contacted",
+  "no image was built and no container was started",
+  "no world was regenerated and no validation tier was run",
+  "no external party was contacted or invented",
+  "no attestation, owner decision, evidence-slot fill, publication, upload, tag or pull request was made"
+ ],
+ "reading": [
+  "This endgame narrows the open debt only by making a future external submission machine-checkable and by pinning the exact current negative state.",
+  "The wave-22 full-pool receipt remains repository-local one-machine evidence; the wave-24 hosted full-pool receipt remains GitHub-control-plane one-machine evidence.",
+  "Neither existing positive row is third-party, independent-operator, arbitrary-machine or later-commit evidence.",
+  "A future machine-consistent packet still enters quarantine as unverified/untracked until independent review and a dated preservation decision."
+ ],
+ "files": {
+  "CUSTODY_EVENT.schema.json": {
+   "sha256": "e3b9d040ebb6ffb60061d47c89b9e5cc37a856cca444db05c9ab28c6727064d5",
+   "bytes": 1454
+  },
+  "EXTERNAL_REPLICATION_PACKET.schema.json": {
+   "sha256": "36e5f96dd973bf29260609dfc10d44b898e1af4d8c955eb84ae8e18f639cff9a",
+   "bytes": 13443
+  },
+  "EXTERNAL_REPLICATION_PACKET.template.json": {
+   "sha256": "b975f90e384eee3d59adda0e89112143f52f8ac58be20f6361bd7e2379174f0c",
+   "bytes": 3988
+  },
+  "OPERATOR_PROCEDURE.md": {
+   "sha256": "b3545a0b23c54f181684a43e0cf4bb0d646b62bc7843be0000f6fc3e4b15b6eb",
+   "bytes": 6373
+  },
+  "README.md": {
+   "sha256": "55a8454d9f875f91b2610cb5ea7e95774521a3a3bd0bc1c025d3c4ea9de093bd",
+   "bytes": 1196
+  }
+ },
+ "index_file": {
+  "path": "EXTERNAL_REPLICATION_ENDGAME.json",
+  "bytes": 24720,
+  "hash_policy": "not self-hashed; artifact_problems byte-compares the exact deterministic rendering"
+ }
+}

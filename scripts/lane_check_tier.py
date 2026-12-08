@@ -281,6 +281,13 @@ TABLE = [
         "validation tier or world regeneration; seconds"),
     row("thirdparty-execution-proof", "D312", BUILDER, WORKER,
         "writes only the execution-proof contract, never the scratch rehearsal or a schema fixture"),
+    # D338: exact wave-25 external replication packet format and negative-state endgame
+    row("external-replication-endgame-check", "D338", CHECK, RECEIPT,
+        "recomputes the exact wave-25 external replication packet schemas, custody/consequence controls "
+        "and exact negative state, and runs mutation controls in memory; clones nothing, runs no network, "
+        "docker, validation tier, rehearsal or world regeneration; seconds"),
+    row("external-replication-endgame", "D338", BUILDER, WORKER,
+        "writes only the external replication packet artifacts, never an attestation, capture rehearsal or submission"),
     # D203: the hand-over of the slot
     row("slot-handover-rehearsal-check", "D203", CHECK, WORKER,
         "reads and rehearses on results/ci/, so no receipt covers it. The wave-16 experiment is of "
@@ -663,6 +670,7 @@ WORKER_JUSTIFICATIONS = {
     "hosted-validation-w25-trigger-red-evidence-check": {"kind": RECEIPT_BLOCKED_BY_RESULTS_CI},
     "thirdparty-w21-readiness": {"kind": BUILDER_WRITES},
     "thirdparty-execution-proof": {"kind": BUILDER_WRITES},
+    "external-replication-endgame": {"kind": BUILDER_WRITES},
     "paper-pdf": {"kind": BUILDER_WRITES},
     "slot-handover-rehearsal-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "final-head-export-rehearsal-check": {"kind": COVERED_STRONG_CHECK,
@@ -967,6 +975,7 @@ def _own_path(rel: str) -> bool:
                             "results/repro/hosted_validation_w25_trigger_red/",
                             "results/repro/thirdparty_readiness_w21/",
                             "results/repro/thirdparty_execution_proof/",
+                            "results/repro/external_replication_endgame/",
                             "results/v24_fp_adjudication_humanpacket_ops/",
                             "results/v25_owner_fp_hf_endgame/"))
             or rel in (DOC, "scripts/lane_check_tier.py", "tests/test_lane_check_tier.py",
@@ -996,6 +1005,8 @@ def _own_path(rel: str) -> bool:
                        "tests/test_thirdparty_w21_readiness.py",
                        "scripts/thirdparty_execution_proof.py",
                        "tests/test_thirdparty_execution_proof.py",
+                       "scripts/external_replication_endgame.py",
+                       "tests/test_external_replication_endgame.py",
                        "scripts/fp_adjudication_humanpacket_ops.py",
                        "tests/test_fp_adjudication_humanpacket_ops.py",
                        "scripts/owner_fp_hf_endgame.py",

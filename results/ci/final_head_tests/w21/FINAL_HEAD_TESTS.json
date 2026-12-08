@@ -49,6 +49,9 @@
   "fresh-clone"
  ],
  "other_runs_of_the_commit_not_green": [],
+ "other_runs_of_the_commit_jobs_unobserved": [],
+ "other_runs_of_the_commit_not_shown_green": [],
+ "other_runs_of_the_commit_green": [],
  "failing_tests": [
   "tests.test_skip_reconciliation::test_the_committed_reconciliation_is_the_rendering_and_has_no_problem",
   "tests.test_skip_reconciliation::test_the_gate_holds_here_slot_included",

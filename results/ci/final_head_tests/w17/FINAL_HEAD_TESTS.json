@@ -49,6 +49,9 @@
   "fresh-clone"
  ],
  "other_runs_of_the_commit_not_green": [],
+ "other_runs_of_the_commit_jobs_unobserved": [],
+ "other_runs_of_the_commit_not_shown_green": [],
+ "other_runs_of_the_commit_green": [],
  "failing_tests": [
   "tests.test_owner_decision_execution_dossier::test_committed_report_and_rendering_are_exactly_what_the_script_writes",
   "tests.test_owner_decision_execution_dossier::test_read_only_check_and_verify_pass_on_the_committed_files",

@@ -26103,3 +26103,81 @@ repair to their wave-25 integrated forms. Reversal does not edit the
 stored observation or receipt bytes, erase the historical GitHub runs, turn the
 ordinary validation failure green, create container or validation evidence, or
 perform any release, tag, upload, publication or pull-request action.
+
+## D338 — wave-26 lane `adversarial-w25-ready-verifier-integration-audit` — POST HOC: the wave-25 ready verdict receives a hostile durable audit, terminal-green cutoff handling is made artifact-current, the accepted-lane overlap recount exposes a bounded reporting blemish, and other-run classification becomes job-aware without changing red evidence (2026-12-08)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider or model was called, no
+container was started, no owner decision, human adjudication, attestation,
+external-evidence slot, tag, upload, publication, arXiv submission or pull
+request was made, and no registered point, interval, decision or scientific
+status changes. This entry does not close wave 17, wave 24, wave 25, release
+ordering, reproduction debt, owner evidence debt or false-positive adjudication
+debt, and it is not validation evidence for this worker head.
+
+- **Hostile durable audit.** The wave-25 integration report and independent
+  verifier report are copied into `results/audit/w25_ready_verifier_integration/`
+  only in privacy-normalized form. A read-only GitHub API harvest of terminal
+  validation run `48049938119` was performed once for this lane; the selected
+  run/job/artifact observation and the two exact uploaded validation receipts
+  are committed as audit evidence inputs. The audit builder and checker are
+  offline: they recompute the audited head's content hash, compare artifact and
+  receipt hashes, check both receipts with the repository's own receipt rules,
+  recompute range/frozen/privacy facts, recompute accepted-lane overlap, and
+  join existing owner/container/red-evidence cascades without rerunning broad
+  validation.
+- **Terminal-green cutoff handling.** The integration report's pending state
+  was accurate at its cutoff but is not repeated as current state here. The
+  audit records that terminal success postdates the cutoff and uses the exact
+  completed run `48049938119` at `888beb69f653aeb1b3b4a30112df14af17df563c`.
+  This is narrow hosted validation evidence only. It is not third-party,
+  independent-operator, arbitrary-machine, container-reproduction, release,
+  wave-17, owner-action, publication or arXiv evidence.
+- **Accepted-lane overlap challenge.** The audit independently recomputes the
+  ten accepted worker heads as ancestors and confirms that none moved scientific
+  source or sealed result inputs. It also states its net-diff counting method.
+  Under that method it recomputes 13 shared non-decision paths rather than the
+  verifier's reported 14. That is a bounded exact-count/method reporting
+  blemish, not a rescue of any independent-science reading: substantial overlap
+  remains directly corroborated, and the checkpoints remain evidence-engineering
+  and validation-hygiene work rather than ten independent scientific
+  measurements.
+- **Job-aware smallest correction.** `results/ci/final_head_tests.py` now
+  distinguishes a run observed not green, a run shown green job-by-job, and a
+  legacy non-pinned run whose jobs were never observed. Fresh intake reads job
+  detail for every run of the commit. Derived red-run evidence is regenerated
+  by its owning program. In the wave-25 trigger binding, successful container
+  workflow run `48030398149` is therefore jobs-unobserved/not-shown-green in
+  the legacy observation rather than misnamed `not_green`; the ordinary
+  validation run `48030397970` remains red evidence. This is a classificatory
+  correction only: it does not make the container run validation evidence,
+  does not make the red ordinary-validation run green, and does not weaken the
+  conservative rule that an unshown-green other run blocks a green final-head
+  verdict. Because `results/ci/final_head_export.py` and
+  `scripts/hosted_validation_w25_trigger_red_evidence.py` are entry programs of
+  lane-tier probe rows, only those two focused probe rows were regenerated and
+  the lane tier document rebuilt; no broad lane tier was run.
+- **Open boundaries preserved.** Release ordering remains STALE/OPEN, wave 17
+  remains open, owner decisions/attestations/external slots/human adjudication
+  remain open, release/HF artifacts remain ancestor-source artifacts, and exact
+  wave-24 hosted full-pool container evidence remains narrow one-runner evidence.
+  The active CI receipt slots and release-closure record remain historical
+  ancestor-source artifacts, not artifacts of the audited wave-25 head. The
+  audit artifact records these boundaries rather than closing them.
+
+Reversal clause: delete this entry; remove
+`scripts/w25_ready_verifier_integration_audit.py`,
+`tests/test_w25_ready_verifier_integration_audit.py` and
+`results/audit/w25_ready_verifier_integration/`; restore the prior
+`results/ci/final_head_tests.py`, `results/ci/final_head_export.py`,
+`scripts/hosted_validation_w25_trigger_red_evidence.py`, the generated rows
+under `results/ci/final_head_tests/`,
+`results/repro/hosted_validation_w25_trigger_red/TRIGGER_RED_VALIDATION_BINDING.json`,
+`results/lane_check_tier/PROBE.json`, `docs/LANE_CHECK_TIER.md` and the three
+focused test files. Reversal does not alter frozen files or sealed
+inputs, erase the remote historical fact that the GitHub runs occurred, make
+any red evidence green, close any wave or release, perform reproduction or an
+experiment, adjudicate a false positive, make an owner decision, or perform a
+tag, upload, publication, arXiv or pull-request action.

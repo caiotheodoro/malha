@@ -1,0 +1,828 @@
+{
+ "accepted_lane_overlap": {
+  "accepted_checkpoint_row_count": 10,
+  "accepted_checkpoint_rows": [
+   {
+    "ancestor_of_audited_head": true,
+    "commit": "9c27e903f4874ce1d8f252b529b863148c774206",
+    "commit_present": true,
+    "decision": "D327",
+    "evidence_engineering_or_posthoc_paths_only": true,
+    "files_changed": [
+     "docs/DECISIONS.md",
+     "results/ci/final_head_export.py",
+     "results/ci/final_head_local/REHEARSAL.json",
+     "results/ci/final_head_tests.py",
+     "results/ci/final_head_tests/w24/FINAL_HEAD_TESTS.json",
+     "results/ci/final_head_tests/w24/FINAL_HEAD_TESTS.md",
+     "results/ci/final_head_tests/w24/final_push/github_actions_full_receipt.json",
+     "results/ci/final_head_tests/w24/final_push/github_actions_receipt.json",
+     "results/ci/final_head_tests/w24/final_push_observation.json",
+     "results/provenance/frozen_bases.json",
+     "results/repro/thirdparty_execution_proof/THIRD_PARTY_EXECUTION_PROOF.json",
+     "scripts/v22_missing_cells.py",
+     "tests/test_final_head_tests.py"
+    ],
+    "files_changed_count": 13,
+    "lane": "exacthead-hosted-red-validation-endgame",
+    "number": 1,
+    "scientific_source_or_sealed_result_paths_changed": []
+   },
+   {
+    "ancestor_of_audited_head": true,
+    "commit": "1b78b810601a78cf6f1c0692d5ad6a956c52e528",
+    "commit_present": true,
+    "decision": "D328",
+    "evidence_engineering_or_posthoc_paths_only": true,
+    "files_changed": [
+     "docs/DECISIONS.md",
+     "docs/LANE_CHECK_TIER.md",
+     "docs/W23_INTEGRATION_REPORT_TRACEABILITY_ADDENDUM.md",
+     "results/audit/w24_verifier_integration/AUDIT.json",
+     "results/audit/w24_verifier_integration/AUDIT.md",
+     "results/audit/w24_verifier_integration/sources/validation_receipt_extended.json",
+     "results/audit/w24_verifier_integration/sources/validation_receipt_full.json",
+     "results/audit/w24_verifier_integration/sources/w24_integration.normalized.md",
+     "results/audit/w24_verifier_integration/sources/w24_verifier.normalized.md",
+     "results/ci/final_head_export.py",
+     "results/ci/final_head_local/REHEARSAL.json",
+     "results/integration_report_traceability/TRACEABILITY.json",
+     "results/lane_check_tier/COVERAGE.json",
+     "results/lane_check_tier/PROBE.json",
+     "results/repro/thirdparty_execution_proof/THIRD_PARTY_EXECUTION_PROOF.json",
+     "scripts/integration_report_traceability.py",
+     "scripts/lane_check_tier.py",
+     "scripts/v22_missing_cells.py",
+     "scripts/w24_verifier_integration_audit.py",
+     "tests/test_final_head_export.py",
+     "tests/test_integration_report_traceability.py",
+     "tests/test_lane_check_tier.py",
+     "tests/test_v22_missing_cells_quota.py",
+     "tests/test_w24_verifier_integration_audit.py"
+    ],
+    "files_changed_count": 24,
+    "lane": "adversarial-w24-verifier-integration-audit",
+    "number": 2,
+    "scientific_source_or_sealed_result_paths_changed": []
+   },
+   {
+    "ancestor_of_audited_head": true,
+    "commit": "aa956597a9c96f2d9a020b9eab80a0ee1b39ae7c",
+    "commit_present": true,
+    "decision": "D329",
+    "evidence_engineering_or_posthoc_paths_only": true,
+    "files_changed": [
+     "docs/DECISIONS.md",
+     "results/ci/final_head_export.py",
+     "results/ci/final_head_local/REHEARSAL.json",
+     "tests/test_final_head_export.py"
+    ],
+    "files_changed_count": 4,
+    "lane": "finalhead-exportrehearsal-negativecontrol-repair",
+    "number": 3,
+    "scientific_source_or_sealed_result_paths_changed": []
+   },
+   {
+    "ancestor_of_audited_head": true,
+    "commit": "fdb3e03b188ce8acb798cfda5345cda3e9485b08",
+    "commit_present": true,
+    "decision": "D330",
+    "evidence_engineering_or_posthoc_paths_only": true,
+    "files_changed": [
+     "docs/DECISIONS.md",
+     "scripts/v22_missing_cells.py",
+     "tests/test_v22_missing_cells_quota.py"
+    ],
+    "files_changed_count": 3,
+    "lane": "quota-clockisolation-missingcells-repair",
+    "number": 4,
+    "scientific_source_or_sealed_result_paths_changed": []
+   },
+   {
+    "ancestor_of_audited_head": true,
+    "commit": "083d1874979d088ea500598e387868aa4c256a44",
+    "commit_present": true,
+    "decision": "D331",
+    "evidence_engineering_or_posthoc_paths_only": true,
+    "files_changed": [
+     "docs/DECISIONS.md",
+     "results/repro/thirdparty_execution_proof/THIRD_PARTY_EXECUTION_PROOF.json"
+    ],
+    "files_changed_count": 2,
+    "lane": "thirdparty-executionproof-stale-cascade-repair",
+    "number": 5,
+    "scientific_source_or_sealed_result_paths_changed": []
+   },
+   {
+    "ancestor_of_audited_head": true,
+    "commit": "ec6e0e3848fa01522ba42b7eb3c7d73e08180aa7",
+    "commit_present": true,
+    "decision": "D332",
+    "evidence_engineering_or_posthoc_paths_only": true,
+    "files_changed": [
+     "docs/DECISIONS.md",
+     "docs/W24_FOCUSED_COMMAND_MANIFEST_ADDENDUM.md",
+     "results/focused_command_manifest/CONTROL.json",
+     "results/focused_command_manifest/WORKER_FOCUSED_RUN.json",
+     "results/focused_command_manifest/sources/w24_integration.normalized.md",
+     "results/focused_command_manifest/sources/w24_verifier.normalized.md",
+     "scripts/focused_command_manifest.py",
+     "tests/test_focused_command_manifest.py"
+    ],
+    "files_changed_count": 8,
+    "lane": "focusedcommand-manifest-traceability-closure",
+    "number": 6,
+    "scientific_source_or_sealed_result_paths_changed": []
+   },
+   {
+    "ancestor_of_audited_head": true,
+    "commit": "57e78ce60ad6ced687cdbedbdb9a4e2f62d325bc",
+    "commit_present": true,
+    "decision": "D333",
+    "evidence_engineering_or_posthoc_paths_only": true,
+    "files_changed": [
+     "docs/DECISIONS.md",
+     "results/ci/release_ci_openlayer/MODEL.json",
+     "results/ci/release_ci_openlayer/README.md",
+     "results/ci/release_ci_openlayer_model.py",
+     "results/provenance/frozen_bases.json",
+     "tests/test_release_ci_openlayer_model.py"
+    ],
+    "files_changed_count": 6,
+    "lane": "releaseci-stale-openlayer-receipt-repair",
+    "number": 7,
+    "scientific_source_or_sealed_result_paths_changed": []
+   },
+   {
+    "ancestor_of_audited_head": true,
+    "commit": "1838d7c92ec790f280426ad5f1720051c4f83603",
+    "commit_present": true,
+    "decision": "D334",
+    "evidence_engineering_or_posthoc_paths_only": true,
+    "files_changed": [
+     "docs/DECISIONS.md",
+     "results/closure_posthoc/w17_candidate_push_endgame.json",
+     "results/closure_posthoc/w17_candidate_push_endgame.md",
+     "results/closure_posthoc/w17_execution_resume_admission.json",
+     "results/closure_posthoc/w17_execution_resume_admission.md",
+     "results/closure_posthoc/w17_execution_resume_remote_observation.json",
+     "results/provenance/frozen_bases.json",
+     "scripts/w17_candidate_push_endgame.py",
+     "tests/test_w17_candidate_push_endgame.py"
+    ],
+    "files_changed_count": 9,
+    "lane": "wave17-closure-lawful-endgame",
+    "number": 8,
+    "scientific_source_or_sealed_result_paths_changed": []
+   },
+   {
+    "ancestor_of_audited_head": true,
+    "commit": "1d00dd7fc78e4ebc68e13c7b246739a84e3d5927",
+    "commit_present": true,
+    "decision": "D335",
+    "evidence_engineering_or_posthoc_paths_only": true,
+    "files_changed": [
+     "Makefile",
+     "docs/DECISIONS.md",
+     "docs/LANE_CHECK_TIER.md",
+     "docs/OWNER_FP_HF_ENDGAME.md",
+     "results/lane_check_tier/COVERAGE.json",
+     "results/lane_check_tier/PROBE.json",
+     "results/owner_decision_execution_dossier/DOSSIER.json",
+     "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
+     "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json",
+     "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+     "results/provenance/frozen_bases.json",
+     "results/v25_owner_fp_hf_endgame/ENDGAME_BINDER.json",
+     "results/v25_owner_fp_hf_endgame/README.md",
+     "scripts/lane_check_tier.py",
+     "scripts/owner_fp_hf_endgame.py",
+     "tests/test_owner_fp_hf_endgame.py"
+    ],
+    "files_changed_count": 16,
+    "lane": "owner-fp-hf-externaldecision-evidence-endgame",
+    "number": 9,
+    "scientific_source_or_sealed_result_paths_changed": []
+   },
+   {
+    "ancestor_of_audited_head": true,
+    "commit": "5d452d94c1ed090c00447d030d5841649460d57a",
+    "commit_present": true,
+    "decision": "D336",
+    "evidence_engineering_or_posthoc_paths_only": true,
+    "files_changed": [
+     ".github/workflows/repro-pool-container-w25-exactw24-full.yml",
+     "Makefile",
+     "docs/DECISIONS.md",
+     "docs/LANE_CHECK_TIER.md",
+     "docs/REPRO_POOL_RUNBOOK.md",
+     "results/audit/w19_ready_verifier/AUDIT.json",
+     "results/audit/w19_ready_verifier/AUDIT.md",
+     "results/audit/w23_verifier_integration/AUDIT.json",
+     "results/audit/w23_verifier_integration/AUDIT.md",
+     "results/lane_check_tier/COVERAGE.json",
+     "results/lane_check_tier/PROBE.json",
+     "results/provenance/frozen_bases.json",
+     "results/repro/hosted_validation_w25_trigger_red/README.md",
+     "results/repro/hosted_validation_w25_trigger_red/TRIGGER_RED_VALIDATION_BINDING.json",
+     "results/repro/hosted_validation_w25_trigger_red/final_push/github_actions_full_receipt.json",
+     "results/repro/hosted_validation_w25_trigger_red/final_push/github_actions_receipt.json",
+     "results/repro/hosted_validation_w25_trigger_red/final_push_observation.json",
+     "results/repro/pool_env/container_evidence_matrix_w16.json",
+     "results/repro/pool_env/container_evidence_matrix_w17.json",
+     "results/repro/pool_env/container_evidence_matrix_w20.json",
+     "results/repro/pool_env/container_evidence_matrix_w21.json",
+     "results/repro/pool_env/container_evidence_matrix_w22.json",
+     "results/repro/pool_env/container_evidence_matrix_w23.json",
+     "results/repro/pool_env/container_evidence_matrix_w24.json",
+     "results/repro/pool_env/container_evidence_readiness_w17.json",
+     "results/repro/pool_env/container_evidence_readiness_w17.md",
+     "results/repro/pool_env/container_receipt_w24_hosted_full.json",
+     "results/repro/pool_env/hosted_container_w25_exactw24_full/ARTIFACT_OBSERVATION.json",
+     "results/repro/pool_env/hosted_container_w25_exactw24_full/HOSTED_CONTAINER_EXACTW24_FULL_BINDING.json",
+     "results/repro/pool_env/hosted_container_w25_exactw24_full/JOB_OBSERVATION.json",
+     "results/repro/pool_env/hosted_container_w25_exactw24_full/README.md",
+     "results/repro/pool_env/hosted_container_w25_exactw24_full/RUN_OBSERVATION.json",
+     "scripts/hosted_container_exactw24_full_execution.py",
+     "scripts/hosted_validation_w25_trigger_red_evidence.py",
+     "scripts/lane_check_tier.py",
+     "scripts/repro_pool_container_readiness.py",
+     "scripts/repro_pool_evidence.py",
+     "scripts/w19_ready_verifier_audit.py",
+     "scripts/w23_verifier_integration_audit.py",
+     "tests/test_hosted_container_exactw24_full_execution.py",
+     "tests/test_hosted_validation_w25_trigger_red_evidence.py",
+     "tests/test_lane_check_tier.py",
+     "tests/test_repro_pool_container_readiness.py",
+     "tests/test_repro_pool_evidence.py",
+     "tests/test_w19_ready_verifier_audit.py",
+     "tests/test_w23_verifier_integration_audit.py"
+    ],
+    "files_changed_count": 46,
+    "lane": "HEAVY_ALLOWED-container-fullpool-exactw24-reproduction",
+    "number": 10,
+    "scientific_source_or_sealed_result_paths_changed": []
+   }
+  ],
+  "all_accepted_commits_are_ancestors_of_audited_head": true,
+  "all_accepted_commits_present": true,
+  "counting_method_boundary": "this audit counts a path when the net git diff from the wave-24 base to each accepted worker head changes it in more than one lane; the verifier report does not state a different method",
+  "integration_report_explicitly_admits_overlap": true,
+  "machine_assessment_boundary": "shared paths corroborate overlap; this machine audit does not prove epistemic independence or dependence",
+  "no_accepted_checkpoint_moved_scientific_source_or_sealed_results": true,
+  "shared_evidence_control_path_count": 13,
+  "shared_evidence_control_paths_excluding_decision_log": [
+   {
+    "checkpoint_numbers": [
+     9,
+     10
+    ],
+    "path": "Makefile"
+   },
+   {
+    "checkpoint_numbers": [
+     2,
+     9,
+     10
+    ],
+    "path": "docs/LANE_CHECK_TIER.md"
+   },
+   {
+    "checkpoint_numbers": [
+     1,
+     2,
+     3
+    ],
+    "path": "results/ci/final_head_export.py"
+   },
+   {
+    "checkpoint_numbers": [
+     1,
+     2,
+     3
+    ],
+    "path": "results/ci/final_head_local/REHEARSAL.json"
+   },
+   {
+    "checkpoint_numbers": [
+     2,
+     9,
+     10
+    ],
+    "path": "results/lane_check_tier/COVERAGE.json"
+   },
+   {
+    "checkpoint_numbers": [
+     2,
+     9,
+     10
+    ],
+    "path": "results/lane_check_tier/PROBE.json"
+   },
+   {
+    "checkpoint_numbers": [
+     1,
+     7,
+     8,
+     9,
+     10
+    ],
+    "path": "results/provenance/frozen_bases.json"
+   },
+   {
+    "checkpoint_numbers": [
+     1,
+     2,
+     5
+    ],
+    "path": "results/repro/thirdparty_execution_proof/THIRD_PARTY_EXECUTION_PROOF.json"
+   },
+   {
+    "checkpoint_numbers": [
+     2,
+     9,
+     10
+    ],
+    "path": "scripts/lane_check_tier.py"
+   },
+   {
+    "checkpoint_numbers": [
+     1,
+     2,
+     4
+    ],
+    "path": "scripts/v22_missing_cells.py"
+   },
+   {
+    "checkpoint_numbers": [
+     2,
+     3
+    ],
+    "path": "tests/test_final_head_export.py"
+   },
+   {
+    "checkpoint_numbers": [
+     2,
+     10
+    ],
+    "path": "tests/test_lane_check_tier.py"
+   },
+   {
+    "checkpoint_numbers": [
+     2,
+     4
+    ],
+    "path": "tests/test_v22_missing_cells_quota.py"
+   }
+  ],
+  "shared_path_count_matches_verifier": false,
+  "verifier_bounds_acceptance_as_not_independent_science": true,
+  "verifier_count_differs_from_this_net_diff_recomputation": true,
+  "verifier_reported_shared_path_count": 14
+ },
+ "audit_boundary": {
+  "audited_object_is_exact_wave25_head_not_validation_of_this_worker_head": true,
+  "container_started": false,
+  "episode_run": false,
+  "external_report_edited_in_place": false,
+  "frozen_file_or_sealed_input_edited": false,
+  "model_or_provider_called": false,
+  "network_contacted_by_build_or_check": false,
+  "owner_decision_made": false,
+  "world_built": false
+ },
+ "cutoff_stale_report_handling": {
+  "integration_report_cutoff_utc": "2026-12-08T11:46:07Z",
+  "integration_report_was_cutoff_pending": true,
+  "integration_top_level_terminal_wording_was_overforward": true,
+  "successor_must_not_repeat_pending_state": true,
+  "terminal_run_updated_utc": "2026-12-08T12:07:43Z",
+  "terminal_state_is_now_success_not_pending": true,
+  "terminal_success_postdates_cutoff": true,
+  "this_successor_uses_terminal_green_run": true,
+  "verifier_identifies_cutoff_stale_not_misreporting": true,
+  "verifier_identifies_wording_blemish": true
+ },
+ "decision": "D338",
+ "five_repaired_defects_challenge": {
+  "all_exact_regression_node_functions_present": true,
+  "exact_regression_nodes": [
+   {
+    "file": "tests/test_final_head_export.py",
+    "node": "tests/test_final_head_export.py::test_the_committed_store_holds_and_its_rehearsal_is_about_it",
+    "test_function_present": true
+   },
+   {
+    "file": "tests/test_thirdparty_execution_proof.py",
+    "node": "tests/test_thirdparty_execution_proof.py::test_check_cli_is_offline_green",
+    "test_function_present": true
+   },
+   {
+    "file": "tests/test_thirdparty_execution_proof.py",
+    "node": "tests/test_thirdparty_execution_proof.py::test_committed_proof_contract_is_deterministic_and_never_execution_evidence",
+    "test_function_present": true
+   },
+   {
+    "file": "tests/test_thirdparty_execution_proof.py",
+    "node": "tests/test_thirdparty_execution_proof.py::test_stale_or_overclaiming_committed_artifact_is_rejected",
+    "test_function_present": true
+   },
+   {
+    "file": "tests/test_v22_missing_cells_quota.py",
+    "node": "tests/test_v22_missing_cells_quota.py::test_wait_within_the_bound_sleeps_once_until_the_later_bound_then_asks_once",
+    "test_function_present": true
+   }
+  ],
+  "final_head_export_rehearsal": {
+   "all_as_expected": true,
+   "bundle_count": 8,
+   "hosted_red_control_present": true
+  },
+  "hosted_terminal_receipts_show_no_failure_in_unfiltered_suite": true,
+  "missing_cells_clock_isolation": {
+   "journal_accepts_caller_clock": true,
+   "window_probe_uses_invocation_clock": true
+  },
+  "scientific_boundary": "these are evidence-engineering defect repairs and exact hosted validation facts, not new scientific measurements",
+  "thirdparty_execution_proof": {
+   "artifact_problems": [],
+   "committed_readiness_sha256": "d1837b5d434db2de9875fc284b3cc37653bc0d54cbaef68299cb14449608dd10",
+   "hash_binding_current": true,
+   "recomputed_readiness_sha256": "d1837b5d434db2de9875fc284b3cc37653bc0d54cbaef68299cb14449608dd10"
+  },
+  "wave24_red_evidence": {
+   "archived_red_evidence_current": true,
+   "failing_tests": [
+    "tests.test_final_head_export::test_the_committed_store_holds_and_its_rehearsal_is_about_it",
+    "tests.test_thirdparty_execution_proof::test_check_cli_is_offline_green",
+    "tests.test_thirdparty_execution_proof::test_committed_proof_contract_is_deterministic_and_never_execution_evidence",
+    "tests.test_thirdparty_execution_proof::test_stale_or_overclaiming_committed_artifact_is_rejected",
+    "tests.test_v22_missing_cells_quota::test_wait_within_the_bound_sleeps_once_until_the_later_bound_then_asks_once"
+   ],
+   "failing_tests_are_the_wave24_five": true,
+   "failing_tests_as_pytest_cli_nodes": [
+    "tests/test_final_head_export.py::test_the_committed_store_holds_and_its_rehearsal_is_about_it",
+    "tests/test_thirdparty_execution_proof.py::test_check_cli_is_offline_green",
+    "tests/test_thirdparty_execution_proof.py::test_committed_proof_contract_is_deterministic_and_never_execution_evidence",
+    "tests/test_thirdparty_execution_proof.py::test_stale_or_overclaiming_committed_artifact_is_rejected",
+    "tests/test_v22_missing_cells_quota.py::test_wait_within_the_bound_sleeps_once_until_the_later_bound_then_asks_once"
+   ],
+   "problems": [],
+   "verdict": "final_head_run_red_stored"
+  }
+ },
+ "guards": [
+  {
+   "holds": true,
+   "id": "terminal_green_exactly_corroborated",
+   "what": "the exact hosted run, both jobs, artifact digests and both receipts agree on the audited head/content and are green"
+  },
+  {
+   "holds": true,
+   "id": "terminal_green_not_overread",
+   "what": "the green result remains hosted validation evidence only, not third-party/container/release/wave-17/publication evidence"
+  },
+  {
+   "holds": true,
+   "id": "cutoff_pending_report_is_superseded_not_repeated",
+   "what": "the integration cutoff was honest then, but this successor artifact uses terminal success rather than repeating pending state"
+  },
+  {
+   "holds": true,
+   "id": "five_repaired_defects_visible_without_erasing_red",
+   "what": "the wave-24 red evidence remains archived while the repair controls and terminal green unfiltered receipts hold"
+  },
+  {
+   "holds": true,
+   "id": "accepted_lane_overlap_recomputed",
+   "what": "ten accepted lanes are real ancestors but share evidence-engineering surfaces; the net-diff recount exposes a one-path count discrepancy in the verifier without rescuing independent-science claims"
+  },
+  {
+   "holds": true,
+   "id": "release_container_owner_boundaries_preserved",
+   "what": "container progress remains narrow; owner/external/adjudication state remains open; release/wave-17/publication boundaries remain explicit"
+  },
+  {
+   "holds": true,
+   "id": "job_aware_misclassification_corrected_conservatively",
+   "what": "the successful container workflow is no longer misnamed not-green, while the ordinary validation run remains red"
+  },
+  {
+   "holds": true,
+   "id": "frozen_privacy_and_append_only_compliance",
+   "what": "the audited range moved no frozen/sealed input, append-only shape holds, and committed evidence copies carry no privacy-shaped strings"
+  },
+  {
+   "holds": true,
+   "id": "verifier_omissions_are_visible_and_bounded",
+   "what": "the two numbered successor items are corrected here; the durable-artifact omission is evidence hygiene, not a verifier falsehood"
+  }
+ ],
+ "job_aware_misclassification_correction": {
+  "binding_other_runs_jobs_unobserved": [
+   48030398149
+  ],
+  "binding_other_runs_not_green": [],
+  "binding_other_runs_not_shown_green": [
+   48030398149
+  ],
+  "boundary": "the correction is classificatory only; it does not make the container run validation evidence or the ordinary red run green",
+  "fresh_intake_reads_other_run_jobs": true,
+  "legacy_success_classification_in_memory": {
+   "jobs_unobserved": [
+    48030398149
+   ],
+   "not_green": [],
+   "not_shown_green": [
+    48030398149
+   ]
+  },
+  "ordinary_validation_red_verdict_preserved": true,
+  "successful_container_run_not_misnamed_not_green": true,
+  "trigger_binding_artifact_problems": []
+ },
+ "lane": "adversarial-w25-ready-verifier-integration-audit",
+ "release_container_owner_boundaries": {
+  "boundary_reading": "green hosted validation at the wave-25 head does not close release ordering, wave 17, owner/adjudication debt, reproduction debt or publication readiness",
+  "container": {
+   "artifact_problems": [],
+   "counts_as": {
+    "arbitrary_machine_execution": false,
+    "evidence_for_later_commits": false,
+    "exact_wave23_integrated_head_execution": false,
+    "exact_wave24_integrated_head_full_pool_container_reproduction": true,
+    "full_pool_reproduction": true,
+    "github_hosted_container_execution": true,
+    "independent_operator_execution": false,
+    "one_machine_other_than_the_prior_shared_vm_execution": true,
+    "third_party_execution": false,
+    "whole_repository_validation": false
+   },
+   "narrow_boundaries_held": true,
+   "worlds_matching": 270,
+   "worlds_regenerated": 270
+  },
+  "owner_fp_hf": {
+   "check_problems": [],
+   "no_action_flags_all_false": true,
+   "open_state_preserved": true,
+   "status": "open_owner_fp_hf_external_evidence_endgame_bound_no_action",
+   "summary": {
+    "decision_file_present_count": 0,
+    "external_evidence_slot_count": 24,
+    "human_attestation_row_count": 22,
+    "owner_item_count": 7,
+    "recommended_option_count": 0,
+    "required_not_supplied_attestation_count": 22,
+    "selected_option_count": 0,
+    "slot_phase_counts": {
+     "before_reliance": 1,
+     "execution": 4,
+     "post_execution": 6,
+     "pre_execution": 12,
+     "rollback_only": 1
+    },
+    "state": "all_owner_items_open_all_external_slots_unfilled_all_attestations_unsupplied",
+    "undecided_item_count": 7,
+    "unfilled_external_evidence_slot_count": 24
+   }
+  },
+  "release_ordering_facts": {
+   "active_ci_receipts": [
+    {
+     "commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+     "content_matches_audited_head": false,
+     "content_tree_sha256": "c5f4bb236b8f26323ce8d7419e407d50761a3527367671113de53cb5bf15001d",
+     "names_audited_head": false,
+     "path": "results/ci/validation_receipt.json"
+    },
+    {
+     "commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+     "content_matches_audited_head": false,
+     "content_tree_sha256": "c5f4bb236b8f26323ce8d7419e407d50761a3527367671113de53cb5bf15001d",
+     "names_audited_head": false,
+     "path": "results/ci/github_actions_receipt.json"
+    },
+    {
+     "commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+     "content_matches_audited_head": false,
+     "content_tree_sha256": "c5f4bb236b8f26323ce8d7419e407d50761a3527367671113de53cb5bf15001d",
+     "names_audited_head": false,
+     "path": "results/ci/github_actions_full_receipt.json"
+    }
+   ],
+   "audited_head_content_tree_sha256": "ba072dc7b3d635f33ebe33ba18b18c00323e4154876e36a950b63e8dd1082023",
+   "openlayer_release_closed_claim_authority": "make release-order and make release-closure-check at the intended head",
+   "openlayer_required_terminal_artifacts": [
+    "results/ci/validation_receipt.json",
+    "results/ci/github_actions_receipt.json",
+    "results/ci/github_actions_full_receipt.json",
+    "results/ci/RELEASE_CLOSURE.json"
+   ],
+   "release_closure_source_commit": "4ac7c7f6ad411feb8a75ffd1c44ea2afe3c548b8",
+   "release_closure_verdict_at_its_historical_source": "closed"
+  },
+  "release_wave17_publication": {
+   "active_ci_receipts_are_historical_not_audited_head": true,
+   "ancestor_source_hash_present_in_verifier": true,
+   "historical_receipt_and_closure_commits_are_ancestors": true,
+   "openlayer_model_asserts_no_release_closed_claim": true,
+   "release_closure_record_is_historical_not_audited_head": true,
+   "upload_receipt_absent": true,
+   "verifier_says_release_ordering_stale_open": true,
+   "verifier_says_wave17_open": true
+  }
+ },
+ "remaining_boundaries": [
+  "this artifact does not close wave 17, release ordering, owner/adjudication/external-evidence debt or publication debt",
+  "terminal green hosted validation is not third-party, independent-operator, arbitrary-machine or container reproduction evidence",
+  "exact wave-24 container reproduction remains narrow one-runner evidence and is not later-commit validation",
+  "the accepted wave-25 checkpoints overlap evidence engineering and are not independent scientific measurements",
+  "this worker head itself is not validated by the audited wave-25 receipts"
+ ],
+ "schema": "malha-w25-ready-verifier-integration-audit/1",
+ "scope": {
+  "audited_branch": "hillclimb/w25-integrated-malha",
+  "audited_head": "888beb69f653aeb1b3b4a30112df14af17df563c",
+  "decision_log_added_lines_in_range": 1026,
+  "decision_log_append_only_in_range": true,
+  "decision_log_deleted_lines_in_range": 0,
+  "diff_shortstat": "115 files changed, 16532 insertions(+), 243 deletions(-)",
+  "frozen_or_sealed_paths_changed_in_wave25_range": [],
+  "git_diff_check_clean": true,
+  "git_diff_check_output": "",
+  "local_origin_branch_names_audited_head": true,
+  "merge_base_is_exactly_wave24_head": true,
+  "privacy_scan_of_added_range_lines_clean": true,
+  "range_commits": 24,
+  "range_merge_commits": 9,
+  "readme_changed_in_wave25_range": [],
+  "token_shape_hits_in_added_range_lines": {
+   "aws_key": 0,
+   "bearer_literal": 0,
+   "github_pat": 0,
+   "huggingface_key": 0,
+   "openai_key": 0,
+   "private_key_block": 0
+  },
+  "wave24_base": "b19087098e62f84b787a640edf77c242f09b812b"
+ },
+ "sources": {
+  "terminal_green_actions_observation_exact_copy": {
+   "email_shape_count": 0,
+   "lines": 195,
+   "machine_home_path_count": 0,
+   "path": "results/audit/w25_ready_verifier_integration/sources/terminal_green_observation.json",
+   "sha256": "e8891ebe80ce4d3ed9853418c70fee902f5e1cc801e025802673e6ade89b51e8"
+  },
+  "wave25_extended_validation_receipt_exact_copy": {
+   "email_shape_count": 0,
+   "lines": 281,
+   "machine_home_path_count": 0,
+   "path": "results/audit/w25_ready_verifier_integration/sources/validation_receipt_extended.json",
+   "sha256": "16eab1f4c393155de18cb437cfc44322831061937b18206739046ff9c97a12f6"
+  },
+  "wave25_full_validation_receipt_exact_copy": {
+   "email_shape_count": 0,
+   "lines": 277,
+   "machine_home_path_count": 0,
+   "path": "results/audit/w25_ready_verifier_integration/sources/validation_receipt_full.json",
+   "sha256": "6d463d7bb5d47d695eca85110208177d89ad6e6b5a368b02bab25170d7555f30"
+  },
+  "wave25_integration_report_normalized_copy": {
+   "email_shape_count": 0,
+   "lines": 220,
+   "machine_home_path_count": 0,
+   "path": "results/audit/w25_ready_verifier_integration/sources/w25_integration.normalized.md",
+   "sha256": "b948eeb9fbbdd82bea9634cd942fb43350515c578a856d74e265213956866b9c"
+  },
+  "wave25_verifier_report_normalized_copy": {
+   "email_shape_count": 0,
+   "lines": 254,
+   "machine_home_path_count": 0,
+   "path": "results/audit/w25_ready_verifier_integration/sources/w25_verifier.normalized.md",
+   "sha256": "2f2f08db8c42d950f7c757f5b14e5e4e1ca556277a906f0e52dc4f109e567f4c"
+  }
+ },
+ "status": "post_hoc_hostile_audit_with_smallest_corrections",
+ "terminal_green_evidence": {
+  "audited_head_content_tree_sha256_recomputed": "ba072dc7b3d635f33ebe33ba18b18c00323e4154876e36a950b63e8dd1082023",
+  "both_expected_jobs_completed_success": true,
+  "boundary": {
+   "github_hosted_success_is_not_third_party_execution": true,
+   "not_container_reproduction_evidence": true,
+   "not_independent_operator_or_arbitrary_machine_evidence": true,
+   "not_release_closure_wave17_closure_or_publication": true
+  },
+  "exact_terminal_green_corroborated": true,
+  "jobs": [
+   {
+    "conclusion": "success",
+    "name": "fresh-clone-tex",
+    "status": "completed"
+   },
+   {
+    "conclusion": "success",
+    "name": "fresh-clone",
+    "status": "completed"
+   }
+  ],
+  "no_other_run_listed_at_exact_head": true,
+  "other_runs_listed_at_exact_head": [],
+  "receipts": [
+   {
+    "all_steps_passed": true,
+    "artifact_api_digest_matches_harvested_zip_bytes": true,
+    "artifact_name": "validation-receipt-888beb69f653aeb1b3b4a30112df14af17df563c",
+    "artifact_name_expected": true,
+    "artifact_unexpired_at_harvest": true,
+    "changed_by_validation": [],
+    "ci_receipt_problems_against_audited_content": [],
+    "commit": "888beb69f653aeb1b3b4a30112df14af17df563c",
+    "commit_is_audited_head": true,
+    "content_tree_matches_recomputed_audited_head": true,
+    "content_tree_sha256": "ba072dc7b3d635f33ebe33ba18b18c00323e4154876e36a950b63e8dd1082023",
+    "extended_skips_are_only_known_pdftotext_h5_tests": true,
+    "failing_tests": [],
+    "hash_matches_observation": true,
+    "observation_receipt_sha256": "16eab1f4c393155de18cb437cfc44322831061937b18206739046ff9c97a12f6",
+    "path": "results/audit/w25_ready_verifier_integration/sources/validation_receipt_extended.json",
+    "sha256": "16eab1f4c393155de18cb437cfc44322831061937b18206739046ff9c97a12f6",
+    "steps_not_passed": [],
+    "test_counts": {
+     "collected": 3228,
+     "errors": 0,
+     "failed": 0,
+     "passed": 3226,
+     "skipped": 2
+    },
+    "test_step_command": "uv run pytest --junitxml=results/generated/ci/logs/junit.xml",
+    "test_step_command_is_unfiltered_pytest": true,
+    "tier": "extended",
+    "tree_clean_before_and_after": true
+   },
+   {
+    "all_steps_passed": true,
+    "artifact_api_digest_matches_harvested_zip_bytes": true,
+    "artifact_name": "validation-receipt-full-888beb69f653aeb1b3b4a30112df14af17df563c",
+    "artifact_name_expected": true,
+    "artifact_unexpired_at_harvest": true,
+    "changed_by_validation": [],
+    "ci_receipt_problems_against_audited_content": [],
+    "commit": "888beb69f653aeb1b3b4a30112df14af17df563c",
+    "commit_is_audited_head": true,
+    "content_tree_matches_recomputed_audited_head": true,
+    "content_tree_sha256": "ba072dc7b3d635f33ebe33ba18b18c00323e4154876e36a950b63e8dd1082023",
+    "extended_skips_are_only_known_pdftotext_h5_tests": true,
+    "failing_tests": [],
+    "hash_matches_observation": true,
+    "observation_receipt_sha256": "6d463d7bb5d47d695eca85110208177d89ad6e6b5a368b02bab25170d7555f30",
+    "path": "results/audit/w25_ready_verifier_integration/sources/validation_receipt_full.json",
+    "sha256": "6d463d7bb5d47d695eca85110208177d89ad6e6b5a368b02bab25170d7555f30",
+    "steps_not_passed": [],
+    "test_counts": {
+     "collected": 3228,
+     "errors": 0,
+     "failed": 0,
+     "passed": 3228,
+     "skipped": 0
+    },
+    "test_step_command": "uv run pytest --junitxml=results/generated/ci/logs/junit.xml",
+    "test_step_command_is_unfiltered_pytest": true,
+    "tier": "full",
+    "tree_clean_before_and_after": true
+   }
+  ],
+  "remote_branch_head_at_harvest": "888beb69f653aeb1b3b4a30112df14af17df563c",
+  "remote_branch_head_was_audited_head_at_harvest": true,
+  "run": {
+   "conclusion": "success",
+   "created_at": "2026-12-08T11:27:30Z",
+   "event": "push",
+   "head_branch": "hillclimb/w25-integrated-malha",
+   "head_sha": "888beb69f653aeb1b3b4a30112df14af17df563c",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/48049938119",
+   "id": 48049938119,
+   "name": "repro",
+   "path": ".github/workflows/repro.yml",
+   "run_attempt": 1,
+   "run_number": 428,
+   "status": "completed",
+   "updated_at": "2026-12-08T12:07:43Z"
+  },
+  "run_is_exact_terminal_success": true
+ },
+ "verifier_omissions_and_dispositions": {
+  "additional_focused_omission_found": "durable in-repository terminal-green audit artifact was absent before this lane",
+  "cutoff_correction_now_implemented_in_successor_artifact": true,
+  "job_aware_correction_now_implemented": true,
+  "omission_is_reporting_evidence_hygiene_not_a_verifier_falsehood": true,
+  "owning_d338_entry_present": true,
+  "shared_path_count_discrepancy_reading": "the verifier says 14 shared non-decision paths; this audit's stated net-diff method recomputes 13, so the exact count/method is a reporting blemish while the overlap qualification itself remains corroborated",
+  "shared_path_count_discrepancy_visible": true,
+  "verifier_names_cutoff_stale_report_handling": true,
+  "verifier_names_job_aware_misclassification": true,
+  "verifier_numbered_item_count": 13
+ },
+ "what": "hostile audit of wave-25 ready integration/verifier evidence, terminal-green cutoff handling, overlap, boundaries and job-aware run classification"
+}

@@ -49,6 +49,9 @@
   "fresh-clone"
  ],
  "other_runs_of_the_commit_not_green": [],
+ "other_runs_of_the_commit_jobs_unobserved": [],
+ "other_runs_of_the_commit_not_shown_green": [],
+ "other_runs_of_the_commit_green": [],
  "failing_tests": [
   "tests.test_final_head_transport::test_the_committed_pin_scope_and_red_final_head_rows_hold",
   "tests.test_lane_closedwave_debt::test_the_record_proves_non_applicability_without_turning_it_into_experiment_evidence"

@@ -6,13 +6,27 @@
     "The exit code is recorded as it was on this machine; for a row outside a tier it is not this record's subject.",
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
-  "paths_changed_outside_this_lane_s_files": [],
+  "paths_changed_outside_this_lane_s_files": [
+    "results/audit/w25_ready_verifier_integration/",
+    "results/ci/final_head_export.py",
+    "results/ci/final_head_tests.py",
+    "results/ci/final_head_tests/w10/FINAL_HEAD_TESTS.json",
+    "results/ci/final_head_tests/w17/FINAL_HEAD_TESTS.json",
+    "results/ci/final_head_tests/w18/FINAL_HEAD_TESTS.json",
+    "results/ci/final_head_tests/w20/FINAL_HEAD_TESTS.json",
+    "results/ci/final_head_tests/w21/FINAL_HEAD_TESTS.json",
+    "results/ci/final_head_tests/w23/FINAL_HEAD_TESTS.json",
+    "results/ci/final_head_tests/w24/FINAL_HEAD_TESTS.json",
+    "scripts/w25_ready_verifier_integration_audit.py",
+    "tests/test_final_head_tests.py",
+    "tests/test_w25_ready_verifier_integration_audit.py"
+  ],
   "rows_probed_at": {
     "ci-receipt-closure-check": "481fa7eb808fa5810dc1afb2750f6920b854c115",
     "closure-endgame-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "external-replication-endgame-check": "888beb69f653aeb1b3b4a30112df14af17df563c",
     "final-head-export-tracking-check": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
-    "final-head-local-check": "a2d9f76f39cd00015d9b98d34c3189fa07b5708c",
+    "final-head-local-check": "888beb69f653aeb1b3b4a30112df14af17df563c",
     "final-head-transport-check": "811a912bd6594648034bf5be738e4c2973ff6bb4",
     "final-head-transport-scope-check": "811a912bd6594648034bf5be738e4c2973ff6bb4",
     "fp-adjudication-blind-workflow-verify": "56ccd8482870a8e249a1a0a82dd2db009d35d915",
@@ -228,7 +242,7 @@
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "results/ci/final_head_export.py": "eeeda565ab420bd95376cbed87d8ae642066aa19"
+        "results/ci/final_head_export.py": "b5d66dbccbf59ff91ff97dd3542956951726d37d"
       },
       "target": "final-head-local-check"
     },

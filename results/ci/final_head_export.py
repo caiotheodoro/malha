@@ -347,7 +347,9 @@ def row_problems(i: int, r: dict, commit: str, tree: str) -> list[str]:
                            "the bundle's commit")
         want = ("green" if tiers and all(t.get("green") and t.get("tests_green") for t in tiers)
                 and h.get("run_conclusion") == "success" and not h.get("jobs_not_succeeded")
-                and not h.get("other_runs_of_the_commit_not_green") and not h.get("failing_tests")
+                and not h.get("other_runs_of_the_commit_not_green")
+                and not h.get("other_runs_of_the_commit_not_shown_green")
+                and not h.get("failing_tests")
                 else "red")
         if h.get("verdict") != want:
             bad.append(f"{n}: the hosted block says {h.get('verdict')} and its tiers, jobs and "
@@ -712,7 +714,8 @@ def _mutations(b: dict, other_commit: str) -> list[tuple[str, dict]]:
         # control remains consistent red and proves nothing.
         row["verdict"] = "green"
         h.update(verdict="green", run_conclusion="success", jobs_not_succeeded=[],
-                 failing_tests=[], other_runs_of_the_commit_not_green=[])
+                 failing_tests=[], other_runs_of_the_commit_not_green=[],
+                 other_runs_of_the_commit_not_shown_green=[])
         for n, t in enumerate(h["tiers"]):
             t["green"] = True
             t["tests_green"] = n != 0

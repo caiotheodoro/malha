@@ -49,6 +49,9 @@
   "fresh-clone"
  ],
  "other_runs_of_the_commit_not_green": [],
+ "other_runs_of_the_commit_jobs_unobserved": [],
+ "other_runs_of_the_commit_not_shown_green": [],
+ "other_runs_of_the_commit_green": [],
  "failing_tests": [
   "tests.test_skip_profile::test_the_gate_holds_here",
   "tests.test_skip_profile::test_the_rendering_is_generated_and_types_no_figure"

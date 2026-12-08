@@ -49,6 +49,9 @@
   "fresh-clone"
  ],
  "other_runs_of_the_commit_not_green": [],
+ "other_runs_of_the_commit_jobs_unobserved": [],
+ "other_runs_of_the_commit_not_shown_green": [],
+ "other_runs_of_the_commit_green": [],
  "failing_tests": [
   "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[0]",
   "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[1]",

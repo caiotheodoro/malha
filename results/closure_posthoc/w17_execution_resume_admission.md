@@ -9,7 +9,7 @@ wave branch.
 - verdict: **`blocked_before_first_candidate_push`**
 - resume now: **False**
 - first unheld precondition: `wave17_branch_at_fixedpoint_candidate`
-- pinned remote observation: `results/closure_posthoc/w17_execution_resume_remote_observation.json`, SHA-256 `6db80952189336f8c148a41b4be9d6f3347aa08404d6a5d318ba334683861ef8`, observed at `2026-12-08T12:51:08Z`
+- pinned remote observation: `results/closure_posthoc/w17_execution_resume_remote_observation.json`, SHA-256 `6a4a81aeda6ed35369ae72bcf8585b2217fd3d7f30bcdd9dbaab019e4e2582d4`, observed at `2026-12-08T18:25:28Z`
 - wave branch `hillclimb/w17-integrated-malha` then advertised `f1caac4fde598019c4f8f1ccfe5b17b289c3f495` (**red_open_head_still_advertised**)
 - fixed-point candidate: `5afbd59db9a6447e36a65735417397c73a844b92`
 - superseded pre-bookkeeping probe preserved as a strict ancestor: **True**

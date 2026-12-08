@@ -11995,7 +11995,7 @@
  ],
  "generated_by": "scripts/owner_external_evidence_deepening.py",
  "input_packet": {
-  "canonical_sha256": "a9c89cc6b658872981a20fa7319d86b1295eec128b31c451bf51e1b023e78499",
+  "canonical_sha256": "d8fd03271227fe0b235f2a1872891a742898b89e8fd0f0f1f189b1c23a95c222",
   "currency_rule": "the committed operator packet must byte-equal the packet rebuilt from the current dossier before this deepening is accepted",
   "generated_by": "scripts/owner_operator_evidence_packet.py",
   "path": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",

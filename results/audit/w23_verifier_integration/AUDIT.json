@@ -1,0 +1,346 @@
+{
+ "audited_scope": {
+  "accepted_lane_count": 10,
+  "ai_attribution_trailer_lines": [],
+  "audit_is_about_exact_pushed_head_not_this_lanes_tree": true,
+  "audited_branch": "hillclimb/w23-integrated-malha",
+  "audited_head": "811a912bd6594648034bf5be738e4c2973ff6bb4",
+  "decision_log_added_lines_in_range": 977,
+  "decision_log_append_only_in_range": true,
+  "decision_log_deleted_lines_in_range": 0,
+  "every_worker_head_is_ancestor": true,
+  "frozen_or_sealed_paths_changed_in_wave23_range": [],
+  "merge_base_is_exactly_wave22_head": true,
+  "merge_lane_order": [
+   "wave17-closure-lawful-endgame",
+   "release-ci-openlayer-receipt-repair",
+   "scientific-measurement-depth-continuation",
+   "wave16-exacthead-localrow-provenance-recovery",
+   "release-hf-exactfinalhead-artifact-alignment",
+   "fp-adjudication-operationalization-blindworkflow",
+   "HEAVY_ALLOWED-container-fullpool-currenthead-evidence",
+   "hosted-container-replication-workflow-readiness",
+   "thirdparty-replication-packet-execution-proof",
+   "lane-aggregation-lawful-experiment-reduction"
+  ],
+  "merge_lane_order_is_reported_acceptance_order": true,
+  "merge_rows": [
+   {
+    "lane": "wave17-closure-lawful-endgame",
+    "merge_commit": "24f78e3d8b0975701c1bc3b23cabb163506127d6",
+    "subject": "Merge remote-tracking branch 'origin/hillclimb/w23/malha-wave17-closure-lawful-endgame' into hillclimb/w23-integrated-malha",
+    "worker_head": "63f4473e6c92248b89b4daa299e05f6052d811d0",
+    "worker_head_is_ancestor_of_audited_head": true
+   },
+   {
+    "lane": "release-ci-openlayer-receipt-repair",
+    "merge_commit": "4c8079a63a71c56545120355460c6037f30dc0fb",
+    "subject": "Merge remote-tracking branch 'origin/hillclimb/w23/malha-release-ci-openlayer-receipt-repair' into hillclimb/w23-integrated-malha",
+    "worker_head": "fca9a682172f376d82d7c10b086c676bea0cf175",
+    "worker_head_is_ancestor_of_audited_head": true
+   },
+   {
+    "lane": "scientific-measurement-depth-continuation",
+    "merge_commit": "e462891dd0e09b09d413198c9ac4f07a88cd5ee4",
+    "subject": "Merge remote-tracking branch 'origin/hillclimb/w23/malha-scientific-measurement-depth-continuation' into hillclimb/w23-integrated-malha",
+    "worker_head": "89e7ac7de69447be5ea1636e10c24d4739e24259",
+    "worker_head_is_ancestor_of_audited_head": true
+   },
+   {
+    "lane": "wave16-exacthead-localrow-provenance-recovery",
+    "merge_commit": "34f6b28e14cbac667d68e83d026c59a52ee09718",
+    "subject": "Merge remote-tracking branch 'origin/hillclimb/w23/malha-wave16-exacthead-localrow-provenance-recovery' into hillclimb/w23-integrated-malha",
+    "worker_head": "fa4715fddfeb349add678dde582288ced3495c95",
+    "worker_head_is_ancestor_of_audited_head": true
+   },
+   {
+    "lane": "release-hf-exactfinalhead-artifact-alignment",
+    "merge_commit": "f89456a712e2344b17f1666d7d9ea4ecaf802c8b",
+    "subject": "Merge remote-tracking branch 'origin/hillclimb/w23/malha-release-hf-exactfinalhead-artifact-alignment' into hillclimb/w23-integrated-malha",
+    "worker_head": "66a9cbba1e66ce5c2750b211e9e0f438a94b65e5",
+    "worker_head_is_ancestor_of_audited_head": true
+   },
+   {
+    "lane": "fp-adjudication-operationalization-blindworkflow",
+    "merge_commit": "c9722bfecd2e6e8a0b1d5ee3d145e6df8a01160d",
+    "subject": "Merge remote-tracking branch 'origin/hillclimb/w23/malha-fp-adjudication-operationalization-blindworkflow' into hillclimb/w23-integrated-malha",
+    "worker_head": "40616244275ccdaadf9502dce41ba86604bc3a25",
+    "worker_head_is_ancestor_of_audited_head": true
+   },
+   {
+    "lane": "HEAVY_ALLOWED-container-fullpool-currenthead-evidence",
+    "merge_commit": "c539062db0672c6ba653881c0f9c09b2c1849063",
+    "subject": "Merge remote-tracking branch 'origin/hillclimb/w23/malha-HEAVY_ALLOWED-container-fullpool-currenthead-evidence' into hillclimb/w23-integrated-malha",
+    "worker_head": "2427b747ab2d96bd864dc78290c2f232ecf68470",
+    "worker_head_is_ancestor_of_audited_head": true
+   },
+   {
+    "lane": "hosted-container-replication-workflow-readiness",
+    "merge_commit": "e0bafa49bd85dff771a4936af68ef437915548ce",
+    "subject": "Merge remote-tracking branch 'origin/hillclimb/w23/malha-hosted-container-replication-workflow-readiness' into hillclimb/w23-integrated-malha",
+    "worker_head": "d2847b69cb4d9d0be3daf2684a4dd0e4250a0474",
+    "worker_head_is_ancestor_of_audited_head": true
+   },
+   {
+    "lane": "thirdparty-replication-packet-execution-proof",
+    "merge_commit": "d06d72082d1f06f59affef9521040f5931d2375c",
+    "subject": "Merge remote-tracking branch 'origin/hillclimb/w23/malha-thirdparty-replication-packet-execution-proof' into hillclimb/w23-integrated-malha",
+    "worker_head": "e3b7b809dfbd747e1dc9467a760434fe37632d79",
+    "worker_head_is_ancestor_of_audited_head": true
+   },
+   {
+    "lane": "lane-aggregation-lawful-experiment-reduction",
+    "merge_commit": "56ccd8482870a8e249a1a0a82dd2db009d35d915",
+    "subject": "Merge remote-tracking branch 'origin/hillclimb/w23/malha-lane-aggregation-lawful-experiment-reduction' into hillclimb/w23-integrated-malha",
+    "worker_head": "3df0b82c666b11ec38f2ffad95a8a16d8118c9b8",
+    "worker_head_is_ancestor_of_audited_head": true
+   }
+  ],
+  "range_author_committer_identity_count": 1,
+  "range_author_committer_identity_sha256_12": [
+   "8682eed3e1fa"
+  ],
+  "range_commits": 28,
+  "range_deletions": 807,
+  "range_files_changed_by_numstat": 139,
+  "range_insertions": 15442,
+  "range_merge_commits": 10,
+  "readme_changed_in_wave23_range": [],
+  "wave22_head": "76a3876505b24e3b76c41c9696735d62ab21eb9f"
+ },
+ "container_reproduction_boundaries": {
+  "container_boundary_holds": true,
+  "hosted_intake_boundary": {
+   "is_container_pool_reproduction": false,
+   "is_full_pool_reproduction": false,
+   "is_hosted_container_execution": false,
+   "is_owner_action_or_default_branch_change": false,
+   "is_third_party_execution": false,
+   "is_workflow_dispatch": false,
+   "proves_registration_impossible_after_observation": false
+  },
+  "hosted_intake_execution_state": "not_executed_no_hosted_container_replication_evidence",
+  "reading": "The wave-22 full-pool result is real only as bounded one-machine local exact-commit evidence; hosted, third-party, other-machine and wave-23 portability remain absent",
+  "thirdparty_proof_boundary": {
+   "capture_or_intake_proof_repairs_container_debt": false,
+   "external_attestation_present": false,
+   "external_evidence_fabricated": false,
+   "readiness_is_execution": false,
+   "rehearsal_is_independent_execution_evidence": false,
+   "sample_receipt_is_not_full_pool_evidence": true,
+   "schema_validity_is_not_verification": true,
+   "third_party_execution": false
+  },
+  "wave22_local_boundary": {
+   "extends_to_later_commits": false,
+   "extends_to_other_machines": false,
+   "is_exact_wave22_full_pool_local_container_reproduction": true,
+   "is_hosted_execution": false,
+   "is_third_party_execution": false,
+   "sample_evidence_generalized_to_full_pool": false
+  },
+  "wave22_local_execution_state": "executed_local_full_reproduced",
+  "wave22_local_reference_commit": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
+  "wave22_local_reference_is_wave22_head": true
+ },
+ "corrections_in_this_lane": {
+  "closedwave_debt_outputs_current": true,
+  "closedwave_record_no_longer_freezes_live_placement": true,
+  "closedwave_test_distinguishes_suite_from_worker_debt": true,
+  "d315_entry_present": true,
+  "d315_explicitly_corrects_checkpoint_overlap_framing": true,
+  "d315_names_audited_head_and_red": true,
+  "frozen_base_advanced_to_audited_wave23_head": true,
+  "frozen_or_sealed_content_unchanged_by_this_lane": true,
+  "generated_and_classification_corrections_current": true,
+  "measurement_depth_decision_present": true,
+  "reading": "Correction means current generated bytes, accurate live/historical placement semantics and portable red evidence; it does not make the audited head green",
+  "smallest_corrections_implemented": true,
+  "transport_pin_count": 3,
+  "transport_scope_current": true,
+  "wave23_red_evidence_stored": true,
+  "wave23_red_pin_present": true
+ },
+ "decision": "D315",
+ "depends_on_head": true,
+ "exact_red_classification": {
+  "all_non_test_steps_passed_in_both_receipts": true,
+  "completed_failure_exactly_once": true,
+  "conclusion": "failure",
+  "evidence_file": "results/ci/final_head_tests/w23/FINAL_HEAD_TESTS.json",
+  "exact_head_is_red_not_green": true,
+  "failing_tests": [
+   "tests.test_final_head_transport::test_the_committed_pin_scope_and_red_final_head_rows_hold",
+   "tests.test_lane_closedwave_debt::test_the_record_proves_non_applicability_without_turning_it_into_experiment_evidence"
+  ],
+  "failing_tests_are_the_verified_two": true,
+  "jobs_not_succeeded": [
+   "fresh-clone-tex",
+   "fresh-clone"
+  ],
+  "privacy_provenance_frozen_steps": {
+   "extended": {
+    "frozen_gate": "passed",
+    "privacy_gate": "passed",
+    "provenance_gate": "passed"
+   },
+   "full": {
+    "frozen_gate": "passed",
+    "privacy_gate": "passed",
+    "provenance_gate": "passed"
+   }
+  },
+  "reading": "The hosted classification is terminal exact-head red logical-test evidence; the non-test privacy, provenance and frozen gates passed in both tiers",
+  "run_attempt": 1,
+  "run_id": 47789911563,
+  "status": "completed",
+  "tests_verdict": "red",
+  "tiers": [
+   {
+    "collected": 3140,
+    "commit": "811a912bd6594648034bf5be738e4c2973ff6bb4",
+    "errors": 0,
+    "failed": 2,
+    "passed": 3136,
+    "receipt_stored": true,
+    "sha256": "8f7744845816101715da3db77fa298788dac91bf43fd0d4192fff4be937d2639",
+    "skipped": 2,
+    "steps_not_passed": [
+     "test"
+    ],
+    "tier": "extended"
+   },
+   {
+    "collected": 3140,
+    "commit": "811a912bd6594648034bf5be738e4c2973ff6bb4",
+    "errors": 0,
+    "failed": 2,
+    "passed": 3138,
+    "receipt_stored": true,
+    "sha256": "9000318fb6ff46a01d4e4c682c6bb23acd89f542ba3c65445308d3c1d2781206",
+    "skipped": 0,
+    "steps_not_passed": [
+     "test"
+    ],
+    "tier": "full"
+   }
+  ],
+  "verdict": "final_head_run_red_stored"
+ },
+ "findings": [
+  {
+   "closed_here": false,
+   "id": "wave23_exact_head_validation_red",
+   "severity": "blocking_validation",
+   "state": "terminal hosted failure of the exact audited head; portable red evidence is now stored"
+  },
+  {
+   "closed_here": true,
+   "id": "d307_transport_scope_stale",
+   "severity": "blocking_generated_fixedpoint",
+   "state": "reproduced at the audited head; regenerated by the owning program here"
+  },
+  {
+   "closed_here": true,
+   "id": "d313_closedwave_classification_contradiction",
+   "severity": "blocking_logical_test",
+   "state": "reproduced at the audited head; live suite placement and pinned historical non-applicability are distinguished here"
+  },
+  {
+   "closed_here": true,
+   "id": "measurement_depth_decision_traceability_missing",
+   "severity": "traceability",
+   "state": "top-level D306 metadata is added through the owning generator here"
+  },
+  {
+   "closed_here": true,
+   "id": "accepted_checkpoints_not_independent_science",
+   "severity": "scope",
+   "state": "ten lane heads are ancestors, but the checkpoints overlap evidence/post-hoc work; D315 makes that explicit"
+  },
+  {
+   "closed_here": false,
+   "id": "container_reproduction_debt_substantial",
+   "severity": "evidence_gap",
+   "state": "bounded local wave-22 evidence exists; hosted, third-party, other-machine and wave-23 evidence remain absent"
+  },
+  {
+   "closed_here": false,
+   "id": "owner_decisions_and_adjudication_open",
+   "severity": "owner_decision",
+   "state": "no owner decision, attestation, upload, release or human adjudication exists"
+  },
+  {
+   "closed_here": true,
+   "id": "integration_report_mapping_and_command_omissions",
+   "severity": "reporting_discipline",
+   "state": "finding-11 mapping and exact focused pytest command lines remain absent from the external integration report but are disclosed here"
+  },
+  {
+   "closed_here": false,
+   "id": "no_exact_green_validation_of_audited_or_repaired_head",
+   "severity": "evidence_gap",
+   "state": "red evidence is not validation; this lane owes exact-head validation to integration"
+  },
+  {
+   "closed_here": true,
+   "id": "frozen_privacy_provenance_cleanliness",
+   "severity": "boundary_check",
+   "state": "frozen diff is empty, exact-head hosted privacy/provenance/frozen steps passed in both tiers, and wave-23 previous-head bookkeeping is appended here"
+  }
+ ],
+ "generated_defects_at_audited_head": {
+  "exactly_the_two_verified_blocking_defects": true,
+  "integration_and_verifier_omissions_at_audited_head": {
+   "d314_explicitly_calls_accepted_checkpoints_overlapping": false,
+   "d314_says_each_checkpoint_is_not_a_new_registered_measurement": true,
+   "measurement_depth_has_top_level_decision": false,
+   "measurement_depth_top_level_decision_missing": true,
+   "verifier_claim_that_d314_states_checkpoint_overlap_is_too_strong": true
+  },
+  "lane_closedwave_debt": {
+   "contradiction_reproduced": true,
+   "historical_record_says_both_remain_worker_only": true,
+   "revenue_lane_placement_at_audited_head": "suite",
+   "slot_lane_placement_at_audited_head": "worker_only",
+   "test_still_requires_every_target_worker_only": true
+  },
+  "reading": "The verifier's red classification is reproduced as logical generated/test debt, not environmental failure; two smaller traceability/framing omissions are also visible",
+  "transport_scope": {
+   "committed_scope_is_rendering_of_all_pins": false,
+   "committed_scope_sha256": "88940019b1b9678757cca508c4c77730b67284a8dc947d07df74ed27a82a53fa",
+   "expected_missing_pin_is_exactly_d307_addition": true,
+   "invalid_pinned_observations": [],
+   "pinned_observations": [
+    "0bd8fb03f46aabee.json",
+    "6f9c723da3f95358.json",
+    "c93dccad6dcfbffc.json"
+   ],
+   "rendered_scope_sha256": "6a48909627ede8a7f25bf57c8fa0f99ef68a1a1efebc48c0327fea3949117654",
+   "scope_table_missing_pins": [
+    "0bd8fb03f46aabee.json"
+   ]
+  }
+ },
+ "lane": "adversarial-w23-verifier-integration-audit",
+ "owner_boundaries": {
+  "github_release_created": false,
+  "huggingface_uploaded": false,
+  "no_attestation_supplied": true,
+  "owner_boundary_holds": true,
+  "owner_decision_files_present": [],
+  "owner_decision_made": false,
+  "owner_items_not_decided": true,
+  "reading": "Owner questions, attestations, uploads and adjudication remain open",
+  "upload_performed": false
+ },
+ "reporting_omissions": {
+  "external_verifier_and_integration_reports_are_not_repository_evidence": true,
+  "integration_report_exact_focused_pytest_command_lines_absent": true,
+  "integration_report_wave22_mapping_omits_finding_11": true,
+  "omission_source": "typed from the authoritative wave-23 independent verifier report; this audit does not treat the external reports as repository evidence",
+  "reading": "These are reporting-discipline omissions, not scientific defects; committing this audit makes the omission visible without inventing the missing command lines"
+ },
+ "schema": "malha-w23-verifier-integration-audit/1",
+ "status": "post_hoc"
+}

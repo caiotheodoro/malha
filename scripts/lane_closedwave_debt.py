@@ -212,10 +212,13 @@ def build(root: Path = ROOT) -> dict:
                     "to the entry-program bytes at that head. Re-running the wave-16 pair would measure superseded "
                     "programs, so no focused closed-head experiment could honestly be recorded from this state."),
                 "false_promotion_refused": (
-                    "neither target is promoted; both remain worker-only until an experiment record applicable "
-                    "to their current recipe and entry-program bytes says holds_at_both"),
+                    "this record promotes neither target and is not evidence for any later placement; at the pin "
+                    "both targets lacked a current-byte closed-wave experiment. Later suite placement may rest on "
+                    "independent suite coverage, while closed-head-tier placement still requires an applicable "
+                    "experiment record saying holds_at_both"),
                 "future_evidence": (
-                    "once a wave containing the unchanged entry-program bytes has closed, run "
+                    "if a future placement requires D202 closed-head evidence for either target, once a wave "
+                    "containing the unchanged entry-program bytes has closed, run "
                     "`make lane-check-tier-experiment RECEIPT_COMMIT=<that wave's receipt commit> "
                     "CLOSED_HEAD=<that wave's closed head> ONLY=\"slot-handover-rehearsal-check "
                     "revenue-field-cascade-check\" MERGE=1`, refresh the lane-tier build, and only then let "
@@ -249,14 +252,15 @@ def render(rec: dict) -> str:
         rows = ", ".join(
             f"`{r['verdict']}` in `{Path(r['record']).name}`"
             for r in t["committed_experiment_rows_at_pin"]) or "none"
-        consequence = ("remains worker-only; no promotion" if not t["applicable_holds_at_both_at_pin"]
-                       else "promotion evidence exists")
+        consequence = ("no current-byte closed-wave experiment at the pin" if not t["applicable_holds_at_both_at_pin"]
+                       else "promotion evidence exists at the pin")
         lines.append(f"| `{t['target']}` | {rows} | "
                      f"{'yes' if t['applicable_holds_at_both_at_pin'] else 'no'} | {consequence} |")
     lines += ["",
               ("The first future closed wave whose commits contain the unchanged entry-program bytes is the "
-               "earliest point at which the focused two-commit experiment can exist. Until its record says "
-               "`holds_at_both` for current bytes, the worker-only placement is the honest one."), "",
+               "earliest point at which the focused two-commit experiment can exist. This pinned record does not "
+               "freeze later lane placement: independent suite coverage may lawfully move a target to the suite, "
+               "while closed-head-tier placement still requires a record saying `holds_at_both` for current bytes."), "",
               "## Limits", ""]
     lines += [f"- {x}" for x in rec["limits"]]
     return "\n".join(lines) + "\n"

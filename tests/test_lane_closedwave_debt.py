@@ -76,6 +76,10 @@ def test_the_record_proves_non_applicability_without_turning_it_into_experiment_
     # and the check is not in it; nor does a worker-only justification await one for it.
     assert tier_row["placement"] != lt.CLOSED
     assert "revenue-field-cascade-check" not in lt.WORKER_JUSTIFICATIONS
+    refusal = rec["reading"]["false_promotion_refused"]
+    assert "this record promotes neither target" in refusal
+    assert "Later suite placement may rest on independent suite coverage" in refusal
+    assert "closed-head-tier placement still requires" in refusal
 
 
 def test_a_changed_or_false_record_is_refused():

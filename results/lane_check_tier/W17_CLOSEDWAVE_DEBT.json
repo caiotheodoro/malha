@@ -14,8 +14,8 @@
   "reading": {
     "applicable_current_byte_experiment_missing_at_pin": true,
     "closed_wave_pair_missing_at_pin": true,
-    "false_promotion_refused": "neither target is promoted; both remain worker-only until an experiment record applicable to their current recipe and entry-program bytes says holds_at_both",
-    "future_evidence": "once a wave containing the unchanged entry-program bytes has closed, run `make lane-check-tier-experiment RECEIPT_COMMIT=<that wave's receipt commit> CLOSED_HEAD=<that wave's closed head> ONLY=\"slot-handover-rehearsal-check revenue-field-cascade-check\" MERGE=1`, refresh the lane-tier build, and only then let the static promotion rule act",
+    "false_promotion_refused": "this record promotes neither target and is not evidence for any later placement; at the pin both targets lacked a current-byte closed-wave experiment. Later suite placement may rest on independent suite coverage, while closed-head-tier placement still requires an applicable experiment record saying holds_at_both",
+    "future_evidence": "if a future placement requires D202 closed-head evidence for either target, once a wave containing the unchanged entry-program bytes has closed, run `make lane-check-tier-experiment RECEIPT_COMMIT=<that wave's receipt commit> CLOSED_HEAD=<that wave's closed head> ONLY=\"slot-handover-rehearsal-check revenue-field-cascade-check\" MERGE=1`, refresh the lane-tier build, and only then let the static promotion rule act",
     "kind": "principled_non_applicability",
     "statement": "The D202 experiment is defined on the receipt commit and closed head of one closed wave. At the pinned wave-17 integrated head, wave 17 had no receipts_closed ledger event and no closing record, while the committed holds-at-both rows for these targets were not applicable to the entry-program bytes at that head. Re-running the wave-16 pair would measure superseded programs, so no focused closed-head experiment could honestly be recorded from this state."
   },

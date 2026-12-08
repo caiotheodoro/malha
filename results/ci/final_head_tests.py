@@ -149,7 +149,7 @@ RED_FINAL_HEADS = {
     "w23": {"branch": "hillclimb/w23-integrated-malha",
             "final_head": "811a912bd6594648034bf5be738e4c2973ff6bb4",
             "run_id": 47789911563,
-            "disclosed_in": "D315"},
+            "disclosed_in": "D317"},
 }
 
 

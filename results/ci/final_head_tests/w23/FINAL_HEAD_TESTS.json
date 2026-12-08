@@ -9,8 +9,8 @@
  "final_head_content_tree_sha256": "186ffeaa17004aec1a218563c40d12c5fbc212f50581cfe6fd6388e523614349",
  "observation": {
   "file": "results/ci/final_head_tests/w23/final_push_observation.json",
-  "sha256": "8c9ab225fedc84f445db05ecefd970e8e94f73271239222531137d01d97bef7c",
-  "observed_at_utc": "2026-12-08T05:55:54Z",
+  "sha256": "12b7b2a9d47cb31257b0e5079510508a694f97364d6b1f2272a709ae58192242",
+  "observed_at_utc": "2026-12-08T05:56:09Z",
   "remote_head_of_branch_at_observation": "811a912bd6594648034bf5be738e4c2973ff6bb4"
  },
  "run": {

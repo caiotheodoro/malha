@@ -39,6 +39,7 @@ SCRIPT = "scripts/posthoc_h5_measurement_depth.py"
 SCHEMA = "malha-v23-posthoc-h5-measurement-depth-1"
 DECISION = "D306"
 LANE = "scientific-measurement-depth-continuation"
+DECISION = "D306"
 OUT_DIR = REPO / "results" / "v23_h5_measurement_depth"
 OUT = OUT_DIR / "measurement_depth.json"
 SUMMARY = OUT_DIR / "SUMMARY.md"
@@ -763,6 +764,7 @@ def build() -> dict:
         "decision": DECISION,
         "generated_by": SCRIPT,
         "lane": LANE,
+        "decision": DECISION,
         "status": "post_hoc",
         "evidential_status": "exploratory",
         "not_a_registered_reading": ("No registered point, interval, verdict or scientific status moves. "

@@ -27,8 +27,8 @@ OUT_DIR = ROOT / "results" / "closure_posthoc"
 JSON_PATH = OUT_DIR / "w17_candidate_push_endgame.json"
 MD_PATH = OUT_DIR / "w17_candidate_push_endgame.md"
 
-DECISION = "D304"
-SCHEMA = "malha-w17-candidate-push-endgame/2"
+DECISION = "D315"
+SCHEMA = "malha-w17-candidate-push-endgame/3"
 WAVE = "w17"
 WAVE_BRANCH = "hillclimb/w17-integrated-malha"
 WAVE_REF = f"refs/heads/{WAVE_BRANCH}"
@@ -37,6 +37,7 @@ RED_OPEN_HEAD = "f1caac4fde598019c4f8f1ccfe5b17b289c3f495"
 BASE = "12434422b230c4c2fd244ee0775c91ddc9e9e42e"
 W21_INTEGRATED_HEAD = "16671503b1ac61336ab27584fafa1973010d8dcc"
 W22_INTEGRATED_HEAD = "76a3876505b24e3b76c41c9696735d62ab21eb9f"
+W23_INTEGRATED_HEAD = "811a912bd6594648034bf5be738e4c2973ff6bb4"
 CONTROL_SURFACE_EXACT = ("Makefile", "docs/DECISIONS.md", "pyproject.toml", "uv.lock")
 CONTROL_SURFACE_PREFIXES = (".github/", "scripts/", "tests/")
 BLOCKING_PUSH_COMMAND = "git push origin HEAD:refs/heads/hillclimb/w17-integrated-malha"
@@ -306,6 +307,13 @@ def collect() -> tuple[dict, list[str]]:
         "wave22_integrated_head_is_descendant_of_candidate": is_ancestor(
             CANDIDATE, W22_INTEGRATED_HEAD
         ),
+        "wave23_integrated_head_present": adm.has_commit(W23_INTEGRATED_HEAD),
+        "wave23_integrated_head_is_ancestor_of_this_worktree": is_ancestor(
+            W23_INTEGRATED_HEAD, git_text("rev-parse", "HEAD").strip()
+        ),
+        "wave23_integrated_head_is_descendant_of_candidate": is_ancestor(
+            CANDIDATE, W23_INTEGRATED_HEAD
+        ),
     }
     for key in (
         "candidate_present",
@@ -320,6 +328,9 @@ def collect() -> tuple[dict, list[str]]:
         "wave22_integrated_head_present",
         "wave22_integrated_head_is_ancestor_of_this_worktree",
         "wave22_integrated_head_is_descendant_of_candidate",
+        "wave23_integrated_head_present",
+        "wave23_integrated_head_is_ancestor_of_this_worktree",
+        "wave23_integrated_head_is_descendant_of_candidate",
     ):
         if not object_facts[key]:
             problems.append(f"{key} is false")
@@ -333,6 +344,11 @@ def collect() -> tuple[dict, list[str]]:
     wave22_move = diff_summary(CANDIDATE, W22_INTEGRATED_HEAD)
     control_surface_paths = sorted(
         x["path"] for x in wave22_move["files"] if control_surface(x["path"])
+    )
+    wave23_ledger = ledger_summary(W23_INTEGRATED_HEAD)
+    wave23_move = diff_summary(CANDIDATE, W23_INTEGRATED_HEAD)
+    wave23_control_surface_paths = sorted(
+        x["path"] for x in wave23_move["files"] if control_surface(x["path"])
     )
     head = git_text("rev-parse", "HEAD").strip()
     head_is_candidate = head == CANDIDATE
@@ -446,6 +462,34 @@ def collect() -> tuple[dict, list[str]]:
                 "results_ci_python_files": True,
                 "changed_count": len(control_surface_paths),
                 "changed_paths": control_surface_paths,
+            },
+            "certified_descendant_input_filename_candidates": certification_candidates,
+            "accepted_as_certified_fixedpoint_descendant_by_this_gate": False,
+            "substitutes_for_exact_candidate_push": False,
+            "exact_head_green_evidence_transfers_to_wave17_closure": False,
+            "reason_code": (
+                "candidate_descendant_changes_fixedpoint_control_surfaces_"
+                "and_no_certification_input_exists"
+            ),
+        },
+        "wave23_reevaluation": {
+            "wave23_integrated_head": W23_INTEGRATED_HEAD,
+            "wave23_integrated_head_is_ancestor_of_this_worktree": object_facts[
+                "wave23_integrated_head_is_ancestor_of_this_worktree"
+            ],
+            "wave23_integrated_head_is_descendant_of_candidate": object_facts[
+                "wave23_integrated_head_is_descendant_of_candidate"
+            ],
+            "wave17_ledger_bytes_equal_candidate_at_wave23": (
+                wave23_ledger["sha256"] == candidate_ledger["sha256"]
+            ),
+            "candidate_to_wave23_diff": compact_diff(wave23_move),
+            "fixedpoint_control_surface_changes": {
+                "exact_paths": list(CONTROL_SURFACE_EXACT),
+                "prefixes": list(CONTROL_SURFACE_PREFIXES),
+                "results_ci_python_files": True,
+                "changed_count": len(wave23_control_surface_paths),
+                "changed_paths": wave23_control_surface_paths,
             },
             "certified_descendant_input_filename_candidates": certification_candidates,
             "accepted_as_certified_fixedpoint_descendant_by_this_gate": False,
@@ -636,6 +680,21 @@ decision-file rule, and the certification-input filename tripwire finds
 **{len(wave22['certified_descendant_input_filename_candidates'])}** candidates. Exact-head
 green evidence for a later integration does not transfer into wave-17 closure:
 **{wave22['exact_head_green_evidence_transfers_to_wave17_closure']}**.
+
+## Why the wave-23 descendant does not substitute either
+
+The wave-23 integrated head this lane descends from is also a descendant of the
+fixed-point candidate: **{data['wave23_reevaluation']['wave23_integrated_head_is_descendant_of_candidate']}**.
+The wave-17 ledger bytes there still equal the candidate ledger:
+**{data['wave23_reevaluation']['wave17_ledger_bytes_equal_candidate_at_wave23']}**.
+Those facts again are lineage and preservation facts, not certification. The
+candidate-to-wave-23 move changes
+**{data['wave23_reevaluation']['fixedpoint_control_surface_changes']['changed_count']}**
+fixed-point control or validation surfaces under the same conservative rule, and
+the certification-input filename tripwire finds
+**{len(data['wave23_reevaluation']['certified_descendant_input_filename_candidates'])}**
+candidates. The wave-23 descendant is not a substitute for the exact candidate
+push: **{data['wave23_reevaluation']['substitutes_for_exact_candidate_push']}**.
 
 ## Lawful action lattice
 

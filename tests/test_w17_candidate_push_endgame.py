@@ -78,6 +78,33 @@ def test_wave22_descendant_non_substitution_is_machine_visible() -> None:
     assert wave22["exact_head_green_evidence_transfers_to_wave17_closure"] is False
 
 
+def test_wave23_descendant_non_substitution_is_machine_visible() -> None:
+    data = artifact()
+    assert data["schema"] == "malha-w17-candidate-push-endgame/3"
+    assert data["decision"] == "D315"
+    wave23 = data["wave23_reevaluation"]
+    assert wave23["wave23_integrated_head"] == "811a912bd6594648034bf5be738e4c2973ff6bb4"
+    assert wave23["wave23_integrated_head_is_descendant_of_candidate"] is True
+    assert wave23["wave23_integrated_head_is_ancestor_of_this_worktree"] is True
+    assert wave23["wave17_ledger_bytes_equal_candidate_at_wave23"] is True
+    assert wave23["candidate_to_wave23_diff"]["commits"] == 201
+    assert wave23["candidate_to_wave23_diff"]["merge_commits"] == 39
+    assert wave23["candidate_to_wave23_diff"]["file_count"] == 303
+    assert wave23["candidate_to_wave23_diff"]["frozen_or_sealed_paths"] == []
+    control = wave23["fixedpoint_control_surface_changes"]
+    assert control["results_ci_python_files"] is True
+    assert control["changed_count"] == 78
+    assert "scripts/release_ordering.py" in control["changed_paths"]
+    assert "scripts/thirdparty_execution_proof.py" in control["changed_paths"]
+    assert "scripts/w17_candidate_push_endgame.py" in control["changed_paths"]
+    assert "tests/test_w17_candidate_push_endgame.py" in control["changed_paths"]
+    assert "Makefile" in control["changed_paths"]
+    assert wave23["certified_descendant_input_filename_candidates"] == []
+    assert wave23["accepted_as_certified_fixedpoint_descendant_by_this_gate"] is False
+    assert wave23["substitutes_for_exact_candidate_push"] is False
+    assert wave23["exact_head_green_evidence_transfers_to_wave17_closure"] is False
+
+
 def test_lawful_action_lattice_leaves_worker_with_evidence_only() -> None:
     lattice = artifact()["lawful_action_lattice"]
     renew = lattice["reobserve_remote_refs_and_regenerate_posthoc_evidence"]
@@ -145,6 +172,8 @@ def test_rendering_keeps_blocker_overlap_and_negative_evidence_visible() -> None
     assert "| `results/ci/validation_receipt.json` | True | False | False |" in text
     assert "not a close, not validation, not a push, not a rollback" in text
     assert "Why the wave-22 descendant does not substitute" in text
+    assert "Why the wave-23 descendant does not substitute either" in text
     assert "Lawful action lattice" in text
     assert "changes\n**60** fixed-point control" in text
+    assert "candidate-to-wave-23 move changes\n**78**" in text
     assert "push this worker head to wave 17: lawful **False**" in text

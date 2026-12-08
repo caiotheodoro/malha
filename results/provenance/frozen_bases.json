@@ -118,6 +118,11 @@
    "ref": "hillclimb/w22-integrated-malha",
    "wave": 22,
    "commit": "76a3876505b24e3b76c41c9696735d62ab21eb9f"
+  },
+  {
+   "ref": "hillclimb/w23-integrated-malha",
+   "wave": 23,
+   "commit": "811a912bd6594648034bf5be738e4c2973ff6bb4"
   }
  ]
 }

@@ -1501,13 +1501,17 @@ def cmd_journal(a) -> int:
 RUN_ID: str | None = None  # set by cmd_run for a real run; every journal row carries it
 
 
-def journal(row: dict) -> None:
+def journal(row: dict, ts: str | None = None) -> None:
     """One line per event, appended with a single write so that invocations
-    running side by side on different cells do not interleave inside a line."""
+    running side by side on different cells do not interleave inside a line.
+    The stamp is the real wall clock unless `ts` is given: a command whose
+    clock is injected (window --now) passes its logical time so that the row
+    it writes is read by `window_state` at the time the command acted, not at
+    the unrelated moment the machine happened to run (D327)."""
     p = REPO / JOURNAL
     p.parent.mkdir(parents=True, exist_ok=True)
     rid = {"run_id": RUN_ID} if RUN_ID else {}
-    line = json.dumps({"ts_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    line = json.dumps({"ts_utc": ts or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                        **rid, **row}, sort_keys=True) + "\n"
     with p.open("a") as f:
         f.write(line)
@@ -2052,8 +2056,14 @@ def cmd_window(a, probe_fn=probe_detail, now=time.time, sleep=time.sleep) -> int
     code, results = EXIT_OK, []
     for (model, url), cells in targets.items():
         row = _probe_row(probe_fn(model, url))
+        # D327: the row is stamped with the command's logical clock (the
+        # injected --now, advanced by the bounded wait), not the unrelated
+        # wall clock of the machine. With the default clock this is the same
+        # instant to the second; with an injected clock the episode logic of
+        # `window_state` stays a function of the committed rows alone.
         journal({"event": "window_probe", "cells": cells, "probe_model": model,
-                 "head": _head(), **({"waited_s": waited} if waited is not None else {}), **row})
+                 "head": _head(), **({"waited_s": waited} if waited is not None else {}), **row},
+                ts=_iso(t))
         results.append({"model": model, "cells": cells, **row})
         if row["probe_http"] == 429:
             code = EXIT_QUOTA

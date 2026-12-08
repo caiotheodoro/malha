@@ -24391,3 +24391,63 @@ the wave-23 integrated head. Reversal does not erase or rewrite stored red or
 green evidence as evidence, close or validate any wave, execute reproduction or
 an experiment, adjudicate a false positive, make an owner decision, or perform a
 release, tag, upload, publication or pull-request action.
+
+## D327 — wave-25 lane `quota-clockisolation-missingcells-repair` — POST HOC: the window-probe journal stamp is the command's logical clock, so the missing-cells quota ledger is a function of committed rows rather than the machine's wall-clock date (2026-12-08)
+
+Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
+under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. Nothing under `results/v2/` or
+`results/v22/` is changed. No agent episode was run or rescored, no provider
+was called, no owner decision file was written, nothing was tagged, uploaded,
+submitted or opened as a pull request, and no registered point, interval,
+decision or status changes. This entry neither closes wave 17 nor any release,
+reproduction, owner or adjudication debt, and it manufactures no evidence.
+
+- **The defect.** The wave-24 independent verifier found the exact integrated
+  head terminally red in both hosted tiers, one of the five failures being
+  `tests/test_v22_missing_cells_quota.py::test_wait_within_the_bound_sleeps_once_until_the_later_bound_then_asks_once`.
+  The test builds synthetic quota statements around `2026-12-08T00:00:00Z` and
+  injects the command clock through `--now`, but `journal()` stamped every row
+  with the real wall clock (`scripts/v22_missing_cells.py`). Once real time
+  passed the synthetic timestamps, the successful probe row written inside the
+  test was stamped later than the synthetic statements; `window_episodes`
+  then read the synthetic episode as dead (a success strictly after its last
+  statement), `window_verdict` had no live episode and returned
+  `open_unknown` where the test expects `statement_expired`. The defect is a
+  latent test-isolation flaw exposed by the date, not a wave-24 regression:
+  neither the script nor the test changed in wave 24. It does not heal itself;
+  every later day makes it more red, not less.
+- **The repair.** The clock is injected at the boundary where the wall clock
+  used to leak in. `journal()` accepts an optional explicit stamp and remains
+  wall-clock-stamped everywhere else. `cmd_window` stamps its `window_probe`
+  rows with the command's logical clock: the injected `--now`, advanced by
+  the bounded wait — exactly the instant the command acts as far as the
+  ledger is concerned. With the default clock this is the same wall instant
+  to the second, so production behavior is unchanged; with an injected clock
+  the episode logic of `window_state` is again a function of the committed
+  rows alone, which is what the episode machinery (`live` ends only on a
+  strictly later success stamp, D142/D147) already assumes of its inputs.
+  The stamp semantics are documented at both seams.
+- **No expectation weakening.** Every assertion of the failing test is kept,
+  and one is added: the probe row's `ts_utc` is now asserted to be exactly
+  the logical probe instant `2026-12-07T00:01:00Z`, locking the isolation
+  against regression. No check, gate, negative control or test was removed
+  or loosened; no generated artifact needed regeneration because no committed
+  artifact is produced by the probe path — committed journal rows under
+  `results/v22/` are untouched history and are read exactly as before.
+- **Scope boundary.** Only the window-probe path mixed an injectable command
+  clock with synthetic future-dated statements. The run path (`cmd_run`)
+  journals real-time rows of real runs and its tests do not depend on
+  synthetic future dates; it is unchanged. The pre-existing environmental
+  failure of `tests/test_v22_missing_cells_e2e.py` in a worker clone without
+  an installed `malha` package is not this defect, is reproduced identically
+  at the unmodified base, and is left to integration validation in a provisioned
+  environment. No broad suite, multi-shard mutation test or heavy validation
+  was run in the worker phase.
+
+Reversal clause: revert this lane's commits and this entry, restoring the
+wall-clock stamp of the probe rows. Reversal does not erase or rewrite stored
+red or green evidence as evidence, close or validate any wave, execute
+reproduction or an experiment, adjudicate a false positive, make an owner
+decision, or perform a release, tag, upload, publication or pull-request
+action.

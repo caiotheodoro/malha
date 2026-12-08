@@ -77,6 +77,7 @@
         fp-adjudication-blind-workflow-cascade-preview fp-adjudication-blind-workflow-owner-packet \
         fp-adjudication-humanpacket-ops fp-adjudication-humanpacket-ops-check fp-adjudication-humanpacket-ops-verify \
         fp-adjudication-humanpacket-custody-event fp-adjudication-humanpacket-scan-packet fp-adjudication-humanpacket-export \
+        owner-fp-hf-endgame owner-fp-hf-endgame-check \
         seed521-design seed521-design-check \
         coverage-design coverage-design-check \
         seed521-overlay seed521-overlay-check seed521-overlay-world \
@@ -1355,6 +1356,12 @@ owner-decision-dossier:  ## D241/D244/D262/D275: write the consolidated owner-de
 owner-decision-dossier-check:  ## D241/D244/D262/D275: regenerate in memory and byte-check the dossier, rendering, fixed-point rehearsal and operator external-evidence packet; verify stable pins, volatile refresh boundaries, adversarial transcription refusals, consequences, rollback, commands, evidence slots, human attestations, open states and no owner decision
 	uv run python scripts/owner_decision_execution_dossier.py --check
 	uv run python scripts/owner_operator_evidence_packet.py --check
+
+owner-fp-hf-endgame:  ## D327: write the cross-cascade owner/FP/HF external-decision endgame binder; makes no decision, label, attestation, capture, upload or publication
+	uv run python scripts/owner_fp_hf_endgame.py
+
+owner-fp-hf-endgame-check:  ## D327: regenerate in memory and byte-check the endgame binder; verify open states, upstream pins, boundaries and negative controls
+	uv run python scripts/owner_fp_hf_endgame.py --check
 
 fp-status:   ## D082: progress of the hand audit per filed sheet (counts only, no code)
 	uv run python scripts/fp_review.py status

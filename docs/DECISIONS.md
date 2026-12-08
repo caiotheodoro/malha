@@ -25059,3 +25059,113 @@ blocker sharpening; it does not rewrite the wave-17 ledger, delete red,
 interrupted or refused evidence, validate or close a wave, replace a receipt,
 use archive bytes as current-byte evidence, move a remote ref or perform an
 owner action.
+## D327 — wave-25 lane `owner-fp-hf-externaldecision-evidence-endgame` — POST HOC: a hash-pinned cross-cascade binder joins open owner decisions, unfilled external evidence slots, missing attestations, pre-label FP adjudication and the ff474 HF boundary without deciding or publishing anything (2026-12-08)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no network or
+credential was used by the artifact builder, no owner decision file was
+written, no human verdict, origin guess, adjudication answer, attestation or
+external-evidence slot was created or filled, and nothing was tagged, uploaded,
+published, submitted or opened as a pull request. No registered point,
+interval, decision or scientific status changes. This entry does not repair the
+terminally red wave-24 exact-head validation evidence, close release ordering
+or close wave 17.
+
+- **Cross-cascade endgame binder.** `scripts/owner_fp_hf_endgame.py` adds a
+  deterministic generated binder at
+  `results/v25_owner_fp_hf_endgame/ENDGAME_BINDER.json`, rendered in
+  `docs/OWNER_FP_HF_ENDGAME.md`. It byte-pins the committed upstream generated
+  artifacts for the owner-decision dossier, operator evidence packet, external
+  evidence deepening, D323 human-packet controls, HF builder cascade,
+  publication-evidence package and exact-final-head alignment cascade. The
+  binder does not re-execute those cascades and does not substitute its own
+  prose for them; it joins their machine-readable open-state semantics in one
+  fixed-point artifact.
+- **Owner decisions and external evidence remain open.** The binder carries
+  all seven owner items as explicitly undecided, with no owner-decision file
+  present, no option selected and no option recommended. Every external
+  evidence slot remains unfilled and every human attestation row remains
+  required but not supplied. Exact statements and rules stay in the upstream
+  packet; the binder carries counts, states, applicability structure and hashes
+  rather than copying human-attestation text into a new authority.
+- **Human false-positive adjudication remains pre-label.** The binder reads
+  the D116/D323 file-name boundary through the owning protocol module. That
+  scan reads names only in the protocol boundary directories and never opens a
+  verdict, origin guess, worksheet, adjudication return or owner decision. The
+  generated state is `no_human_review_started`; D323 runbook and cascade state
+  must agree. The D323 explicit non-actions and never-automatic scientific
+  consequences are carried as constraints, not as evidence of human review.
+- **HF/release boundary remains non-publication evidence.** The binder joins
+  the D322 exact-final-head cascade with the publication package and HF builder
+  receipt. It preserves the exact distinction that the release/HF indexes name
+  ancestor source `ff47424db0b703f8fad47f864426ba9cdaf36010` for wave-23 head
+  `811a912bd6594648034bf5be738e4c2973ff6bb4`: source alignment is not the same
+  commit or tree, not exact-final-head publication evidence, not hypothetical
+  rebuild byte equality, not release-order closure, not validation and not
+  owner authorization. Publication/upload/credential/action flags remain false.
+- **Negative controls.** Ten synthetic in-memory mutations are generated and
+  required to fail validation: closing an owner item, present decision file,
+  filled external-evidence slot, supplied attestation, exact-final-head
+  publication overclaim, upload-action overclaim, human-file/pre-label
+  contradiction, recommended option, release-closure overclaim and real-review
+  custody-event overclaim. No control
+  writes a file or performs the action it names. `tests/test_owner_fp_hf_endgame.py`
+  pins the open-state counts and boundaries and reruns those mutations in memory.
+- **Aggregate placement.** `owner-fp-hf-endgame-check` is itself the
+  receipt-tier lane check because it is read-only, seconds-scale, regenerates
+  only this small binder in memory and opens nothing under `results/ci/`. The
+  builder remains worker-only; no redundant aggregate verify target is added.
+  The lane-tier table, coverage classification and ownership paths are updated
+  explicitly.
+- **Focused evidence.** The endgame artifacts were generated only by
+  `python3 scripts/owner_fp_hf_endgame.py build`. Because the Makefile wiring
+  is a stable byte-pinned input of the owner dossier, the canonical owner
+  dossier, operator packet and external-evidence-deepening cascade was first
+  regenerated by its three owning scripts; all three owning checks then passed.
+  The focused single test file `tests/test_owner_fp_hf_endgame.py` passed with
+  the reused sibling Python environment, the owning endgame `--check` and
+  `verify` commands passed, and focused Ruff checks on the lane's Python files
+  passed. No full test suite, broad validation, multi-clone reproduction,
+  container run, world build, heavy dataset mutation, release rebuild, upload
+  rehearsal execution, hosted action, network observation or owner action was
+  run in this worker phase.
+- **Required-base cascade consequence disclosed.** The wave-24 frozen-base
+  append required by D111 is an input to the revenue-field migration cascade.
+  After the append, a focused run of
+  `scripts/revenue_field_cascade_fixedpoint.py check` on this lane failed its
+  currency check and named the conservative rehearsal, deepening and execution
+  rebuild order. That is generated-evidence debt created by the mandatory base
+  bookkeeping, not a scientific result and not a defect in this binder. This
+  lane does not copy fixed-point artifacts from another branch, edit cascade
+  bytes or hashes by hand, or represent an interrupted canonical builder
+  invocation as a fixed point. The detector-declared rehearsal builder takes
+  several minutes with two processes, so canonical regeneration is left for
+  integration rather than performed in this worker phase. The same universal
+  decision-currency consequence reaches generated artifacts that print the last
+  decision entry; they are not manually edited here.
+- **Limits.** This is evidence organization and machine-verifiable boundary
+  preservation, not closure. Owner decisions, attestations, external evidence
+  slots and human false-positive adjudication remain open. Release/HF artifacts
+  remain ancestor-source artifacts rather than exact-final-head publication
+  evidence. The binder's upstream byte pins are deliberately fragile: if an
+  upstream cascade is lawfully refreshed, this binder must be regenerated and
+  rechecked rather than manually edited.
+- **Wave-25 base bookkeeping.** `results/provenance/frozen_bases.json`
+  append-only adds the wave-24 integrated head
+  `b19087098e62f84b787a640edf77c242f09b812b` as the previous integrated head
+  for this descendant worker branch. No earlier base entry is rewritten and no
+  frozen file or sealed input is changed by that bookkeeping.
+
+Reversal clause: delete this entry; remove
+`scripts/owner_fp_hf_endgame.py`, `tests/test_owner_fp_hf_endgame.py`,
+`docs/OWNER_FP_HF_ENDGAME.md`, `results/v25_owner_fp_hf_endgame/`, the two
+`owner-fp-hf-endgame*` Makefile targets and lane-tier rows/classifications; and
+remove only the appended wave-24 base record from
+`results/provenance/frozen_bases.json`. Reversal removes only this binder, its
+negative controls and the descendant branch's wave-25 base bookkeeping. It does
+not edit frozen files, rewrite or erase red validation evidence, validate any
+head, close a wave or release layer, adjudicate a false positive, make an owner
+decision, supply an attestation, fill external evidence, or perform a tag,
+upload, publication, arXiv or pull-request action.

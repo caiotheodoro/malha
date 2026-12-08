@@ -1039,9 +1039,16 @@
    "paths": [
     "paper/figures/fig5_v21_noise_crossover.png"
    ],
-   "in_tree_at_export": true,
-   "embedded": false,
-   "public_locator": null
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "19ee3335f5351bbea76dfa5d6100cc4d298bde2c",
+    "path": "paper/figures/fig5_v21_noise_crossover.png",
+    "ancestor_of_head": false,
+    "refs": [
+     "v21-corrected-snapshot-20261129"
+    ]
+   }
   },
   "4e1a758a9706fb42dd0d3f5958f8e18345494c72": {
    "size": 7665,
@@ -2103,9 +2110,16 @@
    "paths": [
     "paper/figures/fig5_v21_noise_crossover.pdf"
    ],
-   "in_tree_at_export": true,
-   "embedded": false,
-   "public_locator": null
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "19ee3335f5351bbea76dfa5d6100cc4d298bde2c",
+    "path": "paper/figures/fig5_v21_noise_crossover.pdf",
+    "ancestor_of_head": false,
+    "refs": [
+     "v21-corrected-snapshot-20261129"
+    ]
+   }
   },
   "b5a8508207ff0b8096482808062640a161e6498e": {
    "size": 6929,
@@ -2463,9 +2477,16 @@
    "paths": [
     "scripts/plot_v21_crossover.py"
    ],
-   "in_tree_at_export": true,
-   "embedded": false,
-   "public_locator": null
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "19ee3335f5351bbea76dfa5d6100cc4d298bde2c",
+    "path": "scripts/plot_v21_crossover.py",
+    "ancestor_of_head": false,
+    "refs": [
+     "v21-corrected-snapshot-20261129"
+    ]
+   }
   },
   "e2130c09ffe76117bdd744d68fa80f5ccb4e8fea": {
    "size": 623,
@@ -2996,12 +3017,12 @@
    "bytes": 19710841
   },
   "in_tree_at_export": {
-   "files": 217,
-   "bytes": 14925510
+   "files": 214,
+   "bytes": 14742441
   },
   "embedded": {
-   "files": 45,
-   "bytes": 1652369
+   "files": 48,
+   "bytes": 1835438
   },
   "on_no_public_ref": {
    "files": 10,

@@ -200,7 +200,7 @@ Push verdict: **`owner_waiver_required`** (one of: `gate_clean`, `owner_waiver_r
 - The tag reaches 2 commits and 52 trees; with the tag object, all are in the closure file and each hashes to its identifier.
 - The tagged commit `23e95a464fa9` holds 262 files; it added 27, changed 19 and deleted 0 against its parent.
 - Files of generator-2.2 pools, shards, trajectories or episodes in either commit: 0.
-- The two commits hold 264 distinct files: 217 were tracked files of this tree at the same path when the closure was written, 45 are under `results/provenance/prereg_v3_closure_blobs/` (1652369 bytes), and 2 are resolved only from a commit on the public remote.
+- The two commits hold 264 distinct files: 214 were tracked files of this tree at the same path when the closure was written, 48 are under `results/provenance/prereg_v3_closure_blobs/` (1835438 bytes), and 2 are resolved only from a commit on the public remote.
 - Files that were on no public ref before this package: 10 (919877 bytes); gate findings in them: 0.
 - Gate findings over every file of both commits: 2; in messages: 0; identity lines are the hosting service's no-reply address: yes.
   - `results/v2/episodes_v21.jsonl`: rule `workspace_id`, 90 occurrences of one value (digest prefix `07972bae97d4`); already public on `v21-corrected-snapshot-20261129`.

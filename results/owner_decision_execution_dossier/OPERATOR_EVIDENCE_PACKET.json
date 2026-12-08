@@ -649,7 +649,7 @@
   }
  ],
  "input_dossier": {
-  "canonical_sha256": "44eff43182b6553996aa4429294625068389fe7720e162d4ae8e8dca4775cec9",
+  "canonical_sha256": "140d2edcc161dcb09407d3c02f16830636b4696819a45e496f18a4dd415a0790",
   "currency_rule": "the committed dossier must byte-equal the dossier rebuilt from current inputs before this packet is accepted",
   "generated_by": "scripts/owner_decision_execution_dossier.py",
   "path": "results/owner_decision_execution_dossier/DOSSIER.json",
@@ -1241,13 +1241,13 @@
       "sha256": "4a5a48b8fcc1cdeee5ba0843ae11d18a3fab01083d0ccaf2199fe1c8f3327728"
      },
      {
-      "bytes": 126286,
+      "bytes": 128233,
       "exists": true,
       "expected": "present",
       "path": "Makefile",
       "pinning": "byte_pinned_stable_input_or_upstream_artifact",
       "role": "current wiring of `make fp-close`",
-      "sha256": "d2eb50973952af0ccc5a4c6f9ea40814d929ce9db1474e9733d7ebce0d16576b"
+      "sha256": "1b5bb0f9e15a5a1456f5f3bfeee5827c7c69d030690764a8b36d0c3728d77ebc"
      }
     ],
     "unclassified_not_byte_pinned": [],
@@ -3677,6 +3677,7 @@
       "results/v22_scientific_boundary/scientific_boundary.json",
       "results/v23_h5_measurement_depth/measurement_depth.json",
       "results/v25_owner_fp_hf_endgame/ENDGAME_BINDER.json",
+      "results/v26_owner_fp_execution_barrier/EXECUTION_BARRIER_HARNESS.json",
       "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
       "results/v3x_seed521/OWNER_PACKAGE.json",
       "results/v3x_seed521/OWNER_REHEARSAL.json",
@@ -3826,22 +3827,22 @@
     "self_generated_not_byte_pinned": [],
     "stable_byte_pinned": [
      {
-      "bytes": 41624,
+      "bytes": 41856,
       "exists": true,
       "expected": "present",
       "path": "results/revenue_field_execution/execution.json",
       "pinning": "byte_pinned_stable_input_or_upstream_artifact",
       "role": "execution consequences and transcripts of the revenue-field choice",
-      "sha256": "98661a8faa9570a2539ec6daa4249a6b0bf7a7cfd5c557f26f4f87caa03b8015"
+      "sha256": "a76442c2610798a5ecd7f2d2afa9f050c6184a0894bbb483df249a9ceec8b41a"
      },
      {
-      "bytes": 21789,
+      "bytes": 22010,
       "exists": true,
       "expected": "present",
       "path": "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
       "pinning": "byte_pinned_stable_input_or_upstream_artifact",
       "role": "human rendering of execution consequences",
-      "sha256": "9d1e2668a073355b77b8c0d8ba948c46be958cf2dd740f61f8f81cb9317fb9d6"
+      "sha256": "303923f1d61cd9fba6101ff2ee2c28cdb0645fd23eff991911bc751932f633a7"
      },
      {
       "bytes": 27108,
@@ -3895,7 +3896,7 @@
       "path": "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
       "pinning": "byte_pinned_stable_input_or_upstream_artifact",
       "role": "decision deepening",
-      "sha256": "1557731d6e21809fc4382bf8cd10c743d2edd976ae1cace5ac066b47bf6cca80"
+      "sha256": "936cfa1fc4bd59eec9e475922ade27614b1a960bb8861f52d1c05c99fe5e8eb1"
      },
      {
       "bytes": 32034,

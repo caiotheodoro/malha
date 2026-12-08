@@ -43,7 +43,7 @@
  "upstream_input_pins": {
   "w21_readiness": {
    "path": "results/repro/thirdparty_readiness_w21/THIRD_PARTY_REPLICATION_READINESS.json",
-   "sha256": "d1837b5d434db2de9875fc284b3cc37653bc0d54cbaef68299cb14449608dd10",
+   "sha256": "c3c5f2daaa4a11091c8e946fc71521cfe4814ca62397687ce853ac892f4c96d4",
    "bytes": 5314,
    "schema": "malha.thirdparty_replication_readiness_index/1",
    "decision": "D298",
@@ -51,7 +51,7 @@
   },
   "execution_proof": {
    "path": "results/repro/thirdparty_execution_proof/THIRD_PARTY_EXECUTION_PROOF.json",
-   "sha256": "6e337618989179d6f634d0ffa1115020c4f1626696a2d3a30bb3a79c30a3efcb",
+   "sha256": "402fd1851e25ff5d928afb80fdda600970c10a09a44d45ae9358eea73d0f859e",
    "bytes": 6885,
    "schema": "malha.thirdparty_execution_proof/1",
    "decision": "D312",

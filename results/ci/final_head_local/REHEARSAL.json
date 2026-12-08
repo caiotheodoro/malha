@@ -13,6 +13,7 @@
   ],
   "not_compared": [
    "results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json",
+   "results/ci/final_head_local/811a912bd6594648034bf5be738e4c2973ff6bb4/33991a48f14a3769.json",
    "results/ci/final_head_local/b881778410975b6e172cf2c6d17b8ab668ac1cb4/50103f83d2c99900.json",
    "results/ci/final_head_local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb.json",
    "results/ci/final_head_local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9.json",
@@ -384,7 +385,7 @@
      "first_refusal": "row 1 says full=True and its command and environment say False"
     },
     {
-     "control": "a hosted row has a tier whose tests are not green and still says green, rows re-hashed",
+     "control": "a hosted row is green in every verdict input except one tier whose tests are not green, and still says green, rows re-hashed",
      "expected_exit": 2,
      "exit": 2,
      "as_expected": true,
@@ -520,6 +521,142 @@
    "cases_are_the_ids_collected": true
   },
   {
+   "bundle": "results/ci/final_head_local/811a912bd6594648034bf5be738e4c2973ff6bb4/33991a48f14a3769.json",
+   "sha256": "33991a48f14a3769d892a59d59dcba00cd34141457c431349ad87f5bfd3bbc53",
+   "commit": "811a912bd6594648034bf5be738e4c2973ff6bb4",
+   "case_ids_sha256": null,
+   "import": {
+    "expected_exit": 1,
+    "exit": 1,
+    "state": "consistent",
+    "verdict": "red",
+    "problems": [],
+    "as_expected": true
+   },
+   "import_controls": [
+    {
+     "control": "rows edited, hash kept",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "the rows are not the bytes the bundle hashes"
+    },
+    {
+     "control": "a hosted row is green in every verdict input except one tier whose tests are not green, and still says green, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "row 1: the hosted block says green and its tiers, jobs and runs give red"
+    },
+    {
+     "control": "a hosted row names no run, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "row 1 is hosted and names no run"
+    },
+    {
+     "control": "a hosted row holds a receipt of another commit, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "row 1: the extended receipt is of cae42a77d138c84e66828bd3c7438b3005c27287, not of the bundle's commit"
+    },
+    {
+     "control": "the rows moved to another commit of the clone, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "git gives tree cdeff2bca0f4e94fe4ed3d9a82c2bcff76c84dec for cae42a77d138, the bundle d645d34872d1b6a30f5987d471a7a025d6dffa5b"
+    },
+    {
+     "control": "another contents hash",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "the contents hash of the bundle is not the one git gives for the commit"
+    },
+    {
+     "control": "a commit that no clone holds, rows re-hashed",
+     "expected_exit": 3,
+     "exit": 3,
+     "as_expected": true,
+     "first_refusal": "commit 0000000000000000000000000000000000000000 is not in this clone; nothing about it can be recomputed here"
+    }
+   ],
+   "gate_after_import": {
+    "refuses": true,
+    "rows_in_the_git_directory": 0
+   },
+   "tracked_path": [
+    {
+     "step": "store at the commit itself (its child will carry the file)",
+     "expected_exit": 0,
+     "exit": 0,
+     "as_expected": true,
+     "first_refusal": null
+    },
+    {
+     "step": "store the same bytes again",
+     "expected_exit": 0,
+     "exit": 0,
+     "as_expected": true,
+     "first_refusal": null
+    },
+    {
+     "step": "check before the commit",
+     "expected_exit": 0,
+     "exit": 0,
+     "as_expected": true,
+     "first_refusal": null
+    },
+    {
+     "step": "check after the commit that adds it",
+     "expected_exit": 0,
+     "exit": 0,
+     "as_expected": true,
+     "first_refusal": null
+    },
+    {
+     "step": "store rows of a commit that HEAD does not descend from",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "row 1: the extended receipt is of 811a912bd6594648034bf5be738e4c2973ff6bb4, not of the bundle's commit"
+    },
+    {
+     "step": "check with such a file placed by hand",
+     "expected_exit": 1,
+     "exit": 1,
+     "as_expected": true,
+     "first_refusal": "results/ci/final_head_local/283a487e837031ae2167013580f34bc6e9794b71/f9e00769ebcf6e3f.json: row 1: the extended receipt is of 811a912bd6594648034bf5be738e4c2973ff6bb4, not of the bundle's commit"
+    },
+    {
+     "step": "check after a stored file was edited in place",
+     "expected_exit": 1,
+     "exit": 1,
+     "as_expected": true,
+     "first_refusal": "results/ci/final_head_local/811a912bd6594648034bf5be738e4c2973ff6bb4/33991a48f14a3769.json: the file is not the bytes its name is the hash of"
+    },
+    {
+     "step": "check after the edit was committed and the bytes put back",
+     "expected_exit": 1,
+     "exit": 1,
+     "as_expected": true,
+     "first_refusal": "results/ci/final_head_local/811a912bd6594648034bf5be738e4c2973ff6bb4/33991a48f14a3769.json: the history of the file is not one addition (M in 00bbdcdaaced, M in 7c2ab0a11eb2)"
+    },
+    {
+     "step": "check after a stored file was removed by a commit",
+     "expected_exit": 1,
+     "exit": 1,
+     "as_expected": true,
+     "first_refusal": "results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json was stored and is no longer in the tree: a stored file is not removed"
+    }
+   ],
+   "all_as_expected": true,
+   "cases_are_the_ids_collected": null
+  },
+  {
    "bundle": "results/ci/final_head_local/b881778410975b6e172cf2c6d17b8ab668ac1cb4/50103f83d2c99900.json",
    "sha256": "50103f83d2c99900e1aed3f92a27a2a12e46cd4774899c5d33965c4f645eadf7",
    "commit": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
@@ -541,7 +678,7 @@
      "first_refusal": "the rows are not the bytes the bundle hashes"
     },
     {
-     "control": "a hosted row has a tier whose tests are not green and still says green, rows re-hashed",
+     "control": "a hosted row is green in every verdict input except one tier whose tests are not green, and still says green, rows re-hashed",
      "expected_exit": 2,
      "exit": 2,
      "as_expected": true,
@@ -834,7 +971,7 @@
      "first_refusal": "the rows are not the bytes the bundle hashes"
     },
     {
-     "control": "a hosted row has a tier whose tests are not green and still says green, rows re-hashed",
+     "control": "a hosted row is green in every verdict input except one tier whose tests are not green, and still says green, rows re-hashed",
      "expected_exit": 2,
      "exit": 2,
      "as_expected": true,
@@ -991,7 +1128,7 @@
      "first_refusal": "row 1 says full=True and its command and environment say False"
     },
     {
-     "control": "a hosted row has a tier whose tests are not green and still says green, rows re-hashed",
+     "control": "a hosted row is green in every verdict input except one tier whose tests are not green, and still says green, rows re-hashed",
      "expected_exit": 2,
      "exit": 2,
      "as_expected": true,

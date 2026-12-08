@@ -337,6 +337,7 @@ def test_wait_within_the_bound_sleeps_once_until_the_later_bound_then_asks_once(
     assert slept == [600] and asked == [("prov/model-a", "http://x")]
     row = _journal(tree)[-1]
     assert row["event"] == "window_probe" and row["waited_s"] == 600 and row["probe_http"] == 200
+    assert row["ts_utc"] == "2026-12-07T00:01:00Z"  # the injected clock, never the wall clock
     assert M.window_state()["state"] == "succeeded_after_last_statement"
     capsys.readouterr()
     # without --probe the wait ends in a verdict and no request

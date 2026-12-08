@@ -1501,14 +1501,16 @@ def cmd_journal(a) -> int:
 RUN_ID: str | None = None  # set by cmd_run for a real run; every journal row carries it
 
 
-def journal(row: dict) -> None:
+def journal(row: dict, ts_epoch: float | None = None) -> None:
     """One line per event, appended with a single write so that invocations
-    running side by side on different cells do not interleave inside a line."""
+    running side by side on different cells do not interleave inside a line.
+    `ts_epoch` is the caller's clock when one was supplied; the default is the
+    wall clock, so production rows remain stamped when they are written."""
     p = REPO / JOURNAL
     p.parent.mkdir(parents=True, exist_ok=True)
     rid = {"run_id": RUN_ID} if RUN_ID else {}
-    line = json.dumps({"ts_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                       **rid, **row}, sort_keys=True) + "\n"
+    stamp = _iso(ts_epoch) if ts_epoch is not None else time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    line = json.dumps({"ts_utc": stamp, **rid, **row}, sort_keys=True) + "\n"
     with p.open("a") as f:
         f.write(line)
 
@@ -2016,6 +2018,11 @@ def cmd_window(a, probe_fn=probe_detail, now=time.time, sleep=time.sleep) -> int
         return EXIT_USAGE
     st = window_state()
     t = _epoch(a.now) if a.now else now()
+    # `--now` is a logical clock for the whole invocation, not only for the
+    # verdict comparison: a probe written after a simulated wait must not be
+    # stamped with the unrelated wall clock. Without `--now`, `now` remains
+    # the production clock and is read again when the probe row is written.
+    clock = (lambda: t) if a.now else now
     verdict = window_verdict(st, t)
     wait_max = getattr(a, "wait_max_min", None)
     waited = None
@@ -2053,7 +2060,8 @@ def cmd_window(a, probe_fn=probe_detail, now=time.time, sleep=time.sleep) -> int
     for (model, url), cells in targets.items():
         row = _probe_row(probe_fn(model, url))
         journal({"event": "window_probe", "cells": cells, "probe_model": model,
-                 "head": _head(), **({"waited_s": waited} if waited is not None else {}), **row})
+                 "head": _head(), **({"waited_s": waited} if waited is not None else {}), **row},
+                ts_epoch=clock())
         results.append({"model": model, "cells": cells, **row})
         if row["probe_http"] == 429:
             code = EXIT_QUOTA

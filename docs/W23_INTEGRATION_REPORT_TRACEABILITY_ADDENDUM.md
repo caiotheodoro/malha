@@ -23,6 +23,7 @@ Because neither the integration report nor that harvested evidence contains the 
 ## 3. Future machine control
 
 - every numbered nonblocking finding in the prior verifier report must appear exactly once in the integration-report mapping;
+- the mapping must carry an explicit prior-finding/residual column; state prose alone is not traceability;
 - unknown, duplicate, malformed or missing numbered rows are defects;
 - focused-pytest counts without exact test-selecting command lines are defects;
 - if no focused tests were run, the report must say so rather than imply count evidence;

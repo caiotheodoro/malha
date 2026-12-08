@@ -1,5 +1,5 @@
 {
-  "commit": "8034156a6c9dc2dbe657d5042a86ed0b90b6f3c3",
+  "commit": "b19087098e62f84b787a640edf77c242f09b812b",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -7,30 +7,24 @@
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
   "paths_changed_outside_this_lane_s_files": [
-    "docs/EXACT_FINALHEAD_ALIGNMENT.md",
-    "results/audit/w23_verifier_integration/AUDIT.json",
-    "results/audit/w23_verifier_integration/AUDIT.md",
-    "results/ci/release_ci_openlayer/MODEL.json",
-    "results/ci/release_ci_openlayer/README.md",
-    "results/ci/release_ci_openlayer_model.py",
-    "results/closure_posthoc/w17_candidate_push_endgame.json",
-    "results/closure_posthoc/w17_candidate_push_endgame.md",
+    "docs/W23_INTEGRATION_REPORT_TRACEABILITY_ADDENDUM.md",
+    "results/audit/w24_verifier_integration/",
+    "results/ci/final_head_export.py",
+    "results/ci/final_head_local/REHEARSAL.json",
     "results/integration_report_traceability/TRACEABILITY.json",
-    "results/release/exact_finalhead_alignment.json",
     "scripts/integration_report_traceability.py",
-    "scripts/posthoc_h5_measurement_depth.py",
-    "scripts/release_exact_finalhead_alignment.py",
-    "scripts/w17_candidate_push_endgame.py",
-    "scripts/w23_verifier_integration_audit.py",
+    "scripts/v22_missing_cells.py",
+    "scripts/w24_verifier_integration_audit.py",
+    "tests/test_final_head_export.py",
     "tests/test_integration_report_traceability.py",
-    "tests/test_release_exact_finalhead_alignment.py",
-    "tests/test_w17_candidate_push_endgame.py",
-    "tests/test_w23_verifier_integration_audit.py"
+    "tests/test_v22_missing_cells_quota.py",
+    "tests/test_w24_verifier_integration_audit.py"
   ],
   "rows_probed_at": {
     "ci-receipt-closure-check": "481fa7eb808fa5810dc1afb2750f6920b854c115",
     "closure-endgame-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "final-head-export-tracking-check": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
+    "final-head-local-check": "b19087098e62f84b787a640edf77c242f09b812b",
     "final-head-transport-check": "811a912bd6594648034bf5be738e4c2973ff6bb4",
     "final-head-transport-scope-check": "811a912bd6594648034bf5be738e4c2973ff6bb4",
     "fp-adjudication-blind-workflow-verify": "56ccd8482870a8e249a1a0a82dd2db009d35d915",
@@ -209,7 +203,7 @@
       ],
       "exit_code": 0,
       "opened_by_kind": {
-        "generated_directory": 9,
+        "generated_directory": 10,
         "program": 1
       },
       "opened_under_results_ci": [
@@ -219,6 +213,7 @@
         "results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json",
         "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json",
         "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/e2279b896e69798c.json",
+        "results/ci/final_head_local/811a912bd6594648034bf5be738e4c2973ff6bb4/33991a48f14a3769.json",
         "results/ci/final_head_local/b881778410975b6e172cf2c6d17b8ab668ac1cb4/50103f83d2c99900.json",
         "results/ci/final_head_local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb.json",
         "results/ci/final_head_local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9.json",
@@ -226,7 +221,7 @@
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "results/ci/final_head_export.py": "13310efb5e459687c6fc76344a37314e48ce79a0"
+        "results/ci/final_head_export.py": "eeeda565ab420bd95376cbed87d8ae642066aa19"
       },
       "target": "final-head-local-check"
     },

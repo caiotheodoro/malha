@@ -704,9 +704,20 @@ def _mutations(b: dict, other_commit: str) -> list[tuple[str, dict]]:
     if "hosted" in has and (hosted(rows_of(b)).get("hosted") or {}).get("tiers"):
         x = copy()
         rows = rows_of(x)
-        tier(rows)["tests_green"] = False
-        out.append((("a hosted row has a tier whose tests are not green and still says green, "
-                    "rows re-hashed"), put(x, rows)))
+        row = hosted(rows)
+        h = row["hosted"]
+        # Normalize every hosted-verdict input to green except the one fact under
+        # test. Without this normalization a bundle whose hosted row is already
+        # red makes `tests_green = False` a no-op, so the supposed overclaim
+        # control remains consistent red and proves nothing.
+        row["verdict"] = "green"
+        h.update(verdict="green", run_conclusion="success", jobs_not_succeeded=[],
+                 failing_tests=[], other_runs_of_the_commit_not_green=[])
+        for n, t in enumerate(h["tiers"]):
+            t["green"] = True
+            t["tests_green"] = n != 0
+        out.append((("a hosted row is green in every verdict input except one tier whose tests "
+                    "are not green, and still says green, rows re-hashed"), put(x, rows)))
         x = copy()
         rows = rows_of(x)
         hosted(rows)["run_id"] = None

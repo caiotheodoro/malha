@@ -304,6 +304,37 @@ def test_the_committed_store_holds_and_its_rehearsal_is_about_it():
             assert r["case_ids_sha256"] is None or r["commit"] not in block["commit"]
 
 
+def test_the_hosted_tests_green_control_is_real_when_the_original_row_is_red(tmp_path):
+    """A red hosted bundle must not make the `tests_green = False` mutation a no-op."""
+    repo = _repo(tmp_path)
+    commit, tree = ft.head_of(repo)
+    tier = {"tier": "extended", "commit": commit, "green": False, "tests_green": False,
+            "receipt_stored": True, "sha256": "0" * 64,
+            "tests": {"collected": 3, "passed": 2, "failed": ["tests/t.py::t0"],
+                      "errors": [], "skipped": 0}}
+    ft.append_row({"schema": ft.RUN_SCHEMA, "source": "hosted", "commit": commit, "tree": tree,
+                   "full": True, "run_id": 1, "verdict": "red", "finished_utc": "2000-01-01T00:00:00Z",
+                   "hosted": {"verdict": "red", "run_conclusion": "failure", "tiers": [tier],
+                              "jobs_not_succeeded": ["job"], "failing_tests": ["tests/t.py::t0"],
+                              "other_runs_of_the_commit_not_green": []}}, repo)
+    rc, dest, lines = _export(repo, tmp_path)
+    assert rc == fx.OK, lines
+    assert fx.verify(dest.read_bytes(), repo)["verdict"] == "red"
+    other = _git(repo, "commit-tree", f"{commit}^{{tree}}", "-m", "another")
+    controls = dict(fx._mutations(json.loads(dest.read_bytes()), other))
+    name = next(n for n in controls if n.startswith("a hosted row is green in every verdict input"))
+    changed = controls[name]
+    row = next(r for r in fx.parse_rows(changed["rows_file"]["text"]) if r["source"] == "hosted")
+    h = row["hosted"]
+    assert row["verdict"] == h["verdict"] == "green"
+    assert h["run_conclusion"] == "success" and not h["jobs_not_succeeded"]
+    assert not h["failing_tests"] and not h["other_runs_of_the_commit_not_green"]
+    assert h["tiers"][0]["green"] is True and h["tiers"][0]["tests_green"] is False
+    res = fx.verify(fx._dump(changed), repo)
+    assert fx.exit_of(res) == fx.REFUSED
+    assert any("hosted block says green" in p and "give red" in p for p in res["problems"])
+
+
 def test_a_bundle_of_hosted_rows_only_has_controls_of_its_own_and_is_rehearsed(tmp_path):
     """D203: the rehearsal raised on a bundle with no local row, which is what is left of
     a head whose local rows went with their clones."""

@@ -84,8 +84,7 @@
    ],
    "directly_stale_stages": [
     "rehearsal",
-    "deepening",
-    "execution"
+    "deepening"
    ],
    "rebuild_order": [
     "rehearsal",
@@ -95,7 +94,9 @@
    "rebuild_order_valid": true,
    "round": 1,
    "scratch_ordering_rehearsal_passed": true,
-   "stale_by_inheritance_only": []
+   "stale_by_inheritance_only": [
+    "execution"
+   ]
   },
   {
    "control_problem_count": 0,

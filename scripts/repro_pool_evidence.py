@@ -13,8 +13,8 @@ recomputing it.
 
 The matrix is deliberately narrow. It is about tracked container receipts. A sample
 row is never full-pool reproduction; a same-input row is not exact-reference execution;
-a GitHub-hosted row is self-reported hosted evidence only, and no container row here is
-third-party evidence by itself. Absence fields mean absence from the tracked container
+a GitHub-hosted row is never third-party evidence by itself, and any Actions API
+corroboration is outside this matrix. Absence fields mean absence from the tracked container
 receipts in this tree, not proof that no other evidence exists anywhere.
 """
 from __future__ import annotations
@@ -226,8 +226,8 @@ def build_matrix(reference_commit: str, reference_label: str = "the reference co
             ("Exact reference evidence requires the receipt's git_commit to equal the reference "
              "commit; a current-input receipt of an earlier commit is not exact evidence."),
             ("Hosted and third-party fields here describe container evidence in the tracked "
-             "container receipts. They do not deny the separate hosted workflow route, which is "
-             "not a container run."),
+             "container receipts. They do not judge Actions API corroboration, which the "
+             "D315 binding handles separately."),
             ("The matrix does not judge non-container pool reports or hosted validation receipts; "
              "its full-pool absence is specifically the absence of full-pool container evidence."),
         ],

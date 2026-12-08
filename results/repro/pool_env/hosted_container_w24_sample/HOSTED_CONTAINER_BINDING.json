@@ -1,0 +1,99 @@
+{
+ "schema": "malha.hosted_container_push_execution/1",
+ "decision": "D315",
+ "lane": "HEAVY_ALLOWED-container-hosted-thirdparty-reproduction",
+ "what": "offline binding of one preserved GitHub-hosted exact-commit sample container receipt to the read-only Actions run observations that corroborate it",
+ "generator": {
+  "path": "scripts/hosted_container_push_execution.py",
+  "sha256": "ad829a62346af88b1c391fd8f31eb1c5f5bcfddbe41d181369eb7259162e8b11"
+ },
+ "execution_reference": {
+  "label": "wave-24 worker push-trigger commit",
+  "commit": "03420b25780b4d8e1c7c7872c921b2c87be75e55",
+  "tree": "3523276de90d463d43c014385fc56bf1aadadb4a",
+  "branch": "hillclimb/w24/malha-HEAVY_ALLOWED-container-hosted-thirdparty-reproduction",
+  "workflow_path": ".github/workflows/repro-pool-container-w24-worker.yml",
+  "workflow_sha256_at_receipt_commit": "c2644aaadd39165e326940ae4fc2cee92b492952b32a94de0fa7ba54e3069db8"
+ },
+ "actions_observation": {
+  "run_observation_path": "results/repro/pool_env/hosted_container_w24_sample/RUN_OBSERVATION.json",
+  "run_observation_sha256": "eddfc0b8d0eeeb946738f2f132e407768840f5701e4c95fc9d929a8d18a4e9c3",
+  "job_observation_path": "results/repro/pool_env/hosted_container_w24_sample/JOB_OBSERVATION.json",
+  "job_observation_sha256": "c14b143d5f3e597d52a9a8bef968b1731b525eaf34880a7a93a6bf5b77c4daed",
+  "run_id": 47998244457,
+  "run_attempt": 1,
+  "event": "push",
+  "status": "completed",
+  "conclusion": "success",
+  "head_branch": "hillclimb/w24/malha-HEAVY_ALLOWED-container-hosted-thirdparty-reproduction",
+  "head_sha": "03420b25780b4d8e1c7c7872c921b2c87be75e55",
+  "workflow_name": "repro-pool-container-w24-worker",
+  "workflow_path": ".github/workflows/repro-pool-container-w24-worker.yml",
+  "html_url": "https://github.com/caiotheodoro/malha/actions/runs/47998244457",
+  "created_at": "2026-12-08T05:57:08Z",
+  "updated_at": "2026-12-08T05:59:04Z",
+  "job_name": "hosted-container-sample",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-08T05:57:11Z",
+  "job_completed_at": "2026-12-08T05:59:03Z",
+  "artifact_observation_path": "results/repro/pool_env/hosted_container_w24_sample/ARTIFACT_OBSERVATION.json",
+  "artifact_observation_sha256": "49d6076eb35183d6cb0bcab5f257ef18892775cca5e2f685ab1dd916a84b0432",
+  "artifact_id": 16140810506,
+  "artifact_digest": "sha256:fa88c519f4bd1594b8e8235bb93b85dfc2f492a950f64390143e6e36b4c44142",
+  "artifact_size_in_bytes": 7700,
+  "artifact_expired": false
+ },
+ "artifact_intake": {
+  "artifact_name": "w24-worker-container-sample-receipt-03420b25780b4d8e1c7c7872c921b2c87be75e55-47998244457",
+  "uploaded_receipt_name": "hosted_container_receipt.json",
+  "preserved_receipt_path": "results/repro/pool_env/container_receipt_w24_hosted_sample.json",
+  "preserved_receipt_sha256": "d083ff518cf3c5beb2c27850cba9100a2fcf50bf84e9164749e47f7f4fab8b88",
+  "receipt_recorded_utc": "2026-12-08T05:59:00Z"
+ },
+ "receipt_facts": {
+  "outcome": "reproduced_sample",
+  "pool_scope": "sample",
+  "runner_kind": "github-actions",
+  "github_run_id": "47998244457",
+  "github_sha": "03420b25780b4d8e1c7c7872c921b2c87be75e55",
+  "github_ref": "refs/heads/hillclimb/w24/malha-HEAVY_ALLOWED-container-hosted-thirdparty-reproduction",
+  "github_workflow": "repro-pool-container-w24-worker",
+  "network": "none",
+  "cpus": 2,
+  "workers": 1,
+  "image_id": "sha256:858d8bd4d7808a1a30a1654df82072b8e4c7b479c3256e610ac53d469f7fbeee",
+  "exact_inspected_image_reference": true,
+  "worlds_regenerated": 12,
+  "worlds_matching": 12,
+  "covers_all_selected_slices_in_full": false
+ },
+ "portability_reading": {
+  "input_changes_from_wave23_integrated_head": [],
+  "wave23_input_current_when_empty_list": true,
+  "exact_wave23_integrated_head_execution": false,
+  "exact_later_wave24_worker_commit_execution": true
+ },
+ "classification": "github_api_observed_github_hosted_exact_commit_sample_container_reproduction_tracked",
+ "counts_as": {
+  "github_hosted_container_execution": true,
+  "exact_receipt_commit_sample_container_reproduction": true,
+  "one_machine_other_than_the_prior_shared_vm_execution": true,
+  "full_pool_reproduction": false,
+  "third_party_execution": false,
+  "independent_operator_execution": false,
+  "evidence_for_later_commits": false
+ },
+ "evidence_boundary": {
+  "sample_is_not_full_pool": true,
+  "github_hosted_is_not_third_party": true,
+  "api_observation_is_not_independent_attestation": true,
+  "one_success_is_not_evidence_for_other_commits_or_machines": true,
+  "local_one_machine_limits_preserved": true
+ },
+ "reading": [
+  "This is GitHub-hosted container execution evidence for the exact commit named by the receipt, corroborated by read-only Actions API observations.",
+  "The run is sample-scoped and one-machine; it is not full-pool evidence and does not extend to later commits or other machines.",
+  "It is other-machine evidence relative to the prior shared VM because GitHub hosted the runner, but it is not third-party or independent-operator evidence.",
+  "When input_changes_from_wave23_integrated_head is empty, the measurement is wave23-input-current but remains not exact wave-23-head execution."
+ ]
+}

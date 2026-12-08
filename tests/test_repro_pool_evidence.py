@@ -91,16 +91,27 @@ def test_the_tracked_matrix_is_current_and_separates_exactness_input_currency_an
     assert w22["evidence_class"] == "current_input_full_local_container"
     assert w22["counts_as_full_pool_reproduction"] is True
 
+    w24 = rows["results/repro/pool_env/container_receipt_w24_hosted_sample.json"]
+    assert w24["outcome"] == "reproduced_sample"
+    assert w24["runner_kind"] == "github-actions"
+    assert w24["reference_relation"] == "same_inputs_as_reference"
+    assert w24["exact_reference_commit"] is False
+    assert w24["inputs_current_at_reference"] is True
+    assert w24["evidence_class"] == "current_input_sample_hosted_container"
+    assert w24["counts_as_full_pool_reproduction"] is False
+    assert "hosted_execution" not in w24["never_evidence_for"]
+    assert "third_party_execution" in w24["never_evidence_for"]
+
     claims = m["claims"]
     assert claims["exact_reference_sample_local_container_reproduction"] is True
     assert claims["exact_reference_full_pool_local_container_reproduction"] is False
     assert claims["current_input_full_pool_local_container_reproduction_at_reference"] is True
     assert claims["any_tracked_full_pool_container_reproduction"] is True
-    assert claims["hosted_container_reproduction_in_tracked_container_receipts"] is False
+    assert claims["hosted_container_reproduction_in_tracked_container_receipts"] is True
     assert claims["third_party_container_reproduction_in_tracked_container_receipts"] is False
     assert claims["sample_rows_counted_as_full_pool"] == 0
     assert "full_pool_container_reproduction" in claims["tracked_container_evidence_absent_at_reference"]
-    assert "hosted_execution" in claims["tracked_container_evidence_absent_at_reference"]
+    assert "hosted_execution" not in claims["tracked_container_evidence_absent_at_reference"]
     assert "third_party_execution" in claims["tracked_container_evidence_absent_at_reference"]
 
 
@@ -126,14 +137,37 @@ def test_the_wave17_reference_matrix_keeps_current_input_and_exactness_separate(
     assert claims["exact_reference_sample_local_container_reproduction"] is False
     assert claims["exact_reference_full_pool_local_container_reproduction"] is False
     assert claims["current_input_full_pool_local_container_reproduction_at_reference"] is True
-    assert claims["hosted_container_reproduction_in_tracked_container_receipts"] is False
+    assert claims["hosted_container_reproduction_in_tracked_container_receipts"] is True
     assert claims["third_party_container_reproduction_in_tracked_container_receipts"] is False
     assert "full_pool_container_reproduction" in claims["tracked_container_evidence_absent_at_reference"]
-    assert "hosted_execution" in claims["tracked_container_evidence_absent_at_reference"]
+    assert "hosted_execution" not in claims["tracked_container_evidence_absent_at_reference"]
     assert "third_party_execution" in claims["tracked_container_evidence_absent_at_reference"]
+    w24 = rows["results/repro/pool_env/container_receipt_w24_hosted_sample.json"]
+    assert w24["runner_kind"] == "github-actions"
+    assert w24["evidence_class"] == "current_input_sample_hosted_container"
+    assert w24["counts_as_full_pool_reproduction"] is False
 
 
-def test_a_future_hosted_reproduction_row_is_not_local_or_third_party_and_is_aggregated():
+def test_the_wave23_reference_matrix_makes_the_hosted_row_input_current_but_not_exact():
+    path = ROOT / "results" / "repro" / "pool_env" / "container_evidence_matrix_w23.json"
+    m = json.loads(path.read_text())
+    assert m["reference"]["commit"] == "811a912bd6594648034bf5be738e4c2973ff6bb4"
+    rows = {r["file"]: r for r in m["rows"]}
+    w24 = rows["results/repro/pool_env/container_receipt_w24_hosted_sample.json"]
+    assert w24["reference_relation"] == "same_inputs_as_reference"
+    assert w24["input_changes_at_reference"] == []
+    assert w24["inputs_current_at_reference"] is True
+    assert w24["exact_reference_commit"] is False
+    assert w24["evidence_class"] == "current_input_sample_hosted_container"
+    assert w24["counts_as_full_pool_reproduction"] is False
+    claims = m["claims"]
+    assert claims["exact_reference_sample_local_container_reproduction"] is False
+    assert claims["exact_reference_full_pool_local_container_reproduction"] is False
+    assert claims["hosted_container_reproduction_in_tracked_container_receipts"] is True
+    assert claims["third_party_container_reproduction_in_tracked_container_receipts"] is False
+
+
+def test_a_hosted_reproduction_row_is_not_local_or_third_party_and_is_aggregated():
     m = copy.deepcopy(_matrix())
     row = _rows(m)["results/repro/pool_env/container_receipt_w17.json"]
     row["runner_kind"] = "github-actions"

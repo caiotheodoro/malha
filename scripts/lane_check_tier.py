@@ -217,20 +217,20 @@ TABLE = [
     # D286: exact wave-20-head operator execution evidence, still sample-only
     row("repro-pool-w20-currenthead-evidence-check", "D286", CHECK, RECEIPT,
         "recomputes the wave-20 packet and matrix, validates the exact local sample report/binding/receipt "
-        "and keeps full-pool/hosted/third-party evidence absent; runs no docker, no GitHub API, "
-        "no Tesseract and no world regeneration; seconds"),
+        "and keeps exact full-pool/third-party evidence absent while the later hosted sample stays "
+        "current-input non-exact; runs no docker, no GitHub API, no Tesseract and no world regeneration; seconds"),
     row("repro-pool-w20-currenthead-evidence-build", "D286", BUILDER, WORKER,
         "writes only the static execution packet and wave-20 evidence matrix, never the execution report "
         "or receipt"),
     # D298: exact wave-21-head operator execution evidence and current-target third-party readiness
     row("repro-pool-w21-currenthead-evidence-check", "D298", CHECK, RECEIPT,
         "recomputes the wave-21 packet and matrix, validates the exact local sample report/binding/receipt "
-        "and keeps full-pool/hosted/third-party evidence absent; runs no docker, no GitHub API, "
-        "no Tesseract and no world regeneration; seconds"),
+        "and keeps exact full-pool/third-party evidence absent while the later hosted sample stays "
+        "current-input non-exact; runs no docker, no GitHub API, no Tesseract and no world regeneration; seconds"),
     row("repro-pool-w21-currenthead-evidence-build", "D298", BUILDER, WORKER,
         "writes only the static execution packet and wave-21 evidence matrix, never the execution report "
         "or receipt"),
-    # D311: pinned hosted/manual dispatch intake evidence, still no hosted execution
+    # D311: pinned hosted/manual dispatch intake evidence; the intake itself is not hosted execution
     row("hosted-container-dispatch-intake-check", "D311", CHECK, RECEIPT,
         "recomputes the pinned intake report from the committed read-only observation and git objects; "
         "runs no network, docker, workflow dispatch, Tesseract or world regeneration; seconds"),
@@ -248,14 +248,19 @@ TABLE = [
     # D310: exact wave-22-head bounded local full-pool execution evidence
     row("repro-pool-w22-currenthead-evidence-check", "D310", CHECK, RECEIPT,
         "recomputes the wave-22 packet, prior-sample harvest and matrix, validates the exact local full "
-        "report/binding/receipt and keeps hosted/third-party evidence absent; runs no docker, no GitHub API, "
-        "no Tesseract and no world regeneration; seconds"),
+        "report/binding/receipt, keeps third-party evidence absent and keeps the later hosted sample "
+        "current-input non-exact; runs no docker, no GitHub API, no Tesseract and no world regeneration; seconds"),
     row("repro-pool-w22-currenthead-evidence-build", "D310", BUILDER, WORKER,
         "writes only the static execution packet, prior-sample harvest and wave-22 evidence matrix, never "
         "the execution report or receipt"),
     row("repro-pool-w22-currenthead-local-full", "D310", TOOL, WORKER,
         "executes the exact wave-22-head full pool in Docker bounded to two CPUs/workers and installs a receipt; "
         "needs the exact image or one network-using image build, starts a container and regenerates every selected world"),
+    # D315: executed branch-scoped GitHub-hosted sample evidence, still sample-only
+    row("hosted-container-push-execution-check", "D315", CHECK, RECEIPT,
+        "recomputes the preserved GitHub-hosted exact-commit sample container binding against the pinned "
+        "read-only Actions observations and keeps it neither full-pool nor third-party evidence; runs no "
+        "network, docker, Tesseract or world regeneration; seconds"),
     # D312: the synthetic scratch execution-proof contract of that packet
     row("thirdparty-execution-proof-check", "D312", CHECK, RECEIPT,
         "recomputes the execution-proof contract and keeps capture/intake rehearsal, synthetic schema fixture, "
@@ -911,19 +916,26 @@ def _own_path(rel: str) -> bool:
                             "results/repro/pool_env/execution_packet_w22/",
                             "results/repro/pool_env/operator_execution_w22_full/",
                             "results/repro/pool_env/hosted_container_dispatch_intake_w22/",
+                            "results/repro/pool_env/hosted_container_w24_sample/",
                             "results/repro/thirdparty_readiness_w21/",
                             "results/repro/thirdparty_execution_proof/"))
             or rel in (DOC, "scripts/lane_check_tier.py", "tests/test_lane_check_tier.py",
                        "docs/REPRO_POOL_RUNBOOK.md",
                        "scripts/hosted_container_dispatch_intake.py",
                        "tests/test_hosted_container_dispatch_intake.py",
+                       "scripts/hosted_container_push_execution.py",
+                       "tests/test_hosted_container_push_execution.py",
+                       ".github/workflows/repro-pool-container-w24-worker.yml",
+                       "results/repro/pool_env/container_receipt_w24_hosted_sample.json",
                        "scripts/repro_pool_w21_currenthead_evidence.py",
                        "tests/test_repro_pool_w21_currenthead_evidence.py",
                        "scripts/repro_pool_w22_currenthead_evidence.py",
                        "tests/test_repro_pool_w22_currenthead_evidence.py",
                        "scripts/repro_pool_container_readiness.py",
                        "tests/test_repro_pool_container_readiness.py",
+                       "scripts/repro_pool_evidence.py",
                        "tests/test_repro_pool_evidence.py",
+                       "tests/test_repro_pool_container.py",
                        "scripts/thirdparty_w21_readiness.py",
                        "tests/test_thirdparty_w21_readiness.py",
                        "scripts/thirdparty_execution_proof.py",
@@ -934,6 +946,7 @@ def _own_path(rel: str) -> bool:
                        "results/repro/pool_env/container_evidence_matrix_w20.json",
                        "results/repro/pool_env/container_evidence_matrix_w21.json",
                        "results/repro/pool_env/container_evidence_matrix_w22.json",
+                       "results/repro/pool_env/container_evidence_matrix_w23.json",
                        "results/repro/pool_env/container_receipt_w21_operator_sample.json",
                        "results/repro/pool_env/container_receipt_w22_operator_full.json",
                        "results/repro/pool_env/container_evidence_readiness_w17.json",

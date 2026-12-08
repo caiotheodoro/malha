@@ -111,8 +111,8 @@ def workflow_facts() -> dict:
         "requirements": requirements,
         "missing_requirements": missing,
         "procedure_status": "wired_manual_only" if text and not missing else "not_ready",
-        "reading": ("a manual workflow is wiring only; no hosted container reproduction exists "
-                    "unless a later run leaves a valid receipt"),
+        "reading": ("this manual workflow is wiring only; it contributes no hosted container "
+                    "evidence unless this manual route later runs and leaves a valid receipt"),
     }
 
 
@@ -203,6 +203,11 @@ def build_report() -> dict:
         if current_sample_files else
         "No tracked sample receipt is current-input evidence at that reference."
     )
+    hosted_reading = (
+        "A tracked wave-24 GitHub-hosted sample row is separate exact-commit hosted evidence at its own later commit and current-input evidence at this reference; it is not exact wave-17 execution or third-party evidence."
+        if claims["hosted_container_reproduction_in_tracked_container_receipts"] else
+        "No tracked GitHub-hosted container reproduction receipt exists; hosted procedure readiness remains non-execution."
+    )
     statuses = {
         "local_sample_container_at_reference": (
             "current_input_evidence_not_exact" if current_sample and not exact_sample else
@@ -211,10 +216,10 @@ def build_report() -> dict:
             "procedure_ready_not_executed" if harness["full_scope_implemented"] and not exact_full
             else "exact_evidence" if exact_full else "not_ready"),
         "manual_hosted_container": (
-            "procedure_ready_not_run" if workflow["procedure_status"] == "wired_manual_only"
-            and not claims["hosted_container_reproduction_in_tracked_container_receipts"]
-            else "tracked_evidence_present" if claims[
-                "hosted_container_reproduction_in_tracked_container_receipts"] else "not_ready"),
+            "procedure_ready_not_run" if workflow["procedure_status"] == "wired_manual_only" else "not_ready"),
+        "tracked_hosted_container_evidence": (
+            "tracked_evidence_present" if claims[
+                "hosted_container_reproduction_in_tracked_container_receipts"] else "absent"),
         "manual_hosted_container_at_wave17_reference_commit": (
             "not_ready_reference_harness_predates_hosted_runner_metadata"
             if reference_v is not None and reference_v < 3 else "procedure_ready_not_run"),
@@ -258,7 +263,8 @@ def build_report() -> dict:
             current_sample_text,
             "A manual hosted workflow and harness support are procedure readiness, not hosted evidence. The workflow was not run by writing this artifact.",
             "No exact-reference full-pool container execution exists at the wave-17 reference; a tracked full-pool receipt of another commit is not exact wave-17 evidence, and sample rows never count as full-pool reproduction.",
-            "A GitHub-hosted run is self-reported hosted evidence only after a valid receipt exists, and it is never third-party confirmation by itself.",
+            "A GitHub-hosted run is never third-party confirmation by itself; receipt preservation and Actions API corroboration are separate evidence questions.",
+            hosted_reading,
         ],
     }
 
@@ -273,6 +279,24 @@ def render_md(report: dict) -> str:
     proc = report["procedure"]
     pool = report["pool"]
     matrix_rows = ev["matrix"]["rows"]
+    manual_boundary = (
+        "manual wiring is not execution and is not the separate push-triggered row"
+        if ev["hosted_container_reproduction"] else
+        "workflow wiring is not hosted evidence"
+    )
+    tracked_boundary = (
+        "separate push-triggered sample evidence is exact only at its own commit"
+        if ev["hosted_container_reproduction"] else
+        "no tracked hosted receipt exists"
+    )
+    hosted_wiring_tail = (
+        "This manual workflow itself remains unexecuted wiring here; the tracked wave-24 "
+        "hosted row comes from a separate branch-scoped push-triggered workflow and remains "
+        "sample-scope GitHub-hosted evidence, not third-party confirmation."
+        if ev["hosted_container_reproduction"] else
+        "Until a run leaves a valid artifact, it is readiness only. A valid future "
+        "GitHub-hosted receipt would remain self-reported hosted evidence, not third-party confirmation."
+    )
     lines = [
         "# Container-evidence readiness at the wave-17 integration head",
         "",
@@ -298,7 +322,8 @@ def render_md(report: dict) -> str:
         "|---|---|---|",
         f"| local sample at reference | `{st['local_sample_container_at_reference']}` | current-input evidence is not exact-reference execution |",
         f"| local full pool | `{st['local_full_pool_container']}` | implemented procedure is not a run |",
-        f"| manual hosted container | `{st['manual_hosted_container']}` | workflow wiring is not hosted evidence |",
+        f"| manual hosted container | `{st['manual_hosted_container']}` | {manual_boundary} |",
+        f"| tracked hosted container evidence | `{st['tracked_hosted_container_evidence']}` | {tracked_boundary} |",
         f"| manual hosted at the wave-17 reference | `{st['manual_hosted_container_at_wave17_reference_commit']}` | the reference tree's harness predates hosted-runner metadata |",
         f"| third-party container | `{st['third_party_container']}` | no independent operator submission exists |",
         "",
@@ -333,9 +358,7 @@ def render_md(report: dict) -> str:
         "requires an explicit confirmation before the full scope, checks the exact checkout, builds",
         "through the container harness, checks the receipt shape, enforces the requested outcome,",
         "and uploads the receipt as an artifact. It does not push an image, commit a receipt, open",
-        "a pull request or publish anything. Until a run leaves a valid artifact, it is readiness",
-        "only. A valid future GitHub-hosted receipt would remain self-reported hosted evidence,",
-        "not third-party confirmation.",
+        "a pull request or publish anything. " + hosted_wiring_tail,
         "",
         "## Reading",
         "",
@@ -366,6 +389,10 @@ def semantic_problems(report: dict) -> list[str]:
     status = report.get("status") or {}
     if status.get("third_party_container") != "absent_no_submission_or_independent_attestation":
         bad.append("the third-party status is not the absence status")
+    if bool(ev.get("hosted_container_reproduction")) != (status.get("tracked_hosted_container_evidence") == "tracked_evidence_present"):
+        bad.append("the tracked hosted-evidence status does not follow from the matrix")
+    if status.get("manual_hosted_container") == "tracked_evidence_present":
+        bad.append("the manual hosted route is conflated with separate tracked hosted evidence")
     if status.get("local_full_pool_container") == "procedure_ready_not_executed" and \
             ev.get("exact_reference_full_pool_local_container"):
         bad.append("full-pool evidence is both present and merely procedural")
@@ -424,7 +451,9 @@ def cmd_check(a) -> int:
     report = json.loads(OUT_JSON.read_text())
     print("repro_pool_container_readiness check: ok: readiness and evidence boundaries are current; "
           f"local full-pool status {report['status']['local_full_pool_container']}, "
-          f"manual hosted status {report['status']['manual_hosted_container']}; no execution is claimed")
+          f"manual hosted status {report['status']['manual_hosted_container']}, "
+          f"tracked hosted evidence status {report['status']['tracked_hosted_container_evidence']}; "
+          "the manual workflow is not execution, and any tracked hosted row remains separately bounded")
     return 0
 
 

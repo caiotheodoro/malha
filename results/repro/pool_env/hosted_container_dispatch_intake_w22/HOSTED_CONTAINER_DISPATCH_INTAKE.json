@@ -5,7 +5,7 @@
  "what": "pinned intake evidence for manual/hosted container replication workflow readiness; a readiness and blockage report, never a hosted container execution or pool reproduction",
  "generator": {
   "path": "scripts/hosted_container_dispatch_intake.py",
-  "sha256": "381a01f2b8b5ecc64f09c9f133d8fe00eee207367c77f489e30c620871d85d49"
+  "sha256": "7e7ac15ce2873e7fe1da2dd3b6204723d4758cc831e0c6b670d9f6b068e7db29"
  },
  "observation": {
   "path": "results/repro/pool_env/hosted_container_dispatch_intake_w22/REMOTE_INTAKE_OBSERVATION.json",

@@ -23415,3 +23415,115 @@ the wave-22 integrated head. Reversal does not erase or rewrite stored red or
 green evidence as evidence, close or validate any wave, execute reproduction or
 an experiment, adjudicate a false positive, make an owner decision, or perform a
 release, tag, upload, publication or pull-request action.
+
+## D315 — wave-24 lane `HEAVY_ALLOWED-container-hosted-thirdparty-reproduction` — POST HOC: branch-scoped push-triggered GitHub-hosted exact-commit sample container evidence is executed, observed and bound; full-pool, third-party and independent-operator reproduction remain open (2026-12-08)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no owner decision,
+human adjudication, external attestation, tag, upload, publication, arXiv
+submission or pull request was made, and no registered point, interval,
+decision or scientific status changes. The lane pushed only its own worker
+branch. It did not move `main`, a release ref, an integrated branch or the
+wave-17 branch, did not dispatch the registration-blocked manual workflow, and
+did not push a container image anywhere.
+
+- **Lawful hosted execution.** D311 showed that the manual
+  `workflow_dispatch` container workflow was statically wired in worker trees
+  but not registered with GitHub at its pinned observation. Instead of denying
+  that intake finding, this lane uses a distinct push-triggered workflow,
+  `.github/workflows/repro-pool-container-w24-worker.yml`, constrained to the
+  exact worker branch and further gated by the literal commit-message token
+  `[hosted-container-sample]`. The token-bearing push commit was
+  `03420b25780b4d8e1c7c7872c921b2c87be75e55`; evidence-preservation commits
+  without that token do not rerun the container. The workflow checks out the
+  pushed commit, builds the exact-commit image through the existing harness,
+  runs only the sample scope with one pool worker, requires `--network none`,
+  validates the receipt shape, requires the `reproduced_sample` outcome, and
+  uploads the receipt as an artifact.
+- **Executed and corroborated evidence.** GitHub Actions run `47998244457`
+  for that workflow completed successfully at the exact push commit. The lane
+  downloaded exactly the uploaded receipt artifact, preserved the receipt as
+  `results/repro/pool_env/container_receipt_w24_hosted_sample.json`, pinned
+  read-only run/job/artifact-list API observations, and generated
+  `results/repro/pool_env/hosted_container_w24_sample/` with
+  `scripts/hosted_container_push_execution.py`. The binding is byte-checked
+  offline and compares the self-reported hosted metadata in the receipt with
+  the Actions API run id, commit, branch ref, workflow path, event, status,
+  conclusion, successful job observation, exact artifact name, artifact id,
+  artifact digest and unexpired artifact-list observation. E-mail addresses inside the pinned
+  API payloads are redacted by the intake program; the raw response hash is
+  retained and the redaction is explicit. This is no longer merely a
+  self-reported hosted field, but it remains GitHub-hosted evidence, not an
+  independent attestation.
+- **Scope and portability.** The receipt is exact evidence only of commit
+  `03420b25780b4d8e1c7c7872c921b2c87be75e55`. It is sample-scope evidence on
+  one GitHub-hosted machine, not full-pool reproduction and not evidence for
+  any later commit. Because the pool input path list is unchanged between
+  that worker commit and the wave-23 integrated head, the generated binding
+  additionally classifies the measurement as wave23-input-current, while
+  explicitly not exact wave-23-head execution. The regenerated wave-16,
+  wave-17, wave-20, wave-21 and wave-22 container evidence matrices make the
+  same distinction mechanically at those references, and the new wave-23
+  matrix records the row as current-input hosted sample evidence at the
+  wave-23 integrated head while preserving exact-reference sample and
+  full-pool absences there. None of these rows is exact evidence of its
+  reference unless the receipt commit is that reference.
+- **Cascade repair, not evidence hiding.** Existing wave-20, wave-21 and
+  wave-22 evidence checks previously required hosted container evidence to be
+  absent. That true historical absence changed when the D315 receipt was
+  preserved. The checks are therefore updated, not weakened: they still require
+  the older local rows to remain exact and local, still require exact-reference
+  full-pool and third-party absences where applicable, and now additionally
+  require the hosted row to remain GitHub-hosted, sample-scoped, non-exact at
+  the earlier references and never full-pool or third-party evidence. The
+  wave-17 readiness artifact is regenerated rather than hand-edited. Deterministic
+  downstream artifacts are also regenerated rather than left stale: the wave-19
+  ready-verifier audit's current-decision reading, the wave-21 third-party
+  readiness packet's matrix hash, the third-party execution-proof hash chain,
+  and the D311 dispatch-intake generator hash after narrowing only that intake's
+  output wording. Those regenerations do not execute a third party and do not
+  change the pinned D311 remote observation or its historical registration
+  blocker.
+- **Remaining debt.** This closes only the absence of any hosted container
+  execution and supplies one other-machine measurement relative to the prior
+  shared VM. It does not close hosted full-pool reproduction, exact
+  wave-23-head container execution, third-party reproduction, independent
+  operator execution, or replication on a machine controlled by an independent
+  operator. The D311 manual-dispatch registration blocker remains true as a
+  pinned historical intake observation; D315 is a separate branch-scoped push
+  route, not proof that manual dispatch registration changed. No external party
+  exists here and no third-party evidence is claimed.
+- **Frozen-base bookkeeping.** As normal post-integration housekeeping for a
+  worker branch descending from wave 23,
+  `results/provenance/frozen_bases.json` is append-only advanced to the
+  wave-23 integrated head `811a912bd6594648034bf5be738e4c2973ff6bb4`. No base
+  entry is rewritten; the gate compares the same frozen and sealed paths and
+  this bookkeeping does not itself change or waive any frozen content.
+- **Validation boundary.** The hosted container run itself is the lane's one
+  heavyweight execution and used one pool worker. Worker-phase local validation
+  is focused/static only: the new hosted-binding tests and affected container
+  evidence/readiness tests, the offline hosted binding check, container matrix
+  check, wave-20/21/22 current-head checks, readiness check, lane-table build
+  and syntax/lint checks. No full local test suite, full-pool run, multi-shard
+  mutation test, fresh multi-clone reproduction or broad validation was run in
+  this worker phase.
+
+Reversal clause: delete this entry; remove
+`.github/workflows/repro-pool-container-w24-worker.yml`,
+`scripts/hosted_container_push_execution.py`,
+`tests/test_hosted_container_push_execution.py`,
+`results/repro/pool_env/container_receipt_w24_hosted_sample.json`,
+`results/repro/pool_env/container_evidence_matrix_w23.json` and
+`results/repro/pool_env/hosted_container_w24_sample/`; restore the prior
+wave-20/21/22 evidence scripts and tests, the container evidence/readiness and
+dispatch-intake scripts, the affected container tests, container evidence matrices,
+readiness artifacts, lane-tier table/artifacts, Makefile rows,
+`docs/REPRO_POOL_RUNBOOK.md`, the regenerated downstream audit/readiness/proof/
+dispatch-intake artifacts and the wave-23 append in
+`results/provenance/frozen_bases.json`. Reversal removes the tracked hosted-evidence row
+and its binding but does not alter frozen files, erase the fact that the
+GitHub run occurred as a remote historical event, claim third-party evidence,
+close full-pool hosted reproduction, or perform any release, tag, upload,
+publication or pull-request action.

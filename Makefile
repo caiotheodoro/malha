@@ -79,6 +79,7 @@
         fp-adjudication-humanpacket-ops fp-adjudication-humanpacket-ops-check fp-adjudication-humanpacket-ops-verify \
         fp-adjudication-humanpacket-custody-event fp-adjudication-humanpacket-scan-packet fp-adjudication-humanpacket-export \
         owner-fp-hf-endgame owner-fp-hf-endgame-check \
+        owner-fp-execution-barrier owner-fp-execution-barrier-check \
         seed521-design seed521-design-check \
         coverage-design coverage-design-check \
         seed521-overlay seed521-overlay-check seed521-overlay-world \
@@ -1369,6 +1370,12 @@ owner-fp-hf-endgame:  ## D335: write the cross-cascade owner/FP/HF external-deci
 
 owner-fp-hf-endgame-check:  ## D335: regenerate in memory and byte-check the endgame binder; verify open states, upstream pins, boundaries and negative controls
 	uv run python scripts/owner_fp_hf_endgame.py --check
+
+owner-fp-execution-barrier:  ## D338: write the executable hash-only owner/FP admission, blind-transition and cascade barrier harness; makes no decision, label, attestation, capture or authorization
+	uv run python scripts/owner_fp_execution_barrier_harness.py
+
+owner-fp-execution-barrier-check:  ## D338: regenerate in memory and byte-check the barrier harness; verify phase gates, transition refusals, cascade shapes, upstream pins and negative controls
+	uv run python scripts/owner_fp_execution_barrier_harness.py --check
 
 fp-status:   ## D082: progress of the hand audit per filed sheet (counts only, no code)
 	uv run python scripts/fp_review.py status

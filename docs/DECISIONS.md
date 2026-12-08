@@ -23573,3 +23573,130 @@ exactly as the wave-23 hosted tiers recorded. Reversal does not edit a frozen
 file or sealed input, does not move any lane-tier placement, does not close or
 validate any wave, and does not create or erase any experiment, reproduction,
 owner or adjudication evidence, because this lane created none.
+
+## D317 — wave-24 lane `exacthead-hosted-red-validation-endgame` — POST HOC: the completed wave-23 final hosted run is stored as red failure evidence, and a post-repair validation plan is fixed without any rerun or green claim (2026-12-08)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, no owner decision file was written, and nothing was tagged, uploaded,
+submitted or opened as a pull request. No registered point, interval, decision
+or scientific status changes. No validation run of any head was started or
+rerun by this lane; the only network use was read-only harvesting of the
+already-terminal hosted run and its uploaded receipts.
+
+- **Frozen-base bookkeeping.** `results/provenance/frozen_bases.json` appends
+  the wave-23 integrated head `811a912bd6594648034bf5be738e4c2973ff6bb4` as
+  the previous integrated head for wave-24 work, as D111 requires of the first
+  commit built on a new integrated head. This is append-only provenance
+  bookkeeping, not validation of that head; the wave-23 head is red evidence
+  exactly as stored here.
+- **Hosted conclusion.** GitHub Actions run `47789911563` of wave-23 final
+  head `811a912bd` on branch `hillclimb/w23-integrated-malha` is completed
+  with conclusion `failure` in both tiers. It is therefore red evidence. It is
+  not in-progress, not interrupted, and not a cancelled run being read as a
+  test result. The stored observation keeps the status and conclusion fields
+  separate, and the receipts under `results/ci/final_head_tests/w23/` are
+  byte-for-byte failure evidence only. They do not close wave 23, do not
+  validate this worker head or any later repaired head, and are never evidence
+  of a green run.
+- **Failure family.** The failing tests named by the stored receipts are
+  `tests/test_final_head_transport.py::test_the_committed_pin_scope_and_red_final_head_rows_hold`
+  (the D307 transport pin was committed without regenerating the generated
+  closure-scope rendering) and
+  `tests/test_lane_closedwave_debt.py::test_the_record_proves_non_applicability_without_turning_it_into_experiment_evidence`
+  (the D313 suite reclassification of `revenue-field-cascade-check` was not
+  reconciled with the closed-wave debt test). Both are integration defects in
+  accepted wave-23 evidence engineering, not scientific measurements and not
+  environmental explanations. `results/ci/final_head_tests/w23/FINAL_HEAD_TESTS.json`
+  and its rendering are the generated record; no count or test name in this
+  entry is needed as a typed figure.
+- **No rerun before repair.** The lane instruction is held exactly: no hosted
+  or local broad validation is rerun until the D307/D313 repairs are
+  integrated. Rerunning the unrepaired tree would re-measure a known red
+  state and spend shared-machine and hosted capacity for no information.
+- **Post-repair validation plan.** Validation after repair proceeds in this
+  order, each step on exactly the commit it names:
+  1. Repair integration: regenerate `results/ci/final_head_transport/CLOSURE_SCOPE.md`
+     with its owning program so the pinned observation `0bd8fb03f46aabee.json`
+     is rendered (the D307 cascade consequence), and reconcile the D313
+     defect — either update `tests/test_lane_closedwave_debt.py` and the
+     pinned-record reading to distinguish the still-worker-only
+     `slot-handover-rehearsal-check` from the now-suite-covered
+     `revenue-field-cascade-check` with the negative controls against false
+     promotion preserved, or narrow/revert the D313 reclassification. The
+     verifier did not choose between these and neither does this plan; the
+     integration does.
+  2. Focused local evidence on the repaired tree: the two previously failing
+     tests and their owning files pass, plus the wave-24-changed test files.
+     This is focused evidence only and is never represented as broad
+     validation.
+  3. Broad validation is an integration-phase act on the repaired exact head:
+     a full local suite run recorded by `results/ci/final_head_tests.py run`
+     or the completed hosted run of exactly the repaired pushed head read by
+     `observe`, with receipts that themselves name that commit. A green row
+     of any other commit, including `811a912bd`, validates nothing about the
+     repaired head; the stored red rows remain red evidence and are never
+     rewritten.
+  4. The closure gate `final-head-tests-gate` reads the last full row of
+     exactly the head being closed; the red wave-23 row can never satisfy it
+     for any later commit, and no green claim may be made without a completed
+     run of exactly the commit being claimed.
+- **Completion discipline.** A hosted run that is queued or in progress is no
+  result; a cancelled run is cancellation evidence, not a completed test
+  verdict; an interrupted local run is not validation; and a completed failure
+  is red evidence. No green claim is made here or may be made later without a
+  completed hosted run of exactly the commit being claimed, with receipts that
+  themselves name that commit.
+
+Reversal clause: revert this entry, the wave-23 pin addition in
+`results/ci/final_head_tests.py`, the stored wave-23 red-run evidence, and the
+wave-23 append to `results/provenance/frozen_bases.json`. Reversal removes the
+portable wave-23 red evidence from the tree; it does not make the wave-23
+hosted run green, does not alter a frozen file, sealed input, scientific
+result or owner decision, does not repair the D307/D313 defects, and does not
+close exact validation of any head.
+
+## D318 — wave-24 lane `exacthead-hosted-red-validation-endgame` — POST HOC: the required wave-23 frozen-base append leaves the revenue cascade openly stale on this lane, and no partial repair is represented as a fixed point (2026-12-08)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, no owner decision file was written, and nothing was tagged, uploaded,
+submitted or opened as a pull request. No registered point, interval, decision
+or scientific status changes.
+
+- **Consequence disclosed.** The wave-23 frozen-base append required by D111
+  (D317) is an input to the revenue-field migration cascade. After the append,
+  `uv run python scripts/revenue_field_cascade_fixedpoint.py check` on this
+  lane fails its currency check and names the conservative rehearsal,
+  deepening and execution rebuild order. That failure is therefore expected
+  generated-evidence debt on this worker branch, not a scientific result and
+  not an environmental hosted failure.
+- **No partial repair.** This lane does not copy fixed-point artifacts from
+  another branch, does not edit cascade bytes or hashes by hand, and does not
+  represent an interrupted canonical builder invocation as a fixed point. The
+  canonical regeneration runs detector-declared Makefile builders whose
+  rehearsal stage takes several minutes with two processes; on the shared
+  worker machine that is an integration-phase act, not a worker-phase one.
+  The failing cascade check remains visible until the canonical
+  dependency-aware regeneration is integrated or lawfully rerun. The wave-23
+  red-run harvest of D317 is independent of that repair and remains exact
+  evidence about commit `811a912bd` only.
+- **Other decision-currency rows.** The same universal consequence reaches
+  every generated artifact that prints the last decision entry of the log:
+  the paper preflight decision-range row and the tag statement still read
+  D314 while this log ends at D318. Regenerating them rebuilds the paper PDF
+  and the arXiv cascade, an integration-phase act no worker lane performs;
+  every lane that adds a decision entry carries this row openly until then.
+- **Validation reading.** Because this tree carries the disclosed cascade
+  staleness, a hosted run of this worker branch is expected to be red unless
+  and until the generated fixed point is repaired in the tree being run. A
+  red exact-head run is evidence of that red state. It is not a defect in the
+  harvest, not a green validation, and not a reason to hide either the cascade
+  failure or the stored wave-23 failure evidence.
+
+Reversal clause: revert this entry. Reversal removes only this disclosure; it
+does not alter a frozen file, sealed input, scientific result, stored hosted
+receipt, owner decision or the underlying cascade staleness, and it does not
+close exact validation of any head.

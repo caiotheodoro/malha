@@ -864,7 +864,7 @@
   "results/ci/closure_fixedpoint.py": "ba21689b3a1711a94455f502de6f66b9df05e4c7cb5f3dafd05dfa0e9965e7dc",
   "results/ci/closure_runbook.py": "89fda4a9a605576809294cd4caa79c868acd06962056e85c21a4715684525fa2",
   "results/ci/final_head_export.py": "f726e16e074cb37ab1b1950b7d8b6386f81cc8eab046fe63feefdd11aa9c49dc",
-  "results/ci/final_head_tests.py": "b7f834f9fe46e1583224fb197c6d9e258f9d3891dc560647d4599b908efab198",
+  "results/ci/final_head_tests.py": "54d9289016f1ea5a64da30c8ea51e21effc0034197508cf12d54673adc42fdd4",
   "results/ci/slot_transition.py": "3077f0968717ae726c30086b8a55607a3e0a6da30fd4b56ddf3b06010c616d89",
   "results/closure_posthoc/w17_execution_resume_admission.json": "3362be55265f8763aebe020be85886966d6d87b5d3e6f2b880f57113408cde1c",
   "scripts/ci_validate.py": "33e4fcc17b4241544a5f93f0ea044dddf19d775f975c12f85d6620b84b7ef213",

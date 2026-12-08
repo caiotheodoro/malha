@@ -58,6 +58,7 @@
   "63b2218015b03542151aa6bbfb99f6e7f34398f3",
   "771203d0e14e71ac3329ca29db19bd8dd5f75b2d",
   "7f03ebcfab18b065f997f6f8ed59137708de341d",
+  "811a912bd6594648034bf5be738e4c2973ff6bb4",
   "89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a",
   "911a404e1a251889a5eb555436d31235933eef99",
   "ad45ff7fb6076cde221bc25377f66e3ef6d0b4fd",
@@ -7919,6 +7920,99 @@
   },
   {
    "commits": [
+    "811a912bd6594648034bf5be738e4c2973ff6bb4"
+   ],
+   "content_tree_sha256": "186ffeaa17004aec1a218563c40d12c5fbc212f50581cfe6fd6388e523614349",
+   "differences": [
+    {
+     "axis": "machine",
+     "cause": "pdftotext_absent",
+     "receipts": [
+      {
+       "evidence": {
+        "agrees": null,
+        "why": "no evidence rule for this cause; the declared cause is the explanation"
+       },
+       "receipt": "results/ci/final_head_tests/w23/final_push/github_actions_full_receipt.json",
+       "skipped": false
+      },
+      {
+       "evidence": {
+        "agrees": null,
+        "why": "no evidence rule for this cause; the declared cause is the explanation"
+       },
+       "receipt": "results/ci/final_head_tests/w23/final_push/github_actions_receipt.json",
+       "skipped": true
+      }
+     ],
+     "test": "tests.test_h5_wording_qualification::test_negative_control_a_pdf_phrase_that_is_not_in_the_pdf_is_reported",
+     "verdict": "explained_by_declared_cause"
+    },
+    {
+     "axis": "machine",
+     "cause": "pdftotext_absent",
+     "receipts": [
+      {
+       "evidence": {
+        "agrees": null,
+        "why": "no evidence rule for this cause; the declared cause is the explanation"
+       },
+       "receipt": "results/ci/final_head_tests/w23/final_push/github_actions_full_receipt.json",
+       "skipped": false
+      },
+      {
+       "evidence": {
+        "agrees": null,
+        "why": "no evidence rule for this cause; the declared cause is the explanation"
+       },
+       "receipt": "results/ci/final_head_tests/w23/final_push/github_actions_receipt.json",
+       "skipped": true
+      }
+     ],
+     "test": "tests.test_h5_wording_qualification::test_the_committed_pdf_carries_the_qualification",
+     "verdict": "explained_by_declared_cause"
+    }
+   ],
+   "every_difference_explained": true,
+   "receipts": [
+    {
+     "clone_profile": "hosted",
+     "collected": 3140,
+     "commit": "811a912bd6594648034bf5be738e4c2973ff6bb4",
+     "file": "results/ci/final_head_tests/w23/final_push/github_actions_full_receipt.json",
+     "n_skipped": 0,
+     "passed": 3138,
+     "runner": "github-actions",
+     "skipped_by_axis": {
+      "ci_layer": 0,
+      "clone": 0,
+      "content": 0,
+      "machine": 0
+     },
+     "tier": "full"
+    },
+    {
+     "clone_profile": "hosted",
+     "collected": 3140,
+     "commit": "811a912bd6594648034bf5be738e4c2973ff6bb4",
+     "file": "results/ci/final_head_tests/w23/final_push/github_actions_receipt.json",
+     "n_skipped": 2,
+     "passed": 3136,
+     "runner": "github-actions",
+     "skipped_by_axis": {
+      "ci_layer": 0,
+      "clone": 0,
+      "content": 0,
+      "machine": 2
+     },
+     "tier": "extended"
+    }
+   ],
+   "skip_counts_differ": true,
+   "skips_the_content_decides_are_equal": true
+  },
+  {
+   "commits": [
     "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110"
    ],
    "content_tree_sha256": "b70988bb17421afc3e5b6f3b70b37e58e21e0dbfa1d895b91771535933db983c",
@@ -9823,6 +9917,77 @@
    "passed": 3020,
    "runner": "github-actions",
    "sha256": "db311bcdc3298a5740416962018de76c23b4f8d0e0aa84cacac0a6d0a77e7194",
+   "skipped": [
+    {
+     "axis": "machine",
+     "cause": "pdftotext_absent",
+     "reason": "pdftotext is not on this machine",
+     "sites": [
+      "test_negative_control_a_pdf_phrase_that_is_not_in_the_pdf_is_reported"
+     ],
+     "test": "tests.test_h5_wording_qualification::test_negative_control_a_pdf_phrase_that_is_not_in_the_pdf_is_reported"
+    },
+    {
+     "axis": "machine",
+     "cause": "pdftotext_absent",
+     "reason": "pdftotext is not on this machine: the PDF is not read here; make arxiv-check compares the committed PDF with the source",
+     "sites": [
+      "test_the_committed_pdf_carries_the_qualification"
+     ],
+     "test": "tests.test_h5_wording_qualification::test_the_committed_pdf_carries_the_qualification"
+    }
+   ],
+   "tests_recorded": true,
+   "tier": "extended"
+  },
+  {
+   "clone": {
+    "checkout_steps": 2,
+    "every_checkout_fetches_all_refs": true,
+    "fetch_depth": [
+     "0",
+     "0"
+    ],
+    "profile": "hosted",
+    "workflow": "811a912bd659:.github/workflows/repro.yml",
+    "workflow_read": true
+   },
+   "collected": 3140,
+   "commit": "811a912bd6594648034bf5be738e4c2973ff6bb4",
+   "content_tree_sha256": "186ffeaa17004aec1a218563c40d12c5fbc212f50581cfe6fd6388e523614349",
+   "file": "results/ci/final_head_tests/w23/final_push/github_actions_full_receipt.json",
+   "frozen_base_commit": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
+   "n_skipped": 0,
+   "not_passed": 2,
+   "passed": 3138,
+   "runner": "github-actions",
+   "sha256": "9000318fb6ff46a01d4e4c682c6bb23acd89f542ba3c65445308d3c1d2781206",
+   "skipped": [],
+   "tests_recorded": true,
+   "tier": "full"
+  },
+  {
+   "clone": {
+    "checkout_steps": 2,
+    "every_checkout_fetches_all_refs": true,
+    "fetch_depth": [
+     "0",
+     "0"
+    ],
+    "profile": "hosted",
+    "workflow": "811a912bd659:.github/workflows/repro.yml",
+    "workflow_read": true
+   },
+   "collected": 3140,
+   "commit": "811a912bd6594648034bf5be738e4c2973ff6bb4",
+   "content_tree_sha256": "186ffeaa17004aec1a218563c40d12c5fbc212f50581cfe6fd6388e523614349",
+   "file": "results/ci/final_head_tests/w23/final_push/github_actions_receipt.json",
+   "frozen_base_commit": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
+   "n_skipped": 2,
+   "not_passed": 2,
+   "passed": 3136,
+   "runner": "github-actions",
+   "sha256": "8f7744845816101715da3db77fa298788dac91bf43fd0d4192fff4be937d2639",
    "skipped": [
     {
      "axis": "machine",

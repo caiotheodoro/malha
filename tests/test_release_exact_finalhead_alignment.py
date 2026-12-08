@@ -20,6 +20,9 @@ REPORT = json.loads((ROOT / aln.REPORT_REL).read_text())
 DOC = (ROOT / aln.DOC_REL).read_text()
 HEAD = "76a3876505b24e3b76c41c9696735d62ab21eb9f"
 SOURCE = "cc53a855bb9bd58675a3c1ce9643f65ff1a71541"
+W23_HEAD = "811a912bd6594648034bf5be738e4c2973ff6bb4"
+W23_SOURCE = "ff47424db0b703f8fad47f864426ba9cdaf36010"
+CASCADE = REPORT["wave24_exact_finalhead_cascade"]
 
 
 def test_committed_alignment_is_current_generated_and_rendered():
@@ -208,3 +211,129 @@ def test_check_command_is_read_only_and_current(capsys):
     out = capsys.readouterr().out
     assert "no upload" in out
     assert "owner action" in out
+
+
+def test_wave24_cascade_measures_the_wave23_ff474_alignment_without_publication_evidence():
+    assert CASCADE["decision"] == "D315"
+    assert CASCADE["lane"] == "release-hf-source-ff474-exactfinalhead-alignment"
+    assert CASCADE["exact_final_head"]["commit"] == W23_HEAD
+    assert CASCADE["artifact_source_reading"]["source_commit"] == W23_SOURCE
+    assert CASCADE["artifact_source_reading"]["github_and_hf_indexes_name_same_source"] is True
+    assert CASCADE["artifact_source_reading"]["indexes_are_read_from_the_exact_final_head_git_object"] is True
+
+    rel = CASCADE["relation"]
+    assert rel["source_is_ancestor_of_exact_final_head"] is True
+    assert rel["same_commit"] is False
+    assert rel["same_tree"] is False
+    assert rel["commit_count_from_source_to_exact_final_head"] == 5
+    assert rel["d107_source_digest"]["equal"] is True
+    assert rel["packaged_tree_digest"]["equal"] is False
+    assert rel["changed_path_count"] == 26
+    assert rel["changed_packaged_path_count"] == 14
+    assert rel["changed_release_index_path_count"] == 12
+    assert rel["unclassified_source_movements"] == []
+    assert rel["changed_path_count_by_release_order_class"] == {
+        "cross_gzip": 2,
+        "downstream_evidence": 6,
+        "index": 12,
+        "offline_proof": 4,
+        "preflight": 2,
+    }
+    assert rel["alignment_state"] == "d107_source_aligned_but_not_exact_final_head_bytes"
+    assert CASCADE["evidence_meaning"]["exact_final_head_publication_evidence"] is False
+    assert CASCADE["evidence_meaning"]["hypothetical_exact_head_rebuild_byte_equality"] is False
+
+
+def test_wave24_per_commit_cascade_is_explicit_and_exposes_the_index_revisit():
+    chain = CASCADE["commit_cascade"]
+    assert chain["commits_are_read_from_immutable_git_objects"] is True
+    assert chain["forms_single_parent_chain_from_source_to_exact_final_head"] is True
+    assert chain["index_layer_commit_positions"] == [1, 4]
+    assert chain["proof_layer_commit_positions"] == [3]
+    assert chain["index_layer_revisitation_after_first_proof_commit"] is True
+
+    rows = chain["rows"]
+    assert [row["commit"] for row in rows] == [
+        "398e737e522a2004d06cf06625ef26e6105553ad",
+        "16d9ff64b4a98ad42d10660b6637c3e42fb3c0b9",
+        "b41c03a288c3acd080fccf3f10bb3298bc74ce40",
+        "cae42a77d138c84e66828bd3c7438b3005c27287",
+        W23_HEAD,
+    ]
+    assert [row["changed_path_count_by_release_order_class"] for row in rows] == [
+        {"index": 12},
+        {"preflight": 2},
+        {"cross_gzip": 2, "offline_proof": 4},
+        {"index": 3},
+        {"downstream_evidence": 6},
+    ]
+    assert all(row["parent_is_previous_cascade_commit"] is True for row in rows)
+    assert all(row["touches_source_path_under_d107"] is False for row in rows)
+    assert rows[-1]["parents"] == ["cae42a77d138c84e66828bd3c7438b3005c27287"]
+
+
+def test_wave24_cross_artifact_agreement_preserves_owner_and_upload_boundaries():
+    hf = CASCADE["hf_builder_cascade_at_exact_final_head"]
+    assert hf["fixed_point"] is True
+    assert hf["manual_hash_edits"] == 0
+    assert hf["uploaded"] is False
+    assert {node["name"] for node in hf["nodes"]} == {"cross_gzip", "offline_proof"}
+    assert all(
+        node["index_source_commit"] == W23_SOURCE
+        and node["measured_source_commit"] == W23_SOURCE
+        and node["stale_builders"] == []
+        and node["native_bad"] == []
+        for node in hf["nodes"]
+    )
+
+    publication = CASCADE["publication_package_at_exact_final_head"]
+    prov = publication["source_provenance"]
+    assert prov["release_source_commit"] == W23_SOURCE
+    assert prov["generation_head_descends_from_source_commit"] is True
+    assert prov["hf_manifest_names_same_commit"] is True
+    assert prov["hf_plan_names_same_commit"] is True
+    assert "exact-final-head upload plan" in prov["finding_10_clarification"]
+    assert all(value is False for value in publication["publication_state"].values())
+    assert all(value is True for value in CASCADE["cross_artifact_agreement"].values())
+    assert all(value is False for value in CASCADE["owner_and_upload_boundary"].values())
+
+
+def test_wave24_markdown_discloses_cascade_and_nonpublication_boundary():
+    assert "## Wave-23 ff474 cascade deepening (D315)" in DOC
+    assert W23_HEAD in DOC
+    assert W23_SOURCE in DOC
+    assert "index-layer revisit" in DOC
+    assert "not itself a release-order verdict" in DOC
+    assert "None of that makes the committed release/HF bytes exact-final-head publication evidence" in DOC
+
+
+def test_wave24_validate_refuses_cascade_overclaims_and_inconsistent_derivations():
+    bad = copy.deepcopy(CASCADE)
+    bad["evidence_meaning"]["exact_final_head_publication_evidence"] = True
+    assert any("publication evidence" in e for e in aln.validate_wave24_cascade(bad))
+
+    bad = copy.deepcopy(CASCADE)
+    bad["owner_and_upload_boundary"]["huggingface_uploaded"] = True
+    assert any("huggingface_uploaded" in e for e in aln.validate_wave24_cascade(bad))
+
+    bad = copy.deepcopy(CASCADE)
+    bad["commit_cascade"]["index_layer_revisitation_after_first_proof_commit"] = False
+    assert any("index-revisit" in e for e in aln.validate_wave24_cascade(bad))
+
+    bad = copy.deepcopy(CASCADE)
+    bad["hf_builder_cascade_at_exact_final_head"]["nodes"][0]["measured_source_commit"] = "0" * 40
+    assert any("indexes_and_hf_builder_nodes" in e for e in aln.validate_wave24_cascade(bad))
+
+    bad = copy.deepcopy(CASCADE)
+    bad["publication_package_at_exact_final_head"]["publication_state"]["upload_performed"] = True
+    assert any("no_owner_action_or_publication_state" in e for e in aln.validate_wave24_cascade(bad))
+
+    bad = copy.deepcopy(CASCADE)
+    bad["relation"]["d107_source_digest"]["equal"] = False
+    assert any("D107 digest equality" in e for e in aln.validate_wave24_cascade(bad))
+
+    bad = copy.deepcopy(CASCADE)
+    bad["claim_boundary"]["release_input_is_d107_source_aligned_with_the_exact_final_head"][
+        "status"
+    ] = "contradicted"
+    assert any("release_input_is_d107_source_aligned" in e for e in aln.validate_wave24_cascade(bad))

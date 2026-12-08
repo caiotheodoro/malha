@@ -23415,3 +23415,79 @@ the wave-22 integrated head. Reversal does not erase or rewrite stored red or
 green evidence as evidence, close or validate any wave, execute reproduction or
 an experiment, adjudicate a false positive, make an owner decision, or perform a
 release, tag, upload, publication or pull-request action.
+
+## D315 — wave-24 lane `release-hf-source-ff474-exactfinalhead-alignment` — POST HOC: the ff474 ancestor-source boundary gains exact wave-23 cascade evidence while remaining non-publication evidence (2026-12-08)
+
+Post-freeze entry, post hoc evidence engineering. No frozen file is edited:
+nothing under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. Nothing under `results/v2/` or
+`results/v22/` is changed. No agent episode was run or rescored, no provider
+was called, no network or credential was used by the artifact builder, no
+release index or proof artifact was rebuilt, no owner decision file was
+written, nothing was tagged, uploaded, published, submitted or opened as a pull
+request, and no registered point, interval, decision or scientific status
+changes. This entry does not repair the terminally red wave-23 validation
+evidence, close release ordering or close wave 17.
+
+- **Deepened immutable alignment evidence.** The existing D308 generated
+  artifact is extended, not replaced with hand-written prose. In addition to
+  the original wave-22 measurement,
+  `results/release/exact_finalhead_alignment.json` now contains a D315 section
+  for exact wave-23 integrated head
+  `811a912bd6594648034bf5be738e4c2973ff6bb4`. At that immutable head the
+  script reads the GitHub and HF release indexes as git objects, verifies that
+  both name ancestor source commit
+  `ff47424db0b703f8fad47f864426ba9cdaf36010`, recomputes ancestry, D107 source
+  and packaged-tree digests, and classifies every changed path. The exact
+  counts and path rows are generated in the artifact rather than transcribed
+  here. The reading remains bounded: source alignment under D107 is not
+  byte-exact final-head publication evidence, validation, release-order
+  closure or owner authorization.
+- **Cascade evidence.** The D315 section enumerates each immutable commit from
+  the ff474 source to the wave-23 integrated head, its parent linkage, subject
+  and per-commit D107 layer classification. It exposes, rather than hides, the
+  index-layer remote-state/upload-plan refresh after the first Hugging Face
+  proof refresh. That ordering is evidence about what was regenerated, not a
+  claim that the release order held. The section also reads the immutable HF
+  builder-cascade receipt and publication-evidence package stored inside the
+  wave-23 head, cross-checking that their pinned source/publication boundary
+  agrees with the index reading. It does not rerun those measurements.
+- **Negative controls.** `tests/test_release_exact_finalhead_alignment.py`
+  now pins the ff474/wave-23 relation, the per-commit cascade shape, the
+  cross-artifact agreement and the false owner/upload/publication flags. In
+  memory it mutates exact-final-head publication claims, owner/upload flags,
+  the index-revisit derivation, HF node source agreement and publication-state
+  agreement; each mutation must fail validation. The static validator remains
+  file/git-independent when validating a committed report.
+- **Focused evidence.** The artifact and Markdown rendering were regenerated
+  only by `python3 scripts/release_exact_finalhead_alignment.py build`. The
+  owning read-only check passed, the focused single test file passed, and
+  focused Ruff checks on the edited Python files passed. No full test suite,
+  broad validation, multi-clone reproduction, container run, world build,
+  heavy dataset mutation, release rebuild, upload rehearsal execution or
+  hosted action was run in this worker phase.
+- **Limits.** The artifact still does not make the committed release/HF bytes
+  exact-final-head publication evidence. The packaged input tree differs even
+  where the D107 source digest is equal, because proof and downstream evidence
+  are part of the release payload. The artifact is historical evidence about
+  the already-integrated wave-23 head, not evidence that this wave-24 worker
+  head or any later head is valid. Owner decisions, scoped credentials, tag
+  choice, GitHub release creation, Hugging Face upload/tagging, arXiv action
+  and pull-request action remain outside the repository machinery.
+- **Wave-24 base bookkeeping.** `results/provenance/frozen_bases.json`
+  append-only adds the wave-23 integrated head
+  `811a912bd6594648034bf5be738e4c2973ff6bb4` as the previous integrated head
+  for this descendant worker branch. No earlier base entry is rewritten and no
+  frozen file or sealed input is changed by that bookkeeping.
+
+Reversal clause: delete this entry; restore the wave-23 versions of
+`scripts/release_exact_finalhead_alignment.py`,
+`tests/test_release_exact_finalhead_alignment.py`,
+`results/release/exact_finalhead_alignment.json` and
+`docs/EXACT_FINALHEAD_ALIGNMENT.md`; remove only the appended wave-23 base
+record from `results/provenance/frozen_bases.json`. Reversal removes only this
+deepened alignment/cascade evidence, its negative controls and the descendant
+branch's wave-24 base bookkeeping. It does not edit frozen files, rewrite or
+erase red validation evidence, validate any head, close a wave or release
+layer, rebuild or upload an artifact, make an owner decision, or perform a
+tag, publication, arXiv or pull-request action.

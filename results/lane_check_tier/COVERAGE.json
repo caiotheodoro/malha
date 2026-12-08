@@ -1,12 +1,12 @@
 {
-  "aggregate_or_suite_targets": 72,
+  "aggregate_or_suite_targets": 73,
   "base": "62cec51bc672fddd502334ccdcef64a147e90898",
   "decision": "D233",
   "extends": "D202",
   "placements": {
     "closed_head_tier": 5,
     "existing_gate": 1,
-    "receipt_tier": 47,
+    "receipt_tier": 48,
     "suite": 19,
     "worker_only": 106
   },
@@ -17,7 +17,7 @@
     "the tiers run leaf recipes in table order and never themselves; the closed-head tier is ordered before the suite gates, and the negative controls cover recursion, ordering, worker-only promotion, experiment sharding and superseded program bytes"
   ],
   "schema": "malha-lane-check-aggregate-coverage/1",
-  "targets": 178,
+  "targets": 179,
   "what": "the aggregate-coverage reading of the lane-check table: which rows run in the receipt or closed-head tier, an existing gate or the suite, and why each worker-only row is outside; derived from scripts/lane_check_tier.py, with no typed count",
   "worker_only": {
     "by_kind": {

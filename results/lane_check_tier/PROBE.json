@@ -1,30 +1,12 @@
 {
-  "commit": "267ef8bf52b6506b6458dafceaddbcff1b84356f",
+  "commit": "0e8954cff860c945553531e83cd49e90b5231f66",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
     "The exit code is recorded as it was on this machine; for a row outside a tier it is not this record's subject.",
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
-  "paths_changed_outside_this_lane_s_files": [
-    "docs/EXACT_FINALHEAD_ALIGNMENT.md",
-    "results/audit/w25_ready_verifier_integration/AUDIT.json",
-    "results/audit/w25_ready_verifier_integration/AUDIT.md",
-    "results/ci/release_ci_openlayer/MODEL.json",
-    "results/closure_posthoc/w17_candidate_push_endgame.json",
-    "results/closure_posthoc/w17_candidate_push_endgame.md",
-    "results/release/exact_finalhead_alignment.json",
-    "results/repro/terminal_validation_w25_green/TERMINAL_GREEN_VALIDATION_BINDING.json",
-    "results/repro/terminal_validation_w25_green/TERMINAL_VALIDATION_CASCADE_CONTROL.json",
-    "scripts/release_exact_finalhead_alignment.py",
-    "scripts/terminalgreen_validation_cascade.py",
-    "scripts/w17_candidate_push_endgame.py",
-    "scripts/w25_ready_verifier_integration_audit.py",
-    "tests/test_release_exact_finalhead_alignment.py",
-    "tests/test_terminalgreen_validation_cascade.py",
-    "tests/test_w17_candidate_push_endgame.py",
-    "tests/test_w25_ready_verifier_integration_audit.py"
-  ],
+  "paths_changed_outside_this_lane_s_files": [],
   "rows_probed_at": {
     "ci-receipt-closure-check": "481fa7eb808fa5810dc1afb2750f6920b854c115",
     "closure-endgame-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
@@ -40,6 +22,7 @@
     "hosted-container-dispatch-intake-check": "8034156a6c9dc2dbe657d5042a86ed0b90b6f3c3",
     "hosted-container-exactw24-full-execution-check": "a2d9f76f39cd00015d9b98d34c3189fa07b5708c",
     "hosted-container-exactw25-full-execution-check": "267ef8bf52b6506b6458dafceaddbcff1b84356f",
+    "hosted-container-exactw26-full-execution-check": "0e8954cff860c945553531e83cd49e90b5231f66",
     "hosted-container-push-execution-check": "8034156a6c9dc2dbe657d5042a86ed0b90b6f3c3",
     "hosted-validation-w25-exactfinalhead-green-evidence-check": "267ef8bf52b6506b6458dafceaddbcff1b84356f",
     "hosted-validation-w25-trigger-red-evidence-check": "267ef8bf52b6506b6458dafceaddbcff1b84356f",
@@ -53,7 +36,7 @@
     "repro-pool-container-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "repro-pool-container-controls": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "repro-pool-container-readiness-check": "8f7e23f1f43065fb82fa0e6718d68e03e39b50bb",
-    "repro-pool-evidence-check": "267ef8bf52b6506b6458dafceaddbcff1b84356f",
+    "repro-pool-evidence-check": "0e8954cff860c945553531e83cd49e90b5231f66",
     "repro-pool-execution-packet-check": "48561c3e15c4565e5ad677e82312dffcc34aa2f8",
     "repro-pool-operator-execution-check": "d05f21e5daa9a988e6922c06ee51b2946735e984",
     "repro-pool-w20-currenthead-evidence-build": "c5fa918eaebf6c139b4e370707098605cc14a17b",
@@ -805,7 +788,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/repro_pool_evidence.py": "52098716a4240298b55e938c1d4b68adbb2c5e35"
+        "scripts/repro_pool_evidence.py": "37e79d2bb24d900d44401b8c6e6c0f4d6b32c34d"
       },
       "target": "repro-pool-evidence-check"
     },
@@ -1990,6 +1973,19 @@
         "scripts/w19_ready_verifier_audit.py": "868b714b3dbe4863b7fe7126d3ca94400ee71805"
       },
       "target": "w19-ready-verifier-audit-check"
+    },
+    {
+      "commands": [
+        "scripts/hosted_container_exactw26_full_execution.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/hosted_container_exactw26_full_execution.py": "436ceabf4658cd2e99c861a19f994d7d9ea59bf6"
+      },
+      "target": "hosted-container-exactw26-full-execution-check"
     }
   ],
   "what": "each check target's recipe run as `python <program> <args>` under an audit hook that lists the files under results/ci/ opened by that process and by every Python process it started (the hook of D167, scripts/slot_guard.py); not a validation run"

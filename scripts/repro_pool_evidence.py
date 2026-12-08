@@ -243,7 +243,7 @@ def build_matrix(reference_commit: str, reference_label: str = "the reference co
              "aggregate never reattributes hosted execution as local or local execution as hosted."),
             ("Hosted and third-party fields here describe container evidence in the tracked "
              "container receipts. They do not judge Actions API corroboration, which the "
-             "D321, D336 and D342 bindings handle separately."),
+             "D321, D336, D342 and D351 bindings handle separately."),
             ("The matrix does not judge non-container pool reports or hosted validation receipts; "
              "its full-pool absence is specifically the absence of full-pool container evidence."),
         ],

@@ -108,11 +108,14 @@ TABLE = [
         "tier of D167",
         test="tests/test_slot_transition.py::test_the_record_is_the_rendering_and_earlier_waves_are_recorded_as_they_are"),
     # D192: local final-head rows as a file
-    row("final-head-local-check", "D192", CHECK, CLOSED,
-        "reads the store under results/ci/final_head_local/, which no receipt hashes; seconds"),
-    row("final-head-export-rehearsal-check", "D192", CHECK, CLOSED,
-        "the only recomputation of results/ci/final_head_local/REHEARSAL.json: the test reads the record and "
-        "does not run the rehearsal; scratch clones, seconds"),
+    row("final-head-local-check", "D192", CHECK, SUITE,
+        "the suite test invokes the same committed-store check and validates the committed rehearsal record; "
+        "both read results/ci/final_head_local/, so the test file is in the tier of D167",
+        test="tests/test_final_head_export.py::test_the_committed_store_holds_and_its_rehearsal_is_about_it"),
+    row("final-head-export-rehearsal-check", "D192", CHECK, WORKER,
+        "the byte-for-byte recomputation of results/ci/final_head_local/REHEARSAL.json in scratch clones "
+        "(about a minute at the present store); the suite-covered committed-store/rehearsal check is the "
+        "aggregate member"),
     row("final-head-export-rehearsal", "D192", BUILDER, WORKER, "writes the rehearsal record"),
     row("final-head-export", "D192", TOOL, WORKER,
         "reads rows in the git directory of the clone that ran the suite; a fresh clone holds none and is "
@@ -644,6 +647,8 @@ WORKER_JUSTIFICATIONS = {
     "thirdparty-execution-proof": {"kind": BUILDER_WRITES},
     "paper-pdf": {"kind": BUILDER_WRITES},
     "slot-handover-rehearsal-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
+    "final-head-export-rehearsal-check": {"kind": COVERED_STRONG_CHECK,
+                                           "covered_by": "final-head-local-check"},
     "slot-handover-rehearsal": {"kind": BUILDER_WRITES},
     "slot-handover-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
     "final-head-carry-out": {"kind": TOOL_NEEDS_ARGUMENT},

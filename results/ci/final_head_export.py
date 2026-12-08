@@ -706,23 +706,18 @@ def _mutations(b: dict, other_commit: str) -> list[tuple[str, dict]]:
         rows = rows_of(x)
         row = hosted(rows)
         h = row["hosted"]
-        # The control must construct the stated adversarial case even when the
-        # stored bundle itself is red. First make every other hosted field the
-        # green one it claims to be, then break exactly the tier flag named by
-        # the control. Merely flipping that flag in an already-red row changes
-        # nothing and would rehearse a vacuous control.
+        # Normalize every hosted-verdict input to green except the one fact under
+        # test. Without this normalization a bundle whose hosted row is already
+        # red makes `tests_green = False` a no-op, so the supposed overclaim
+        # control remains consistent red and proves nothing.
         row["verdict"] = "green"
         h.update(verdict="green", run_conclusion="success", jobs_not_succeeded=[],
-                 other_runs_of_the_commit_not_green=[], failing_tests=[], steps_not_passed=[])
-        for t in h.get("tiers") or []:
-            tests = t.get("tests")
-            if isinstance(tests, dict):
-                skipped = tests.get("skipped") or 0
-                tests.update(passed=(tests.get("collected") or 0) - skipped, failed=[], errors=[])
-            t.update(green=True, tests_green=True, steps_not_passed=[])
-        tier(rows)["tests_green"] = False
-        out.append((("a hosted row has a tier whose tests are not green and still says green, "
-                    "rows re-hashed"), put(x, rows)))
+                 failing_tests=[], other_runs_of_the_commit_not_green=[])
+        for n, t in enumerate(h["tiers"]):
+            t["green"] = True
+            t["tests_green"] = n != 0
+        out.append((("a hosted row is green in every verdict input except one tier whose tests "
+                    "are not green, and still says green, rows re-hashed"), put(x, rows)))
         x = copy()
         rows = rows_of(x)
         hosted(rows)["run_id"] = None

@@ -123,8 +123,25 @@ def markdown_table_rows(section: str) -> list[list[str]]:
     return rows
 
 
+def integration_mapping_section(integration_text: str) -> str:
+    """The mapping section, accepting the explicit `numbered` wording used by
+    wave-24 as well as the original wave-23 heading."""
+    return (heading_section(integration_text, "verifier numbered nonblocking findings")
+            or heading_section(integration_text, "verifier nonblocking findings"))
+
+
+def markdown_table_header(section: str) -> list[str]:
+    for line in section.splitlines():
+        if not line.lstrip().startswith("|"):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if cells and cells[0] in ("#", "number"):
+            return cells
+    return []
+
+
 def parse_integration_mapping(integration_text: str) -> list[dict]:
-    section = heading_section(integration_text, "verifier nonblocking findings")
+    section = integration_mapping_section(integration_text)
     rows = []
     for cells in markdown_table_rows(section):
         rows.append({
@@ -197,8 +214,13 @@ def validate_integration_report(integration_text: str, verifier_text: str) -> di
     that does not preserve exact test-selecting command lines.
     """
     expected = parse_numbered_findings(verifier_text)
+    section = integration_mapping_section(integration_text)
+    header = markdown_table_header(section)
     rows = parse_integration_mapping(integration_text)
     numbers = [row["number"] for row in rows]
+    has_prior_finding_column = any(
+        re.search(r"\b(?:residual|finding)\b", cell, re.IGNORECASE) for cell in header[1:]
+    )
     missing = sorted(set(expected) - set(numbers))
     unknown = sorted(set(numbers) - set(expected))
     duplicate = sorted({n for n in numbers if numbers.count(n) > 1})
@@ -222,6 +244,8 @@ def validate_integration_report(integration_text: str, verifier_text: str) -> di
         problems.append("duplicate_numbered_nonblocking_finding_rows")
     if malformed:
         problems.append("malformed_numbered_nonblocking_finding_rows")
+    if rows and not has_prior_finding_column:
+        problems.append("numbered_nonblocking_mapping_lacks_prior_finding_column")
     if claims_focused and not commands:
         problems.append("focused_pytest_evidence_lacks_exact_command_lines")
     if without_selection:
@@ -233,6 +257,8 @@ def validate_integration_report(integration_text: str, verifier_text: str) -> di
         "unknown_finding_numbers": unknown,
         "duplicate_finding_numbers": duplicate,
         "malformed_finding_numbers": malformed,
+        "mapping_header": header,
+        "mapping_has_prior_finding_column": has_prior_finding_column,
         "focused_pytest_evidence_is_claimed": claims_focused,
         "exact_pytest_commands": commands,
         "exact_pytest_commands_without_test_selection": without_selection,
@@ -267,13 +293,25 @@ def control_self_test() -> dict:
         "| 1 | First residual | Still open. |\n\n"
         "Focused pytest evidence consisted of: 2 passed.\n"
     )
+    no_finding_column = (
+        "## Wave verifier numbered nonblocking findings\n\n"
+        "| # | state at this integration head | reading |\n|---|---|---|\n"
+        "| 1 | First residual is still open. | honest state |\n"
+        "| 2 | Second residual is addressed. | honest state |\n\n"
+        "Focused pytest evidence consisted of:\n\n```text\n"
+        "uv run pytest tests/test_example.py -q\n```\n"
+    )
     good_result = validate_integration_report(good, verifier)
     missing_result = validate_integration_report(missing, verifier)
+    no_finding_column_result = validate_integration_report(no_finding_column, verifier)
     return {
         "complete_mapping_with_exact_command_passes": good_result["holds"] is True,
         "missing_findings_are_refused": missing_result["missing_finding_numbers"] == [2],
         "count_only_focused_pytest_is_refused":
             "focused_pytest_evidence_lacks_exact_command_lines" in missing_result["problems"],
+        "state_only_mapping_is_refused":
+            "numbered_nonblocking_mapping_lacks_prior_finding_column"
+            in no_finding_column_result["problems"],
     }
 
 
@@ -386,7 +424,7 @@ def build() -> dict:
         },
         "control_contract": {
             "numbered_findings": {
-                "rule": "every numbered nonblocking finding in the prior verifier report must appear exactly once in the integration report mapping",
+                "rule": "every numbered nonblocking finding in the prior verifier report must appear exactly once in the integration report mapping, in a table that carries an explicit prior-finding/residual column rather than only state prose",
                 "unknown_or_duplicate_rows_are_defects": True,
                 "machine_does_not_judge_scientific_adequacy_of_a_disposition": True,
                 "recommended_dispositions": sorted(DISPOSITIONS),
@@ -483,6 +521,7 @@ def addendum_md(h: dict) -> str:
         "## 3. Future machine control",
         "",
         "- every numbered nonblocking finding in the prior verifier report must appear exactly once in the integration-report mapping;",
+        "- the mapping must carry an explicit prior-finding/residual column; state prose alone is not traceability;",
         "- unknown, duplicate, malformed or missing numbered rows are defects;",
         "- focused-pytest counts without exact test-selecting command lines are defects;",
         "- if no focused tests were run, the report must say so rather than imply count evidence;",

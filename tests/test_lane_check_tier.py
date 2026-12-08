@@ -41,9 +41,16 @@ def test_every_target_added_since_the_base_has_one_row_and_the_five_lanes_are_al
     rows = [r["target"] for r in lt.TABLE]
     assert sorted(rows) == sorted(now - at_base - set(lt.OWN_TARGETS)) and len(set(rows)) == len(rows)
     assert set(lt.OWN_TARGETS) <= now
-    # the lanes the wave-13 verifier names (not blocking 7) each have a check in a tier
+    # the lanes the wave-13 verifier names (not blocking 7) each have a check in an
+    # aggregate lane: a tier, an existing gate or the suite. D192's store check is
+    # suite-covered because its entry-program bytes changed after the historical
+    # closed-wave experiments; the expensive rehearsal recomputation is its covered
+    # strong check rather than a hidden unaggregated row.
+    aggregate = (lt.RECEIPT, lt.CLOSED, lt.EXISTING, lt.SUITE)
     for d in ("D192", "D193", "D196", "D197", "D199"):
-        assert any(r["decision"] == d and r["placement"] in (lt.RECEIPT, lt.CLOSED) for r in lt.TABLE), d
+        assert any(r["decision"] == d and r["placement"] in aggregate for r in lt.TABLE), d
+    assert any(r["decision"] == "D192" and r["target"] == "final-head-local-check"
+               and r["placement"] == lt.SUITE for r in lt.TABLE)
     from_git = lt.base_targets_from_git()
     if from_git is not None:        # a shallow clone has no base commit to read
         assert set(from_git) == at_base
@@ -157,12 +164,20 @@ def test_the_coverage_artifact_distinguishes_worker_checks_from_builders_and_too
     transport = {"final-head-transport-check", "final-head-transport-scope-check"}
     assert transport <= {r["target"] for r in lt.TABLE if r["placement"] == lt.SUITE}
     assert not transport & {r["target"] for r in lt.members(lt.CLOSED)}
+    # wave-25 export-control repair: the committed-store check is suite-covered, while
+    # the expensive byte-for-byte rehearsal remains runnable as a covered strong check.
+    # The superseded closed-wave experiment rows stay visible but are not current-byte evidence.
+    assert "final-head-local-check" in {r["target"] for r in lt.TABLE if r["placement"] == lt.SUITE}
+    assert "final-head-local-check" not in {r["target"] for r in lt.members(lt.CLOSED)}
+    rehearsal = next(r for r in worker["check_rows"] if r["target"] == "final-head-export-rehearsal-check")
+    assert rehearsal["kind"] == lt.COVERED_STRONG_CHECK and rehearsal["covered_by"] == "final-head-local-check"
     assert {r["target"] for r in worker["check_rows"]} == {
-        "slot-handover-rehearsal-check",
+        "final-head-export-rehearsal-check", "slot-handover-rehearsal-check",
         "seed521-blast-radius-build-check", "seed521-owner-readiness-build-check",
         "fp-adjudication-owner-cascade-check", "fp-adjudication-blind-workflow-check",
         "fp-adjudication-humanpacket-ops-check"}
     assert {r["target"] for r in worker["check_rows"] if r["kind"] == lt.COVERED_STRONG_CHECK} == {
+        "final-head-export-rehearsal-check",
         "seed521-blast-radius-build-check", "seed521-owner-readiness-build-check",
         "fp-adjudication-owner-cascade-check", "fp-adjudication-blind-workflow-check",
         "fp-adjudication-humanpacket-ops-check"}

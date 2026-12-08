@@ -385,7 +385,7 @@
      "first_refusal": "row 1 says full=True and its command and environment say False"
     },
     {
-     "control": "a hosted row has a tier whose tests are not green and still says green, rows re-hashed",
+     "control": "a hosted row is green in every verdict input except one tier whose tests are not green, and still says green, rows re-hashed",
      "expected_exit": 2,
      "exit": 2,
      "as_expected": true,
@@ -542,7 +542,7 @@
      "first_refusal": "the rows are not the bytes the bundle hashes"
     },
     {
-     "control": "a hosted row has a tier whose tests are not green and still says green, rows re-hashed",
+     "control": "a hosted row is green in every verdict input except one tier whose tests are not green, and still says green, rows re-hashed",
      "expected_exit": 2,
      "exit": 2,
      "as_expected": true,
@@ -678,7 +678,7 @@
      "first_refusal": "the rows are not the bytes the bundle hashes"
     },
     {
-     "control": "a hosted row has a tier whose tests are not green and still says green, rows re-hashed",
+     "control": "a hosted row is green in every verdict input except one tier whose tests are not green, and still says green, rows re-hashed",
      "expected_exit": 2,
      "exit": 2,
      "as_expected": true,
@@ -971,7 +971,7 @@
      "first_refusal": "the rows are not the bytes the bundle hashes"
     },
     {
-     "control": "a hosted row has a tier whose tests are not green and still says green, rows re-hashed",
+     "control": "a hosted row is green in every verdict input except one tier whose tests are not green, and still says green, rows re-hashed",
      "expected_exit": 2,
      "exit": 2,
      "as_expected": true,
@@ -1128,7 +1128,7 @@
      "first_refusal": "row 1 says full=True and its command and environment say False"
     },
     {
-     "control": "a hosted row has a tier whose tests are not green and still says green, rows re-hashed",
+     "control": "a hosted row is green in every verdict input except one tier whose tests are not green, and still says green, rows re-hashed",
      "expected_exit": 2,
      "exit": 2,
      "as_expected": true,

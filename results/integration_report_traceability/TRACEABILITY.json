@@ -17,14 +17,15 @@
     "obsolete",
     "preserved_open"
    ],
-   "rule": "every numbered nonblocking finding in the prior verifier report must appear exactly once in the integration report mapping",
+   "rule": "every numbered nonblocking finding in the prior verifier report must appear exactly once in the integration report mapping, in a table that carries an explicit prior-finding/residual column rather than only state prose",
    "unknown_or_duplicate_rows_are_defects": true
   }
  },
  "control_self_test": {
   "complete_mapping_with_exact_command_passes": true,
   "count_only_focused_pytest_is_refused": true,
-  "missing_findings_are_refused": true
+  "missing_findings_are_refused": true,
+  "state_only_mapping_is_refused": true
  },
  "decision": "D324",
  "execution_boundary": {
@@ -137,6 +138,12 @@
    8,
    9,
    10
+  ],
+  "mapping_has_prior_finding_column": true,
+  "mapping_header": [
+   "#",
+   "wave-22 residual",
+   "wave-23 state"
   ],
   "missing_finding_numbers": [
    11

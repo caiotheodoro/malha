@@ -131,6 +131,15 @@ def test_validator_positive_control_and_negative_mutations():
     assert result["exact_pytest_commands_without_test_selection"] == ["uv run pytest"]
     assert "focused_pytest_command_lacks_test_selection" in result["problems"]
 
+    state_only = ("## Wave-23 verifier numbered nonblocking findings\n\n"
+                  "| # | wave-23 state at this integration head | reading |\n|---|---|---|\n"
+                  "| 1 | First residual is still open. | honest state |\n"
+                  "| 2 | Second residual is addressed. | honest state |\n")
+    result = M.validate_integration_report(state_only, verifier_text())
+    assert result["mapped_finding_numbers"] == [1, 2]
+    assert result["mapping_has_prior_finding_column"] is False
+    assert "numbered_nonblocking_mapping_lacks_prior_finding_column" in result["problems"]
+
 
 def test_every_guard_holds_and_self_tests_are_real(committed, rebuilt):
     report = M.guard_report(committed)
@@ -140,6 +149,7 @@ def test_every_guard_holds_and_self_tests_are_real(committed, rebuilt):
         "complete_mapping_with_exact_command_passes": True,
         "missing_findings_are_refused": True,
         "count_only_focused_pytest_is_refused": True,
+        "state_only_mapping_is_refused": True,
     }
     assert rebuilt == committed
 

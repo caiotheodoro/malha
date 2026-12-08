@@ -1,0 +1,51 @@
+{
+ "capture": {
+  "argv_normalization": "machine home path prefixes in argv are replaced by `$HOME`",
+  "cwd": ".",
+  "kind": "direct_execution",
+  "label": "w27-worker-focused-tests",
+  "output_retention": "stdout/stderr bytes are represented only by SHA-256 and byte counts"
+ },
+ "commands": [
+  {
+   "argv": [
+    "$HOME/repos/malha/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_w26_focused_command_control_repair.py"
+   ],
+   "command": "$HOME/repos/malha/.venv/bin/python -m pytest -q tests/test_w26_focused_command_control_repair.py",
+   "command_sha256": "289a964676c73120bd292bdbd9c8636414d1fcdb8366fabc1f2d366e700a17b2",
+   "duration_seconds": 0.938,
+   "ended_at": "2026-12-08T18:48:32.671168Z",
+   "executable": "python -m pytest",
+   "id": "focused-pytest-01",
+   "observed_exit": 0,
+   "pytest_args": [
+    "-q",
+    "tests/test_w26_focused_command_control_repair.py"
+   ],
+   "pytest_executable_argv": [
+    "$HOME/repos/malha/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_w26_focused_command_control_repair.py"
+   ],
+   "started_at": "2026-12-08T18:48:31.732682Z",
+   "stderr_bytes": 0,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stdout_bytes": 80,
+   "stdout_sha256": "08faea39fd19189f6544839f505d91d76ecb1367e219f5db362cdf22916ef869",
+   "test_selection_sha256": "c7c64feef4ea0f57a168a14d14dff15c92375521a906cab510b1cd0738e42551",
+   "test_selectors": [
+    "tests/test_w26_focused_command_control_repair.py"
+   ],
+   "timed_out": false
+  }
+ ],
+ "generated_by": "scripts/focused_command_manifest.py",
+ "machine_generated": true,
+ "schema": "malha-focused-command-manifest/1"
+}

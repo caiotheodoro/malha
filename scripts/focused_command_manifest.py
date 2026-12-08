@@ -7,6 +7,8 @@
     uv run python scripts/focused_command_manifest.py normalize --input IN.md --output OUT.md
     uv run python scripts/focused_command_manifest.py record --output MANIFEST.json \
         --label LABEL -- python -m pytest -q tests/test_x.py
+    uv run python scripts/focused_command_manifest.py snippet --manifest MANIFEST.json \
+        --output FOCUSED_EVIDENCE.md
 
 The wave-24 verifier found that the wave-24 integration report's numbered mapping was
 misaligned with the wave-23 verifier's findings. The same reporting surface showed why
@@ -308,11 +310,82 @@ def extract_exact_pytest_commands(text: str) -> list[dict]:
             records.append(rec)
     for match in re.finditer(r"`([^`\n]+)`", text):
         candidate = match.group(1).strip()
-        rec = command_record(candidate, 0, None)
+        line = text.count("\n", 0, match.start()) + 1
+        rec = command_record(candidate, line, None)
         if rec and rec["command_sha256"] not in seen:
             seen.add(rec["command_sha256"])
             records.append(rec)
     return records
+
+
+def heading_path_at_line(text: str, line_number: int) -> list[str]:
+    """Markdown heading path active at a one-based line number."""
+    if line_number <= 0:
+        return []
+    active: dict[int, str] = {}
+    lines = text.splitlines()
+    for line in lines[:line_number]:
+        if not line.startswith("#"):
+            continue
+        level = len(line) - len(line.lstrip("#"))
+        title = line[level:].strip()
+        active[level] = title
+        for deeper in [depth for depth in active if depth > level]:
+            del active[deeper]
+    return [active[level] for level in sorted(active)]
+
+
+def pytest_command_is_focused_context(text: str, command: dict) -> bool:
+    """Classify whether one exact pytest command is presented as focused evidence.
+
+    A broad/unfiltered command in a broad-validation section is not a malformed focused
+    command merely because it has no test selectors. A command is focused when its nearest
+    heading path or own text presents it as focused. Ambiguous prose that names both broad
+    and focused evidence remains the human reviewer's problem; this function only prevents
+    the mechanical control from conflating the ordinary broad suite with the focused battery.
+    """
+    line_number = int(command.get("source_line") or 0)
+    lines = text.splitlines()
+    own_line = lines[line_number - 1].lower() if 0 < line_number <= len(lines) else ""
+    headings = [heading.lower() for heading in heading_path_at_line(text, line_number)]
+    nearest = headings[-1] if headings else ""
+    broad_marked = bool(re.search(r"\b(?:broad|unfiltered|full[- ]tier|full\s+suite)\b", nearest))
+    if broad_marked and "focused" not in nearest:
+        return False
+    if "focused" in nearest:
+        return True
+    line_is_broad = bool(re.search(r"\b(?:broad|unfiltered|full[- ]tier|full\s+suite)\b", own_line))
+    if line_is_broad and "focused" not in own_line:
+        return False
+    return "focused" in own_line or any("focused" in heading for heading in headings)
+
+
+def focused_claim_lines(text: str) -> list[dict]:
+    """Line-local focused pytest/test count or exit claims in a report.
+
+    The wave-26 defect used the phrase “focused wave-26 affected-surface pytest battery”;
+    the original control only recognized the narrower phrases “focused evidence” and
+    “focused tests”. Matching is deliberately line-local so a distant use of the word
+    focused elsewhere in a long report does not become a claim.
+    """
+    rows = []
+    for line_number, line in enumerate(text.splitlines(), 1):
+        lower = line.lower()
+        if "focused" not in lower:
+            continue
+        has_test_surface = "pytest" in lower or re.search(r"\btests?\b", lower) is not None
+        has_claim_shape = re.search(r"\b(?:battery|evidence|collected|passed|failed|exit)\b", lower) is not None
+        if not (has_test_surface and has_claim_shape):
+            continue
+        count = re.search(r"(\d[\d,]*)\s+tests?\s+collected\b", lower)
+        exit_match = re.search(r"\bexit\s+(\d+)\b", lower)
+        rows.append({
+            "line": line_number,
+            "text": line.strip(),
+            "claimed_tests_collected": int(count.group(1).replace(",", "")) if count else None,
+            "claimed_exit": int(exit_match.group(1)) if exit_match else None,
+        })
+    return rows
 
 
 def manifest_from_commands(commands: list[dict], *, source_path: str, source_sha256: str) -> dict:
@@ -428,6 +501,77 @@ def record_cli(output: Path, label: str, argv: list[str]) -> int:
     return int(row["observed_exit"])
 
 
+def focused_evidence_snippet(manifest: dict, *, reference: str, manifest_sha256: str) -> str:
+    """Machine-generated markdown snippet a successor report can embed or cite.
+
+    The snippet exposes the exact command and selector set while still naming the
+    schema-conformant manifest. It never upgrades a report-derived exit into a fresh
+    execution result: observed and reported exits are labelled distinctly.
+    """
+    lines = [
+        "### Focused pytest evidence machine manifest",
+        "",
+        ("Focused pytest evidence is pinned by machine-generated pytest command manifest "
+         f"`{reference}` (SHA-256 `{manifest_sha256}`). The exact command rows and test "
+         "selections are machine-readable there and are repeated here for review:"),
+        "",
+    ]
+    for row in manifest["commands"]:
+        if "observed_exit" in row:
+            exit_wording = f"observed exit `{row['observed_exit']}` from direct execution"
+        elif row.get("reported_exit") is not None:
+            exit_wording = f"reported exit `{row['reported_exit']}` preserved from the source report"
+        else:
+            exit_wording = "no exit status recorded"
+        lines.append(f"- `{row['id']}`: exact command `{row['command']}`; {exit_wording}.")
+        lines.append("  Exact test selectors:")
+        for selector in row["test_selectors"]:
+            lines.append(f"  - `{selector}`")
+    lines += [
+        "",
+        ("A direct-execution manifest's observed exit and output hashes are the execution evidence "
+         "it records. A report-derived manifest preserves command structure only; its reported exit "
+         "is not newly generated execution evidence."),
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def snippet_cli(manifest_path: Path, output: Path | None, reference: str | None) -> int:
+    try:
+        manifest = json.loads(manifest_path.read_text())
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"focused-command snippet: manifest is not readable JSON: {exc}")
+        return 2
+    problems = validate_command_manifest(manifest)
+    if problems:
+        print("focused-command snippet: invalid manifest: " + ", ".join(problems))
+        return 2
+    if reference is None:
+        try:
+            reference = rel(manifest_path.resolve())
+        except ValueError:
+            print("focused-command snippet: --reference is required for a manifest outside the repository")
+            return 2
+    reference = reference.removeprefix("./")
+    ref_path = Path(reference)
+    if ref_path.is_absolute() or ".." in ref_path.parts:
+        print("focused-command snippet: manifest reference must be repository-relative and safe")
+        return 2
+    text = focused_evidence_snippet(
+        manifest,
+        reference=reference,
+        manifest_sha256=sha256_file(manifest_path),
+    )
+    if output is None:
+        print(text)
+    else:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(text)
+        print(f"wrote {output}")
+    return 0
+
+
 def validate_command_manifest(manifest: dict) -> list[str]:
     problems = []
     if manifest.get("schema") != MANIFEST_SCHEMA:
@@ -503,14 +647,20 @@ def validate_integration_report(integration_text: str, verifier_text: str, *, ma
 
     commands = extract_exact_pytest_commands(integration_text)
     without_selection = [command["command"] for command in commands if not command["test_selectors"]]
+    focused_without_selection = [
+        command["command"]
+        for command in commands
+        if not command["test_selectors"] and pytest_command_is_focused_context(integration_text, command)
+    ]
     claims_focused = bool(re.search(
         r"focused\s+(?:pytest\s+)?(?:evidence|tests?)\b",
         integration_text,
         re.IGNORECASE,
-    ))
+    )) or bool(focused_claim_lines(integration_text))
     refs = manifest_references(integration_text)
     manifest_rows = []
     invalid_refs = []
+    valid_refs = []
     for ref in refs:
         ref_path = Path(ref)
         unsafe = ref_path.is_absolute() or ".." in ref_path.parts
@@ -527,8 +677,11 @@ def validate_integration_report(integration_text: str, verifier_text: str, *, ma
             row["problems"] = ["manifest_reference_not_found"]
         if row["problems"]:
             invalid_refs.append(ref)
+        else:
+            valid_refs.append(ref)
         manifest_rows.append(row)
 
+    commands_with_selection = [command for command in commands if command["test_selectors"]]
     problems = []
     if missing:
         problems.append("numbered_nonblocking_findings_missing_from_mapping")
@@ -542,9 +695,9 @@ def validate_integration_report(integration_text: str, verifier_text: str, *, ma
         problems.append("numbered_finding_mapping_lacks_exact_source_excerpt")
     if low_overlap:
         problems.append("numbered_finding_mapping_overlap_below_threshold")
-    if claims_focused and not commands and not refs:
+    if claims_focused and not commands_with_selection and not valid_refs:
         problems.append("focused_pytest_evidence_lacks_exact_commands_or_manifest")
-    if without_selection:
+    if focused_without_selection:
         problems.append("focused_pytest_command_lacks_test_selection")
     if invalid_refs:
         problems.append("focused_command_manifest_reference_invalid")
@@ -899,6 +1052,10 @@ def main(argv: list[str] | None = None) -> int:
     rec.add_argument("--output", type=Path, required=True)
     rec.add_argument("--label", required=True)
     rec.add_argument("pytest_argv", nargs=argparse.REMAINDER)
+    snip = sub.add_parser("snippet", help="write a machine-generated focused-evidence markdown snippet for a valid manifest")
+    snip.add_argument("--manifest", type=Path, required=True)
+    snip.add_argument("--output", type=Path)
+    snip.add_argument("--reference", help="repository-relative manifest reference to print in the snippet")
     ap.add_argument("--check", action="store_true", help="write nothing; fail if a committed output differs")
     args = ap.parse_args(argv)
     if args.command == "validate":
@@ -907,6 +1064,8 @@ def main(argv: list[str] | None = None) -> int:
         return normalize_cli(args.input, args.output)
     if args.command == "record":
         return record_cli(args.output, args.label, args.pytest_argv)
+    if args.command == "snippet":
+        return snippet_cli(args.manifest, args.output, args.reference)
     outs = outputs()
     if args.check:
         stale = [rel(path) for path, text in outs.items() if not path.exists() or path.read_text() != text]

@@ -23498,9 +23498,12 @@ make the red wave-23 head green.
   overreadings such as green validation, container closure or owner completion.
 - **Validation boundary.** Only focused tests and owning-program checks were run
   in this worker phase. No full test suite, broad validation, multi-clone
-  reproduction, container execution, world build, provider call, owner action or
-  hosted mutation was run. Exact-head validation of this repaired wave-24 head
-  remains absent and is owed to integration.
+  reproduction, container execution, provider call, owner action or hosted
+  mutation was run. The revenue-cascade owning builders did run their scoped
+  in-memory world/pricing and scratch-test rehearsals as generated-evidence
+  maintenance; those runs are not exact-head validation and their negative
+  outcomes remain in the generated artifacts. Exact-head validation of this
+  repaired wave-24 head remains absent and is owed to integration.
 
 Reversal clause: delete this entry; revert `results/ci/final_head_tests.py`,
 the wave-23 red evidence store, `results/ci/final_head_transport/CLOSURE_SCOPE.md`,

@@ -98,10 +98,10 @@ Existing files run: `tests/test_v22_runner.py`, `tests/test_scorer.py`, `tests/t
 
 | tree | existing tests | passed | failed or errored | same outcome, test by test, as the frozen source | draft gate test passed | draft gate tests failing |
 |---|---|---|---|---|---|---|
-| frozen | 24 | 24 | none | yes | not there |  |
-| B | 24 | 24 | none | yes | 12 of 13 | `test_defaults_agree` |
-| W | 24 | 24 | none | yes | 13 of 13 | none |
-| C | 24 | 24 | none | yes | 13 of 13 | none |
+| frozen | 24 | 23 | `tests.test_v22_runner::test_quota_breaker_leaves_cells_pending` | yes | not there |  |
+| B | 24 | 24 | none | no | 12 of 13 | `test_defaults_agree` |
+| W | 24 | 24 | none | no | 13 of 13 | none |
+| C | 24 | 24 | none | no | 13 of 13 | none |
 
 Test files that name an edited file: 22; of them not run here: `tests/test_frozen_base.py`, `tests/test_posthoc_art12.py`, `tests/test_posthoc_h5_counterfactual.py`, `tests/test_posthoc_revenue_field.py`, `tests/test_posthoc_tax_base.py`, `tests/test_prereg_v3_execution_certificate.py`, `tests/test_prereg_v3_proof.py`, `tests/test_prereg_v3_remote_anchor.py`, `tests/test_release_gate.py`, `tests/test_revenue_field_execution_deepening.py`, `tests/test_revenue_field_owner_decision.py`, `tests/test_v22_fp_adjudication_absence.py`, `tests/test_v22_fp_adjudication_guard.py`, `tests/test_v22_fp_adjudication_human_package.py`, `tests/test_v22_missing_cells.py`, `tests/test_v22_missing_cells_e2e.py`, `tests/test_v3_overlay_harness.py`, `tests/test_v3x_adoption_lineage.py`, `tests/test_v3x_migration_check.py`, `tests/test_v3x_seed521_adoption.py`, `tests/test_v3x_seed521_postanchor.py`.
 
@@ -139,7 +139,7 @@ Not found by this: a file that pins by a digest over several files, or by a comm
 | option_C_changes_no_malha_eval_default_output_on_any_world | yes |
 | the_entry_points_agree_by_default_on_every_world_under_W_and_under_C | yes |
 | a_flag_reproduces_the_frozen_loss_of_each_entry_point_under_every_option | yes |
-| the_existing_focused_tests_have_the_same_outcome_on_every_tree | yes |
+| the_existing_focused_tests_have_the_same_outcome_on_every_tree | no |
 | gate: the_gate_passes_at_the_start | yes |
 | gate: the_gate_fails_on_every_migrated_head | yes |
 | gate: listing_the_migrated_head_makes_the_gate_pass | no |

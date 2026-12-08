@@ -113,7 +113,7 @@
   "results/provenance/prereg_v3_execution_pack.json": "c0b79b743f70974c00b958ad6f0dbdfa4b29db2198432a4db6599877c7b42286",
   "results/provenance/prereg_v3_owner_execution_packet.json": "2e1dd9c30311ec1a643b6ceecbee2d41b9ce3414e826306872a1d93af8bf69a7",
   "results/revenue_field_cascade/cascade.json": "4e3a9c5fc6679aa85c9f1a3b573aa9e9165a3b6028be01112020ebe67ef1a497",
-  "results/revenue_field_execution/execution.json": "27a0cce4cbca47b655cf081a4f293d4c0960c568f2357fa24cae45fd7aef6970",
+  "results/revenue_field_execution/execution.json": "2c71ecbb9124ec3b7472d38e561588593073dedf34a1058827323c861bf35317",
   "results/v22/fp_audit/execution/OWNER_DECISION.template.json": "d155d18c649528d6b92f54f96e6acfdf8d4b040c7a70193ad7f7433832143012",
   "results/v22/h5_decomposition.json": "c650e75bbb0ee2c78c2d1e11efd9981dbfbe3c46c621b194b48d65c5a909c3c0",
   "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json": "5f2a2a970c9667f4b0b365cfdb1aae7d752ed4e54443921a4bdbd8f08e900aa9",
@@ -2567,22 +2567,22 @@
    ],
    "exact_artifacts": [
     {
-     "bytes": 41311,
+     "bytes": 41455,
      "exists": true,
      "expected": "present",
      "path": "results/revenue_field_execution/execution.json",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "execution consequences and transcripts of the revenue-field choice",
-     "sha256": "27a0cce4cbca47b655cf081a4f293d4c0960c568f2357fa24cae45fd7aef6970"
+     "sha256": "2c71ecbb9124ec3b7472d38e561588593073dedf34a1058827323c861bf35317"
     },
     {
-     "bytes": 21496,
+     "bytes": 21631,
      "exists": true,
      "expected": "present",
      "path": "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "human rendering of execution consequences",
-     "sha256": "8a9a1f52aa6565f541ec8da86c4f0ffbd7ff549d0c8f88980e428bba56470e39"
+     "sha256": "031f83dc72fc06c5ed39f237725b4f59cd26616c10388cb70cfe0300dbc67bed"
     },
     {
      "bytes": 27108,
@@ -2636,7 +2636,7 @@
      "path": "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "decision deepening",
-     "sha256": "2a62965beea11f17743fc1d0d51405f6de76aacef709823518bfa899d10dd690"
+     "sha256": "b343ab6dbddbbc9420f2d4af1bfea3d624cbae1550a01c20cf4cdb74c6ae8ae3"
     },
     {
      "bytes": 32034,
@@ -2648,13 +2648,13 @@
      "sha256": "1a0734a8d28e1cc80469699ca02752c6e12d63e205548d62d56e61fb4361cc07"
     },
     {
-     "bytes": 16631,
+     "bytes": 16687,
      "exists": true,
      "expected": "present",
      "path": "docs/REVENUE_FIELD_MIGRATION_REHEARSAL.md",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "migration rehearsal",
-     "sha256": "7af8a52424187519f6fb8d44a238bdf614dd773d6418d68f44a1269b53bd3e75"
+     "sha256": "c4bc85d3ee975393747fa4a9f64c9c385e83ff1469f6c2aac4dd6d6db0d51f03"
     },
     {
      "exists": false,

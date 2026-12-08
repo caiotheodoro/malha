@@ -1,0 +1,1725 @@
+{
+ "artifact_meaning": "executable admission, transition and cascade shape controls over existing open owner/FP evidence machinery; not a decision, attestation, label, external-evidence capture, review, validation receipt, release action or authorization",
+ "blind_adjudication_transition_contract": {
+  "allowed_transition_pairs": [
+   [
+    "W00_no_review_started",
+    "W01_owner_decision"
+   ],
+   [
+    "W01_owner_decision",
+    "W02_packet_issue_and_verification"
+   ],
+   [
+    "W02_packet_issue_and_verification",
+    "W03_independent_blind_labeling"
+   ],
+   [
+    "W03_independent_blind_labeling",
+    "W04_rater_return_validation_before_import"
+   ],
+   [
+    "W04_rater_return_validation_before_import",
+    "W05_guarded_import"
+   ],
+   [
+    "W05_guarded_import",
+    "W06_reconciliation_lock"
+   ],
+   [
+    "W06_reconciliation_lock",
+    "W07_worksheet_open_and_check"
+   ],
+   [
+    "W07_worksheet_open_and_check",
+    "W08_adjudication_branch_only_if_needed"
+   ],
+   [
+    "W07_worksheet_open_and_check",
+    "W09_closure_and_seals"
+   ],
+   [
+    "W08_adjudication_branch_only_if_needed",
+    "W09_closure_and_seals"
+   ],
+   [
+    "W09_closure_and_seals",
+    "W10_consequence_refresh"
+   ]
+  ],
+  "current_state": "no_human_review_started",
+  "pre_label_state": true,
+  "stage_count": 11,
+  "stages": [
+   {
+    "actor": "program",
+    "command_step_count": 1,
+    "executable_by_program": true,
+    "gate": "the current tree boundary stays pre-label",
+    "precondition": "no owner decision, rater return, lock, worksheet, adjudication or closure file",
+    "stage": "W00_no_review_started",
+    "write_count": 0
+   },
+   {
+    "actor": "owner",
+    "command_step_count": 1,
+    "executable_by_program": false,
+    "gate": "machine rows and owner-decision schema pass; a program never fills the decision",
+    "precondition": "the owner alone fills the decision template",
+    "stage": "W01_owner_decision",
+    "write_count": 1
+   },
+   {
+    "actor": "coordinator_then_raters",
+    "command_step_count": 2,
+    "executable_by_program": "packet build/check only; reading and judging are human acts",
+    "gate": "packet digest, blind view and forbidden-file scan pass",
+    "precondition": "valid owner decision and regenerated evidence pool",
+    "stage": "W02_packet_issue_and_verification",
+    "write_count": 1
+   },
+   {
+    "actor": "first_and_second_raters",
+    "command_step_count": 7,
+    "executable_by_program": false,
+    "gate": "raters remain independent until the lock; no program supplies or inspects a code",
+    "precondition": "each rater has only that rater's packet and no key, truth or other rater sheet",
+    "stage": "W03_independent_blind_labeling",
+    "write_count": 4
+   },
+   {
+    "actor": "coordinator",
+    "command_step_count": 1,
+    "executable_by_program": true,
+    "gate": "exact members, manifest hashes, protocol/pin hashes, sheet schema, attestation, session log and origin guesses pass",
+    "precondition": "a return archive arrived out of band",
+    "stage": "W04_rater_return_validation_before_import",
+    "write_count": 0
+   },
+   {
+    "actor": "coordinator",
+    "command_step_count": 1,
+    "executable_by_program": true,
+    "gate": "the importer itself re-runs the same refusals before placing anything",
+    "precondition": "W04 passed and no file/lock names this rater",
+    "stage": "W05_guarded_import",
+    "write_count": 1
+   },
+   {
+    "actor": "coordinator",
+    "command_step_count": 1,
+    "executable_by_program": true,
+    "gate": "the lock freezes both CSVs, attestations and origin guesses by hash and is never rewritten",
+    "precondition": "both independent filesets are complete and intake-clean before either rater sees the other's code",
+    "stage": "W06_reconciliation_lock",
+    "write_count": 1
+   },
+   {
+    "actor": "coordinator_then_raters",
+    "command_step_count": 2,
+    "executable_by_program": "open/check only; reconciliation discussion is human",
+    "gate": "only resolution fields are writable; independent sheets are immutable",
+    "precondition": "the lock exists and every locked file still matches it",
+    "stage": "W07_worksheet_open_and_check",
+    "write_count": 1
+   },
+   {
+    "actor": "adjudicator",
+    "command_step_count": 6,
+    "executable_by_program": "issue/audit/packet/validate/apply machinery only",
+    "gate": "x/y order and sides are functions of the lock seed; returned issued cells are unchanged",
+    "precondition": "the locked worksheet leaves rows in the owner-selected unresolved scope",
+    "stage": "W08_adjudication_branch_only_if_needed",
+    "write_count": 1
+   },
+   {
+    "actor": "coordinator",
+    "command_step_count": 9,
+    "executable_by_program": true,
+    "gate": "guarded closure refuses open sheets, late files and unresolved across-boundary rows",
+    "precondition": "all closure gates, withdrawal/take-back state and unresolved-policy state pass",
+    "stage": "W09_closure_and_seals",
+    "write_count": 1
+   },
+   {
+    "actor": "coordinator",
+    "command_step_count": 1,
+    "executable_by_program": true,
+    "gate": "never hand-edit generated artifacts; registered inputs and prose do not move automatically",
+    "precondition": "any owner/rater/review file appears or changes lawfully",
+    "stage": "W10_consequence_refresh",
+    "write_count": 1
+   }
+  ],
+  "transition_rules": [
+   "a move must be one exact allowed pair; skipping gates and moving backward are refused",
+   "W08 may be skipped only from W07 directly to W09 because adjudication is conditional",
+   "a program may not perform a stage whose upstream row says the act is human",
+   "human labeling, reconciliation, adjudication and owner-decision operations are never program operations",
+   "write-shaped operations require explicit operator confirmation even after shape admission",
+   "shape admission writes nothing and never authorizes execution"
+  ]
+ },
+ "decision": "D338",
+ "generated_artifact": true,
+ "generated_by": "scripts/owner_fp_execution_barrier_harness.py",
+ "humanpacket_cascade_control_contract": {
+  "cascade_ok": true,
+  "current_state": "no_human_review_started",
+  "fixture_states": [
+   {
+    "active_groups": [],
+    "id": "C00_no_review_file",
+    "n_obligations": 0,
+    "obligations": []
+   },
+   {
+    "active_groups": [
+     "owner"
+    ],
+    "id": "C01_owner_file_only",
+    "n_obligations": 4,
+    "obligations": [
+     "D228_missing_data_and_operator_preconditions",
+     "D240_dependency_cascade",
+     "D309_blind_workflow_owner_packet",
+     "D323_humanpacket_operations"
+    ]
+   },
+   {
+    "active_groups": [
+     "owner",
+     "rater_return"
+    ],
+    "id": "C02_one_rater_return",
+    "n_obligations": 4,
+    "obligations": [
+     "D228_missing_data_and_operator_preconditions",
+     "D240_dependency_cascade",
+     "D309_blind_workflow_owner_packet",
+     "D323_humanpacket_operations"
+    ]
+   },
+   {
+    "active_groups": [
+     "lock",
+     "owner",
+     "rater_return",
+     "worksheet"
+    ],
+    "id": "C03_lock_and_worksheet",
+    "n_obligations": 5,
+    "obligations": [
+     "D228_missing_data_and_operator_preconditions",
+     "D240_dependency_cascade",
+     "D309_blind_workflow_owner_packet",
+     "D323_humanpacket_operations",
+     "D309_reconciliation_lock_contract"
+    ]
+   },
+   {
+    "active_groups": [
+     "adjudication_issue",
+     "adjudication_return",
+     "lock",
+     "owner",
+     "rater_return",
+     "worksheet"
+    ],
+    "id": "C04_adjudication_branch",
+    "n_obligations": 5,
+    "obligations": [
+     "D228_missing_data_and_operator_preconditions",
+     "D240_dependency_cascade",
+     "D309_blind_workflow_owner_packet",
+     "D323_humanpacket_operations",
+     "D309_reconciliation_lock_contract"
+    ]
+   },
+   {
+    "active_groups": [
+     "adjudication_issue",
+     "adjudication_return",
+     "closure",
+     "estimate",
+     "lock",
+     "owner",
+     "rater_return",
+     "seal",
+     "worksheet"
+    ],
+    "id": "C05_closure_and_seals",
+    "n_obligations": 6,
+    "obligations": [
+     "D228_missing_data_and_operator_preconditions",
+     "D240_dependency_cascade",
+     "D309_blind_workflow_owner_packet",
+     "D323_humanpacket_operations",
+     "D309_reconciliation_lock_contract",
+     "post_closure_seal_and_reveal_readiness"
+    ]
+   }
+  ],
+  "never_automatic_scientific_consequences": [
+   "registered H5, any registered input or any registered point/interval",
+   "README, paper prose, release wording or a publication artifact",
+   "an independent label, origin guess, adjudication answer or owner decision",
+   "the primacy of independent labels over reconciliation or adjudication"
+  ],
+  "refresh_command": "uv run python scripts/fp_adjudication_owner_cascade.py refresh",
+  "rules": [
+   "fixture-state obligations come from the committed D323 cascade controls",
+   "a refreshed obligation is represented only as obligation-id equals artifact-sha256",
+   "missing hashes or unknown obligation ids are refused",
+   "even a shape-complete refresh set computes no label, owner decision or scientific consequence"
+  ]
+ },
+ "lane": "owner-fp-externaldecision-evidence-endgame",
+ "negative_controls": [
+  {
+   "first_refusals": [
+    "prereg_v3_push/push_with_waiver: execution-attestation obligations are missing"
+   ],
+   "id": "attestation_supplied_overclaim",
+   "rejected": true,
+   "synthetic_in_memory_only": true,
+   "what_the_mutation_tries": "an attestation obligation is erased from a required row"
+  },
+  {
+   "first_refusals": [
+    "drill owner_execution_start_shape_complete_still_not_authorized overclaims execution authorization"
+   ],
+   "id": "execution_authorization_overclaim",
+   "rejected": true,
+   "synthetic_in_memory_only": true,
+   "what_the_mutation_tries": "a drill is represented as authorizing execution"
+  },
+  {
+   "first_refusals": [
+    "prereg_v3_push/push_with_waiver: an external evidence slot is represented as filled",
+    "prereg_v3_push/push_with_waiver: an external evidence capture is represented as present"
+   ],
+   "id": "external_slot_filled_overclaim",
+   "rejected": true,
+   "synthetic_in_memory_only": true,
+   "what_the_mutation_tries": "an upstream slot status is represented as filled"
+  },
+  {
+   "first_refusals": [
+    "blind review is represented as started"
+   ],
+   "id": "label_or_review_overclaim",
+   "rejected": true,
+   "synthetic_in_memory_only": true,
+   "what_the_mutation_tries": "the live blind-review boundary is represented as started"
+  },
+  {
+   "first_refusals": [
+    "prereg_v3_push/push_with_waiver: an option is represented as selected or recommended",
+    "prereg_v3_push/push_with_waiver: a decision file is represented as present"
+   ],
+   "id": "owner_decision_overclaim",
+   "rejected": true,
+   "synthetic_in_memory_only": true,
+   "what_the_mutation_tries": "an option row is represented as selected or its decision file present"
+  },
+  {
+   "first_refusals": [
+    "drill cascade_shape_complete_still_computes_no_science computes a scientific consequence"
+   ],
+   "id": "science_automatic_overclaim",
+   "rejected": true,
+   "synthetic_in_memory_only": true,
+   "what_the_mutation_tries": "a cascade drill is represented as computing a scientific consequence"
+  },
+  {
+   "first_refusals": [
+    "allowed transition pairs do not exactly match the gate-preserving set",
+    "a skip directly into blind labeling is allowed"
+   ],
+   "id": "skip_gate_allowed",
+   "rejected": true,
+   "synthetic_in_memory_only": true,
+   "what_the_mutation_tries": "a skipped blind-stage transition is added to the allowed pairs"
+  },
+  {
+   "first_refusals": [
+    "upstream artifact for endgame_binder no longer has the pinned SHA-256"
+   ],
+   "id": "upstream_pin_broken",
+   "rejected": true,
+   "synthetic_in_memory_only": true,
+   "what_the_mutation_tries": "an upstream pin digest no longer matches the committed artifact"
+  }
+ ],
+ "non_actions": {
+  "adjudication_answer_created": false,
+  "arxiv_submission_made": false,
+  "attestation_supplied_or_filled": false,
+  "credential_read": false,
+  "execution_authorized": false,
+  "external_evidence_slot_captured": false,
+  "human_label_created": false,
+  "network_contacted": false,
+  "option_selected_or_recommended": false,
+  "owner_decision_written": false,
+  "publication_made": false,
+  "pull_request_opened": false,
+  "release_closed": false,
+  "review_started": false,
+  "tag_created_or_moved": false,
+  "upload_performed": false
+ },
+ "owner_admission_contract": {
+  "gate_slot_phases": {
+   "completion": [
+    "execution",
+    "post_execution",
+    "pre_execution"
+   ],
+   "evidence_reliance": [
+    "before_reliance",
+    "execution",
+    "post_execution",
+    "pre_execution"
+   ],
+   "execution_start": [
+    "pre_execution"
+   ]
+  },
+  "gates": [
+   "execution_start",
+   "completion",
+   "evidence_reliance"
+  ],
+  "input_shape": {
+   "attestation": "attestation-id=lowercase-sha256-of-future-attestation-object",
+   "content_never_read_or_committed_by_this_harness": true,
+   "decision_file_sha256": "lowercase sha256 hex of the owner-written decision file bytes",
+   "slot": "slot-id=lowercase-sha256-of-future-evidence-object"
+  },
+  "option_rows": [
+   {
+    "attestation_statement_sha256": {
+     "owner_choice_authorship": "52aa410bfaecf2d7b2b4d4f629312354ce12c2581a4bc6c5089d2a680cdbb88c",
+     "rollback_boundary_acknowledgment": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519"
+    },
+    "decision_file_exists_now": false,
+    "decision_file_path": "results/provenance/prereg_v3_owner_decision.json",
+    "decision_template_command": "uv run python scripts/prereg_v3_owner_package.py decision-template --decision <push_with_waiver|decline_push>",
+    "execution_attestation_ids": [
+     "owner_choice_authorship",
+     "rollback_boundary_acknowledgment"
+    ],
+    "external_effect_class": "public_git_tag_ref_creation",
+    "frozen_or_guarded_surface_class": "no_frozen_file_edit_in_execution_envelope",
+    "not_triggered_attestation_ids": [],
+    "option": "push_with_waiver",
+    "owner_item": "prereg_v3_push",
+    "owner_question": "push the recorded `prereg-v3` tag object, or decline that push",
+    "recommended": false,
+    "reliance_attestation_ids": [],
+    "rollback_truth_class": "exact_remote_delete_exists_but_public_replication_and_history_residue_remain",
+    "selected": false,
+    "shape_rule": "execution_start requires only pre_execution slots plus execution attestations; completion adds execution/post_execution slots; evidence_reliance adds before_reliance slots and reliance attestations; rollback_only slots are outside these gates",
+    "slot_captured_states_now": {
+     "prereg_decision_file_hash": "absent_not_executed",
+     "prereg_push_output": "absent_not_executed",
+     "prereg_remote_after": "absent_not_executed",
+     "prereg_remote_before": "absent_not_executed",
+     "prereg_rollback_output": "absent_not_executed"
+    },
+    "slot_ids_by_phase": {
+     "before_reliance": [],
+     "execution": [
+      "prereg_push_output"
+     ],
+     "post_execution": [
+      "prereg_remote_after"
+     ],
+     "pre_execution": [
+      "prereg_remote_before",
+      "prereg_decision_file_hash"
+     ],
+     "rollback_only": [
+      "prereg_rollback_output"
+     ]
+    },
+    "slot_ids_in_sequence": [
+     "prereg_remote_before",
+     "prereg_decision_file_hash",
+     "prereg_push_output",
+     "prereg_remote_after",
+     "prereg_rollback_output"
+    ],
+    "slot_statuses_now": {
+     "prereg_decision_file_hash": "unfilled_no_execution",
+     "prereg_push_output": "unfilled_no_execution",
+     "prereg_remote_after": "unfilled_no_execution",
+     "prereg_remote_before": "unfilled_no_execution",
+     "prereg_rollback_output": "unfilled_no_execution"
+    }
+   },
+   {
+    "attestation_statement_sha256": {
+     "owner_choice_authorship": "52aa410bfaecf2d7b2b4d4f629312354ce12c2581a4bc6c5089d2a680cdbb88c",
+     "rollback_boundary_acknowledgment": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519"
+    },
+    "decision_file_exists_now": false,
+    "decision_file_path": "results/provenance/prereg_v3_owner_decision.json",
+    "decision_template_command": "uv run python scripts/prereg_v3_owner_package.py decision-template --decision <push_with_waiver|decline_push>",
+    "execution_attestation_ids": [
+     "owner_choice_authorship",
+     "rollback_boundary_acknowledgment"
+    ],
+    "external_effect_class": "no_remote_effect_owner_question_closed_as_limitation",
+    "frozen_or_guarded_surface_class": "no_frozen_file_edit_in_execution_envelope",
+    "not_triggered_attestation_ids": [],
+    "option": "decline_push",
+    "owner_item": "prereg_v3_push",
+    "owner_question": "push the recorded `prereg-v3` tag object, or decline that push",
+    "recommended": false,
+    "reliance_attestation_ids": [],
+    "rollback_truth_class": "no_remote_effect_to_roll_back",
+    "selected": false,
+    "shape_rule": "execution_start requires only pre_execution slots plus execution attestations; completion adds execution/post_execution slots; evidence_reliance adds before_reliance slots and reliance attestations; rollback_only slots are outside these gates",
+    "slot_captured_states_now": {
+     "prereg_decision_file_hash": "absent_not_executed",
+     "prereg_remote_before": "absent_not_executed"
+    },
+    "slot_ids_by_phase": {
+     "before_reliance": [],
+     "execution": [],
+     "post_execution": [],
+     "pre_execution": [
+      "prereg_remote_before",
+      "prereg_decision_file_hash"
+     ],
+     "rollback_only": []
+    },
+    "slot_ids_in_sequence": [
+     "prereg_remote_before",
+     "prereg_decision_file_hash"
+    ],
+    "slot_statuses_now": {
+     "prereg_decision_file_hash": "unfilled_no_execution",
+     "prereg_remote_before": "unfilled_no_execution"
+    }
+   },
+   {
+    "attestation_statement_sha256": {
+     "hf_account_and_token_scope": "edbd280c53e6cc97948cd0d154d4845625c34e3f539a913b6b04301a9f7e0048",
+     "hf_public_irreversibility_acknowledgment": "65c8205f0e4170bbbb4e16e3cda47580e0fb0ecceef931b32139de6d3ddf81ee",
+     "rollback_boundary_acknowledgment": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519"
+    },
+    "decision_file_exists_now": false,
+    "decision_file_path": null,
+    "decision_template_command": null,
+    "execution_attestation_ids": [
+     "hf_account_and_token_scope",
+     "hf_public_irreversibility_acknowledgment",
+     "rollback_boundary_acknowledgment"
+    ],
+    "external_effect_class": "public_dataset_write_and_tag_creation",
+    "frozen_or_guarded_surface_class": "no_frozen_file_edit_in_execution_envelope",
+    "not_triggered_attestation_ids": [],
+    "option": "publish_at_a_closed_release_head",
+    "owner_item": "huggingface_upload",
+    "owner_question": "upload the v2.2 exploratory artifacts to the public Hugging Face dataset",
+    "recommended": false,
+    "reliance_attestation_ids": [],
+    "rollback_truth_class": "clean_stop_before_publish_only_no_committed_postpublish_rollback",
+    "selected": false,
+    "shape_rule": "execution_start requires only pre_execution slots plus execution attestations; completion adds execution/post_execution slots; evidence_reliance adds before_reliance slots and reliance attestations; rollback_only slots are outside these gates",
+    "slot_captured_states_now": {
+     "hf_dry_run_plan_at_head": "absent_not_executed",
+     "hf_postpublish_roundtrip": "absent_not_executed",
+     "hf_publish_audit": "absent_not_executed",
+     "hf_remote_compare_before": "absent_not_executed"
+    },
+    "slot_ids_by_phase": {
+     "before_reliance": [],
+     "execution": [
+      "hf_publish_audit"
+     ],
+     "post_execution": [
+      "hf_postpublish_roundtrip"
+     ],
+     "pre_execution": [
+      "hf_remote_compare_before",
+      "hf_dry_run_plan_at_head"
+     ],
+     "rollback_only": []
+    },
+    "slot_ids_in_sequence": [
+     "hf_remote_compare_before",
+     "hf_dry_run_plan_at_head",
+     "hf_publish_audit",
+     "hf_postpublish_roundtrip"
+    ],
+    "slot_statuses_now": {
+     "hf_dry_run_plan_at_head": "unfilled_no_execution",
+     "hf_postpublish_roundtrip": "unfilled_no_execution",
+     "hf_publish_audit": "unfilled_no_execution",
+     "hf_remote_compare_before": "unfilled_no_execution"
+    }
+   },
+   {
+    "attestation_statement_sha256": {
+     "hf_account_and_token_scope": "edbd280c53e6cc97948cd0d154d4845625c34e3f539a913b6b04301a9f7e0048",
+     "hf_public_irreversibility_acknowledgment": "65c8205f0e4170bbbb4e16e3cda47580e0fb0ecceef931b32139de6d3ddf81ee",
+     "rollback_boundary_acknowledgment": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519"
+    },
+    "decision_file_exists_now": false,
+    "decision_file_path": null,
+    "decision_template_command": null,
+    "execution_attestation_ids": [
+     "rollback_boundary_acknowledgment"
+    ],
+    "external_effect_class": "no_publication_effect",
+    "frozen_or_guarded_surface_class": "no_frozen_file_edit_in_execution_envelope",
+    "not_triggered_attestation_ids": [
+     "hf_account_and_token_scope",
+     "hf_public_irreversibility_acknowledgment"
+    ],
+    "option": "do_not_publish",
+    "owner_item": "huggingface_upload",
+    "owner_question": "upload the v2.2 exploratory artifacts to the public Hugging Face dataset",
+    "recommended": false,
+    "reliance_attestation_ids": [],
+    "rollback_truth_class": "no_publication_effect_to_roll_back",
+    "selected": false,
+    "shape_rule": "execution_start requires only pre_execution slots plus execution attestations; completion adds execution/post_execution slots; evidence_reliance adds before_reliance slots and reliance attestations; rollback_only slots are outside these gates",
+    "slot_captured_states_now": {
+     "hf_dry_run_plan_at_head": "absent_not_executed",
+     "hf_remote_compare_before": "absent_not_executed"
+    },
+    "slot_ids_by_phase": {
+     "before_reliance": [],
+     "execution": [],
+     "post_execution": [],
+     "pre_execution": [
+      "hf_remote_compare_before",
+      "hf_dry_run_plan_at_head"
+     ],
+     "rollback_only": []
+    },
+    "slot_ids_in_sequence": [
+     "hf_remote_compare_before",
+     "hf_dry_run_plan_at_head"
+    ],
+    "slot_statuses_now": {
+     "hf_dry_run_plan_at_head": "unfilled_no_execution",
+     "hf_remote_compare_before": "unfilled_no_execution"
+    }
+   },
+   {
+    "attestation_statement_sha256": {
+     "arxiv_preview_and_metadata_approval": "dce1adf979df3dc7f75d9d1c2701dc0e847f3c731c045a80a9ed8b8ef8ec83d1",
+     "arxiv_public_irreversibility_acknowledgment": "bcaec31ac08016b84ba546672d3d70127e9d3f35aabd3fcde60a6f89e60ac816",
+     "rollback_boundary_acknowledgment": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519"
+    },
+    "decision_file_exists_now": false,
+    "decision_file_path": null,
+    "decision_template_command": null,
+    "execution_attestation_ids": [
+     "arxiv_preview_and_metadata_approval",
+     "arxiv_public_irreversibility_acknowledgment",
+     "rollback_boundary_acknowledgment"
+    ],
+    "external_effect_class": "public_scholarly_submission_record",
+    "frozen_or_guarded_surface_class": "no_frozen_file_edit_in_execution_envelope",
+    "not_triggered_attestation_ids": [],
+    "option": "submit_after_repair_and_recheck",
+    "owner_item": "arxiv_submission",
+    "owner_question": "submit the paper source package to arXiv",
+    "recommended": false,
+    "reliance_attestation_ids": [],
+    "rollback_truth_class": "clean_stop_before_submission_only_no_committed_postsubmission_rollback",
+    "selected": false,
+    "shape_rule": "execution_start requires only pre_execution slots plus execution attestations; completion adds execution/post_execution slots; evidence_reliance adds before_reliance slots and reliance attestations; rollback_only slots are outside these gates",
+    "slot_captured_states_now": {
+     "arxiv_owner_preview_approval": "absent_not_executed",
+     "arxiv_package_at_submission_head": "absent_not_executed",
+     "arxiv_submission_confirmation": "absent_not_executed"
+    },
+    "slot_ids_by_phase": {
+     "before_reliance": [],
+     "execution": [],
+     "post_execution": [
+      "arxiv_submission_confirmation"
+     ],
+     "pre_execution": [
+      "arxiv_package_at_submission_head",
+      "arxiv_owner_preview_approval"
+     ],
+     "rollback_only": []
+    },
+    "slot_ids_in_sequence": [
+     "arxiv_package_at_submission_head",
+     "arxiv_owner_preview_approval",
+     "arxiv_submission_confirmation"
+    ],
+    "slot_statuses_now": {
+     "arxiv_owner_preview_approval": "unfilled_no_execution",
+     "arxiv_package_at_submission_head": "unfilled_no_execution",
+     "arxiv_submission_confirmation": "unfilled_no_execution"
+    }
+   },
+   {
+    "attestation_statement_sha256": {
+     "arxiv_preview_and_metadata_approval": "dce1adf979df3dc7f75d9d1c2701dc0e847f3c731c045a80a9ed8b8ef8ec83d1",
+     "arxiv_public_irreversibility_acknowledgment": "bcaec31ac08016b84ba546672d3d70127e9d3f35aabd3fcde60a6f89e60ac816",
+     "rollback_boundary_acknowledgment": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519"
+    },
+    "decision_file_exists_now": false,
+    "decision_file_path": null,
+    "decision_template_command": null,
+    "execution_attestation_ids": [
+     "rollback_boundary_acknowledgment"
+    ],
+    "external_effect_class": "no_submission_effect",
+    "frozen_or_guarded_surface_class": "no_frozen_file_edit_in_execution_envelope",
+    "not_triggered_attestation_ids": [
+     "arxiv_preview_and_metadata_approval",
+     "arxiv_public_irreversibility_acknowledgment"
+    ],
+    "option": "do_not_submit",
+    "owner_item": "arxiv_submission",
+    "owner_question": "submit the paper source package to arXiv",
+    "recommended": false,
+    "reliance_attestation_ids": [],
+    "rollback_truth_class": "no_submission_effect_to_roll_back",
+    "selected": false,
+    "shape_rule": "execution_start requires only pre_execution slots plus execution attestations; completion adds execution/post_execution slots; evidence_reliance adds before_reliance slots and reliance attestations; rollback_only slots are outside these gates",
+    "slot_captured_states_now": {
+     "arxiv_owner_preview_approval": "absent_not_executed",
+     "arxiv_package_at_submission_head": "absent_not_executed"
+    },
+    "slot_ids_by_phase": {
+     "before_reliance": [],
+     "execution": [],
+     "post_execution": [],
+     "pre_execution": [
+      "arxiv_package_at_submission_head",
+      "arxiv_owner_preview_approval"
+     ],
+     "rollback_only": []
+    },
+    "slot_ids_in_sequence": [
+     "arxiv_package_at_submission_head",
+     "arxiv_owner_preview_approval"
+    ],
+    "slot_statuses_now": {
+     "arxiv_owner_preview_approval": "unfilled_no_execution",
+     "arxiv_package_at_submission_head": "unfilled_no_execution"
+    }
+   },
+   {
+    "attestation_statement_sha256": {
+     "fp_rater_independence_and_identity": "e8016ba8eab6d96c532502ff4c778b1799089ba0b115082afb485c3a15755be1",
+     "owner_choice_authorship": "52aa410bfaecf2d7b2b4d4f629312354ce12c2581a4bc6c5089d2a680cdbb88c",
+     "rollback_boundary_acknowledgment": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519"
+    },
+    "decision_file_exists_now": false,
+    "decision_file_path": "results/v22/fp_audit/execution/OWNER_DECISION.json",
+    "decision_template_command": null,
+    "execution_attestation_ids": [
+     "owner_choice_authorship",
+     "rollback_boundary_acknowledgment"
+    ],
+    "external_effect_class": "external_human_review_work_may_create_labels",
+    "frozen_or_guarded_surface_class": "no_frozen_file_edit_in_review_envelope",
+    "not_triggered_attestation_ids": [],
+    "option": "two_raters",
+    "owner_item": "human_fp_adjudication",
+    "owner_question": "run the human false-positive adjudication review",
+    "recommended": false,
+    "reliance_attestation_ids": [
+     "fp_rater_independence_and_identity"
+    ],
+    "rollback_truth_class": "drilled_preclosure_reversal_only_closure_is_not_rewritten",
+    "selected": false,
+    "shape_rule": "execution_start requires only pre_execution slots plus execution attestations; completion adds execution/post_execution slots; evidence_reliance adds before_reliance slots and reliance attestations; rollback_only slots are outside these gates",
+    "slot_captured_states_now": {
+     "fp_issued_sheet_manifest": "absent_not_executed",
+     "fp_owner_decision_file_hash": "absent_not_executed",
+     "fp_rater_attestation": "absent_not_executed",
+     "fp_returned_csv_and_validation": "absent_not_executed"
+    },
+    "slot_ids_by_phase": {
+     "before_reliance": [
+      "fp_rater_attestation"
+     ],
+     "execution": [
+      "fp_issued_sheet_manifest",
+      "fp_returned_csv_and_validation"
+     ],
+     "post_execution": [],
+     "pre_execution": [
+      "fp_owner_decision_file_hash"
+     ],
+     "rollback_only": []
+    },
+    "slot_ids_in_sequence": [
+     "fp_owner_decision_file_hash",
+     "fp_issued_sheet_manifest",
+     "fp_returned_csv_and_validation",
+     "fp_rater_attestation"
+    ],
+    "slot_statuses_now": {
+     "fp_issued_sheet_manifest": "unfilled_no_execution",
+     "fp_owner_decision_file_hash": "unfilled_no_execution",
+     "fp_rater_attestation": "unfilled_no_execution",
+     "fp_returned_csv_and_validation": "unfilled_no_execution"
+    }
+   },
+   {
+    "attestation_statement_sha256": {
+     "fp_rater_independence_and_identity": "e8016ba8eab6d96c532502ff4c778b1799089ba0b115082afb485c3a15755be1",
+     "owner_choice_authorship": "52aa410bfaecf2d7b2b4d4f629312354ce12c2581a4bc6c5089d2a680cdbb88c",
+     "rollback_boundary_acknowledgment": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519"
+    },
+    "decision_file_exists_now": false,
+    "decision_file_path": "results/v22/fp_audit/execution/OWNER_DECISION.json",
+    "decision_template_command": null,
+    "execution_attestation_ids": [
+     "owner_choice_authorship",
+     "rollback_boundary_acknowledgment"
+    ],
+    "external_effect_class": "external_human_review_work_may_create_labels",
+    "frozen_or_guarded_surface_class": "no_frozen_file_edit_in_review_envelope",
+    "not_triggered_attestation_ids": [],
+    "option": "single_rater",
+    "owner_item": "human_fp_adjudication",
+    "owner_question": "run the human false-positive adjudication review",
+    "recommended": false,
+    "reliance_attestation_ids": [
+     "fp_rater_independence_and_identity"
+    ],
+    "rollback_truth_class": "drilled_preclosure_reversal_only_closure_is_not_rewritten",
+    "selected": false,
+    "shape_rule": "execution_start requires only pre_execution slots plus execution attestations; completion adds execution/post_execution slots; evidence_reliance adds before_reliance slots and reliance attestations; rollback_only slots are outside these gates",
+    "slot_captured_states_now": {
+     "fp_issued_sheet_manifest": "absent_not_executed",
+     "fp_owner_decision_file_hash": "absent_not_executed",
+     "fp_rater_attestation": "absent_not_executed",
+     "fp_returned_csv_and_validation": "absent_not_executed"
+    },
+    "slot_ids_by_phase": {
+     "before_reliance": [
+      "fp_rater_attestation"
+     ],
+     "execution": [
+      "fp_issued_sheet_manifest",
+      "fp_returned_csv_and_validation"
+     ],
+     "post_execution": [],
+     "pre_execution": [
+      "fp_owner_decision_file_hash"
+     ],
+     "rollback_only": []
+    },
+    "slot_ids_in_sequence": [
+     "fp_owner_decision_file_hash",
+     "fp_issued_sheet_manifest",
+     "fp_returned_csv_and_validation",
+     "fp_rater_attestation"
+    ],
+    "slot_statuses_now": {
+     "fp_issued_sheet_manifest": "unfilled_no_execution",
+     "fp_owner_decision_file_hash": "unfilled_no_execution",
+     "fp_rater_attestation": "unfilled_no_execution",
+     "fp_returned_csv_and_validation": "unfilled_no_execution"
+    }
+   },
+   {
+    "attestation_statement_sha256": {
+     "fp_rater_independence_and_identity": "e8016ba8eab6d96c532502ff4c778b1799089ba0b115082afb485c3a15755be1",
+     "owner_choice_authorship": "52aa410bfaecf2d7b2b4d4f629312354ce12c2581a4bc6c5089d2a680cdbb88c",
+     "rollback_boundary_acknowledgment": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519"
+    },
+    "decision_file_exists_now": false,
+    "decision_file_path": "results/v22/fp_audit/execution/OWNER_DECISION.json",
+    "decision_template_command": null,
+    "execution_attestation_ids": [
+     "owner_choice_authorship",
+     "rollback_boundary_acknowledgment"
+    ],
+    "external_effect_class": "closure_policy_only_no_new_labels_by_itself",
+    "frozen_or_guarded_surface_class": "closure_policy_record_not_closure_rewrite",
+    "not_triggered_attestation_ids": [],
+    "option": "unresolved_across_boundary_adjudicate",
+    "owner_item": "human_fp_adjudication",
+    "owner_question": "run the human false-positive adjudication review",
+    "recommended": false,
+    "reliance_attestation_ids": [
+     "fp_rater_independence_and_identity"
+    ],
+    "rollback_truth_class": "preclose_refusal_is_cheap_postclose_repair_is_audit_or_disclosure",
+    "selected": false,
+    "shape_rule": "execution_start requires only pre_execution slots plus execution attestations; completion adds execution/post_execution slots; evidence_reliance adds before_reliance slots and reliance attestations; rollback_only slots are outside these gates",
+    "slot_captured_states_now": {
+     "fp_issued_sheet_manifest": "absent_not_executed",
+     "fp_owner_decision_file_hash": "absent_not_executed",
+     "fp_rater_attestation": "absent_not_executed",
+     "fp_returned_csv_and_validation": "absent_not_executed"
+    },
+    "slot_ids_by_phase": {
+     "before_reliance": [
+      "fp_rater_attestation"
+     ],
+     "execution": [
+      "fp_issued_sheet_manifest",
+      "fp_returned_csv_and_validation"
+     ],
+     "post_execution": [],
+     "pre_execution": [
+      "fp_owner_decision_file_hash"
+     ],
+     "rollback_only": []
+    },
+    "slot_ids_in_sequence": [
+     "fp_owner_decision_file_hash",
+     "fp_issued_sheet_manifest",
+     "fp_returned_csv_and_validation",
+     "fp_rater_attestation"
+    ],
+    "slot_statuses_now": {
+     "fp_issued_sheet_manifest": "unfilled_no_execution",
+     "fp_owner_decision_file_hash": "unfilled_no_execution",
+     "fp_rater_attestation": "unfilled_no_execution",
+     "fp_returned_csv_and_validation": "unfilled_no_execution"
+    }
+   },
+   {
+    "attestation_statement_sha256": {
+     "fp_rater_independence_and_identity": "e8016ba8eab6d96c532502ff4c778b1799089ba0b115082afb485c3a15755be1",
+     "owner_choice_authorship": "52aa410bfaecf2d7b2b4d4f629312354ce12c2581a4bc6c5089d2a680cdbb88c",
+     "rollback_boundary_acknowledgment": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519"
+    },
+    "decision_file_exists_now": false,
+    "decision_file_path": "results/v22/fp_audit/execution/OWNER_DECISION.json",
+    "decision_template_command": null,
+    "execution_attestation_ids": [
+     "owner_choice_authorship",
+     "rollback_boundary_acknowledgment"
+    ],
+    "external_effect_class": "closure_policy_only_no_new_labels_by_itself",
+    "frozen_or_guarded_surface_class": "closure_policy_record_not_closure_rewrite",
+    "not_triggered_attestation_ids": [],
+    "option": "unresolved_across_boundary_leave",
+    "owner_item": "human_fp_adjudication",
+    "owner_question": "run the human false-positive adjudication review",
+    "recommended": false,
+    "reliance_attestation_ids": [
+     "fp_rater_independence_and_identity"
+    ],
+    "rollback_truth_class": "preclose_refusal_is_cheap_postclose_repair_is_audit_or_disclosure",
+    "selected": false,
+    "shape_rule": "execution_start requires only pre_execution slots plus execution attestations; completion adds execution/post_execution slots; evidence_reliance adds before_reliance slots and reliance attestations; rollback_only slots are outside these gates",
+    "slot_captured_states_now": {
+     "fp_issued_sheet_manifest": "absent_not_executed",
+     "fp_owner_decision_file_hash": "absent_not_executed",
+     "fp_rater_attestation": "absent_not_executed",
+     "fp_returned_csv_and_validation": "absent_not_executed"
+    },
+    "slot_ids_by_phase": {
+     "before_reliance": [
+      "fp_rater_attestation"
+     ],
+     "execution": [
+      "fp_issued_sheet_manifest",
+      "fp_returned_csv_and_validation"
+     ],
+     "post_execution": [],
+     "pre_execution": [
+      "fp_owner_decision_file_hash"
+     ],
+     "rollback_only": []
+    },
+    "slot_ids_in_sequence": [
+     "fp_owner_decision_file_hash",
+     "fp_issued_sheet_manifest",
+     "fp_returned_csv_and_validation",
+     "fp_rater_attestation"
+    ],
+    "slot_statuses_now": {
+     "fp_issued_sheet_manifest": "unfilled_no_execution",
+     "fp_owner_decision_file_hash": "unfilled_no_execution",
+     "fp_rater_attestation": "unfilled_no_execution",
+     "fp_returned_csv_and_validation": "unfilled_no_execution"
+    }
+   },
+   {
+    "attestation_statement_sha256": {
+     "frozen_edit_owner_authorization": "7be8646ee008b27a73ed74fe65c80dec57e147c0da29c09835e738e52d39e4e7",
+     "owner_choice_authorship": "52aa410bfaecf2d7b2b4d4f629312354ce12c2581a4bc6c5089d2a680cdbb88c",
+     "rollback_boundary_acknowledgment": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519"
+    },
+    "decision_file_exists_now": false,
+    "decision_file_path": "migration/revenue_field_draft/OWNER_DECISION.json",
+    "decision_template_command": null,
+    "execution_attestation_ids": [
+     "owner_choice_authorship",
+     "rollback_boundary_acknowledgment"
+    ],
+    "external_effect_class": "no_patch_effect_discrepancy_remains_declared",
+    "frozen_or_guarded_surface_class": "no_frozen_edit",
+    "not_triggered_attestation_ids": [
+     "frozen_edit_owner_authorization"
+    ],
+    "option": "K",
+    "owner_item": "revenue_field_choice",
+    "owner_question": "choose which revenue field prices new runs, or keep and declare the discrepancy",
+    "recommended": false,
+    "reliance_attestation_ids": [],
+    "rollback_truth_class": "nothing_to_reverse_in_tree",
+    "selected": false,
+    "shape_rule": "execution_start requires only pre_execution slots plus execution attestations; completion adds execution/post_execution slots; evidence_reliance adds before_reliance slots and reliance attestations; rollback_only slots are outside these gates",
+    "slot_captured_states_now": {
+     "revenue_owner_decision_and_entry": "absent_not_executed",
+     "revenue_patch_and_cascade_receipts": "absent_not_executed"
+    },
+    "slot_ids_by_phase": {
+     "before_reliance": [],
+     "execution": [],
+     "post_execution": [
+      "revenue_patch_and_cascade_receipts"
+     ],
+     "pre_execution": [
+      "revenue_owner_decision_and_entry"
+     ],
+     "rollback_only": []
+    },
+    "slot_ids_in_sequence": [
+     "revenue_owner_decision_and_entry",
+     "revenue_patch_and_cascade_receipts"
+    ],
+    "slot_statuses_now": {
+     "revenue_owner_decision_and_entry": "unfilled_no_execution",
+     "revenue_patch_and_cascade_receipts": "unfilled_no_execution"
+    }
+   },
+   {
+    "attestation_statement_sha256": {
+     "frozen_edit_owner_authorization": "7be8646ee008b27a73ed74fe65c80dec57e147c0da29c09835e738e52d39e4e7",
+     "owner_choice_authorship": "52aa410bfaecf2d7b2b4d4f629312354ce12c2581a4bc6c5089d2a680cdbb88c",
+     "rollback_boundary_acknowledgment": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519"
+    },
+    "decision_file_exists_now": false,
+    "decision_file_path": "migration/revenue_field_draft/OWNER_DECISION.json",
+    "decision_template_command": null,
+    "execution_attestation_ids": [
+     "owner_choice_authorship",
+     "rollback_boundary_acknowledgment",
+     "frozen_edit_owner_authorization"
+    ],
+    "external_effect_class": "repository_pricing_interface_changes_no_default_reprice",
+    "frozen_or_guarded_surface_class": "explicit_frozen_edit_required",
+    "not_triggered_attestation_ids": [],
+    "option": "B",
+    "owner_item": "revenue_field_choice",
+    "owner_question": "choose which revenue field prices new runs, or keep and declare the discrepancy",
+    "recommended": false,
+    "reliance_attestation_ids": [],
+    "rollback_truth_class": "scratch_patch_reversal_exact_real_tree_repair_is_revert_commit_plus_cascade",
+    "selected": false,
+    "shape_rule": "execution_start requires only pre_execution slots plus execution attestations; completion adds execution/post_execution slots; evidence_reliance adds before_reliance slots and reliance attestations; rollback_only slots are outside these gates",
+    "slot_captured_states_now": {
+     "revenue_owner_decision_and_entry": "absent_not_executed",
+     "revenue_patch_and_cascade_receipts": "absent_not_executed"
+    },
+    "slot_ids_by_phase": {
+     "before_reliance": [],
+     "execution": [],
+     "post_execution": [
+      "revenue_patch_and_cascade_receipts"
+     ],
+     "pre_execution": [
+      "revenue_owner_decision_and_entry"
+     ],
+     "rollback_only": []
+    },
+    "slot_ids_in_sequence": [
+     "revenue_owner_decision_and_entry",
+     "revenue_patch_and_cascade_receipts"
+    ],
+    "slot_statuses_now": {
+     "revenue_owner_decision_and_entry": "unfilled_no_execution",
+     "revenue_patch_and_cascade_receipts": "unfilled_no_execution"
+    }
+   },
+   {
+    "attestation_statement_sha256": {
+     "frozen_edit_owner_authorization": "7be8646ee008b27a73ed74fe65c80dec57e147c0da29c09835e738e52d39e4e7",
+     "owner_choice_authorship": "52aa410bfaecf2d7b2b4d4f629312354ce12c2581a4bc6c5089d2a680cdbb88c",
+     "rollback_boundary_acknowledgment": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519"
+    },
+    "decision_file_exists_now": false,
+    "decision_file_path": "migration/revenue_field_draft/OWNER_DECISION.json",
+    "decision_template_command": null,
+    "execution_attestation_ids": [
+     "owner_choice_authorship",
+     "rollback_boundary_acknowledgment",
+     "frozen_edit_owner_authorization"
+    ],
+    "external_effect_class": "repository_pricing_defaults_change_to_pre_injection_field",
+    "frozen_or_guarded_surface_class": "explicit_frozen_edit_required",
+    "not_triggered_attestation_ids": [],
+    "option": "W",
+    "owner_item": "revenue_field_choice",
+    "owner_question": "choose which revenue field prices new runs, or keep and declare the discrepancy",
+    "recommended": false,
+    "reliance_attestation_ids": [],
+    "rollback_truth_class": "scratch_patch_reversal_exact_real_tree_repair_is_revert_commit_plus_cascade",
+    "selected": false,
+    "shape_rule": "execution_start requires only pre_execution slots plus execution attestations; completion adds execution/post_execution slots; evidence_reliance adds before_reliance slots and reliance attestations; rollback_only slots are outside these gates",
+    "slot_captured_states_now": {
+     "revenue_owner_decision_and_entry": "absent_not_executed",
+     "revenue_patch_and_cascade_receipts": "absent_not_executed"
+    },
+    "slot_ids_by_phase": {
+     "before_reliance": [],
+     "execution": [],
+     "post_execution": [
+      "revenue_patch_and_cascade_receipts"
+     ],
+     "pre_execution": [
+      "revenue_owner_decision_and_entry"
+     ],
+     "rollback_only": []
+    },
+    "slot_ids_in_sequence": [
+     "revenue_owner_decision_and_entry",
+     "revenue_patch_and_cascade_receipts"
+    ],
+    "slot_statuses_now": {
+     "revenue_owner_decision_and_entry": "unfilled_no_execution",
+     "revenue_patch_and_cascade_receipts": "unfilled_no_execution"
+    }
+   },
+   {
+    "attestation_statement_sha256": {
+     "frozen_edit_owner_authorization": "7be8646ee008b27a73ed74fe65c80dec57e147c0da29c09835e738e52d39e4e7",
+     "owner_choice_authorship": "52aa410bfaecf2d7b2b4d4f629312354ce12c2581a4bc6c5089d2a680cdbb88c",
+     "rollback_boundary_acknowledgment": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519"
+    },
+    "decision_file_exists_now": false,
+    "decision_file_path": "migration/revenue_field_draft/OWNER_DECISION.json",
+    "decision_template_command": null,
+    "execution_attestation_ids": [
+     "owner_choice_authorship",
+     "rollback_boundary_acknowledgment",
+     "frozen_edit_owner_authorization"
+    ],
+    "external_effect_class": "repository_pricing_defaults_change_to_post_injection_field",
+    "frozen_or_guarded_surface_class": "explicit_frozen_edit_required",
+    "not_triggered_attestation_ids": [],
+    "option": "C",
+    "owner_item": "revenue_field_choice",
+    "owner_question": "choose which revenue field prices new runs, or keep and declare the discrepancy",
+    "recommended": false,
+    "reliance_attestation_ids": [],
+    "rollback_truth_class": "scratch_patch_reversal_exact_real_tree_repair_is_revert_commit_plus_cascade",
+    "selected": false,
+    "shape_rule": "execution_start requires only pre_execution slots plus execution attestations; completion adds execution/post_execution slots; evidence_reliance adds before_reliance slots and reliance attestations; rollback_only slots are outside these gates",
+    "slot_captured_states_now": {
+     "revenue_owner_decision_and_entry": "absent_not_executed",
+     "revenue_patch_and_cascade_receipts": "absent_not_executed"
+    },
+    "slot_ids_by_phase": {
+     "before_reliance": [],
+     "execution": [],
+     "post_execution": [
+      "revenue_patch_and_cascade_receipts"
+     ],
+     "pre_execution": [
+      "revenue_owner_decision_and_entry"
+     ],
+     "rollback_only": []
+    },
+    "slot_ids_in_sequence": [
+     "revenue_owner_decision_and_entry",
+     "revenue_patch_and_cascade_receipts"
+    ],
+    "slot_statuses_now": {
+     "revenue_owner_decision_and_entry": "unfilled_no_execution",
+     "revenue_patch_and_cascade_receipts": "unfilled_no_execution"
+    }
+   },
+   {
+    "attestation_statement_sha256": {
+     "frozen_edit_owner_authorization": "7be8646ee008b27a73ed74fe65c80dec57e147c0da29c09835e738e52d39e4e7",
+     "owner_choice_authorship": "52aa410bfaecf2d7b2b4d4f629312354ce12c2581a4bc6c5089d2a680cdbb88c",
+     "rollback_boundary_acknowledgment": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519",
+     "seed521_negative_result_preservation": "04bfd977b8dd16ed3b0a86f9d987e2e98ae995b0ecad51bce9f5a15a82367c80"
+    },
+    "decision_file_exists_now": false,
+    "decision_file_path": "migration/seed521_owner/OWNER_DECISION.json",
+    "decision_template_command": "uv run python scripts/v3x_seed521_owner_package.py decision-template --option <option>",
+    "execution_attestation_ids": [
+     "owner_choice_authorship",
+     "rollback_boundary_acknowledgment",
+     "frozen_edit_owner_authorization",
+     "seed521_negative_result_preservation"
+    ],
+    "external_effect_class": "generator_of_record_would_change_after_required_evidence",
+    "frozen_or_guarded_surface_class": "explicit_frozen_edit_required",
+    "not_triggered_attestation_ids": [],
+    "option": "G_adopt_gen3",
+    "owner_item": "seed521_choice",
+    "owner_question": "choose what to do with the seed-521 generator/correction design",
+    "recommended": false,
+    "reliance_attestation_ids": [],
+    "rollback_truth_class": "work_tree_restored_in_walk_battery_not_fully_restored",
+    "selected": false,
+    "shape_rule": "execution_start requires only pre_execution slots plus execution attestations; completion adds execution/post_execution slots; evidence_reliance adds before_reliance slots and reliance attestations; rollback_only slots are outside these gates",
+    "slot_captured_states_now": {
+     "seed521_execution_or_refusal_receipt": "absent_not_executed",
+     "seed521_owner_decision_and_entry": "absent_not_executed",
+     "seed521_readiness_at_execution_head": "absent_not_executed"
+    },
+    "slot_ids_by_phase": {
+     "before_reliance": [],
+     "execution": [],
+     "post_execution": [
+      "seed521_execution_or_refusal_receipt"
+     ],
+     "pre_execution": [
+      "seed521_owner_decision_and_entry",
+      "seed521_readiness_at_execution_head"
+     ],
+     "rollback_only": []
+    },
+    "slot_ids_in_sequence": [
+     "seed521_owner_decision_and_entry",
+     "seed521_readiness_at_execution_head",
+     "seed521_execution_or_refusal_receipt"
+    ],
+    "slot_statuses_now": {
+     "seed521_execution_or_refusal_receipt": "unfilled_no_execution",
+     "seed521_owner_decision_and_entry": "unfilled_no_execution",
+     "seed521_readiness_at_execution_head": "unfilled_no_execution"
+    }
+   },
+   {
+    "attestation_statement_sha256": {
+     "frozen_edit_owner_authorization": "7be8646ee008b27a73ed74fe65c80dec57e147c0da29c09835e738e52d39e4e7",
+     "owner_choice_authorship": "52aa410bfaecf2d7b2b4d4f629312354ce12c2581a4bc6c5089d2a680cdbb88c",
+     "rollback_boundary_acknowledgment": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519",
+     "seed521_negative_result_preservation": "04bfd977b8dd16ed3b0a86f9d987e2e98ae995b0ecad51bce9f5a15a82367c80"
+    },
+    "decision_file_exists_now": false,
+    "decision_file_path": "migration/seed521_owner/OWNER_DECISION.json",
+    "decision_template_command": "uv run python scripts/v3x_seed521_owner_package.py decision-template --option <option>",
+    "execution_attestation_ids": [
+     "owner_choice_authorship",
+     "rollback_boundary_acknowledgment"
+    ],
+    "external_effect_class": "no_tree_effect_negative_result_remains_visible",
+    "frozen_or_guarded_surface_class": "no_frozen_edit",
+    "not_triggered_attestation_ids": [
+     "frozen_edit_owner_authorization",
+     "seed521_negative_result_preservation"
+    ],
+    "option": "K_keep",
+    "owner_item": "seed521_choice",
+    "owner_question": "choose what to do with the seed-521 generator/correction design",
+    "recommended": false,
+    "reliance_attestation_ids": [],
+    "rollback_truth_class": "nothing_to_reverse_in_tree",
+    "selected": false,
+    "shape_rule": "execution_start requires only pre_execution slots plus execution attestations; completion adds execution/post_execution slots; evidence_reliance adds before_reliance slots and reliance attestations; rollback_only slots are outside these gates",
+    "slot_captured_states_now": {
+     "seed521_execution_or_refusal_receipt": "absent_not_executed",
+     "seed521_owner_decision_and_entry": "absent_not_executed",
+     "seed521_readiness_at_execution_head": "absent_not_executed"
+    },
+    "slot_ids_by_phase": {
+     "before_reliance": [],
+     "execution": [],
+     "post_execution": [
+      "seed521_execution_or_refusal_receipt"
+     ],
+     "pre_execution": [
+      "seed521_owner_decision_and_entry",
+      "seed521_readiness_at_execution_head"
+     ],
+     "rollback_only": []
+    },
+    "slot_ids_in_sequence": [
+     "seed521_owner_decision_and_entry",
+     "seed521_readiness_at_execution_head",
+     "seed521_execution_or_refusal_receipt"
+    ],
+    "slot_statuses_now": {
+     "seed521_execution_or_refusal_receipt": "unfilled_no_execution",
+     "seed521_owner_decision_and_entry": "unfilled_no_execution",
+     "seed521_readiness_at_execution_head": "unfilled_no_execution"
+    }
+   },
+   {
+    "attestation_statement_sha256": {
+     "frozen_edit_owner_authorization": "7be8646ee008b27a73ed74fe65c80dec57e147c0da29c09835e738e52d39e4e7",
+     "owner_choice_authorship": "52aa410bfaecf2d7b2b4d4f629312354ce12c2581a4bc6c5089d2a680cdbb88c",
+     "rollback_boundary_acknowledgment": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519",
+     "seed521_negative_result_preservation": "04bfd977b8dd16ed3b0a86f9d987e2e98ae995b0ecad51bce9f5a15a82367c80"
+    },
+    "decision_file_exists_now": false,
+    "decision_file_path": "migration/seed521_owner/OWNER_DECISION.json",
+    "decision_template_command": "uv run python scripts/v3x_seed521_owner_package.py decision-template --option <option>",
+    "execution_attestation_ids": [
+     "owner_choice_authorship",
+     "rollback_boundary_acknowledgment",
+     "frozen_edit_owner_authorization",
+     "seed521_negative_result_preservation"
+    ],
+    "external_effect_class": "correction_script_and_new_corrected_artifact_path",
+    "frozen_or_guarded_surface_class": "guarded_script_edit_requires_owner_entry",
+    "not_triggered_attestation_ids": [],
+    "option": "P_patch",
+    "owner_item": "seed521_choice",
+    "owner_question": "choose what to do with the seed-521 generator/correction design",
+    "recommended": false,
+    "reliance_attestation_ids": [],
+    "rollback_truth_class": "precommit_rollback_or_postcommit_revert_battery_not_fully_restored",
+    "selected": false,
+    "shape_rule": "execution_start requires only pre_execution slots plus execution attestations; completion adds execution/post_execution slots; evidence_reliance adds before_reliance slots and reliance attestations; rollback_only slots are outside these gates",
+    "slot_captured_states_now": {
+     "seed521_execution_or_refusal_receipt": "absent_not_executed",
+     "seed521_owner_decision_and_entry": "absent_not_executed",
+     "seed521_readiness_at_execution_head": "absent_not_executed"
+    },
+    "slot_ids_by_phase": {
+     "before_reliance": [],
+     "execution": [],
+     "post_execution": [
+      "seed521_execution_or_refusal_receipt"
+     ],
+     "pre_execution": [
+      "seed521_owner_decision_and_entry",
+      "seed521_readiness_at_execution_head"
+     ],
+     "rollback_only": []
+    },
+    "slot_ids_in_sequence": [
+     "seed521_owner_decision_and_entry",
+     "seed521_readiness_at_execution_head",
+     "seed521_execution_or_refusal_receipt"
+    ],
+    "slot_statuses_now": {
+     "seed521_execution_or_refusal_receipt": "unfilled_no_execution",
+     "seed521_owner_decision_and_entry": "unfilled_no_execution",
+     "seed521_readiness_at_execution_head": "unfilled_no_execution"
+    }
+   },
+   {
+    "attestation_statement_sha256": {
+     "frozen_edit_owner_authorization": "7be8646ee008b27a73ed74fe65c80dec57e147c0da29c09835e738e52d39e4e7",
+     "owner_choice_authorship": "52aa410bfaecf2d7b2b4d4f629312354ce12c2581a4bc6c5089d2a680cdbb88c",
+     "rollback_boundary_acknowledgment": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519",
+     "seed521_negative_result_preservation": "04bfd977b8dd16ed3b0a86f9d987e2e98ae995b0ecad51bce9f5a15a82367c80"
+    },
+    "decision_file_exists_now": false,
+    "decision_file_path": "migration/seed521_owner/OWNER_DECISION.json",
+    "decision_template_command": "uv run python scripts/v3x_seed521_owner_package.py decision-template --option <option>",
+    "execution_attestation_ids": [
+     "owner_choice_authorship",
+     "rollback_boundary_acknowledgment",
+     "seed521_negative_result_preservation"
+    ],
+    "external_effect_class": "design_status_withdrawn_as_owner_choice_history_remains",
+    "frozen_or_guarded_surface_class": "no_frozen_edit_by_the_withdrawal_itself",
+    "not_triggered_attestation_ids": [
+     "frozen_edit_owner_authorization"
+    ],
+    "option": "W_withdraw",
+    "owner_item": "seed521_choice",
+    "owner_question": "choose what to do with the seed-521 generator/correction design",
+    "recommended": false,
+    "reliance_attestation_ids": [],
+    "rollback_truth_class": "later_dated_entry_supersedes_status_history_remains",
+    "selected": false,
+    "shape_rule": "execution_start requires only pre_execution slots plus execution attestations; completion adds execution/post_execution slots; evidence_reliance adds before_reliance slots and reliance attestations; rollback_only slots are outside these gates",
+    "slot_captured_states_now": {
+     "seed521_execution_or_refusal_receipt": "absent_not_executed",
+     "seed521_owner_decision_and_entry": "absent_not_executed",
+     "seed521_readiness_at_execution_head": "absent_not_executed"
+    },
+    "slot_ids_by_phase": {
+     "before_reliance": [],
+     "execution": [],
+     "post_execution": [
+      "seed521_execution_or_refusal_receipt"
+     ],
+     "pre_execution": [
+      "seed521_owner_decision_and_entry",
+      "seed521_readiness_at_execution_head"
+     ],
+     "rollback_only": []
+    },
+    "slot_ids_in_sequence": [
+     "seed521_owner_decision_and_entry",
+     "seed521_readiness_at_execution_head",
+     "seed521_execution_or_refusal_receipt"
+    ],
+    "slot_statuses_now": {
+     "seed521_execution_or_refusal_receipt": "unfilled_no_execution",
+     "seed521_owner_decision_and_entry": "unfilled_no_execution",
+     "seed521_readiness_at_execution_head": "unfilled_no_execution"
+    }
+   },
+   {
+    "attestation_statement_sha256": {
+     "fp_rater_independence_and_identity": "e8016ba8eab6d96c532502ff4c778b1799089ba0b115082afb485c3a15755be1",
+     "frozen_edit_owner_authorization": "7be8646ee008b27a73ed74fe65c80dec57e147c0da29c09835e738e52d39e4e7",
+     "owner_choice_authorship": "52aa410bfaecf2d7b2b4d4f629312354ce12c2581a4bc6c5089d2a680cdbb88c",
+     "rollback_boundary_acknowledgment": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519"
+    },
+    "decision_file_exists_now": false,
+    "decision_file_path": "results/v22/fp_audit/execution/OWNER_DECISION.json",
+    "decision_template_command": null,
+    "execution_attestation_ids": [
+     "owner_choice_authorship",
+     "rollback_boundary_acknowledgment"
+    ],
+    "external_effect_class": "no_wiring_change_guard_remains",
+    "frozen_or_guarded_surface_class": "no_guarded_wiring_change",
+    "not_triggered_attestation_ids": [
+     "frozen_edit_owner_authorization"
+    ],
+    "option": "keep_guarded_close",
+    "owner_item": "guarded_close_choice",
+    "owner_question": "whether `make fp-close` stays pointed at the guarded close",
+    "recommended": false,
+    "reliance_attestation_ids": [
+     "fp_rater_independence_and_identity"
+    ],
+    "rollback_truth_class": "no_wiring_reversal_needed_preclose_refusal_remains_cheap",
+    "selected": false,
+    "shape_rule": "execution_start requires only pre_execution slots plus execution attestations; completion adds execution/post_execution slots; evidence_reliance adds before_reliance slots and reliance attestations; rollback_only slots are outside these gates",
+    "slot_captured_states_now": {
+     "guarded_close_closure_record": "absent_not_executed",
+     "guarded_close_dry_run_and_audit": "absent_not_executed",
+     "guarded_close_policy_file_hash": "absent_not_executed"
+    },
+    "slot_ids_by_phase": {
+     "before_reliance": [],
+     "execution": [],
+     "post_execution": [
+      "guarded_close_closure_record"
+     ],
+     "pre_execution": [
+      "guarded_close_policy_file_hash",
+      "guarded_close_dry_run_and_audit"
+     ],
+     "rollback_only": []
+    },
+    "slot_ids_in_sequence": [
+     "guarded_close_policy_file_hash",
+     "guarded_close_dry_run_and_audit",
+     "guarded_close_closure_record"
+    ],
+    "slot_statuses_now": {
+     "guarded_close_closure_record": "unfilled_no_execution",
+     "guarded_close_dry_run_and_audit": "unfilled_no_execution",
+     "guarded_close_policy_file_hash": "unfilled_no_execution"
+    }
+   },
+   {
+    "attestation_statement_sha256": {
+     "fp_rater_independence_and_identity": "e8016ba8eab6d96c532502ff4c778b1799089ba0b115082afb485c3a15755be1",
+     "frozen_edit_owner_authorization": "7be8646ee008b27a73ed74fe65c80dec57e147c0da29c09835e738e52d39e4e7",
+     "owner_choice_authorship": "52aa410bfaecf2d7b2b4d4f629312354ce12c2581a4bc6c5089d2a680cdbb88c",
+     "rollback_boundary_acknowledgment": "e83cfe0079324e9c3f8a0bda1e9af10d27d1af41265937c8756d6a0874d18519"
+    },
+    "decision_file_exists_now": false,
+    "decision_file_path": "results/v22/fp_audit/execution/OWNER_DECISION.json",
+    "decision_template_command": null,
+    "execution_attestation_ids": [
+     "owner_choice_authorship",
+     "rollback_boundary_acknowledgment",
+     "frozen_edit_owner_authorization"
+    ],
+    "external_effect_class": "closure_wiring_reversal_if_owner_authorized",
+    "frozen_or_guarded_surface_class": "guarded_wiring_reversal_requires_explicit_owner_authorization",
+    "not_triggered_attestation_ids": [],
+    "option": "return_to_unguarded_close",
+    "owner_item": "guarded_close_choice",
+    "owner_question": "whether `make fp-close` stays pointed at the guarded close",
+    "recommended": false,
+    "reliance_attestation_ids": [
+     "fp_rater_independence_and_identity"
+    ],
+    "rollback_truth_class": "wiring_reversal_needs_owner_path_postclose_repair_is_audit_or_disclosure",
+    "selected": false,
+    "shape_rule": "execution_start requires only pre_execution slots plus execution attestations; completion adds execution/post_execution slots; evidence_reliance adds before_reliance slots and reliance attestations; rollback_only slots are outside these gates",
+    "slot_captured_states_now": {
+     "guarded_close_closure_record": "absent_not_executed",
+     "guarded_close_dry_run_and_audit": "absent_not_executed",
+     "guarded_close_policy_file_hash": "absent_not_executed"
+    },
+    "slot_ids_by_phase": {
+     "before_reliance": [],
+     "execution": [],
+     "post_execution": [
+      "guarded_close_closure_record"
+     ],
+     "pre_execution": [
+      "guarded_close_policy_file_hash",
+      "guarded_close_dry_run_and_audit"
+     ],
+     "rollback_only": []
+    },
+    "slot_ids_in_sequence": [
+     "guarded_close_policy_file_hash",
+     "guarded_close_dry_run_and_audit",
+     "guarded_close_closure_record"
+    ],
+    "slot_statuses_now": {
+     "guarded_close_closure_record": "unfilled_no_execution",
+     "guarded_close_dry_run_and_audit": "unfilled_no_execution",
+     "guarded_close_policy_file_hash": "unfilled_no_execution"
+    }
+   }
+  ]
+ },
+ "owner_admission_summary": {
+  "attestation_obligation_row_count": 55,
+  "decision_file_present_count": 0,
+  "distinct_attestation_count": 9,
+  "distinct_external_slot_count": 24,
+  "external_slot_row_count": 60,
+  "option_row_count": 20,
+  "owner_item_count": 7,
+  "recommended_option_count": 0,
+  "selected_option_count": 0,
+  "slot_phase_row_counts": {
+   "before_reliance": 4,
+   "execution": 10,
+   "post_execution": 13,
+   "pre_execution": 32,
+   "rollback_only": 1
+  },
+  "state": "all_option_rows_unselected_unrecommended_all_decision_files_absent"
+ },
+ "post_hoc": true,
+ "schema": "malha-w26-owner-fp-execution-barrier-harness/1",
+ "status": "executable_shape_only_barriers_current_no_owner_or_human_action",
+ "synthetic_drills": [
+  {
+   "execution_authorized": false,
+   "expected_refusal_codes": [
+    "OA04",
+    "OA05",
+    "OA08"
+   ],
+   "expected_zero_exit": false,
+   "id": "owner_execution_start_missing_everything_refused",
+   "observed_exit_code": 1,
+   "observed_refusal_codes": [
+    "OA04",
+    "OA05",
+    "OA08"
+   ],
+   "ok": true,
+   "scientific_consequence_computed": null,
+   "synthetic_in_memory_or_cli_shape_only": true,
+   "writes": []
+  },
+  {
+   "execution_authorized": false,
+   "expected_refusal_codes": [],
+   "expected_zero_exit": true,
+   "id": "owner_execution_start_shape_complete_still_not_authorized",
+   "observed_exit_code": 0,
+   "observed_refusal_codes": [],
+   "ok": true,
+   "scientific_consequence_computed": null,
+   "synthetic_in_memory_or_cli_shape_only": true,
+   "writes": []
+  },
+  {
+   "execution_authorized": false,
+   "expected_refusal_codes": [
+    "OA03"
+   ],
+   "expected_zero_exit": false,
+   "id": "owner_wrong_actor_refused",
+   "observed_exit_code": 1,
+   "observed_refusal_codes": [
+    "OA03"
+   ],
+   "ok": true,
+   "scientific_consequence_computed": null,
+   "synthetic_in_memory_or_cli_shape_only": true,
+   "writes": []
+  },
+  {
+   "execution_authorized": false,
+   "expected_refusal_codes": [
+    "OA08"
+   ],
+   "expected_zero_exit": false,
+   "id": "owner_reliance_gate_requires_reliance_attestation",
+   "observed_exit_code": 1,
+   "observed_refusal_codes": [
+    "OA08"
+   ],
+   "ok": true,
+   "scientific_consequence_computed": null,
+   "synthetic_in_memory_or_cli_shape_only": true,
+   "writes": []
+  },
+  {
+   "execution_authorized": false,
+   "expected_refusal_codes": [
+    "BT03"
+   ],
+   "expected_zero_exit": false,
+   "id": "blind_skip_to_labeling_refused",
+   "observed_exit_code": 1,
+   "observed_refusal_codes": [
+    "BT03"
+   ],
+   "ok": true,
+   "scientific_consequence_computed": null,
+   "synthetic_in_memory_or_cli_shape_only": true,
+   "writes": []
+  },
+  {
+   "execution_authorized": false,
+   "expected_refusal_codes": [
+    "BT04",
+    "BT05",
+    "BT06"
+   ],
+   "expected_zero_exit": false,
+   "id": "blind_program_labeling_refused",
+   "observed_exit_code": 1,
+   "observed_refusal_codes": [
+    "BT04",
+    "BT05",
+    "BT06"
+   ],
+   "ok": true,
+   "scientific_consequence_computed": null,
+   "synthetic_in_memory_or_cli_shape_only": true,
+   "writes": []
+  },
+  {
+   "execution_authorized": false,
+   "expected_refusal_codes": [],
+   "expected_zero_exit": true,
+   "id": "blind_conditional_adjudication_skip_shape_only",
+   "observed_exit_code": 0,
+   "observed_refusal_codes": [],
+   "ok": true,
+   "scientific_consequence_computed": null,
+   "synthetic_in_memory_or_cli_shape_only": true,
+   "writes": []
+  },
+  {
+   "execution_authorized": false,
+   "expected_refusal_codes": [
+    "CC02"
+   ],
+   "expected_zero_exit": false,
+   "id": "cascade_owner_file_without_refreshes_refused",
+   "observed_exit_code": 1,
+   "observed_refusal_codes": [
+    "CC02"
+   ],
+   "ok": true,
+   "scientific_consequence_computed": false,
+   "synthetic_in_memory_or_cli_shape_only": true,
+   "writes": []
+  },
+  {
+   "execution_authorized": false,
+   "expected_refusal_codes": [],
+   "expected_zero_exit": true,
+   "id": "cascade_shape_complete_still_computes_no_science",
+   "observed_exit_code": 0,
+   "observed_refusal_codes": [],
+   "ok": true,
+   "scientific_consequence_computed": false,
+   "synthetic_in_memory_or_cli_shape_only": true,
+   "writes": []
+  }
+ ],
+ "upstream_input_pins": {
+  "blind_cascade": {
+   "bytes": 7681,
+   "decision": "D309",
+   "path": "results/v23_fp_adjudication_blind_workflow/CONSEQUENCE_CASCADE.json",
+   "pin_meaning": "byte pin of a committed generated input; the input is not re-executed",
+   "schema": "malha-w23-fp-adjudication-blind-workflow-1",
+   "sha256": "3333d3165dc6dbf91bb4b90761084e0decf47d034e350b97b324c707ccaafcb1"
+  },
+  "blind_workflow": {
+   "bytes": 17572,
+   "decision": "D309",
+   "path": "results/v23_fp_adjudication_blind_workflow/BLIND_WORKFLOW.json",
+   "pin_meaning": "byte pin of a committed generated input; the input is not re-executed",
+   "schema": "malha-w23-fp-adjudication-blind-workflow-1",
+   "sha256": "be8eecce88f7ed7ea7665aed0b812929b916590841c517c34c49f2463679d6fc"
+  },
+  "endgame_binder": {
+   "bytes": 46841,
+   "decision": "D335",
+   "path": "results/v25_owner_fp_hf_endgame/ENDGAME_BINDER.json",
+   "pin_meaning": "byte pin of a committed generated input; the input is not re-executed",
+   "schema": "malha-w25-owner-fp-hf-endgame/1",
+   "sha256": "94b34ccccd83c9aa3934de7c9ecbd4ff84d7daa013d94e9c138407fda791e9dc"
+  },
+  "humanpacket_access": {
+   "bytes": 2382,
+   "decision": "D323",
+   "path": "results/v24_fp_adjudication_humanpacket_ops/PACKET_ACCESS_MATRIX.json",
+   "pin_meaning": "byte pin of a committed generated input; the input is not re-executed",
+   "schema": "malha-w24-fp-adjudication-humanpacket-ops-1",
+   "sha256": "dde692c95693bcff9909fe41f2b4c6e98681330c9408063c07ff2744c429d5aa"
+  },
+  "humanpacket_cascade": {
+   "bytes": 7587,
+   "decision": "D323",
+   "path": "results/v24_fp_adjudication_humanpacket_ops/CASCADE_CONTROLS.json",
+   "pin_meaning": "byte pin of a committed generated input; the input is not re-executed",
+   "schema": "malha-w24-fp-adjudication-humanpacket-ops-1",
+   "sha256": "7c0aa908bb115d12a5c53bc51ecd59789c403ece4f996024840cf21f500f8915"
+  },
+  "humanpacket_custody": {
+   "bytes": 1932,
+   "decision": "D323",
+   "path": "results/v24_fp_adjudication_humanpacket_ops/PACKET_CUSTODY_CONTRACT.json",
+   "pin_meaning": "byte pin of a committed generated input; the input is not re-executed",
+   "schema": "malha-w24-fp-adjudication-humanpacket-ops-1",
+   "sha256": "1c3a07c3a52ad1e8c130bd7b5b38e5a6eb3f20573a101139ca0790f0981de219"
+  },
+  "owner_deepening": {
+   "bytes": 512214,
+   "decision": "D288",
+   "path": "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
+   "pin_meaning": "byte pin of a committed generated input; the input is not re-executed",
+   "schema": "malha-owner-external-evidence-deepening/1",
+   "sha256": "c262a922dba3508469b7fe392936e20cc8465de5c1f8469a0bbe4ff6c6e53332"
+  },
+  "owner_packet": {
+   "bytes": 306241,
+   "decision": "D275",
+   "path": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+   "pin_meaning": "byte pin of a committed generated input; the input is not re-executed",
+   "schema": "malha-owner-operator-evidence-packet/1",
+   "sha256": "fdfccc976f3124ccb550236b1634c5750a41966d2f3eff30f50c56c940881707"
+  }
+ },
+ "verification": {
+  "builder_is_deterministic_for_fixed_committed_inputs": true,
+  "check_compares_committed_bytes_with_regeneration_in_memory": true,
+  "evaluators_are_shape_only_and_write_nothing": true,
+  "identifiers_and_hashes_are_not_evidence_content": true,
+  "upstream_cascades_are_pinned_not_reexecuted": true
+ }
+}

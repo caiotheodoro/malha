@@ -89,8 +89,8 @@
     {
       "check": "decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md",
       "detail": {
-        "decisions_md": "D314",
-        "paper": "D314"
+        "decisions_md": "D315",
+        "paper": "D315"
       },
       "group": "metadata",
       "status": "pass"
@@ -599,7 +599,7 @@
     },
     {
       "check": "arXiv manifest names the committed paper/malha.pdf",
-      "detail": "e03395146112003c460112c6a02896c1d33a7bae18830bd0cd095343393bbb5c",
+      "detail": "0741e61513f77fca2bc49bd1f9242d5465714c052e01387474f2dc7dd9e00178",
       "group": "package",
       "status": "pass"
     },
@@ -619,11 +619,21 @@
       "check": "release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper)",
       "detail": {
         "release/hf-v2.2": {
-          "paper_changed_since": [],
+          "paper_changed_since": [
+            "paper/arxiv/MANIFEST.json",
+            "paper/malha.pdf",
+            "paper/malha_v22_draft.pdf",
+            "paper/tables/provenance_macros.tex"
+          ],
           "source_commit": "ff47424db0b703f8fad47f864426ba9cdaf36010"
         },
         "release/v22-exploratory": {
-          "paper_changed_since": [],
+          "paper_changed_since": [
+            "paper/arxiv/MANIFEST.json",
+            "paper/malha.pdf",
+            "paper/malha_v22_draft.pdf",
+            "paper/tables/provenance_macros.tex"
+          ],
           "source_commit": "ff47424db0b703f8fad47f864426ba9cdaf36010"
         }
       },
@@ -841,8 +851,8 @@
     },
     "package": {
       "arxiv_files": 60,
-      "arxiv_tarball_sha256": "bb8de1587af34fa755b348cc75f14922c3dd292f55191567f0b83e6d57fda40c",
-      "committed_pdf_sha256": "e03395146112003c460112c6a02896c1d33a7bae18830bd0cd095343393bbb5c",
+      "arxiv_tarball_sha256": "9b5d741dc14067500ff1c98aff61cefe2338bef19257389ff4c64e1a25d792a1",
+      "committed_pdf_sha256": "0741e61513f77fca2bc49bd1f9242d5465714c052e01387474f2dc7dd9e00178",
       "malha_tex_sha256": "08f6d06a5e5404e8e1137297f8c647c5b2377421981a5068743fb9e5847f0bb7"
     }
   },

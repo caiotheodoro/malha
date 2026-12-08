@@ -55,6 +55,7 @@ def test_status_inputs_and_execution_boundary(committed):
     assert committed["status"] == "post_hoc"
     assert committed["evidential_status"] == "exploratory"
     assert committed["schema"] == M.SCHEMA
+    assert committed["decision"] == "D306" == M.DECISION
     assert committed["lane"] == M.LANE
     assert "No registered point" in committed["not_a_registered_reading"]
     for name, value in committed["inputs"].items():

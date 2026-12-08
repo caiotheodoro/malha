@@ -1,0 +1,183 @@
+{
+ "control_contract": {
+  "focused_pytest_commands": {
+   "a_red_command_must_be_reported_as_red_not_omitted": true,
+   "counts_without_commands_are_insufficient": true,
+   "if_no_focused_tests_were_run_the_report_must_say_no_commands_exist": true,
+   "rule": "when focused pytest evidence is claimed, preserve the exact executable command lines with test-file or node selection"
+  },
+  "numbered_findings": {
+   "machine_does_not_judge_scientific_adequacy_of_a_disposition": true,
+   "recommended_dispositions": [
+    "addressed",
+    "clarified_boundary",
+    "improved_not_closed",
+    "negative_closure",
+    "not_applicable",
+    "obsolete",
+    "preserved_open"
+   ],
+   "rule": "every numbered nonblocking finding in the prior verifier report must appear exactly once in the integration report mapping",
+   "unknown_or_duplicate_rows_are_defects": true
+  }
+ },
+ "control_self_test": {
+  "complete_mapping_with_exact_command_passes": true,
+  "count_only_focused_pytest_is_refused": true,
+  "missing_findings_are_refused": true
+ },
+ "decision": "D315",
+ "execution_boundary": {
+  "episode_run": false,
+  "frozen_file_or_sealed_input_edited": false,
+  "model_or_provider_called": false,
+  "original_focused_pytest_commands_backfilled": false,
+  "original_wave23_report_edited_in_place": false,
+  "owner_decision_made": false,
+  "world_built": false
+ },
+ "generated_by": "scripts/integration_report_traceability.py",
+ "guards": {
+  "report": [
+   {
+    "holds": true,
+    "id": "wave22_verifier_has_eleven_contiguous_numbered_findings",
+    "what": "the input parse sees findings 1 through 11 exactly"
+   },
+   {
+    "holds": true,
+    "id": "original_report_validation_reproduces_the_omission",
+    "what": "the committed wave-23 integration copy omits only numbered finding 11 from the mapping"
+   },
+   {
+    "holds": true,
+    "id": "original_report_has_no_exact_focused_pytest_commands",
+    "what": "the count-only focused-pytest reporting defect is machine-visible"
+   },
+   {
+    "holds": true,
+    "id": "omitted_finding_11_correction_is_explicit",
+    "what": "the correction supplies the omitted eleventh row without re-adjudicating rows already present"
+   },
+   {
+    "holds": true,
+    "id": "finding_11_is_explicitly_addressed_or_obsolete_not_dropped",
+    "what": "the eleventh wave-22 finding is named rather than silently omitted"
+   },
+   {
+    "holds": true,
+    "id": "focused_pytest_absence_is_not_backfilled",
+    "what": "the missing original command lines remain absent rather than invented"
+   },
+   {
+    "holds": true,
+    "id": "control_negative_and_positive_self_tests_hold",
+    "what": "the validator accepts a complete synthetic report and refuses omission/count-only mutations"
+   },
+   {
+    "holds": true,
+    "id": "normalized_sources_have_no_email_or_machine_home_shapes",
+    "what": "the evidence copies do not reintroduce privacy-shape findings"
+   }
+  ],
+  "route": "a failed guard requires a dated decision entry and regeneration, not silent prose repair"
+ },
+ "inputs": {
+  "wave22_verifier_normalized_copy": {
+   "path": "results/integration_report_traceability/sources/w22_verifier.normalized.md",
+   "privacy_normalization": "machine home paths are replaced by `<normalized-home>` and e-mail-shaped strings by `[email-redacted]`; no finding, mapping, validation status or command-reporting sentence is rewritten by that normalization",
+   "sha256": "c53f678db9f842eb6bc4242cc8591219a17749dc7bfc160d31c9a5d315ad4b5d"
+  },
+  "wave23_integration_report_normalized_copy": {
+   "path": "results/integration_report_traceability/sources/w23_integration.normalized.md",
+   "privacy_normalization": "machine home paths are replaced by `<normalized-home>` and e-mail-shaped strings by `[email-redacted]`; no finding, mapping, validation status or command-reporting sentence is rewritten by that normalization",
+   "sha256": "16cc8ad5526d88a223b1b5514e4f174df8bf82969cadcce921ecc468b7ef6987"
+  },
+  "wave23_verifier_normalized_copy": {
+   "path": "results/integration_report_traceability/sources/w23_verifier.normalized.md",
+   "privacy_normalization": "machine home paths are replaced by `<normalized-home>` and e-mail-shaped strings by `[email-redacted]`; no finding, mapping, validation status or command-reporting sentence is rewritten by that normalization",
+   "sha256": "f1d2cda0e5be9f0fd5b65e7b69c58d63c4107f9d85b233230e5251300f6d7639"
+  }
+ },
+ "lane": "reporting-traceability-measurement-discipline-repair",
+ "limits": [
+  "the validator checks traceability completeness and command preservation, not whether a mapping is substantively correct",
+  "the wave-23 correction is an addendum in this repository; the external integration report is not edited in place",
+  "normalized report copies are evidence inputs for reporting control, not fresh validation evidence",
+  "the original exact focused-pytest commands remain absent because no evidence copy contains them"
+ ],
+ "original_wave23_integration_validation": {
+  "duplicate_finding_numbers": [],
+  "exact_pytest_commands": [],
+  "exact_pytest_commands_without_test_selection": [],
+  "expected_finding_numbers": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "focused_pytest_evidence_is_claimed": true,
+  "holds": false,
+  "malformed_finding_numbers": [],
+  "mapped_finding_numbers": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "missing_finding_numbers": [
+   11
+  ],
+  "problems": [
+   "numbered_nonblocking_findings_missing_from_mapping",
+   "focused_pytest_evidence_lacks_exact_command_lines"
+  ],
+  "unknown_finding_numbers": []
+ },
+ "privacy_shape_scan": {
+  "wave22_verifier_normalized_copy": {
+   "email_shape_count": 0,
+   "machine_home_path_count": 0
+  },
+  "wave23_integration_report_normalized_copy": {
+   "email_shape_count": 0,
+   "machine_home_path_count": 0
+  },
+  "wave23_verifier_normalized_copy": {
+   "email_shape_count": 0,
+   "machine_home_path_count": 0
+  }
+ },
+ "schema": "malha-integration-report-traceability-control/1",
+ "status": "post_hoc_reporting_control",
+ "wave23_retrospective_correction": {
+  "focused_pytest_commands": {
+   "disposition": "the original exact command lines are not recoverable from the evidence copies used here; they are not reconstructed or invented",
+   "no_backfill": true,
+   "original_exact_commands_present_in_integration_report": false,
+   "wave23_verifier_evidence_sentence": "I also harvested the integrator's focused logs. They show 98 dots, 25 dots and 79 dots respectively, but not the exact command lines; my independent 192-test changed-file run is broader than the claimed merged-lane selection and my 79-test selection exactly reproduces the second claimed count."
+  },
+  "omitted_finding_11": {
+   "finding_number": 11,
+   "wave22_finding_as_mapped_by_wave23_verifier": "Provenance gate disclosed unresolved public object locators",
+   "wave22_finding_exact_text": "My provenance gate passed, but it continued to disclose some unresolved public object locators in this clone rather than proving every object locally; I corroborated the important branch/tag/release/HF state with direct remote reads.",
+   "wave23_state_independently_verified": "I did not observe that residual in this fresh clone: the provenance gate reports zero problems and resolved object counts. The wave-23 integration report's mapping table omits this eleventh numbered finding rather than saying so.",
+   "wave23_verifier_reading": "apparently addressed/obsolete; minor reporting omission"
+  },
+  "rows_already_present_are_not_re_adjudicated": true
+ },
+ "what": "machine traceability control for numbered verifier-finding mappings and exact focused-pytest command lines in integration reports"
+}

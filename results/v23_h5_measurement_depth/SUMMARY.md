@@ -69,6 +69,7 @@ The primary decision is unchanged across the tested grid: `True`. The companion 
 - `revenue_decomposition_reproduces_every_scale_point`: holds
 - `revenue_mechanism_is_presentation_free_in_h5_differential`: holds
 - `two_field_context_copied_exactly`: holds
+- `top_level_decision_traceability_matches_owning_entry`: holds
 - `no_episode_world_model_verdict_or_owner_action`: holds
 - `framing_statuses_as_declared`: holds
 

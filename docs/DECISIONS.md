@@ -24133,3 +24133,77 @@ Reversal clause: delete this entry; restore the wave-23 versions of `Makefile`,
 readiness layer but writes no review evidence, edits no frozen file, hides no red evidence,
 closes no wave, promotes no check, adjudicates no false positive and makes no owner
 decision.
+
+## D324 — wave-24 lane `reporting-traceability-measurement-discipline-repair` — POST HOC: numbered verifier-finding mappings and exact focused-pytest command lines become machine-checked reporting controls, and the H5 measurement-depth artifact carries its D306 decision explicitly (2026-12-08)
+
+Post-freeze entry, post hoc reporting/evidence hygiene. No frozen file is edited:
+nothing under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`,
+`AGENTS.md`, `taxonomy.json` and no sealed result input. Nothing under
+`results/v2/` or `results/v22/` is changed. No agent episode was run or
+rescored, no world was built, no provider or model was called, no human
+false-positive verdict or owner decision was written, and nothing was tagged,
+uploaded, submitted, published or opened as a pull request. No registered point,
+interval, verdict or scientific status changes. This entry does not make the
+wave-23 tree green and does not repair either blocking test failure named by
+the wave-23 verifier.
+
+- **Reporting control.** `scripts/integration_report_traceability.py` now
+  parses the numbered nonblocking findings of a prior verifier report and the
+  numbered mapping rows of an integration report. Missing, unknown, duplicate
+  or malformed rows are machine-visible defects. When focused pytest evidence
+  is claimed, the control also requires exact test-selecting command lines in
+  code or inline-code form; counts alone are insufficient. The control judges
+  traceability completeness and command preservation only. It does not decide
+  whether a paraphrased disposition is substantively correct, and it does not
+  turn a report into validation evidence.
+- **Wave-23 correction without in-place rewrite or backfill.** The committed
+  privacy-normalized evidence copies under
+  `results/integration_report_traceability/sources/` preserve the wave-22
+  verifier report, the wave-23 integration report and the wave-23 verifier
+  report with machine home paths and e-mail-shaped strings redacted. The
+  generated `results/integration_report_traceability/TRACEABILITY.json` and
+  `docs/W23_INTEGRATION_REPORT_TRACEABILITY_ADDENDUM.md` reproduce the two
+  defects from those copies: wave-22 finding 11 is missing from the wave-23
+  integration mapping, and no exact focused-pytest command lines are present.
+  The addendum supplies the omitted finding-11 row as apparently
+  addressed/obsolete from the wave-23 verifier evidence. It does not
+  re-adjudicate rows already present. Because the harvested evidence says the
+  logs showed counts/dots but not the command lines, the original exact
+  commands are absent and are not reconstructed. Inventing them would be false
+  provenance.
+- **Measurement-depth traceability repair.** `scripts/posthoc_h5_measurement_depth.py`
+  now writes top-level `"decision": "D306"` in
+  `results/v23_h5_measurement_depth/measurement_depth.json`, matching the
+  sibling-artifact convention. A generated guard also requires that field to
+  match the owning decision entry and lane/script names. No arithmetic input,
+  registered result, mechanism decomposition, revenue-scale row, claim status
+  or summary conclusion is changed by this repair.
+- **Focused checks run.** After generation, the worker ran exactly:
+  `../../malha/.venv/bin/python scripts/integration_report_traceability.py --check`;
+  `../../malha/.venv/bin/python scripts/posthoc_h5_measurement_depth.py --check`;
+  `../../malha/.venv/bin/python -m pytest tests/test_integration_report_traceability.py tests/test_posthoc_h5_measurement_depth.py -q`;
+  and `../../malha/.venv/bin/ruff check scripts/integration_report_traceability.py scripts/posthoc_h5_measurement_depth.py tests/test_integration_report_traceability.py tests/test_posthoc_h5_measurement_depth.py`.
+  Their outcomes are recorded in the worker result, not transcribed here before
+  execution. No full test suite, broad validation, multi-clone reproduction,
+  container run, hosted action or heavyweight experiment was run.
+- **Limits.** The external wave-23 integration report is not edited in place.
+  The normalized copies are reporting-control evidence inputs, not fresh
+  validation evidence. The missing original command lines remain absent. The
+  control's numbered-row check is a completeness/discipline gate, not a proof
+  that each existing row's prose is the best scientific disposition. The lane
+  does not close wave 17, release ordering, container reproduction debt, owner
+  decisions, human adjudication or either wave-23 blocking validation failure.
+
+Reversal clause: delete this entry, `scripts/integration_report_traceability.py`,
+`tests/test_integration_report_traceability.py`,
+`results/integration_report_traceability/` and
+`docs/W23_INTEGRATION_REPORT_TRACEABILITY_ADDENDUM.md`; remove the D306
+decision field, guard and test assertion from
+`scripts/posthoc_h5_measurement_depth.py`,
+`results/v23_h5_measurement_depth/measurement_depth.json` and
+`tests/test_posthoc_h5_measurement_depth.py`. Reversal removes only these
+reporting/traceability controls. It does not edit frozen files or sealed
+inputs, erase red or green validation evidence, backfill the missing command
+lines, close a wave or release, make an owner decision, adjudicate a false
+positive, run reproduction, or create any hosted, third-party or exact-head
+validation evidence.

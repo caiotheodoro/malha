@@ -1,0 +1,191 @@
+{
+ "schema": "malha-terminal-validation-cascade-control/1",
+ "decision": "D338",
+ "lane": "terminalgreen-integration-report-cascade-update",
+ "generated_by": "scripts/terminalgreen_validation_cascade.py",
+ "status": "post_hoc_terminal_validation_reporting_control",
+ "what": "terminal-green wave-25 validation evidence plus a machine lint that stops successor readiness documents from repeating the original cutoff-pending state as current",
+ "inputs": {
+  "wave25_integration_report_normalized_copy": {
+   "path": "results/repro/terminal_validation_w25_green/sources/w25_integration.normalized.md",
+   "sha256": "b948eeb9fbbdd82bea9634cd942fb43350515c578a856d74e265213956866b9c"
+  },
+  "wave25_verifier_report_normalized_copy": {
+   "path": "results/repro/terminal_validation_w25_green/sources/w25_verifier.normalized.md",
+   "sha256": "2f2f08db8c42d950f7c757f5b14e5e4e1ca556277a906f0e52dc4f109e567f4c"
+  }
+ },
+ "terminal_evidence_binding": {
+  "path": "results/repro/terminal_validation_w25_green/TERMINAL_GREEN_VALIDATION_BINDING.json",
+  "sha256": "6a081c8edc5d8cd782d106f70a6b1232c5e8b9c3c9e0d13f8b9c35f70a67fec4",
+  "schema": "malha-terminal-green-validation-w25/1",
+  "run_id": 48049938119,
+  "final_head": "888beb69f653aeb1b3b4a30112df14af17df563c",
+  "verdict": "green",
+  "tests_verdict": "green"
+ },
+ "original_wave25_integration_report_reading": {
+  "exact_validation_rerun_section_present": true,
+  "mentions_run_id": true,
+  "mentions_report_cutoff": true,
+  "mentions_jobs_still_in_progress_at_cutoff": true,
+  "makes_no_terminal_claim_at_cutoff": true,
+  "exact_cutoff_section_excerpt": "\nHosted exact validation run `48049938119` of `888beb69f653aeb1b3b4a30112df14af17df563c` was triggered by the final push. At the report cutoff of **2026-12-08T11:46:07Z**, both hosted jobs (`fresh-clone` and `fresh-clone-tex`) were still in progress in their validation steps. **No terminal green or red claim is made.** A broad local pytest run of all 3,228 collected tests was also started at the same clean head; at the cutoff it had reached approximately 24% with no failure markers, but it is incomplete and therefore is not validation evidence. Two earlier broad local attempts were deliberately stopped after generated-cascade staleness was discovered and are diagnostic/interrupted evidence only, not validation.\n",
+  "edited_in_place": false
+ },
+ "wave25_verifier_reading": {
+  "terminal_green_section_present": true,
+  "nonblocking_finding_10_exact_text": "The integration report remains a cutoff report that says exact validation was pending. That was accurate at 2026-12-08T11:46:07Z, but any successor readiness or closure document must use the terminal green run `48049938119` rather than repeat the pending state.",
+  "finding_10_requires_successor_terminal_state": true
+ },
+ "successor_document_contract": {
+  "validator": "scripts/terminalgreen_validation_cascade.py validate-doc --document PATH",
+  "required_citation": "results/repro/terminal_validation_w25_green/TERMINAL_GREEN_VALIDATION_BINDING.json",
+  "required_run_id": 48049938119,
+  "required_final_head": "888beb69f653aeb1b3b4a30112df14af17df563c",
+  "pending_wording_must_be_explicitly_historical": true,
+  "machine_does_not_judge_substantive_readiness": true
+ },
+ "generated_addendum_positive_control": {
+  "schema": "malha-terminal-validation-readiness-doc-lint/1",
+  "subject": {
+   "run_id": 48049938119,
+   "final_head": "888beb69f653aeb1b3b4a30112df14af17df563c",
+   "binding": "results/repro/terminal_validation_w25_green/TERMINAL_GREEN_VALIDATION_BINDING.json"
+  },
+  "stale_pending_lines": [],
+  "overclaim_lines": [],
+  "problems": [],
+  "holds": true
+ },
+ "negative_controls": {
+  "rows": {
+   "current_pending_wording_is_refused": {
+    "schema": "malha-terminal-validation-readiness-doc-lint/1",
+    "subject": {
+     "run_id": 48049938119,
+     "final_head": "888beb69f653aeb1b3b4a30112df14af17df563c",
+     "binding": "results/repro/terminal_validation_w25_green/TERMINAL_GREEN_VALIDATION_BINDING.json"
+    },
+    "stale_pending_lines": [
+     "Exact validation is still in progress and no terminal green claim is made."
+    ],
+    "overclaim_lines": [],
+    "problems": [
+     "cutoff_pending_state_repeated_as_current"
+    ],
+    "holds": false
+   },
+   "missing_binding_citation_is_refused": {
+    "schema": "malha-terminal-validation-readiness-doc-lint/1",
+    "subject": {
+     "run_id": 48049938119,
+     "final_head": "888beb69f653aeb1b3b4a30112df14af17df563c",
+     "binding": "results/repro/terminal_validation_w25_green/TERMINAL_GREEN_VALIDATION_BINDING.json"
+    },
+    "stale_pending_lines": [],
+    "overclaim_lines": [],
+    "problems": [
+     "terminal_green_binding_not_cited"
+    ],
+    "holds": false
+   },
+   "missing_terminal_success_is_refused": {
+    "schema": "malha-terminal-validation-readiness-doc-lint/1",
+    "subject": {
+     "run_id": 48049938119,
+     "final_head": "888beb69f653aeb1b3b4a30112df14af17df563c",
+     "binding": "results/repro/terminal_validation_w25_green/TERMINAL_GREEN_VALIDATION_BINDING.json"
+    },
+    "stale_pending_lines": [],
+    "overclaim_lines": [],
+    "problems": [
+     "terminal_completed_success_state_missing"
+    ],
+    "holds": false
+   },
+   "wrong_or_missing_exact_head_is_refused": {
+    "schema": "malha-terminal-validation-readiness-doc-lint/1",
+    "subject": {
+     "run_id": 48049938119,
+     "final_head": "888beb69f653aeb1b3b4a30112df14af17df563c",
+     "binding": "results/repro/terminal_validation_w25_green/TERMINAL_GREEN_VALIDATION_BINDING.json"
+    },
+    "stale_pending_lines": [],
+    "overclaim_lines": [],
+    "problems": [
+     "exact_head_missing"
+    ],
+    "holds": false
+   },
+   "wave17_closure_overclaim_is_refused": {
+    "schema": "malha-terminal-validation-readiness-doc-lint/1",
+    "subject": {
+     "run_id": 48049938119,
+     "final_head": "888beb69f653aeb1b3b4a30112df14af17df563c",
+     "binding": "results/repro/terminal_validation_w25_green/TERMINAL_GREEN_VALIDATION_BINDING.json"
+    },
+    "stale_pending_lines": [],
+    "overclaim_lines": [
+     {
+      "problem": "wave17_closure_overclaim",
+      "line": "This closes wave 17."
+     }
+    ],
+    "problems": [
+     "wave17_closure_overclaim"
+    ],
+    "holds": false
+   }
+  },
+  "holds": true
+ },
+ "execution_boundary": {
+  "network_or_download_during_write_or_check": false,
+  "network_or_download_during_validate_doc": false,
+  "collect_is_the_only_network_command": true,
+  "episode_run": false,
+  "world_built": false,
+  "model_or_provider_called": false,
+  "frozen_file_or_sealed_input_edited": false,
+  "original_wave25_integration_report_edited_in_place": false,
+  "owner_decision_made": false,
+  "wave17_or_wave25_closed": false,
+  "release_tag_upload_publication_or_pull_request": false
+ },
+ "limits": [
+  "the document lint is a reporting tripwire, not a verdict that a readiness document is substantively correct",
+  "the terminal green run is exact-head hosted validation evidence only and does not close any wave or release boundary",
+  "normalized report copies are evidence inputs; the external originals are not edited"
+ ],
+ "guards": {
+  "report": [
+   {
+    "id": "terminal_binding_is_green_exact_head_evidence",
+    "holds": true,
+    "what": "the stored receipts and Actions observation recompute to terminal green at the exact wave-25 integration head"
+   },
+   {
+    "id": "original_report_cutoff_pending_state_is_machine_visible",
+    "holds": true,
+    "what": "the original pending state is preserved as historical cutoff evidence rather than rewritten"
+   },
+   {
+    "id": "verifier_nonblocking_10_is_machine_visible",
+    "holds": true,
+    "what": "the verifier's successor-terminal-state instruction is anchored in an exact input copy"
+   },
+   {
+    "id": "generated_addendum_passes_the_successor_document_lint",
+    "holds": true,
+    "what": "the generated successor guidance itself cites the terminal binding and does not present cutoff-pending wording as current"
+   },
+   {
+    "id": "negative_controls_refuse_stale_missing_or_overclaiming_documents",
+    "holds": true,
+    "what": "current-pending, missing-citation, missing-terminal-success, wrong-head and closure-overclaim mutations fail"
+   }
+  ],
+  "route": "a failed guard requires a dated decision entry and regeneration, not silent prose repair"
+ }
+}

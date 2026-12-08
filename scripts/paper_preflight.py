@@ -44,6 +44,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zlib
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -123,10 +124,10 @@ OBSERVATION_TRIAGE = [
         "disposition": "This is a count, not a requirement. The gating navigation checks are that sections have bookmarks and references resolve.",
     },
     {
-        "check": "PDF link annotations (uncompressed objects only; pdfTeX would warn of a missing destination, and the log has no warning)",
-        "classification": "measurement_limitation",
-        "defect": "no",
-        "disposition": "The raw scan sees only uncompressed objects. Zero raw hits in a compressed PDF is not evidence of missing links; the meaningful control is the absence of missing-destination warnings.",
+        "check": "PDF link annotations: object-stream-aware scan finds hyperlinks (pdfTeX would warn of a missing destination, and the log has no warning)",
+        "classification": "machine_measurement_repaired",
+        "defect": "yes_machine_measurement_defect_repaired",
+        "disposition": "The earlier raw byte scan saw only uncompressed objects, so zero hits in this compressed PDF were not evidence either way. The scanner now decompresses pdfTeX object streams and counts Link annotation objects; missing-destination warnings remain a separate gated log check.",
     },
     {
         "check": "fonts: Type 3 (bitmap or procedure fonts; here from figure files, embedded)",
@@ -692,6 +693,111 @@ def pdf_info(pdf: Path) -> dict:
             (line.split(":", 1) for line in out.splitlines() if ":" in line)}
 
 
+def pdf_object_records(data: bytes) -> tuple[list[dict], list[str]]:
+    """Best-effort indirect-object records of an unencrypted pdfTeX PDF.
+
+    This is deliberately small rather than a general PDF parser.  It exists for
+    one measurement defect: hyperref/pdfTeX places annotation objects in
+    compressed object streams, so scanning the raw file bytes for ``/Link``
+    reports zero even in a linked PDF.  The routine reads direct indirect
+    objects, decodes Flate object streams by their ``/N`` and ``/First``
+    dictionaries, and returns the object bodies contained there.  It does not
+    resolve references, decrypt, repair xref tables or interpret content
+    streams.  A malformed object stream is reported in the error list rather
+    than silently treated as an absence of annotations.
+    """
+    records: list[dict] = []
+    errors: list[str] = []
+    object_header = re.compile(rb"(?m)(\d+)\s+(\d+)\s+obj\b")
+    for match in object_header.finditer(data):
+        number = int(match.group(1))
+        start = match.end()
+        end = data.find(b"endobj", start)
+        if end < 0:
+            errors.append(f"direct object {number} has no endobj")
+            continue
+        body = data[start:end]
+        records.append({"number": number, "origin": "direct", "body": body})
+
+    # The compressed objects are inside direct object-stream objects.  Their
+    # object bodies are not visible as indirect objects in the raw file bytes.
+    for record in list(records):
+        body = record["body"]
+        if not re.search(rb"/Type\s*/ObjStm\b", body):
+            continue
+        stream_match = re.search(rb"<<(.*?)>>\s*stream(?:\r\n|\n|\r)", body, re.DOTALL)
+        if not stream_match:
+            errors.append(f"object stream {record['number']} has no readable stream header")
+            continue
+        dictionary = stream_match.group(1)
+        stream_end = body.find(b"endstream", stream_match.end())
+        if stream_end < 0:
+            errors.append(f"object stream {record['number']} has no endstream")
+            continue
+        payload = body[stream_match.end():stream_end]
+        if payload.endswith(b"\r\n"):
+            payload = payload[:-2]
+        elif payload.endswith((b"\n", b"\r")):
+            payload = payload[:-1]
+        if re.search(rb"/Filter\s*/FlateDecode\b", dictionary):
+            try:
+                decoded = zlib.decompress(payload)
+            except zlib.error as exc:
+                errors.append(f"object stream {record['number']} does not Flate-decode: {exc}")
+                continue
+        elif re.search(rb"/Filter\b", dictionary):
+            errors.append(f"object stream {record['number']} uses an unsupported filter")
+            continue
+        else:
+            decoded = payload
+
+        def integer_entry(name: bytes, dictionary: bytes = dictionary) -> int | None:
+            m = re.search(rb"/" + name + rb"\s+(\d+)", dictionary)
+            return int(m.group(1)) if m else None
+
+        count = integer_entry(b"N")
+        first = integer_entry(b"First")
+        if count is None or first is None or first > len(decoded):
+            errors.append(f"object stream {record['number']} lacks a valid /N or /First")
+            continue
+        ints = [int(x) for x in re.findall(rb"\d+", decoded[:first])]
+        pairs = list(zip(ints[0::2], ints[1::2]))[:count]
+        if len(pairs) != count:
+            errors.append(f"object stream {record['number']} does not carry /N object offsets")
+            continue
+        for index, (object_number, offset) in enumerate(pairs):
+            next_offset = pairs[index + 1][1] if index + 1 < len(pairs) else len(decoded) - first
+            if offset < 0 or next_offset < offset or first + next_offset > len(decoded):
+                errors.append(f"object stream {record['number']} carries an invalid object offset")
+                break
+            records.append({
+                "number": object_number,
+                "origin": f"object_stream_{record['number']}",
+                "body": decoded[first + offset:first + next_offset],
+            })
+    return records, errors
+
+
+def pdf_link_annotation_scan(pdf: Path) -> dict:
+    """Object-stream-aware count of Link annotation objects in a pdfTeX PDF."""
+    records, errors = pdf_object_records(pdf.read_bytes())
+    type_annot = re.compile(rb"/Type[\s\x00]*/Annot\b")
+    subtype_link = re.compile(rb"/Subtype[\s\x00]*/Link\b")
+    annotations = [r for r in records if type_annot.search(r["body"])]
+    links = [r for r in annotations if subtype_link.search(r["body"])]
+    object_streams = [r for r in records if r["origin"] == "direct"
+                      and re.search(rb"/Type\s*/ObjStm\b", r["body"])]
+    return {
+        "link_annotations": len(links),
+        "annotation_objects": len(annotations),
+        "indirect_object_records_scanned": len(records),
+        "object_streams_seen": len(object_streams),
+        "compressed_objects_scanned": len([r for r in records if r["origin"].startswith("object_stream_")]),
+        "object_stream_errors": errors,
+        "scanner_scope": "unencrypted pdfTeX indirect objects and Flate object streams; references are not resolved",
+    }
+
+
 def aux_labels(aux: str) -> dict[str, dict]:
     out = {}
     for m in re.finditer(r"\\newlabel\{([^}]+)\}\{\{([^}]*)\}\{(\d+)\}", aux):
@@ -817,9 +923,10 @@ def check_built(c: Checks, tex: str, tmp: Path) -> dict:
           {"bookmarks_level_1": len(level1), "section_headings_in_source": n_sections,
            "plus_reference_list": 1})
     c.add(g, "PDF bookmarks: subsections", None, len([m for m in marks if m[0] == "2"]))
-    links = len(re.findall(r"/Subtype\s*/Link", PDF.read_bytes().decode("latin-1")))
-    c.add(g, "PDF link annotations (uncompressed objects only; pdfTeX would warn of a "
-             "missing destination, and the log has no warning)", None, links)
+    links = pdf_link_annotation_scan(PDF)
+    c.add(g, "PDF link annotations: object-stream-aware scan finds hyperlinks "
+             "(pdfTeX would warn of a missing destination, and the log has no warning)",
+          links["link_annotations"] > 0 and not links["object_stream_errors"], links)
 
     n_fig = len([k for k in floats if k.startswith("fig:")])
     n_tab = len([k for k in floats if k.startswith("tab:")])

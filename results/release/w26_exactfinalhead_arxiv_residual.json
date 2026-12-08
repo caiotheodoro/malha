@@ -1,7 +1,7 @@
 {
  "arxiv_preflight_residual": {
-  "bytes": 31732,
-  "fail_count": 2,
+  "bytes": 31776,
+  "fail_count": 0,
   "hyphen_minus_observation": {
    "check": "typography: negative numbers set with a hyphen instead of a minus sign, by page (all inside generated tables; the prose macros use a minus)",
    "classification": "real_cosmetic_defect_unrepaired",
@@ -46,7 +46,7 @@
    "log: underfull boxes (loose lines; the source is \\sloppy)",
    "typography: negative numbers set with a hyphen instead of a minus sign, by page (all inside generated tables; the prose macros use a minus)"
   ],
-  "pass_count": 55,
+  "pass_count": 57,
   "path": "paper/arxiv/PREFLIGHT.json",
   "release_index_observation": {
    "check": "release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper)",
@@ -68,7 +68,7 @@
    },
    "status": "note"
   },
-  "sha256": "f36d14e7f5de06074ce5408a8265d6105b7b611868319292770b619c43b24122",
+  "sha256": "b1e1a62b89625c8c0543a942606f1de69696cf1ff4f9c076fcc69c06853af647",
   "unused_macro_observation": {
    "check": "generated macros defined and not used by the source (they print nothing; the arXiv package omits them)",
    "classification": "intentional_generated_bytes",

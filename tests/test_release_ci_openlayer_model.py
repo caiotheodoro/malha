@@ -439,6 +439,82 @@ def test_negative_control_terminal_green_cannot_gain_transfer_or_closure_effect(
                for p in mod.model_problems(mutated))
 
 
+def test_terminal_red_binding_is_fixed_exact_failure_evidence_with_no_slot_or_closure_effect() -> None:
+    binding = json.loads((ROOT / mod.TERMINAL_RED_BINDING).read_text())
+    terminal = MODEL["terminal_red_exact_head_evidence"]
+    assert terminal["artifact_sha256"] == mod.sha256((ROOT / mod.TERMINAL_RED_BINDING).read_bytes())
+    assert terminal["run_id"] == binding["run"]["id"] == 48109241008
+    assert terminal["subject_commit"] == binding["run"]["commit"] == "537ea1fefc3de9433682fb43659dba851e30799f"
+    assert terminal["verdict"] == terminal["tests_verdict"] == "red"
+    assert terminal["failing_test_count"] == len(binding["failing_tests"]) == 8
+    assert terminal["content_tree_sha256_at_subject_commit"] == binding["content_tree_sha256_at_subject_commit"]
+    assert terminal["full_receipt_stored"] is True
+    assert terminal["extended_receipt_stored"] is False
+    assert terminal["extended_tier_project_validation_evidence_present"] is False
+    assert terminal["active_slot_write_effect"] == terminal["active_slot_credit_effect"] == "none"
+    assert terminal["release_order_closure_effect"] == "none_by_itself"
+    assert terminal["wave_closure_effect"] == "none"
+    assert terminal["source_or_index_refresh_effect"] == "none"
+    assert terminal["green_exact_head_validation_would_not_transfer_slots_or_close_a_wave"] is True
+    assert len(terminal["slot_receipt_credit_still_requires_all"]) == 5
+    assert terminal["binding_counts_as"]["red_validation_evidence_at_subject_commit"] is True
+    for key in ("green_validation_evidence_at_subject_commit", "active_slot_receipt", "slot_transfer",
+                "release_order_closure", "wave_closure", "validation_of_any_descendant_or_other_commit"):
+        assert terminal["binding_counts_as"][key] is False
+    edges = {(e["id"], e["from"], e["to"], e["type"]) for e in MODEL["dependency_model"]["edges"]}
+    for edge_id, target in (("e_terminal_red_exact_evidence_not_slot_credit", "ci_receipts_current"),
+                            ("e_terminal_red_exact_evidence_not_closure", "release_order_closed_claim"),
+                            ("e_terminal_red_exact_evidence_not_source_refresh", "release_index_current"),
+                            ("e_terminal_red_exact_evidence_not_wave17_tail", "wave17_fixedpoint_complete")):
+        assert (edge_id, "terminal_red_integration_exact_head_validation_evidence", target,
+                "evidence_input_not_sufficient") in edges
+    rules = {r["id"] for r in MODEL["non_substitution_rules"]}
+    assert "terminal_red_exact_head_evidence_is_failure_scoped_not_slot_or_closure" in rules
+
+
+def test_negative_control_terminal_red_cannot_be_greened_or_gain_transfer_or_closure_effect() -> None:
+    mutated = copy.deepcopy(MODEL)
+    mutated["terminal_red_exact_head_evidence"]["verdict"] = "green"
+    assert any("terminal-red exact-head binding is not red" in p for p in mod.model_problems(mutated))
+
+    mutated = copy.deepcopy(MODEL)
+    mutated["terminal_red_exact_head_evidence"]["active_slot_credit_effect"] = "credits_ci_layer"
+    assert any("terminal-red exact-head evidence is allowed slot effect" in p
+               for p in mod.model_problems(mutated))
+
+    mutated = copy.deepcopy(MODEL)
+    mutated["terminal_red_exact_head_evidence"]["release_order_closure_effect"] = "closes_release_order"
+    assert any("terminal-red exact-head evidence is allowed release-order closure effect" in p
+               for p in mod.model_problems(mutated))
+
+    mutated = copy.deepcopy(MODEL)
+    mutated["terminal_red_exact_head_evidence"][
+        "green_exact_head_validation_would_not_transfer_slots_or_close_a_wave"] = False
+    assert any("even green exact-head validation would not transfer slots or close a wave" in p
+               for p in mod.model_problems(mutated))
+
+    mutated = copy.deepcopy(MODEL)
+    mutated["terminal_red_exact_head_evidence"]["binding_counts_as"]["release_order_closure"] = True
+    assert any("forbidden evidence through release_order_closure" in p
+               for p in mod.model_problems(mutated))
+
+    mutated = copy.deepcopy(MODEL)
+    mutated["dependency_model"]["edges"] = [
+        e for e in mutated["dependency_model"]["edges"]
+        if e["id"] != "e_terminal_red_exact_evidence_not_slot_credit"
+    ]
+    assert any("terminal_red_integration_exact_head_validation_evidence->ci_receipts_current" in p
+               for p in mod.model_problems(mutated))
+
+    mutated = copy.deepcopy(MODEL)
+    mutated["non_substitution_rules"] = [
+        r for r in mutated["non_substitution_rules"]
+        if r["id"] != "terminal_red_exact_head_evidence_is_failure_scoped_not_slot_or_closure"
+    ]
+    assert any("terminal_red_exact_head_evidence_is_failure_scoped_not_slot_or_closure" in p
+               for p in mod.model_problems(mutated))
+
+
 def test_probe_is_machine_readable_and_separates_live_state_from_committed_model() -> None:
     before = MODEL_PATH.read_bytes(), README_PATH.read_bytes()
     p = subprocess.run([sys.executable, str(SCRIPT), "probe"], cwd=ROOT,
@@ -446,7 +522,7 @@ def test_probe_is_machine_readable_and_separates_live_state_from_committed_model
     assert p.returncode == 0, p.stdout + p.stderr
     live = json.loads(p.stdout)
     assert live["schema"] == mod.PROBE_SCHEMA
-    assert live["schema"].endswith("/5")
+    assert live["schema"].endswith("/6")
     assert live["depends_on_head"] is True
     assert live["open_wave"] == "w17"
     freshness = live["freshness_advancement"]
@@ -498,6 +574,22 @@ def test_probe_is_machine_readable_and_separates_live_state_from_committed_model
     assert terminal["wave17_tail_effect"] == "not_wave17_tail_evidence"
     assert terminal["source_or_index_refresh_effect"] == "none"
     assert "does not repair" in terminal["diagnosis"]
+    red = live["terminal_red_exact_head_evidence"]
+    assert red["run_id"] == 48109241008
+    assert red["subject_commit"] == "537ea1fefc3de9433682fb43659dba851e30799f"
+    assert red["verdict"] == red["tests_verdict"] == "red"
+    assert red["failing_test_count"] == 8
+    assert red["full_receipt_stored"] is True
+    assert red["extended_receipt_stored"] is False
+    assert red["relation_to_head"] in {"head", "ancestor_of_head"}
+    assert red["active_slot_write_effect"] == red["active_slot_credit_effect"] == "none"
+    assert red["release_order_closure_effect"] == "none_by_itself"
+    assert red["wave_closure_effect"] == "none"
+    assert red["wave17_tail_effect"] == "not_wave17_tail_evidence"
+    assert red["source_or_index_refresh_effect"] == "none"
+    assert red["green_exact_head_validation_would_not_transfer_slots_or_close_a_wave"] is True
+    assert "scoped failure evidence" in red["diagnosis"]
+    assert "would not transfer slots or close a wave" in red["diagnosis"]
     evaluation = live["evaluation"]
     assert evaluation["historical_slot_bytes_preserved_elsewhere"] is True
     actions = {a["action"]: a for a in evaluation["actions"]}

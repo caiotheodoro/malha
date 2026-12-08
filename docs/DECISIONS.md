@@ -26694,3 +26694,84 @@ bytes or absence. Reversal does not edit or erase the external wave-26 reports,
 invent the missing historical invocation, erase red or green evidence, close or
 validate any wave, execute reproduction or an experiment, adjudicate a false
 positive, make an owner decision, upload, tag, publish or open a pull request.
+## D354 — wave-27 lane `releaseci-receiptlayer-staleopen-endgame` — POST HOC: terminal red exact-head validation is byte-bound as scoped failure evidence, and the open-layer model now machine-enforces that neither red nor green exact-head evidence transfers slots or closes a wave (2026-12-08)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no hosted workflow
+was started, no owner decision was made, and nothing was tagged, uploaded,
+released, submitted or opened as a pull request. No registered point, interval,
+decision or scientific status changes.
+
+- **Verifier finding continued without closure.** This lane continues wave-26
+  nonblocking finding 1: release ordering remains `STALE/OPEN`, the active CI
+  receipt layer still does not hold, and exact-head green validation would not
+  by itself transfer receipt slots or close a wave. The lane does not refresh
+  the release index, repair any active receipt, transfer the active slot, close
+  release ordering or close a wave.
+- **Terminal red evidence bound byte-for-byte.** The already completed ordinary
+  `repro` workflow run `48109241008` was read through the existing final-head
+  intake machinery; no run was started. The pinned run is of branch
+  `hillclimb/w26-integrated-malha` and exact commit
+  `537ea1fefc3de9433682fb43659dba851e30799f`. Its unexpired full-tier artifact
+  zip was downloaded, the API digest was checked, and the uploaded full-tier
+  validation receipt is stored byte-for-byte under
+  `results/ci/release_ci_exacthead_red/`. The extended tier has no stored
+  project validation receipt in this binding; that absence is represented as
+  absent evidence, not as a pass and not as an inferred project result. The
+  binding and rendering are generated artifacts; receipt hashes, test facts,
+  step facts and content-hash facts are recomputed rather than copied from the
+  verifier report.
+- **Exact receipt/open-layer diagnosis.** The recomputed binding is terminal
+  red exact-head validation evidence only for the subject commit, tree and
+  content hash it names. It is failure evidence, not green validation. It is
+  also not an active receipt slot, slot transfer, release-order closure, wave
+  closure, wave-17 tail evidence, validation of any descendant or other commit,
+  or third-party/independent reproduction. The artifact states the stronger
+  boundary needed by the finding: even a later green exact-head row would be
+  scoped validation evidence only and would not by itself write or credit the
+  active slot, refresh the source/index cascade, close release ordering or close
+  a wave.
+- **Machine repair implemented.** Schema version 6 of
+  `results/ci/release_ci_openlayer_model.py` binds the terminal-red artifact by
+  hash beside the D338 terminal-green artifact. The model adds a distinct
+  terminal-red integration-evidence node, non-sufficiency edges into
+  `ci_receipts_current`, `release_order_closed_claim`, `release_index_current`
+  and `wave17_fixedpoint_complete`, and a required non-substitution rule keeping
+  the red row as scoped failure evidence rather than slot or closure evidence.
+  The live `probe` now reports the red artifact's relation to HEAD, its
+  full-present/extended-absent receipt boundary, and zero slot/closure effect.
+  Semantic negative controls reject greening the red row, slot credit, release
+  closure, removal of the non-sufficiency edge, removal of the non-substitution
+  rule, or weakening the rule that even green exact-head validation would not
+  transfer slots or close a wave by itself.
+- **Checks.** Focused validation in this lane is limited to
+  `scripts/release_ci_exacthead_red_binding.py check`, byte regeneration and
+  `check` of the open-layer model, Python compilation of the changed scripts,
+  and the focused pytest files `tests/test_release_ci_exacthead_red_binding.py`
+  and `tests/test_release_ci_openlayer_model.py`. No full test suite, broad
+  validation, hosted validation run, reproduction, multi-clone rehearsal,
+  container experiment or SDE/torch job is claimed by this entry.
+- **Boundary.** This lane does not close release ordering, wave 17, wave 21,
+  wave 22, wave 23, wave 24, wave 25 or wave 26; does not validate this lane's
+  later commit; does not refresh release source/index artifacts; does not copy,
+  overwrite, edit, delete, archive or replace active receipt bytes; does not
+  treat red exact-head evidence as green validation or a repair; does not treat
+  green exact-head evidence as a receipt slot, closure record, wave record or
+  wave-17 tail evidence; writes no credential and uses the API token only in
+  request headers to read GitHub Actions metadata/artifacts; does not upload;
+  and does not make an owner decision.
+
+Reversal clause: revert this entry; remove
+`scripts/release_ci_exacthead_red_binding.py`,
+`tests/test_release_ci_exacthead_red_binding.py` and
+`results/ci/release_ci_exacthead_red/`; restore
+`results/ci/release_ci_openlayer_model.py`,
+`results/ci/release_ci_openlayer/MODEL.json`,
+`results/ci/release_ci_openlayer/README.md` and
+`tests/test_release_ci_openlayer_model.py` to their wave-26 integrated forms.
+Reversal removes only this scoped negative-evidence binding and semantic repair;
+it does not alter a frozen file, sealed input, scientific result, active or
+historical receipt, external hosted-run fact, wave closure, owner decision,
+upload, tag, submission or pull request.

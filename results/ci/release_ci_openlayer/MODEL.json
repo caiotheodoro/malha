@@ -40,7 +40,7 @@
    ]
   }
  },
- "decision": "D338",
+ "decision": "D354",
  "dependency_model": {
   "edges": [
    {
@@ -316,6 +316,38 @@
     "type": "evidence_input_not_sufficient"
    },
    {
+    "authority": "D354",
+    "from": "terminal_red_integration_exact_head_validation_evidence",
+    "id": "e_terminal_red_exact_evidence_not_slot_credit",
+    "meaning": "the byte-stored terminal red integration run is preserved failure evidence and does not write, satisfy or refresh any active receipt slot",
+    "to": "ci_receipts_current",
+    "type": "evidence_input_not_sufficient"
+   },
+   {
+    "authority": "D354",
+    "from": "terminal_red_integration_exact_head_validation_evidence",
+    "id": "e_terminal_red_exact_evidence_not_closure",
+    "meaning": "the byte-stored terminal red integration run is scoped failure evidence but not release-order closure",
+    "to": "release_order_closed_claim",
+    "type": "evidence_input_not_sufficient"
+   },
+   {
+    "authority": "D354",
+    "from": "terminal_red_integration_exact_head_validation_evidence",
+    "id": "e_terminal_red_exact_evidence_not_source_refresh",
+    "meaning": "the byte-stored terminal red integration run does not refresh a stale source index or restart the release-order cascade",
+    "to": "release_index_current",
+    "type": "evidence_input_not_sufficient"
+   },
+   {
+    "authority": "D285/D354",
+    "from": "terminal_red_integration_exact_head_validation_evidence",
+    "id": "e_terminal_red_exact_evidence_not_wave17_tail",
+    "meaning": "the byte-stored terminal red integration run is not the wave-17 tail-step evidence owed by D285",
+    "to": "wave17_fixedpoint_complete",
+    "type": "evidence_input_not_sufficient"
+   },
+   {
     "authority": "D238/D320",
     "from": "tracked_exact_head_export_evidence",
     "id": "e_tracked_export_not_release_closure",
@@ -524,6 +556,13 @@
     "scope": "integration"
    },
    {
+    "evidence": "results/ci/release_ci_exacthead_red/TERMINAL_RED_BINDING.json",
+    "id": "terminal_red_integration_exact_head_validation_evidence",
+    "kind": "evidence",
+    "meaning": "the byte-stored terminal red hosted validation run of the wave-26 integrated head; scoped failure evidence of that exact commit, tree and content hash, never a slot receipt",
+    "scope": "integration"
+   },
+   {
     "id": "tracked_exact_head_export_evidence",
     "kind": "evidence",
     "meaning": "a verified tracked final-head export bundle; historical/transport evidence of its subject commit and tree, never a current gate row or slot receipt",
@@ -595,7 +634,7 @@
  "generated_artifact": true,
  "generated_by": {
   "path": "results/ci/release_ci_openlayer_model.py",
-  "sha256": "d6de94eff479d57d84290f733e3757696a2dfcb13d798c048f46ed49caddf2fb"
+  "sha256": "b4a5bd8c52c04a7cc40f4f9f6a2ce70176e0ff5bf5b48ba5af7f01aa20d2945e"
  },
  "lane": "releaseci-receiptlayer-staleopen-endgame",
  "lawful_integration_moves": [
@@ -847,6 +886,16 @@
    "rule": "the terminal green byte-stored hosted run of the wave-25 integrated head is exact scoped evidence only and does not write or credit a slot, refresh source/index state, close release ordering or close a wave"
   },
   {
+   "because": "receipt-layer credit is a five-axis property of active slot files, while the terminal red run is external failure evidence of one exact commit and tree; green exact-head evidence would not transfer slots or close a wave by itself either",
+   "enforced_by": [
+    "scripts/release_ci_exacthead_red_binding.py",
+    "scripts/release_ordering.py",
+    "results/ci/release_ci_openlayer_model.py"
+   ],
+   "id": "terminal_red_exact_head_evidence_is_failure_scoped_not_slot_or_closure",
+   "rule": "the terminal red byte-stored hosted run of the wave-26 integrated head is exact scoped failure evidence only and does not write or credit a slot, refresh source/index state, close release ordering or close a wave"
+  },
+  {
    "because": "the D285 admission artifact labels it present_as_failure_evidence",
    "enforced_by": [
     "scripts/w17_closure_resume_admission.py"
@@ -1003,7 +1052,7 @@
   "preflight_and_cross_gzip_may_be_swapped": true,
   "status_json_command": "uv run python scripts/release_ordering.py status --json <path>"
  },
- "schema": "malha-release-ci-openlayer-dependency-model/5",
+ "schema": "malha-release-ci-openlayer-dependency-model/6",
  "semantic_inputs_sha256": {
   "results/ci/closing_record.py": "2d695c5fbc7f577eff0e32f08997951ab710c9be7c20d42a14eaa2104befe9c9",
   "results/ci/closure_fixedpoint.py": "ba21689b3a1711a94455f502de6f66b9df05e4c7cb5f3dafd05dfa0e9965e7dc",
@@ -1011,10 +1060,12 @@
   "results/ci/final_head_export.py": "1d85b703e5438b602b1425b4f399ffd9810937398340291935c0a0eccb239617",
   "results/ci/final_head_tests.py": "af29dad9d0309fcef9fbc04a76b9804a615133677d7c6ff556d73e2d0758a069",
   "results/ci/release_ci_exacthead_green/TERMINAL_GREEN_BINDING.json": "a6988081ed3a147ba383311865a27e7b1a3674a1301289bdae9afed2cf91c98d",
+  "results/ci/release_ci_exacthead_red/TERMINAL_RED_BINDING.json": "c348f32a4c1049380452365644e323724537195ac5590b7277ea46e31a4b973b",
   "results/ci/slot_transition.py": "3077f0968717ae726c30086b8a55607a3e0a6da30fd4b56ddf3b06010c616d89",
   "results/closure_posthoc/w17_execution_resume_admission.json": "917bf4621f5c7fd64e79b3d8d80d9d6aaf018ac66a7d553fa79602fc3684d383",
   "scripts/ci_validate.py": "33e4fcc17b4241544a5f93f0ea044dddf19d775f975c12f85d6620b84b7ef213",
   "scripts/release_ci_exacthead_green_binding.py": "0116909a8f097855f919669c1326b0ef3f5496f3c12e9fcd4ffb0f0f9faff720",
+  "scripts/release_ci_exacthead_red_binding.py": "ccfe085381c781d9cc4a054abd2659dc01eaaa29773bff9be7d8332fe419a45c",
   "scripts/release_ordering.py": "2648168855fc0e6ee3d1f2eb9e5248af91bda19577e3f62a580d1c612a3a89e8"
  },
  "terminal_green_exact_head_evidence": {
@@ -1062,6 +1113,67 @@
   "subject_commit": "888beb69f653aeb1b3b4a30112df14af17df563c",
   "tests_verdict": "green",
   "verdict": "green",
+  "wave17_tail_effect": "not_wave17_tail_evidence",
+  "wave_closure_effect": "none"
+ },
+ "terminal_red_exact_head_evidence": {
+  "active_slot_credit_effect": "none",
+  "active_slot_write_effect": "none",
+  "artifact": "results/ci/release_ci_exacthead_red/TERMINAL_RED_BINDING.json",
+  "artifact_sha256": "c348f32a4c1049380452365644e323724537195ac5590b7277ea46e31a4b973b",
+  "binding_counts_as": {
+   "active_slot_receipt": false,
+   "completed_hosted_validation_run_evidence_at_subject_commit": true,
+   "extended_tier_project_validation_evidence": false,
+   "full_tier_receipt_evidence": true,
+   "green_validation_evidence_at_subject_commit": false,
+   "red_validation_evidence_at_subject_commit": true,
+   "release_order_closure": false,
+   "slot_transfer": false,
+   "third_party_or_independent_reproduction": false,
+   "validation_of_any_descendant_or_other_commit": false,
+   "wave17_tail_evidence": false,
+   "wave_closure": false
+  },
+  "binding_receipt_openlayer_diagnosis": {
+   "active_receipt_slots_credited_by_this_evidence": false,
+   "active_receipt_slots_written_by_this_evidence": false,
+   "green_exact_head_evidence_present_for_subject_commit": false,
+   "green_exact_head_validation_would_not_by_itself_transfer_slots_or_close_a_wave": true,
+   "release_ordering_ci_layer_satisfied_by_this_evidence": false,
+   "release_ordering_closure_satisfied_by_this_evidence": false,
+   "source_or_index_refreshed_by_this_evidence": false,
+   "terminal_red_exact_head_evidence_present_for_subject_commit": true,
+   "wave17_tail_evidence_satisfied_by_this_evidence": false,
+   "wave_closed_by_this_evidence": false
+  },
+  "content_tree_sha256_at_subject_commit": "8dc5d1072087b0d4c0bc66d71ca1d5155d3d8fa15cb214f957006519241d6420",
+  "extended_receipt_stored": false,
+  "extended_tier_project_validation_evidence_present": false,
+  "failing_test_count": 8,
+  "full_receipt_stored": true,
+  "generator": "scripts/release_ci_exacthead_red_binding.py",
+  "generator_sha256": "ccfe085381c781d9cc4a054abd2659dc01eaaa29773bff9be7d8332fe419a45c",
+  "green_exact_head_validation_would_not_transfer_slots_or_close_a_wave": true,
+  "lawful_repair_performed": "byte-stored negative-evidence binding and machine-readable non-transfer semantics only",
+  "release_order_closure_effect": "none_by_itself",
+  "run_id": 48109241008,
+  "scope": "the exact subject commit, tree and content hash named by the binding only",
+  "slot_receipt_credit_still_requires_all": [
+   "content_fresh_for_current_contents",
+   "green_clean_complete_for_its_recorded_run",
+   "open_wave_provenance",
+   "run_not_before_last_archive",
+   "not_byte_identical_to_stored_evidence"
+  ],
+  "source_or_index_refresh_effect": "none",
+  "steps_not_passed": [
+   "test"
+  ],
+  "subject_branch_at_observation": "hillclimb/w26-integrated-malha",
+  "subject_commit": "537ea1fefc3de9433682fb43659dba851e30799f",
+  "tests_verdict": "red",
+  "verdict": "red",
   "wave17_tail_effect": "not_wave17_tail_evidence",
   "wave_closure_effect": "none"
  },

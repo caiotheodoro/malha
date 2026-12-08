@@ -185,7 +185,7 @@
   "causality_reading": "both stored hosted tiers fail the same five logical generated-artifact tests; the stored failure messages contain no ENOSPC or no-space text, the one attempt is not counted as validation, and no job ran to its workflow time limit. This does not prove the hosted environment was ideal; it does refuse disk exhaustion or cancellation as the explanation of the exact-head red",
   "enospc_or_no_space_rows": [],
   "evidence": "results/ci/final_head_tests/w18/FINAL_HEAD_TESTS.json",
-  "evidence_sha256": "ea96f1de31112daccea971e7fd0250ab50f5b0d2e9030b0d99856a8188811228",
+  "evidence_sha256": "f6d38150f18068738ec8c8203fdfbae8230c785e139893e9200eb888556231f0",
   "expected_failures": [
    "tests.test_arxiv_package::test_committed_manifest_matches_the_paper_sources",
    "tests.test_hf_offline_proof::test_check_refuses_a_forged_receipt_stale_builders_and_a_dropped_residual",

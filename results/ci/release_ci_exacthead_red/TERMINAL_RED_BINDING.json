@@ -1,0 +1,164 @@
+{
+ "schema": "malha-release-ci-exacthead-red-binding/1",
+ "decision": "D351",
+ "lane": "releaseci-receiptlayer-staleopen-endgame",
+ "what": "offline binding of the terminal red hosted validation run at the exact wave-26 integrated head, with receipt/open-layer non-transfer semantics",
+ "generator": {
+  "path": "scripts/release_ci_exacthead_red_binding.py",
+  "sha256": "ccfe085381c781d9cc4a054abd2659dc01eaaa29773bff9be7d8332fe419a45c"
+ },
+ "observation": {
+  "path": "results/ci/release_ci_exacthead_red/terminal_red_observation.json",
+  "sha256": "9d69ed1f82e0e746571e670f91e679063d1f2ee355f14cc0c5714eb8b0b8f55f",
+  "observed_at_utc": "2026-12-08T18:32:02Z",
+  "remote_head_of_branch_at_observation": "537ea1fefc3de9433682fb43659dba851e30799f"
+ },
+ "run": {
+  "id": 48109241008,
+  "commit": "537ea1fefc3de9433682fb43659dba851e30799f",
+  "branch": "hillclimb/w26-integrated-malha",
+  "workflow_file": ".github/workflows/repro.yml",
+  "conclusion": "failure"
+ },
+ "content_tree_sha256_at_subject_commit": "8dc5d1072087b0d4c0bc66d71ca1d5155d3d8fa15cb214f957006519241d6420",
+ "verdict": "red",
+ "tests_verdict": "red",
+ "jobs_not_succeeded": [
+  "fresh-clone",
+  "fresh-clone-tex"
+ ],
+ "other_runs_of_the_commit": {
+  "semantics": "job-aware conservative classification; absence of stored job detail is not positive green proof",
+  "observed_not_green": [],
+  "job_detail_not_stored": [],
+  "green_by_stored_job_detail": [],
+  "rows": []
+ },
+ "failing_tests": [
+  "tests.test_w17_adversarial_audit::test_the_committed_record_is_current_and_is_its_rendering",
+  "tests.test_w17_adversarial_audit::test_the_record_is_wholly_compared_not_rendering_only",
+  "tests.test_w18_adversarial_audit::test_the_committed_record_is_current_and_is_its_rendering",
+  "tests.test_w18_adversarial_audit::test_the_record_is_wholly_compared_not_rendering_only",
+  "tests.test_w19_ready_verifier_audit::test_the_committed_record_is_current_and_is_its_rendering",
+  "tests.test_w19_ready_verifier_audit::test_the_record_is_wholly_compared_not_rendering_only",
+  "tests.test_w21_verifier_integration_audit::test_the_committed_record_is_current_wholly_compared_and_is_its_rendering",
+  "tests.test_w24_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds"
+ ],
+ "steps_not_passed": [
+  "test"
+ ],
+ "tiers": [
+  {
+   "tier": "extended",
+   "receipt_stored": false,
+   "green": false,
+   "tests_green": false,
+   "tests": null,
+   "steps_not_passed": null,
+   "stored_receipt_sha256": null,
+   "artifact_zip_digest": null,
+   "artifact_name": null,
+   "receipt_all_steps_passed": null,
+   "receipt_tree_clean_before": null,
+   "receipt_tree_clean_after": null,
+   "artifact_absent_or_unusable": true
+  },
+  {
+   "tier": "full",
+   "receipt_stored": true,
+   "file": "github_actions_full_receipt.json",
+   "sha256": "af041ecce609d0e25dcfbbec3235e9dbb12f1b93c76161b914e1bb4ca4bfdbbd",
+   "commit": "537ea1fefc3de9433682fb43659dba851e30799f",
+   "platform": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.35",
+   "steps": 15,
+   "steps_not_passed": [
+    "test"
+   ],
+   "tests": {
+    "collected": 3290,
+    "passed": 3282,
+    "failed": [
+     "tests.test_w17_adversarial_audit::test_the_committed_record_is_current_and_is_its_rendering",
+     "tests.test_w17_adversarial_audit::test_the_record_is_wholly_compared_not_rendering_only",
+     "tests.test_w18_adversarial_audit::test_the_committed_record_is_current_and_is_its_rendering",
+     "tests.test_w18_adversarial_audit::test_the_record_is_wholly_compared_not_rendering_only",
+     "tests.test_w19_ready_verifier_audit::test_the_committed_record_is_current_and_is_its_rendering",
+     "tests.test_w19_ready_verifier_audit::test_the_record_is_wholly_compared_not_rendering_only",
+     "tests.test_w21_verifier_integration_audit::test_the_committed_record_is_current_wholly_compared_and_is_its_rendering",
+     "tests.test_w24_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds"
+    ],
+    "errors": [],
+    "skipped": 0
+   },
+   "tests_green": false,
+   "green": false,
+   "stored_receipt_sha256": "af041ecce609d0e25dcfbbec3235e9dbb12f1b93c76161b914e1bb4ca4bfdbbd",
+   "artifact_zip_digest": "sha256:fa0c86a2dce876bfcc78a4b8244efa582fc44f43c707fb4d734b3e77b5ebaab1",
+   "artifact_name": "validation-receipt-full-537ea1fefc3de9433682fb43659dba851e30799f",
+   "receipt_all_steps_passed": false,
+   "receipt_tree_clean_before": true,
+   "receipt_tree_clean_after": true,
+   "artifact_absent_or_unusable": false
+  }
+ ],
+ "receipt_tier_completeness": {
+  "full_receipt_stored": true,
+  "extended_receipt_stored": false,
+  "tiers_without_stored_validation_receipt": [
+   "extended"
+  ],
+  "extended_tier_project_validation_evidence_present_in_this_binding": false,
+  "absent_extended_receipt_is_not_a_pass_and_not_a_project_validation_result": true
+ },
+ "receipt_openlayer_diagnosis": {
+  "terminal_red_exact_head_evidence_present_for_subject_commit": true,
+  "green_exact_head_evidence_present_for_subject_commit": false,
+  "active_receipt_slots_written_by_this_evidence": false,
+  "active_receipt_slots_credited_by_this_evidence": false,
+  "release_ordering_ci_layer_satisfied_by_this_evidence": false,
+  "release_ordering_closure_satisfied_by_this_evidence": false,
+  "wave_closed_by_this_evidence": false,
+  "source_or_index_refreshed_by_this_evidence": false,
+  "wave17_tail_evidence_satisfied_by_this_evidence": false,
+  "green_exact_head_validation_would_not_by_itself_transfer_slots_or_close_a_wave": true,
+  "slot_receipt_credit_still_requires_all": [
+   "content_fresh_for_current_contents",
+   "green_clean_complete_for_its_recorded_run",
+   "open_wave_provenance",
+   "run_not_before_last_archive",
+   "not_byte_identical_to_stored_evidence"
+  ],
+  "why_exact_head_evidence_does_not_repair_the_open_layer": "the CI layer reads the three active slot receipt files and their content freshness, open-wave provenance, post-archive timing and byte provenance; external exact-head evidence writes none of those files. Green exact-head evidence would not transfer slot credit or close a wave by itself, and red exact-head evidence is preserved failure evidence rather than a repair"
+ },
+ "counts_as": {
+  "completed_hosted_validation_run_evidence_at_subject_commit": true,
+  "red_validation_evidence_at_subject_commit": true,
+  "green_validation_evidence_at_subject_commit": false,
+  "full_tier_receipt_evidence": true,
+  "extended_tier_project_validation_evidence": false,
+  "active_slot_receipt": false,
+  "slot_transfer": false,
+  "release_order_closure": false,
+  "wave_closure": false,
+  "wave17_tail_evidence": false,
+  "validation_of_any_descendant_or_other_commit": false,
+  "third_party_or_independent_reproduction": false
+ },
+ "evidence_boundary": {
+  "red_exact_head_evidence_is_real_scoped_failure_evidence": true,
+  "red_exact_head_evidence_is_not_green_validation": true,
+  "red_exact_head_evidence_is_not_slot_credit": true,
+  "red_exact_head_evidence_is_not_release_or_wave_closure": true,
+  "green_exact_head_evidence_at_another_commit_does_not_validate_this_commit": true,
+  "green_exact_head_evidence_would_not_transfer_slots_or_close_a_wave_by_itself": true,
+  "moved_or_archived_slot_bytes_remain_non_evidence_for_the_open_wave": true,
+  "absent_extended_receipt_remains_absent_evidence_not_a_pass": true,
+  "point_in_time_remote_head_observation_is_not_a_current_branch_claim": true
+ },
+ "reading": [
+  "The pinned hosted run is terminal red validation evidence of the exact commit and content hash named here.",
+  "The stored full-tier receipt recomputes to failing tests; the extended tier has no stored project validation receipt in this binding.",
+  "This evidence neither writes nor credits any active receipt slot, and it does not close release ordering or any wave.",
+  "Even a later green exact-head row would be scoped validation evidence only; it would not by itself transfer receipt slots or close a wave."
+ ]
+}

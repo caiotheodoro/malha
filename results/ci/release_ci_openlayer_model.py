@@ -52,10 +52,10 @@ import release_ordering as ro
 OUT_DIR = HERE / "release_ci_openlayer"
 MODEL_PATH = OUT_DIR / "MODEL.json"
 README_PATH = OUT_DIR / "README.md"
-SCHEMA = "malha-release-ci-openlayer-dependency-model/3"
-PROBE_SCHEMA = "malha-release-ci-openlayer-probe/3"
-DECISION = "D320"
-LANE = "release-ci-openlayer-receipt-repair"
+SCHEMA = "malha-release-ci-openlayer-dependency-model/4"
+PROBE_SCHEMA = "malha-release-ci-openlayer-probe/4"
+DECISION = "D327"
+LANE = "releaseci-stale-openlayer-receipt-repair"
 W17_ADMISSION = "results/closure_posthoc/w17_execution_resume_admission.json"
 SLOT_FILES = tuple(f"{ci.CI_DIR}/{Path(p).name}" for p in cf.SLOT_FILES)
 RECEIPT_FILES = tuple(ci.RECEIPTS)
@@ -118,6 +118,10 @@ EDGE_SPECS = (
      "integration-head validation is evidence about that exact commit and tree, but it is not sufficient for release-order closure", "D168/D272"),
     ("e_integration_exact_evidence_not_wave17_tail", "integration_exact_head_validation_evidence", "wave17_fixedpoint_complete", "evidence_input_not_sufficient",
      "integration-head validation is not the wave-17 tail-step evidence owed by D285, even when green", "D285/D295"),
+    ("e_integration_exact_evidence_not_source_refresh", "integration_exact_head_validation_evidence", "release_index_current", "evidence_input_not_sufficient",
+     "integration-head validation is scoped evidence and does not refresh a stale source index or restart the release-order cascade", "D327"),
+    ("e_integration_exact_evidence_not_slot_credit", "integration_exact_head_validation_evidence", "ci_receipts_current", "evidence_input_not_sufficient",
+     "integration-head validation does not write, satisfy or refresh any active receipt slot", "D327"),
     ("e_tracked_export_not_release_closure", "tracked_exact_head_export_evidence", "release_order_closed_claim", "evidence_input_not_sufficient",
      "a tracked exact-head export is scoped historical/transport evidence and is not release-order closure", "D238/D320"),
     ("e_tracked_export_not_wave17_tail", "tracked_exact_head_export_evidence", "wave17_fixedpoint_complete", "evidence_input_not_sufficient",
@@ -133,6 +137,7 @@ REQUIRED_NON_SUBSTITUTIONS = (
     "integration_exact_head_evidence_is_not_wave17_tail_evidence",
     "wave17_exact_head_evidence_is_not_integration_head_validation",
     "tracked_exact_head_export_is_not_a_gate_row",
+    "exact_head_evidence_does_not_refresh_release_order_source_or_slots",
 )
 
 
@@ -298,6 +303,11 @@ def non_substitution_rules() -> list[dict]:
          "rule": "a verified bundle in results/ci/final_head_local is scoped transport evidence, not a row in the clone-local gate input",
          "because": "final-head rows are written in the git directory for the exact commit before a head is closed; exporting and storing them in a descendant makes them reviewable without making them current evidence of that descendant",
          "enforced_by": ["results/ci/final_head_export.py", "results/ci/final_head_tests.py"]},
+        {"id": "exact_head_evidence_does_not_refresh_release_order_source_or_slots",
+         "rule": "collecting exact-head evidence may advance scoped evidence while release ordering is stale or open, but it refreshes neither the source index nor any receipt slot",
+         "because": "freshness is a content comparison of source and layer artifacts, while exact-head rows are external scoped observations of one commit and tree",
+         "enforced_by": ["results/ci/release_ci_openlayer_model.py:release_freshness_advancement",
+                         "scripts/release_ordering.py", "scripts/ci_validate.py"]},
         {"id": "red_wave17_evidence_is_failure_evidence",
          "rule": "stored red wave-17 hosted evidence is preserved failure evidence and validates no candidate",
          "because": "the D285 admission artifact labels it present_as_failure_evidence",
@@ -443,6 +453,97 @@ def receipt_slot_credit_semantics() -> dict:
     }
 
 
+def open_layer_freshness_advancement_semantics() -> dict:
+    """Fixed semantics for the live freshness/advancement reading (D327)."""
+    return {
+        "status_derivation": "derived from scripts/release_ordering.py status; never an independent release verdict",
+        "verdict_readings": {
+            "broken": "the index layer cannot establish a comparable source commit; repair the index layer first",
+            "stale": ("source paths differ from the indexed source commit; advancement restarts at the index. "
+                      "Unheld lower layers are diagnostics about artifacts of the old contents, not the next closure step"),
+            "open": ("the source is fresh; the first unheld layer is the next layer to advance. "
+                     "Later artifacts do not substitute for that layer"),
+            "closed": "all ordered layers and the clean-worktree condition hold for the contents being read",
+        },
+        "advancement_rules": [
+            "source movement makes the verdict stale and restarts the ordered cascade at the index",
+            "when the source is fresh, only the first unheld layer is the next closure layer",
+            "a stale ci receipt may expose provenance, redness or content mismatch, but repairing it cannot jump ahead of source/index freshness",
+            "exact-head evidence may advance in parallel as scoped evidence while the release order is stale or open",
+            "exact-head evidence changes no source freshness, index freshness, layer hold, slot receipt credit or closure state",
+            "red exact-head rows remain visible failure evidence; moved or archived receipt bytes remain non-evidence for the open wave",
+        ],
+        "exact_head_parallel_advancement": {
+            "lawful_as_scoped_evidence_when_release_order_not_closed": True,
+            "requires_slot_transfer": False,
+            "refreshes_source_or_index": False,
+            "writes_or_credits_slot_receipts": False,
+            "closes_release_order_or_any_wave": False,
+        },
+    }
+
+
+def release_freshness_advancement(status: dict) -> dict:
+    """The live exact freshness/advancement reading derived from release-order status.
+
+    This separates two facts that the one-word verdict compresses: whether source
+    freshness forces a restart at the index, and which lower layer is merely observed
+    not to hold. It assigns no receipt credit and no exact-head evidence effect.
+    """
+    layers = list(status.get("layers") or [])
+    unheld = [r.get("layer") for r in layers if not r.get("holds")]
+    first_unheld = unheld[0] if unheld else None
+    verdict = status.get("verdict")
+    if verdict == "broken":
+        state = "broken_index_layer"
+        blocker = {"kind": "layer", "layer": "index"}
+        source_fresh = None
+    elif verdict == "stale":
+        state = "stale_source_restart_at_index"
+        blocker = {"kind": "source_freshness", "layer": "index"}
+        source_fresh = False
+    elif first_unheld:
+        state = f"open_at_{first_unheld}"
+        blocker = {"kind": "layer", "layer": first_unheld}
+        source_fresh = True
+    elif verdict == "open":
+        state = "open_uncommitted_worktree"
+        blocker = {"kind": "uncommitted_worktree", "layer": None}
+        source_fresh = True
+    elif verdict == "closed":
+        state = "closed"
+        blocker = None
+        source_fresh = True
+    else:
+        state = "unknown"
+        blocker = None
+        source_fresh = None
+    ci_open = any(r.get("layer") == "ci" and not r.get("holds") for r in layers)
+    return {
+        "state": state,
+        "release_order_verdict": verdict,
+        "release_order_next_step": status.get("next_step"),
+        "source_fresh": source_fresh,
+        "source_paths_changed_count": len(status.get("source_paths_changed_since") or []),
+        "advancement_blocker": blocker,
+        "first_unheld_layer": first_unheld,
+        "unheld_layers": unheld,
+        "ci_layer_open": ci_open,
+        "ci_layer_reading_when_source_stale": (
+            "diagnostic_only_not_next_closure_step" if verdict == "stale" and ci_open else
+            "not_applicable"),
+        "exact_head_parallel_advancement": {
+            "lawful_as_scoped_evidence_when_release_order_not_closed": verdict in {"stale", "open"},
+            "requires_slot_transfer": False,
+            "refreshes_source_or_index": False,
+            "writes_or_credits_slot_receipts": False,
+            "closes_release_order_or_any_wave": False,
+        },
+        "boundary": ("this reading orders freshness and advancement only; red rows remain failure evidence "
+                     "and moved or archived bytes remain non-evidence for the open wave"),
+    }
+
+
 def build_model() -> dict:
     w17 = read_json(W17_ADMISSION)
     ow = open_wave()
@@ -487,6 +588,7 @@ def build_model() -> dict:
         },
         "exact_head_evidence_semantics": exact_head_evidence_semantics(),
         "receipt_slot_credit_semantics": receipt_slot_credit_semantics(),
+        "open_layer_freshness_advancement_semantics": open_layer_freshness_advancement_semantics(),
         "wave17_evidence": {
             "artifact": W17_ADMISSION,
             "artifact_sha256": sha256(read_bytes(W17_ADMISSION)),
@@ -657,6 +759,20 @@ def model_problems(model: dict) -> list[str]:
         bad.append("exact-head rows are not barred from slot credit")
     if len(receipt_sem.get("credit_requires_all", [])) != 5:
         bad.append("the receipt-credit axis list is not the five-axis contract")
+    fresh_sem = model.get("open_layer_freshness_advancement_semantics", {})
+    if "never an independent release verdict" not in str(fresh_sem.get("status_derivation")):
+        bad.append("freshness/advancement is not derived from release-order status")
+    if "restarts at the index" not in str((fresh_sem.get("verdict_readings") or {}).get("stale")):
+        bad.append("the stale freshness reading does not restart advancement at the index")
+    exact_parallel = fresh_sem.get("exact_head_parallel_advancement") or {}
+    if exact_parallel.get("requires_slot_transfer") is not False:
+        bad.append("exact-head parallel advancement is allowed to require slot transfer")
+    if exact_parallel.get("refreshes_source_or_index") is not False:
+        bad.append("exact-head parallel advancement is allowed to refresh the source or index")
+    if exact_parallel.get("writes_or_credits_slot_receipts") is not False:
+        bad.append("exact-head parallel advancement is allowed to write or credit slot receipts")
+    if exact_parallel.get("closes_release_order_or_any_wave") is not False:
+        bad.append("exact-head parallel advancement is allowed to close release ordering or a wave")
     if model.get("semantic_inputs_sha256") != input_hashes():
         bad.append("a semantic input hash is not current")
     return bad
@@ -697,6 +813,14 @@ def render(model: dict) -> str:
          "stored evidence. Those are separate axes. A green old receipt is still stale; an "
          "overwrite-permitted archived receipt is still not current; and an exact-head row "
          "writes or satisfies no slot receipt."),
+        "",
+        ("Freshness and advancement are also separate. `STALE` means source paths moved since "
+         "the indexed source commit, so advancement restarts at the index; an unheld CI layer "
+         "visible in that state is diagnostic evidence about artifacts of old contents, not the "
+         "next closure step. `OPEN` means the source is fresh and the first unheld layer is the "
+         "next layer to advance. Exact-head evidence may advance in parallel in either non-closed "
+         "state, but only as evidence scoped to its exact commit and tree: it refreshes no source "
+         "or index, writes or credits no receipt slot, and closes neither release ordering nor a wave."),
         "",
         ("Exact-head evidence is scoped to the exact commit and tree named by the row. "
          "Integration-head evidence is not the wave-17 tail-step evidence owed by D285; "
@@ -1006,6 +1130,7 @@ def evaluate_actions(status: dict, slots: list[dict], w17: dict,
     explicitly to exercise the conditional shape, but the live probe never manufactures it.
     """
     ci_layer = next((r for r in status.get("layers", []) if r.get("layer") == "ci"), {})
+    freshness = release_freshness_advancement(status)
     all_preserved = all((not row.get("present")) or bool(row.get("archive_matches")) for row in slots)
     guard = slot_overwrite_guard_state(slots)
     admission = w17["admission"]
@@ -1015,6 +1140,8 @@ def evaluate_actions(status: dict, slots: list[dict], w17: dict,
     owning_slot_step_visible = bool(context.get("owning_slot_step_active"))
     transfer_preconditions_visible = bool(guard["holds"] and admission.get("resume_now"))
     transfer_lawful = bool(transfer_preconditions_visible and owning_slot_step_visible)
+    exact_advancement_lawful = bool(
+        freshness["exact_head_parallel_advancement"]["lawful_as_scoped_evidence_when_release_order_not_closed"])
     missing_transfer = []
     if not guard["holds"]:
         missing_transfer.append("slot_overwrite_guard")
@@ -1024,12 +1151,20 @@ def evaluate_actions(status: dict, slots: list[dict], w17: dict,
         missing_transfer.append("owning fixed-point slot step")
     actions = [
         {"action": "leave_ci_layer_open_and_report_it", "lawful": layer_open,
-         "why": "truthful when the owning preconditions are absent"},
+         "advances_release_order_freshness": False,
+         "diagnostic_only_when_source_stale": bool(source_moved),
+         "why": ("truthful reporting when the owning preconditions are absent; while the source is stale "
+                 "this does not make CI repair the next closure step")},
         {"action": "integrate_source_and_restart_release_order", "lawful": source_moved,
+         "advances_release_order_freshness": source_moved,
+         "restart_layer": "index",
          "why": "source paths differ from the indexed source commit" if source_moved else
                 "no source movement is currently visible"},
-        {"action": "collect_exact_head_validation_without_slot_transfer", "lawful": layer_open,
+        {"action": "collect_exact_head_validation_without_slot_transfer", "lawful": exact_advancement_lawful,
          "slot_transfer_required": False,
+         "advances_exact_head_evidence": True,
+         "advances_release_order_freshness": False,
+         "advances_slot_receipt_credit": False,
          "evidence_scope": "the exact commit and tree named by the row",
          "why": "evidence can advance while the one slot remains owned by the open wave"},
         {"action": "resume_wave17_fixedpoint_closure", "lawful": bool(admission.get("resume_now")),
@@ -1056,6 +1191,7 @@ def evaluate_actions(status: dict, slots: list[dict], w17: dict,
     return {
         "release_order_verdict": status.get("verdict"),
         "release_order_next_step": status.get("next_step"),
+        "freshness_advancement": freshness,
         "ci_layer_holds": bool(ci_layer.get("holds")),
         "ci_layer_problems": list(ci_layer.get("problems", [])),
         "receipt_slot_credit_rows": receipt_credit_rows,
@@ -1097,6 +1233,7 @@ def probe() -> dict:
         "content_tree_sha256": tree,
         "head_tree": head_tree,
         "release_ordering": status,
+        "freshness_advancement": release_freshness_advancement(status),
         "open_wave": open_wave(),
         "slot_files": slots,
         "exact_head_evidence": exact_head_evidence_probe(head, head_tree),

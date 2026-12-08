@@ -201,6 +201,29 @@ def test_action_evaluator_requires_guard_admission_and_owning_step_for_slot_tran
     assert actions["transfer_active_slot"]["lawful"] is False
 
 
+def test_exact_head_advancement_is_parallel_even_when_ci_is_not_the_open_layer() -> None:
+    preserved = [{"path": path, "present": True, "archive_matches": ["results/ci/w16/x"]}
+                 for path in mod.SLOT_FILES]
+    status = {"verdict": "open", "next_step": "make paper-preflight",
+              "source_paths_changed_since": [],
+              "layers": [{"layer": "preflight", "holds": False, "problems": ["stale"]},
+                         {"layer": "ci", "holds": True, "problems": []}]}
+    actions = {a["action"]: a for a in mod.evaluate_actions(status, preserved, W17)["actions"]}
+    assert actions["leave_ci_layer_open_and_report_it"]["lawful"] is False
+    assert actions["collect_exact_head_validation_without_slot_transfer"]["lawful"] is True
+    assert actions["collect_exact_head_validation_without_slot_transfer"]["advances_slot_receipt_credit"] is False
+
+    status = {"verdict": "stale", "next_step": "make release-refresh",
+              "source_paths_changed_since": ["docs/x.md"],
+              "layers": [{"layer": "index", "holds": True, "problems": []},
+                         {"layer": "ci", "holds": True, "problems": []}]}
+    evaluation = mod.evaluate_actions(status, preserved, W17)
+    actions = {a["action"]: a for a in evaluation["actions"]}
+    assert evaluation["freshness_advancement"]["state"] == "stale_source_restart_at_index"
+    assert actions["integrate_source_and_restart_release_order"]["lawful"] is True
+    assert actions["collect_exact_head_validation_without_slot_transfer"]["lawful"] is True
+
+
 def test_overwrite_guard_also_accepts_bytes_of_the_current_closing_run() -> None:
     rows = []
     for path in mod.SLOT_FILES:
@@ -289,6 +312,67 @@ def test_receipt_credit_is_five_axis_and_not_overwrite_permission() -> None:
     assert out["exact_head_row_may_substitute"] is False
 
 
+def test_freshness_advancement_distinguishes_stale_source_from_open_ci_layer() -> None:
+    layers = [{"layer": "index", "holds": True}, {"layer": "ci", "holds": False}]
+    stale = mod.release_freshness_advancement({
+        "verdict": "stale", "next_step": "make release-refresh",
+        "source_paths_changed_since": ["docs/x.md"], "layers": layers})
+    assert stale["state"] == "stale_source_restart_at_index"
+    assert stale["advancement_blocker"] == {"kind": "source_freshness", "layer": "index"}
+    assert stale["first_unheld_layer"] == "ci"
+    assert stale["ci_layer_reading_when_source_stale"] == "diagnostic_only_not_next_closure_step"
+    parallel = stale["exact_head_parallel_advancement"]
+    assert parallel["lawful_as_scoped_evidence_when_release_order_not_closed"] is True
+    assert parallel["refreshes_source_or_index"] is False
+    assert parallel["writes_or_credits_slot_receipts"] is False
+    assert parallel["closes_release_order_or_any_wave"] is False
+
+    open_ci = mod.release_freshness_advancement({
+        "verdict": "open", "next_step": "make ci-receipt CI_TIER=full && make ci-fetch",
+        "source_paths_changed_since": [], "layers": layers})
+    assert open_ci["state"] == "open_at_ci"
+    assert open_ci["advancement_blocker"] == {"kind": "layer", "layer": "ci"}
+    assert open_ci["ci_layer_reading_when_source_stale"] == "not_applicable"
+
+
+def test_freshness_advancement_semantics_are_machine_required_and_cannot_be_weakened() -> None:
+    sem = MODEL["open_layer_freshness_advancement_semantics"]
+    assert "never an independent release verdict" in sem["status_derivation"]
+    assert "restarts at the index" in sem["verdict_readings"]["stale"]
+    assert "first unheld layer" in sem["verdict_readings"]["open"]
+    parallel = sem["exact_head_parallel_advancement"]
+    assert parallel == {
+        "lawful_as_scoped_evidence_when_release_order_not_closed": True,
+        "requires_slot_transfer": False,
+        "refreshes_source_or_index": False,
+        "writes_or_credits_slot_receipts": False,
+        "closes_release_order_or_any_wave": False,
+    }
+    assert any("red exact-head rows remain visible failure evidence" in r
+               for r in sem["advancement_rules"])
+
+    mutated = copy.deepcopy(MODEL)
+    mutated["open_layer_freshness_advancement_semantics"]["exact_head_parallel_advancement"][
+        "writes_or_credits_slot_receipts"] = True
+    assert any("write or credit slot receipts" in p for p in mod.model_problems(mutated))
+
+    mutated = copy.deepcopy(MODEL)
+    mutated["dependency_model"]["edges"] = [
+        e for e in mutated["dependency_model"]["edges"]
+        if e["id"] != "e_integration_exact_evidence_not_source_refresh"
+    ]
+    assert any("integration_exact_head_validation_evidence->release_index_current" in p
+               for p in mod.model_problems(mutated))
+
+    mutated = copy.deepcopy(MODEL)
+    mutated["non_substitution_rules"] = [
+        r for r in mutated["non_substitution_rules"]
+        if r["id"] != "exact_head_evidence_does_not_refresh_release_order_source_or_slots"
+    ]
+    assert any("exact_head_evidence_does_not_refresh_release_order_source_or_slots" in p
+               for p in mod.model_problems(mutated))
+
+
 def test_probe_is_machine_readable_and_separates_live_state_from_committed_model() -> None:
     before = MODEL_PATH.read_bytes(), README_PATH.read_bytes()
     p = subprocess.run([sys.executable, str(SCRIPT), "probe"], cwd=ROOT,
@@ -296,9 +380,17 @@ def test_probe_is_machine_readable_and_separates_live_state_from_committed_model
     assert p.returncode == 0, p.stdout + p.stderr
     live = json.loads(p.stdout)
     assert live["schema"] == mod.PROBE_SCHEMA
-    assert live["schema"].endswith("/3")
+    assert live["schema"].endswith("/4")
     assert live["depends_on_head"] is True
     assert live["open_wave"] == "w17"
+    freshness = live["freshness_advancement"]
+    assert freshness["release_order_verdict"] == live["release_ordering"]["verdict"]
+    assert freshness["state"] == "stale_source_restart_at_index"
+    assert freshness["advancement_blocker"] == {"kind": "source_freshness", "layer": "index"}
+    assert freshness["ci_layer_open"] is True
+    assert freshness["ci_layer_reading_when_source_stale"] == "diagnostic_only_not_next_closure_step"
+    assert freshness["exact_head_parallel_advancement"]["writes_or_credits_slot_receipts"] is False
+    assert live["evaluation"]["freshness_advancement"] == freshness
     assert len(live["slot_files"]) == len(mod.SLOT_FILES)
     assert all(row["present"] for row in live["slot_files"])
     assert all(row["archive_matches"] for row in live["slot_files"])
@@ -336,6 +428,12 @@ def test_probe_is_machine_readable_and_separates_live_state_from_committed_model
     assert actions["transfer_active_slot"]["lawful"] is False
     assert "owning fixed-point slot step" in actions["transfer_active_slot"]["missing_preconditions"]
     assert actions["collect_exact_head_validation_without_slot_transfer"]["slot_transfer_required"] is False
+    assert actions["collect_exact_head_validation_without_slot_transfer"]["advances_exact_head_evidence"] is True
+    assert actions["collect_exact_head_validation_without_slot_transfer"]["advances_release_order_freshness"] is False
+    assert actions["collect_exact_head_validation_without_slot_transfer"]["advances_slot_receipt_credit"] is False
+    assert actions["integrate_source_and_restart_release_order"]["lawful"] is True
+    assert actions["integrate_source_and_restart_release_order"]["restart_layer"] == "index"
+    assert actions["leave_ci_layer_open_and_report_it"]["diagnostic_only_when_source_stale"] is True
     assert actions["transfer_slot_for_a_later_wave"]["lawful"] is False
     assert actions["claim_wave21_wave_closure"]["lawful"] is False
     assert "copying archived receipt bytes forward as current evidence" in evaluation["forbidden_regardless"]

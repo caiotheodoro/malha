@@ -24898,3 +24898,85 @@ edit or erase the external wave-24 reports, invalidate the independent verifier'
 finding, run an experiment or validation, close a wave or release, reproduce a
 container, adjudicate a false positive, make an owner decision, upload, tag,
 publish or open a pull request.
+## D327 — wave-25 lane `releaseci-stale-openlayer-receipt-repair` — POST HOC: open-layer freshness and exact-head evidence advancement are machine-separated, while stale source ordering still restarts at the index and no slot, red-evidence or closure boundary moves (2026-12-08)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider was called, no hosted workflow
+was started or fetched, no owner decision was made, and nothing was tagged,
+uploaded, released, submitted or opened as a pull request. No registered point,
+interval, decision or scientific status changes.
+
+- **Frozen-base bookkeeping.** `results/provenance/frozen_bases.json` appends
+  the wave-24 integrated head `b19087098e62f84b787a640edf77c242f09b812b` as the
+  previous integrated head for wave-25 work. This is append-only provenance
+  bookkeeping required once a lane descends from that head; it neither validates
+  the wave-24 head nor erases the wave-24 verifier's terminal red exact-head
+  findings, and it edits no frozen file or sealed input.
+- **Verifier finding addressed without closure.** This lane continues wave-24
+  nonblocking finding 1: release ordering remains `STALE` overall and the CI
+  receipt layer does not hold. The repair is exact machine-readable semantics
+  for freshness and advancement. It does not refresh the release index, repair
+  any receipt, transfer the active slot, close release ordering or close a wave.
+- **Semantic defect repaired.** D305/D320 already separated exact-head evidence
+  from slot credit and tracked transport evidence from gate rows. The remaining
+  ambiguity was compression of two different states into the words around the
+  open layer: source freshness (`STALE`, restart at the index) and layer
+  openness (`OPEN`, advance the first unheld layer). In a stale tree an unheld CI
+  layer can be visible, but repairing CI is not the next closure step; it is a
+  diagnostic about artifacts written for old contents. Exact-head evidence can
+  still advance in parallel, but only as evidence scoped to its exact commit and
+  tree.
+- **Machine-readable freshness/advancement.** Schema version 4 of
+  `results/ci/release_ci_openlayer_model.py` now derives a live
+  `freshness_advancement` object from `scripts/release_ordering.py status` rather
+  than making an independent verdict. It names the advancement blocker, first
+  unheld layer, unheld layer list, whether the CI layer is open, and whether that
+  CI row is only diagnostic because source freshness is stale. The evaluator also
+  marks exact-head collection as advancing exact-head evidence only: no release
+  freshness, no slot receipt credit, no closure effect.
+- **Non-substitution strengthened.** The graph now explicitly refuses two
+  transfers: integration exact-head evidence does not refresh the release index
+  or source freshness, and it does not write, satisfy or refresh the CI receipt
+  slots. The rule
+  `exact_head_evidence_does_not_refresh_release_order_source_or_slots` is machine-
+  required. Red exact-head rows remain visible failure evidence, and moved or
+  archived receipt bytes remain non-evidence for the open wave.
+- **Open state preserved.** A read-only probe after regeneration still reads
+  release ordering as `STALE`, with source freshness blocking at the index and
+  the CI layer open only diagnostically. All three active receipt rows still earn
+  no slot-layer credit. `transfer_active_slot` remains non-lawful because the
+  pinned wave-17 admission state and owning fixed-point slot-step context are
+  absent. No exact-head row was collected for this lane head and no receipt bytes
+  were copied, edited, archived, deleted or replaced.
+- **Checks.** Focused validation in this lane is limited to byte regeneration
+  and `check` of the open-layer model, read-only probe inspection, Ruff/py_compile
+  syntax validation of the changed Python files, and the focused
+  `tests/test_release_ci_openlayer_model.py` file (20 tests passed). Negative
+  controls cover exact-head parallelism when CI is not the open layer, weakening
+  exact-head parallel-advancement boundaries, removing the no-source-refresh
+  graph edge, removing the no-refresh non-substitution rule,
+  removing slot-transfer preconditions, tracked-export substitution, malformed
+  exact rows, dependency cycles and the five-axis receipt-credit decomposition.
+  No full test suite, broad validation, hosted validation run, reproduction,
+  multi-clone rehearsal, container experiment or SDE/torch job is claimed by this
+  entry. Integration-wide generated cascades and exact-head validation are left
+  to integration.
+- **Boundary.** This lane does not close release ordering, wave 17, wave 21,
+  wave 22, wave 23 or wave 24; does not repair the wave-24 blocking test or
+  generated-cascade failures; does not push the wave-17 branch; does not treat
+  archived wave-16 bytes as current; does not validate the current tree; does not
+  start, fetch or mutate a hosted run; does not read or write a credential; does
+  not upload; and does not make an owner decision.
+
+Reversal clause: revert this entry; restore
+`results/ci/release_ci_openlayer_model.py`,
+`results/ci/release_ci_openlayer/MODEL.json`,
+`results/ci/release_ci_openlayer/README.md`,
+`tests/test_release_ci_openlayer_model.py` and
+`results/provenance/frozen_bases.json` to their wave-24 integrated forms.
+Reversal removes only this semantic repair and lane bookkeeping; it does not
+alter a frozen file, sealed input, scientific result, historical receipt,
+exact-head evidence row, external hosted run, wave closure, owner decision,
+upload, tag, submission or pull request.

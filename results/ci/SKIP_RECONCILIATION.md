@@ -951,6 +951,29 @@ Commits: `811a912bd659`. Skip counts differ: yes. Skips the content decides are 
 | `results/ci/final_head_tests/w23/final_push/github_actions_full_receipt.json` | no | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
 | `results/ci/final_head_tests/w23/final_push/github_actions_receipt.json` | yes | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
 
+## Content `91da3cb4086e`
+
+Commits: `b19087098e62`. Skip counts differ: yes. Skips the content decides are the same in every receipt: yes. Every difference explained: yes.
+
+| receipt | runner | tier | run on | clone | collected | passed | skipped | `content` | `ci_layer` | `clone` | `machine` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `results/ci/final_head_tests/w24/final_push/github_actions_full_receipt.json` | github-actions | full | `b19087098e62` | `hosted` | 3184 | 3179 | 0 | 0 | 0 | 0 | 0 |
+| `results/ci/final_head_tests/w24/final_push/github_actions_receipt.json` | github-actions | extended | `b19087098e62` | `hosted` | 3184 | 3177 | 2 | 0 | 0 | 0 | 2 |
+
+**`tests.test_h5_wording_qualification::test_negative_control_a_pdf_phrase_that_is_not_in_the_pdf_is_reported`**: cause `pdftotext_absent`, axis `machine`, `explained_by_declared_cause`.
+
+| receipt | skipped | git says it should skip | because |
+|---|---|---|---|
+| `results/ci/final_head_tests/w24/final_push/github_actions_full_receipt.json` | no | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+| `results/ci/final_head_tests/w24/final_push/github_actions_receipt.json` | yes | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+
+**`tests.test_h5_wording_qualification::test_the_committed_pdf_carries_the_qualification`**: cause `pdftotext_absent`, axis `machine`, `explained_by_declared_cause`.
+
+| receipt | skipped | git says it should skip | because |
+|---|---|---|---|
+| `results/ci/final_head_tests/w24/final_push/github_actions_full_receipt.json` | no | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+| `results/ci/final_head_tests/w24/final_push/github_actions_receipt.json` | yes | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+
 ## Content `b70988bb1742`
 
 Commits: `ea90a7094d9b`. Skip counts differ: no. Skips the content decides are the same in every receipt: yes. Every difference explained: yes.

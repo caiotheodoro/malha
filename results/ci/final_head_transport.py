@@ -25,12 +25,15 @@ dropped because they are red.
 
 `pin` copies an observation into `results/ci/final_head_transport/observations/` under
 the first 16 hex of the SHA-256 of its own bytes. It does not require the observation to
-be green: a red observation is evidence too. `check` recomputes the pinned rows from git
-and the tracked store, holds the observation directory append-only, compares successive
-observations for refs that moved or stopped being advertised, and with `--remote` makes
-the same comparison against a fresh live advertisement. Movement detection is conservative
-and one-sided: it can prove a difference between two readings, never that a host did not
-move a ref and later move it back.
+be green: a red observation is evidence too. Because `CLOSURE_SCOPE.md` is a generated
+consequence of the pinned observations, the same `pin` write cascade regenerates it; an
+already-present pin also rewrites a stale rendering rather than leaving the cascade half
+applied. `check` recomputes the pinned rows from git and the tracked store, holds the
+observation directory append-only, requires the committed scope rendering to be exactly
+what the pins render to, compares successive observations for refs that moved or stopped
+being advertised, and with `--remote` makes the same comparison against a fresh live
+advertisement. Movement detection is conservative and one-sided: it can prove a difference
+between two readings, never that a host did not move a ref and later move it back.
 
 The scope rendering states what `closure-fixedpoint-check` does and does not close over.
 It is generated so that the pinned-observation table in it cannot be transcribed.
@@ -68,6 +71,7 @@ OUT_DIR = HERE / "final_head_transport"
 OBS_DIR = OUT_DIR / "observations"
 SCOPE = OUT_DIR / "CLOSURE_SCOPE.md"
 STORE_REL = f"{ci.CI_DIR}/final_head_transport/observations"
+SCOPE_REL = f"{ci.CI_DIR}/final_head_transport/CLOSURE_SCOPE.md"
 REF_PREFIX = "refs/malha/final-head-local"
 REF = re.compile(rf"^{re.escape(REF_PREFIX)}/([0-9a-f]{{40}})/([0-9a-f]{{16}})$")
 OBS_NAME = re.compile(r"^([0-9a-f]{16})\.json$")
@@ -309,17 +313,22 @@ def pin(path: Path, repo: Path = ROOT, out=print) -> int:
     dest = repo / STORE_REL / pinned_name(data)
     if dest.exists():
         same = dest.read_bytes() == data
-        out(f"{tag}: " + (f"{dest.relative_to(repo)} already holds these bytes; nothing was written"
-                          if same else "REFUSED (the content-addressed path holds other bytes)"))
-        return OK if same else REFUSED
+        if not same:
+            out(f"{tag}: REFUSED (the content-addressed path holds other bytes)")
+            return REFUSED
+        scope = write_scope(repo)
+        out(f"{tag}: {dest.relative_to(repo)} already holds these bytes; regenerated "
+            f"{scope.relative_to(repo).as_posix()} so the pin cascade is not left half applied")
+        return OK
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(data)
+    scope = write_scope(repo)
     summary = obs.get("summary", {})
     red = summary.get("problem_rows_kept", 0)
     red_verdicts = summary.get("red_verdict_rows", 0)
     out(f"{tag}: wrote {dest.relative_to(repo).as_posix()} ({len(obs.get('refs', []))} ref row(s), "
-        f"{red} with problems and {red_verdicts} red-verdict row(s) kept); the commit that adds "
-        "it is the archive")
+        f"{red} with problems and {red_verdicts} red-verdict row(s) kept) and regenerated "
+        f"{scope.relative_to(repo).as_posix()}; the commit that adds them is the archive")
     return OK
 
 
@@ -490,6 +499,10 @@ def check(repo: Path = ROOT, remote: str | None = None, out=print) -> int:
             if red:
                 notes.append(f"{rel} keeps {red} row(s) with transport or verification problems")
     observations.sort(key=observation_key)
+    scope_file = scope_path(repo)
+    rendered_scope = scope_text(observations)
+    if not scope_file.is_file() or scope_file.read_text() != rendered_scope:
+        problems.append(f"{SCOPE_REL} is not what the pinned observations render to")
     snaps = [(str(o.get("observed_utc")), snapshot(o)) for _, o in observations]
     moved, move_notes = movement(snaps)
     problems += moved
@@ -512,7 +525,8 @@ def check(repo: Path = ROOT, remote: str | None = None, out=print) -> int:
         out(f"{tag}: note ({n})")
     if not problems:
         out(f"{tag}: {len(files)} pinned observation(s) hold; every consistent row is archived "
-            "in the tracked store and no advertised ref moved across the observations read")
+            "in the tracked store, the closure-scope rendering is current, and no advertised ref "
+            "moved across the observations read")
     return RED if problems else OK
 
 
@@ -524,8 +538,9 @@ def scope_text(observations: list[tuple[Path, dict]] | None = None) -> str:
     L = [
         "# What final-head transport pinning does, and what closure does not close over",
         "",
-        ("Generated by `results/ci/final_head_transport.py scope --write`; `scope --check` "
-         "compares it. The table is derived from the pinned observations, not typed."),
+        ("Generated by `results/ci/final_head_transport.py scope --write` or the `pin` write "
+         "cascade; `scope --check` compares it. The table is derived from the pinned "
+         "observations, not typed."),
         "",
         "## The fixed point closes over",
         "",
@@ -577,7 +592,11 @@ def scope_text(observations: list[tuple[Path, dict]] | None = None) -> str:
     return "\n".join(L)
 
 
-def scope_cmd(mode: str, repo: Path = ROOT, out=print) -> int:
+def scope_path(repo: Path = ROOT) -> Path:
+    return repo / SCOPE_REL
+
+
+def scope_observations(repo: Path = ROOT) -> list[tuple[Path, dict]]:
     observations = []
     for path in pinned_files(repo):
         try:
@@ -587,15 +606,26 @@ def scope_cmd(mode: str, repo: Path = ROOT, out=print) -> int:
         if isinstance(obs, dict) and obs.get("schema") == SCHEMA:
             observations.append((path, obs))
     observations.sort(key=observation_key)
-    text = scope_text(observations)
+    return observations
+
+
+def write_scope(repo: Path = ROOT) -> Path:
+    path = scope_path(repo)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(scope_text(scope_observations(repo)))
+    return path
+
+
+def scope_cmd(mode: str, repo: Path = ROOT, out=print) -> int:
+    text = scope_text(scope_observations(repo))
     tag = "final head transport scope"
+    path = scope_path(repo)
     if mode == "--write":
-        SCOPE.parent.mkdir(parents=True, exist_ok=True)
-        SCOPE.write_text(text)
-        out(f"{tag}: wrote {SCOPE.relative_to(ROOT).as_posix()}")
+        path = write_scope(repo)
+        out(f"{tag}: wrote {path.relative_to(repo).as_posix()}")
         return OK
-    if not SCOPE.is_file() or SCOPE.read_text() != text:
-        out(f"{tag}: STALE ({SCOPE.relative_to(ROOT).as_posix()} is not what the pinned "
+    if not path.is_file() or path.read_text() != text:
+        out(f"{tag}: STALE ({path.relative_to(repo).as_posix()} is not what the pinned "
             "observations render to)")
         return RED
     out(f"{tag}: the closure-scope rendering is current")

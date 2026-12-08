@@ -372,10 +372,11 @@ A ref under `refs/malha/final-head-local/` is mutable transport even when its
 name is derived from a commit and a bundle hash. `make final-head-transport-observe`
 binds one remote advertisement to immutable object ids and bundle digests without
 moving a branch or ref, `make final-head-transport-pin` stores that observation
-under the hash of its own bytes, and `make final-head-transport-check` holds the
-pin directory append-only while detecting movement or disappearance across pins.
-Malformed, inconsistent and red rows stay rows. The pin proves what was observed;
-it cannot prove that a host never moved a ref and later restored it.
+under the hash of its own bytes and regenerates the owned closure-scope rendering
+in the same cascade, and `make final-head-transport-check` holds the pin directory
+append-only, requires that rendering current, and detects movement or disappearance
+across pins. Malformed, inconsistent and red rows stay rows. The pin proves what
+was observed; it cannot prove that a host never moved a ref and later restored it.
 
 `make final-head-export-tracking-check` reruns the append-only bundle-store and
 transport-pin checks, then holds

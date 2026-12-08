@@ -7,6 +7,10 @@
 # installs the exact conda-forge package set pinned in
 # tools/tesseract5-linux-64.lock (URL + md5 per package) into .tools/tesseract5
 # and prints the MALHA_TESSERACT_CMD to use. The Makefile picks it up by itself.
+# The micromamba downloader requires python3 (stdlib only), retries the pinned
+# API/direct/release artifact endpoints, validates archive and binary SHA-256 pins, and
+# uses a cache only after those pins hold; cached bytes are availability input,
+# never evidence.
 #
 #   bash scripts/install_tesseract5.sh            # install (idempotent)
 #   bash scripts/install_tesseract5.sh --print    # print the binary path only
@@ -34,13 +38,17 @@ fi
 if [ ! -x "$BIN" ]; then
   mkdir -p "$PREFIX/micromamba"
   MM=$PREFIX/micromamba/bin/micromamba
-  if [ ! -x "$MM" ]; then
-    echo "fetching micromamba $MAMBA_VERSION"
-    curl -fsSL "https://micro.mamba.pm/api/micromamba/linux-64/$MAMBA_VERSION" \
-      | tar -xj -C "$PREFIX/micromamba" bin/micromamba
-  fi
+  # D352: the artifact is an availability input, never trusted because a cache
+  # or endpoint served it. scripts/micromamba_provision.py retries the pinned
+  # endpoints, validates the downloaded archive before extraction, uses a cache
+  # only after the same pin holds, validates the extracted binary, and only then
+  # atomically replaces $MM. A provisioning failure remains an infrastructure
+  # failure; it is neither a project-test failure nor validation evidence.
+  echo "provisioning micromamba $MAMBA_VERSION (pinned archive, retry + validated cache fallback)"
+  python3 "$ROOT/scripts/micromamba_provision.py" --prefix "$PREFIX" \
+    || { echo "micromamba provisioning failed; Tesseract installation did not start" >&2; exit 1; }
   echo "$MAMBA_SHA256  $MM" | sha256sum -c - >/dev/null \
-    || { echo "micromamba checksum mismatch: $MM" >&2; exit 1; }
+    || { echo "micromamba checksum mismatch after validated provisioning: $MM" >&2; exit 1; }
   echo "installing $(grep -c '^https://' "$LOCK") pinned packages into $ENV"
   "$MM" create -y -q -r "$PREFIX/micromamba/root" -p "$ENV" --file "$LOCK"
 fi

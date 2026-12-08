@@ -54,7 +54,7 @@ would be a new measurement, not a reproduction of the committed one.
 
 | Platform | Command | Notes |
 |---|---|---|
-| linux-64 | `bash scripts/install_tesseract5.sh` | conda-forge packages pinned by URL and md5 in `tools/tesseract5-linux-64.lock`, installed under `.tools/` (gitignored); `make` targets use it automatically |
+| linux-64 | `bash scripts/install_tesseract5.sh` | conda-forge packages pinned by URL and md5 in `tools/tesseract5-linux-64.lock`, installed under `.tools/` (gitignored); `make` targets use it automatically. The micromamba bootstrap archive is fetched with retries from the versioned API, its direct conda-forge artifact, or the matching micromamba-releases asset, is accepted only by committed archive and binary SHA-256 pins, and may come from the local/hosted cache only after those same pins hold; the downloader uses system `python3` (standard library only) |
 | Ubuntu ≥ 24.04 | `sudo apt-get install tesseract-ocr tesseract-ocr-por` | 5.x; not exercised by the fresh-clone check |
 | Ubuntu 22.04 | apt ships 4.1.1 | passes nothing registered: the pool generator refuses it; use the first row |
 | macOS | `brew install tesseract tesseract-lang` | not exercised by the fresh-clone check |

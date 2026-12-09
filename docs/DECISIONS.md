@@ -28048,3 +28048,60 @@ terminal red or cancelled evidence, worker branches or harvested artifacts; does
 not close or validate any wave; does not execute reproduction or an experiment;
 does not adjudicate a false positive or make an owner decision; and does not
 perform any release, tag, upload, publication or pull-request action.
+
+## D372 — wave-29 lane `tesseract-version-environment-receipt` — POST HOC: every pytest session states and records which Tesseract it ran on, classified against the lock, so a local validation on the distribution build cannot be read as pinned-version evidence (2026-12-09)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no sealed
+result input. Nothing under `results/v2/`, `results/v22/` or `results/ci/` is
+changed. No agent episode was run or rescored, no provider was called, no hosted
+workflow was started, no owner decision was made, and nothing was tagged, uploaded,
+released, submitted or opened as a pull request. No registered point, interval,
+decision or scientific status changes. This entry closes no wave, transfers no
+receipt slot and validates no head.
+
+- **Verifier finding continued.** Wave-28 verifier nonblocking finding 5: the
+  integration finisher validated locally on the Tesseract that Ubuntu 22.04
+  ships, not on the build `tools/tesseract5-linux-64.lock` pins, while the hosted
+  runs and the verifier's runs used the pinned build. `make validate` passes on
+  either, and nothing in a plain `make validate` or `uv run pytest` run said
+  which one it was.
+- **Reconciliation.** `scripts/validation_environment.py ledger` reads every
+  tracked `scripts/ci_validate.py` receipt at this head by its stored
+  `tools.tesseract` banner: each one names the locked version, hosted and local
+  alike, and none names the distribution build. The finisher's local run left no
+  tracked receipt; it is known only from the reports of the finisher and the
+  verifier, which are outside the tree. No tracked evidence therefore rests on
+  the distribution build, and no tracked evidence is reclassified here.
+- **Mechanism observed.** On a machine with both the distribution build on `PATH`
+  and the locked install under `.tools/`, `uv run pytest` outside `make`
+  resolves the `PATH` binary; only `make` exports the locked install. This was
+  observed on the lane machine with both installed and is stated by the session
+  line.
+- **Control.** `tests/conftest.py` ends every pytest session with one line and
+  writes `results/generated/validation_environment/receipt.json` (gitignored):
+  the binary the generator would resolve, its banner version, languages, sha256,
+  the lock pin, the runner kind, and one of four classes (`locked_install`,
+  `pinned_version_other_install`, `other_version`, `unusable`).
+  `may_be_cited_as_pinned_version_evidence` follows from the observation and
+  `check` refuses a receipt whose statements do not. `probe --require-pinned`
+  and `check --require-pinned` exit 3 unless the locked install was used.
+  `classify-receipt` gives the same reading of an existing `ci_validate.py`
+  receipt from its own `tools.tesseract` and `runner` fields without changing
+  it. `controls` and `tests/test_validation_environment.py` hold the negative
+  cases with fake binaries and invented receipts.
+- **Boundaries.** No test, gate, tier, Makefile target, workflow or receipt
+  format is changed, and `make validate` accepts exactly what it accepted
+  before; the hook reports and never fails a session. The class is read from a
+  binary's own banner, as in D193; the recorded sha256 is not pinned. An
+  environment receipt is never validation evidence, never hosted evidence, and
+  does not extend to another machine or a later commit. Whether a finisher or
+  verifier report must carry the `--require-pinned` exit code is left to the
+  integration; this lane makes no report-format gate.
+
+Reversal clause: revert this entry; remove `scripts/validation_environment.py`,
+`tests/conftest.py` and `tests/test_validation_environment.py`; restore
+`docs/REPRODUCTION.md` to its wave-28 integrated form. Reversal removes only the
+session line, the gitignored receipt and their controls; it does not alter a
+frozen file, sealed input, scientific result, active or historical receipt, test
+outcome, gate, wave closure, owner decision, tag, upload or release.

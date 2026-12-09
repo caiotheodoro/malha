@@ -50,7 +50,7 @@ An adoption needs:
 
 ### 2.1 Programs that read a field
 
-Tracked Python files read: 556; that read a field: 23 (`scripts/` 16, `src/` 1, `tests/` 4, `training/` 2). D136 scanned `src`, `scripts`.
+Tracked Python files read: 557; that read a field: 23 (`scripts/` 16, `src/` 1, `tests/` 4, `training/` 2). D136 scanned `src`, `scripts`.
 
 | reader outside what D136 scanned | world.json lines | company.json lines |
 |---|---|---|

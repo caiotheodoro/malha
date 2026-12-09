@@ -113,7 +113,7 @@
   "results/provenance/prereg_v3_execution_pack.json": "a3da54bb0610caf4d9ec7f03ca21f06489111becca90ad9152842893dcd01099",
   "results/provenance/prereg_v3_owner_execution_packet.json": "14ad8e69b0c56fdaf576fdb4295950a4e062f8cd187a7c946f2f2a46bc386d06",
   "results/revenue_field_cascade/cascade.json": "4e3a9c5fc6679aa85c9f1a3b573aa9e9165a3b6028be01112020ebe67ef1a497",
-  "results/revenue_field_execution/execution.json": "4d7b5bc3ee5abccd098706d06623ed2f460dad467cdd7d9bbfe969fec335214b",
+  "results/revenue_field_execution/execution.json": "5e055ac8fb1978a1e06f2f3bf5aa942e38fd83fa444b05c5847591f96954b7a6",
   "results/v22/fp_audit/execution/OWNER_DECISION.template.json": "d155d18c649528d6b92f54f96e6acfdf8d4b040c7a70193ad7f7433832143012",
   "results/v22/h5_decomposition.json": "c650e75bbb0ee2c78c2d1e11efd9981dbfbe3c46c621b194b48d65c5a909c3c0",
   "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json": "5f2a2a970c9667f4b0b365cfdb1aae7d752ed4e54443921a4bdbd8f08e900aa9",
@@ -223,7 +223,7 @@
      "files_read_equal_files_shipped": true,
      "generated_macro_pruning_independently_recomputed": true,
      "pages_pdflatex": 61,
-     "pages_tectonic": null,
+     "pages_tectonic": 61,
      "pending_boxes": 0,
      "sources_equal_head": true,
      "undefined_references": 0,
@@ -2578,7 +2578,7 @@
      "path": "results/revenue_field_execution/execution.json",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "execution consequences and transcripts of the revenue-field choice",
-     "sha256": "4d7b5bc3ee5abccd098706d06623ed2f460dad467cdd7d9bbfe969fec335214b"
+     "sha256": "5e055ac8fb1978a1e06f2f3bf5aa942e38fd83fa444b05c5847591f96954b7a6"
     },
     {
      "bytes": 22360,
@@ -2641,7 +2641,7 @@
      "path": "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "decision deepening",
-     "sha256": "b0ced25c4ddfaa4f7137e50a602a4f8fe8a3a74315210527bfbb1db6e50724e6"
+     "sha256": "08bdc6cf2715bd420999f8d78e17d43a027ad1467990378bc6df760fdab10e94"
     },
     {
      "bytes": 32034,

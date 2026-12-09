@@ -1,8 +1,8 @@
 """Shared Tesseract environment observation for validation and pool probes.
 
-This module deliberately knows nothing about `results/ci/`: importing it must not make
-pytest's session-wide conftest a client of the CI receipt slot. `repro_pool_env.py` keeps
-the pool-check meaning of the observation; `validation_environment.py` keeps the validation
+This module deliberately knows nothing about the CI receipt slot: importing it must not
+make pytest's session-wide conftest a client of that slot. The pool probe keeps the
+pool-check meaning of the observation; the validation receipt module keeps the validation
 meaning. Both read the binary the same way here.
 """
 

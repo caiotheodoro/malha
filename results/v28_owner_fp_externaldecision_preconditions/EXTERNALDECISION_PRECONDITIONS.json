@@ -1229,7 +1229,7 @@
    "path": "results/v27_owner_fp_endgame_orchestration/ENDGAME_ORCHESTRATION.json",
    "pin_meaning": "byte pin of a committed generated input; pinning is not re-execution, current-state evidence or authorization",
    "schema": "malha-w27-owner-fp-endgame-orchestration/1",
-   "sha256": "88ddf4749ce32fbdde23146b4536a4a023272edcc167f44cfa438c1b60529a81"
+   "sha256": "ebfdd3fec14a9f4442819458542dd6cd9661460f0d7da8acf16ea17a0996d423"
   },
   "execution_barrier": {
    "bytes": 68887,
@@ -1238,7 +1238,7 @@
    "path": "results/v26_owner_fp_execution_barrier/EXECUTION_BARRIER_HARNESS.json",
    "pin_meaning": "byte pin of a committed generated input; pinning is not re-execution, current-state evidence or authorization",
    "schema": "malha-w26-owner-fp-execution-barrier-harness/1",
-   "sha256": "137323c2e7919de8c4372f157530f390faca864065873e68cbc73c970e3a8f50"
+   "sha256": "149cc34f26ba7b845487a3b9c6b8e275bfc2764f605d4d84405afe456e97f0ef"
   },
   "humanpacket_access": {
    "bytes": 2382,
@@ -1274,7 +1274,7 @@
    "path": "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
    "pin_meaning": "byte pin of a committed generated input; pinning is not re-execution, current-state evidence or authorization",
    "schema": "malha-owner-external-evidence-deepening/1",
-   "sha256": "728ce15996e3767169ddbab0c595e1d936fd316e0cf2aecbc80709455ed61fa4"
+   "sha256": "85f76c73eb0cf45c8371d4511590a5f3289866ce2483d66facb3e39fe5b88bf0"
   },
   "publication_evidence_package": {
    "bytes": 62818,
@@ -1292,7 +1292,7 @@
    "path": "results/release/w26_exactfinalhead_arxiv_residual.json",
    "pin_meaning": "byte pin of a committed generated input; pinning is not re-execution, current-state evidence or authorization",
    "schema": "malha-w26-exactfinalhead-arxiv-residual/1",
-   "sha256": "789da977ebe4ba58757086651775dd18b3f7842ee479cfa0f06d159bbac77e8b"
+   "sha256": "e7608df37ec42c4b21294bbc3cfe739c906955dedf196b0d1ae6b2f76b481e3a"
   },
   "wave17_candidate_push_endgame": {
    "bytes": 56902,

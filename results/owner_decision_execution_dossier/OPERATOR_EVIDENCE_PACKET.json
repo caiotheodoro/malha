@@ -649,7 +649,7 @@
   }
  ],
  "input_dossier": {
-  "canonical_sha256": "31cd735138d1a2117d375a075c004039020c3dcb975335e5a4b474b4d692f238",
+  "canonical_sha256": "cfa7f25efcb92728cde5b1e9410ef6fee1c99a1b9c07d13b9345618b46b21c15",
   "currency_rule": "the committed dossier must byte-equal the dossier rebuilt from current inputs before this packet is accepted",
   "generated_by": "scripts/owner_decision_execution_dossier.py",
   "path": "results/owner_decision_execution_dossier/DOSSIER.json",
@@ -747,7 +747,7 @@
      "files_read_equal_files_shipped": true,
      "generated_macro_pruning_independently_recomputed": true,
      "pages_pdflatex": 61,
-     "pages_tectonic": null,
+     "pages_tectonic": 61,
      "pending_boxes": 0,
      "sources_equal_head": true,
      "undefined_references": 0,
@@ -3836,7 +3836,7 @@
       "path": "results/revenue_field_execution/execution.json",
       "pinning": "byte_pinned_stable_input_or_upstream_artifact",
       "role": "execution consequences and transcripts of the revenue-field choice",
-      "sha256": "4d7b5bc3ee5abccd098706d06623ed2f460dad467cdd7d9bbfe969fec335214b"
+      "sha256": "5e055ac8fb1978a1e06f2f3bf5aa942e38fd83fa444b05c5847591f96954b7a6"
      },
      {
       "bytes": 22360,
@@ -3899,7 +3899,7 @@
       "path": "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
       "pinning": "byte_pinned_stable_input_or_upstream_artifact",
       "role": "decision deepening",
-      "sha256": "b0ced25c4ddfaa4f7137e50a602a4f8fe8a3a74315210527bfbb1db6e50724e6"
+      "sha256": "08bdc6cf2715bd420999f8d78e17d43a027ad1467990378bc6df760fdab10e94"
      },
      {
       "bytes": 32034,

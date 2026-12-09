@@ -114,6 +114,61 @@ def git_ok(*args: str) -> bool:
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, check=False).returncode == 0
 
 
+def integration_checkpoint_rows() -> list[tuple[str, str, str]]:
+    """The accepted-lane rows of the normalized wave-25 integration report."""
+    pat = re.compile(r"^\| `([^`]+)` \| `([0-9a-f]{40})` \| (D\d+) \|", re.MULTILINE)
+    return pat.findall(read(W25_INTEGRATION))
+
+
+def audit_history_commits() -> list[str]:
+    """Every commit object and connecting ancestry this offline audit can ask git about."""
+    commits = {WAVE24_HEAD, AUDITED_HEAD}
+    commits.update(commit for _, commit, _ in integration_checkpoint_rows())
+    for path in ACTIVE_CI_RECEIPTS:
+        if path.exists():
+            commit = load_json(path).get("commit")
+            if commit:
+                commits.add(commit)
+    if RELEASE_CLOSURE.exists():
+        commit = load_json(RELEASE_CLOSURE).get("source_commit")
+        if commit:
+            commits.add(commit)
+    return sorted(commits)
+
+
+def audit_history_missing() -> list[str]:
+    """Clone-shape inputs missing for the rebuild, or an empty list.
+
+    This is deliberately a precondition, not part of the audited evidence: absence of the
+    remote-tracking ref or of commit objects says what this clone fetched, as does broken
+    ancestry in a clone git itself marks shallow. A ref that is present but names another
+    head is not missing history and must fail the stale-artifact comparison rather than
+    skip it; non-ancestry in an unshallowed clone is left for the same comparison."""
+    missing = []
+    commits = audit_history_commits()
+    for commit in commits:
+        if not git_ok("cat-file", "-e", f"{commit}^{{commit}}"):
+            missing.append(f"commit {commit}")
+    ref = f"origin/{BRANCH}"
+    if not git_ok("rev-parse", "--verify", f"{ref}^{{commit}}"):
+        missing.append(f"remote-tracking ref {ref}")
+    if missing:
+        return missing
+    shallow_probe = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT,
+                                   capture_output=True, text=True, check=False)
+    shallow = shallow_probe.returncode == 0 and shallow_probe.stdout.strip() == "true"
+    if not shallow:
+        return []
+    base = subprocess.run(["git", "merge-base", WAVE24_HEAD, AUDITED_HEAD], cwd=ROOT,
+                          capture_output=True, text=True, check=False)
+    if base.returncode or base.stdout.strip() != WAVE24_HEAD:
+        missing.append(f"shallow-clone ancestry of the audited range {WAVE24_HEAD}..{AUDITED_HEAD}")
+    for commit in commits:
+        if commit != AUDITED_HEAD and not git_ok("merge-base", "--is-ancestor", commit, AUDITED_HEAD):
+            missing.append(f"shallow-clone ancestry from {commit} to the audited head")
+    return missing
+
+
 def load_module(path: Path, key: str):
     spec = importlib.util.spec_from_file_location(key, path)
     if spec is None or spec.loader is None:
@@ -311,10 +366,9 @@ def cutoff_report_audit(terminal: dict) -> dict:
 def accepted_checkpoint_overlap_audit() -> dict:
     integration = read(W25_INTEGRATION)
     verifier = read(W25_VERIFIER)
-    pat = re.compile(r"^\| `([^`]+)` \| `([0-9a-f]{40})` \| (D\d+) \|", re.MULTILINE)
     rows = []
     lane_files = {}
-    for n, (lane, commit, decision) in enumerate(pat.findall(integration), 1):
+    for n, (lane, commit, decision) in enumerate(integration_checkpoint_rows(), 1):
         files = sorted(x for x in git_text("diff", "--name-only", WAVE24_HEAD, commit).splitlines() if x)
         scientific = [p for p in files if p == "taxonomy.json" or p.startswith(("src/", "results/v2/", "results/v22/"))]
         lane_files[n] = files

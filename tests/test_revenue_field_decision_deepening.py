@@ -84,6 +84,37 @@ def test_execute_has_no_outcome_that_adopts_and_the_table_was_written_first(pkg)
     assert by["decision file: W, filled in, nothing applied"]["exit"] == 2
 
 
+def test_scratch_copy_permissions_are_gits_shape_not_the_checkouts(tmp_path, monkeypatch):
+    """A group-writable checkout must not make rollback impossible to validate.
+
+    Git tracks only the executable bit of a file. The scratch copy is therefore canonicalized
+    after copying: bytes remain exact, while umask/group-write bits of the outer checkout are
+    not mistaken for part of the tree git apply is expected to restore."""
+    fake = tmp_path / "checkout"
+    shutil.copytree(REPO / "src", fake / "src",
+                    ignore=shutil.ignore_patterns("__pycache__", "*.egg-info"))
+    (fake / "scripts").mkdir()
+    shutil.copy2(REPO / "scripts/run_v2_ablation.py", fake / "scripts/run_v2_ablation.py")
+    shutil.copy2(REPO / "CONTRACTS.md", fake / "CONTRACTS.md")
+    shutil.copytree(REPO / O.DRAFT, fake / O.DRAFT)
+    for p in fake.rglob("*"):
+        if p.is_symlink():
+            continue
+        p.chmod(0o775 if p.is_dir() else 0o664)
+    monkeypatch.setattr(G, "REPO", fake)
+    monkeypatch.setattr(O, "REPO", fake)
+    monkeypatch.setattr(G, "_git_file_modes", lambda *pathspec: {})
+    root = G._copy(O, tmp_path, "copy")
+    for p in root.rglob("*"):
+        if p.is_symlink():
+            continue
+        assert p.stat().st_mode & 0o777 == (0o755 if p.is_dir() else 0o644)
+    start = G._manifest(root)
+    assert G._adopt(O, root, "W")
+    assert G._take_back(O, root, "W")
+    assert G._manifest(root) == start
+
+
 def test_execute_in_a_scratch_copy_refuses_an_applied_option_and_passes_after_rollback(pkg, tmp_path):
     root = G._copy(O, tmp_path, "copy")
     start = G._manifest(root)

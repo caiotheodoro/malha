@@ -37,6 +37,11 @@ def committed() -> dict:
 
 @pytest.fixture(scope="module")
 def rebuilt() -> dict:
+    missing = M.audit_history_missing()
+    if missing:
+        pytest.skip(
+            f"the wave-25 audit history or remote branch ref is not in this clone: "
+            f"{'; '.join(missing)}")
     return json.loads(M.outputs()[M.RECORD])
 
 
@@ -45,6 +50,19 @@ def test_committed_audit_is_current_and_every_guard_holds(committed, rebuilt):
     assert M.DOC.read_text() == M.outputs()[M.DOC]
     assert all(row["holds"] for row in committed["guards"])
     assert committed["schema"] == M.SCHEMA and committed["decision"] == "D346"
+
+
+def test_missing_remote_tracking_ref_is_an_explicit_clone_precondition(monkeypatch):
+    real_git_ok = M.git_ok
+
+    def without_w25_ref(*args):
+        if args[:2] == ("rev-parse", "--verify") \
+                and args[2].startswith(f"origin/{M.BRANCH}"):
+            return False
+        return real_git_ok(*args)
+
+    monkeypatch.setattr(M, "git_ok", without_w25_ref)
+    assert f"remote-tracking ref origin/{M.BRANCH}" in M.audit_history_missing()
 
 
 def test_terminal_green_evidence_is_exact_and_narrow(committed):

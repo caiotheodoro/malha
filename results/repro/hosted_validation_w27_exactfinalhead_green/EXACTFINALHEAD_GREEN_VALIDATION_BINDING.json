@@ -1,0 +1,99 @@
+{
+ "schema": "malha-hosted-validation-w27-exactfinalhead-green/1",
+ "decision": "D362",
+ "lane": "hfexacthead-preflight-ancestorlag-endgame",
+ "what": "offline binding of the ordinary repro workflow's completed green hosted validation run at the exact wave-27 integrated final head",
+ "generator": {
+  "path": "scripts/hosted_validation_w27_exactfinalhead_green_evidence.py",
+  "sha256": "415450829a80fafb0c3e5ce1f81a30a584fd124d4b091b1173caacede1386130"
+ },
+ "observation": {
+  "path": "results/repro/hosted_validation_w27_exactfinalhead_green/final_push_observation.json",
+  "sha256": "a6e52eef919bd055e507764886f66b98297d87c3cc18da302278d59aaccacf56",
+  "observed_at_utc": "2026-12-09T03:20:10Z",
+  "remote_head_of_branch_at_observation": "758b382ee96fedc8392300fed3824c673b568267"
+ },
+ "run": {
+  "id": 48192175921,
+  "commit": "758b382ee96fedc8392300fed3824c673b568267",
+  "branch": "hillclimb/w27-integrated-malha",
+  "workflow_file": ".github/workflows/repro.yml",
+  "conclusion": "success"
+ },
+ "content_tree_sha256_at_exact_final_head": "a763af285307212c702ee3261eeef9eeaf3bce6ecaeb567a24511090e666f427",
+ "verdict": "green",
+ "tests_verdict": "green",
+ "jobs_not_succeeded": [],
+ "other_runs_of_the_commit_not_green": [],
+ "failing_tests": [],
+ "steps_not_passed": [],
+ "tiers": [
+  {
+   "tier": "extended",
+   "receipt_stored": true,
+   "file": "github_actions_receipt.json",
+   "sha256": "3565bbc0a825c9daf0871d26027d44112033280b1d891eb20aee06eeb5ec7834",
+   "commit": "758b382ee96fedc8392300fed3824c673b568267",
+   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+   "steps": 13,
+   "steps_not_passed": [],
+   "tests": {
+    "collected": 3367,
+    "passed": 3364,
+    "failed": [],
+    "errors": [],
+    "skipped": 3
+   },
+   "tests_green": true,
+   "green": true,
+   "stored_receipt_sha256": "3565bbc0a825c9daf0871d26027d44112033280b1d891eb20aee06eeb5ec7834",
+   "artifact_zip_digest": "sha256:6d0d795f685844770c716bb25adf683d91f2b3ce54cbda72e371cd29f987544d",
+   "artifact_name": "validation-receipt-758b382ee96fedc8392300fed3824c673b568267"
+  },
+  {
+   "tier": "full",
+   "receipt_stored": true,
+   "file": "github_actions_full_receipt.json",
+   "sha256": "d5d877b212b7e10d6d73524c93cf93ffebb7b154c1dc0b314393052ebff4dd72",
+   "commit": "758b382ee96fedc8392300fed3824c673b568267",
+   "platform": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.35",
+   "steps": 15,
+   "steps_not_passed": [],
+   "tests": {
+    "collected": 3367,
+    "passed": 3367,
+    "failed": [],
+    "errors": [],
+    "skipped": 0
+   },
+   "tests_green": true,
+   "green": true,
+   "stored_receipt_sha256": "d5d877b212b7e10d6d73524c93cf93ffebb7b154c1dc0b314393052ebff4dd72",
+   "artifact_zip_digest": "sha256:f5c3c9eb51283c3bcd89cd016a775526703095d396adebaa094ba6adaa780e28",
+   "artifact_name": "validation-receipt-full-758b382ee96fedc8392300fed3824c673b568267"
+  }
+ ],
+ "counts_as": {
+  "completed_hosted_validation_run_evidence_at_exact_final_head": true,
+  "green_validation_evidence": true,
+  "red_validation_evidence": false,
+  "container_reproduction_evidence": false,
+  "exact_final_head_publication_evidence_for_release_artifacts": false,
+  "evidence_for_any_other_commit": false,
+  "independent_or_third_party_execution": false,
+  "release_order_closure": false,
+  "upload_tag_publication_or_owner_decision": false
+ },
+ "evidence_boundary": {
+  "green_evidence_is_not_container_reproduction_evidence": true,
+  "green_evidence_does_not_move_release_source_or_index_bytes": true,
+  "green_evidence_is_not_exact_final_head_publication_evidence": true,
+  "green_evidence_does_not_close_release_ordering_or_any_wave": true,
+  "point_in_time_remote_head_observation_is_not_a_current_branch_claim": true
+ },
+ "reading": [
+  "This is byte-stored hosted green validation evidence of the exact wave-27 integrated final head in both tiers, not a container reproduction, third-party or independent execution.",
+  "The green validation of this exact head does not make the release/HF artifacts exact-final-head publication evidence: they still name the ancestor source commit and no rebuild, upload, tag or owner act occurred.",
+  "Green validation is not release-order closure, not wave-17 closure and not evidence for any other commit; the wave-26 red evidence remains red and preserved."
+ ]
+}

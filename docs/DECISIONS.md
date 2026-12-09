@@ -27295,3 +27295,61 @@ log. Reversal restores the extended-tier failure on a runner without
 poppler-utils; it does not erase or rewrite the historical fact of any hosted
 run, does not close or validate any wave, and performs no release, tag, upload,
 publication or pull-request action.
+
+## D362 — wave-28 lane `hfexacthead-preflight-ancestorlag-endgame` — POST HOC: exact wave-27 terminal green receipt intake, a negative exact-final-head/preflight ancestor-lag binding, and two narrow machine-test provenance repairs; no release, HF, tag, arXiv or owner action (2026-12-08)
+
+Post-freeze worker-lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no sealed
+result input. Nothing under `results/v2/` or `results/v22/` is changed. No agent
+episode was run or rescored, no provider or model was called, no owner decision,
+human adjudication, attestation, external-evidence capture, tag, upload,
+publication, arXiv submission or pull request was made, and no registered point,
+interval, decision or scientific status changes. This entry does not close wave
+17, wave 27, release ordering, container reproduction debt, third-party or
+independent-operator replication debt, owner evidence debt or false-positive
+adjudication debt.
+
+- **Exact-head terminal green intake.** The lane byte-stores the hosted-run
+  observation, artifact digests and both validation-receipt byte files of the
+  terminal green hosted validation run of the exact wave-27 integrated final
+  head under `results/repro/hosted_validation_w27_exactfinalhead_green/`. This
+  preserves evidence that otherwise existed only in expiring GitHub artifact
+  storage. It is intake of a completed hosted run, not a rerun, an independent
+  execution, container evidence, release-order closure or publication evidence.
+- **Exact-final-head/preflight ancestor-lag binding.**
+  `scripts/w27_exactfinalhead_preflight_ancestorlag.py` generates
+  `results/release/w27_exactfinalhead_preflight_ancestorlag.json` and
+  `docs/W27_EXACTFINALHEAD_PREFLIGHT_ANCESTORLAG.md`. The generated binding reads
+  the release/HF indexes at the exact wave-27 head, the preflight report and the
+  byte-stored green evidence. It reports negatively that the release/HF artifacts
+  still name the ancestor source, are not exact-final-head publication evidence,
+  and remain neither rebuilt nor release-order-closed here. The typography and
+  unused-macro preflight observations are kept visible as real residual
+  limitations rather than edited cosmetically.
+- **Machine-test provenance repairs.** The revenue-field rollback scratch-copy
+  builder now canonicalizes file modes from the Git index instead of depending on
+  checkout-local permission bits that Git does not record, so the rollback
+  byte/mode control tests the repository content rather than a shared-machine
+  umask. The wave-25 verifier/integration audit rebuild test now declares its
+  history precondition: when the wave-24/wave-25 objects or the wave-25 remote
+  ref are absent it skips with a stated reason instead of failing as a stale
+  artifact; when they are present it still recomputes and compares the committed
+  audit byte for byte. Neither change weakens an assertion in a complete clone.
+- **Still negative and still open.** The intermediate red hosted runs named by
+  the independent verifier are not yet byte-stored in this tree, so the wave-27
+  precursor-red evidence gap remains open. The exact-final-head alignment is not
+  repaired into publication evidence by this lane. No release/HF artifact was
+  rebuilt, no upload command was run, and no owner choice or publication state
+  is advanced.
+- **Validation boundary.** The lane validation is generated-output freshness,
+  focused tests for the intake/binding, the single rollback-control test, the
+  single history-aware audit rebuild test, and the revenue-field census tier. It
+  is not broad validation and does not validate the whole repository or any
+  other commit.
+
+Reversal clause: delete this entry and revert the lane commit, removing the
+wave-27 terminal-green intake, exact-final-head/preflight ancestor-lag binding,
+downstream-evidence registration and the two machine-test provenance repairs.
+Reversal does not erase or rewrite the historical fact of any hosted run, does
+not validate or invalidate any wave, and performs no release, tag, upload,
+publication or pull-request action.

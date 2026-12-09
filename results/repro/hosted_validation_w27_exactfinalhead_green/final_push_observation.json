@@ -1,0 +1,220 @@
+{
+ "what": "GitHub Actions runs of one commit as returned by the REST API, listed by commit id; runs of other commits are not listed",
+ "repository": "caiotheodoro/malha",
+ "workflow_file": ".github/workflows/repro.yml",
+ "observed_at_utc": "2026-12-09T03:20:10Z",
+ "wave": null,
+ "commit": "758b382ee96fedc8392300fed3824c673b568267",
+ "branch": "hillclimb/w27-integrated-malha",
+ "remote_head_of_branch_at_observation": "758b382ee96fedc8392300fed3824c673b568267",
+ "pinned_run_id": 48192175921,
+ "runs": [
+  {
+   "id": 48192175921,
+   "name": "repro",
+   "path": ".github/workflows/repro.yml",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "head_branch": "hillclimb/w27-integrated-malha",
+   "head_sha": "758b382ee96fedc8392300fed3824c673b568267",
+   "run_number": 455,
+   "run_attempt": 1,
+   "created_at": "2026-12-09T00:01:30Z",
+   "updated_at": "2026-12-09T01:01:37Z",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/48192175921",
+   "jobs": [
+    {
+     "name": "fresh-clone-tex",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-09T00:01:33Z",
+     "completed_at": "2026-12-09T01:01:36Z",
+     "runner_os_label": "ubuntu-22.04",
+     "steps": [
+      {
+       "name": "Set up job",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Run actions/checkout@v4",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Run astral-sh/setup-uv@v6",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Pinned micromamba archive cache (availability only)",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "TeX Live and poppler from the distribution (no recommends, as on the machine that wrote the manifest)",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Bootstrap (locked env + pinned Tesseract 5)",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "every step of the extended tier, then arxiv-check and paper-preflight-check",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Job summary (step table, failing and skipped tests by name)",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Upload validation receipt, JUnit report and step logs",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Upload infrastructure-incomplete receipt and bootstrap log",
+       "status": "completed",
+       "conclusion": "skipped"
+      },
+      {
+       "name": "Post Pinned micromamba archive cache (availability only)",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Post Run astral-sh/setup-uv@v6",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Post Run actions/checkout@v4",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Complete job",
+       "status": "completed",
+       "conclusion": "success"
+      }
+     ]
+    },
+    {
+     "name": "fresh-clone",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-09T00:01:33Z",
+     "completed_at": "2026-12-09T00:36:22Z",
+     "runner_os_label": "ubuntu-24.04",
+     "steps": [
+      {
+       "name": "Set up job",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Run actions/checkout@v4",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Run astral-sh/setup-uv@v6",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Pinned micromamba archive cache (availability only)",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Bootstrap (locked env + pinned Tesseract 5)",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "lint, tests, privacy, provenance, frozen gate, rebuild byte-identity, pool sample, export/realism/missing-cells checks",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Job summary (step table, failing and skipped tests by name)",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Upload validation receipt, JUnit report and step logs",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Upload infrastructure-incomplete receipt and bootstrap log",
+       "status": "completed",
+       "conclusion": "skipped"
+      },
+      {
+       "name": "Post Pinned micromamba archive cache (availability only)",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Post Run astral-sh/setup-uv@v6",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Post Run actions/checkout@v4",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Complete job",
+       "status": "completed",
+       "conclusion": "success"
+      }
+     ]
+    }
+   ],
+   "artifacts": [
+    {
+     "id": 16236296597,
+     "name": "validation-receipt-full-758b382ee96fedc8392300fed3824c673b568267",
+     "size_in_bytes": 93242,
+     "expired": false,
+     "digest": "sha256:f5c3c9eb51283c3bcd89cd016a775526703095d396adebaa094ba6adaa780e28"
+    },
+    {
+     "id": 16234337606,
+     "name": "validation-receipt-758b382ee96fedc8392300fed3824c673b568267",
+     "size_in_bytes": 91529,
+     "expired": false,
+     "digest": "sha256:6d0d795f685844770c716bb25adf683d91f2b3ce54cbda72e371cd29f987544d"
+    }
+   ],
+   "jobs_observed": true
+  }
+ ],
+ "receipts": [
+  {
+   "path": "github_actions_receipt.json",
+   "run_id": 48192175921,
+   "artifact": "validation-receipt-758b382ee96fedc8392300fed3824c673b568267",
+   "artifact_zip_digest": "sha256:6d0d795f685844770c716bb25adf683d91f2b3ce54cbda72e371cd29f987544d",
+   "sha256": "3565bbc0a825c9daf0871d26027d44112033280b1d891eb20aee06eeb5ec7834"
+  },
+  {
+   "path": "github_actions_full_receipt.json",
+   "run_id": 48192175921,
+   "artifact": "validation-receipt-full-758b382ee96fedc8392300fed3824c673b568267",
+   "artifact_zip_digest": "sha256:f5c3c9eb51283c3bcd89cd016a775526703095d396adebaa094ba6adaa780e28",
+   "sha256": "d5d877b212b7e10d6d73524c93cf93ffebb7b154c1dc0b314393052ebff4dd72"
+  }
+ ],
+ "notes": [],
+ "privacy_redaction": "e-mail addresses in this selected API observation are redacted; validation receipt files themselves are stored byte-for-byte"
+}

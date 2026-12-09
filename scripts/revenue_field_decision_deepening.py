@@ -56,6 +56,7 @@ reader in the D124 list. No number is typed here.
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import importlib.util
 import json
@@ -900,9 +901,42 @@ def _manifest(root: Path) -> dict[str, tuple]:
     return out
 
 
+@functools.lru_cache(maxsize=1)
+def _git_index_file_modes() -> dict[str, int]:
+    """The executable bit git itself records, without checkout-specific permission bits.
+
+    Git does not record group-writable or umask-dependent mode bits. A scratch copy used
+    for a byte/mode rollback control therefore starts at the canonical index mode rather
+    than at whatever mode a particular checkout happened to carry.
+    """
+    out = subprocess.run(
+        ["git", "ls-files", "-s"], cwd=REPO, capture_output=True, text=True, check=True
+    ).stdout
+    modes: dict[str, int] = {}
+    for line in out.splitlines():
+        meta, path = line.split("\t", 1)
+        modes[path] = 0o755 if meta.split(None, 1)[0] == "100755" else 0o644
+    return modes
+
+
+def _canonicalize_copy_modes(root: Path) -> None:
+    modes = _git_index_file_modes()
+    for dirpath, dirs, files in os.walk(root, followlinks=False):
+        for name in sorted(dirs + files):
+            path = Path(dirpath) / name
+            if path.is_symlink():
+                continue
+            if path.is_dir():
+                path.chmod(0o755)
+            else:
+                rel = path.relative_to(root).as_posix()
+                path.chmod(modes.get(rel, 0o644))
+
+
 def _copy(O, scratch: Path, name: str) -> Path:
     root = O.make_variant(scratch / name, [])
     shutil.copytree(REPO / O.DRAFT, root / O.DRAFT)
+    _canonicalize_copy_modes(root)
     return root
 
 

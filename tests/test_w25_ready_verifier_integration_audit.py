@@ -37,6 +37,11 @@ def committed() -> dict:
 
 @pytest.fixture(scope="module")
 def rebuilt() -> dict:
+    history_available = M.git_ok("merge-base", "--is-ancestor", M.WAVE24_HEAD, M.AUDITED_HEAD) and M.git_ok(
+        "rev-parse", "--verify", f"origin/{M.BRANCH}"
+    )
+    if not history_available:
+        pytest.skip("the audit rebuild needs the wave-24/wave-25 objects and the w25 integrated remote ref")
     return json.loads(M.outputs()[M.RECORD])
 
 

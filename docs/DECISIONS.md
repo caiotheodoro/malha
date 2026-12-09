@@ -28111,9 +28111,12 @@ replication debt, publication debt or arXiv debt.
 - **Focused validation.** `uv run --no-sync python
   scripts/w29_owner_decision_packets.py --check`, the same script's `verify`, and
   `uv run --no-sync python -m pytest -q tests/test_w29_owner_decision_packets.py`
-  passed in this worker checkout, with the frozen, append-only and
-  decision-metadata gates. This is focused evidence only, not broad validation of
-  the worker head.
+  passed in this worker checkout, with the append-only and decision-metadata
+  gates. `scripts/frozen_base.py gate` exits 1 on this worker head with STALE:
+  the wave-28 integrated head is in its history and the base record ends at wave
+  27; advancing that record is the integrator's step and is not taken here. The
+  lane's diff against the wave-28 head touches no frozen path. This is focused
+  evidence only, not broad validation of the worker head.
 
 Reversal clause: delete this entry and remove
 `scripts/w29_owner_decision_packets.py`,

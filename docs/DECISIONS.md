@@ -27469,3 +27469,67 @@ script and tests. Reversal does not erase or rewrite the historical fact of the
 hosted runs, does not make either red run green, does not extend the green run
 beyond its exact head, does not close or validate any wave, and performs no
 release, tag, upload, publication or pull-request action.
+
+## D365 — wave-27 worker repro ledger — POST HOC: the ten worker-branch `repro` rows omitted by the finisher report are harvested as negative/incomplete evidence, with the exact API conclusion split machine-visible and a successor-report lint against erasure or greenwashing (2026-12-09)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider or model was called, no owner
+decision, human adjudication, attestation, external-evidence capture, tag,
+upload, publication, arXiv submission or pull request was made, and no
+registered point, interval, decision or scientific status changes. This entry
+does not close wave 17, wave 26, wave 27, release ordering, container
+reproduction debt, third-party or independent-operator replication debt, owner
+evidence debt or false-positive adjudication debt.
+
+- **Finding addressed.** Wave-27 verifier nonblocking finding 4 states that the
+  worker-branch `repro` runs are absent from the finisher report. A normalized
+  copy of that report is machine-checked in
+  `results/repro/w27_worker_repro_failures/WORKER_REPRO_FAILURE_REPORT_CASCADE.json`:
+  none of the ten harvested worker-run ids appears in it. The external report
+  is not edited in place.
+- **Harvested negative evidence.** `scripts/w27_worker_repro_failure_cascade.py collect`
+  made one immutable GitHub Actions control-plane harvest of the ten
+  pinned worker branches. It stored run/job/artifact facts and extracted only
+  digest-verified public `validation_receipt.json` bytes under
+  `results/repro/w27_worker_repro_failures/`. Raw artifact zips and job logs
+  are not committed. No secret-shaped byte string was accepted.
+- **Exact conclusion refinement.** The harvested API facts in
+  `results/repro/w27_worker_repro_failures/WORKER_REPRO_FAILURE_LEDGER.json`
+  are exact: nine worker runs completed with conclusion `failure`, one worker
+  run completed with conclusion `cancelled`, and none is green. This refines
+  the verifier's exact wording without weakening its substantive omission
+  finding: the cancellation is not success or complete validation evidence.
+  The cancelled container-worker run stopped before validation, has no
+  receipt, and is not the branch-tip commit; the tip commit carries a skip-CI
+  marker, so the harvest contains no exact-tip `repro` run for that branch.
+- **Classification boundary.** Failure-cause labels in the ledger are lexical
+  groups over exact failing-test names and stored receipts; they are not
+  root-cause adjudication. The rows are evidence about worker branches and
+  their commits only. They neither validate nor invalidate the separate green
+  hosted run of the wave-27 integrated head, and that green run does not
+  erase them.
+- **Successor-report cascade.** The generated document
+  `docs/W27_WORKER_REPRO_FAILURE_CASCADE.md` and machine control require a
+  successor document to cite the ledger, state the exact failure/cancellation
+  split, name the cancelled run, preserve the no-green worker state, and keep
+  the integrated-head boundary. The lint refuses missing citations, missing
+  exact counts, unqualified all-ten-failure exact claims, worker-green
+  erasure, claims that worker failures invalidate the integrated green row,
+  and closure overclaims. It is a reporting tripwire, not a scientific
+  adjudicator.
+- **Validation boundary.** The lane check is offline after collection:
+  `scripts/w27_worker_repro_failure_cascade.py check` recomputes the ledger,
+  rendered document, control and stored receipt hashes without network. It is
+  focused evidence only and not a broad validation of this later commit.
+
+Reversal clause: delete this entry and remove
+`scripts/w27_worker_repro_failure_cascade.py`, its focused tests,
+`docs/W27_WORKER_REPRO_FAILURE_CASCADE.md` and
+`results/repro/w27_worker_repro_failures/`. Reversal does not erase or rewrite
+the historical fact of GitHub-hosted worker runs, artifacts or conclusions;
+does not make any cancelled or failed run green; does not close or validate
+any wave; does not execute reproduction or an experiment; does not adjudicate
+a false positive or make an owner decision; and performs no release, tag,
+upload, publication or pull-request action.

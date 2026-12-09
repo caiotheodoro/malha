@@ -104,7 +104,7 @@
  "inputs_sha256": {
   ".zenodo.json": "86b89210a43dc7aaf149beda68052cf4571ce9961af37573dbc1af9807d71afd",
   "CITATION.cff": "cfb3fa0611aec5ef48038795f47d89ef36776a53dd15cb26d30bb63114b7632f",
-  "Makefile": "f53c53f6b26dae4916ea1c499f096afa9706ed8c5f0cc05abea835bd2b89df6a",
+  "Makefile": "dd4d3e4a5bee828f5adbc4a09ecf55b2dbd2d2509d941eba17e6424133baa5c8",
   "docs/HF_UPLOAD_RUNBOOK.md": "e018d2d2311133d9153af49737a4f4e97b1638b52f6954264b1441d597c5518d",
   "docs/W14_FP_ADJUDICATION_GUARD_REPORT.md": "4a5a48b8fcc1cdeee5ba0843ae11d18a3fab01083d0ccaf2199fe1c8f3327728",
   "migration/revenue_field_draft/DECISION_PACKAGE.json": "81563497cc51702be1b577f242f3467f4892d3a48725df25860cae81189bf35a",
@@ -113,7 +113,7 @@
   "results/provenance/prereg_v3_execution_pack.json": "a3da54bb0610caf4d9ec7f03ca21f06489111becca90ad9152842893dcd01099",
   "results/provenance/prereg_v3_owner_execution_packet.json": "14ad8e69b0c56fdaf576fdb4295950a4e062f8cd187a7c946f2f2a46bc386d06",
   "results/revenue_field_cascade/cascade.json": "4e3a9c5fc6679aa85c9f1a3b573aa9e9165a3b6028be01112020ebe67ef1a497",
-  "results/revenue_field_execution/execution.json": "3b66485ece45995cf56460a4b1ecf35ab47e9b17c8f4e6aefe210102b87c6f04",
+  "results/revenue_field_execution/execution.json": "74d77dc735e76f3f546305cded974d5047be8e15c603aa911f2e83041c3d2951",
   "results/v22/fp_audit/execution/OWNER_DECISION.template.json": "d155d18c649528d6b92f54f96e6acfdf8d4b040c7a70193ad7f7433832143012",
   "results/v22/h5_decomposition.json": "c650e75bbb0ee2c78c2d1e11efd9981dbfbe3c46c621b194b48d65c5a909c3c0",
   "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json": "5f2a2a970c9667f4b0b365cfdb1aae7d752ed4e54443921a4bdbd8f08e900aa9",
@@ -567,13 +567,13 @@
      "sha256": "4a5a48b8fcc1cdeee5ba0843ae11d18a3fab01083d0ccaf2199fe1c8f3327728"
     },
     {
-     "bytes": 129214,
+     "bytes": 129621,
      "exists": true,
      "expected": "present",
      "path": "Makefile",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "current wiring of `make fp-close`",
-     "sha256": "f53c53f6b26dae4916ea1c499f096afa9706ed8c5f0cc05abea835bd2b89df6a"
+     "sha256": "dd4d3e4a5bee828f5adbc4a09ecf55b2dbd2d2509d941eba17e6424133baa5c8"
     },
     {
      "exists": false,
@@ -2319,6 +2319,7 @@
       "results/v23_h5_measurement_depth/measurement_depth.json",
       "results/v25_owner_fp_hf_endgame/ENDGAME_BINDER.json",
       "results/v26_owner_fp_execution_barrier/EXECUTION_BARRIER_HARNESS.json",
+      "results/v28_owner_fp_externaldecision_preconditions/EXTERNALDECISION_PRECONDITIONS.json",
       "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
       "results/v3x_seed521/OWNER_PACKAGE.json",
       "results/v3x_seed521/OWNER_REHEARSAL.json",
@@ -2569,22 +2570,22 @@
    ],
    "exact_artifacts": [
     {
-     "bytes": 41856,
+     "bytes": 41950,
      "exists": true,
      "expected": "present",
      "path": "results/revenue_field_execution/execution.json",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "execution consequences and transcripts of the revenue-field choice",
-     "sha256": "3b66485ece45995cf56460a4b1ecf35ab47e9b17c8f4e6aefe210102b87c6f04"
+     "sha256": "74d77dc735e76f3f546305cded974d5047be8e15c603aa911f2e83041c3d2951"
     },
     {
-     "bytes": 22010,
+     "bytes": 22102,
      "exists": true,
      "expected": "present",
      "path": "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "human rendering of execution consequences",
-     "sha256": "303923f1d61cd9fba6101ff2ee2c28cdb0645fd23eff991911bc751932f633a7"
+     "sha256": "1181642ec4aadb4853c3daee362c598d03097c625b162b4849861b283a762dbe"
     },
     {
      "bytes": 27108,
@@ -2638,7 +2639,7 @@
      "path": "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "decision deepening",
-     "sha256": "7576d0af66b815808a395a9b5214ba7c892290f29d0374c306a659a214b1e96c"
+     "sha256": "81ec31a617d1b891fafdd25daa778f3125a7d8b50c8b092d1791c7e87e99ce7b"
     },
     {
      "bytes": 32034,
@@ -2650,13 +2651,13 @@
      "sha256": "1a0734a8d28e1cc80469699ca02752c6e12d63e205548d62d56e61fb4361cc07"
     },
     {
-     "bytes": 16631,
+     "bytes": 16681,
      "exists": true,
      "expected": "present",
      "path": "docs/REVENUE_FIELD_MIGRATION_REHEARSAL.md",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "migration rehearsal",
-     "sha256": "7af8a52424187519f6fb8d44a238bdf614dd773d6418d68f44a1269b53bd3e75"
+     "sha256": "d1a8f94e33a439b4b23840909a1cb28f7c139442e7b2934eb627df396bf0e467"
     },
     {
      "exists": false,

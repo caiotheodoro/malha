@@ -90,6 +90,11 @@ SECRET_PATTERNS = [
     rb"BEGIN [A-Z ]*PRIVATE KEY",
 ]
 
+# API metadata is stored in privacy-normalized form. Artifact zips remain byte-for-byte
+# downloads; JSON metadata is evidence of run/job/artifact state, not a byte-preservation
+# substitute for the zip, so mailbox-shaped strings are redacted before writing.
+API_EMAIL_RE = re.compile(rb"(?<![A-Za-z0-9._%+\-/])[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}\b")
+
 
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
@@ -116,6 +121,10 @@ def write_bytes_atomic(path: Path, data: bytes) -> None:
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_bytes(data)
     os.replace(tmp, path)
+
+
+def normalized_api_bytes(data: bytes) -> bytes:
+    return API_EMAIL_RE.sub(b"[email-redacted]", data)
 
 
 def gh_api_bytes(endpoint: str) -> bytes:
@@ -147,9 +156,9 @@ def collect() -> int:
         run = gh_api_json(f"repos/{REPO}/actions/runs/{rid}")
         jobs = gh_api_json(f"repos/{REPO}/actions/runs/{rid}/jobs")
         arts = gh_api_json(f"repos/{REPO}/actions/runs/{rid}/artifacts")
-        write_bytes_atomic(API_DIR / f"run{rid}.json", json_bytes(run))
-        write_bytes_atomic(API_DIR / f"run{rid}_jobs.json", json_bytes(jobs))
-        write_bytes_atomic(API_DIR / f"run{rid}_artifacts.json", json_bytes(arts))
+        write_bytes_atomic(API_DIR / f"run{rid}.json", normalized_api_bytes(json_bytes(run)))
+        write_bytes_atomic(API_DIR / f"run{rid}_jobs.json", normalized_api_bytes(json_bytes(jobs)))
+        write_bytes_atomic(API_DIR / f"run{rid}_artifacts.json", normalized_api_bytes(json_bytes(arts)))
         for tier, aid in sorted(row["artifacts"].items()):
             data = gh_api_bytes(f"repos/{REPO}/actions/artifacts/{aid}/zip")
             if not data.startswith(b"PK"):
@@ -500,7 +509,7 @@ Canonical hosted receipt slots installed by the strict fetch:
 
 ## Hosted evidence made durable
 
-Red intermediate runs {red_ids} and green run `{GREEN_RUN}` are named here with their stored artifact zips. The zips are byte-for-byte GitHub artifact downloads; their API digests match the stored zip SHA-256 values in `CASCADE.json`. The green receipt bytes are not duplicated as loose JSON in this directory because the two canonical slot files are the receipt-byte copies; duplicating them here would make the slot provenance gate read the slots as moved evidence.
+Red intermediate runs {red_ids} and green run `{GREEN_RUN}` are named here with their stored artifact zips. The zips are byte-for-byte GitHub artifact downloads; their API digests match the stored zip SHA-256 values in `CASCADE.json`. API JSON metadata is privacy-normalized for mailbox-shaped strings before storage; the zips are the byte-preservation evidence. The green receipt bytes are not duplicated as loose JSON in this directory because the two canonical slot files are the receipt-byte copies; duplicating them here would make the slot provenance gate read the slots as moved evidence.
 
 | run | head | classification | run status/conclusion | tier | zip SHA-256 | receipt SHA-256 | collected | passed | failed | errors | skipped |
 |---|---|---|---|---|---|---|---:|---:|---:|---:|---:|

@@ -33,7 +33,7 @@ Canonical hosted receipt slots installed by the strict fetch:
 
 ## Hosted evidence made durable
 
-Red intermediate runs 48163460750, 48176237659 and green run `48192175921` are named here with their stored artifact zips. The zips are byte-for-byte GitHub artifact downloads; their API digests match the stored zip SHA-256 values in `CASCADE.json`. The green receipt bytes are not duplicated as loose JSON in this directory because the two canonical slot files are the receipt-byte copies; duplicating them here would make the slot provenance gate read the slots as moved evidence.
+Red intermediate runs 48163460750, 48176237659 and green run `48192175921` are named here with their stored artifact zips. The zips are byte-for-byte GitHub artifact downloads; their API digests match the stored zip SHA-256 values in `CASCADE.json`. API JSON metadata is privacy-normalized for mailbox-shaped strings before storage; the zips are the byte-preservation evidence. The green receipt bytes are not duplicated as loose JSON in this directory because the two canonical slot files are the receipt-byte copies; duplicating them here would make the slot provenance gate read the slots as moved evidence.
 
 | run | head | classification | run status/conclusion | tier | zip SHA-256 | receipt SHA-256 | collected | passed | failed | errors | skipped |
 |---|---|---|---|---|---|---|---:|---:|---:|---:|---:|

@@ -4,7 +4,7 @@
  "wave": "w27",
  "generator": {
   "path": "results/ci/w27_exacthead_receipts_cascade/exacthead_receipts_cascade.py",
-  "sha256": "de9f8def127647854b8eabb00e87d712e8e4badc86cb8e3c14741fb64f27aeee"
+  "sha256": "5fd83200ce4adb092c5892b2b6cf0e5faa8d839ad5c59c52c1199e450e3d8013"
  },
  "exact_green_subject": {
   "commit": "758b382ee96fedc8392300fed3824c673b568267",
@@ -93,7 +93,7 @@
    "api": {
     "run": {
      "path": "results/ci/w27_exacthead_receipts_cascade/api/run48163460750.json",
-     "sha256": "6e5180fff58bb18198bd8143b65e83c9d9aecb2f6eb3cb6d7128bd6a8e1d1b6f"
+     "sha256": "c0fa14ecfd298fe0e0d12dd8d0043f9a2718242baac217ef96fe3ab354274596"
     },
     "jobs": {
      "path": "results/ci/w27_exacthead_receipts_cascade/api/run48163460750_jobs.json",
@@ -227,7 +227,7 @@
    "api": {
     "run": {
      "path": "results/ci/w27_exacthead_receipts_cascade/api/run48176237659.json",
-     "sha256": "c29b986425fafdb7b4e5b2db9b3a8912a9b44f9aa7f12134479de5c40f1af092"
+     "sha256": "30ad956ff4060abec0c8d9de6497f1681316e415a7d20150e6d0f2a40a4d5583"
     },
     "jobs": {
      "path": "results/ci/w27_exacthead_receipts_cascade/api/run48176237659_jobs.json",
@@ -361,7 +361,7 @@
    "api": {
     "run": {
      "path": "results/ci/w27_exacthead_receipts_cascade/api/run48192175921.json",
-     "sha256": "35272217b542eacb7c78b65d568845a02b84273db137b38d4111a5998ad901b5"
+     "sha256": "f7921c67fa6e08d5230a5fb9a00a1d8cdd7a2499cb09769d063764944cbb6a50"
     },
     "jobs": {
      "path": "results/ci/w27_exacthead_receipts_cascade/api/run48192175921_jobs.json",

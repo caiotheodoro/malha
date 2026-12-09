@@ -51,7 +51,7 @@
   },
   "execution_proof": {
    "path": "results/repro/thirdparty_execution_proof/THIRD_PARTY_EXECUTION_PROOF.json",
-   "sha256": "d6ff324f4d60f03d25fbc1166654947612a0a638a0023a6886f965b93ddbb921",
+   "sha256": "56338bce60ca92e6e9e1995be934ea998ca8d5bd0b74441e5fd2eb2742de73ef",
    "bytes": 6885,
    "schema": "malha.thirdparty_execution_proof/1",
    "decision": "D312",

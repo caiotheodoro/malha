@@ -14,8 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-import owner_fp_externaldecision_preconditions as pre
 import owner_fp_execution_barrier_harness as barrier
+import owner_fp_externaldecision_preconditions as pre
 
 REPORT = json.loads((ROOT / pre.REPORT_REL).read_text())
 DOC = (ROOT / pre.DOC_REL).read_text()

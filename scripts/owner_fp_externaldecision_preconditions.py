@@ -123,7 +123,7 @@ def load_inputs() -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
     # First force the two immediate ancestors through their owning deterministic
     # builders. The other inputs are byte-pinned design inputs, not re-executed
     # current-state evidence.
-    orch_obj, orch_raw = read_json_bytes(INPUTS["endgame_orchestration"])
+    orch_obj, _orch_raw = read_json_bytes(INPUTS["endgame_orchestration"])
     if orch_obj != orch.build():
         raise SystemExit(
             f"upstream {INPUTS['endgame_orchestration']} is stale; repair it with {orch.SCRIPT}, never by hand"
@@ -352,8 +352,8 @@ def evaluate_hash_manifest(contract: dict[str, Any], manifest: Any) -> dict[str,
     if row is not None and isinstance(manifest, dict):
         expected_slots = set(barrier.required_slots_for_gate(row, gate)) if gate in OWNER_GATES else set()
         expected_atts = set(required_attestations(row, gate)) if gate in OWNER_GATES else set()
-        supplied_slot_keys = set((manifest.get("slot_hashes") or {})) if isinstance(manifest.get("slot_hashes"), dict) else set()
-        supplied_att_keys = set((manifest.get("attestation_hashes") or {})) if isinstance(manifest.get("attestation_hashes"), dict) else set()
+        supplied_slot_keys = set(manifest.get("slot_hashes") or {}) if isinstance(manifest.get("slot_hashes"), dict) else set()
+        supplied_att_keys = set(manifest.get("attestation_hashes") or {}) if isinstance(manifest.get("attestation_hashes"), dict) else set()
         for code, extra, missing in (
             ("PM10", sorted(supplied_slot_keys - expected_slots), sorted(expected_slots - supplied_slot_keys)),
         ):
@@ -1048,7 +1048,7 @@ def mutation_report(report: dict[str, Any], kind: str) -> dict[str, Any]:
         row = next(row for row in bad["external_decision_dependency_matrix"] if row["id"] == "wave17_candidate_push")
         row["closes_wave17"] = True
     elif kind == "human_attestation_machine_proved":
-        first = sorted(bad["semantic_reference_definitions"]["attestation_definitions"])[0]
+        first = min(bad["semantic_reference_definitions"]["attestation_definitions"])
         bad["semantic_reference_definitions"]["attestation_definitions"][first]["fact_class"] = "machine_proved"
     else:
         raise AssertionError(kind)

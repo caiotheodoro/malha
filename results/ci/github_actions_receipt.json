@@ -2,8 +2,9 @@
  "what": "every validation step run separately at one commit; see scripts/ci_validate.py",
  "decision": "D080",
  "tier": "extended",
- "commit": "0d78a2977afaf09c48485dce5662f7580710f746",
- "content_tree_sha256": "c5f4bb236b8f26323ce8d7419e407d50761a3527367671113de53cb5bf15001d",
+ "commit": "758b382ee96fedc8392300fed3824c673b568267",
+ "validation_run_id": "ci-2385-cbdf7614980a",
+ "content_tree_sha256": "a763af285307212c702ee3261eeef9eeaf3bce6ecaeb567a24511090e666f427",
  "content_tree_excludes": "results/ci/",
  "tree_clean_before": true,
  "tree_clean_after": true,
@@ -21,11 +22,11 @@
   "tectonic": null
  },
  "frozen_base": {
-  "ref": "hillclimb/w15-integrated-malha",
-  "commit": "00df87dc626cf1664900e883d12614b96ff67a0e",
+  "ref": "hillclimb/w26-integrated-malha",
+  "commit": "537ea1fefc3de9433682fb43659dba851e30799f",
   "role": "previous_integrated_head",
   "source": "results/provenance/frozen_bases.json",
-  "source_sha256": "06646cc43bfd39c2041cc627ebac02c8f54507c21b669c32a6501336999c9741",
+  "source_sha256": "e8317c8e59fb1ca4f8c81b74b2036c2ec316a5e08e532533a895f689f9e82922",
   "chain": [
    {
     "ref": "v22-exploratory-snapshot",
@@ -106,6 +107,61 @@
     "ref": "hillclimb/w15-integrated-malha",
     "wave": 15,
     "commit": "00df87dc626cf1664900e883d12614b96ff67a0e"
+   },
+   {
+    "ref": "hillclimb/w16-integrated-malha",
+    "wave": 16,
+    "commit": "b881778410975b6e172cf2c6d17b8ab668ac1cb4"
+   },
+   {
+    "ref": "hillclimb/w17-integrated-malha",
+    "wave": 17,
+    "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495"
+   },
+   {
+    "ref": "hillclimb/w18-integrated-malha",
+    "wave": 18,
+    "commit": "911a404e1a251889a5eb555436d31235933eef99"
+   },
+   {
+    "ref": "hillclimb/w19-integrated-malha",
+    "wave": 19,
+    "commit": "12434422b230c4c2fd244ee0775c91ddc9e9e42e"
+   },
+   {
+    "ref": "hillclimb/w20-integrated-malha",
+    "wave": 20,
+    "commit": "d05f21e5daa9a988e6922c06ee51b2946735e984"
+   },
+   {
+    "ref": "hillclimb/w21-integrated-malha",
+    "wave": 21,
+    "commit": "16671503b1ac61336ab27584fafa1973010d8dcc"
+   },
+   {
+    "ref": "hillclimb/w22-integrated-malha",
+    "wave": 22,
+    "commit": "76a3876505b24e3b76c41c9696735d62ab21eb9f"
+   },
+   {
+    "ref": "hillclimb/w23-integrated-malha",
+    "wave": 23,
+    "commit": "811a912bd6594648034bf5be738e4c2973ff6bb4"
+   },
+   {
+    "ref": "hillclimb/w24-integrated-malha",
+    "wave": 24,
+    "commit": "b19087098e62f84b787a640edf77c242f09b812b"
+   },
+   {
+    "ref": "hillclimb/w25-integrated-malha",
+    "wave": 25,
+    "commit": "888beb69f653aeb1b3b4a30112df14af17df563c"
+   },
+   {
+    "ref": "hillclimb/w26-integrated-malha",
+    "wave": 26,
+    "commit": "537ea1fefc3de9433682fb43659dba851e30799f"
    }
   ]
  },
@@ -122,10 +178,10 @@
    "command": "uv run pytest --junitxml=results/generated/ci/logs/junit.xml",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 1178,
+   "seconds": 1374,
    "tests": {
-    "collected": 2691,
-    "passed": 2689,
+    "collected": 3367,
+    "passed": 3364,
     "failed": [],
     "errors": [],
     "skipped": [
@@ -136,6 +192,10 @@
      {
       "test": "tests.test_h5_wording_qualification::test_the_committed_pdf_carries_the_qualification",
       "reason": "pdftotext is not on this machine: the PDF is not read here; make arxiv-check compares the committed PDF with the source"
+     },
+     {
+      "test": "tests.test_paper_preflight::test_figure_5_pdf_has_embedded_truetype_outlines_and_no_type3_font",
+      "reason": "pdffonts is not on this machine: the figure fonts are not read here; make paper-preflight-check reads them where poppler-utils is installed"
      }
     ],
     "messages": {}
@@ -146,49 +206,49 @@
    "command": "make privacy-gate",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 18
+   "seconds": 20
   },
   {
    "step": "provenance_gate",
    "command": "make provenance-gate",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 16
+   "seconds": 18
   },
   {
    "step": "frozen_gate",
    "command": "make frozen-gate",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 2
+   "seconds": 3
   },
   {
    "step": "repro_v22",
    "command": "make repro-v22",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 346
+   "seconds": 338
   },
   {
    "step": "repro_pool_sample",
    "command": "make repro-pool",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 20
+   "seconds": 18
   },
   {
    "step": "export_check",
    "command": "make export-check",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 19
+   "seconds": 21
   },
   {
    "step": "realism_check",
    "command": "make realism-check",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 185
+   "seconds": 183
   },
   {
    "step": "missing_cells_plan_check",
@@ -209,14 +269,14 @@
    "command": "make ci-final-head-check",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 0
+   "seconds": 1
   },
   {
    "step": "lane_check_tier",
    "command": "make lane-check-tier",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 28
+   "seconds": 79
   }
  ],
  "failing_tests": [],
@@ -228,6 +288,10 @@
   {
    "test": "tests.test_h5_wording_qualification::test_the_committed_pdf_carries_the_qualification",
    "reason": "pdftotext is not on this machine: the PDF is not read here; make arxiv-check compares the committed PDF with the source"
+  },
+  {
+   "test": "tests.test_paper_preflight::test_figure_5_pdf_has_embedded_truetype_outlines_and_no_type3_font",
+   "reason": "pdffonts is not on this machine: the figure fonts are not read here; make paper-preflight-check reads them where poppler-utils is installed"
   }
  ],
  "steps_not_passed": [],

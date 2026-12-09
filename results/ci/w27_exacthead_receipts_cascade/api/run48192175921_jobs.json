@@ -1,0 +1,277 @@
+{
+ "total_count": 2,
+ "jobs": [
+  {
+   "id": 147922566992,
+   "run_id": 48192175921,
+   "workflow_name": "repro",
+   "head_branch": "hillclimb/w27-integrated-malha",
+   "run_url": "https://api.github.com/repos/caiotheodoro/malha/actions/runs/48192175921",
+   "run_attempt": 1,
+   "node_id": "CR_kwDOV5YYZs8AAAAicN8_UA",
+   "head_sha": "758b382ee96fedc8392300fed3824c673b568267",
+   "url": "https://api.github.com/repos/caiotheodoro/malha/actions/jobs/147922566992",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/48192175921/job/147922566992",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-09T00:01:31Z",
+   "started_at": "2026-12-09T00:01:33Z",
+   "completed_at": "2026-12-09T01:01:36Z",
+   "name": "fresh-clone-tex",
+   "steps": [
+    {
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 1,
+     "started_at": "2026-12-09T00:01:34Z",
+     "completed_at": "2026-12-09T00:01:35Z"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 2,
+     "started_at": "2026-12-09T00:01:35Z",
+     "completed_at": "2026-12-09T00:01:52Z"
+    },
+    {
+     "name": "Run astral-sh/setup-uv@v6",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 3,
+     "started_at": "2026-12-09T00:01:52Z",
+     "completed_at": "2026-12-09T00:01:55Z"
+    },
+    {
+     "name": "Pinned micromamba archive cache (availability only)",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 4,
+     "started_at": "2026-12-09T00:01:55Z",
+     "completed_at": "2026-12-09T00:01:55Z"
+    },
+    {
+     "name": "TeX Live and poppler from the distribution (no recommends, as on the machine that wrote the manifest)",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 5,
+     "started_at": "2026-12-09T00:01:55Z",
+     "completed_at": "2026-12-09T00:03:11Z"
+    },
+    {
+     "name": "Bootstrap (locked env + pinned Tesseract 5)",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 6,
+     "started_at": "2026-12-09T00:03:11Z",
+     "completed_at": "2026-12-09T00:03:19Z"
+    },
+    {
+     "name": "every step of the extended tier, then arxiv-check and paper-preflight-check",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 7,
+     "started_at": "2026-12-09T00:03:19Z",
+     "completed_at": "2026-12-09T01:01:32Z"
+    },
+    {
+     "name": "Job summary (step table, failing and skipped tests by name)",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 8,
+     "started_at": "2026-12-09T01:01:32Z",
+     "completed_at": "2026-12-09T01:01:33Z"
+    },
+    {
+     "name": "Upload validation receipt, JUnit report and step logs",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 9,
+     "started_at": "2026-12-09T01:01:33Z",
+     "completed_at": "2026-12-09T01:01:33Z"
+    },
+    {
+     "name": "Upload infrastructure-incomplete receipt and bootstrap log",
+     "status": "completed",
+     "conclusion": "skipped",
+     "number": 10,
+     "started_at": "2026-12-09T01:01:34Z",
+     "completed_at": "2026-12-09T01:01:34Z"
+    },
+    {
+     "name": "Post Pinned micromamba archive cache (availability only)",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 18,
+     "started_at": "2026-12-09T01:01:34Z",
+     "completed_at": "2026-12-09T01:01:34Z"
+    },
+    {
+     "name": "Post Run astral-sh/setup-uv@v6",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 19,
+     "started_at": "2026-12-09T01:01:34Z",
+     "completed_at": "2026-12-09T01:01:34Z"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 20,
+     "started_at": "2026-12-09T01:01:34Z",
+     "completed_at": "2026-12-09T01:01:35Z"
+    },
+    {
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 21,
+     "started_at": "2026-12-09T01:01:35Z",
+     "completed_at": "2026-12-09T01:01:35Z"
+    }
+   ],
+   "check_run_url": "https://api.github.com/repos/caiotheodoro/malha/check-runs/147922566992",
+   "labels": [
+    "ubuntu-22.04"
+   ],
+   "runner_id": 1000008331,
+   "runner_name": "GitHub Actions 1000008331",
+   "runner_group_id": 0,
+   "runner_group_name": "GitHub Actions"
+  },
+  {
+   "id": 147922567322,
+   "run_id": 48192175921,
+   "workflow_name": "repro",
+   "head_branch": "hillclimb/w27-integrated-malha",
+   "run_url": "https://api.github.com/repos/caiotheodoro/malha/actions/runs/48192175921",
+   "run_attempt": 1,
+   "node_id": "CR_kwDOV5YYZs8AAAAicN9Amg",
+   "head_sha": "758b382ee96fedc8392300fed3824c673b568267",
+   "url": "https://api.github.com/repos/caiotheodoro/malha/actions/jobs/147922567322",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/48192175921/job/147922567322",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-09T00:01:31Z",
+   "started_at": "2026-12-09T00:01:33Z",
+   "completed_at": "2026-12-09T00:36:22Z",
+   "name": "fresh-clone",
+   "steps": [
+    {
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 1,
+     "started_at": "2026-12-09T00:01:34Z",
+     "completed_at": "2026-12-09T00:01:35Z"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 2,
+     "started_at": "2026-12-09T00:01:35Z",
+     "completed_at": "2026-12-09T00:01:51Z"
+    },
+    {
+     "name": "Run astral-sh/setup-uv@v6",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 3,
+     "started_at": "2026-12-09T00:01:51Z",
+     "completed_at": "2026-12-09T00:01:53Z"
+    },
+    {
+     "name": "Pinned micromamba archive cache (availability only)",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 4,
+     "started_at": "2026-12-09T00:01:53Z",
+     "completed_at": "2026-12-09T00:01:53Z"
+    },
+    {
+     "name": "Bootstrap (locked env + pinned Tesseract 5)",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 5,
+     "started_at": "2026-12-09T00:01:53Z",
+     "completed_at": "2026-12-09T00:01:59Z"
+    },
+    {
+     "name": "lint, tests, privacy, provenance, frozen gate, rebuild byte-identity, pool sample, export/realism/missing-cells checks",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 6,
+     "started_at": "2026-12-09T00:01:59Z",
+     "completed_at": "2026-12-09T00:36:16Z"
+    },
+    {
+     "name": "Job summary (step table, failing and skipped tests by name)",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 7,
+     "started_at": "2026-12-09T00:36:16Z",
+     "completed_at": "2026-12-09T00:36:16Z"
+    },
+    {
+     "name": "Upload validation receipt, JUnit report and step logs",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 8,
+     "started_at": "2026-12-09T00:36:16Z",
+     "completed_at": "2026-12-09T00:36:18Z"
+    },
+    {
+     "name": "Upload infrastructure-incomplete receipt and bootstrap log",
+     "status": "completed",
+     "conclusion": "skipped",
+     "number": 9,
+     "started_at": "2026-12-09T00:36:18Z",
+     "completed_at": "2026-12-09T00:36:18Z"
+    },
+    {
+     "name": "Post Pinned micromamba archive cache (availability only)",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 16,
+     "started_at": "2026-12-09T00:36:18Z",
+     "completed_at": "2026-12-09T00:36:20Z"
+    },
+    {
+     "name": "Post Run astral-sh/setup-uv@v6",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 17,
+     "started_at": "2026-12-09T00:36:20Z",
+     "completed_at": "2026-12-09T00:36:20Z"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 18,
+     "started_at": "2026-12-09T00:36:20Z",
+     "completed_at": "2026-12-09T00:36:21Z"
+    },
+    {
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 19,
+     "started_at": "2026-12-09T00:36:21Z",
+     "completed_at": "2026-12-09T00:36:21Z"
+    }
+   ],
+   "check_run_url": "https://api.github.com/repos/caiotheodoro/malha/check-runs/147922567322",
+   "labels": [
+    "ubuntu-24.04"
+   ],
+   "runner_id": 1000008332,
+   "runner_name": "GitHub Actions 1000008332",
+   "runner_group_id": 0,
+   "runner_group_name": "GitHub Actions"
+  }
+ ]
+}

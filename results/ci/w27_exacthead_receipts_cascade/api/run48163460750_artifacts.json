@@ -1,0 +1,45 @@
+{
+ "total_count": 2,
+ "artifacts": [
+  {
+   "id": 16222616246,
+   "node_id": "MDg6QXJ0aWZhY3QxNjIyMjYxNjI0Ng==",
+   "name": "validation-receipt-8b65b8aefdb464fdc5a67b14a90f276346dd94b1",
+   "size_in_bytes": 302612,
+   "url": "https://api.github.com/repos/caiotheodoro/malha/actions/artifacts/16222616246",
+   "archive_download_url": "https://api.github.com/repos/caiotheodoro/malha/actions/artifacts/16222616246/zip",
+   "expired": false,
+   "digest": "sha256:414fb474503e268cc8432f858f51b7d2e12eeb582aa074092dbe1f27b8cadc8d",
+   "created_at": "2026-12-08T21:56:38Z",
+   "updated_at": "2026-12-08T21:56:38Z",
+   "expires_at": "2027-03-08T21:17:20Z",
+   "workflow_run": {
+    "id": 48163460750,
+    "repository_id": 1469454438,
+    "head_repository_id": 1469454438,
+    "head_branch": "hillclimb/w27-integrated-malha",
+    "head_sha": "8b65b8aefdb464fdc5a67b14a90f276346dd94b1"
+   }
+  },
+  {
+   "id": 16221477277,
+   "node_id": "MDg6QXJ0aWZhY3QxNjIyMTQ3NzI3Nw==",
+   "name": "validation-receipt-full-8b65b8aefdb464fdc5a67b14a90f276346dd94b1",
+   "size_in_bytes": 298419,
+   "url": "https://api.github.com/repos/caiotheodoro/malha/actions/artifacts/16221477277",
+   "archive_download_url": "https://api.github.com/repos/caiotheodoro/malha/actions/artifacts/16221477277/zip",
+   "expired": false,
+   "digest": "sha256:ec5ba0454bf5882e4c46ce1c6bf8d142beb2831c7155ed11a2d3193d453f7079",
+   "created_at": "2026-12-08T21:47:25Z",
+   "updated_at": "2026-12-08T21:47:25Z",
+   "expires_at": "2027-03-08T21:17:20Z",
+   "workflow_run": {
+    "id": 48163460750,
+    "repository_id": 1469454438,
+    "head_repository_id": 1469454438,
+    "head_branch": "hillclimb/w27-integrated-malha",
+    "head_sha": "8b65b8aefdb464fdc5a67b14a90f276346dd94b1"
+   }
+  }
+ ]
+}

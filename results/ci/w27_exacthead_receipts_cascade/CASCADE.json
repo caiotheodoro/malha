@@ -1,0 +1,506 @@
+{
+ "schema": "malha-w27-exacthead-receipts-cascade/1",
+ "lane": "ci-fetch-exacthead-receipts-cascade",
+ "wave": "w27",
+ "generator": {
+  "path": "results/ci/w27_exacthead_receipts_cascade/exacthead_receipts_cascade.py",
+  "sha256": "04c68da3b9bc17885b8c356f618a489db78f2de8dc314467b2c6e7faacc066fa"
+ },
+ "exact_green_subject": {
+  "commit": "758b382ee96fedc8392300fed3824c673b568267",
+  "branch": "hillclimb/w27-integrated-malha",
+  "run_id": 48192175921,
+  "content_tree_sha256": "a763af285307212c702ee3261eeef9eeaf3bce6ecaeb567a24511090e666f427",
+  "content_tree_sha256_recomputed": "a763af285307212c702ee3261eeef9eeaf3bce6ecaeb567a24511090e666f427",
+  "content_hash_matches": true
+ },
+ "ordering_contract": {
+  "step_1": "all non-results/ci content was committed and pushed at the exact green subject before validation",
+  "step_2": "the hosted repro workflow ran at that exact pushed commit and both jobs completed successfully",
+  "step_3": "the strict exact-closure fetch ran while local HEAD still equalled the validated commit; it verified one run, both artifact names, both zip digests, both green receipt payloads and the exact content hash before transactionally replacing stale/moved slot bytes",
+  "step_4": "this preservation commit is restricted to results/ci/, the only path excluded from the receipt content hash",
+  "step_5": "no validation claim is transferred to the preservation commit; any later source-moving head requires its own exact hosted validation before new slot evidence is fetched"
+ },
+ "cascade_state": {
+  "changed_paths_since_green_subject": [
+   "results/ci/github_actions_full_receipt.json",
+   "results/ci/github_actions_receipt.json",
+   "results/ci/github_observation.json",
+   "results/ci/w27_exacthead_receipts_cascade/CASCADE.json",
+   "results/ci/w27_exacthead_receipts_cascade/README.md",
+   "results/ci/w27_exacthead_receipts_cascade/api/run48163460750.json",
+   "results/ci/w27_exacthead_receipts_cascade/api/run48163460750_artifacts.json",
+   "results/ci/w27_exacthead_receipts_cascade/api/run48163460750_jobs.json",
+   "results/ci/w27_exacthead_receipts_cascade/api/run48176237659.json",
+   "results/ci/w27_exacthead_receipts_cascade/api/run48176237659_artifacts.json",
+   "results/ci/w27_exacthead_receipts_cascade/api/run48176237659_jobs.json",
+   "results/ci/w27_exacthead_receipts_cascade/api/run48192175921.json",
+   "results/ci/w27_exacthead_receipts_cascade/api/run48192175921_artifacts.json",
+   "results/ci/w27_exacthead_receipts_cascade/api/run48192175921_jobs.json",
+   "results/ci/w27_exacthead_receipts_cascade/artifact_zips/run48163460750-extended-16222616246.zip",
+   "results/ci/w27_exacthead_receipts_cascade/artifact_zips/run48163460750-full-16221477277.zip",
+   "results/ci/w27_exacthead_receipts_cascade/artifact_zips/run48176237659-extended-16229570028.zip",
+   "results/ci/w27_exacthead_receipts_cascade/artifact_zips/run48176237659-full-16227088333.zip",
+   "results/ci/w27_exacthead_receipts_cascade/artifact_zips/run48192175921-extended-16234337606.zip",
+   "results/ci/w27_exacthead_receipts_cascade/artifact_zips/run48192175921-full-16236296597.zip",
+   "results/ci/w27_exacthead_receipts_cascade/exacthead_receipts_cascade.py"
+  ],
+  "outside_results_ci_since_green_subject": [],
+  "preservation_commit_restricted_to_results_ci": true,
+  "evidence_commit_is_independently_validated_here": false,
+  "cascade_terminal_for_preservation_purpose": true,
+  "terminal_reason": "the artifact zips and exact slot receipts are preserved without stamping the preservation commit green; successor validation is a separate obligation"
+ },
+ "green_slot_binding": {
+  "both_slots_present": true,
+  "both_slots_byte_identical_to_artifact_receipts": true,
+  "slots": [
+   {
+    "path": "results/ci/github_actions_receipt.json",
+    "present": true,
+    "byte_identical_to_artifact_receipt": true,
+    "sha256": "3565bbc0a825c9daf0871d26027d44112033280b1d891eb20aee06eeb5ec7834"
+   },
+   {
+    "path": "results/ci/github_actions_full_receipt.json",
+    "present": true,
+    "byte_identical_to_artifact_receipt": true,
+    "sha256": "d5d877b212b7e10d6d73524c93cf93ffebb7b154c1dc0b314393052ebff4dd72"
+   }
+  ]
+ },
+ "runs": [
+  {
+   "run_id": 48163460750,
+   "classification": "terminal_red_intermediate",
+   "head": "8b65b8aefdb464fdc5a67b14a90f276346dd94b1",
+   "api": {
+    "run": {
+     "path": "results/ci/w27_exacthead_receipts_cascade/api/run48163460750.json",
+     "sha256": "6e5180fff58bb18198bd8143b65e83c9d9aecb2f6eb3cb6d7128bd6a8e1d1b6f"
+    },
+    "jobs": {
+     "path": "results/ci/w27_exacthead_receipts_cascade/api/run48163460750_jobs.json",
+     "sha256": "9e82a55941dc78271a3dcc972297d68804f4c30e6bba854729cb5c464af79d9d"
+    },
+    "artifacts": {
+     "path": "results/ci/w27_exacthead_receipts_cascade/api/run48163460750_artifacts.json",
+     "sha256": "8af3a4f7d8805271c572eb3d4ca61a1899dbd712552500ebe215ff9a774bb79a"
+    }
+   },
+   "observed": {
+    "workflow_path": ".github/workflows/repro.yml",
+    "status": "completed",
+    "conclusion": "failure",
+    "head_sha": "8b65b8aefdb464fdc5a67b14a90f276346dd94b1",
+    "head_branch": "hillclimb/w27-integrated-malha",
+    "created_at": "2026-12-08T21:17:20Z",
+    "updated_at": "2026-12-08T21:56:41Z",
+    "html_url": "https://github.com/caiotheodoro/malha/actions/runs/48163460750"
+   },
+   "head_matches_spec": true,
+   "workflow_matches": true,
+   "terminal": true,
+   "tiers": [
+    {
+     "tier": "extended",
+     "job": {
+      "id": 147821863434,
+      "name": "fresh-clone",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-08T21:17:23Z",
+      "completed_at": "2026-12-08T21:56:40Z",
+      "runner_os_label": "ubuntu-24.04"
+     },
+     "artifact": {
+      "id": 16222616246,
+      "name": "validation-receipt-8b65b8aefdb464fdc5a67b14a90f276346dd94b1",
+      "path": "results/ci/w27_exacthead_receipts_cascade/artifact_zips/run48163460750-extended-16222616246.zip",
+      "size_in_bytes_api": 302612,
+      "size_in_bytes_stored": 302612,
+      "api_digest": "sha256:414fb474503e268cc8432f858f51b7d2e12eeb582aa074092dbe1f27b8cadc8d",
+      "stored_zip_sha256": "414fb474503e268cc8432f858f51b7d2e12eeb582aa074092dbe1f27b8cadc8d",
+      "digest_matches_stored_zip": true,
+      "expired_at_collection": false
+     },
+     "receipt": {
+      "sha256": "56ce6a48d65879fcfcb10993b180168b45ecf6d139b34c2397982683184f28c2",
+      "bytes": 34514,
+      "commit": "8b65b8aefdb464fdc5a67b14a90f276346dd94b1",
+      "tier": "extended",
+      "runner": "github-actions",
+      "content_tree_sha256": "f952dc8b4692fc2228e325dc0ea91842eeb85afb4bbfec44b192c717004d6092",
+      "tree_clean_before": true,
+      "tree_clean_after": true,
+      "all_steps_passed": false,
+      "steps_not_passed": [
+       "test",
+       "lane_check_tier"
+      ],
+      "failing_tests": 37,
+      "skipped_tests": 2,
+      "test_summary": {
+       "collected": 3367,
+       "passed": 3328,
+       "failed": 37,
+       "errors": 0,
+       "skipped": 2
+      },
+      "commit_matches_run_head": true,
+      "tier_matches_artifact_tier": true
+     },
+     "canonical_slot": null
+    },
+    {
+     "tier": "full",
+     "job": {
+      "id": 147821862950,
+      "name": "fresh-clone-tex",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-08T21:17:23Z",
+      "completed_at": "2026-12-08T21:47:27Z",
+      "runner_os_label": "ubuntu-22.04"
+     },
+     "artifact": {
+      "id": 16221477277,
+      "name": "validation-receipt-full-8b65b8aefdb464fdc5a67b14a90f276346dd94b1",
+      "path": "results/ci/w27_exacthead_receipts_cascade/artifact_zips/run48163460750-full-16221477277.zip",
+      "size_in_bytes_api": 298419,
+      "size_in_bytes_stored": 298419,
+      "api_digest": "sha256:ec5ba0454bf5882e4c46ce1c6bf8d142beb2831c7155ed11a2d3193d453f7079",
+      "stored_zip_sha256": "ec5ba0454bf5882e4c46ce1c6bf8d142beb2831c7155ed11a2d3193d453f7079",
+      "digest_matches_stored_zip": true,
+      "expired_at_collection": false
+     },
+     "receipt": {
+      "sha256": "6b1b9a9d5ee7874142c479eb35c2d761f5fde6f5fbc95d0a243f524ec1f7cc8d",
+      "bytes": 33582,
+      "commit": "8b65b8aefdb464fdc5a67b14a90f276346dd94b1",
+      "tier": "full",
+      "runner": "github-actions",
+      "content_tree_sha256": "f952dc8b4692fc2228e325dc0ea91842eeb85afb4bbfec44b192c717004d6092",
+      "tree_clean_before": true,
+      "tree_clean_after": true,
+      "all_steps_passed": false,
+      "steps_not_passed": [
+       "test",
+       "lane_check_tier"
+      ],
+      "failing_tests": 36,
+      "skipped_tests": 0,
+      "test_summary": {
+       "collected": 3367,
+       "passed": 3331,
+       "failed": 36,
+       "errors": 0,
+       "skipped": 0
+      },
+      "commit_matches_run_head": true,
+      "tier_matches_artifact_tier": true
+     },
+     "canonical_slot": null
+    }
+   ]
+  },
+  {
+   "run_id": 48176237659,
+   "classification": "terminal_red_intermediate",
+   "head": "56bc0c2b0ab40c7c53351c6ce105836289689142",
+   "api": {
+    "run": {
+     "path": "results/ci/w27_exacthead_receipts_cascade/api/run48176237659.json",
+     "sha256": "c29b986425fafdb7b4e5b2db9b3a8912a9b44f9aa7f12134479de5c40f1af092"
+    },
+    "jobs": {
+     "path": "results/ci/w27_exacthead_receipts_cascade/api/run48176237659_jobs.json",
+     "sha256": "db7fa2e22b356a40d857b30e5f880872825f641fe48151e86a83cb284a9891d7"
+    },
+    "artifacts": {
+     "path": "results/ci/w27_exacthead_receipts_cascade/api/run48176237659_artifacts.json",
+     "sha256": "5de568e45e7f87544f33719ad7503d37eea13cf5ad305b5f8f7e3381e261ebcd"
+    }
+   },
+   "observed": {
+    "workflow_path": ".github/workflows/repro.yml",
+    "status": "completed",
+    "conclusion": "failure",
+    "head_sha": "56bc0c2b0ab40c7c53351c6ce105836289689142",
+    "head_branch": "hillclimb/w27-integrated-malha",
+    "created_at": "2026-12-08T22:25:39Z",
+    "updated_at": "2026-12-08T23:15:31Z",
+    "html_url": "https://github.com/caiotheodoro/malha/actions/runs/48176237659"
+   },
+   "head_matches_spec": true,
+   "workflow_matches": true,
+   "terminal": true,
+   "tiers": [
+    {
+     "tier": "extended",
+     "job": {
+      "id": 147866882029,
+      "name": "fresh-clone",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-08T22:25:42Z",
+      "completed_at": "2026-12-08T23:15:31Z",
+      "runner_os_label": "ubuntu-24.04"
+     },
+     "artifact": {
+      "id": 16229570028,
+      "name": "validation-receipt-56bc0c2b0ab40c7c53351c6ce105836289689142",
+      "path": "results/ci/w27_exacthead_receipts_cascade/artifact_zips/run48176237659-extended-16229570028.zip",
+      "size_in_bytes_api": 109733,
+      "size_in_bytes_stored": 109733,
+      "api_digest": "sha256:5dea2f8d51d303f1cfcb004c271714e633c19bdaa3997614c18641bc23a4b831",
+      "stored_zip_sha256": "5dea2f8d51d303f1cfcb004c271714e633c19bdaa3997614c18641bc23a4b831",
+      "digest_matches_stored_zip": true,
+      "expired_at_collection": false
+     },
+     "receipt": {
+      "sha256": "7cba3b5b0d8055e1508209bf7389c999b464c306e1881f2fdec34e6de04d99c3",
+      "bytes": 22934,
+      "commit": "56bc0c2b0ab40c7c53351c6ce105836289689142",
+      "tier": "extended",
+      "runner": "github-actions",
+      "content_tree_sha256": "8672662231810984dd3e5d8408671df13efdbb4bc474183749636c75501616f0",
+      "tree_clean_before": true,
+      "tree_clean_after": true,
+      "all_steps_passed": false,
+      "steps_not_passed": [
+       "test",
+       "lane_check_tier"
+      ],
+      "failing_tests": 20,
+      "skipped_tests": 2,
+      "test_summary": {
+       "collected": 3367,
+       "passed": 3345,
+       "failed": 17,
+       "errors": 3,
+       "skipped": 2
+      },
+      "commit_matches_run_head": true,
+      "tier_matches_artifact_tier": true
+     },
+     "canonical_slot": null
+    },
+    {
+     "tier": "full",
+     "job": {
+      "id": 147866882761,
+      "name": "fresh-clone-tex",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-08T22:25:42Z",
+      "completed_at": "2026-12-08T23:13:11Z",
+      "runner_os_label": "ubuntu-22.04"
+     },
+     "artifact": {
+      "id": 16227088333,
+      "name": "validation-receipt-full-56bc0c2b0ab40c7c53351c6ce105836289689142",
+      "path": "results/ci/w27_exacthead_receipts_cascade/artifact_zips/run48176237659-full-16227088333.zip",
+      "size_in_bytes_api": 105659,
+      "size_in_bytes_stored": 105659,
+      "api_digest": "sha256:2ce09d19afcc11013a2cce1da849cf7700b6708a8aa13dd910b4c401548a3b4c",
+      "stored_zip_sha256": "2ce09d19afcc11013a2cce1da849cf7700b6708a8aa13dd910b4c401548a3b4c",
+      "digest_matches_stored_zip": true,
+      "expired_at_collection": false
+     },
+     "receipt": {
+      "sha256": "a88c60392ac198a423a3989309f3a98774bca097de36bd72aea8fcf550b96e23",
+      "bytes": 22000,
+      "commit": "56bc0c2b0ab40c7c53351c6ce105836289689142",
+      "tier": "full",
+      "runner": "github-actions",
+      "content_tree_sha256": "8672662231810984dd3e5d8408671df13efdbb4bc474183749636c75501616f0",
+      "tree_clean_before": true,
+      "tree_clean_after": true,
+      "all_steps_passed": false,
+      "steps_not_passed": [
+       "test",
+       "lane_check_tier"
+      ],
+      "failing_tests": 19,
+      "skipped_tests": 0,
+      "test_summary": {
+       "collected": 3367,
+       "passed": 3348,
+       "failed": 16,
+       "errors": 3,
+       "skipped": 0
+      },
+      "commit_matches_run_head": true,
+      "tier_matches_artifact_tier": true
+     },
+     "canonical_slot": null
+    }
+   ]
+  },
+  {
+   "run_id": 48192175921,
+   "classification": "terminal_green_exact_wave27_integrated_head",
+   "head": "758b382ee96fedc8392300fed3824c673b568267",
+   "api": {
+    "run": {
+     "path": "results/ci/w27_exacthead_receipts_cascade/api/run48192175921.json",
+     "sha256": "35272217b542eacb7c78b65d568845a02b84273db137b38d4111a5998ad901b5"
+    },
+    "jobs": {
+     "path": "results/ci/w27_exacthead_receipts_cascade/api/run48192175921_jobs.json",
+     "sha256": "17ba681cfc38386468bd6edcc3a74978c2b5470bf532b8df3cd89a12acd518da"
+    },
+    "artifacts": {
+     "path": "results/ci/w27_exacthead_receipts_cascade/api/run48192175921_artifacts.json",
+     "sha256": "eb7ee0d70cdc3d1d4f52a381e79c08db84bf23f2b8394b46b6e526a9d7f36795"
+    }
+   },
+   "observed": {
+    "workflow_path": ".github/workflows/repro.yml",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "758b382ee96fedc8392300fed3824c673b568267",
+    "head_branch": "hillclimb/w27-integrated-malha",
+    "created_at": "2026-12-09T00:01:30Z",
+    "updated_at": "2026-12-09T01:01:37Z",
+    "html_url": "https://github.com/caiotheodoro/malha/actions/runs/48192175921"
+   },
+   "head_matches_spec": true,
+   "workflow_matches": true,
+   "terminal": true,
+   "tiers": [
+    {
+     "tier": "extended",
+     "job": {
+      "id": 147922567322,
+      "name": "fresh-clone",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-09T00:01:33Z",
+      "completed_at": "2026-12-09T00:36:22Z",
+      "runner_os_label": "ubuntu-24.04"
+     },
+     "artifact": {
+      "id": 16234337606,
+      "name": "validation-receipt-758b382ee96fedc8392300fed3824c673b568267",
+      "path": "results/ci/w27_exacthead_receipts_cascade/artifact_zips/run48192175921-extended-16234337606.zip",
+      "size_in_bytes_api": 91529,
+      "size_in_bytes_stored": 91529,
+      "api_digest": "sha256:6d0d795f685844770c716bb25adf683d91f2b3ce54cbda72e371cd29f987544d",
+      "stored_zip_sha256": "6d0d795f685844770c716bb25adf683d91f2b3ce54cbda72e371cd29f987544d",
+      "digest_matches_stored_zip": true,
+      "expired_at_collection": false
+     },
+     "receipt": {
+      "sha256": "3565bbc0a825c9daf0871d26027d44112033280b1d891eb20aee06eeb5ec7834",
+      "bytes": 8073,
+      "commit": "758b382ee96fedc8392300fed3824c673b568267",
+      "tier": "extended",
+      "runner": "github-actions",
+      "content_tree_sha256": "a763af285307212c702ee3261eeef9eeaf3bce6ecaeb567a24511090e666f427",
+      "tree_clean_before": true,
+      "tree_clean_after": true,
+      "all_steps_passed": true,
+      "steps_not_passed": [],
+      "failing_tests": 0,
+      "skipped_tests": 3,
+      "test_summary": {
+       "collected": 3367,
+       "passed": 3364,
+       "failed": 0,
+       "errors": 0,
+       "skipped": 3
+      },
+      "commit_matches_run_head": true,
+      "tier_matches_artifact_tier": true
+     },
+     "canonical_slot": {
+      "path": "results/ci/github_actions_receipt.json",
+      "present": true,
+      "byte_identical_to_artifact_receipt": true,
+      "sha256": "3565bbc0a825c9daf0871d26027d44112033280b1d891eb20aee06eeb5ec7834"
+     }
+    },
+    {
+     "tier": "full",
+     "job": {
+      "id": 147922566992,
+      "name": "fresh-clone-tex",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-09T00:01:33Z",
+      "completed_at": "2026-12-09T01:01:36Z",
+      "runner_os_label": "ubuntu-22.04"
+     },
+     "artifact": {
+      "id": 16236296597,
+      "name": "validation-receipt-full-758b382ee96fedc8392300fed3824c673b568267",
+      "path": "results/ci/w27_exacthead_receipts_cascade/artifact_zips/run48192175921-full-16236296597.zip",
+      "size_in_bytes_api": 93242,
+      "size_in_bytes_stored": 93242,
+      "api_digest": "sha256:f5c3c9eb51283c3bcd89cd016a775526703095d396adebaa094ba6adaa780e28",
+      "stored_zip_sha256": "f5c3c9eb51283c3bcd89cd016a775526703095d396adebaa094ba6adaa780e28",
+      "digest_matches_stored_zip": true,
+      "expired_at_collection": false
+     },
+     "receipt": {
+      "sha256": "d5d877b212b7e10d6d73524c93cf93ffebb7b154c1dc0b314393052ebff4dd72",
+      "bytes": 6970,
+      "commit": "758b382ee96fedc8392300fed3824c673b568267",
+      "tier": "full",
+      "runner": "github-actions",
+      "content_tree_sha256": "a763af285307212c702ee3261eeef9eeaf3bce6ecaeb567a24511090e666f427",
+      "tree_clean_before": true,
+      "tree_clean_after": true,
+      "all_steps_passed": true,
+      "steps_not_passed": [],
+      "failing_tests": 0,
+      "skipped_tests": 0,
+      "test_summary": {
+       "collected": 3367,
+       "passed": 3367,
+       "failed": 0,
+       "errors": 0,
+       "skipped": 0
+      },
+      "commit_matches_run_head": true,
+      "tier_matches_artifact_tier": true
+     },
+     "canonical_slot": {
+      "path": "results/ci/github_actions_full_receipt.json",
+      "present": true,
+      "byte_identical_to_artifact_receipt": true,
+      "sha256": "d5d877b212b7e10d6d73524c93cf93ffebb7b154c1dc0b314393052ebff4dd72"
+     }
+    }
+   ]
+  }
+ ],
+ "red_run_names_made_durable": [
+  48163460750,
+  48176237659
+ ],
+ "secret_shaped_scan": {
+  "patterns": [
+   "ghp_[A-Za-z0-9_]{20,}",
+   "github_pat_[A-Za-z0-9_]{20,}",
+   "ghs_[A-Za-z0-9_]{20,}",
+   "gho_[A-Za-z0-9_]{20,}",
+   "ghu_[A-Za-z0-9_]{20,}",
+   "BEGIN [A-Z ]*PRIVATE KEY"
+  ],
+  "hits": [],
+  "clean": true
+ },
+ "counts_as": {
+  "exact_head_hosted_green_validation_evidence_for_758b382ee": true,
+  "terminal_red_intermediate_evidence_for_8b65b8aef_and_56bc0c2b0": true,
+  "evidence_for_this_preservation_commit_as_a_validation_run": false,
+  "wave27_closure_evidence": false,
+  "release_ordering_or_receipt_slot_transfer_evidence": false,
+  "container_reproduction_evidence": false,
+  "third_party_or_independent_operator_evidence": false,
+  "owner_adjudication_publication_tag_or_upload_evidence": false
+ }
+}

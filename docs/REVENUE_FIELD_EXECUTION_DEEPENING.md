@@ -57,7 +57,7 @@ Short-hash mentions (the first twelve characters, as prose prints them; mentions
 - `results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json` mentions `CONTRACTS.md`
 - `results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json` mentions `CONTRACTS.md`
 
-Second-order dependents (tracked files that pin a first-order pinner): 14. The closure is computed to two levels and no deeper; a deeper level, if one exists, is not claimed.
+Second-order dependents (tracked files that pin a first-order pinner): 15. The closure is computed to two levels and no deeper; a deeper level, if one exists, is not claimed.
 - `docs/PUBLICATION_EVIDENCE_PACKAGE.md`
 - `docs/V3X_SEED521_DECISION_CONSEQUENCE.md`
 - `release/hf-v2.2/UPLOAD_PLAN.json`
@@ -68,6 +68,7 @@ Second-order dependents (tracked files that pin a first-order pinner): 14. The c
 - `results/v23_h5_measurement_depth/measurement_depth.json`
 - `results/v25_owner_fp_hf_endgame/ENDGAME_BINDER.json`
 - `results/v26_owner_fp_execution_barrier/EXECUTION_BARRIER_HARNESS.json`
+- `results/v28_owner_fp_externaldecision_preconditions/EXTERNALDECISION_PRECONDITIONS.json`
 - `results/v3x_seed521/ADOPTION_POSTANCHOR.json`
 - `results/v3x_seed521/OWNER_PACKAGE.json`
 - `results/v3x_seed521/OWNER_REHEARSAL.json`

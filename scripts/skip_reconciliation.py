@@ -234,6 +234,10 @@ SITES = (
     # rest of that test module still runs when a partial clone does not fetch them
     ("tests/test_w25_ready_verifier_integration_audit.py", "rebuilt",
      "the wave-25 audit history or remote branch ref is not in this clone: *", "history_absent"),
+    # added at the wave-28 integration (D371) for one site of the D366 lane's tests
+    ("tests/test_w27_findings110_mapping_repair.py",
+     "test_wave28_direct_execution_manifest_is_conformant_hash_only_evidence_when_present",
+     "first recorder bootstrap run has not written the manifest yet", "artifact_not_committed"),
     ("tests/test_v3x_migration_check.py", "test_pinned_tests_file_is_for_the_committed_patches",
      "migration/gen3_draft/PINNED_TESTS.json not built", "artifact_not_committed"),
     ("tests/test_v3x_seed521_postanchor.py", "art",

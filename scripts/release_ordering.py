@@ -173,6 +173,32 @@ LAYERS = (
      f"the hash of the tree without {ci.CI_DIR}/"),
 )
 LAYER_NAMES = tuple(n for n, *_ in LAYERS)
+# D362: what each repair step does NOT do, machine-fixed so the diagnosis cannot quietly
+# drop it. The verdict's precision is the point of the finding these answer: a STALE or
+# OPEN head is repaired only by walking the order, and no evidence — green validation
+# included — transfers a receipt slot, closes the ordering or makes a release claim.
+STEP_EFFECTS = {
+    "index": "rebuilds both committed indexes from HEAD and re-plans them against the remotes",
+    "preflight": "re-renders the paper preflight so it quotes the source commit",
+    "cross_gzip": "measures the cross-gzip receipt again from the source commit",
+    "offline_proof": "measures the offline proof's package section again from the source commit",
+    "ci": "runs the validation at this tree and writes the run's own receipts into the slot",
+}
+STEP_NON_EFFECTS = {
+    "index": ("it does not repair a later layer, write or transfer a CI receipt, close the "
+              "ordering, tag, upload or make a release or wave claim"),
+    "preflight": ("it does not refresh the index, write or transfer a CI receipt, close the "
+                  "ordering or make a release or wave claim"),
+    "cross_gzip": ("it does not refresh the index or the preflight, write or transfer a CI "
+                   "receipt, close the ordering or make a release or wave claim"),
+    "offline_proof": ("it does not refresh an earlier layer, write or transfer a CI receipt, "
+                      "close the ordering or make a release or wave claim"),
+    "ci": ("green validation evidence — hosted or local, of this head or of any other — never "
+           "transfers stored or archived bytes into the slot and never credits it; only the "
+           "fresh open-wave run's own receipts, written at this tree, repair this layer, and "
+           "repairing it does not by itself close the ordering or make a release or wave claim"),
+}
+DIAGNOSIS_SCHEMA = "malha-release-ordering-diagnosis/1"
 # Written by a publish run from what the remotes say at that moment. They sit under
 # release/, so the CI receipts cover them; a commit that changes only these after the
 # receipts were written is the record of a publish, not a change of what was validated.
@@ -415,6 +441,7 @@ def status(repo: Path = ROOT, checks: dict | None = None) -> dict:
     if not comparable:
         out.update({"layers": layers, "verdict": "broken", "next_step": LAYERS[0][3],
                     "source_paths_changed_since": None, "layer_paths_changed_since": None})
+        out["diagnosis"] = diagnose(repo, out)
         return out
     changed = git("diff", "--name-only", src, "HEAD", repo=repo).splitlines()
     by = {n: sorted(p for p in changed if layer_of(p) == n) for n in LAYER_NAMES}
@@ -442,7 +469,134 @@ def status(repo: Path = ROOT, checks: dict | None = None) -> dict:
         out.update({"verdict": "open", "next_step": "commit or remove the uncommitted paths"})
     else:
         out.update({"verdict": "closed", "next_step": None})
+    out["diagnosis"] = diagnose(repo, out)
     return out
+
+
+# ------------------------------------------------------------------ diagnosis (D362)
+
+def ci_slot_rows(repo: Path) -> list[dict]:
+    """The slot machine's own row for each receipt, so the ordering verdict and
+    `make ci-receipt-check` classify the same bytes the same way and cannot diverge."""
+    rows = []
+    blobs = ci.archive_blobs(repo)
+    head_content = content_digest("HEAD", repo)
+    for rel in ci.RECEIPTS:
+        p = repo / rel
+        if not p.is_file():
+            rows.append({"path": rel, "status": "absent", "codes": ["absent"],
+                         "action": "write the receipt of a fresh open-wave run at this tree"})
+            continue
+        data = p.read_bytes()
+        try:
+            r = json.loads(data)
+        except ValueError:
+            rows.append({"path": rel, "status": "unparseable", "codes": ["unparseable"],
+                         "action": "the slot holds bytes that are not a receipt; only a fresh "
+                                   "open-wave run's own receipt repairs it"})
+            continue
+        prov = ci.moved_receipt_report(data, repo, blobs=blobs)
+        rows.append(ci.receipt_status_payload(rel, r, ci.receipt_problems(r, head_content), prov))
+    return rows
+
+
+def diagnose(repo: Path, s: dict) -> dict:
+    """Why the verdict is what it is, in the closing order's own terms, and the ordered
+    repair sequence from this state with what each step does not do. Machine-generated
+    from the same reading of the tree as the verdict, so the two cannot disagree."""
+    layers = s.get("layers") or []
+    first_open = next((r for r in layers if not r["holds"]), None)
+    verdict = s["verdict"]
+    if verdict == "broken":
+        basis, start = "index_broken", 0
+    elif verdict == "stale":
+        basis, start = "source_movement", 0
+    elif verdict == "open" and first_open:
+        basis, start = f"layer_open:{first_open['layer']}", LAYER_NAMES.index(first_open["layer"])
+    elif verdict == "open":
+        basis, start = "uncommitted_paths", len(LAYER_NAMES)
+    else:
+        basis, start = "all_layers_hold", len(LAYER_NAMES)
+    sequence = []
+    for i, (name, _, _, step, _) in enumerate(LAYERS):
+        if i < start:
+            continue
+        sequence.append({"order": len(sequence) + 1, "layer": name, "command": step,
+                         "effect": STEP_EFFECTS[name], "does_not": STEP_NON_EFFECTS[name]})
+    if verdict == "stale":
+        derivative = [r["layer"] for r in layers if not r["holds"]]
+        derivative_note = ("every layer below was measured against the source commit the tree "
+                           "has left; each is re-evaluated after the index is refreshed, and "
+                           "repairing one before the refresh repairs nothing")
+    elif first_open:
+        derivative = [r["layer"] for r in layers
+                      if not r["holds"] and r["layer"] != first_open["layer"]]
+        derivative_note = ("the order is enforced by the checks: redoing the first open layer "
+                           "changes what the later ones are about, so a later failure is not "
+                           "actionable before it")
+    else:
+        derivative, derivative_note = [], None
+    rows = ci_slot_rows(repo)
+    wave_independent = [r for r in rows
+                        if any(c in ("byte_identical_to_stored_receipt", "run_before_last_archive")
+                               for c in r.get("codes", []))]
+    return {
+        "schema": DIAGNOSIS_SCHEMA, "decision": "D362", "verdict": verdict,
+        "verdict_basis": basis,
+        "repair_sequence": sequence,
+        "repair_sequence_note": (
+            "each layer's files count only once committed — the verdict is about HEAD — and "
+            "closure is a state of the tree the checks read, never a sentence written into it"),
+        "derivative_failures": derivative,
+        "derivative_failures_note": derivative_note,
+        "ci_slot": {
+            "rows": rows,
+            "status_counts": {st: sum(1 for r in rows if r.get("status") == st)
+                              for st in sorted({str(r.get("status")) for r in rows})},
+            "wave_independent_defects": [r["path"] for r in wave_independent],
+            "wave_independent_note": (
+                "these bytes can never become current: no index refresh, no green validation "
+                "run and no edit credits them; they are replaced only by the receipts of a "
+                "fresh open-wave run written at this tree") if wave_independent else None,
+        },
+    }
+
+
+def diagnosis_shape_problems(diag: dict) -> list[str]:
+    """What makes a diagnosis unusable whatever HEAD is. The negative controls: a repair
+    sequence entry without its non-effect, out of the closing order, or a ci step that
+    stops saying green validation never transfers the slot, is a defect of the machine."""
+    bad = []
+    if diag.get("schema") != DIAGNOSIS_SCHEMA:
+        return [f"diagnosis schema is {diag.get('schema')!r}"]
+    seq = diag.get("repair_sequence")
+    if not isinstance(seq, list):
+        return ["diagnosis carries no repair sequence"]
+    order_idx = []
+    for e in seq:
+        if e.get("layer") not in LAYER_NAMES:
+            bad.append(f"repair sequence names layer {e.get('layer')!r}, which is not a layer")
+            continue
+        order_idx.append(LAYER_NAMES.index(e["layer"]))
+        if e.get("effect") != STEP_EFFECTS.get(e["layer"]):
+            bad.append(f"repair sequence entry for {e['layer']} does not carry its fixed effect")
+        if e.get("does_not") != STEP_NON_EFFECTS.get(e["layer"]):
+            bad.append(f"repair sequence entry for {e['layer']} drops or rewrites what the "
+                       "step does not do")
+    if order_idx != sorted(order_idx):
+        bad.append("the repair sequence is not in the closing order")
+    if diag.get("verdict") in ("stale", "broken") and [e.get("layer") for e in seq][:1] != ["index"]:
+        bad.append("a stale or broken head is repaired from the index; the sequence starts "
+                   "somewhere else")
+    for name in LAYER_NAMES:
+        if name not in STEP_EFFECTS or name not in STEP_NON_EFFECTS:
+            bad.append(f"layer {name} has no fixed effect or non-effect")
+    if "never transfers stored or archived bytes" not in STEP_NON_EFFECTS["ci"]:
+        bad.append("the ci step no longer says that green validation never transfers the slot")
+    rows = (diag.get("ci_slot") or {}).get("rows")
+    if not isinstance(rows, list) or len(rows) != len(ci.RECEIPTS):
+        bad.append("the diagnosis does not classify every slot receipt")
+    return bad
 
 
 def render_status(s: dict) -> str:
@@ -464,6 +618,28 @@ def render_status(s: dict) -> str:
         lines += [f"    - {p}" for p in r["problems"]]
     if s["uncommitted_paths"]:
         lines.append(f"  {len(s['uncommitted_paths'])} uncommitted path(s): a verdict is about HEAD")
+    diag = s.get("diagnosis") or {}
+    if diag:
+        lines.append(f"  diagnosis ({diag.get('decision')}): the verdict basis is "
+                     f"`{diag['verdict_basis']}`")
+        if diag.get("derivative_failures"):
+            lines.append(f"    derivative, not separately actionable: "
+                         f"{', '.join(diag['derivative_failures'])} — "
+                         f"{diag['derivative_failures_note']}")
+        slot = diag.get("ci_slot") or {}
+        counts = slot.get("status_counts") or {}
+        if counts:
+            lines.append(f"    ci slot, by the slot machine's own rows: "
+                         + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())))
+        if slot.get("wave_independent_defects"):
+            lines.append(f"    can never become current: "
+                         f"{', '.join(slot['wave_independent_defects'])} — "
+                         f"{slot['wave_independent_note']}")
+        for e in diag.get("repair_sequence") or []:
+            lines.append(f"    repair {e['order']}. `{e['command']}` — {e['effect']}; "
+                         f"{e['does_not']}")
+        if diag.get("repair_sequence"):
+            lines.append(f"    {diag['repair_sequence_note']}")
     if s["next_step"]:
         lines.append(f"  next: {s['next_step']}")
     return "\n".join(lines)
@@ -641,6 +817,10 @@ def invariants(repo: Path = ROOT) -> list[str]:
     rec = read_json(repo, CLOSURE)
     if rec is not None:
         bad += record_shape_problems(rec)
+    # D362: the precision machine itself must be whole on every branch — a diagnosis that
+    # drops a non-effect, leaves the closing order or stops classifying every slot receipt
+    # is a defect here, not a verdict about HEAD.
+    bad += [f"diagnosis: {p}" for p in diagnosis_shape_problems(diagnose(repo, status(repo)))]
     return bad + claim_problems(repo)
 
 

@@ -12,7 +12,7 @@ In a clean worktree of the audited head the skip reconciliation rebuild sees 77 
 
 ## 3. Corrections implemented in this lane
 
-Current skip reconciliation is the owning rebuild: yes with 0 logical problems. The wave-19 audit record is current: yes and its document is the rendering: yes. The wave-21 red pin is present: yes; byte-stored red evidence is present: yes. Correction means current bytes of the owning generated artifacts and portable red evidence; it does not mean the audited head became green
+Current skip reconciliation is the owning rebuild: yes with 0 logical problems. The wave-19 audit record is current: no and its document is the rendering: yes. The wave-21 red pin is present: yes; byte-stored red evidence is present: yes. Correction means current bytes of the owning generated artifacts and portable red evidence; it does not mean the audited head became green
 
 ## 4. Red and cancelled run accounting
 
@@ -38,14 +38,14 @@ Portable red failure evidence is now in the repository: yes. Green exact-audited
 
 | finding | severity | state | closed here |
 |---|---|---|---|
-| `generated_fixedpoint_misses_at_exact_head` | `blocking_at_audited_head` | reproduced at the audited head and corrected only in this later lane tree | yes |
+| `generated_fixedpoint_misses_at_exact_head` | `blocking_at_audited_head` | reproduced at the audited head and corrected only in this later lane tree | no |
 | `wave21_final_head_validation_absent` | `blocking_validation` | the exact head's hosted run is red; no green exact-head validation exists | no |
 | `wave21_red_run_not_portable_before_this_lane` | `evidence_continuity` | corrected here by byte-stored hosted failure evidence, still red evidence | yes |
 | `release_ordering_ci_layer_open` | `blocking_release_closure` | OPEN because the CI layer does not hold; not STALE and not a failed upload | no |
 | `red_and_cancelled_attempts_could_be_misread` | `accounting_risk` | bounded: cancelled/failed attempts do not count as validation runs | yes |
 | `lane_acceptance_is_overlapping_evidence_work` | `scope` | nine lane heads are ancestors, but acceptance is not independent scientific measurement | yes |
 | `owner_decisions_open` | `owner_decision` | owner boundary holds precisely because no decision, attestation, release or upload is present | no |
-| `adversarial_w21_audit_missing` | `audit_gap` | corrected here as a machine-checked post hoc audit | yes |
+| `adversarial_w21_audit_missing` | `audit_gap` | corrected here as a machine-checked post hoc audit | no |
 | `no_independent_broad_green_receipt` | `evidence_gap` | still true; the repaired tree owes its own exact-head validation | no |
 
 ## What this is not

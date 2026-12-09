@@ -27828,3 +27828,107 @@ wave-27 integrated precondition surface. It does not erase or rewrite stored
 evidence as evidence, close or validate any wave, execute reproduction or an
 experiment, adjudicate a false positive, make an owner decision, or perform a
 release, tag, upload, publication, arXiv submission or pull-request action.
+
+## D370 — wave-28 lane `releaseordering-staleopen-machine-endgame` — POST HOC: the STALE/OPEN verdict carries a machine-generated precise diagnosis — verdict basis, derivative failures, the ordered repair sequence with machine-fixed non-effects, and the slot machine's own receipt rows — machine-enforced so green validation can never be read as transferring a slot (2026-12-09)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no sealed
+result input. Nothing under `results/v2/` or `results/v22/` is changed. No agent
+episode was run or rescored, no provider was called, no hosted workflow was started,
+no owner decision was made, and nothing was tagged, uploaded, released, submitted or
+opened as a pull request. No registered point, interval, decision or scientific
+status changes. This entry does not close release ordering, wave 17 or any other
+wave, and it transfers no receipt slot.
+
+- **Verifier finding continued without closure.** This lane continues wave-27
+  nonblocking finding 6: `release_ordering.py status` still exits 1 (STALE/OPEN),
+  and green validation transfers no slot. The lane does not refresh the release
+  index, repair or regenerate any active receipt, transfer the active slot, close
+  release ordering or close a wave.
+- **What was imprecise.** The verdict named the first failing layer and the next
+  command, but it did not say which condition in the closing order produced the
+  verdict, it presented later-layer failures beside the primary one without saying
+  they are derivative and not separately actionable, it did not state the ordered
+  repair sequence from the current state or what each step does not do, and it
+  classified slot receipts in prose strings of its own rather than in the slot
+  machine's own rows, so the two machines could in principle diverge.
+- **Machine repair implemented.** `scripts/release_ordering.py` now derives a
+  `diagnosis` block from the same reading of the tree as the verdict, printed under
+  `status` and written into its `--json` output: the verdict basis
+  (`source_movement`, `layer_open:<name>`, `uncommitted_paths`, `index_broken` or
+  `all_layers_hold`); the derivative failures with the reason they are not
+  separately actionable; the ordered repair sequence as a suffix of the closing
+  order, each entry carrying a machine-fixed effect and non-effect; and the slot
+  machine's own `receipt_status_payload` row for every CI receipt, with the
+  wave-independent defects named — bytes that can never become current and are
+  replaced only by the receipts of a fresh open-wave run written at this tree. The
+  ci step's non-effect states in the machine itself that green validation evidence,
+  hosted or local, of this head or of any other, never transfers stored or archived
+  bytes into the slot and never credits it, and that repairing the layer does not
+  by itself close the ordering or make a release or wave claim.
+  `diagnosis_shape_problems` is the negative control — a repair sequence entry that
+  drops or rewrites its non-effect, a sequence that leaves the closing order, a
+  stale head whose sequence does not start at the index, or a diagnosis that does
+  not classify every slot receipt is a defect — and the invariants
+  (`make release-order-check`, in the test suite) run it on every branch.
+  `docs/RELEASE_ORDERING.md` documents the diagnosis. Verdicts, layer semantics and
+  every existing check are unchanged: the diagnosis is derived, never a new
+  authority.
+- **Builder re-pinning, stated in the open.** `scripts/hf_offline_proof.py`
+  byte-pins its builder scripts, `scripts/release_ordering.py` among them, by
+  design, so editing that script marks the committed offline-proof measurement as
+  made with other builders. The measurement was therefore rerun once, in this
+  lane, by its owning program and nothing else: `scripts/hf_offline_proof.py
+  measure` (package audit 16 checks, second build identical, 32 of 32 attack rows
+  as expected, nothing uploaded), then `scripts/hf_builder_cascade.py run` to its
+  fixed point and `scripts/release_exact_finalhead_alignment.py build`, the
+  downstream evidence the cascade owns. The offline-proof layer holds again at
+  this lane's head, measured from the same unchanged source commit; the verdict
+  was and remains STALE, the ci layer does not hold, and no receipt byte was
+  copied, edited, transferred or credited. Re-measurement is not validation of
+  this head: it re-pins a builder measurement, exactly what the ordering
+  prescribes, and the attack rows run on a fixture with a modelled hub, never
+  against the real one. The downstream cascade the edit made stale was then
+  regenerated by its owning programs only, in dependency order:
+  `results/ci/release_ci_openlayer_model.py write`,
+  `scripts/owner_fp_execution_barrier_harness.py`,
+  `scripts/owner_fp_endgame_orchestration.py`, `scripts/owner_fp_hf_endgame.py
+  build` and `scripts/w26_needsfix_verifier_integration_audit.py`, each passing
+  its own check afterwards. Nothing was hand-edited.
+- **Left stale in the open, for the integration fixed point.**
+  `scripts/w21_verifier_integration_audit.py check` reports that the smallest
+  corrections are not all current in this checkout. Part of that staleness is
+  not this lane's subject at all: the execution-barrier harness counts the
+  tree's tests, so any lane that adds one test — this one included — moves it,
+  and the audit cascade is the integration finisher's fixed-point duty (D361).
+  It is reported here rather than hidden; no number in it was edited by hand.
+- **Checks.** Focused validation in this lane is limited to
+  `tests/test_release_ordering_diagnosis.py` (8 tests, passing),
+  `tests/test_release_ordering.py` (42 tests, passing),
+  `tests/test_release_ci_openlayer_model.py` (24 tests, passing),
+  `tests/test_hf_offline_proof.py`, `tests/test_release_exact_finalhead_alignment.py`,
+  `tests/test_publication_evidence_package.py`, `tests/test_hf_builder_cascade.py`
+  (58 tests across the four files, passing), `tests/test_hf_readiness.py` and
+  `tests/test_w26_needsfix_verifier_integration_audit.py` (passing),
+  `tests/test_owner_decision_execution_dossier.py` and
+  `tests/test_w26_exactfinalhead_arxiv_residual.py` (24 tests, passing), the
+  owning programs' `check`/`invariants` commands on this tree, the decision
+  metadata gate, and Python compilation of the changed files. The byte regeneration
+  of `results/ci/release_ci_openlayer/MODEL.json` — which pins the edited script as
+  a semantic input — was done by its owning program. No full test suite, broad
+  validation, hosted validation run, reproduction, multi-clone rehearsal,
+  container experiment or heavyweight job beyond the single offline-proof
+  re-measurement described above is claimed by this entry.
+- **Boundary.** This lane does not close release ordering, wave 17 or any other
+  wave; does not validate this lane's commit; does not refresh release source/index
+  artifacts; does not copy, overwrite, edit, delete, archive or replace active
+  receipt bytes; does not treat red or green exact-head evidence as a receipt slot,
+  closure record or wave record; writes no credential; does not upload; and makes no
+  owner decision.
+
+Reversal clause: revert this entry; remove `tests/test_release_ordering_diagnosis.py`;
+restore `scripts/release_ordering.py` and `docs/RELEASE_ORDERING.md` to their wave-27
+integrated forms. Reversal removes only the derived diagnosis and its negative
+controls; it does not alter a frozen file, sealed input, scientific result, active or
+historical receipt, external hosted-run fact, wave closure, owner decision, tag,
+upload or release, and it does not close release ordering.

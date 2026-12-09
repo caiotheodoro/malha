@@ -109,6 +109,40 @@ check reads: rebuild a layer and the receipts written after it are about other
 contents, so they stop holding until they are redone
 (`test_redoing_a_layer_reopens_the_receipts_written_after_it`).
 
+## The diagnosis (D362)
+
+A bare `stale` or `open` is not precise enough to act on, and the imprecision has a
+cost: a reader can believe that a green validation run — hosted or local, of this
+head or of any other — somehow credits the receipt slot. It does not. Since D362 the
+verdict carries a machine-generated `diagnosis` block, printed under it and written
+into the `--json` output, derived from the same reading of the tree as the verdict so
+the two cannot disagree:
+
+- **the verdict basis** in the closing order's own terms: `source_movement`,
+  `layer_open:<name>`, `uncommitted_paths`, `index_broken` or `all_layers_hold`;
+- **which failures are derivative.** At a `stale` head every layer was measured
+  against the source commit the tree has left, so each is re-evaluated after the
+  index is refreshed and repairing one before the refresh repairs nothing. At an
+  `open` head only the first open layer is actionable, because redoing it changes
+  what the later layers are about;
+- **the ordered repair sequence** from the current state — a suffix of the closing
+  order, never a reordering — with what each step does and what it does not do. The
+  non-effects are machine-fixed strings: a repair sequence entry that drops or
+  rewrites them fails `diagnosis_shape_problems`, which `make release-order-check`
+  (the invariants) runs on every branch;
+- **the slot machine's own row for each CI receipt** (`receipt_status_payload` of
+  `scripts/ci_validate.py`), so the ordering verdict and `make ci-receipt-check`
+  classify the same bytes the same way. Bytes that are byte-identical to a stored
+  or archived receipt, or whose run predates the last archived wave, are named as
+  what they are: they can never become current — no index refresh, no green
+  validation run and no edit credits them; they are replaced only by the receipts
+  of a fresh open-wave run written at this tree.
+
+The ci step's non-effect is the answer to the verifier finding this precision work
+continues: green validation evidence never transfers stored or archived bytes into
+the slot and never credits it, and repairing the layer does not by itself close the
+ordering or make a release or wave claim.
+
 ## Runbook
 
 Each step is one commit that touches only the paths named. Run `make release-order`

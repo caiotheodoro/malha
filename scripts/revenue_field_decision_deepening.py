@@ -900,42 +900,9 @@ def _manifest(root: Path) -> dict[str, tuple]:
     return out
 
 
-def _git_file_modes(*pathspec: str) -> dict[str, int]:
-    """The permission shape git tracks for these files: the executable bit, nothing else.
-
-    A checkout can carry group-write or other umask bits that git neither records nor
-    restores. A scratch copy whose rollback is tested against `git apply` therefore starts
-    in git's canonical shape, not in the incidental permission shape of this checkout."""
-    p = subprocess.run(["git", "ls-files", "-s", "-z", "--", *pathspec], cwd=REPO,
-                       capture_output=True, check=True)
-    out = {}
-    for row in p.stdout.decode().split("\0"):
-        if not row:
-            continue
-        meta, rel = row.split("\t", 1)
-        out[rel] = 0o755 if meta.split(None, 1)[0] == "100755" else 0o644
-    return out
-
-
-def _canonicalize_copy_modes(root: Path, *pathspec: str) -> None:
-    modes = _git_file_modes(*pathspec)
-    for dirpath, dirs, files in os.walk(root, followlinks=False):
-        for n in dirs:
-            p = Path(dirpath) / n
-            if not p.is_symlink():
-                p.chmod(0o755)
-        for n in files:
-            p = Path(dirpath) / n
-            if p.is_symlink():
-                continue
-            rel = p.relative_to(root).as_posix()
-            p.chmod(modes.get(rel, 0o644))
-
-
 def _copy(O, scratch: Path, name: str) -> Path:
     root = O.make_variant(scratch / name, [])
     shutil.copytree(REPO / O.DRAFT, root / O.DRAFT)
-    _canonicalize_copy_modes(root, "src", "scripts/run_v2_ablation.py", "CONTRACTS.md", O.DRAFT)
     return root
 
 

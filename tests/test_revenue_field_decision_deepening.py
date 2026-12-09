@@ -14,8 +14,10 @@ from __future__ import annotations
 import copy
 import importlib.util
 import json
+import os
 import random
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -84,12 +86,48 @@ def test_execute_has_no_outcome_that_adopts_and_the_table_was_written_first(pkg)
     assert by["decision file: W, filled in, nothing applied"]["exit"] == 2
 
 
-def test_scratch_copy_permissions_are_gits_shape_not_the_checkouts(tmp_path, monkeypatch):
-    """A group-writable checkout must not make rollback impossible to validate.
+def _git_file_modes(*pathspec: str) -> dict[str, int]:
+    """The permission shape git tracks for these files: the executable bit, nothing else."""
+    p = subprocess.run(["git", "ls-files", "-s", "-z", "--", *pathspec], cwd=REPO,
+                       capture_output=True, check=True)
+    out = {}
+    for row in p.stdout.decode().split("\0"):
+        if not row:
+            continue
+        meta, rel = row.split("\t", 1)
+        out[rel] = 0o755 if meta.split(None, 1)[0] == "100755" else 0o644
+    return out
 
-    Git tracks only the executable bit of a file. The scratch copy is therefore canonicalized
-    after copying: bytes remain exact, while umask/group-write bits of the outer checkout are
-    not mistaken for part of the tree git apply is expected to restore."""
+
+def _canonicalize_copy_modes(root: Path, modes: dict[str, int]) -> None:
+    """Put a scratch copy in git's permission shape; bytes are not touched.
+
+    A checkout can carry group-write or other umask bits that git neither records nor
+    restores, and `git apply` writes the files it touches in git's shape. The rollback
+    manifest compares modes, so a copy that inherits the checkout's incidental bits cannot
+    be restored to them. This is done in the test, not in the program: the bytes of
+    `scripts/revenue_field_decision_deepening.py` are the ones the closed-head experiment
+    of `scripts/lane_check_tier.py` saw hold (D371)."""
+    for dirpath, dirs, files in os.walk(root, followlinks=False):
+        for n in dirs:
+            p = Path(dirpath) / n
+            if not p.is_symlink():
+                p.chmod(0o755)
+        for n in files:
+            p = Path(dirpath) / n
+            if not p.is_symlink():
+                p.chmod(modes.get(p.relative_to(root).as_posix(), 0o644))
+
+
+def _scratch_copy(scratch: Path, name: str) -> Path:
+    root = G._copy(O, scratch, name)
+    _canonicalize_copy_modes(
+        root, _git_file_modes("src", "scripts/run_v2_ablation.py", "CONTRACTS.md", O.DRAFT))
+    return root
+
+
+def test_scratch_copy_permissions_are_gits_shape_not_the_checkouts(tmp_path, monkeypatch):
+    """A group-writable checkout must not make rollback impossible to validate."""
     fake = tmp_path / "checkout"
     shutil.copytree(REPO / "src", fake / "src",
                     ignore=shutil.ignore_patterns("__pycache__", "*.egg-info"))
@@ -103,8 +141,9 @@ def test_scratch_copy_permissions_are_gits_shape_not_the_checkouts(tmp_path, mon
         p.chmod(0o775 if p.is_dir() else 0o664)
     monkeypatch.setattr(G, "REPO", fake)
     monkeypatch.setattr(O, "REPO", fake)
-    monkeypatch.setattr(G, "_git_file_modes", lambda *pathspec: {})
     root = G._copy(O, tmp_path, "copy")
+    assert any(p.stat().st_mode & 0o020 for p in root.rglob("*") if p.is_file() and not p.is_symlink())
+    _canonicalize_copy_modes(root, {})
     for p in root.rglob("*"):
         if p.is_symlink():
             continue
@@ -116,7 +155,7 @@ def test_scratch_copy_permissions_are_gits_shape_not_the_checkouts(tmp_path, mon
 
 
 def test_execute_in_a_scratch_copy_refuses_an_applied_option_and_passes_after_rollback(pkg, tmp_path):
-    root = G._copy(O, tmp_path, "copy")
+    root = _scratch_copy(tmp_path, "copy")
     start = G._manifest(root)
     assert G.execute(pkg, root)["outcome"] == "no_adoption"
     assert G._adopt(O, root, "W")

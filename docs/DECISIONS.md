@@ -27295,3 +27295,61 @@ log. Reversal restores the extended-tier failure on a runner without
 poppler-utils; it does not erase or rewrite the historical fact of any hosted
 run, does not close or validate any wave, and performs no release, tag, upload,
 publication or pull-request action.
+
+## D362 — wave-28 worker lane `hostedrunids-redgreen-ledger-cascade` — POST HOC: exact wave-27 hosted run identities, red/green classifications, artifact and receipt digest provenance, and a successor-report cascade are stored without rewriting red evidence or extending the green scope (2026-12-09)
+
+Post-freeze worker entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no sealed
+result input. Nothing under `results/v2/` or `results/v22/` is changed. No agent
+episode was run or rescored, no provider or model was called, no owner decision,
+human adjudication, attestation, external-evidence capture, tag, upload,
+publication, arXiv submission or pull request was made, and no registered point,
+interval, decision or scientific status changes. This entry does not close wave
+17, wave 26, wave 27, release ordering, container reproduction debt, third-party
+or independent-operator replication debt, owner evidence debt or false-positive
+adjudication debt.
+
+- **Verifier finding addressed as evidence preservation.** The wave-27
+  independent verifier's nonblocking finding 1 observed that red hosted runs
+  `48163460750` and `48176237659`, and green hosted run `48192175921`, were not
+  named anywhere in the tree, while D361 referred to two red runs without ids.
+  This lane stores a normalized copy of that verifier report as evidence input,
+  leaves D361 unchanged as the historical record, and supplies the exact ids in
+  a successor artifact rather than editing the old prose.
+- **Exact identities and classifications.** The committed ledger binds run
+  `48163460750` to exact head `8b65b8aefdb464fdc5a67b14a90f276346dd94b1` as a
+  completed failure / terminal red run, run `48176237659` to exact head
+  `56bc0c2b0ab40c7c53351c6ce105836289689142` as a completed failure / terminal
+  red run, and run `48192175921` to exact head
+  `758b382ee96fedc8392300fed3824c673b568267` as a completed success / terminal
+  green exact-head hosted validation run. The red runs remain red evidence about
+  their exact heads. The green run's scope remains exact-head hosted validation
+  only; it is not evidence for this later preservation commit.
+- **Digest provenance.** Six GitHub Actions artifact zips are committed
+  byte-for-byte under `results/repro/hostedrunids_w27_redgreen_ledger/artifact_zips/`.
+  The generated ledger compares each stored zip's SHA-256 with the digest returned
+  by the GitHub artifact API, compares each committed validation receipt copy with
+  the `validation_receipt.json` member inside its zip, and renders test counts only
+  from those receipt bytes. No count or digest in the generated document is typed
+  by hand.
+- **Successor-report cascade.** `scripts/hostedrunids_redgreen_ledger_cascade.py`
+  writes `results/repro/hostedrunids_w27_redgreen_ledger/W27_HOSTED_REDGREEN_LEDGER.json`,
+  `results/repro/hostedrunids_w27_redgreen_ledger/W27_HOSTED_REDGREEN_CASCADE_CONTROL.json`,
+  and `docs/W27_HOSTEDRUNIDS_REDGREEN_LEDGER_CASCADE.md`. Its offline
+  `validate-doc` lint requires successor reports to name all three exact runs and
+  heads, cite the ledger, preserve the red runs as red, state the green run's
+  exact-head/two-tier scope, and refuse unnamed-red, closure, release,
+  later-commit-validation, third-party and independent-operator overclaims. The
+  lint is a prose control, not a scientific adjudicator.
+- **Boundary.** This is evidence-preservation and reporting-control work only.
+  It does not validate the worker head that stores it, does not transfer a
+  receipt slot or release-ordering state, does not reproduce the green head in a
+  container or by a third party, and does not close the verifier's other
+  nonblocking findings.
+
+Reversal clause: delete this entry and revert this lane's commit, removing the
+committed artifact copies, receipts, observations, generated ledger, document,
+script and tests. Reversal does not erase or rewrite the historical fact of the
+hosted runs, does not make either red run green, does not extend the green run
+beyond its exact head, does not close or validate any wave, and performs no
+release, tag, upload, publication or pull-request action.

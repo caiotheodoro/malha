@@ -1,0 +1,48 @@
+{
+ "api_url": "https://api.github.com/repos/caiotheodoro/malha/actions/runs/48176237659/artifacts?per_page=100",
+ "body": {
+  "artifacts": [
+   {
+    "archive_download_url": "https://api.github.com/repos/caiotheodoro/malha/actions/artifacts/16229570028/zip",
+    "created_at": "2026-12-08T23:15:29Z",
+    "digest": "sha256:5dea2f8d51d303f1cfcb004c271714e633c19bdaa3997614c18641bc23a4b831",
+    "expired": false,
+    "expires_at": "2027-03-08T22:25:40Z",
+    "id": 16229570028,
+    "name": "validation-receipt-56bc0c2b0ab40c7c53351c6ce105836289689142",
+    "node_id": "MDg6QXJ0aWZhY3QxNjIyOTU3MDAyOA==",
+    "size_in_bytes": 109733,
+    "updated_at": "2026-12-08T23:15:29Z",
+    "url": "https://api.github.com/repos/caiotheodoro/malha/actions/artifacts/16229570028",
+    "workflow_run": {
+     "head_branch": "hillclimb/w27-integrated-malha",
+     "head_repository_id": 1469454438,
+     "head_sha": "56bc0c2b0ab40c7c53351c6ce105836289689142",
+     "id": 48176237659,
+     "repository_id": 1469454438
+    }
+   },
+   {
+    "archive_download_url": "https://api.github.com/repos/caiotheodoro/malha/actions/artifacts/16227088333/zip",
+    "created_at": "2026-12-08T23:13:09Z",
+    "digest": "sha256:2ce09d19afcc11013a2cce1da849cf7700b6708a8aa13dd910b4c401548a3b4c",
+    "expired": false,
+    "expires_at": "2027-03-08T22:25:40Z",
+    "id": 16227088333,
+    "name": "validation-receipt-full-56bc0c2b0ab40c7c53351c6ce105836289689142",
+    "node_id": "MDg6QXJ0aWZhY3QxNjIyNzA4ODMzMw==",
+    "size_in_bytes": 105659,
+    "updated_at": "2026-12-08T23:13:09Z",
+    "url": "https://api.github.com/repos/caiotheodoro/malha/actions/artifacts/16227088333",
+    "workflow_run": {
+     "head_branch": "hillclimb/w27-integrated-malha",
+     "head_repository_id": 1469454438,
+     "head_sha": "56bc0c2b0ab40c7c53351c6ce105836289689142",
+     "id": 48176237659,
+     "repository_id": 1469454438
+    }
+   }
+  ],
+  "total_count": 2
+ }
+}

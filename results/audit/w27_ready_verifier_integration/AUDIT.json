@@ -1,0 +1,320 @@
+{
+ "audit_boundary": {
+  "audited_object_is_exact_wave27_head_not_validation_of_this_worker_head": true,
+  "container_started": false,
+  "episode_run": false,
+  "external_report_edited_in_place": false,
+  "frozen_file_or_sealed_input_edited": false,
+  "model_or_provider_called": false,
+  "network_contacted_by_build_or_check": false,
+  "owner_decision_made": false,
+  "world_built": false
+ },
+ "author_email_inconsistency": {
+  "commits_with_non_noreply_author_email_shape": [
+   "758b382ee96fedc8392300fed3824c673b568267",
+   "00a00fc5e3e1b33e4ea638805196f40a6c0f285f",
+   "98eb18b3a2f89a9ff98f24aad5736f32fd7090d7"
+  ],
+  "correction_boundary": "existing commits are not rewritten; the inconsistency is exposed without copying the non-noreply address into the artifact",
+  "shape_counts": {
+   "commits": 31,
+   "not_service_noreply": 3,
+   "service_noreply": 28
+  }
+ },
+ "decision": "D362",
+ "environmental_local_failure_rechallenge": {
+  "every_test_passed_in_at_least_one_verifier_run": true,
+  "file_mode_brittle_test_named": true,
+  "file_mode_cause_is_checkout_shape_not_content": true,
+  "partial_history_brittle_test_named": true,
+  "partial_history_cause_is_missing_remote_branches": true,
+  "smallest_corrections_in_this_lane": {
+   "complete_clone_gate_not_weakened": true,
+   "scratch_modes_are_canonicalized_to_git_representable_modes": true,
+   "w25_rebuild_skips_only_when_pinned_history_is_absent": true
+  },
+  "verifier_reports_two_completed_local_runs_each_with_one_environmental_failure": true
+ },
+ "focused_traceability_rechallenge": {
+  "exact_failure_is_missing_numbered_mapping_only": true,
+  "no_focused_pytest_claim_so_wave26_defect_not_repeated": true,
+  "smallest_correction_in_this_lane": "the failure is committed machine-visibly here; the external finisher report is not retroactively edited",
+  "validator": "scripts/focused_command_manifest.py validate_integration_report",
+  "wave26_findings_1_through_10_unmapped": true,
+  "wave27_integration_report_validation_against_wave26_verifier": {
+   "duplicate_finding_numbers": [],
+   "exact_pytest_commands": [],
+   "exact_pytest_commands_without_test_selection": [],
+   "expected_finding_numbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "focused_pytest_evidence_is_claimed": false,
+   "holds": false,
+   "low_overlap_finding_numbers": [],
+   "machine_generated_manifest_references": [],
+   "machine_generated_manifest_validation": [],
+   "malformed_finding_numbers": [],
+   "mapped_finding_numbers": [],
+   "missing_finding_numbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "overlap_rows": [],
+   "overlap_threshold": 0.15,
+   "problems": [
+    "numbered_nonblocking_findings_missing_from_mapping"
+   ],
+   "rows_without_exact_source_excerpt": [],
+   "unknown_finding_numbers": []
+  }
+ },
+ "guards": [
+  {
+   "holds": true,
+   "id": "frozen_append_only_privacy_scope",
+   "what": "the audited wave-27 range moves no frozen/sealed input, is append-only in DECISIONS, and adds no token-shaped line"
+  },
+  {
+   "holds": true,
+   "id": "terminal_run_ledger_now_stored",
+   "what": "the green and red wave-27 hosted runs are named in one committed machine-readable ledger"
+  },
+  {
+   "holds": true,
+   "id": "hosted_green_not_overread",
+   "what": "ready is only an integration-checkpoint verdict and local environmental failures remain disclosed"
+  },
+  {
+   "holds": true,
+   "id": "environmental_corrections_are_minimal",
+   "what": "checkout-mode canonicalization and partial-history skip correct environmental brittleness while the complete-clone assertions remain"
+  },
+  {
+   "holds": true,
+   "id": "traceability_failure_exactly_visible",
+   "what": "the wave-27 report fails only numbered-finding mapping; it does not repeat the exact-command defect"
+  },
+  {
+   "holds": true,
+   "id": "worker_repro_negative_omission_visible",
+   "what": "all ten worker repro failures and the finisher omission are preserved without reclassification"
+  },
+  {
+   "holds": true,
+   "id": "release_owner_container_hf_boundaries_open",
+   "what": "green validation closes no release, owner, container, HF, wave-17, reproduction, publication or arXiv boundary"
+  },
+  {
+   "holds": true,
+   "id": "verifier_omissions_corrected_as_far_as_a_successor_can",
+   "what": "the successor artifact stores corrections machine-visibly and does not rewrite the external reports or history"
+  }
+ ],
+ "hosted_green_scope": {
+  "hosted_green_scope_boundaries": {
+   "not_container_reproduction_of_wave27": true,
+   "not_independent_operator_reproduction": true,
+   "not_publication_or_arxiv": true,
+   "not_release_readiness": true,
+   "not_third_party_reproduction": true,
+   "not_wave17_closure": true
+  },
+  "integration_says_green_closes_no_boundary": true,
+  "local_receipt_unverified_by_verifier": true,
+  "no_single_pass_all_green_local_verifier_run": true,
+  "verifier_relies_on_hosted_for_green_claim": true,
+  "verifier_verdict_ready_as_integration_checkpoint_only": true
+ },
+ "hosted_run_ledger": {
+  "boundary": "the ledger preserves exact hosted-run identifiers and report-extracted hashes; it is not a fresh GitHub observation and artifacts may expire",
+  "green": {
+   "audited_head": "758b382ee96fedc8392300fed3824c673b568267",
+   "extended_tier": {
+    "artifact_id": 16234337606,
+    "errors": 0,
+    "failed": 0,
+    "passed": 3364,
+    "receipt_sha256": "3565bbc0a825c9daf0871d26027d44112033280b1d891eb20aee06eeb5ec7834",
+    "skipped": 3,
+    "zip_sha256": "6d0d795f685844770c716bb25adf683d91f2b3ce54cbda72e371cd29f987544d"
+   },
+   "full_tier": {
+    "artifact_id": 16236296597,
+    "errors": 0,
+    "failed": 0,
+    "passed": 3367,
+    "receipt_sha256": "d5d877b212b7e10d6d73524c93cf93ffebb7b154c1dc0b314393052ebff4dd72",
+    "skipped": 0,
+    "zip_sha256": "f5c3c9eb51283c3bcd89cd016a775526703095d396adebaa094ba6adaa780e28"
+   },
+   "named_in_integration_report": true,
+   "named_in_verifier_report": true,
+   "run_id": 48192175921,
+   "terminal_outcome": "success"
+  },
+  "red_artifact_identifiers_and_hash_prefixes": {
+   "extended": {
+    "artifact_id": 16229570028,
+    "receipt_sha256_prefix": "7cba3b5b\u2026e04d99c3",
+    "zip_sha256_prefix": "5dea2f8d\u202623a4b831"
+   },
+   "full": {
+    "artifact_id": 16227088333,
+    "receipt_sha256_prefix": "a88c6039\u202650b96e23",
+    "zip_sha256_prefix": "2ce09d19\u2026548a3b4c"
+   }
+  },
+  "stored_in_tree_by_this_artifact": true,
+  "terminal_red": [
+   {
+    "head_prefix": "8b65b8aef",
+    "named_in_integration_report": true,
+    "named_in_verifier_report": true,
+    "run_id": 48163460750,
+    "terminal_outcome": "failure",
+    "tier_rows_in_integration_report": [
+     {
+      "reported_result": "36 failed, 3,331 passed of 3,367",
+      "tier": "full"
+     },
+     {
+      "reported_result": "37 failed, 3,328 passed, 2 skipped",
+      "tier": "extended"
+     }
+    ]
+   },
+   {
+    "head_prefix": "56bc0c2b0",
+    "named_in_integration_report": true,
+    "named_in_verifier_report": true,
+    "run_id": 48176237659,
+    "terminal_outcome": "failure",
+    "tier_rows_in_integration_report": [
+     {
+      "reported_result": "16 failed, 3 errors, 3,348 passed of 3,367; lane tier 5 of 49 red",
+      "tier": "full"
+     },
+     {
+      "reported_result": "17 failed, 3 errors, 3,345 passed, 2 skipped",
+      "tier": "extended"
+     }
+    ]
+   }
+  ]
+ },
+ "lane": "adversarial-w27-ready-verifier-integration-audit",
+ "release_owner_container_hf_boundaries": {
+  "container_evidence_is_wave26_one_runner_not_wave27": true,
+  "green_validation_transfers_no_slot": true,
+  "hf_upload_receipt_absent_in_this_tree": true,
+  "human_fp_adjudication_absent_in_integration": true,
+  "no_container_thirdparty_or_independent_operator_reproduction_of_wave27": true,
+  "owner_decision_absent_in_integration": true,
+  "preflight_observation_not_closure": true,
+  "release_ordering_still_open_in_verifier": true,
+  "wave17_owner_hf_release_publication_boundaries_open": true
+ },
+ "remaining_boundaries": [
+  "this artifact does not validate the worker head that contains it",
+  "hosted green evidence is not third-party, independent-operator, arbitrary-machine or container reproduction evidence",
+  "wave 17, release ordering, owner decisions, human false-positive adjudication, HF/release ancestry, publication and arXiv remain open",
+  "the external reports are evidence inputs and are not edited in place"
+ ],
+ "schema": "malha-w27-ready-verifier-integration-audit/1",
+ "scope": {
+  "audited_branch": "hillclimb/w27-integrated-malha",
+  "audited_head": "758b382ee96fedc8392300fed3824c673b568267",
+  "author_email_inconsistency_matches_verifier_shape": true,
+  "author_email_shape_counts": {
+   "commits": 31,
+   "not_service_noreply": 3,
+   "service_noreply": 28
+  },
+  "commits_with_non_noreply_author_email_shape": [
+   "758b382ee96fedc8392300fed3824c673b568267",
+   "00a00fc5e3e1b33e4ea638805196f40a6c0f285f",
+   "98eb18b3a2f89a9ff98f24aad5736f32fd7090d7"
+  ],
+  "decision_log_added_lines_in_range": 884,
+  "decision_log_append_only_in_range": true,
+  "decision_log_deleted_lines_in_range": 0,
+  "diff_shortstat": "154 files changed, 25671 insertions(+), 280 deletions(-)",
+  "frozen_or_sealed_paths_changed_in_wave27_range": [],
+  "git_diff_check_clean": true,
+  "merge_base_is_exactly_wave26_head": true,
+  "privacy_scan_of_added_range_lines_clean": true,
+  "range_commits": 31,
+  "range_merge_commits": 10,
+  "token_shape_hits_in_added_range_lines": {
+   "aws_key": 0,
+   "bearer_literal": 0,
+   "github_pat": 0,
+   "huggingface_key": 0,
+   "openai_key": 0,
+   "private_key_block": 0
+  },
+  "wave26_base": "537ea1fefc3de9433682fb43659dba851e30799f"
+ },
+ "sources": {
+  "wave26_verifier_report_normalized_copy_d359": {
+   "email_shape_count": 0,
+   "lines": 276,
+   "machine_home_path_count": 0,
+   "path": "results/audit/w26_needsfix_verifier_integration/sources/w26_verifier.normalized.md",
+   "sha256": "b07380e918f4d6443c33a4228778ea8d2a823a4c32e4266ca8a39eff76cc3b7f"
+  },
+  "wave27_integration_report_normalized_copy": {
+   "email_shape_count": 0,
+   "lines": 111,
+   "machine_home_path_count": 0,
+   "path": "results/audit/w27_ready_verifier_integration/sources/w27_integration.normalized.md",
+   "sha256": "b6ebdfd9cdd965db80876045141ccd6091d09e6d3a1dd13afb8bf8e64a4c970f"
+  },
+  "wave27_verifier_report_normalized_copy": {
+   "email_shape_count": 0,
+   "lines": 106,
+   "machine_home_path_count": 0,
+   "path": "results/audit/w27_ready_verifier_integration/sources/w27_verifier.normalized.md",
+   "sha256": "7e045c334abaa2a951a8e09bd01fdf6d9305c5ab324f30814c792875e49029d5"
+  }
+ },
+ "status": "post_hoc_hostile_audit_with_smallest_corrections",
+ "verifier_omissions_and_dispositions": {
+  "author_email_inconsistency_made_visible_without_copying_email": true,
+  "corrections_are_reporting_and_test-hygiene_not_retroactive_validation": true,
+  "environmental_brittle_tests_corrected_without_weakening": true,
+  "open_release_owner_container_hf_boundaries_not_falsely_closed": true,
+  "owning_d362_entry_present": true,
+  "run_identifier_omission_corrected_in_tree": true,
+  "traceability_failure_made_machine_visible": true,
+  "verifier_numbered_nonblocking_findings_are_eight": true,
+  "worker_repro_omission_made_visible": true
+ },
+ "what": "hostile audit of wave-27 ready integration/verifier evidence, hosted-run traceability, environmental test brittleness and open boundaries",
+ "worker_repro_omission": {
+  "boundary": "no worker repro run is rerun or reclassified here; this correction preserves the omission and the negative conclusions as reporting facts",
+  "integration_report_mentions_worker_repro_runs": false,
+  "omission_is_visible_in_this_committed_artifact": true,
+  "verifier_observed_conclusions_only": true,
+  "verifier_reports_all_ten_worker_repro_runs_failed": true
+ }
+}

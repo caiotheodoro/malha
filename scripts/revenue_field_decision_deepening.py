@@ -900,9 +900,30 @@ def _manifest(root: Path) -> dict[str, tuple]:
     return out
 
 
+def _canonicalize_scratch_modes(root: Path) -> None:
+    """Give a scratch copy the mode shape git can represent.
+
+    Group-write and other umask-dependent bits are not in a git tree. The rollback
+    control is about the repository modes (non-executable or executable), not about
+    the accidental mode of the checkout the test happened to run in.
+    """
+    for dirpath, dirs, files in os.walk(root, followlinks=False):
+        for name in dirs:
+            p = Path(dirpath) / name
+            if not p.is_symlink():
+                p.chmod(0o755)
+        for name in files:
+            p = Path(dirpath) / name
+            if p.is_symlink():
+                continue
+            executable = bool(stat.S_IMODE(p.lstat().st_mode) & 0o111)
+            p.chmod(0o755 if executable else 0o644)
+
+
 def _copy(O, scratch: Path, name: str) -> Path:
     root = O.make_variant(scratch / name, [])
     shutil.copytree(REPO / O.DRAFT, root / O.DRAFT)
+    _canonicalize_scratch_modes(root)
     return root
 
 

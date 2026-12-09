@@ -6,7 +6,7 @@
  "status": "post_hoc_exact_hosted_run_identity_and_reporting_control",
  "ledger": {
   "path": "results/repro/hostedrunids_w27_redgreen_ledger/W27_HOSTED_REDGREEN_LEDGER.json",
-  "sha256": "c65308143d83b2999799640355346d4ed894bf38a2ac117347dd2a0b41631cc7",
+  "sha256": "c66eed08063251c49dfdfabbe1c1a681e4ca94a9949081c444085d810b9d87b1",
   "schema": "malha-w27-hostedrunids-redgreen-ledger/1"
  },
  "wave27_verifier_reading": {

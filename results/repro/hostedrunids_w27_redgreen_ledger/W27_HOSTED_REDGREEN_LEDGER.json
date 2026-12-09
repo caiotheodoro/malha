@@ -40,18 +40,18 @@
   },
   "run_48163460750.json": {
    "path": "results/repro/hostedrunids_w27_redgreen_ledger/sources/run_48163460750.json",
-   "sha256": "09d781141ef11916e0f3415e9d793de4d4a88df46c52abe1cf83e3b6dd7261f1",
-   "bytes": 14008
+   "sha256": "05e5ccc8c1a42534d5d9383d8e7e17a135ef6b0f1f6e2a83b94adf7a01fb211e",
+   "bytes": 13948
   },
   "run_48176237659.json": {
    "path": "results/repro/hostedrunids_w27_redgreen_ledger/sources/run_48176237659.json",
-   "sha256": "8157bd6be865579fe52704542ea6dfa64b5f11d44b90cddd0ad16c6f7cf775da",
-   "bytes": 14002
+   "sha256": "ebbff0b9648bacc9bab9fdb4b27fb632f4d66f7554b5439be775a5668987f845",
+   "bytes": 13942
   },
   "run_48192175921.json": {
    "path": "results/repro/hostedrunids_w27_redgreen_ledger/sources/run_48192175921.json",
-   "sha256": "2abd3d050ec982ed521caaf33a44ba71f31d7cde05fee9d9caba058572be3c3e",
-   "bytes": 14030
+   "sha256": "54fdbadfbe5dba368214a8476580bdf60d68816a4e0b324956557e25f4d3fa01",
+   "bytes": 14010
   },
   "w27_verifier.normalized.md": {
    "path": "results/repro/hostedrunids_w27_redgreen_ledger/sources/w27_verifier.normalized.md",

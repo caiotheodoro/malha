@@ -649,7 +649,7 @@
   }
  ],
  "input_dossier": {
-  "canonical_sha256": "2aca51ad861632b92c0dd93eae71b1c2701604bff843e07065449eab2c2bf2c0",
+  "canonical_sha256": "757410b6ed29cf52449b489ce337dee81bbf0d608ea877ea62edc6f47e935b97",
   "currency_rule": "the committed dossier must byte-equal the dossier rebuilt from current inputs before this packet is accepted",
   "generated_by": "scripts/owner_decision_execution_dossier.py",
   "path": "results/owner_decision_execution_dossier/DOSSIER.json",
@@ -3833,7 +3833,7 @@
       "path": "results/revenue_field_execution/execution.json",
       "pinning": "byte_pinned_stable_input_or_upstream_artifact",
       "role": "execution consequences and transcripts of the revenue-field choice",
-      "sha256": "212edb086322276cbc2133356c4a969d1023a4a22384dd4e716d3a51a39bad74"
+      "sha256": "3b66485ece45995cf56460a4b1ecf35ab47e9b17c8f4e6aefe210102b87c6f04"
      },
      {
       "bytes": 22010,
@@ -3896,7 +3896,7 @@
       "path": "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
       "pinning": "byte_pinned_stable_input_or_upstream_artifact",
       "role": "decision deepening",
-      "sha256": "cd6fe4eb23a9df80ed195c1b702adf6211a70cef0137fa6592f9f09019dd00c2"
+      "sha256": "7576d0af66b815808a395a9b5214ba7c892290f29d0374c306a659a214b1e96c"
      },
      {
       "bytes": 32034,

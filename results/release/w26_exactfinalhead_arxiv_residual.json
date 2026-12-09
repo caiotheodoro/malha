@@ -68,7 +68,7 @@
    },
    "status": "note"
   },
-  "sha256": "b1e1a62b89625c8c0543a942606f1de69696cf1ff4f9c076fcc69c06853af647",
+  "sha256": "5b8e20d8a775808f167fa9f0dc22e48d7cf364d2589446115e56712d3cbaa4c2",
   "unused_macro_observation": {
    "check": "generated macros defined and not used by the source (they print nothing; the arXiv package omits them)",
    "classification": "intentional_generated_bytes",

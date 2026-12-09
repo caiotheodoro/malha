@@ -5,8 +5,8 @@ Nothing was submitted, uploaded or deposited. No result of the paper is read or
 compared here: these are checks of the document and its package.
 
 - Source `paper/malha.tex`: sha256 `08f6d06a5e5404e8e1137297f8c647c5b2377421981a5068743fb9e5847f0bb7`
-- Committed `paper/malha.pdf`: sha256 `e00b6e718c707e78d45a317f97e00fa390626e007d3f037db405b432de55f157`
-- arXiv source package (`paper/arxiv/MANIFEST.json`): 60 files, tarball sha256 `aab284dd016a895831551edce22a749225c15f758d30e83f2ba661560d7ed680`
+- Committed `paper/malha.pdf`: sha256 `bd289aee6992bf5e43811f44cb2e07dd3afdcb9e79910e33034304d667b82997`
+- arXiv source package (`paper/arxiv/MANIFEST.json`): 60 files, tarball sha256 `2ccaed04db5dfe9c65af1e681ecf1a6b4b51ac353282c8909be2bb3afaf8ca88`
 - Built: 61 pages, 6 figures, 40 tables; page size 612 x 792 pts (letter)
 - Engines: pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian); pdftotext version 22.02.0
 
@@ -45,7 +45,7 @@ becomes a pass/fail check here, and no failure elsewhere is reclassified.
 | pass | citations: every \cite key is in refs.bib and every entry is cited | `{"cited": 19, "entries": 19, "missing": [], "uncited": []}` |
 | pass | .zenodo.json references are the entries of refs.bib (author, title, venue, year), in order; regenerate with --write-zenodo | `{"differ": [], "entries": 19}` |
 | pass | .zenodo.json related_identifiers cite the arXiv identifiers of refs.bib | `{"only_bib": [], "only_zenodo": [], "refs_bib": 11, "zenodo": 11}` |
-| pass | decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md | `{"decisions_md": "D361", "paper": "D361"}` |
+| pass | decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md | `{"decisions_md": "D362", "paper": "D362"}` |
 | pass | arXiv abstract field: CITATION.cff abstract fits 1920 characters | `{"characters": 1526}` |
 | pass | arXiv abstract field: paper/arxiv/ABSTRACT_FIELD.txt is exactly the CITATION.cff abstract, measured character-for-character, and fits | `{"characters_exact": 1526, "file_present": true, "limit": 1920, "sha256": "916318d3e46c85bc162bcf49e33cac6d523941343cfa6b158b6e7ef197bfbe51"}` |
 | pass | PDF Info: Title and Author equal the source | `{"Author": "Caio Theodoro, Matheus Theodoro", "Title": "Priced, not passed: what accounting agents actually lose in a SPED-native audit environment"}` |
@@ -90,7 +90,7 @@ becomes a pass/fail check here, and no failure elsewhere is reclassified.
 | status | check | detail |
 |---|---|---|
 | pass | arXiv manifest matches the tracked sources (verify_arxiv_package.py --static) | `"arxiv manifest matches the paper sources in the tree, with generated macro pruning accounted for"` |
-| pass | arXiv manifest names the committed paper/malha.pdf | `"e00b6e718c707e78d45a317f97e00fa390626e007d3f037db405b432de55f157"` |
+| pass | arXiv manifest names the committed paper/malha.pdf | `"bd289aee6992bf5e43811f44cb2e07dd3afdcb9e79910e33034304d667b82997"` |
 | pass | arXiv manifest hashes the present paper/malha.tex | `"08f6d06a5e5404e8e1137297f8c647c5b2377421981a5068743fb9e5847f0bb7"` |
 | note | paper/malha_v22_draft.pdf is byte-identical to paper/malha.pdf (the wrapper compiles the same source) | `true` |
 | note | release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper) | `{"release/hf-v2.2": {"paper_changed_since": ["paper/arxiv/MANIFEST.json", "paper/figures/fig5_v21_noise_crossover.pdf", "paper/figures/fig5_v21_noise_crossover.png", "paper/malha.pdf", "paper/malha_v22_draft.pdf", "paper/tables/provenance_macros.tex"], "source_commit": "ff47424db0b703f8fad47f8644...` |

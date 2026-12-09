@@ -27597,3 +27597,70 @@ and this lane's generated evidence but does not erase or rewrite the external
 wave-27 reports, does not close or validate any wave, does not adjudicate a false
 positive or make an owner decision, and performs no release, tag, upload,
 publication or pull-request action.
+
+## D367 — wave-27 ready verifier hostile audit — POST HOC: commit the missing terminal-run ledger and exact traceability/worker-repro/author-identity findings, canonicalize scratch-copy modes, and make the wave-25 audit rebuild skip only absent pinned history (2026-12-09)
+
+Post-freeze worker entry. This entry authorizes only the post-hoc audit artifact,
+its normalized evidence copies, its focused tests, and the two environmental-test
+hygiene corrections outside the frozen paths. No frozen file is edited: nothing
+under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. Nothing under `results/v2/` or
+`results/v22/` is changed. No agent episode was run or rescored, no provider or
+model was called, no network, container, owner decision, human adjudication,
+attestation, external-evidence capture, tag, upload, publication, arXiv action
+or pull request is part of this lane, and no registered point, interval,
+decision or scientific status changes. This entry does not close wave 17, wave
+27, release ordering, container reproduction debt, third-party or
+independent-operator replication debt, owner evidence debt or false-positive
+adjudication debt.
+
+- **Audited object.** The object is the exact wave-27 integrated head
+  `758b382ee96fedc8392300fed3824c673b568267`, treated as an integration
+  checkpoint only. The privacy-normalized copies of the external wave-27
+  integration and verifier reports under
+  `results/audit/w27_ready_verifier_integration/sources/` are evidence inputs;
+  the external reports are not edited in place. The generated audit artifact is
+  offline and post hoc.
+- **Run-identifier correction.** The verifier found that the two terminal red
+  wave-27 hosted runs and the terminal green wave-27 hosted run were not named
+  in the tree. The generated audit now stores their run identifiers, tier
+  artifact identifiers and report-extracted receipt hashes or hash prefixes in
+  `results/audit/w27_ready_verifier_integration/AUDIT.json`. This preserves
+  negative and positive hosted evidence; it is not a fresh GitHub observation
+  and does not make expired artifacts available.
+- **Traceability correction.** The wave-27 integration report is machine-checked
+  against the wave-26 verifier's numbered nonblocking findings. The artifact
+  records the exact failure `numbered_nonblocking_findings_missing_from_mapping`
+  and the absence of a focused-pytest claim, so the wave-26 exact-command defect
+  is not repeated. The historical report is not retroactively edited.
+- **Worker repro omission.** The verifier reports that every wave-27 worker
+  branch's hosted `repro` run concluded failure and that the integration report
+  omitted those conclusions. The audit makes that omission and its
+  conclusions-only boundary visible without rerunning or reclassifying a worker
+  run.
+- **Author-identity inconsistency.** The three integration-finisher commits
+  whose author address is not the service noreply shape are exposed by commit
+  hash only. History is not rewritten, and the non-noreply address is not copied
+  into the artifact.
+- **Environmental-test corrections.** The revenue-field rollback scratch copy
+  now canonicalizes permission bits to the shape git can represent before the
+  rollback comparison, because group-write bits are checkout accidents rather
+  than repository content. The wave-25 audit test still requires byte-identical
+  rebuilding and every guard in a complete clone; it skips only when the rebuilt
+  artifact itself reports that pinned history is absent from a partial clone.
+  Neither correction weakens the complete-clone gate.
+- **Open boundaries.** Hosted green evidence remains one hosted validation
+  result for the audited head. It is not third-party, independent-operator,
+  arbitrary-machine or container reproduction evidence and transfers no release
+  slot. Owner decisions, human false-positive adjudication, HF/release ancestry,
+  publication and arXiv remain open.
+
+Reversal clause: delete this entry, remove the wave-27 audit artifact, its
+sources and its tests, restore the scratch-copy mode handling and the wave-25
+audit test to their prior forms, and regenerate the outputs that read the
+decision log. Reversal does not erase or rewrite the historical fact of any
+hosted run, worker repro conclusion, report omission, author identity or local
+environmental failure; does not close or validate any wave; does not execute
+reproduction or an experiment; does not adjudicate a false positive or make an
+owner decision; and performs no release, tag, upload, publication or
+pull-request action.

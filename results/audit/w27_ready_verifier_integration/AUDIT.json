@@ -23,7 +23,7 @@
    "service_noreply": 28
   }
  },
- "decision": "D362",
+ "decision": "D367",
  "environmental_local_failure_rechallenge": {
   "every_test_passed_in_at_least_one_verifier_run": true,
   "file_mode_brittle_test_named": true,
@@ -83,6 +83,7 @@
    "problems": [
     "numbered_nonblocking_findings_missing_from_mapping"
    ],
+   "rows_with_template_placeholder": [],
    "rows_without_exact_source_excerpt": [],
    "unknown_finding_numbers": []
   }

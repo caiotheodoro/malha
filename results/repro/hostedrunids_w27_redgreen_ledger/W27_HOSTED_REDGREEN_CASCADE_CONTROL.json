@@ -1,12 +1,12 @@
 {
  "schema": "malha-w27-hostedrunids-redgreen-cascade-control/1",
- "decision": "D362",
+ "decision": "D364",
  "lane": "hostedrunids-redgreen-ledger-cascade",
  "generated_by": "scripts/hostedrunids_redgreen_ledger_cascade.py",
  "status": "post_hoc_exact_hosted_run_identity_and_reporting_control",
  "ledger": {
   "path": "results/repro/hostedrunids_w27_redgreen_ledger/W27_HOSTED_REDGREEN_LEDGER.json",
-  "sha256": "dfd1e74fa753ac96bb84c7806a3cffa8fbba3c50a16243df333fd2b6c9931437",
+  "sha256": "c65308143d83b2999799640355346d4ed894bf38a2ac117347dd2a0b41631cc7",
   "schema": "malha-w27-hostedrunids-redgreen-ledger/1"
  },
  "wave27_verifier_reading": {
@@ -28,7 +28,7 @@
   "reading": "D361 remains historical; the exact ids are supplied by this successor artifact rather than by rewriting it."
  },
  "own_decision_entry": {
-  "decision": "D362",
+  "decision": "D364",
   "present": true,
   "post_hoc_marked": true
  },

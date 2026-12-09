@@ -1,12 +1,12 @@
 {
  "schema": "malha-w27-worker-repro-failure-ledger/1",
- "decision": "D362",
+ "decision": "D365",
  "lane": "workerrepro10failures-ledger-reportcascade",
  "generated_by": "scripts/w27_worker_repro_failure_cascade.py",
  "what": "offline classification of the harvested wave-27 worker-branch repro run conclusions; negative/incomplete worker evidence is preserved without reclassifying it as integrated-head evidence",
  "observation": {
   "path": "results/repro/w27_worker_repro_failures/W27_WORKER_REPRO_OBSERVATION.json",
-  "sha256": "ffb9056ca83510904d59068803a5d290a09ee36249661b5acd1a2d6cffa6640b",
+  "sha256": "5b84dc3795a0309fcac87615b0a658a0a559e8e4db41b7a683835574ca69530a",
   "observed_at_utc": "2026-12-09T03:21:04Z"
  },
  "integrated_head_boundary": {

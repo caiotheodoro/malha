@@ -905,7 +905,7 @@
   "single_omission_row_count": 24,
   "write_count": 0
  },
- "decision": "D362",
+ "decision": "D369",
  "external_decision_dependency_matrix": [
   {
    "admission_first_unheld_precondition": "wave17_branch_at_fixedpoint_candidate",
@@ -1229,7 +1229,7 @@
    "path": "results/v27_owner_fp_endgame_orchestration/ENDGAME_ORCHESTRATION.json",
    "pin_meaning": "byte pin of a committed generated input; pinning is not re-execution, current-state evidence or authorization",
    "schema": "malha-w27-owner-fp-endgame-orchestration/1",
-   "sha256": "85ca14b04bb584fc62b2f7ace2e86b5186a12e7c50eb8d30e4df0c885db62271"
+   "sha256": "9bad0072b75eb9d1442a2ba5e0dbe35495f8abc1c3a3c811ab7103d7ebe3d513"
   },
   "execution_barrier": {
    "bytes": 68887,
@@ -1238,7 +1238,7 @@
    "path": "results/v26_owner_fp_execution_barrier/EXECUTION_BARRIER_HARNESS.json",
    "pin_meaning": "byte pin of a committed generated input; pinning is not re-execution, current-state evidence or authorization",
    "schema": "malha-w26-owner-fp-execution-barrier-harness/1",
-   "sha256": "1a303e74c667bed27d1855229be8f8d3ee66d444fa33b0baa6d8c555962f950b"
+   "sha256": "1b5733051ed1ae3114d2f8aaeee70a19cce8e2c648ce38fb6d3bf59c36a15007"
   },
   "humanpacket_access": {
    "bytes": 2382,
@@ -1274,7 +1274,7 @@
    "path": "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
    "pin_meaning": "byte pin of a committed generated input; pinning is not re-execution, current-state evidence or authorization",
    "schema": "malha-owner-external-evidence-deepening/1",
-   "sha256": "dbb636d627a0407cdd9874c67c15b7130b5bc97a4ac622b1543b724182362499"
+   "sha256": "59dc49019c8909dd4734b9b9c93b5ff3f86cc7449acf1945e18ee825f86f3168"
   },
   "publication_evidence_package": {
    "bytes": 62818,
@@ -1292,7 +1292,7 @@
    "path": "results/release/w26_exactfinalhead_arxiv_residual.json",
    "pin_meaning": "byte pin of a committed generated input; pinning is not re-execution, current-state evidence or authorization",
    "schema": "malha-w26-exactfinalhead-arxiv-residual/1",
-   "sha256": "d1a639d23cc10c803e3d8632b75099e2dec7af2938f245b32d4c659bcbe6876b"
+   "sha256": "7a75ddcae317fa6b0d01972df4b3c1804a9acac3615b987db908dbbeeda4c8ff"
   },
   "wave17_candidate_push_endgame": {
    "bytes": 56902,

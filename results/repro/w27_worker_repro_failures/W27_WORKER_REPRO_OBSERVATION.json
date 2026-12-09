@@ -1,6 +1,6 @@
 {
  "schema": "malha-w27-worker-repro-actions-observation/1",
- "decision": "D362",
+ "decision": "D365",
  "lane": "workerrepro10failures-ledger-reportcascade",
  "observed_at_utc": "2026-12-09T03:21:04Z",
  "repo": "caiotheodoro/malha",

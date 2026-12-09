@@ -1,11 +1,11 @@
 {
  "schema": "malha.hosted_container_exactw27_full_execution/1",
- "decision": "D362",
+ "decision": "D368",
  "lane": "HEAVY_ALLOWED-container-exactw27-fullpool-reproduction",
  "what": "offline binding of one preserved GitHub-hosted exact-wave-27 full-pool container receipt to the read-only Actions run observations that corroborate it",
  "generator": {
   "path": "scripts/hosted_container_exactw27_full_execution.py",
-  "sha256": "10602c3ab43f4d606b6b6a22a91c0a793689f4e7258ef9fd52c3e1afbf02636a"
+  "sha256": "0ddde8c3444dcb15ef46c4cb9625a63662d4b631242f3256dd4792d1974c10da"
  },
  "execution_reference": {
   "label": "wave-28 worker push trigger reproducing the exact wave-27 integrated head",

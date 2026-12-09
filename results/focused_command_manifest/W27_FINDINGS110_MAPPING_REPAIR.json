@@ -3,7 +3,7 @@
   "exact_text": "The finisher report fails the repo's own control: `focused_command_manifest.py validate` exits 1 with `numbered_nonblocking_findings_missing_from_mapping` (prior findings 1\u201310 unmapped). It makes no focused-pytest claim, so the wave-26 defect itself is not repeated.",
   "sha256": "8c2847c996043832377aaeaa7babd052cd7e6d049fa5b7a10f8cff67f01a18d1"
  },
- "decision": "D362",
+ "decision": "D366",
  "execution_boundary": {
   "episode_run": false,
   "external_wave26_verifier_edited_in_place": false,

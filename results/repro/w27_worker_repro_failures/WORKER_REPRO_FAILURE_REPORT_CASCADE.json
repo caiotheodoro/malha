@@ -1,6 +1,6 @@
 {
  "schema": "malha-w27-worker-repro-failure-report-cascade/1",
- "decision": "D362",
+ "decision": "D365",
  "lane": "workerrepro10failures-ledger-reportcascade",
  "generated_by": "scripts/w27_worker_repro_failure_cascade.py",
  "status": "post_hoc_worker_negative_evidence_reporting_control",
@@ -17,11 +17,11 @@
   },
   "actions_observation": {
    "path": "results/repro/w27_worker_repro_failures/W27_WORKER_REPRO_OBSERVATION.json",
-   "sha256": "ffb9056ca83510904d59068803a5d290a09ee36249661b5acd1a2d6cffa6640b"
+   "sha256": "5b84dc3795a0309fcac87615b0a658a0a559e8e4db41b7a683835574ca69530a"
   },
   "worker_failure_ledger": {
    "path": "results/repro/w27_worker_repro_failures/WORKER_REPRO_FAILURE_LEDGER.json",
-   "sha256": "2df4ea1bcf23f2348d73da01b349b5a0f31edca4dafe3f53ca09f99fe0139d94"
+   "sha256": "eb92f6770ffbfceb6b96249da44e5348a7971c6f3dc6062331a22080a3c03a43"
   }
  },
  "verifier_reading": {

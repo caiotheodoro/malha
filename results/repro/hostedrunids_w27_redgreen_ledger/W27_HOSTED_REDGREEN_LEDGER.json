@@ -1,11 +1,11 @@
 {
  "schema": "malha-w27-hostedrunids-redgreen-ledger/1",
- "decision": "D362",
+ "decision": "D364",
  "lane": "hostedrunids-redgreen-ledger-cascade",
  "what": "offline exact identity, classification, artifact-digest, receipt-digest and successor-cascade ledger for three wave-27 hosted repro runs",
  "generator": {
   "path": "scripts/hostedrunids_redgreen_ledger_cascade.py",
-  "sha256": "6503eb1b4a063093b0112d5b05eb2b9d05cd93288d50f1f65e0f3d8e610100b7"
+  "sha256": "c7d3b661fc02bfb039c9b4bc4b90e0b77aa51023fd9eeecadd49b5d00f745a64"
  },
  "sources": {
   "artifacts_48163460750.json": {

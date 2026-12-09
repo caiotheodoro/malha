@@ -268,9 +268,9 @@ def environmental_rechallenge() -> dict:
         "every_test_passed_in_at_least_one_verifier_run": "Every one of the 3,367 tests passed in at least one of my runs" in verifier,
         "smallest_corrections_in_this_lane": {
             "scratch_modes_are_canonicalized_to_git_representable_modes":
-                "_canonicalize_scratch_modes(root)" in revenue_src and "umask-dependent bits are not in a git tree" in revenue_src,
+                "_canonicalize_copy_modes(root," in revenue_src and "def _git_file_modes(" in revenue_src,
             "w25_rebuild_skips_only_when_pinned_history_is_absent":
-                "_clone_lacks_history" in w25_test and "partial clone without the pinned history" in w25_test,
+                "M.audit_history_missing()" in w25_test and "is not in this clone" in w25_test,
             "complete_clone_gate_not_weakened":
                 "assert rebuilt == committed" in w25_test and "assert all(row[\"holds\"] for row in committed[\"guards\"])" in w25_test,
         },

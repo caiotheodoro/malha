@@ -28379,3 +28379,81 @@ Reversal clause: revert this entry; remove `scripts/validation_environment.py`,
 session line, the gitignored receipt and their controls; it does not alter a
 frozen file, sealed input, scientific result, active or historical receipt, test
 outcome, gate, wave closure, owner decision, tag, upload or release.
+
+## D372 — wave-29 lane `author-email-history-boundary-control` — POST HOC: the mixed author-address history is fixed at an explicit boundary, kept and not rewritten, named by commit hash and address shape only, and later heads get a fail-closed control against rewrites, addresses new to history and tracked addresses (2026-12-09)
+
+Post-freeze worker entry. This entry authorizes only the boundary script, its
+generated hash-only ledger and rendering, its focused tests and one declared
+skip site. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider or model was called, no
+network, container, owner decision, human adjudication, attestation, tag,
+upload, publication, arXiv action or pull request is part of this lane, and no
+registered point, interval, decision or scientific status changes. This entry
+does not close wave 17, wave 28, release ordering, reproduction debt, owner
+evidence debt or false-positive adjudication debt.
+
+- **Boundary.** The boundary is the exact wave-28 integrated head
+  `a7066b25c494e364eba3c0190b08c62b2af612f7`. Every commit that commit reaches
+  is pushed history and is not rewritten, filtered, squashed or force-pushed.
+  The wave-28 verifier's finding that author identity is mixed, and that
+  address values removed from tracked files remain readable at an earlier
+  commit, stands as a historical fact; this entry documents it and does not
+  repair it.
+- **Hash-only ledger.** `scripts/author_email_history_boundary.py build` reads
+  the local git object store and writes
+  `results/audit/author_email_history_boundary/BOUNDARY.json` and its rendering
+  `BOUNDARY.md`: the author and committer address shapes of every commit the
+  boundary reaches, the list of commits whose author or committer address is
+  not the service noreply shape, the first-parent shapes of the last
+  integration range, and the commits whose tracked content changed the
+  occurrence count of such an address. Commits are named by hash and shape
+  only. No address and no hash of an address is written. Every count is in the
+  generated artifact and is not transcribed here.
+- **Forward control.** `scripts/author_email_history_boundary.py check` fails
+  when the boundary commit is not an ancestor of HEAD, when the ledger is not
+  what git says now, when a commit after the boundary carries an author or
+  committer address that no commit reachable from the boundary carries, or when
+  a tracked file holds a non-noreply address that history carries. When the
+  boundary history is not in the clone the result is incomplete (its own exit
+  code), neither red nor green. The owning test file runs the same functions,
+  so a head that violates the control fails the suite in a complete clone.
+- **What is deliberately not decided.** Which of the addresses already in
+  history a future committer uses is an owner/operator choice. Post-boundary
+  commits of the non-noreply shape that reuse an address already in history are
+  reported by the control and not refused. `preflight` reports the shape of the
+  identity the next commit would carry; `preflight --require-noreply` is an
+  opt-in refusal for an operator who wants that rule, not a rule this entry
+  imposes. An address new to history is admitted only by a dated entry and a
+  successor boundary record, never by a history rewrite.
+- **Preflight limit, observed in this lane.** In this lane's worker
+  environment the interactive shell's commit command substituted an identity
+  that differs from the one the git binary resolves from configuration, and
+  this lane's own commit therefore carries a non-noreply address already in
+  history while `preflight` reported the noreply bot shape. `preflight` cannot
+  see such a substitution. The authority is therefore `check` run after a
+  commit and before its push, which reports that commit by hash and shape. The
+  commit is kept as made; no identity was overridden to change its shape.
+- **Skip site.** The ledger-rebuild fixture skips only when the boundary
+  history is absent from a partial clone; the site is declared in
+  `scripts/skip_reconciliation.py` under `history_absent` and the
+  reconciliation outputs are regenerated. The synthetic controls in the same
+  file run in every clone.
+- **Validation boundary.** Lane validation is focused worker-phase evidence
+  only: the owning test file, the control's own check, lint of the touched
+  files and the frozen, append-only and decision-metadata gates. This entry
+  makes no broad-validation, green-head, container, reproduction, release or
+  publication claim. Followers that read the decision log are regenerated at
+  integration.
+
+Reversal clause: delete this entry; remove
+`scripts/author_email_history_boundary.py`,
+`tests/test_author_email_history_boundary.py` and
+`results/audit/author_email_history_boundary/`; remove the declared skip site
+from `scripts/skip_reconciliation.py` and regenerate its outputs and the
+outputs that read the decision log. Reversal removes the ledger and the forward
+control only. It does not erase or rewrite any commit, author identity or
+historical address occurrence; does not close or validate any wave; does not
+make an owner decision; and performs no release, tag, upload, publication or
+pull-request action.

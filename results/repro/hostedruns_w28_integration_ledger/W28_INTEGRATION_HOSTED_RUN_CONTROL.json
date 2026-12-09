@@ -1,0 +1,228 @@
+{
+ "schema": "malha-w28-integration-hosted-run-control/1",
+ "decision": "D372",
+ "lane": "hostedruns-five-integration-ledger",
+ "generated_by": "scripts/hostedruns_w28_integration_ledger.py",
+ "status": "post_hoc_exact_hosted_run_identity_and_reporting_control",
+ "ledger": {
+  "path": "results/repro/hostedruns_w28_integration_ledger/W28_INTEGRATION_HOSTED_RUN_LEDGER.json",
+  "sha256": "91d363da1e608be1e57185f59ac3debdf0e12bfe21f55200002eadea51ec7deb",
+  "schema": "malha-w28-integration-hosted-run-ledger/1"
+ },
+ "wave28_verifier_reading": {
+  "normalized_copy": {
+   "path": "results/repro/hostedruns_w28_integration_ledger/sources/w28_verifier.normalized.md",
+   "sha256": "5e30eb30ff4bc00a63cd156c09b10718672587e6be83d536f5cefbb6bd25ee99"
+  },
+  "normalization": {
+   "rule": "the operator home path of the verifier machine is replaced by the marker; no other byte of the report was changed",
+   "marker": "/home/<user>",
+   "marker_occurrences": 1,
+   "machine_home_path_occurrences": 0
+  },
+  "nonblocking_finding_2_exact_text": "The finisher report omits two completed red hosted runs (48255326583, 48244666374) and two cancelled ones on earlier heads of this branch. None of the five integration-branch runs is stored in the tree; artifacts expire. A successor head should ledger them.",
+  "run_ids_named_in_finding_2": [
+   48244666374,
+   48255326583
+  ],
+  "run_ids_named_anywhere_in_report": [
+   48234984319,
+   48240811599,
+   48244666374,
+   48255326583,
+   48270023031
+  ],
+  "finding_2_says_runs_not_stored_in_tree": true,
+  "finding_2_asks_successor_to_ledger": true
+ },
+ "earlier_decisions_reading": {
+  "run_ids_named_in_decisions_before_this_entry": [],
+  "edited_in_place": false,
+  "reading": "Earlier entries stay as written; the ids are supplied by this successor artifact."
+ },
+ "own_decision_entry": {
+  "decision": "D372",
+  "present": true,
+  "post_hoc_marked": true,
+  "names_every_run_id": true
+ },
+ "successor_document_contract": {
+  "validator": "scripts/hostedruns_w28_integration_ledger.py validate-doc --document PATH",
+  "required_citation": "results/repro/hostedruns_w28_integration_ledger/W28_INTEGRATION_HOSTED_RUN_LEDGER.json",
+  "required_run_ids": [
+   48234984319,
+   48240811599,
+   48244666374,
+   48255326583,
+   48270023031
+  ],
+  "red_scope_must_remain_red": true,
+  "cancelled_scope_is_neither_red_nor_green": true,
+  "green_scope_is_exact_head_and_not_later_commit": true,
+  "machine_does_not_judge_substantive_readiness": true
+ },
+ "generated_document_positive_control": {
+  "schema": "malha-w28-integration-hosted-run-successor-doc-lint/1",
+  "subject": {
+   "run_ids": [
+    48234984319,
+    48240811599,
+    48244666374,
+    48255326583,
+    48270023031
+   ],
+   "ledger": "results/repro/hostedruns_w28_integration_ledger/W28_INTEGRATION_HOSTED_RUN_LEDGER.json"
+  },
+  "overclaim_lines": [],
+  "problems": [],
+  "holds": true
+ },
+ "synthetic_successor_positive_control": {
+  "schema": "malha-w28-integration-hosted-run-successor-doc-lint/1",
+  "subject": {
+   "run_ids": [
+    48234984319,
+    48240811599,
+    48244666374,
+    48255326583,
+    48270023031
+   ],
+   "ledger": "results/repro/hostedruns_w28_integration_ledger/W28_INTEGRATION_HOSTED_RUN_LEDGER.json"
+  },
+  "overclaim_lines": [],
+  "problems": [],
+  "holds": true
+ },
+ "negative_controls": {
+  "rows": {
+   "missing_ledger_citation_is_refused": {
+    "expected_problem": "hosted_run_ledger_not_cited",
+    "problems": [
+     "hosted_run_ledger_not_cited"
+    ],
+    "refused_for_expected_reason": true
+   },
+   "missing_red_run_id_is_refused": {
+    "expected_problem": "run_48244666374_id_missing",
+    "problems": [
+     "run_48244666374_id_missing",
+     "run_48244666374_terminal_red_state_missing"
+    ],
+    "refused_for_expected_reason": true
+   },
+   "missing_cancelled_run_id_is_refused": {
+    "expected_problem": "run_48234984319_id_missing",
+    "problems": [
+     "run_48234984319_cancelled_incomplete_state_missing",
+     "run_48234984319_id_missing"
+    ],
+    "refused_for_expected_reason": true
+   },
+   "missing_exact_head_is_refused": {
+    "expected_problem": "run_48244666374_exact_head_missing",
+    "problems": [
+     "run_48244666374_exact_head_missing"
+    ],
+    "refused_for_expected_reason": true
+   },
+   "red_reclassified_green_is_refused": {
+    "expected_problem": "run_48244666374_reclassified_green",
+    "problems": [
+     "run_48244666374_reclassified_green"
+    ],
+    "refused_for_expected_reason": true
+   },
+   "cancelled_reclassified_green_is_refused": {
+    "expected_problem": "run_48234984319_reclassified_green",
+    "problems": [
+     "run_48234984319_reclassified_green"
+    ],
+    "refused_for_expected_reason": true
+   },
+   "cancelled_reclassified_red_is_refused": {
+    "expected_problem": "cancelled_run_48234984319_reclassified_red",
+    "problems": [
+     "cancelled_run_48234984319_reclassified_red"
+    ],
+    "refused_for_expected_reason": true
+   },
+   "red_hidden_as_cancelled_is_refused": {
+    "expected_problem": "red_run_48244666374_reclassified_cancelled",
+    "problems": [
+     "red_run_48244666374_reclassified_cancelled"
+    ],
+    "refused_for_expected_reason": true
+   },
+   "cancelled_class_omitted_is_refused": {
+    "expected_problem": "run_48234984319_cancelled_incomplete_state_missing",
+    "problems": [
+     "run_48234984319_cancelled_incomplete_state_missing"
+    ],
+    "refused_for_expected_reason": true
+   },
+   "red_class_omitted_is_refused": {
+    "expected_problem": "run_48244666374_terminal_red_state_missing",
+    "problems": [
+     "run_48244666374_terminal_red_state_missing"
+    ],
+    "refused_for_expected_reason": true
+   },
+   "neither_red_nor_green_omitted_is_refused": {
+    "expected_problem": "cancelled_neither_red_nor_green_statement_missing",
+    "problems": [
+     "cancelled_neither_red_nor_green_statement_missing"
+    ],
+    "refused_for_expected_reason": true
+   },
+   "wave28_closure_is_refused": {
+    "expected_problem": "wave28_closure_overclaim",
+    "problems": [
+     "wave28_closure_overclaim"
+    ],
+    "refused_for_expected_reason": true
+   },
+   "release_overclaim_is_refused": {
+    "expected_problem": "release_closure_overclaim",
+    "problems": [
+     "release_closure_overclaim"
+    ],
+    "refused_for_expected_reason": true
+   },
+   "receipt_slot_overclaim_is_refused": {
+    "expected_problem": "receipt_slot_transfer_overclaim",
+    "problems": [
+     "receipt_slot_transfer_overclaim"
+    ],
+    "refused_for_expected_reason": true
+   },
+   "later_commit_overclaim_is_refused": {
+    "expected_problem": "later_commit_validation_overclaim",
+    "problems": [
+     "later_commit_boundary_missing",
+     "later_commit_validation_overclaim"
+    ],
+    "refused_for_expected_reason": true
+   }
+  },
+  "holds": true
+ },
+ "execution_boundary": {
+  "network_or_download_during_write_check_or_validate_doc": false,
+  "hosted_run_triggered_rerun_or_cancelled": false,
+  "episode_run": false,
+  "world_built": false,
+  "model_or_provider_called": false,
+  "frozen_file_or_sealed_input_edited": false,
+  "receipt_slot_or_release_ordering_file_edited": false,
+  "external_verifier_report_edited_in_place": false,
+  "owner_decision_made": false,
+  "wave_closed": false,
+  "release_tag_upload_publication_or_pull_request": false
+ },
+ "limits": [
+  "GitHub API observations are point-in-time metadata; the committed artifact zip bytes and receipt bytes are the durable evidence.",
+  "The green run is exact-head hosted validation evidence only and does not validate this preservation commit.",
+  "A cancelled run's partial logs are stored but not interpreted; no pass or fail is read from them.",
+  "The control is a prose lint, not a scientific adjudicator or closure mechanism."
+ ]
+}

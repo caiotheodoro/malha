@@ -28124,3 +28124,71 @@ regenerated matrices, readiness and packet refreshes, the test and the runbook
 additions. Reversal does not erase the fact that the run happened, does not
 erase or rewrite stored red or green evidence, does not close or validate any
 wave, and performs no release, tag, upload, publication or pull-request action.
+
+## D372 — wave-29 worker lane `hostedruns-five-integration-ledger` — POST HOC: the five wave-28 integration-branch hosted runs omitted from the tree are stored with exact identities, classes derived from their API observations (one green, two red, two cancelled) and artifact and receipt digest provenance, without inferring green, hiding red or reading a cancelled run as either (2026-12-09)
+
+Post-freeze worker entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no sealed
+result input. Nothing under `results/v2/` or `results/v22/` is changed, and no file
+under `results/ci/` is changed. No hosted run was triggered, rerun or cancelled, no
+validation tier was run, no agent episode was run or rescored, no provider or model
+was called, no owner decision, human adjudication, attestation, tag, upload,
+publication, arXiv submission or pull request was made, and no registered point,
+interval, decision or scientific status changes. This entry does not close wave 17
+or wave 28, release ordering, a receipt slot, container reproduction debt,
+third-party or independent-operator replication debt, owner evidence debt or
+false-positive adjudication debt.
+
+- **Verifier finding addressed as evidence preservation.** The wave-28
+  independent verifier's nonblocking finding 2 observed that none of the five
+  hosted `repro` runs on `hillclimb/w28-integrated-malha` was stored in the tree,
+  and that their artifacts expire. A copy of that report is stored as evidence
+  input. D371 and every earlier entry stay as written; no earlier entry names any
+  of the five ids, and the ids are supplied by this successor artifact.
+- **Exact identities and classes.** The class of each run is derived by
+  `scripts/hostedruns_w28_integration_ledger.py` from the status and conclusion
+  of its stored GitHub API observation, not from a list. Run `48270023031` of exact head
+  `a7066b25c494e364eba3c0190b08c62b2af612f7` is terminal green for that exact head only; it completed with
+  conclusion success, and both tiers concluded success. Run `48255326583` of exact head
+  `bd39217d3ea346f7d39482b60e19ee289c84204e` is terminal red; it completed with conclusion failure. Run `48244666374` of
+  exact head `4d366976fcf53cbacdb244615de0bfbc4f2310de` is terminal red; it completed with conclusion failure. Run
+  `48240811599` of exact head `d13bc444e44b94c35613b80956aa2cbd47c023b0` was cancelled. Run `48234984319` of exact head
+  `927b254fbf8732565197952664f54ef7b266f6be` was cancelled. The red runs remain red about their exact heads. The
+  cancelled runs are incomplete, neither red nor green.
+- **Digest provenance.** All ten GitHub Actions artifact zips are committed
+  byte-for-byte under
+  `results/repro/hostedruns_w28_integration_ledger/artifact_zips/`. The generated
+  ledger compares each stored zip's SHA-256 with the digest returned by the
+  artifact API, compares each committed receipt copy with the
+  `validation_receipt.json` member of its zip, and renders test counts only from
+  those receipt bytes. The zips of the two cancelled runs hold partial step logs
+  and no receipt; they are stored and hashed, and no count is read from them. No
+  count or digest in the generated document is typed by hand.
+- **Redaction.** In the stored API observations every JSON field named `email`
+  holds a redaction marker; the ledger checks that and no other field was
+  changed. In the stored copy of the verifier report the one occurrence of the
+  verifier machine's operator home path is replaced by the marker `/home/<user>`,
+  as the privacy gate requires; no other byte of the report was changed. The
+  artifact zips are unmodified.
+- **What is not asserted.** The stored observations give timestamps and ancestry
+  of consecutive runs, not the reason a run was cancelled; the verifier's
+  attribution to a later push stays the verifier's. The green evidence is
+  exact-head evidence and does not validate a later preservation commit,
+  including the one that stores this ledger.
+- **Successor-report lint.** `validate-doc` requires a successor report to cite
+  `results/repro/hostedruns_w28_integration_ledger/W28_INTEGRATION_HOSTED_RUN_LEDGER.json`,
+  name all five runs and heads, state each class in the sentence naming the run,
+  and refuses a red or cancelled run worded as green, a cancelled run worded as
+  red, a red run worded as cancelled, and several closure, release, receipt-slot
+  and later-commit overclaims. It is a prose control, not a scientific
+  adjudicator.
+- **Left to integration.** Followers that track the last decision number or the
+  file inventory are not regenerated on this worker head.
+
+Reversal clause: delete this entry and revert this lane's commit, removing the
+committed artifact copies, receipts, observations, generated ledger, control,
+document, script and tests. Reversal does not erase or rewrite the historical
+fact of the hosted runs, does not make a red or cancelled run green, does not
+make a cancelled run red, does not extend the green run beyond its exact head,
+does not close or validate any wave, and performs no release, tag, upload,
+publication or pull-request action.

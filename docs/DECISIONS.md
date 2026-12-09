@@ -28048,3 +28048,79 @@ terminal red or cancelled evidence, worker branches or harvested artifacts; does
 not close or validate any wave; does not execute reproduction or an experiment;
 does not adjudicate a false positive or make an owner decision; and does not
 perform any release, tag, upload, publication or pull-request action.
+
+## D372 — wave-29 lane `ownerfp-hf-publication-decision-packet` — POST HOC: three owner decision packets (human false-positive adjudication, GitHub/Hugging Face publication, external replication) put the question, the options upstream records, byte-pinned evidence, current state, rollback and open items side by side without deciding, selecting, uploading or supplying any human or external input (2026-12-09)
+
+Post-freeze worker entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no sealed
+result input. Nothing under `results/v2/` or `results/v22/` is changed; files
+there are read and hashed only. No agent episode was run or rescored, no provider
+or model was called, no owner decision, human adjudication, label, attestation,
+external-evidence capture, tag, upload, publication, arXiv submission, network
+action or pull request was made, and no registered point, interval, decision or
+scientific status changes. This entry does not close wave 17 or any other wave,
+release ordering, owner evidence debt, false-positive adjudication debt,
+replication debt, publication debt or arXiv debt.
+
+- **Verifier finding continued without closure.** This lane continues the
+  wave-28 verifier's nonblocking finding 9 (owner decisions, FP adjudication, HF
+  upload, publication and third-party or independent-operator reproduction all
+  open). Each stays open. The lane only makes the three decisions easier to take
+  by a person: it does not take one.
+- **What was added.** `scripts/w29_owner_decision_packets.py` generates
+  `results/v29_owner_decision_packets/DECISION_PACKETS.json`, a README and
+  `docs/W29_OWNER_DECISION_PACKETS.md`. Each of the three packets carries the
+  question that is the owner's, the options an upstream packet already records
+  (none is selected or recommended, and for external replication none is recorded
+  upstream and none is invented), the null fields of the owner's template, the
+  current state read from files, the evidence a decision would be about, the
+  rollback or containment rows upstream already rehearsed or designed, and the
+  open items, each with the machine reading it rests on.
+- **Two kinds of input, kept apart.** Primary evidence is byte-pinned with path,
+  SHA-256 and byte count recomputed from the working tree: the FP owner template,
+  issued pin, protocol manifest, audit, population, analysis plan, consequence
+  lattice and rollback drills, and every file the issued pin lists; the committed
+  Hugging Face and GitHub release indexes; the three active receipt slots, each
+  compared byte for byte with its `results/ci/w16/` archive; every tracked
+  container receipt with its commit, scope, runner kind and outcome; and the
+  external-replication and attestation intake schemas, templates, procedure and
+  capture script. The three generated upstream packets (D369 preconditions, D277
+  publication evidence package, D343 external-replication endgame) are read
+  semantically and are not byte-pinned, because their bytes follow other generated
+  files; every value taken from one names its file and field, and their own checks
+  remain the authority on them.
+- **No verdict is copied.** Nothing in the packets depends on HEAD. The release
+  verdict is named (`make release-order`) and not copied. The FP consequence
+  lattice is quoted from its committed artifact with its interval and its own
+  exploratory, post hoc status and is marked as not computed here.
+- **The builder refuses a changed state.** If an owner decision file, a tracked
+  review file, an upload receipt, a recorded credential, a non-null publication
+  template field or a container receipt with an external runner kind appears, the
+  builder stops instead of describing it: these packets describe the undecided
+  state only, and a successor must be written for any other. Sixteen in-memory
+  mutations (an option recommended, a decision file present, verdicts claimed, a
+  consequence computed, an open item closed, an upload, an owner decision, a
+  copied release verdict, a dropped rollback, a recorded credential, an external
+  row, an attestation, an invented option, dropped open items, cross-packet
+  authorization, a closed status) are each required to be rejected.
+- **Follower position.** No other generated file reads these artifacts. They are
+  regenerated last, by `uv run python scripts/w29_owner_decision_packets.py`,
+  after any change to a release index, a receipt slot, a tracked container receipt
+  or one of the three upstream packets; a later tracked container receipt changes
+  the inventory rows and requires that regeneration.
+- **Focused validation.** `uv run --no-sync python
+  scripts/w29_owner_decision_packets.py --check`, the same script's `verify`, and
+  `uv run --no-sync python -m pytest -q tests/test_w29_owner_decision_packets.py`
+  passed in this worker checkout, with the frozen, append-only and
+  decision-metadata gates. This is focused evidence only, not broad validation of
+  the worker head.
+
+Reversal clause: delete this entry and remove
+`scripts/w29_owner_decision_packets.py`,
+`tests/test_w29_owner_decision_packets.py`,
+`docs/W29_OWNER_DECISION_PACKETS.md` and `results/v29_owner_decision_packets/`.
+Reversal restores the wave-28 integrated decision surface. It does not erase or
+rewrite stored evidence as evidence, close or validate any wave, execute
+reproduction or an experiment, adjudicate a false positive, make an owner
+decision, or perform a release, tag, upload, publication, arXiv submission or
+pull-request action.

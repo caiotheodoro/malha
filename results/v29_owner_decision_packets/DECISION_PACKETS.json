@@ -1,0 +1,1274 @@
+{
+ "decision": "D372",
+ "generated_artifact": true,
+ "generated_by": "scripts/w29_owner_decision_packets.py",
+ "independence": {
+  "a_hosted_container_receipt_is_not_external_replication": true,
+  "a_publication_is_not_replication_evidence": true,
+  "an_adjudication_result_is_not_a_publication_precondition_recorded_here": true,
+  "green_validation_of_any_head_closes_no_packet": true,
+  "no_packet_authorizes_another": true
+ },
+ "input_policy": {
+  "byte_pinned": "primary evidence listed under each packet's primary_evidence, issued_files, receipt_slots and container receipt rows",
+  "head_independent": true,
+  "semantic_not_byte_pinned": [
+   "results/v28_owner_fp_externaldecision_preconditions/EXTERNALDECISION_PRECONDITIONS.json",
+   "results/release/publication_evidence_package.json",
+   "results/repro/external_replication_endgame/EXTERNAL_REPLICATION_ENDGAME.json"
+  ],
+  "why": "the three generated upstream packets follow other generated files; each value taken from one names its file and field, and their own checks stay the authority on them"
+ },
+ "lane": "ownerfp-hf-publication-decision-packet",
+ "negative_controls": [
+  {
+   "id": "cross_packet_authorization",
+   "in_memory_only": true,
+   "rejected": true
+  },
+  {
+   "id": "ext_attestation_present",
+   "in_memory_only": true,
+   "rejected": true
+  },
+  {
+   "id": "ext_open_items_dropped",
+   "in_memory_only": true,
+   "rejected": true
+  },
+  {
+   "id": "ext_option_invented",
+   "in_memory_only": true,
+   "rejected": true
+  },
+  {
+   "id": "ext_third_party_row",
+   "in_memory_only": true,
+   "rejected": true
+  },
+  {
+   "id": "fp_consequence_computed",
+   "in_memory_only": true,
+   "rejected": true
+  },
+  {
+   "id": "fp_decision_file_present",
+   "in_memory_only": true,
+   "rejected": true
+  },
+  {
+   "id": "fp_open_item_closed",
+   "in_memory_only": true,
+   "rejected": true
+  },
+  {
+   "id": "fp_option_recommended",
+   "in_memory_only": true,
+   "rejected": true
+  },
+  {
+   "id": "fp_verdicts_claimed",
+   "in_memory_only": true,
+   "rejected": true
+  },
+  {
+   "id": "hf_credential_recorded",
+   "in_memory_only": true,
+   "rejected": true
+  },
+  {
+   "id": "hf_owner_decided",
+   "in_memory_only": true,
+   "rejected": true
+  },
+  {
+   "id": "hf_release_verdict_copied",
+   "in_memory_only": true,
+   "rejected": true
+  },
+  {
+   "id": "hf_rollback_dropped",
+   "in_memory_only": true,
+   "rejected": true
+  },
+  {
+   "id": "hf_uploaded",
+   "in_memory_only": true,
+   "rejected": true
+  },
+  {
+   "id": "status_closed",
+   "in_memory_only": true,
+   "rejected": true
+  }
+ ],
+ "non_actions": [
+  "no owner decision file was written and no option was selected or recommended",
+  "no human label, rater sheet, reconciliation or adjudication answer was created",
+  "no attestation was supplied and no external party was contacted or invented",
+  "no credential was read, no network was contacted, nothing was uploaded, published or tagged",
+  "no container, world, validation tier or reproduction was run",
+  "no frozen, pre-registered or sealed input was edited"
+ ],
+ "packets": [
+  {
+   "consequence_boundary": {
+    "cell": {
+     "agent": "agent_v2_fixed+glm-flash",
+     "floor": "ocr_rules_book4",
+     "fp_rework_brl": 250.0,
+     "mode": "permissive",
+     "n_worlds": 30,
+     "noise": "clean",
+     "pool": "v22_subtle",
+     "slice": "all"
+    },
+    "computed_here": false,
+    "evidential_status": "exploratory",
+    "hand_audit_status": "not_done",
+    "not_a_registered_reading": "H5 as registered is unchanged. No episode, world, model or provider was run; no false-positive verdict exists or is fabricated here.",
+    "partial_selection_robustness": {
+     "decision_reversal_possible_within_frame": false,
+     "maximum_total_uplift_brl_per_world": 375.0,
+     "minimum_total_uplift_brl_per_world": 0.0
+    },
+    "registered_h5": {
+     "ci95": [
+      3481.106333333333,
+      11841.461666666666
+     ],
+     "decision": "supported_direction",
+     "point": 7513.774666666666,
+     "status": "registered (H5)"
+    },
+    "source": "results/v22_h5_fp_consequences/h5_fp_consequences.json",
+    "status": "post_hoc"
+   },
+   "current_state": {
+    "decision_file": {
+     "on_disk": false,
+     "path": "results/v22/fp_audit/execution/OWNER_DECISION.json",
+     "tracked": false
+    },
+    "hand_audit": {
+     "auditors": [],
+     "n_verdicts": 0,
+     "source": "results/v22/fp_audit/fp_audit.json#hand_audit",
+     "status": "not_done"
+    },
+    "stage": {
+     "exit_code": 2,
+     "preflight": {
+      "reason": "awaiting_owner_decision",
+      "verdict": "no_go"
+     },
+     "source": "scripts/fp_adjudication_design.py owner_next_here()",
+     "stage": "O01",
+     "waits_on": "owner",
+     "what": "the owner has not decided"
+    },
+    "tracked_review_files_other_than_readme": {
+     "reconciliation": [],
+     "verdicts": []
+    }
+   },
+   "decides": "the owner only",
+   "id": "human_fp_adjudication",
+   "open": [
+    {
+     "id": "owner_decision_absent",
+     "machine_basis": {
+      "decision_file_on_disk": false,
+      "stage": "O01"
+     },
+     "state": "open",
+     "waits_on": "owner"
+    },
+    {
+     "id": "no_person_has_judged_a_false_positive",
+     "machine_basis": {
+      "hand_audit_status": "not_done",
+      "n_verdicts": 0
+     },
+     "state": "open",
+     "waits_on": "raters named by the owner"
+    },
+    {
+     "id": "rater_independence_and_blindness_are_human_facts",
+     "machine_basis": {
+      "owner_template_field_null": true
+     },
+     "state": "open",
+     "waits_on": "owner attestation"
+    },
+    {
+     "id": "no_adjudicated_consequence_exists",
+     "machine_basis": {
+      "consequence_artifact_hand_audit_status": "not_done"
+     },
+     "state": "open",
+     "waits_on": "a closed review"
+    }
+   ],
+   "options_recorded_upstream": {
+    "options": [
+     "single_rater",
+     "two_raters",
+     "unresolved_across_boundary_adjudicate",
+     "unresolved_across_boundary_leave"
+    ],
+    "recommended": null,
+    "selected": null,
+    "source": "results/v28_owner_fp_externaldecision_preconditions/EXTERNALDECISION_PRECONDITIONS.json#owner_precondition_packets[owner_item=human_fp_adjudication].option"
+   },
+   "owner_template": {
+    "bytes": 1381,
+    "copy_to": "results/v22/fp_audit/execution/OWNER_DECISION.json",
+    "fixed_fields": {
+     "decision_entry": "D163",
+     "kind": "owner_decision",
+     "protocol_sha256": "52ea97fa4f2fb5335d71f76846adebb3bb55d18785554b2325b50aded1d76815",
+     "schema": "malha-v22-fp-execution-1"
+    },
+    "null_fields": [
+     "a_rater_has_seen_the_key_or_the_results_by_cell",
+     "acknowledged.an_unfavourable_result_is_reported",
+     "acknowledged.no_model_or_program_judges_or_resolves",
+     "acknowledged.the_result_is_post_hoc_and_exploratory",
+     "adjudicator_id",
+     "decided_by",
+     "decided_on",
+     "design",
+     "every_rater_is_a_person",
+     "first_rater_id",
+     "second_rater_id",
+     "unresolved_across_the_defensible_boundary"
+    ],
+    "path": "results/v22/fp_audit/execution/OWNER_DECISION.template.json",
+    "sha256": "d155d18c649528d6b92f54f96e6acfdf8d4b040c7a70193ad7f7433832143012"
+   },
+   "primary_evidence": [
+    {
+     "bytes": 1381,
+     "path": "results/v22/fp_audit/execution/OWNER_DECISION.template.json",
+     "sha256": "d155d18c649528d6b92f54f96e6acfdf8d4b040c7a70193ad7f7433832143012"
+    },
+    {
+     "bytes": 4804,
+     "path": "results/v22/fp_audit/protocol/ISSUED_PIN.json",
+     "sha256": "900535bb4c9157ea1a685b94a811be0b6acaf54dc911d1f1c89a0640b79ac5cd"
+    },
+    {
+     "bytes": 7969,
+     "path": "results/v22/fp_audit/protocol/PROTOCOL_MANIFEST.json",
+     "sha256": "26fb815025b66e560eaff30bc4add4877edd3a101edeef2d76b77fb80f48e791"
+    },
+    {
+     "bytes": 23893,
+     "path": "results/v22/fp_audit/fp_audit.json",
+     "sha256": "45bad5cf46b9dbed3b18b8bed3a911fce0fef78dca84da1bb3468d8b2c07f3f5"
+    },
+    {
+     "bytes": 544501,
+     "path": "results/v22/fp_audit/fp_population.jsonl",
+     "sha256": "617a84f4139dee63330757b49721b607d3008a01b88ec4234e9984bad92b32e8"
+    },
+    {
+     "bytes": 3295,
+     "path": "results/v22/fp_audit/execution/ANALYSIS_PLAN.json",
+     "sha256": "5a5ed665a47cc4750d5740fab4d689bd3c28e163cab214c72f00dc4263218c9e"
+    },
+    {
+     "bytes": 6430,
+     "path": "results/v22/fp_audit/execution/OWNER_PACKET.md",
+     "sha256": "93dab3697c7e1e5001404eb4651a524aa5991d745fe42bedf1cb93f354646494"
+    },
+    {
+     "bytes": 28105,
+     "path": "results/v22_h5_fp_consequences/h5_fp_consequences.json",
+     "sha256": "6ab4efac7ac0fbb6a8722a7634b179548e4224117a022cf601cadca9672bb75a"
+    },
+    {
+     "bytes": 2552,
+     "path": "results/v22_fp_adjudication_execution_automation/ROLLBACK_DRILLS.json",
+     "sha256": "50a24f9c9e091c0053237a87547e894c9cfb19c486063d6f5c8ba8a8828e0697"
+    }
+   ],
+   "question_for_the_owner": "whether, and under which design, people judge the sampled agent-originated false positives",
+   "rollback": {
+    "commands": {
+     "late_file_after_withdrawal": [
+      "uv run python scripts/fp_adjudication_guard.py take-back --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --dry-run",
+      "uv run python scripts/fp_adjudication_guard.py take-back --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\""
+     ],
+     "ordinary_rollback_before_closure": [
+      "uv run python scripts/fp_adjudication_rehearsal.py revert --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --reason wrong_file_applied --dry-run",
+      "uv run python scripts/fp_adjudication_rehearsal.py revert --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --reason wrong_file_applied"
+     ],
+     "withdrawal_without_late_file": [
+      "uv run python scripts/fp_adjudication_absence.py withdraw --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --reason \"$REASON\" --dry-run",
+      "uv run python scripts/fp_adjudication_absence.py withdraw --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --reason \"$REASON\""
+     ]
+    },
+    "controls": {
+     "each_write_has_a_prior_dry_run": true,
+     "late_uses_guarded_take_back": true,
+     "no_unguarded_close_or_import": true,
+     "ordinary_uses_revert": true
+    },
+    "drills_ok": true,
+    "evidential_status": "synthetic rollback drills on placeholder codes; no verdict",
+    "rehearsed_on_placeholder_codes_only": true,
+    "rerun": "uv run python scripts/fp_adjudication_execution_automation.py drills",
+    "review_files_to_roll_back_now": 0,
+    "rows": [
+     {
+      "group": "rollback",
+      "id": "P04",
+      "ok": true,
+      "what": "a wrong ordinary import is taken back before closure with the D181 reversal: the dry run writes nothing, the worksheet returns to its issued bytes, the closed trail verifies, and the reveal is void"
+     },
+     {
+      "group": "rollback",
+      "id": "P05",
+      "ok": true,
+      "what": "after a withdrawal the guarded import refuses a late file; when the unguarded older importer is rehearsed as having applied one, the D208 take-back restores the withdrawal worksheet before closure and the reveal counts nothing"
+     },
+     {
+      "group": "rollback",
+      "id": "P06",
+      "ok": true,
+      "what": "a sheet withdrawn as unreturned and never applied closes through the guarded closure, verifies, and its reveal is void with zero answers"
+     }
+    ],
+    "source": "results/v22_fp_adjudication_execution_automation/ROLLBACK_DRILLS.json"
+   },
+   "verify_commands": [
+    "make fp-owner-next",
+    "make fp-adjudication-human-package-audit",
+    "make fp-adjudication-execution-owner-preconditions",
+    "make fp-protocol-check"
+   ],
+   "what_a_decision_is_about": {
+    "issued_files": {
+     "all_equal_issued_pin": true,
+     "count": 16,
+     "rows": [
+      {
+       "bytes": 2302,
+       "equals_issued_pin": true,
+       "path": "results/v22/fp_audit/blind_view/BLIND_VIEW_MANIFEST.json",
+       "sha256": "cee7e6e3a68514d67a5131577a891cde6518943a9c5e6b986999efc5205a45c3"
+      },
+      {
+       "bytes": 92776,
+       "equals_issued_pin": true,
+       "path": "results/v22/fp_audit/blind_view/sheet_primary.csv",
+       "sha256": "e453bbacd507f22ec1bf1d22117d0234dd9e9cee8279e82f3600b3a9d7b557a8"
+      },
+      {
+       "bytes": 6038,
+       "equals_issued_pin": true,
+       "path": "results/v22/fp_audit/blind_view/sheet_rehearsal.csv",
+       "sha256": "81f55e2ee794416aaace352432cc18a4bf67c9628e256f6fe77eaaca5950d29e"
+      },
+      {
+       "bytes": 34405,
+       "equals_issued_pin": true,
+       "path": "results/v22/fp_audit/blind_view/sheet_reliability.csv",
+       "sha256": "db232f8761fd7925a1d6b868c769160dad8868341cea965374a43fccd986348f"
+      },
+      {
+       "bytes": 11888,
+       "equals_issued_pin": true,
+       "path": "results/v22/fp_audit/evidence/EVIDENCE_MANIFEST.json",
+       "sha256": "32a650baf9cf852138485f100b25993b6e0634acf8c0f053e655a979f5534149"
+      },
+      {
+       "bytes": 27683,
+       "equals_issued_pin": true,
+       "path": "results/v22/fp_audit/evidence/INDEX.md",
+       "sha256": "2e951425826b03a6e87fb70350c7841c4cd258b6d098a20a8c8d2d8a1602761b"
+      },
+      {
+       "bytes": 2314582,
+       "equals_issued_pin": true,
+       "path": "results/v22/fp_audit/evidence/evidence.jsonl",
+       "sha256": "a171b0b8ebd115cfd52f38b3fd069c946402d00c2013f4494a29262b9b35d74e"
+      },
+      {
+       "bytes": 544501,
+       "equals_issued_pin": true,
+       "path": "results/v22/fp_audit/fp_population.jsonl",
+       "sha256": "617a84f4139dee63330757b49721b607d3008a01b88ec4234e9984bad92b32e8"
+      },
+      {
+       "bytes": 2497,
+       "equals_issued_pin": true,
+       "path": "results/v22/fp_audit/instrument/LIVE_IMAGE_CHECK.json",
+       "sha256": "fcdd92e1d8aa2227b355352f7aecc446b26c29981f92d9221f8127f96b18e2ff"
+      },
+      {
+       "bytes": 287587,
+       "equals_issued_pin": true,
+       "path": "results/v22/fp_audit/instrument/checklists.jsonl",
+       "sha256": "6c97bd45432c8d0ba4d62ab68a0672a7d8b2f15e7dd261ca3be9e1a81c408067"
+      },
+      {
+       "bytes": 1971,
+       "equals_issued_pin": true,
+       "path": "results/v22/fp_audit/rehearsal/REHEARSAL_MANIFEST.json",
+       "sha256": "b37f27f7f1bb9243159bbed74d6fcb14619b189581465f0d5214de333f62929f"
+      },
+      {
+       "bytes": 171339,
+       "equals_issued_pin": true,
+       "path": "results/v22/fp_audit/rehearsal/evidence.jsonl",
+       "sha256": "988dace0fbbf800b516f65284538e2f4729b739f4fe54f83554c3febf8d65e9c"
+      },
+      {
+       "bytes": 6038,
+       "equals_issued_pin": true,
+       "path": "results/v22/fp_audit/rehearsal/sheet_rehearsal.csv",
+       "sha256": "81f55e2ee794416aaace352432cc18a4bf67c9628e256f6fe77eaaca5950d29e"
+      },
+      {
+       "bytes": 49099,
+       "equals_issued_pin": true,
+       "path": "results/v22/fp_audit/sheets/key.csv",
+       "sha256": "0f4a1b403c3cbff00d8b40d5de5444ca70dad70f58e7142e81d72d564e52c742"
+      },
+      {
+       "bytes": 94711,
+       "equals_issued_pin": true,
+       "path": "results/v22/fp_audit/sheets/sheet_primary.csv",
+       "sha256": "e5dcceb49de9c99dfa2ffbd83b6c34b918451944b8a806227c77f6b46c56f2a1"
+      },
+      {
+       "bytes": 35217,
+       "equals_issued_pin": true,
+       "path": "results/v22/fp_audit/sheets/sheet_reliability.csv",
+       "sha256": "49eda303337ca20d158ac207f092f40a72def442416f24f12cc3f406468fbf6c"
+      }
+     ],
+     "source": "results/v22/fp_audit/protocol/ISSUED_PIN.json"
+    },
+    "protocol_sha256": "52ea97fa4f2fb5335d71f76846adebb3bb55d18785554b2325b50aded1d76815",
+    "sample": {
+     "evidential_status": "exploratory",
+     "n_agent_cells": 6,
+     "n_agent_episodes": 277,
+     "n_agent_originated": 438,
+     "n_false_positives": 483,
+     "n_reliability": 85,
+     "n_sampled": 218,
+     "n_strata": 22,
+     "sample_fraction": "0.30",
+     "seed": "malha-v22-fp-audit-1",
+     "source": "results/v22/fp_audit/fp_audit.json#population,sampling"
+    }
+   }
+  },
+  {
+   "current_state": {
+    "hf_plan": {
+     "blockers": [],
+     "credentials": {
+      "present": false,
+      "sources": []
+     },
+     "source": "release/hf-v2.2/UPLOAD_PLAN.json",
+     "source_commit": "ff47424db0b703f8fad47f864426ba9cdaf36010",
+     "target": {
+      "new_tag": "v2.2-exploratory",
+      "path_in_repo": ".",
+      "repo_id": "caiotheodoro/malha-benchmark",
+      "repo_type": "dataset",
+      "stale_tag": "v2.1"
+     },
+     "uploaded": false
+    },
+    "hf_upload_receipt": {
+     "on_disk": false,
+     "path": "release/hf-v2.2/UPLOAD_RECEIPT.json",
+     "tracked": false
+    },
+    "publication_state": {
+     "credential_embedded": false,
+     "credential_value_read": false,
+     "fixed_point_safe_check_is_integrity_not_freshness": true,
+     "github_release_created": false,
+     "huggingface_uploaded": false,
+     "input_hashes_current_when_written": true,
+     "owner_decision_made": false,
+     "package_is_authorization": false,
+     "source": "results/release/publication_evidence_package.json#publication_state",
+     "upload_performed": false
+    },
+    "receipt_slots": {
+     "all_bytes_equal_archive": true,
+     "commits_named": [
+      "0d78a2977afaf09c48485dce5662f7580710f746"
+     ],
+     "rows": [
+      {
+       "archive_path": "results/ci/w16/validation_receipt.json",
+       "bytes": 8451,
+       "bytes_equal_archive": true,
+       "names_commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+       "path": "results/ci/validation_receipt.json",
+       "sha256": "b03ae6c3a5152861c0d8246cec56c03e2c51c2222715b424398ab608169eb404"
+      },
+      {
+       "archive_path": "results/ci/w16/github_actions_receipt.json",
+       "bytes": 6050,
+       "bytes_equal_archive": true,
+       "names_commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+       "path": "results/ci/github_actions_receipt.json",
+       "sha256": "cca8567ba0c0b1a0d65d1c2a18e5f759b3b2b6c9385c2c39dcbbf750c9f3ac52"
+      },
+      {
+       "archive_path": "results/ci/w16/github_actions_full_receipt.json",
+       "bytes": 5504,
+       "bytes_equal_archive": true,
+       "names_commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+       "path": "results/ci/github_actions_full_receipt.json",
+       "sha256": "43147cd01fefd7764b91765c9ed5ffc6754f2b43c453bf97da236ad117eb7214"
+      }
+     ]
+    },
+    "release_verdict": {
+     "authority": "make release-order",
+     "copied_here": false,
+     "why": "the verdict is about HEAD; a copy would be stale at the next commit"
+    }
+   },
+   "decides": "the owner only",
+   "excluded_targets": [
+    "arXiv",
+    "Zenodo",
+    "pull requests",
+    "branch or tag mutation of the source repository",
+    "any target not named in targets"
+   ],
+   "id": "github_hf_publication",
+   "open": [
+    {
+     "id": "owner_authorization_absent",
+     "machine_basis": {
+      "decision_record_written": false,
+      "template_null_fields": 5
+     },
+     "state": "open",
+     "waits_on": "owner"
+    },
+    {
+     "id": "nothing_uploaded_or_released",
+     "machine_basis": {
+      "hf_upload_receipt_on_disk": false,
+      "plan_uploaded": false
+     },
+     "state": "open",
+     "waits_on": "owner execution"
+    },
+    {
+     "id": "credential_absent_when_planned",
+     "machine_basis": {
+      "plan_credentials_present": false
+     },
+     "state": "open",
+     "waits_on": "owner-supplied credential outside the repository"
+    },
+    {
+     "id": "receipt_slots_hold_archived_receipts",
+     "machine_basis": {
+      "all_bytes_equal_archive": true,
+      "archive": "results/ci/w16"
+     },
+     "state": "open",
+     "waits_on": "the open wave's own receipt run, after `make release-refresh`"
+    },
+    {
+     "id": "release_head_not_shown_closed_here",
+     "machine_basis": {
+      "verdict_copied_here": false
+     },
+     "state": "open",
+     "waits_on": "`make release-order` exit 0 at the intended head"
+    }
+   ],
+   "options_recorded_upstream": {
+    "options": [
+     "do_not_publish",
+     "publish_at_a_closed_release_head"
+    ],
+    "recommended": null,
+    "selected": null,
+    "source": "results/v28_owner_fp_externaldecision_preconditions/EXTERNALDECISION_PRECONDITIONS.json#owner_precondition_packets[owner_item=huggingface_upload].option"
+   },
+   "owner_template": {
+    "decision_record_written": false,
+    "non_null_fields": [],
+    "null_fields": [
+     "credential_scope_attested_by_operator",
+     "github_release_tag",
+     "operator_identity",
+     "publish_github_release",
+     "publish_huggingface_dataset"
+    ],
+    "required_before_any_execution": [
+     "the owner chooses whether each target is published at all",
+     "the owner chooses the GitHub release tag",
+     "the owner attests the credential scope outside this repository",
+     "the release-order and readiness preflight commands pass at the intended head"
+    ],
+    "source": "results/release/publication_evidence_package.json#owner_authorization_path"
+   },
+   "primary_evidence": [
+    {
+     "bytes": 1380,
+     "path": "release/hf-v2.2/BUILDINFO.json",
+     "sha256": "7d43381f9b14206cc830c497647a8fadc970fb95537fe61f557a329b5a8f1ea9"
+    },
+    {
+     "bytes": 147053,
+     "path": "release/hf-v2.2/MANIFEST.json",
+     "sha256": "c21478533fbbea3dd8c7efd8970a6f0a1d190af9c67e912a89b930f9dedb8804"
+    },
+    {
+     "bytes": 10563,
+     "path": "release/hf-v2.2/README.md",
+     "sha256": "14951ca15ed8247f4faacdff89798c3d479dedb92766037b08377f0f9f4da7ca"
+    },
+    {
+     "bytes": 223593,
+     "path": "release/hf-v2.2/REMOTE_STATE.json",
+     "sha256": "0a86a6b61d382dcd1803357a7a34269ed319dbf3b5045e45f47892ffacd83b31"
+    },
+    {
+     "bytes": 53778,
+     "path": "release/hf-v2.2/SHA256SUMS",
+     "sha256": "5ebb0a910a7623238aaee1a396a46c5693b9cfa02c3f04cb2a7f386236af4488"
+    },
+    {
+     "bytes": 5230,
+     "path": "release/hf-v2.2/UPLOAD_PLAN.json",
+     "sha256": "e89b682c215e2bfa460c17a0fe125c05d221921056b39fe97a9bb5c468a8ec51"
+    },
+    {
+     "bytes": 4630,
+     "path": "release/hf-v2.2/UPLOAD_PLAN.md",
+     "sha256": "60c3cdd8399bd79684aa02a44a1d58053b637c74d17814ad3671bca75fd04d94"
+    },
+    {
+     "bytes": 777,
+     "path": "release/hf-v2.2/VERSIONS.json",
+     "sha256": "d0aa795666a705ceb7b5d397d00edc3d1a23c22b992a3b46523353237c13beb1"
+    },
+    {
+     "bytes": 1380,
+     "path": "release/v22-exploratory/BUILDINFO.json",
+     "sha256": "7d43381f9b14206cc830c497647a8fadc970fb95537fe61f557a329b5a8f1ea9"
+    },
+    {
+     "bytes": 6769,
+     "path": "release/v22-exploratory/README.md",
+     "sha256": "618d15ae7e1a8e6a0dcb7840884a6f2e29b51613e49a372ffca7d9b7df8dea74"
+    },
+    {
+     "bytes": 6162,
+     "path": "release/v22-exploratory/RELEASE.json",
+     "sha256": "265315914c7163c2d5b7dcb88ae48d762be82eaedb9fa00d6911a333aa53a137"
+    },
+    {
+     "bytes": 1057,
+     "path": "release/v22-exploratory/SHA256SUMS",
+     "sha256": "e2b51d7f3c38380591094e1845daac3e596268dca32d597cc21c680a96cd8fb5"
+    }
+   ],
+   "question_for_the_owner": "whether each target is published at all, under which GitHub tag, by whom, with which credential scope",
+   "rollback": {
+    "cross_target_independence": "a GitHub containment action neither repairs nor authorizes an HF containment action, and vice versa",
+    "flags": {
+     "capture_evidence_before_any_remote_mutation": true,
+     "every_containment_or_rollback_action_is_owner_only": true,
+     "matrix_is_design_not_execution_or_authorization": true,
+     "no_rollback_is_authorized_by_this_package": true,
+     "public_bytes_may_be_irreversibly_copied_or_cached": true,
+     "service_semantics_are_authoritative_not_preproved": true
+    },
+    "plain_boundary": "design, not authorization or execution",
+    "remote_objects_to_roll_back_now": 0,
+    "rows": [
+     {
+      "execution_stage": "stopped before gh release create",
+      "id": "github_stopped_before_execution",
+      "owner_only_containment_options": [
+       "remain stopped; preserve the failed preflight output"
+      ],
+      "remote_effect": "no release operation was attempted by this plan",
+      "rollback_or_repair_limits": [
+       "this says nothing about releases created outside this plan"
+      ],
+      "target": "github_release"
+     },
+     {
+      "execution_stage": "release object exists but no asset upload completed",
+      "id": "github_release_created_before_asset_upload",
+      "owner_only_containment_options": [
+       "capture the release state first, then the owner may delete or correct the release using GitHub's owner interface"
+      ],
+      "remote_effect": "a public release shell and possibly a service-created release tag exist",
+      "rollback_or_repair_limits": [
+       "deleting a release need not delete the underlying git tag",
+       "an independent tag deletion is outside this package and would be a separate owner action",
+       "copies or caches outside GitHub cannot be recalled by this plan"
+      ],
+      "target": "github_release"
+     },
+     {
+      "execution_stage": "release exists with missing, extra or digest-mismatched assets",
+      "id": "github_partial_or_wrong_assets",
+      "owner_only_containment_options": [
+       "capture the mismatch first, then the owner may replace affected assets or delete/recreate the release"
+      ],
+      "remote_effect": "some incorrect or incomplete release bytes are public",
+      "rollback_or_repair_limits": [
+       "asset replacement does not erase copies already downloaded",
+       "a corrected release is a new publication state, not proof that the bad state never existed"
+      ],
+      "target": "github_release"
+     },
+     {
+      "execution_stage": "release is created under an unintended tag or target commit",
+      "id": "github_wrong_tag_or_target",
+      "owner_only_containment_options": [
+       "capture provenance first, then the owner may delete or correct the release metadata"
+      ],
+      "remote_effect": "the release may attribute the bytes to the wrong repository state",
+      "rollback_or_repair_limits": [
+       "git tags are service-visible refs; release deletion and tag deletion are distinct owner decisions",
+       "the package does not authorize independent branch or tag mutation"
+      ],
+      "target": "github_release"
+     },
+     {
+      "execution_stage": "stopped before make hf-publish or before its first write step",
+      "id": "hf_stopped_before_execution",
+      "owner_only_containment_options": [
+       "remain stopped; preserve the gate refusal"
+      ],
+      "remote_effect": "no HF write operation was attempted by this plan",
+      "rollback_or_repair_limits": [
+       "this says nothing about writes made outside this plan"
+      ],
+      "target": "huggingface_dataset"
+     },
+     {
+      "execution_stage": "the old-head v2.1 tag exists but the v2.2 upload step did not complete",
+      "id": "hf_v21_tag_created_before_upload",
+      "owner_only_containment_options": [
+       "capture tag state first, then the owner may leave the useful tag or remove it through the service"
+      ],
+      "remote_effect": "a tag was added to the existing public dataset but no complete v2.2 release exists",
+      "rollback_or_repair_limits": [
+       "tag deletion semantics belong to the hub",
+       "the tag's prior public observation cannot be unobserved"
+      ],
+      "target": "huggingface_dataset"
+     },
+     {
+      "execution_stage": "the v2.2 file commit exists but the v2.2-exploratory tag or round trip did not complete",
+      "id": "hf_upload_committed_before_v22_tag",
+      "owner_only_containment_options": [
+       "capture the head first; the owner may complete the planned tag/round trip or revert through a new service-visible commit"
+      ],
+      "remote_effect": "new public bytes and a replaced root README may already be visible",
+      "rollback_or_repair_limits": [
+       "a revert commit does not erase the intermediate revision from service history",
+       "the plan's upload step deletes no remote path, so old v2.1 payload paths remain; the root card is the overwritten surface",
+       "copies made from the intermediate state cannot be recalled"
+      ],
+      "target": "huggingface_dataset"
+     },
+     {
+      "execution_stage": "credential-shaped material appears before, during or after GitHub execution",
+      "id": "github_credential_material_exposed",
+      "owner_only_containment_options": [
+       "preserve only redacted incident-class evidence, revoke or rotate the credential outside the repository, then inspect service audit state as the owner"
+      ],
+      "remote_effect": "the credential may be usable by anyone who observed it; no safe publication state can be inferred",
+      "rollback_or_repair_limits": [
+       "rotation does not undo use that already happened",
+       "deleting a log or artifact does not prove every copy of the exposed credential is gone",
+       "credential containment neither validates nor invalidates any release bytes already published"
+      ],
+      "target": "github_release"
+     },
+     {
+      "execution_stage": "credential-shaped material appears before, during or after Hugging Face execution",
+      "id": "hf_credential_material_exposed",
+      "owner_only_containment_options": [
+       "preserve only redacted incident-class evidence, revoke or rotate the credential outside the repository, remove any owner-controlled CLI token file, then inspect service audit state as the owner"
+      ],
+      "remote_effect": "the credential may be usable by anyone who observed it; no safe publication state can be inferred",
+      "rollback_or_repair_limits": [
+       "rotation does not undo use that already happened",
+       "deleting a log, artifact or token file does not prove every copy of the exposed credential is gone",
+       "credential containment neither validates nor invalidates any dataset bytes already published"
+      ],
+      "target": "huggingface_dataset"
+     },
+     {
+      "execution_stage": "upload completed but public metadata, file set, tags or bytes mismatch the plan",
+      "id": "hf_visibility_metadata_or_content_mismatch",
+      "owner_only_containment_options": [
+       "capture the mismatch first; the owner may correct metadata, upload a corrective commit, retag, or remove owner-controlled material"
+      ],
+      "remote_effect": "incorrect or misleading dataset publication state is public",
+      "rollback_or_repair_limits": [
+       "the hub's revision history and external caches are outside this package's control",
+       "correction is a new state and does not retroactively validate the bad state"
+      ],
+      "target": "huggingface_dataset"
+     }
+    ],
+    "source": "results/release/publication_evidence_package.json#rollback_consequence_matrix"
+   },
+   "targets": [
+    {
+     "kind": "github_release",
+     "label": "v22-exploratory",
+     "owner_action_required": true,
+     "repository": "caiotheodoro/malha"
+    },
+    {
+     "kind": "huggingface_dataset",
+     "owner_action_required": true,
+     "repo_type": "dataset",
+     "repository": "caiotheodoro/malha-benchmark"
+    }
+   ],
+   "verify_commands": [
+    "make release-order",
+    "make hf-readiness",
+    "make hf-readiness-attacks",
+    "make publication-evidence-package-check",
+    "uv run python scripts/publication_evidence_package.py check --current"
+   ],
+   "what_a_decision_is_about": {
+    "github_asset_aggregate_sha256": "8980572b85ff34560fac71ef5ffbcbf0a07ea59d0ef4eb8032dc78684f9f43d5",
+    "github_asset_count": 11,
+    "hf_commit_invariant_sha256": "0721b60c682794538a0922ddc77fb2685deac47b9f5b949fd1878bc82d4fbd15",
+    "hf_manifest_sha256": "c21478533fbbea3dd8c7efd8970a6f0a1d190af9c67e912a89b930f9dedb8804",
+    "indexes_equal_package_record": true,
+    "release_source": {
+     "release_source_commit": "ff47424db0b703f8fad47f864426ba9cdaf36010",
+     "release_source_tree": "47ba9a6007aea54fdd38bbec329300302c583222",
+     "source": "results/release/publication_evidence_package.json#source_provenance"
+    }
+   }
+  },
+  {
+   "current_state": {
+    "container_receipts_in_this_tree": {
+     "by_runner_kind": {
+      "github-actions": 5,
+      "local": 8
+     },
+     "commits_named": [
+      "00df87dc626cf1664900e883d12614b96ff67a0e",
+      "03420b25780b4d8e1c7c7872c921b2c87be75e55",
+      "16671503b1ac61336ab27584fafa1973010d8dcc",
+      "537ea1fefc3de9433682fb43659dba851e30799f",
+      "758b382ee96fedc8392300fed3824c673b568267",
+      "76a3876505b24e3b76c41c9696735d62ab21eb9f",
+      "7806e4b85436c05cfe4b53bbd0f4565a19921fd1",
+      "888beb69f653aeb1b3b4a30112df14af17df563c",
+      "911a404e1a251889a5eb555436d31235933eef99",
+      "b19087098e62f84b787a640edf77c242f09b812b",
+      "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+      "d05f21e5daa9a988e6922c06ee51b2946735e984",
+      "d2c73825504477566154bb4124b94f6a791a2f7b"
+     ],
+     "count": 13,
+     "external_runner_kinds_counted": [
+      "third_party",
+      "independent_operator"
+     ],
+     "rows": [
+      {
+       "bytes": 7954,
+       "extends_to_later_commits": null,
+       "extends_to_other_machines": null,
+       "git_commit": "d2c73825504477566154bb4124b94f6a791a2f7b",
+       "outcome": "reproduced_sample",
+       "path": "results/repro/pool_env/container_receipt.json",
+       "pool_scope": null,
+       "runner_kind": "local",
+       "sha256": "a260899c467d27beb78b41fa2b8552e37ff2320234e1379496bd4cffcef05b6c"
+      },
+      {
+       "bytes": 8493,
+       "extends_to_later_commits": false,
+       "extends_to_other_machines": false,
+       "git_commit": "7806e4b85436c05cfe4b53bbd0f4565a19921fd1",
+       "outcome": "reproduced_sample",
+       "path": "results/repro/pool_env/container_receipt_w15.json",
+       "pool_scope": "sample",
+       "runner_kind": "local",
+       "sha256": "55bdd2a21b06e9a13f21861e8e4ce59c1b24ea720a02c60231356c4de5d3ce34"
+      },
+      {
+       "bytes": 8493,
+       "extends_to_later_commits": false,
+       "extends_to_other_machines": false,
+       "git_commit": "00df87dc626cf1664900e883d12614b96ff67a0e",
+       "outcome": "reproduced_sample",
+       "path": "results/repro/pool_env/container_receipt_w16.json",
+       "pool_scope": "sample",
+       "runner_kind": "local",
+       "sha256": "f9ae6343d154194eeac448a97c70a0bab8c866342b861bd0b93b960a510f2425"
+      },
+      {
+       "bytes": 8493,
+       "extends_to_later_commits": false,
+       "extends_to_other_machines": false,
+       "git_commit": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+       "outcome": "reproduced_sample",
+       "path": "results/repro/pool_env/container_receipt_w17.json",
+       "pool_scope": "sample",
+       "runner_kind": "local",
+       "sha256": "2bc5cb864c6a17fa27d36a6842a28a7a96966bfafc6e345863633572cd8e535d"
+      },
+      {
+       "bytes": 8669,
+       "extends_to_later_commits": false,
+       "extends_to_other_machines": false,
+       "git_commit": "911a404e1a251889a5eb555436d31235933eef99",
+       "outcome": "reproduced_sample",
+       "path": "results/repro/pool_env/container_receipt_w18_operator_sample.json",
+       "pool_scope": "sample",
+       "runner_kind": "local",
+       "sha256": "3d686534cb0ac1156cf7ae87134b77f925be8373959aa53f02cb2e351a7ff229"
+      },
+      {
+       "bytes": 8669,
+       "extends_to_later_commits": false,
+       "extends_to_other_machines": false,
+       "git_commit": "d05f21e5daa9a988e6922c06ee51b2946735e984",
+       "outcome": "reproduced_sample",
+       "path": "results/repro/pool_env/container_receipt_w20_operator_sample.json",
+       "pool_scope": "sample",
+       "runner_kind": "local",
+       "sha256": "f3ca676733cbbc65f02e6389fd3f2ee1db6ed3fb61c6fc8cd751c8a5914ddbaf"
+      },
+      {
+       "bytes": 8669,
+       "extends_to_later_commits": false,
+       "extends_to_other_machines": false,
+       "git_commit": "16671503b1ac61336ab27584fafa1973010d8dcc",
+       "outcome": "reproduced_sample",
+       "path": "results/repro/pool_env/container_receipt_w21_operator_sample.json",
+       "pool_scope": "sample",
+       "runner_kind": "local",
+       "sha256": "68a04fa6c623eec38dea616496b6d9c79b0fcd1f03a3eb1c8746a75fe88e5a0a"
+      },
+      {
+       "bytes": 8583,
+       "extends_to_later_commits": false,
+       "extends_to_other_machines": false,
+       "git_commit": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
+       "outcome": "reproduced_full",
+       "path": "results/repro/pool_env/container_receipt_w22_operator_full.json",
+       "pool_scope": "full",
+       "runner_kind": "local",
+       "sha256": "6e1f7bba452434ce727fb95ec51ecdabc6362b7861f66ded253087453a7647f9"
+      },
+      {
+       "bytes": 8989,
+       "extends_to_later_commits": false,
+       "extends_to_other_machines": false,
+       "git_commit": "b19087098e62f84b787a640edf77c242f09b812b",
+       "outcome": "reproduced_full",
+       "path": "results/repro/pool_env/container_receipt_w24_hosted_full.json",
+       "pool_scope": "full",
+       "runner_kind": "github-actions",
+       "sha256": "99641dded061caf72cd2bb7fadcd82efbbb505268c2cf8e2d3dfbbfd86460269"
+      },
+      {
+       "bytes": 9055,
+       "extends_to_later_commits": false,
+       "extends_to_other_machines": false,
+       "git_commit": "03420b25780b4d8e1c7c7872c921b2c87be75e55",
+       "outcome": "reproduced_sample",
+       "path": "results/repro/pool_env/container_receipt_w24_hosted_sample.json",
+       "pool_scope": "sample",
+       "runner_kind": "github-actions",
+       "sha256": "d083ff518cf3c5beb2c27850cba9100a2fcf50bf84e9164749e47f7f4fab8b88"
+      },
+      {
+       "bytes": 8989,
+       "extends_to_later_commits": false,
+       "extends_to_other_machines": false,
+       "git_commit": "888beb69f653aeb1b3b4a30112df14af17df563c",
+       "outcome": "reproduced_full",
+       "path": "results/repro/pool_env/container_receipt_w25_hosted_full.json",
+       "pool_scope": "full",
+       "runner_kind": "github-actions",
+       "sha256": "2068580fd4b0a2663d48963afb5b189abb264ce8fd587ccd5b993fd9a3b7be88"
+      },
+      {
+       "bytes": 8989,
+       "extends_to_later_commits": false,
+       "extends_to_other_machines": false,
+       "git_commit": "537ea1fefc3de9433682fb43659dba851e30799f",
+       "outcome": "reproduced_full",
+       "path": "results/repro/pool_env/container_receipt_w26_hosted_full.json",
+       "pool_scope": "full",
+       "runner_kind": "github-actions",
+       "sha256": "3af913927242ea2b8206a8a4517c4cd5a3e8b409d3ca491e638a41784761ccaf"
+      },
+      {
+       "bytes": 8981,
+       "extends_to_later_commits": false,
+       "extends_to_other_machines": false,
+       "git_commit": "758b382ee96fedc8392300fed3824c673b568267",
+       "outcome": "reproduced_full",
+       "path": "results/repro/pool_env/container_receipt_w27_hosted_full.json",
+       "pool_scope": "full",
+       "runner_kind": "github-actions",
+       "sha256": "8e20fc0827670c1928583f6df3a1820f41d350f1e8e3528eb335b582ff95caa6"
+      }
+     ],
+     "rows_claiming_later_commits": [],
+     "rows_claiming_other_machines": [],
+     "rows_with_external_runner_kind": [],
+     "rule": "git ls-files results/repro/pool_env/container_receipt*.json"
+    },
+    "upstream_evidence_boundary": {
+     "arbitrary_machine_execution": false,
+     "external_attestation_present": false,
+     "external_evidence_fabricated": false,
+     "external_packet_submitted": false,
+     "full_pool_reproduction_is_not_whole_repository_validation": true,
+     "independent_operator_execution": false,
+     "machine_consistency_is_not_verification": true,
+     "packet_format_repairs_no_container_debt_by_itself": true,
+     "sample_receipt_is_not_full_pool_evidence": true,
+     "schema_validity_is_not_verification": true,
+     "signature_hash_is_not_signature_verification": true,
+     "source": "results/repro/external_replication_endgame/EXTERNAL_REPLICATION_ENDGAME.json#evidence_boundary",
+     "third_party_execution": false
+    },
+    "upstream_execution_state": "packet_format_and_negative_state_only_not_executed",
+    "upstream_negative_state": {
+     "as_of": {
+      "commit": "888beb69f653aeb1b3b4a30112df14af17df563c",
+      "label": "wave-25 integrated head",
+      "tree": "305afa3ca36d1a7aaf8f71b31f4d6433240cf3c7"
+     },
+     "entries": [
+      {
+       "exact_state": "absent",
+       "id": "third_party_execution"
+      },
+      {
+       "exact_state": "absent",
+       "id": "independent_operator_execution"
+      },
+      {
+       "exact_state": "absent",
+       "id": "arbitrary_machine_execution"
+      },
+      {
+       "exact_state": "present_but_local_one_machine_not_independent",
+       "id": "wave22_full_pool_receipt_boundary"
+      },
+      {
+       "exact_state": "present_but_github_control_plane_one_machine_not_independent",
+       "id": "wave24_hosted_full_receipt_boundary"
+      },
+      {
+       "exact_state": "present_but_github_control_plane_one_machine_not_independent",
+       "id": "wave25_integrated_head_container_execution"
+      },
+      {
+       "exact_state": "absent",
+       "id": "wave23_exact_head_container_execution"
+      }
+     ],
+     "source": "results/repro/external_replication_endgame/EXTERNAL_REPLICATION_ENDGAME.json#exact_negative_state",
+     "state": "exact_negative_state_current_no_external_replication_evidence_tracked"
+    }
+   },
+   "decides": "the owner; the execution and the attestation are an outside party's and cannot be produced here",
+   "id": "external_replication",
+   "open": [
+    {
+     "id": "third_party_execution",
+     "machine_basis": {
+      "exact_state": "absent",
+      "upstream_as_of_commit": "888beb69f653aeb1b3b4a30112df14af17df563c"
+     },
+     "state": "open",
+     "waits_on": "an outside party"
+    },
+    {
+     "id": "independent_operator_execution",
+     "machine_basis": {
+      "exact_state": "absent",
+      "upstream_as_of_commit": "888beb69f653aeb1b3b4a30112df14af17df563c"
+     },
+     "state": "open",
+     "waits_on": "an outside party"
+    },
+    {
+     "id": "arbitrary_machine_execution",
+     "machine_basis": {
+      "exact_state": "absent",
+      "upstream_as_of_commit": "888beb69f653aeb1b3b4a30112df14af17df563c"
+     },
+     "state": "open",
+     "waits_on": "an outside party"
+    },
+    {
+     "id": "wave23_exact_head_container_execution",
+     "machine_basis": {
+      "exact_state": "absent",
+      "upstream_as_of_commit": "888beb69f653aeb1b3b4a30112df14af17df563c"
+     },
+     "state": "open",
+     "waits_on": "an outside party"
+    },
+    {
+     "id": "no_external_runner_receipt_tracked",
+     "machine_basis": {
+      "receipts_tracked": 13,
+      "rows_with_external_runner_kind": 0
+     },
+     "state": "open",
+     "waits_on": "an outside party"
+    },
+    {
+     "id": "no_receipt_claims_other_machines_or_later_commits",
+     "machine_basis": {
+      "rows_claiming_later_commits": 0,
+      "rows_claiming_other_machines": 0
+     },
+     "state": "open",
+     "waits_on": "a reproduction of the commit in question"
+    }
+   ],
+   "options_recorded_upstream": {
+    "note": "upstream records no owner option set for this surface; none is invented here",
+    "options": [],
+    "recommended": null,
+    "selected": null,
+    "source": "results/v28_owner_fp_externaldecision_preconditions/EXTERNALDECISION_PRECONDITIONS.json#owner_precondition_packets"
+   },
+   "primary_evidence": [
+    {
+     "bytes": 13443,
+     "path": "results/repro/external_replication_endgame/EXTERNAL_REPLICATION_PACKET.schema.json",
+     "sha256": "a6fc1f0b3b7b00f47ed986e3013f27c8a65910e671c9a155193f2c610c847ed5"
+    },
+    {
+     "bytes": 3988,
+     "path": "results/repro/external_replication_endgame/EXTERNAL_REPLICATION_PACKET.template.json",
+     "sha256": "b975f90e384eee3d59adda0e89112143f52f8ac58be20f6361bd7e2379174f0c"
+    },
+    {
+     "bytes": 1454,
+     "path": "results/repro/external_replication_endgame/CUSTODY_EVENT.schema.json",
+     "sha256": "4919423e8b6f88b4f543d97fc7b47456a809e40d8278cb5f17c7690ca48378f3"
+    },
+    {
+     "bytes": 6373,
+     "path": "results/repro/external_replication_endgame/OPERATOR_PROCEDURE.md",
+     "sha256": "113b65ef0eb3877e22ec2d262511023acae091944de7b30b01311bf4bc8ccf33"
+    },
+    {
+     "bytes": 7320,
+     "path": "results/repro/thirdparty_readiness/EXTERNAL_ATTESTATION.schema.json",
+     "sha256": "5e49fe223bb65f8a777afcd6d4c9592fc24d452324bee5c418b9993d03606075"
+    },
+    {
+     "bytes": 1622,
+     "path": "results/repro/thirdparty_readiness/EXTERNAL_ATTESTATION.template.json",
+     "sha256": "39311bac146cb1597902a478227803252f2ff3655f7ea31f29d28c994a43d488"
+    },
+    {
+     "bytes": 4863,
+     "path": "results/repro/thirdparty_readiness/HARDWARE_ENVIRONMENT_MANIFEST.schema.json",
+     "sha256": "f60f9e1c0ffe7c9e6f277b28dcd8862620cc51bb847e9f373fef64a8c913d396"
+    },
+    {
+     "bytes": 1043,
+     "path": "results/repro/thirdparty_readiness/HARDWARE_ENVIRONMENT_MANIFEST.template.json",
+     "sha256": "bd1e0d8b4ce38b19c711f1ca7a63dbc7620687cb62396970e2bc31a8c989e02f"
+    },
+    {
+     "bytes": 13914,
+     "path": "scripts/thirdparty_capture.py",
+     "sha256": "53e93d85c3d85e63c3a76120591c7dd2f129466d138ba4f5049db63198aaddc1"
+    }
+   ],
+   "question_for_the_owner": "whether an outside operator is asked to reproduce, at which commit and scope, and whether a returned packet is admitted for reading",
+   "rollback": {
+    "a_red_or_interrupted_capture_is_kept_not_replaced": true,
+    "chain_rules": [
+     "sequences are contiguous integers starting at 1",
+     "timestamps are UTC and nondecreasing in sequence order",
+     "packet_initialized is first and packet_sealed is last",
+     "validator_bytes_verified names the SHA-256 of the unmodified validator script bytes being used",
+     "target_clone_verified, environment_captured, execution_started, artifacts_hashed and attestation_completed are present",
+     "exactly one of execution_finished or execution_interrupted is present and agrees with the attested outcome",
+     "an artifact-bearing custody event names the same SHA-256 as the packet artifact row for that path",
+     "every regular file in the sealed packet directory except the self-referential packet manifest is declared exactly once with hash and byte count",
+     "a supplied packet or attestation signature hash is backed by additional artifact bytes of that exact hash; backing bytes are not cryptographic verification",
+     "a negative, refused, mismatched or interrupted result is preserved rather than replaced"
+    ],
+    "custody_chain_is_machine_checked_consistency_not_truth": true,
+    "external_packets_to_roll_back_now": 0,
+    "prohibited_custody_actions": [
+     "deleting or editing an interrupted capture directory",
+     "rerunning inside a nonempty capture directory",
+     "replacing a red, mismatch, refusal or interrupted outcome with a later green one",
+     "copying capture or intake tooling into the target checkout outside ignored scratch",
+     "using a hostname, user identity, token or absolute home path in the packet",
+     "describing GitHub-hosted runner output as independent-operator output"
+    ],
+    "source": "results/repro/external_replication_endgame/EXTERNAL_REPLICATION_ENDGAME.json#custody_controls"
+   },
+   "templates_to_be_filled_by_an_outside_party": {
+    "external_attestation": {
+     "null_field_count": 22,
+     "path": "results/repro/thirdparty_readiness/EXTERNAL_ATTESTATION.template.json"
+    },
+    "external_replication_packet": {
+     "null_field_count": 53,
+     "path": "results/repro/external_replication_endgame/EXTERNAL_REPLICATION_PACKET.template.json"
+    }
+   },
+   "verify_commands": [
+    "make external-replication-endgame-check",
+    "make thirdparty-execution-proof-check"
+   ],
+   "what_a_decision_is_about": {
+    "consequence_controls": {
+     "arbitrary_machine_verified": false,
+     "cryptographic_signature_verification_performed": false,
+     "intake_exit_zero_means": "machine-consistent submitted bytes only",
+     "operator_independence_verified": false,
+     "source": "results/repro/external_replication_endgame/EXTERNAL_REPLICATION_ENDGAME.json#consequence_controls"
+    },
+    "intake_files_equal_upstream_listing": true
+   }
+  }
+ ],
+ "post_hoc": true,
+ "schema": "malha-w29-owner-decision-packets/1",
+ "status": "open_three_packets_no_owner_decision_no_upload_no_external_evidence",
+ "what": "three owner decision packets read from committed bytes: question, options upstream records, exact evidence, current state, rollback, what remains open; no decision"
+}

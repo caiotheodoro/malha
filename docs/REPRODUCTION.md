@@ -66,6 +66,37 @@ Resolution order is `$MALHA_TESSERACT_CMD`, then (inside `make` only)
 export MALHA_TESSERACT_CMD=$(bash scripts/install_tesseract5.sh --print)
 ```
 
+### Which build a validation ran on (D372)
+
+`make validate` passes on any Tesseract with `por`, so a green local run says
+nothing about the pinned build unless the run was on it. Every pytest session
+now ends with one line and writes a gitignored receipt
+(`results/generated/validation_environment/receipt.json`):
+
+| `environment_class` | Meaning | Pinned-version evidence |
+|---|---|---|
+| `locked_install` | the install of `scripts/install_tesseract5.sh`, reporting the locked version, with `por` | yes |
+| `pinned_version_other_install` | another binary whose banner is the locked version | version only, not the locked package set |
+| `other_version` | any other Tesseract with `por` (the apt build of Ubuntu 22.04) | **no** |
+| `unusable` | no binary, no version or no `por` | **no** |
+
+`uv run pytest` outside `make` does not pick up `.tools/`; with the apt build on
+`PATH` it runs on that build even when the locked install is present, and the
+line says so.
+
+```bash
+uv run python scripts/validation_environment.py probe --require-pinned   # exit 3 unless the locked install
+uv run python scripts/validation_environment.py check --require-pinned   # the receipt of the last pytest session
+uv run python scripts/validation_environment.py classify-receipt --receipt results/ci/validation_receipt.json
+uv run python scripts/validation_environment.py ledger                   # every tracked validation receipt, by runner and build
+uv run python scripts/validation_environment.py controls                 # offline negative controls
+```
+
+A report that cites a local validation as evidence about the pinned build should
+carry the `check --require-pinned` exit code, or the `classify-receipt` reading
+of its `scripts/ci_validate.py` receipt. The environment receipt is never
+validation evidence and never hosted evidence; it reads a binary's own banner.
+
 The committed pool manifests record the Tesseract build that wrote the pools
 (`tesseract_versions`); `results/repro/pool_repro_report.json` records the
 build that regenerated them and the count of matching worlds. A different 5.x

@@ -279,8 +279,8 @@ TABLE = [
         "recomputes the preserved GitHub-hosted exact wave-26 full-pool container binding against the pinned "
         "read-only Actions observations and keeps it neither third-party, independent-operator, arbitrary-machine "
         "nor later-commit evidence; runs no network, docker, Tesseract or world regeneration; seconds"),
-    # D362: executed branch-scoped GitHub-hosted exact wave-27 full-pool evidence
-    row("hosted-container-exactw27-full-execution-check", "D362", CHECK, RECEIPT,
+    # D368: executed branch-scoped GitHub-hosted exact wave-27 full-pool evidence
+    row("hosted-container-exactw27-full-execution-check", "D368", CHECK, RECEIPT,
         "recomputes the preserved GitHub-hosted exact wave-27 full-pool container binding against the pinned "
         "read-only Actions observations and keeps it neither third-party, independent-operator, arbitrary-machine "
         "nor later-commit evidence; runs no network, docker, Tesseract or world regeneration; seconds"),

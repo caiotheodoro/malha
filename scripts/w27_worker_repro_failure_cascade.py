@@ -1,4 +1,4 @@
-"""Wave-27 worker-branch repro negative evidence and successor-report cascade (D362).
+"""Wave-27 worker-branch repro negative evidence and successor-report cascade (D365).
 
     uv run python scripts/w27_worker_repro_failure_cascade.py ingest-sources \
         --integration-report PATH --verifier-report PATH
@@ -34,7 +34,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D362"
+DECISION = "D365"
 LANE = "workerrepro10failures-ledger-reportcascade"
 REPO = "caiotheodoro/malha"
 WORKFLOW_ID = 435945060

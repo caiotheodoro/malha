@@ -1,4 +1,4 @@
-"""D362: the STALE/OPEN verdict carries a machine-generated diagnosis — the verdict basis
+"""D370: the STALE/OPEN verdict carries a machine-generated diagnosis — the verdict basis
 in the closing order's own terms, the ordered repair sequence with what each step does not
 do, and the slot machine's own classification of every receipt — and the precision machine
 cannot be weakened without a test failing."""

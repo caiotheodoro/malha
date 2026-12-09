@@ -1,4 +1,4 @@
-"""Wave-27 ready verifier/integration hostile-audit artifact controls (D362).
+"""Wave-27 ready verifier/integration hostile-audit artifact controls (D367).
 
 These tests read and rebuild the committed audit artifact. They run no model,
 provider, network, container, episode or broad validation tier.
@@ -44,7 +44,7 @@ def test_committed_audit_is_current_and_every_guard_holds(committed, rebuilt):
     assert rebuilt == committed
     assert M.DOC.read_text() == M.outputs()[M.DOC]
     assert all(row["holds"] for row in committed["guards"])
-    assert committed["schema"] == M.SCHEMA and committed["decision"] == "D362"
+    assert committed["schema"] == M.SCHEMA and committed["decision"] == "D367"
 
 
 def test_terminal_run_ledger_is_exact_and_narrow(committed):

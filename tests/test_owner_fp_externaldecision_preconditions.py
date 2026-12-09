@@ -1,4 +1,4 @@
-"""D362: machine-visible owner/FP external-decision preconditions.
+"""D369: machine-visible owner/FP external-decision preconditions.
 
 The tests read committed generated evidence and use synthetic in-memory hashes only.
 They make no owner decision, create no label or attestation, capture no external
@@ -52,7 +52,7 @@ def test_committed_precondition_artifacts_are_current_and_machine_valid():
     assert pre.pin_problems(REPORT) == []
     assert pre.check() == []
     assert REPORT["schema"] == pre.SCHEMA
-    assert REPORT["decision"] == "D362"
+    assert REPORT["decision"] == "D369"
     assert REPORT["lane"] == "owner-fp-adjudication-externaldecision-endgame"
     assert REPORT["generated_artifact"] is True
     assert REPORT["post_hoc"] is True

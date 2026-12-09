@@ -1,4 +1,4 @@
-"""Wave-27 exact hosted-run identity ledger and successor-report cascade (D362).
+"""Wave-27 exact hosted-run identity ledger and successor-report cascade (D364).
 
     uv run python scripts/hostedrunids_redgreen_ledger_cascade.py write
     uv run python scripts/hostedrunids_redgreen_ledger_cascade.py check
@@ -27,7 +27,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D362"
+DECISION = "D364"
 LANE = "hostedrunids-redgreen-ledger-cascade"
 BRANCH = "hillclimb/w27-integrated-malha"
 RUN_ORDER = [48163460750, 48176237659, 48192175921]

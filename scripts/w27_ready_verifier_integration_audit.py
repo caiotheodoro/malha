@@ -1,4 +1,4 @@
-"""Hostile audit of the wave-27 integrated ready checkpoint and verifier (D362, post hoc).
+"""Hostile audit of the wave-27 integrated ready checkpoint and verifier (D367, post hoc).
 
     uv run python scripts/w27_ready_verifier_integration_audit.py         # write AUDIT.json/md
     uv run python scripts/w27_ready_verifier_integration_audit.py --check # write nothing; fail if stale
@@ -29,7 +29,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D362"
+DECISION = "D367"
 LANE = "adversarial-w27-ready-verifier-integration-audit"
 AUDITED_HEAD = "758b382ee96fedc8392300fed3824c673b568267"
 WAVE26_HEAD = "537ea1fefc3de9433682fb43659dba851e30799f"

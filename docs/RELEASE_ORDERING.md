@@ -109,11 +109,11 @@ check reads: rebuild a layer and the receipts written after it are about other
 contents, so they stop holding until they are redone
 (`test_redoing_a_layer_reopens_the_receipts_written_after_it`).
 
-## The diagnosis (D362)
+## The diagnosis (D370)
 
 A bare `stale` or `open` is not precise enough to act on, and the imprecision has a
 cost: a reader can believe that a green validation run — hosted or local, of this
-head or of any other — somehow credits the receipt slot. It does not. Since D362 the
+head or of any other — somehow credits the receipt slot. It does not. Since D370 the
 verdict carries a machine-generated `diagnosis` block, printed under it and written
 into the `--json` output, derived from the same reading of the tree as the verdict so
 the two cannot disagree:

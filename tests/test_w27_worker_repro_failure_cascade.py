@@ -48,7 +48,7 @@ def observation() -> dict:
 
 def test_harvest_has_exactly_ten_worker_runs_and_none_is_green(ledger):
     assert ledger["schema"] == M.LEDGER_SCHEMA
-    assert ledger["decision"] == "D362"
+    assert ledger["decision"] == "D365"
     summary = ledger["summary"]
     assert summary["worker_branch_count"] == 10
     assert summary["worker_run_count"] == 10

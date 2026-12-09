@@ -173,7 +173,7 @@ LAYERS = (
      f"the hash of the tree without {ci.CI_DIR}/"),
 )
 LAYER_NAMES = tuple(n for n, *_ in LAYERS)
-# D362: what each repair step does NOT do, machine-fixed so the diagnosis cannot quietly
+# D370: what each repair step does NOT do, machine-fixed so the diagnosis cannot quietly
 # drop it. The verdict's precision is the point of the finding these answer: a STALE or
 # OPEN head is repaired only by walking the order, and no evidence — green validation
 # included — transfers a receipt slot, closes the ordering or makes a release claim.
@@ -473,7 +473,7 @@ def status(repo: Path = ROOT, checks: dict | None = None) -> dict:
     return out
 
 
-# ------------------------------------------------------------------ diagnosis (D362)
+# ------------------------------------------------------------------ diagnosis (D370)
 
 def ci_slot_rows(repo: Path) -> list[dict]:
     """The slot machine's own row for each receipt, so the ordering verdict and
@@ -541,7 +541,7 @@ def diagnose(repo: Path, s: dict) -> dict:
                         if any(c in ("byte_identical_to_stored_receipt", "run_before_last_archive")
                                for c in r.get("codes", []))]
     return {
-        "schema": DIAGNOSIS_SCHEMA, "decision": "D362", "verdict": verdict,
+        "schema": DIAGNOSIS_SCHEMA, "decision": "D370", "verdict": verdict,
         "verdict_basis": basis,
         "repair_sequence": sequence,
         "repair_sequence_note": (
@@ -817,7 +817,7 @@ def invariants(repo: Path = ROOT) -> list[str]:
     rec = read_json(repo, CLOSURE)
     if rec is not None:
         bad += record_shape_problems(rec)
-    # D362: the precision machine itself must be whole on every branch — a diagnosis that
+    # D370: the precision machine itself must be whole on every branch — a diagnosis that
     # drops a non-effect, leaves the closing order or stops classifying every slot receipt
     # is a defect here, not a verdict about HEAD.
     bad += [f"diagnosis: {p}" for p in diagnosis_shape_problems(diagnose(repo, status(repo)))]

@@ -72,7 +72,7 @@ def control() -> dict:
 
 def test_exact_run_identities_and_terminal_classifications_are_preserved(ledger):
     assert ledger["schema"] == M.LEDGER_SCHEMA
-    assert ledger["decision"] == "D362"
+    assert ledger["decision"] == "D364"
     assert [row["run_id"] for row in ledger["runs"]] == M.RUN_ORDER
     for row in ledger["runs"]:
         run_id = row["run_id"]
@@ -192,7 +192,7 @@ def test_verifier_finding_and_d361_omission_are_machine_visible(control):
     assert d361["contains_any_exact_run_id"] is False
     assert d361["edited_in_place"] is False
     assert control["own_decision_entry"] == {
-        "decision": "D362",
+        "decision": "D364",
         "present": True,
         "post_hoc_marked": True,
     }

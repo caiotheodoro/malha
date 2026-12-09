@@ -1,4 +1,4 @@
-"""Intake for exact wave-27 GitHub-hosted full-pool container evidence (D362).
+"""Intake for exact wave-27 GitHub-hosted full-pool container evidence (D368).
 
     uv run python scripts/hosted_container_exactw27_full_execution.py collect --run-id ID
     uv run python scripts/hosted_container_exactw27_full_execution.py write
@@ -27,7 +27,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D362"
+DECISION = "D368"
 LANE = "HEAVY_ALLOWED-container-exactw27-fullpool-reproduction"
 BRANCH = "hillclimb/w28/malha-HEAVY_ALLOWED-container-exactw27-fullpool-reproduction"
 REF = f"refs/heads/{BRANCH}"

@@ -197,7 +197,7 @@ def test_document_keeps_failure_noninvention_and_successor_boundary_visible():
 
 def test_decision_entry_records_repair_noninvention_and_reversal():
     text = (REPO / "docs/DECISIONS.md").read_text()
-    start = text.index("## D362")
+    start = text.index("## D366")
     end = text.find("\n## D", start + 1)
     entry = text[start:] if end < 0 else text[start:end]
     assert "focusedmanifest-findings110-traceability-repair" in entry

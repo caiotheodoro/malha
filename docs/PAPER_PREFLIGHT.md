@@ -5,8 +5,8 @@ Nothing was submitted, uploaded or deposited. No result of the paper is read or
 compared here: these are checks of the document and its package.
 
 - Source `paper/malha.tex`: sha256 `08f6d06a5e5404e8e1137297f8c647c5b2377421981a5068743fb9e5847f0bb7`
-- Committed `paper/malha.pdf`: sha256 `ba3faa3475934cdcf24054f5964045eae6a87c20f4855ab45d9e5964f3ffc370`
-- arXiv source package (`paper/arxiv/MANIFEST.json`): 60 files, tarball sha256 `c0d7119e944238a45f043a12da76b38744a0d4e2a76c331a4a0e05df12fdb9cc`
+- Committed `paper/malha.pdf`: sha256 `bd289aee6992bf5e43811f44cb2e07dd3afdcb9e79910e33034304d667b82997`
+- arXiv source package (`paper/arxiv/MANIFEST.json`): 60 files, tarball sha256 `2ccaed04db5dfe9c65af1e681ecf1a6b4b51ac353282c8909be2bb3afaf8ca88`
 - Built: 61 pages, 6 figures, 40 tables; page size 612 x 792 pts (letter)
 - Engines: pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian); pdftotext version 22.02.0
 
@@ -90,7 +90,7 @@ becomes a pass/fail check here, and no failure elsewhere is reclassified.
 | status | check | detail |
 |---|---|---|
 | pass | arXiv manifest matches the tracked sources (verify_arxiv_package.py --static) | `"arxiv manifest matches the paper sources in the tree, with generated macro pruning accounted for"` |
-| pass | arXiv manifest names the committed paper/malha.pdf | `"ba3faa3475934cdcf24054f5964045eae6a87c20f4855ab45d9e5964f3ffc370"` |
+| pass | arXiv manifest names the committed paper/malha.pdf | `"bd289aee6992bf5e43811f44cb2e07dd3afdcb9e79910e33034304d667b82997"` |
 | pass | arXiv manifest hashes the present paper/malha.tex | `"08f6d06a5e5404e8e1137297f8c647c5b2377421981a5068743fb9e5847f0bb7"` |
 | note | paper/malha_v22_draft.pdf is byte-identical to paper/malha.pdf (the wrapper compiles the same source) | `true` |
 | note | release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper) | `{"release/hf-v2.2": {"paper_changed_since": ["paper/arxiv/MANIFEST.json", "paper/figures/fig5_v21_noise_crossover.pdf", "paper/figures/fig5_v21_noise_crossover.png", "paper/malha.pdf", "paper/malha_v22_draft.pdf", "paper/tables/provenance_macros.tex"], "source_commit": "ff47424db0b703f8fad47f8644...` |

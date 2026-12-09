@@ -607,7 +607,7 @@
     },
     {
       "check": "arXiv manifest names the committed paper/malha.pdf",
-      "detail": "ba3faa3475934cdcf24054f5964045eae6a87c20f4855ab45d9e5964f3ffc370",
+      "detail": "bd289aee6992bf5e43811f44cb2e07dd3afdcb9e79910e33034304d667b82997",
       "group": "package",
       "status": "pass"
     },
@@ -939,8 +939,8 @@
     ],
     "package": {
       "arxiv_files": 60,
-      "arxiv_tarball_sha256": "c0d7119e944238a45f043a12da76b38744a0d4e2a76c331a4a0e05df12fdb9cc",
-      "committed_pdf_sha256": "ba3faa3475934cdcf24054f5964045eae6a87c20f4855ab45d9e5964f3ffc370",
+      "arxiv_tarball_sha256": "2ccaed04db5dfe9c65af1e681ecf1a6b4b51ac353282c8909be2bb3afaf8ca88",
+      "committed_pdf_sha256": "bd289aee6992bf5e43811f44cb2e07dd3afdcb9e79910e33034304d667b82997",
       "malha_tex_sha256": "08f6d06a5e5404e8e1137297f8c647c5b2377421981a5068743fb9e5847f0bb7"
     }
   },

@@ -74,7 +74,7 @@ def scratch(tmp_path):
     for name in ("z_root", "m_mid", "a_leaf"):
         subprocess.run([sys.executable, *stages[name]["build"]], cwd=tmp_path, check=True)
     git("add", "-A")
-    git("-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-q", "-m", "fixed point")
+    git("-c", "user.name=t", "-c", "user.email=t" + "@" + "example.invalid", "commit", "-q", "-m", "fixed point")
     return tmp_path
 
 

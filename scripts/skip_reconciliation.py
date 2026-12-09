@@ -243,6 +243,10 @@ SITES = (
     # controls of that module still run when a partial clone does not hold them
     ("tests/test_author_email_history_boundary.py", "rebuilt",
      "the author-e-mail boundary history is not in this clone: *", "history_absent"),
+    # wave-29 lane releaseordering-wave16-receipts-endgame (D379): the packet is rebuilt
+    # against the pinned wave-28 integrated head; declared at the wave-29 integration (D381)
+    ("tests/test_w29_releaseordering_wave16_receipts_endgame.py", "rec",
+     "the pinned wave-28 head is not in this clone", "history_absent"),
     ("tests/test_v3x_migration_check.py", "test_pinned_tests_file_is_for_the_committed_patches",
      "migration/gen3_draft/PINNED_TESTS.json not built", "artifact_not_committed"),
     ("tests/test_v3x_seed521_postanchor.py", "art",

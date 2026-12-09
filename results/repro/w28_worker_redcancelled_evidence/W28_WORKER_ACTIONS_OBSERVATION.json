@@ -1,6 +1,6 @@
 {
  "schema": "malha-w28-worker-actions-observation/1",
- "decision": "D372",
+ "decision": "D374",
  "lane": "workerbranch-redcancelled-evidence-cascade",
  "observed_at_utc": "2026-12-09T11:41:59Z",
  "repo": "caiotheodoro/malha",

@@ -14,7 +14,7 @@
     "method": "git pickaxe (-S) for each non-noreply history address over the boundary history; git grep -F of the boundary tree",
     "reading": "an occurrence added by one listed commit and removed by a later one stays readable in history at the earlier commit; the boundary tree itself holds none when the count is zero"
   },
-  "decision": "D372",
+  "decision": "D377",
   "distinct_addresses_by_shape": {
     "not_service_noreply": 1,
     "service_noreply_bot": 1,

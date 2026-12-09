@@ -66,7 +66,7 @@ Resolution order is `$MALHA_TESSERACT_CMD`, then (inside `make` only)
 export MALHA_TESSERACT_CMD=$(bash scripts/install_tesseract5.sh --print)
 ```
 
-### Which build a validation ran on (D372)
+### Which build a validation ran on (D376)
 
 `make validate` passes on any Tesseract with `por`, so a green local run says
 nothing about the pinned build unless the run was on it. Every pytest session

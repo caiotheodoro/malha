@@ -1,4 +1,4 @@
-"""Lane `hostedruns-five-integration-ledger` controls (D372).
+"""Lane `hostedruns-five-integration-ledger` controls (D373).
 
 The tests pin the five wave-28 integration-branch hosted-run identities, their classes
 (one green, two red, two cancelled), artifact/receipt digest provenance and the
@@ -61,7 +61,7 @@ def test_generated_outputs_are_current():
 
 def test_five_exact_runs_keep_their_assigned_classes(ledger):
     assert ledger["schema"] == M.LEDGER_SCHEMA
-    assert ledger["decision"] == "D372"
+    assert ledger["decision"] == "D373"
     runs = {row["run_id"]: row for row in ledger["runs"]}
     assert set(runs) == set(ASSIGNED) == set(M.RUN_IDS)
     for run_id, (conclusion, state) in ASSIGNED.items():
@@ -215,7 +215,7 @@ def test_verifier_finding_and_decision_entry_are_machine_visible(control):
     assert sorted(verifier["run_ids_named_anywhere_in_report"]) == sorted(ASSIGNED)
     assert control["earlier_decisions_reading"]["run_ids_named_in_decisions_before_this_entry"] == []
     assert control["own_decision_entry"] == {
-        "decision": "D372",
+        "decision": "D373",
         "present": True,
         "post_hoc_marked": True,
         "names_every_run_id": True,
@@ -230,7 +230,7 @@ def test_positive_and_negative_document_controls(control, ledger):
     for name, row in rows.items():
         assert row["refused_for_expected_reason"] is True, name
     assert control["negative_controls"]["holds"] is True
-    own = M.decision_entry(M.DECISIONS.read_text(), "D372")
+    own = M.decision_entry(M.DECISIONS.read_text(), "D373")
     assert M.validate_successor_document(own, ledger)["problems"] == []
 
 

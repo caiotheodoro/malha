@@ -1,4 +1,4 @@
-"""Author-e-mail history boundary: hash-only exception ledger and forward control (D372, post hoc).
+"""Author-e-mail history boundary: hash-only exception ledger and forward control (D377, post hoc).
 
     uv run python scripts/author_email_history_boundary.py build       # write BOUNDARY.json/md
     uv run python scripts/author_email_history_boundary.py check       # write nothing; fail closed
@@ -40,7 +40,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D372"
+DECISION = "D377"
 LANE = "author-email-history-boundary-control"
 SCHEMA = "malha-author-email-history-boundary/1"
 BOUNDARY_COMMIT = "a7066b25c494e364eba3c0190b08c62b2af612f7"

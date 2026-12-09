@@ -1,4 +1,4 @@
-"""Wave-28 worker-branch red/cancelled hosted evidence ledger (D372).
+"""Wave-28 worker-branch red/cancelled hosted evidence ledger (D374).
 
     uv run python scripts/w28_worker_redcancelled_evidence.py collect
     uv run python scripts/w28_worker_redcancelled_evidence.py write
@@ -57,7 +57,7 @@ rel = W27.rel
 SECRET_RE = W27.SECRET_RE
 EMAIL_RE = W27.EMAIL_RE
 
-DECISION = "D372"
+DECISION = "D374"
 LANE = "workerbranch-redcancelled-evidence-cascade"
 REPO = "caiotheodoro/malha"
 WORKFLOW_NAME = "repro"

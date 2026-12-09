@@ -1406,13 +1406,13 @@ owner-fp-endgame-orchestration:  ## D357: write the owner/FP endgame orchestrati
 owner-fp-endgame-orchestration-check:  ## D357: regenerate in memory and byte-check the endgame orchestration; verify exhaustive synthetic matrices, routes, cascade shapes, operator-card boundaries, upstream pins and negative controls
 	uv run python scripts/owner_fp_endgame_orchestration.py --check
 
-d369-follower-fixedpoint:  ## D372: regenerate the generated followers of the D369 packet to a fixed point in the order derived from their own pin records (no hand order), prove it by an idempotent rebuild and write results/d369_follower_fixedpoint/FIXEDPOINT.json; only owning programs write; refused while the HF builder cascade is stale; not validation
+d369-follower-fixedpoint:  ## D378: regenerate the generated followers of the D369 packet to a fixed point in the order derived from their own pin records (no hand order), prove it by an idempotent rebuild and write results/d369_follower_fixedpoint/FIXEDPOINT.json; only owning programs write; refused while the HF builder cascade is stale; not validation
 	uv run python scripts/d369_follower_fixedpoint.py run
 
-d369-follower-fixedpoint-plan:  ## D372: read only: the derived edges and order, the stale stages and the upstream guard; exit 0 nothing stale, 1 stale, 2 no trusted order or a guard not holding
+d369-follower-fixedpoint-plan:  ## D378: read only: the derived edges and order, the stale stages and the upstream guard; exit 0 nothing stale, 1 stale, 2 no trusted order or a guard not holding
 	@uv run python scripts/d369_follower_fixedpoint.py plan
 
-d369-follower-fixedpoint-check:  ## D372: read only: the committed record is a reached fixed point for the order derived now, every stage check and the upstream guard exit 0, every inter-stage pin is current and explained by a derived edge
+d369-follower-fixedpoint-check:  ## D378: read only: the committed record is a reached fixed point for the order derived now, every stage check and the upstream guard exit 0, every inter-stage pin is current and explained by a derived edge
 	@uv run python scripts/d369_follower_fixedpoint.py check
 
 fp-status:   ## D082: progress of the hand audit per filed sheet (counts only, no code)

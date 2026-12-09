@@ -1,4 +1,4 @@
-"""The wave-29 operator packet for STALE/OPEN with wave-16 receipts in the slot (D372).
+"""The wave-29 operator packet for STALE/OPEN with wave-16 receipts in the slot (D379).
 
 The committed packet is compared byte for byte with what the program writes, and the
 negative controls mutate a built packet only: no validation run, hosted fetch, receipt

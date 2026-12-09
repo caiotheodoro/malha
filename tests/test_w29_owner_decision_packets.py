@@ -1,4 +1,4 @@
-"""D372: three owner decision packets read from committed bytes.
+"""D380: three owner decision packets read from committed bytes.
 
 The tests read committed generated evidence and mutate copies in memory only. They
 make no owner decision, create no label or attestation, contact no network, read no
@@ -33,7 +33,7 @@ def test_committed_packets_are_current_and_valid():
     assert generated[dp.README_REL] == (ROOT / dp.README_REL).read_text()
     assert dp.validate_report(REPORT) == []
     assert dp.verify() == []
-    assert REPORT["decision"] == "D372"
+    assert REPORT["decision"] == "D380"
     assert REPORT["status"] == dp.STATUS
     assert tuple(p["id"] for p in REPORT["packets"]) == dp.PACKET_IDS
 

@@ -1,4 +1,4 @@
-"""Wave-28 integration-branch hosted-run ledger: one green, two red, two cancelled (D372).
+"""Wave-28 integration-branch hosted-run ledger: one green, two red, two cancelled (D373).
 
     uv run python scripts/hostedruns_w28_integration_ledger.py write
     uv run python scripts/hostedruns_w28_integration_ledger.py check
@@ -29,7 +29,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D372"
+DECISION = "D373"
 LANE = "hostedruns-five-integration-ledger"
 BRANCH = "hillclimb/w28-integrated-malha"
 # Identity only. Order and class are derived from the stored observations.

@@ -642,16 +642,16 @@ TABLE = [
         "contacts no remote and reads no credential"),
     row("publication-evidence-package", "D277", BUILDER, WORKER,
         "writes the evidence package and runs the loopback GitHub CLI probe with a marked non-credential"),
-    # D372: the generated followers of the D369 packet, to a fixed point in a derived order
-    row("d369-follower-fixedpoint-check", "D372", CHECK, SUITE,
+    # D378: the generated followers of the D369 packet, to a fixed point in a derived order
+    row("d369-follower-fixedpoint-check", "D378", CHECK, SUITE,
         "the suite runs the same function on the committed tree; it reruns the check of every owning program "
         "of the D369 follower chain, each of which is already a receipt-tier or suite member, so a second "
         "receipt step would only repeat them; the record it reads holds no hash and opens nothing under results/ci/",
         test="tests/test_d369_follower_fixedpoint.py::test_the_committed_record_is_the_current_fixed_point"),
-    row("d369-follower-fixedpoint", "D372", BUILDER, WORKER,
+    row("d369-follower-fixedpoint", "D378", BUILDER, WORKER,
         "runs the owning programs of stale stages in the derived order, then every builder once more as the "
         "idempotence proof, and writes the run record; writes no follower itself"),
-    row("d369-follower-fixedpoint-plan", "D372", TOOL, WORKER,
+    row("d369-follower-fixedpoint-plan", "D378", TOOL, WORKER,
         "prints the derived edges and order and the stale stages; judges nothing and writes nothing"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",

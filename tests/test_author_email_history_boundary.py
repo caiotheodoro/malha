@@ -1,4 +1,4 @@
-"""Author-e-mail history boundary ledger and forward control (D372).
+"""Author-e-mail history boundary ledger and forward control (D377).
 
 The committed ledger is rebuilt from the local git object store, and the
 forward control is exercised on throwaway repositories. No network, model,
@@ -117,7 +117,7 @@ def test_ledger_is_hash_and_shape_only(committed):
     counts = committed["history_shape_counts"]
     assert sum(counts["author"].values()) == counts["commits"] == sum(counts["committer"].values())
     assert committed["boundary"]["commit"] == M.BOUNDARY_COMMIT
-    assert committed["decision"] == "D372" and committed["post_hoc"] is True
+    assert committed["decision"] == "D377" and committed["post_hoc"] is True
 
 
 def test_boundary_tree_holds_no_address_and_exposure_is_named_by_hash(committed):
@@ -218,8 +218,8 @@ def test_preflight_reports_shape_and_refuses_only_what_it_says(repo, monkeypatch
 
 def test_decision_entry_states_the_boundary_and_a_reversal():
     text = (REPO / "docs" / "DECISIONS.md").read_text()
-    m = re.search(r"^## D372\b.*?(?=^## D\d+\b|\Z)", text, re.MULTILINE | re.DOTALL)
-    assert m, "D372 entry missing"
+    m = re.search(r"^## D377\b.*?(?=^## D\d+\b|\Z)", text, re.MULTILINE | re.DOTALL)
+    assert m, "D377 entry missing"
     entry = m.group(0)
     assert "POST HOC" in entry and "Reversal clause" in entry
     assert M.BOUNDARY_COMMIT in entry

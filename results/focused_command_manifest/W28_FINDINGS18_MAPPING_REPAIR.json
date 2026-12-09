@@ -7,7 +7,7 @@
   "exact_text": "The finisher report fails the repo's own traceability control (prior findings 1\u20138 unmapped).",
   "sha256": "b96751bd88170db2b840e32dcf01072095b07335adaf87c909e5bddbf0e791fb"
  },
- "decision": "D372",
+ "decision": "D375",
  "execution_boundary": {
   "durable_validator_edited_or_weakened": false,
   "episode_run": false,

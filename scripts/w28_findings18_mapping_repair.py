@@ -1,4 +1,4 @@
-"""Wave-28 findings 1-8 mapping/report-control repair (D372, post hoc).
+"""Wave-28 findings 1-8 mapping/report-control repair (D375, post hoc).
 
     uv run python scripts/w28_findings18_mapping_repair.py          # artifact + document
     uv run python scripts/w28_findings18_mapping_repair.py --check  # write nothing
@@ -32,7 +32,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import focused_command_manifest as FCM
 
-DECISION = "D372"
+DECISION = "D375"
 LANE = "focusedmanifest-findings18-mapping-repair"
 SCRIPT = "scripts/w28_findings18_mapping_repair.py"
 SCHEMA = "malha-w28-findings18-mapping-repair/1"

@@ -1,6 +1,6 @@
 {
  "schema": "malha-w28-integration-hosted-run-control/1",
- "decision": "D372",
+ "decision": "D373",
  "lane": "hostedruns-five-integration-ledger",
  "generated_by": "scripts/hostedruns_w28_integration_ledger.py",
  "status": "post_hoc_exact_hosted_run_identity_and_reporting_control",
@@ -41,7 +41,7 @@
   "reading": "Earlier entries stay as written; the ids are supplied by this successor artifact."
  },
  "own_decision_entry": {
-  "decision": "D372",
+  "decision": "D373",
   "present": true,
   "post_hoc_marked": true,
   "names_every_run_id": true

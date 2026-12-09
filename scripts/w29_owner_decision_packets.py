@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Three owner decision packets: human FP adjudication, GitHub/HF publication, external replication.
 
-POST HOC (docs/DECISIONS.md D372). This script decides nothing. It selects and
+POST HOC (docs/DECISIONS.md D380). This script decides nothing. It selects and
 recommends no option, writes no owner decision file, supplies no attestation,
 creates no label or adjudication answer, reads no credential, contacts no
 network, uploads nothing, publishes nothing, tags nothing and opens no pull
@@ -44,7 +44,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 SCRIPT = "scripts/w29_owner_decision_packets.py"
 SCHEMA = "malha-w29-owner-decision-packets/1"
-DECISION = "D372"
+DECISION = "D380"
 LANE = "ownerfp-hf-publication-decision-packet"
 OUT_DIR = "results/v29_owner_decision_packets"
 REPORT_REL = f"{OUT_DIR}/DECISION_PACKETS.json"

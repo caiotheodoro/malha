@@ -1,6 +1,6 @@
 {
  "schema": "malha-w28-integration-hosted-run-ledger/1",
- "decision": "D372",
+ "decision": "D373",
  "lane": "hostedruns-five-integration-ledger",
  "what": "offline exact identity, class, artifact-digest and receipt-digest ledger for the five wave-28 integration-branch hosted repro runs",
  "generator": {

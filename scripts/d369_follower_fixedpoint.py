@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""POST HOC (docs/DECISIONS.md D372): the generated followers of the D369 packet, to a fixed point.
+"""POST HOC (docs/DECISIONS.md D378): the generated followers of the D369 packet, to a fixed point.
 
     uv run python scripts/d369_follower_fixedpoint.py plan    # read only: derived order, stale stages
     uv run python scripts/d369_follower_fixedpoint.py run     # regenerate to a fixed point, prove it, write the record
@@ -61,7 +61,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = "scripts/d369_follower_fixedpoint.py"
 SCHEMA = "malha-d369-follower-fixedpoint/1"
-DECISION = "D372"
+DECISION = "D378"
 LANE = "regeneration-order-d369-hashcycle-target"
 TARGET_DECISION = "D369"
 OUT_REL = "results/d369_follower_fixedpoint/FIXEDPOINT.json"

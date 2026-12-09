@@ -28125,7 +28125,7 @@ additions. Reversal does not erase the fact that the run happened, does not
 erase or rewrite stored red or green evidence, does not close or validate any
 wave, and performs no release, tag, upload, publication or pull-request action.
 
-## D372 — wave-29 worker lane `hostedruns-five-integration-ledger` — POST HOC: the five wave-28 integration-branch hosted runs omitted from the tree are stored with exact identities, classes derived from their API observations (one green, two red, two cancelled) and artifact and receipt digest provenance, without inferring green, hiding red or reading a cancelled run as either (2026-12-09)
+## D373 — wave-29 worker lane `hostedruns-five-integration-ledger` — POST HOC: the five wave-28 integration-branch hosted runs omitted from the tree are stored with exact identities, classes derived from their API observations (one green, two red, two cancelled) and artifact and receipt digest provenance, without inferring green, hiding red or reading a cancelled run as either (2026-12-09)
 
 Post-freeze worker entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no sealed
@@ -28193,7 +28193,7 @@ make a cancelled run red, does not extend the green run beyond its exact head,
 does not close or validate any wave, and performs no release, tag, upload,
 publication or pull-request action.
 
-## D372 — wave-29 worker lane `workerbranch-redcancelled-evidence-cascade` — POST HOC: the wave-28 worker-branch `repro` rows that D371 only named are harvested and ledgered as nine completed-red worker tips and eight cancelled incomplete runs, kept apart from integrated-head evidence (2026-12-09)
+## D374 — wave-29 worker lane `workerbranch-redcancelled-evidence-cascade` — POST HOC: the wave-28 worker-branch `repro` rows that D371 only named are harvested and ledgered as nine completed-red worker tips and eight cancelled incomplete runs, kept apart from integrated-head evidence (2026-12-09)
 
 Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -28257,7 +28257,7 @@ validate any wave; does not execute reproduction or an experiment; does not
 adjudicate a false positive or make an owner decision; and performs no release,
 tag, upload, publication or pull-request action.
 
-## D372 — wave-29 lane `focusedmanifest-findings18-mapping-repair` — POST HOC: the wave-27 verifier findings 1-8 are mapped exactly once with the independent wave-28 verifier's own recorded dispositions, the wave-28 finisher report is not made retroactively conformant, and the wave-29 finisher gets a pre-generated skeleton and a one-command lint (2026-12-09)
+## D375 — wave-29 lane `focusedmanifest-findings18-mapping-repair` — POST HOC: the wave-27 verifier findings 1-8 are mapped exactly once with the independent wave-28 verifier's own recorded dispositions, the wave-28 finisher report is not made retroactively conformant, and the wave-29 finisher gets a pre-generated skeleton and a one-command lint (2026-12-09)
 
 Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no sealed
@@ -28323,7 +28323,7 @@ or rewrite the external wave-27 or wave-28 reports, does not close or validate a
 wave, does not adjudicate a false positive or make an owner decision, and performs
 no release, tag, upload, publication or pull-request action.
 
-## D372 — wave-29 lane `tesseract-version-environment-receipt` — POST HOC: every pytest session states and records which Tesseract it ran on, classified against the lock, so a local validation on the distribution build cannot be read as pinned-version evidence (2026-12-09)
+## D376 — wave-29 lane `tesseract-version-environment-receipt` — POST HOC: every pytest session states and records which Tesseract it ran on, classified against the lock, so a local validation on the distribution build cannot be read as pinned-version evidence (2026-12-09)
 
 Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no sealed
@@ -28380,7 +28380,7 @@ session line, the gitignored receipt and their controls; it does not alter a
 frozen file, sealed input, scientific result, active or historical receipt, test
 outcome, gate, wave closure, owner decision, tag, upload or release.
 
-## D372 — wave-29 lane `author-email-history-boundary-control` — POST HOC: the mixed author-address history is fixed at an explicit boundary, kept and not rewritten, named by commit hash and address shape only, and later heads get a fail-closed control against rewrites, addresses new to history and tracked addresses (2026-12-09)
+## D377 — wave-29 lane `author-email-history-boundary-control` — POST HOC: the mixed author-address history is fixed at an explicit boundary, kept and not rewritten, named by commit hash and address shape only, and later heads get a fail-closed control against rewrites, addresses new to history and tracked addresses (2026-12-09)
 
 Post-freeze worker entry. This entry authorizes only the boundary script, its
 generated hash-only ledger and rendering, its focused tests and one declared
@@ -28458,7 +28458,7 @@ historical address occurrence; does not close or validate any wave; does not
 make an owner decision; and performs no release, tag, upload, publication or
 pull-request action.
 
-## D372 — wave-29 lane `regeneration-order-d369-hashcycle-target` — POST HOC: the generated followers of the D369 packet are regenerated by one controlled runner in an order derived from their own pin records, and the fixed point is proved by an idempotent rebuild instead of a hand-driven sequence (2026-12-09)
+## D378 — wave-29 lane `regeneration-order-d369-hashcycle-target` — POST HOC: the generated followers of the D369 packet are regenerated by one controlled runner in an order derived from their own pin records, and the fixed point is proved by an idempotent rebuild instead of a hand-driven sequence (2026-12-09)
 
 Post-freeze evidence-engineering entry. No frozen file is edited: nothing under
 `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`
@@ -28506,7 +28506,7 @@ closes no wave and no debt, and a run of the runner is not validation.
 tier renderings. Reversal changes no follower byte the owning programs would
 not write themselves, and restores the hand-driven sequence as the only route.
 
-## D372 — wave-29 lane `releaseordering-wave16-receipts-endgame` — POST HOC: a machine-generated operator packet lays out the lawful repair choices for release ordering STALE/OPEN with wave-16 receipts in the active slot, with what each writes, may claim and does not do; it chooses nothing (2026-12-09)
+## D379 — wave-29 lane `releaseordering-wave16-receipts-endgame` — POST HOC: a machine-generated operator packet lays out the lawful repair choices for release ordering STALE/OPEN with wave-16 receipts in the active slot, with what each writes, may claim and does not do; it chooses nothing (2026-12-09)
 
 Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no sealed
@@ -28556,7 +28556,7 @@ Reversal clause: delete this entry, the script, its test and
 file or verdict, does not close or validate any wave, and performs no release,
 tag, upload, publication or pull-request action.
 
-## D372 — wave-29 lane `ownerfp-hf-publication-decision-packet` — POST HOC: three owner decision packets (human false-positive adjudication, GitHub/Hugging Face publication, external replication) put the question, the options upstream records, byte-pinned evidence, current state, rollback and open items side by side without deciding, selecting, uploading or supplying any human or external input (2026-12-09)
+## D380 — wave-29 lane `ownerfp-hf-publication-decision-packet` — POST HOC: three owner decision packets (human false-positive adjudication, GitHub/Hugging Face publication, external replication) put the question, the options upstream records, byte-pinned evidence, current state, rollback and open items side by side without deciding, selecting, uploading or supplying any human or external input (2026-12-09)
 
 Post-freeze worker entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no sealed

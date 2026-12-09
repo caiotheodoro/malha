@@ -238,7 +238,7 @@ SITES = (
     ("tests/test_w27_findings110_mapping_repair.py",
      "test_wave28_direct_execution_manifest_is_conformant_hash_only_evidence_when_present",
      "first recorder bootstrap run has not written the manifest yet", "artifact_not_committed"),
-    # wave-29 lane author-email-history-boundary-control (D372): the ledger rebuild and
+    # wave-29 lane author-email-history-boundary-control (D377): the ledger rebuild and
     # the forward control read the commits the pinned boundary reaches; the synthetic
     # controls of that module still run when a partial clone does not hold them
     ("tests/test_author_email_history_boundary.py", "rebuilt",

@@ -1,4 +1,4 @@
-"""D372: the D369 follower chain is regenerated in a derived order and proved a fixed point.
+"""D378: the D369 follower chain is regenerated in a derived order and proved a fixed point.
 
 The scratch tests build a three-stage pin chain in a throwaway git repository
 with toy owning programs, so no committed follower is written here. The two

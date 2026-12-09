@@ -1,4 +1,4 @@
-"""Every pytest session ends by saying which Tesseract it ran on (D372).
+"""Every pytest session ends by saying which Tesseract it ran on (D376).
 
 `make validate` passes on any Tesseract with `por`; only the build pinned in
 tools/tesseract5-linux-64.lock is the one the hosted workflow and the registered

@@ -1,5 +1,5 @@
 """Which Tesseract did a validation run use, and may the run be read as evidence
-about the pinned build (D372, post hoc).
+about the pinned build (D376, post hoc).
 
 `make validate` passes with any Tesseract that has `por`: the six scan tests
 need an OCR binary, not a particular one. The registered pools, the hosted
@@ -49,7 +49,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "malha.validation_environment/1"
-DECISION = "D372"
+DECISION = "D376"
 DEFAULT_OUT = ROOT / "results" / "generated" / "validation_environment" / "receipt.json"
 EXIT_NOT_PINNED = 3
 

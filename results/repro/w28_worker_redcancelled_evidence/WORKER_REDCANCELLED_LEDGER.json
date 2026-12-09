@@ -1,6 +1,6 @@
 {
  "schema": "malha-w28-worker-redcancelled-ledger/1",
- "decision": "D372",
+ "decision": "D374",
  "lane": "workerbranch-redcancelled-evidence-cascade",
  "generated_by": "scripts/w28_worker_redcancelled_evidence.py",
  "what": "offline classification of the harvested wave-28 worker-branch repro runs: completed failure is red evidence about that worker commit, cancelled is incomplete and neither red nor green; no row is integrated-head evidence",

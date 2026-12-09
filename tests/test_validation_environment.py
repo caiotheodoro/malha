@@ -1,4 +1,4 @@
-"""The Tesseract environment receipt and its readings (D372).
+"""The Tesseract environment receipt and its readings (D376).
 
 Offline: every binary is a shell script written into tmp_path, every validation
 receipt but the tracked ones is invented here. Nothing is validated."""

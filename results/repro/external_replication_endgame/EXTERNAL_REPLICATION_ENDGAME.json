@@ -132,7 +132,7 @@
  },
  "tracked_container_inventory": {
   "inventory_rule": "paths selected by git ls-files under results/repro/pool_env/container_receipt*.json in this tree",
-  "receipt_file_count": 13,
+  "receipt_file_count": 14,
   "rows": [
    {
     "path": "results/repro/pool_env/container_receipt.json",
@@ -289,6 +289,18 @@
     "network": "none",
     "worlds_regenerated": 270,
     "worlds_matching": 270
+   },
+   {
+    "path": "results/repro/pool_env/container_receipt_w28_local_full.json",
+    "readable": true,
+    "sha256": "877c57fdb66ea35dcd86a9b8d085c36aca4b09f68a97e88890cd8eabaddadf24",
+    "git_commit": "a7066b25c494e364eba3c0190b08c62b2af612f7",
+    "pool_scope": "full",
+    "outcome": "reproduced_full",
+    "runner_kind": "local",
+    "network": "none",
+    "worlds_regenerated": 270,
+    "worlds_matching": 270
    }
   ],
   "rows_at_exact_wave25_integrated_head": [
@@ -306,7 +318,7 @@
   },
   "inventory": {
    "inventory_rule": "paths selected by git ls-files under results/repro/pool_env/container_receipt*.json in this tree",
-   "receipt_file_count": 13,
+   "receipt_file_count": 14,
    "rows": [
     {
      "path": "results/repro/pool_env/container_receipt.json",
@@ -460,6 +472,18 @@
      "pool_scope": "full",
      "outcome": "reproduced_full",
      "runner_kind": "github-actions",
+     "network": "none",
+     "worlds_regenerated": 270,
+     "worlds_matching": 270
+    },
+    {
+     "path": "results/repro/pool_env/container_receipt_w28_local_full.json",
+     "readable": true,
+     "sha256": "877c57fdb66ea35dcd86a9b8d085c36aca4b09f68a97e88890cd8eabaddadf24",
+     "git_commit": "a7066b25c494e364eba3c0190b08c62b2af612f7",
+     "pool_scope": "full",
+     "outcome": "reproduced_full",
+     "runner_kind": "local",
      "network": "none",
      "worlds_regenerated": 270,
      "worlds_matching": 270
@@ -694,7 +718,7 @@
  },
  "index_file": {
   "path": "EXTERNAL_REPLICATION_ENDGAME.json",
-  "bytes": 29430,
+  "bytes": 30286,
   "hash_policy": "not self-hashed; artifact_problems byte-compares the exact deterministic rendering"
  }
 }

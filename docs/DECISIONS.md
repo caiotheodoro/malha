@@ -28097,7 +28097,10 @@ adjudication debt.
   `scripts/lane_check_tier.py` names the two new files as this lane's own
   paths, `tests/test_repro_pool_evidence.py` gains one test of the wave-28
   matrix, and `docs/REPRO_POOL_RUNBOOK.md` documents the same boundaries. The
-  frozen-base ledger is not changed by this lane.
+  frozen-base ledger gained only the wave-28 base row for the assigned base,
+  written by `scripts/frozen_base.py advance`, which the frozen gate requires
+  of any commit after that head. The endgame packet inventories receipts by
+  `git ls-files`, so it was rewritten once more after the receipt was tracked.
 - **Worker checks.** Focused checks only: the offline container-receipt,
   evidence-matrix, readiness, current-head, third-party-readiness and endgame
   checks, the four hosted-container binding checks, `ruff check` on the two

@@ -27295,3 +27295,76 @@ log. Reversal restores the extended-tier failure on a runner without
 poppler-utils; it does not erase or rewrite the historical fact of any hosted
 run, does not close or validate any wave, and performs no release, tag, upload,
 publication or pull-request action.
+
+## D362 — wave-28 lane `releaseordering-staleopen-machine-endgame` — POST HOC: the STALE/OPEN verdict carries a machine-generated precise diagnosis — verdict basis, derivative failures, the ordered repair sequence with machine-fixed non-effects, and the slot machine's own receipt rows — machine-enforced so green validation can never be read as transferring a slot (2026-12-09)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no sealed
+result input. Nothing under `results/v2/` or `results/v22/` is changed. No agent
+episode was run or rescored, no provider was called, no hosted workflow was started,
+no owner decision was made, and nothing was tagged, uploaded, released, submitted or
+opened as a pull request. No registered point, interval, decision or scientific
+status changes. This entry does not close release ordering, wave 17 or any other
+wave, and it transfers no receipt slot.
+
+- **Verifier finding continued without closure.** This lane continues wave-27
+  nonblocking finding 6: `release_ordering.py status` still exits 1 (STALE/OPEN),
+  and green validation transfers no slot. The lane does not refresh the release
+  index, repair or regenerate any active receipt, transfer the active slot, close
+  release ordering or close a wave.
+- **What was imprecise.** The verdict named the first failing layer and the next
+  command, but it did not say which condition in the closing order produced the
+  verdict, it presented later-layer failures beside the primary one without saying
+  they are derivative and not separately actionable, it did not state the ordered
+  repair sequence from the current state or what each step does not do, and it
+  classified slot receipts in prose strings of its own rather than in the slot
+  machine's own rows, so the two machines could in principle diverge.
+- **Machine repair implemented.** `scripts/release_ordering.py` now derives a
+  `diagnosis` block from the same reading of the tree as the verdict, printed under
+  `status` and written into its `--json` output: the verdict basis
+  (`source_movement`, `layer_open:<name>`, `uncommitted_paths`, `index_broken` or
+  `all_layers_hold`); the derivative failures with the reason they are not
+  separately actionable; the ordered repair sequence as a suffix of the closing
+  order, each entry carrying a machine-fixed effect and non-effect; and the slot
+  machine's own `receipt_status_payload` row for every CI receipt, with the
+  wave-independent defects named — bytes that can never become current and are
+  replaced only by the receipts of a fresh open-wave run written at this tree. The
+  ci step's non-effect states in the machine itself that green validation evidence,
+  hosted or local, of this head or of any other, never transfers stored or archived
+  bytes into the slot and never credits it, and that repairing the layer does not
+  by itself close the ordering or make a release or wave claim.
+  `diagnosis_shape_problems` is the negative control — a repair sequence entry that
+  drops or rewrites its non-effect, a sequence that leaves the closing order, a
+  stale head whose sequence does not start at the index, or a diagnosis that does
+  not classify every slot receipt is a defect — and the invariants
+  (`make release-order-check`, in the test suite) run it on every branch.
+  `docs/RELEASE_ORDERING.md` documents the diagnosis. Verdicts, layer semantics and
+  every existing check are unchanged: the diagnosis is derived, never a new
+  authority.
+- **Known cost, stated in the open.** `scripts/hf_offline_proof.py` byte-pins its
+  builder scripts, `scripts/release_ordering.py` among them, by design. Editing that
+  script therefore marks the committed offline-proof measurement as made with other
+  builders; the offline-proof layer does not hold at this lane's head until the
+  measurement is rerun, exactly as the ordering prescribes for a stale head whose
+  later layers are re-evaluated after a refresh. The verdict was and remains STALE;
+  no layer was weakened that was actionable at this head.
+- **Checks.** Focused validation in this lane is limited to
+  `tests/test_release_ordering_diagnosis.py` (8 tests, passing) and
+  `tests/test_release_ordering.py` (42 tests, passing), plus Python compilation of
+  the changed script and the `status`/`invariants` commands run on this tree. No
+  full test suite, broad validation, hosted validation run, reproduction,
+  multi-clone rehearsal, container experiment or heavyweight job is claimed by this
+  entry.
+- **Boundary.** This lane does not close release ordering, wave 17 or any other
+  wave; does not validate this lane's commit; does not refresh release source/index
+  artifacts; does not copy, overwrite, edit, delete, archive or replace active
+  receipt bytes; does not treat red or green exact-head evidence as a receipt slot,
+  closure record or wave record; writes no credential; does not upload; and makes no
+  owner decision.
+
+Reversal clause: revert this entry; remove `tests/test_release_ordering_diagnosis.py`;
+restore `scripts/release_ordering.py` and `docs/RELEASE_ORDERING.md` to their wave-27
+integrated forms. Reversal removes only the derived diagnosis and its negative
+controls; it does not alter a frozen file, sealed input, scientific result, active or
+historical receipt, external hosted-run fact, wave closure, owner decision, tag,
+upload or release, and it does not close release ordering.

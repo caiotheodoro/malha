@@ -1283,16 +1283,16 @@
   "scripts/build_hf_artifacts.py": "1e08d613f01d8b52493c8185b71a4d18f87d749928bdea34a97776a7b8d0e4e8",
   "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
   "scripts/hf_offline_proof.py": "8eac1e6025016d5ea171a33165c7e100a84eacc07f5fa7335acd7c15366b38c6",
-  "scripts/release_ordering.py": "5f3a5b9655d2e74f1091a2fd8fb5afb5662202aa680950a1ac709a841df40931"
+  "scripts/release_ordering.py": "c749aabe5bdefc210137f87d85ac6e62caad15256434bc6d3c712ec51ecbbdf5"
  },
  "decision": "D114, D129",
  "observed_on_this_machine": {
-  "git": "git version 2.56.0",
+  "git": "git version 2.56.1",
   "gzip": "gzip 1.10",
   "python": "3.12.16",
   "sha256sum": "sha256sum (GNU coreutils) 8.32",
   "system": "Linux",
-  "zlib": "1.4"
+  "zlib": "1.2.11"
  },
  "package": {
   "against_the_committed_index": {

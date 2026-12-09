@@ -8,13 +8,11 @@ import json
 import sys
 from pathlib import Path
 
-import pytest
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+import ci_validate as ci
 import release_ordering as ro
 from test_release_ordering import STEPS, commit, source, write  # noqa: F401  (fixtures/helpers)
-import ci_validate as ci
 
 
 def test_this_branch_carries_a_shape_valid_diagnosis_that_matches_its_verdict():
@@ -77,7 +75,7 @@ def test_the_ci_step_states_that_green_validation_never_transfers_the_slot():
 
 
 def test_every_step_carries_its_non_effect_and_the_shape_control_catches_a_drop(source):  # noqa: F811
-    repo, src = source
+    repo, _src = source
     s = ro.status(repo)
     diag = s["diagnosis"]
     for entry in diag["repair_sequence"]:

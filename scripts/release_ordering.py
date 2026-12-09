@@ -629,7 +629,7 @@ def render_status(s: dict) -> str:
         slot = diag.get("ci_slot") or {}
         counts = slot.get("status_counts") or {}
         if counts:
-            lines.append(f"    ci slot, by the slot machine's own rows: "
+            lines.append("    ci slot, by the slot machine's own rows: "
                          + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())))
         if slot.get("wave_independent_defects"):
             lines.append(f"    can never become current: "

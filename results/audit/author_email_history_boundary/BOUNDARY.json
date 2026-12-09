@@ -1,0 +1,1067 @@
+{
+  "boundary": {
+    "branch": "hillclimb/w28-integrated-malha",
+    "commit": "a7066b25c494e364eba3c0190b08c62b2af612f7",
+    "meaning": "every commit reachable from this commit is pushed history and is not rewritten; the forward control applies to commits after it",
+    "previous_integrated_head": "758b382ee96fedc8392300fed3824c673b568267"
+  },
+  "content_exposure": {
+    "boundary_tree_files_holding_an_address": 0,
+    "commits_changing_occurrence_count": [
+      "5197b1fc50d3616b36f989682a5092ad9274cd40",
+      "a3af9f7b62a6e4609441421a35849e0972e9afe3"
+    ],
+    "method": "git pickaxe (-S) for each non-noreply history address over the boundary history; git grep -F of the boundary tree",
+    "reading": "an occurrence added by one listed commit and removed by a later one stays readable in history at the earlier commit; the boundary tree itself holds none when the count is zero"
+  },
+  "decision": "D372",
+  "distinct_addresses_by_shape": {
+    "not_service_noreply": 1,
+    "service_noreply_bot": 1,
+    "service_noreply_user": 1
+  },
+  "exception_commits": {
+    "count": 132,
+    "definition": "commits reachable from the boundary whose author or committer address is not the service noreply shape",
+    "merges": 32,
+    "rows": [
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "89e2c60855986c84c96598e93f1bdea6b6df026b",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "702a2fb57dc637b854ab4d3d26c299aa406d1245",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "f3dfe28175eca7dfc879c64026b290a76c732307",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "bd39217d3ea346f7d39482b60e19ee289c84204e",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "4d366976fcf53cbacdb244615de0bfbc4f2310de",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "651bd42e7cc2606dbb74611d5862ea3531ea01f1",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "17cecaa796124b40596ada42dcc5e7ec040c0747",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "4ef2506c5b4f275a14c99b8f0c4471d191f7efa8",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "c606c023b974ee48cd3f631493f434cf5b4208db",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "859c43272ab7b84e3dcbe10c60b7a3a79a976182",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "d13bc444e44b94c35613b80956aa2cbd47c023b0",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "22ca5f57f1247799d8ebf2e2fa93826485de5338",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "3d970e3da3744defea5e7ab1e080488552372b75",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "5197b1fc50d3616b36f989682a5092ad9274cd40",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "01d189ecbcd7e5c9c02b94102d7a109eeec00298",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "ea4c8a10cf141b520e4c208330d09af01d5ae7f1",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "aae20fbf10c6da6cfd52db0fd54a4f4a7e16a2e8",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "2e4cb43593c7d4a3eff4aad1f08cfeb6b744f384",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "94806b2350ba4bda4ac17ff5ddea7f3e49d7f0bb",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "927b254fbf8732565197952664f54ef7b266f6be",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "16a2ea6d9513c49930c48d06dfa5b122780433f9",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "65538b25e3b2840b0a44a2dcfde887b544b76a48",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "8bab833968e6ea0647655feb2aca13f8559ecf6a",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "2a1efd51bd7eddf2e4ee8d90cf5eecf19f0dd0a4",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "0f98f0c2ab0619825d807b9d6cd5c20753c3e79b",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "2a52441483d89a7420fe9f969850c73ccc4b8811",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "c71fe81bd0b553e444d63178d1fe22a35dfdb701",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "718cccc83b97c719a43dc96299dcb00b89365d78",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "758b382ee96fedc8392300fed3824c673b568267",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "00a00fc5e3e1b33e4ea638805196f40a6c0f285f",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "98eb18b3a2f89a9ff98f24aad5736f32fd7090d7",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "631b0693173774c5894a79d2e29514d45729fba7",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "ee26eacd64c7b2ac0a09d57475fbfd15359be707",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "1e9402082bc7d1c46c342630dd82fea5bcd283c2",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "2389e94b42fbc3804f2d3837ee3db598f98766db",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "6f31e8a48e1463a21b9ff71a222b2bb1e38f18d5",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "070669f69e2d571a9d4e416a8de3f9335a8d750a",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "4cec69b69568e281a71a07eed78c8c493a44d02b",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "3e30d23d7f9ae8221c843cb21f9845d9c6500e4b",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "ad517e93e69cfb5ce3446dd7b3ca01686643c174",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "68469812f3393e5261e169b3e67f78d70281f46b",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "989ef449e23e59d9f39e39aad35208f1cb610800",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "e49b697b22ce733b12deca154772fc9f61053442",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "228bb9ba1f6188eb448eed162196e152d4835141",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "32c79f65bff014241015799b6224b7e2c3044d0a",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "952a315367f4782458d9468b7e0021e549603c60",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "53dfda637989698e7ab0953efd1a4898c21d78c7",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "93d8cc60ece83800de49d575acbfa1717bfaaae4",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "a66fb8a23741c524e913b5a2de6889585a6f302d",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "154071a85215c6752e4218a15efd57b45bf8fbd3",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "ca4a01034eb4441ea291a9ab449a5b49d6e905a5",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "d7fa589464c297af6a55d47b2cfac1def6a8d225",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "e005475684312280f088bbdf8b80433e49407bda",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "c351cd0be8ff1fc58c64cb5a92f35e786fa79b0b",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "40a618c2850a571b3dbf8e596fbd49219d5e1b46",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "c77e3b9267edd3d98ca6d657d0b1d044f25369ab",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "ca71918cb20554a6f7883897f5ba8f457a96332d",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "e3958bdd316041c37ac4a200b24fff5cd73c6388",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "7c5efd6a5f35dc28f567cc8b44ae3aafb89d8588",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "0f74f9ebbc12b24ad32b69e9b4eac124cd2f9a15",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "775e2dbed028a906135ce60ff15ca40801db9107",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "64759456286fd6604a3757e09987df10675b65fd",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "ef7087a431c1444716e24fe251dba1bc499f465c",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "6b0173f1f8ba30f56423eb6ae905e4e11d77c79f",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "73eab232794f5789be2727479ed4329f9458f8bc",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "c1fa723c31204534523e596b8b40d6fcdbf90d41",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "adb0545afc4195bada63435076946a0b6d20b36a",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "1604d1dbacab5a7e0b604ff77f3adc57955d634f",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "31cd08491f0183d2b3cf519ac94ae97ac61aa97a",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "441c40b888124f3e5f7297216cd8e38ef813df29",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "67943efda1eabbfe5c1e123affde2033a741a702",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "e64efc3ff3b650a304fafbcfc2004a6f2e3dd01b",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "0d35f3b2deeb4441cee4f958f2d7bc40d8c13642",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "036c9220fefd7da36cb517e2f2f4bfd16c266256",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "9978ef4b47a0d46a15063a0331b1a475a4e67d5b",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "bc4d1ef2630bf93683fe837952241ce65820a984",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "7f5c7e2a6e6d804cb61651cff7ae9f374dc21da0",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "43bf4a1831d5929439b5bcdab4f697f91ff999d8",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "5842476a80ad7022c1a25dfd8490b21e1a3256a6",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "a381903b5976524ed0644302255fc8609189f2bb",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "04c44c6394b092784dcf83267640f8e0d9685f4c",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "cac85350d9b5dae156803dc053f25e99c00e8c50",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "9e7165669c06a351d872ec886198196cf5fbe7cd",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "32a476180e15c02cf983629dbb66471ca185c9a4",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "797f20862e0640992ffd54635c3506868ae6505a",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "db04a451889a59f9bda251b38fb087d70d4376c4",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "51045ea0e4b5e02ad40cf63d355cb90a92aa7a6f",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "3b2df2f7225ff9fdfdcab2ee9b226ca0f9f42f3d",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "adfd243846c7a6c7b2720ccf9f8228c5cf301fa6",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "6e987e30027ac43ad5e527f75f4b7bf12a520f0d",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "9d3885ee480068bae3b297342ba5e317ec55cc77",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "3e32952ffbebac74cd8f048edca5d281c014f966",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "26b630e35693b69a3ff0faa56d396c829ac1b4b7",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "62532e22f3b6a8a951ba78e1b6e409caedbcdc9f",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "89667876aee9caecfc386421dbc5dcbc6f28fdf0",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "eef96925d5b5bf7bb8c30574dd497c8695589d7c",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "5b56c169983e07f6bac83db01f77bb029e97b856",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "8d6715e1822eae661276e02652b4c7aa93ec58cb",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "0eed1736109498180112057ed21619635357772e",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "12088429b504c31c9cb1880fa5518bec1532c7b0",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "637b563f36c6bce11f98ed2bb90eb940ad501214",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "225e38ff6690bc17defa5e6c579cc13e9c0a2d65",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "d998003d19097dfada68a2033ab8989f3c64cbb2",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "e9f0938a524af14df229592070c683d71521a480",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "3a0da8620e01c45a630607ed27f7b6c6cd2b37aa",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "1d5ea86342530b059a2df555d60f0268c20912ea",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "d71ee10cc54637e41fa8a465d77bdffd3cc74d04",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "70ddd3f0a20db35ad655fa1e2c7c207415fd0a32",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "2f22f347b12aeecc3fccd3f1ce5b342d18378e7b",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "4fdbfa7f10bafdc15aa0211490ead3aa64e918a3",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "8057bc6afdd885e64a94387462f4986542e32cba",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "ffa6be86922da8cb8ab9258d2c3710dc76805bfd",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "104557ff050319fd3f6831436954f9a9074c8d6d",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "b125b34a8aed831672bfa7b62d649f8039ed9b80",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "d92e84416caf6a86592676a2e8762de4184bf58f",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "52eb0ac6ec083fee178a02998c367165024d4deb",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "d5af642293a0336e17b01cb51a8d1aa6da9ccfeb",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "b8009fc7bf89a3ea3e388dee5d6f9f98c1af1226",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "7341872182d613aa9484bb61971ff08df9f5751f",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "114441bc6c0c7d5c885a5186a0cd452c067fb907",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "17117e86956e89b95d9da27dfd59527a8aac806d",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "4444363660ab726f091740105da47b8ec0e73e29",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "f958e0233274761c39bafc2b626b55c50ea3efb4",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "2dba67028a3db8c600af2088c935381bc6b7d38a",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "ce1f29f3d4fe63cd9b2e52314b57d54b57575956",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "ee3183fe85d437bcf1f45b521281406f709c45b8",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "1e845680d9cba492a5b0fc5f974fd53b8e8afd66",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "9315bc088d30d135ba943eecc55403ee1c861bbb",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "8f6e1a4b29e0fde59ec70ef2aee4d7cad93c547a",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "4c0e4f15c2712f37d473e025e3602531a8863b84",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "dabca822da1ef772f99b8e8014e443a362dddc60",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "06fc53c40ac4a741b89fb4889e6df49763bdb80a",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      }
+    ]
+  },
+  "forward_control": {
+    "command": "uv run python scripts/author_email_history_boundary.py check",
+    "does_not_decide": "which of the addresses already in history a future committer uses; post-boundary commits of the not_service_noreply shape are reported, not refused, because that policy is an owner/operator choice",
+    "fails_when": [
+      "the boundary commit is not an ancestor of HEAD (history was rewritten or replaced)",
+      "this record or its rendering is not what the script writes from git now",
+      "a commit after the boundary carries an author or committer address that no commit reachable from the boundary carries",
+      "a tracked file holds a non-noreply address that history carries"
+    ],
+    "incomplete_when": "the boundary history is not in the clone (exit 3; neither red nor green)",
+    "new_address_route": "a dated DECISIONS entry and a successor boundary record; never a history rewrite",
+    "preflight": "uv run python scripts/author_email_history_boundary.py preflight [--require-noreply]",
+    "preflight_limit": "preflight reads the identity the git binary resolves from configuration and environment; an identity substituted at commit time by a shell wrapper or a tool is not visible to it, so the authority is `check` after the commit and before the push"
+  },
+  "history_shape_counts": {
+    "author": {
+      "not_service_noreply": 132,
+      "service_noreply_bot": 41,
+      "service_noreply_user": 1400
+    },
+    "commits": 1573,
+    "committer": {
+      "not_service_noreply": 132,
+      "service_noreply_bot": 41,
+      "service_noreply_user": 1400
+    }
+  },
+  "lane": "author-email-history-boundary-control",
+  "last_integration_first_parent": {
+    "mixed_author_shapes": true,
+    "range": "758b382ee96fedc8392300fed3824c673b568267..a7066b25c494e364eba3c0190b08c62b2af612f7",
+    "rows": [
+      {
+        "author_shape": "service_noreply_bot",
+        "commit": "a7066b25c494e364eba3c0190b08c62b2af612f7",
+        "committer_shape": "service_noreply_bot",
+        "merge": false
+      },
+      {
+        "author_shape": "service_noreply_bot",
+        "commit": "025489181c10d3bb2ffa7bc26ccd375a34f8f944",
+        "committer_shape": "service_noreply_bot",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "89e2c60855986c84c96598e93f1bdea6b6df026b",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "702a2fb57dc637b854ab4d3d26c299aa406d1245",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "f3dfe28175eca7dfc879c64026b290a76c732307",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "bd39217d3ea346f7d39482b60e19ee289c84204e",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "4d366976fcf53cbacdb244615de0bfbc4f2310de",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "651bd42e7cc2606dbb74611d5862ea3531ea01f1",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "17cecaa796124b40596ada42dcc5e7ec040c0747",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "4ef2506c5b4f275a14c99b8f0c4471d191f7efa8",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "c606c023b974ee48cd3f631493f434cf5b4208db",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "859c43272ab7b84e3dcbe10c60b7a3a79a976182",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "d13bc444e44b94c35613b80956aa2cbd47c023b0",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "22ca5f57f1247799d8ebf2e2fa93826485de5338",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "3d970e3da3744defea5e7ab1e080488552372b75",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "5197b1fc50d3616b36f989682a5092ad9274cd40",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "01d189ecbcd7e5c9c02b94102d7a109eeec00298",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "ea4c8a10cf141b520e4c208330d09af01d5ae7f1",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "aae20fbf10c6da6cfd52db0fd54a4f4a7e16a2e8",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "2e4cb43593c7d4a3eff4aad1f08cfeb6b744f384",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "94806b2350ba4bda4ac17ff5ddea7f3e49d7f0bb",
+        "committer_shape": "not_service_noreply",
+        "merge": false
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "927b254fbf8732565197952664f54ef7b266f6be",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "16a2ea6d9513c49930c48d06dfa5b122780433f9",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "65538b25e3b2840b0a44a2dcfde887b544b76a48",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "8bab833968e6ea0647655feb2aca13f8559ecf6a",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "2a1efd51bd7eddf2e4ee8d90cf5eecf19f0dd0a4",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "0f98f0c2ab0619825d807b9d6cd5c20753c3e79b",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "2a52441483d89a7420fe9f969850c73ccc4b8811",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "c71fe81bd0b553e444d63178d1fe22a35dfdb701",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      },
+      {
+        "author_shape": "not_service_noreply",
+        "commit": "718cccc83b97c719a43dc96299dcb00b89365d78",
+        "committer_shape": "not_service_noreply",
+        "merge": true
+      }
+    ],
+    "shape_counts": {
+      "author": {
+        "not_service_noreply": 28,
+        "service_noreply_bot": 2,
+        "service_noreply_user": 0
+      },
+      "commits": 30,
+      "committer": {
+        "not_service_noreply": 28,
+        "service_noreply_bot": 2,
+        "service_noreply_user": 0
+      }
+    }
+  },
+  "not_claimed": [
+    "no history is rewritten, filtered, squashed or force-pushed",
+    "no owner decision about committer identity is made or implied",
+    "no address is removed from git history or from hosting-provider caches",
+    "no validation, release, reproduction, publication or closure status changes"
+  ],
+  "post_hoc": true,
+  "privacy": {
+    "address_hashes_written": 0,
+    "addresses_written": 0,
+    "rule": "commits are named by hash and address shape only"
+  },
+  "schema": "malha-author-email-history-boundary/1",
+  "shape_definitions": {
+    "not_service_noreply": "any other address",
+    "service_noreply_bot": "^\\d+\\+[A-Za-z0-9-]+\\[bot\\]@users\\.noreply\\.github\\.com$",
+    "service_noreply_user": "^\\d+\\+[A-Za-z0-9-]+@users\\.noreply\\.github\\.com$"
+  }
+}

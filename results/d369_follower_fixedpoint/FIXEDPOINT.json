@@ -125,6 +125,112 @@
     "python",
     "scripts/owner_decision_execution_dossier.py"
    ],
+   "declared_outputs_changed": [
+    "results/owner_decision_execution_dossier/DOSSIER.json",
+    "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json"
+   ],
+   "exit_code": 0,
+   "output_bytes_committed": false,
+   "phase": "regeneration",
+   "round": 1,
+   "stage": "owner_decision_execution_dossier",
+   "undeclared_paths_changed": []
+  },
+  {
+   "command": [
+    "python",
+    "scripts/owner_operator_evidence_packet.py"
+   ],
+   "declared_outputs_changed": [
+    "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json"
+   ],
+   "exit_code": 0,
+   "output_bytes_committed": false,
+   "phase": "regeneration",
+   "round": 1,
+   "stage": "owner_operator_evidence_packet",
+   "undeclared_paths_changed": []
+  },
+  {
+   "command": [
+    "python",
+    "scripts/owner_external_evidence_deepening.py"
+   ],
+   "declared_outputs_changed": [
+    "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json"
+   ],
+   "exit_code": 0,
+   "output_bytes_committed": false,
+   "phase": "regeneration",
+   "round": 1,
+   "stage": "owner_external_evidence_deepening",
+   "undeclared_paths_changed": []
+  },
+  {
+   "command": [
+    "python",
+    "scripts/owner_fp_hf_endgame.py"
+   ],
+   "declared_outputs_changed": [
+    "results/v25_owner_fp_hf_endgame/ENDGAME_BINDER.json"
+   ],
+   "exit_code": 0,
+   "output_bytes_committed": false,
+   "phase": "regeneration",
+   "round": 1,
+   "stage": "owner_fp_hf_endgame",
+   "undeclared_paths_changed": []
+  },
+  {
+   "command": [
+    "python",
+    "scripts/owner_fp_execution_barrier_harness.py"
+   ],
+   "declared_outputs_changed": [
+    "results/v26_owner_fp_execution_barrier/EXECUTION_BARRIER_HARNESS.json"
+   ],
+   "exit_code": 0,
+   "output_bytes_committed": false,
+   "phase": "regeneration",
+   "round": 1,
+   "stage": "owner_fp_execution_barrier",
+   "undeclared_paths_changed": []
+  },
+  {
+   "command": [
+    "python",
+    "scripts/owner_fp_endgame_orchestration.py"
+   ],
+   "declared_outputs_changed": [
+    "results/v27_owner_fp_endgame_orchestration/ENDGAME_ORCHESTRATION.json"
+   ],
+   "exit_code": 0,
+   "output_bytes_committed": false,
+   "phase": "regeneration",
+   "round": 1,
+   "stage": "owner_fp_endgame_orchestration",
+   "undeclared_paths_changed": []
+  },
+  {
+   "command": [
+    "python",
+    "scripts/owner_fp_externaldecision_preconditions.py"
+   ],
+   "declared_outputs_changed": [
+    "results/v28_owner_fp_externaldecision_preconditions/EXTERNALDECISION_PRECONDITIONS.json"
+   ],
+   "exit_code": 0,
+   "output_bytes_committed": false,
+   "phase": "regeneration",
+   "round": 1,
+   "stage": "owner_fp_externaldecision_preconditions",
+   "undeclared_paths_changed": []
+  },
+  {
+   "command": [
+    "python",
+    "scripts/owner_decision_execution_dossier.py"
+   ],
    "declared_outputs_changed": [],
    "exit_code": 0,
    "output_bytes_committed": false,
@@ -370,8 +476,40 @@
     "w26_exactfinalhead_arxiv_residual",
     "owner_fp_externaldecision_preconditions"
    ],
-   "rebuilt_stages": [],
+   "rebuilt_stages": [
+    "owner_decision_execution_dossier",
+    "owner_operator_evidence_packet",
+    "owner_external_evidence_deepening",
+    "owner_fp_hf_endgame",
+    "owner_fp_execution_barrier",
+    "owner_fp_endgame_orchestration",
+    "owner_fp_externaldecision_preconditions"
+   ],
    "round": 1,
+   "stale_stages": [
+    "owner_decision_execution_dossier",
+    "owner_operator_evidence_packet",
+    "owner_external_evidence_deepening",
+    "owner_fp_hf_endgame",
+    "owner_fp_execution_barrier",
+    "owner_fp_endgame_orchestration",
+    "owner_fp_externaldecision_preconditions"
+   ]
+  },
+  {
+   "derived_order": [
+    "owner_decision_execution_dossier",
+    "owner_operator_evidence_packet",
+    "owner_external_evidence_deepening",
+    "release_exact_finalhead_alignment",
+    "owner_fp_hf_endgame",
+    "owner_fp_execution_barrier",
+    "owner_fp_endgame_orchestration",
+    "w26_exactfinalhead_arxiv_residual",
+    "owner_fp_externaldecision_preconditions"
+   ],
+   "rebuilt_stages": [],
+   "round": 2,
    "stale_stages": []
   }
  ],

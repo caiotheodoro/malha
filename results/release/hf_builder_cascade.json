@@ -1,18 +1,5 @@
 {
- "actions": [
-  {
-   "command": [
-    "python",
-    "scripts/hf_offline_proof.py",
-    "measure",
-    "--jobs",
-    "2"
-   ],
-   "exit": 0,
-   "node": "offline_proof",
-   "pass": 1
-  }
- ],
+ "actions": [],
  "decision": "D268",
  "error": null,
  "final_plan": {
@@ -212,7 +199,7 @@
      "scripts/build_hf_artifacts.py": "1e08d613f01d8b52493c8185b71a4d18f87d749928bdea34a97776a7b8d0e4e8",
      "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
      "scripts/hf_offline_proof.py": "8eac1e6025016d5ea171a33165c7e100a84eacc07f5fa7335acd7c15366b38c6",
-     "scripts/release_ordering.py": "5f3a5b9655d2e74f1091a2fd8fb5afb5662202aa680950a1ac709a841df40931"
+     "scripts/release_ordering.py": "c749aabe5bdefc210137f87d85ac6e62caad15256434bc6d3c712ec51ecbbdf5"
     },
     "depends_on": [
      "cross_gzip"
@@ -221,16 +208,12 @@
     "measured_source_commit": "ff47424db0b703f8fad47f864426ba9cdaf36010",
     "missing_outputs": [],
     "name": "offline_proof",
-    "native_bad": [
-     "builder scripts changed since the measurement: ['scripts/release_ordering.py']; rerun `make hf-offline-proof`"
-    ],
+    "native_bad": [],
     "outputs_sha256": {
-     "docs/HF_OFFLINE_PROOF.md": "8d42297e786a20e0ecfb39491bc6dd07ddd89b65b4bacaeb16f3f0ee765158f0",
-     "results/release/hf_offline_proof.json": "458d01372beb0cdc4a24a17405af8ec1199a7bd827462ea137cc99af0afbcc05"
+     "docs/HF_OFFLINE_PROOF.md": "1d650aaea1cb4feb01d6a9c1b9c94051b1a3f9ed47b85ebb8d501347a9d0cf3d",
+     "results/release/hf_offline_proof.json": "f8c0f1aa347f95d435e789beb4e00f1eac0d1a54c68e217f4f3cba068c39b87c"
     },
-    "stale_builders": [
-     "scripts/release_ordering.py"
-    ]
+    "stale_builders": []
    }
   ],
   "schema": "malha-hf-builder-cascade-scan/1"

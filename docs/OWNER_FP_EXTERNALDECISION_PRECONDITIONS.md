@@ -65,7 +65,7 @@ The cascade matrix omits every obligation once. A missing obligation is refused;
 | `humanpacket_access` | D323 | 2382 |
 | `humanpacket_cascade` | D323 | 7587 |
 | `humanpacket_custody` | D323 | 1932 |
-| `owner_external_evidence_deepening` | D288 | 512534 |
+| `owner_external_evidence_deepening` | D288 | 512926 |
 | `publication_evidence_package` | D277 | 62818 |
 | `w26_exactfinalhead_arxiv_residual` | D358 | 10199 |
 | `wave17_candidate_push_endgame` | D355 | 56902 |

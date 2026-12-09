@@ -14,7 +14,7 @@
  "corrections_in_this_lane": {
   "d292_entry_present": true,
   "d292_names_audited_head_and_red": true,
-  "generated_fixedpoint_corrections_current": false,
+  "generated_fixedpoint_corrections_current": true,
   "reading": "Correction means current bytes of the owning generated artifacts and portable red evidence; it does not mean the audited head became green",
   "skip_reconciliation_current": true,
   "skip_reconciliation_logical_problems": 0,
@@ -30,12 +30,10 @@
     "file": "results/ci/SKIP_RECONCILIATION.md"
    }
   ],
-  "smallest_corrections_implemented": false,
-  "w19_audit_changed_sections": [
-   "scientific_and_frozen_boundary"
-  ],
+  "smallest_corrections_implemented": true,
+  "w19_audit_changed_sections": [],
   "w19_audit_doc_is_rendering": true,
-  "w19_audit_record_current": false,
+  "w19_audit_record_current": true,
   "wave21_red_evidence_stored": true,
   "wave21_red_pin_present": true
  },
@@ -43,7 +41,7 @@
  "depends_on_head": true,
  "findings": [
   {
-   "closed_here": false,
+   "closed_here": true,
    "id": "generated_fixedpoint_misses_at_exact_head",
    "severity": "blocking_at_audited_head",
    "state": "reproduced at the audited head and corrected only in this later lane tree"
@@ -85,7 +83,7 @@
    "state": "owner boundary holds precisely because no decision, attestation, release or upload is present"
   },
   {
-   "closed_here": false,
+   "closed_here": true,
    "id": "adversarial_w21_audit_missing",
    "severity": "audit_gap",
    "state": "corrected here as a machine-checked post hoc audit"

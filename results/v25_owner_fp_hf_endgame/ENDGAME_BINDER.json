@@ -1060,13 +1060,13 @@
    "sha256": "1c3a07c3a52ad1e8c130bd7b5b38e5a6eb3f20573a101139ca0790f0981de219"
   },
   "hf_builder_cascade": {
-   "bytes": 10301,
+   "bytes": 9966,
    "decision": "D268",
    "generated_by": null,
    "path": "results/release/hf_builder_cascade.json",
    "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
    "schema": "malha-hf-builder-cascade/1",
-   "sha256": "c4c7f525f17cd61b4c5fbb5e7a38db6d3376a85cb82403f4c72896a6da1c09c2"
+   "sha256": "e281df94ff58133a5b34ddb74746e7546804204fcccdfd412f38d46865529c35"
   },
   "owner_decision_execution_dossier": {
    "bytes": 233730,
@@ -1075,16 +1075,16 @@
    "path": "results/owner_decision_execution_dossier/DOSSIER.json",
    "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
    "schema": "malha-owner-decision-execution-dossier/1",
-   "sha256": "bd9b65df064a794e4281bda964b116e273fbd634496a499130f523463213f44e"
+   "sha256": "d14e5885f496e5370d6e06d2d416d60d32ed3f8a6ae6fce5f049a9bf7474be86"
   },
   "owner_external_evidence_deepening": {
-   "bytes": 512534,
+   "bytes": 512926,
    "decision": "D288",
    "generated_by": "scripts/owner_external_evidence_deepening.py",
    "path": "results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json",
    "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
    "schema": "malha-owner-external-evidence-deepening/1",
-   "sha256": "59dc49019c8909dd4734b9b9c93b5ff3f86cc7449acf1945e18ee825f86f3168"
+   "sha256": "3780be99eb7088e2d54d3bba7cce28ea20f238b06185401dcfabbbbc3e0d7232"
   },
   "owner_operator_evidence_packet": {
    "bytes": 306419,
@@ -1093,7 +1093,7 @@
    "path": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
    "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
    "schema": "malha-owner-operator-evidence-packet/1",
-   "sha256": "f7f51aba3c8cf535f6116d97b0cadda2cfda7a0901dc6223528d4dddcafb891a"
+   "sha256": "83712b715271053fe81f111f93a02bf16c38b862f85f6fc6de3d888b5054a12a"
   },
   "release_exact_finalhead_alignment": {
    "bytes": 334924,

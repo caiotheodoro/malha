@@ -974,6 +974,7 @@
    "problems": [
     "focused_pytest_evidence_lacks_exact_commands_or_manifest"
    ],
+   "rows_with_template_placeholder": [],
    "rows_without_exact_source_excerpt": [],
    "unknown_finding_numbers": []
   }

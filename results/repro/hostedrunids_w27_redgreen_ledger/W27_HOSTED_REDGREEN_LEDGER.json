@@ -1,0 +1,717 @@
+{
+ "schema": "malha-w27-hostedrunids-redgreen-ledger/1",
+ "decision": "D362",
+ "lane": "hostedrunids-redgreen-ledger-cascade",
+ "what": "offline exact identity, classification, artifact-digest, receipt-digest and successor-cascade ledger for three wave-27 hosted repro runs",
+ "generator": {
+  "path": "scripts/hostedrunids_redgreen_ledger_cascade.py",
+  "sha256": "6503eb1b4a063093b0112d5b05eb2b9d05cd93288d50f1f65e0f3d8e610100b7"
+ },
+ "sources": {
+  "artifacts_48163460750.json": {
+   "path": "results/repro/hostedrunids_w27_redgreen_ledger/sources/artifacts_48163460750.json",
+   "sha256": "a9d67feb3b83c3f294fe1d404cd25a2a70ceca62a0d0e11a32b961f0e4058370",
+   "bytes": 1914
+  },
+  "artifacts_48176237659.json": {
+   "path": "results/repro/hostedrunids_w27_redgreen_ledger/sources/artifacts_48176237659.json",
+   "sha256": "45c714e37a45736adb283b9ed01400496100d046f798f1a9167af41182c88118",
+   "bytes": 1914
+  },
+  "artifacts_48192175921.json": {
+   "path": "results/repro/hostedrunids_w27_redgreen_ledger/sources/artifacts_48192175921.json",
+   "sha256": "7080f38d599121899dc745ea574b5c30baecf46b2cf77c6968d2836f5ac731f2",
+   "bytes": 1912
+  },
+  "jobs_48163460750.json": {
+   "path": "results/repro/hostedrunids_w27_redgreen_ledger/sources/jobs_48163460750.json",
+   "sha256": "e435d63d143bd8ca1b8171c1b433becef9edecd4a79f9bcafe7c3ab4254d5e06",
+   "bytes": 8919
+  },
+  "jobs_48176237659.json": {
+   "path": "results/repro/hostedrunids_w27_redgreen_ledger/sources/jobs_48176237659.json",
+   "sha256": "905ae1bb5464edd5c2845ff70bd588e1f964166c19c8df86ef45ccafd64fceb9",
+   "bytes": 8919
+  },
+  "jobs_48192175921.json": {
+   "path": "results/repro/hostedrunids_w27_redgreen_ledger/sources/jobs_48192175921.json",
+   "sha256": "595f2ab82b191a77729a4061fb80b2dff667a88b4a64dcf4a995aa0089c904bb",
+   "bytes": 8919
+  },
+  "run_48163460750.json": {
+   "path": "results/repro/hostedrunids_w27_redgreen_ledger/sources/run_48163460750.json",
+   "sha256": "09d781141ef11916e0f3415e9d793de4d4a88df46c52abe1cf83e3b6dd7261f1",
+   "bytes": 14008
+  },
+  "run_48176237659.json": {
+   "path": "results/repro/hostedrunids_w27_redgreen_ledger/sources/run_48176237659.json",
+   "sha256": "8157bd6be865579fe52704542ea6dfa64b5f11d44b90cddd0ad16c6f7cf775da",
+   "bytes": 14002
+  },
+  "run_48192175921.json": {
+   "path": "results/repro/hostedrunids_w27_redgreen_ledger/sources/run_48192175921.json",
+   "sha256": "2abd3d050ec982ed521caaf33a44ba71f31d7cde05fee9d9caba058572be3c3e",
+   "bytes": 14030
+  },
+  "w27_verifier.normalized.md": {
+   "path": "results/repro/hostedrunids_w27_redgreen_ledger/sources/w27_verifier.normalized.md",
+   "sha256": "7e045c334abaa2a951a8e09bd01fdf6d9305c5ab324f30814c792875e49029d5",
+   "bytes": 9692
+  }
+ },
+ "runs": [
+  {
+   "run_id": 48163460750,
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/48163460750",
+   "workflow": {
+    "id": 435945060,
+    "name": "repro",
+    "run_number": 453,
+    "run_attempt": 1
+   },
+   "branch": "hillclimb/w27-integrated-malha",
+   "exact_head": "8b65b8aefdb464fdc5a67b14a90f276346dd94b1",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-08T21:17:20Z",
+   "updated_at": "2026-12-08T21:56:41Z",
+   "jobs": [
+    {
+     "job_id": 147821862950,
+     "name": "fresh-clone-tex",
+     "tier": "full",
+     "status": "completed",
+     "conclusion": "failure",
+     "started_at": "2026-12-08T21:17:23Z",
+     "completed_at": "2026-12-08T21:47:27Z",
+     "html_url": "https://github.com/caiotheodoro/malha/actions/runs/48163460750/job/147821862950"
+    },
+    {
+     "job_id": 147821863434,
+     "name": "fresh-clone",
+     "tier": "extended",
+     "status": "completed",
+     "conclusion": "failure",
+     "started_at": "2026-12-08T21:17:23Z",
+     "completed_at": "2026-12-08T21:56:40Z",
+     "html_url": "https://github.com/caiotheodoro/malha/actions/runs/48163460750/job/147821863434"
+    }
+   ],
+   "classification": {
+    "state": "terminal_red",
+    "completed": true,
+    "conclusion": "failure",
+    "red_validation_evidence": true,
+    "green_validation_evidence": false,
+    "both_jobs_successful": false,
+    "both_receipts_all_steps_passed": false,
+    "meaning": "terminal red evidence preserved as red about this exact head"
+   },
+   "artifacts": [
+    {
+     "artifact_id": 16221477277,
+     "artifact_name": "validation-receipt-full-8b65b8aefdb464fdc5a67b14a90f276346dd94b1",
+     "tier": "full",
+     "created_at": "2026-12-08T21:47:25Z",
+     "expires_at": "2027-03-08T21:17:20Z",
+     "size_in_bytes_at_api": 298419,
+     "api_digest": "sha256:ec5ba0454bf5882e4c46ce1c6bf8d142beb2831c7155ed11a2d3193d453f7079",
+     "zip": {
+      "path": "results/repro/hostedrunids_w27_redgreen_ledger/artifact_zips/48163460750_validation-receipt-full-8b65b8aefdb464fdc5a67b14a90f276346dd94b1.zip",
+      "sha256": "ec5ba0454bf5882e4c46ce1c6bf8d142beb2831c7155ed11a2d3193d453f7079",
+      "bytes": 298419,
+      "api_digest_matches_stored_bytes": true,
+      "api_size_matches_stored_bytes": true
+     },
+     "validation_receipt": {
+      "path": "results/repro/hostedrunids_w27_redgreen_ledger/receipts/48163460750_full_validation_receipt.json",
+      "sha256": "6b1b9a9d5ee7874142c479eb35c2d761f5fde6f5fbc95d0a243f524ec1f7cc8d",
+      "bytes": 33582,
+      "zip_member_sha256": "6b1b9a9d5ee7874142c479eb35c2d761f5fde6f5fbc95d0a243f524ec1f7cc8d",
+      "stored_copy_matches_zip_member": true,
+      "commit": "8b65b8aefdb464fdc5a67b14a90f276346dd94b1",
+      "content_tree_sha256": "f952dc8b4692fc2228e325dc0ea91842eeb85afb4bbfec44b192c717004d6092",
+      "tier": "full",
+      "all_steps_passed": false,
+      "steps_not_passed": [
+       "test",
+       "lane_check_tier"
+      ],
+      "tree_clean_before": true,
+      "tree_clean_after": true,
+      "changed_by_validation": [],
+      "validation_run_id": "ci-3866-1dff309ada71",
+      "tests": {
+       "collected": 3367,
+       "passed": 3331,
+       "failed_count": 36,
+       "error_count": 0,
+       "skipped_count": 0,
+       "failed_or_errored_count": 36,
+       "failed": [
+        "tests.test_external_replication_endgame::test_check_cli_is_offline_green",
+        "tests.test_external_replication_endgame::test_committed_endgame_artifacts_are_deterministic_and_keep_the_exact_negative_state",
+        "tests.test_external_replication_endgame::test_stale_or_overclaiming_committed_artifact_is_rejected",
+        "tests.test_hf_builder_cascade::test_committed_cascade_receipt_is_the_current_fixed_point",
+        "tests.test_hf_offline_proof::test_check_refuses_a_forged_receipt_stale_builders_and_a_dropped_residual",
+        "tests.test_hf_offline_proof::test_committed_receipt_holds_and_its_rows_are_the_ones_this_checkout_gives",
+        "tests.test_owner_decision_execution_dossier::test_committed_report_and_rendering_are_exactly_what_the_script_writes",
+        "tests.test_owner_decision_execution_dossier::test_fixedpoint_rehearsal_is_present_passing_and_byte_current",
+        "tests.test_owner_decision_execution_dossier::test_read_only_check_and_verify_pass_on_the_committed_files",
+        "tests.test_owner_external_evidence_deepening::test_committed_report_and_markdown_are_exactly_what_the_script_writes",
+        "tests.test_owner_external_evidence_deepening::test_read_only_check_and_verify_pass_on_committed_files",
+        "tests.test_owner_operator_evidence_packet::test_committed_packet_and_markdown_are_exactly_what_the_script_writes",
+        "tests.test_owner_operator_evidence_packet::test_read_only_check_and_verify_pass_on_committed_files",
+        "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[0]",
+        "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[1]",
+        "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[2]",
+        "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[3]",
+        "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[4]",
+        "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[5]",
+        "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[6]",
+        "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[W14_CLOSING.md]",
+        "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[docs/results/ci/W14_CLOSING.md]",
+        "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/CI/W14_CLOSING.md]",
+        "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/ci.md]",
+        "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/ci_notes/W14_CLOSING.md]",
+        "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/release/W14_CLOSING.md]",
+        "tests.test_revenue_field_decision_deepening::test_no_rebuild_and_no_edit_of_the_report_makes_such_a_record_pass",
+        "tests.test_revenue_field_decision_deepening::test_records_of_later_closing_orders_do_not_move_the_census",
+        "tests.test_revenue_field_decision_deepening::test_the_census_does_not_depend_on_the_order_files_are_listed_or_added",
+        "tests.test_revenue_field_decision_deepening::test_the_census_of_the_report_is_this_trees",
+        "tests.test_revenue_field_decision_deepening::test_the_closing_order_of_wave_13_did_not_move_the_census",
+        "tests.test_revenue_field_decision_deepening::test_the_committed_files_are_the_renderings_and_the_inputs_are_unchanged",
+        "tests.test_revenue_field_execution_deepening::test_the_cascade_report_is_what_the_script_writes_now",
+        "tests.test_thirdparty_w21_readiness::test_check_cli_is_offline_green",
+        "tests.test_thirdparty_w21_readiness::test_wave21_packet_is_deterministic_current_target_readiness_only",
+        "tests.test_w25_ready_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds"
+       ],
+       "errors": [],
+       "skipped": []
+      }
+     }
+    },
+    {
+     "artifact_id": 16222616246,
+     "artifact_name": "validation-receipt-8b65b8aefdb464fdc5a67b14a90f276346dd94b1",
+     "tier": "extended",
+     "created_at": "2026-12-08T21:56:38Z",
+     "expires_at": "2027-03-08T21:17:20Z",
+     "size_in_bytes_at_api": 302612,
+     "api_digest": "sha256:414fb474503e268cc8432f858f51b7d2e12eeb582aa074092dbe1f27b8cadc8d",
+     "zip": {
+      "path": "results/repro/hostedrunids_w27_redgreen_ledger/artifact_zips/48163460750_validation-receipt-8b65b8aefdb464fdc5a67b14a90f276346dd94b1.zip",
+      "sha256": "414fb474503e268cc8432f858f51b7d2e12eeb582aa074092dbe1f27b8cadc8d",
+      "bytes": 302612,
+      "api_digest_matches_stored_bytes": true,
+      "api_size_matches_stored_bytes": true
+     },
+     "validation_receipt": {
+      "path": "results/repro/hostedrunids_w27_redgreen_ledger/receipts/48163460750_extended_validation_receipt.json",
+      "sha256": "56ce6a48d65879fcfcb10993b180168b45ecf6d139b34c2397982683184f28c2",
+      "bytes": 34514,
+      "zip_member_sha256": "56ce6a48d65879fcfcb10993b180168b45ecf6d139b34c2397982683184f28c2",
+      "stored_copy_matches_zip_member": true,
+      "commit": "8b65b8aefdb464fdc5a67b14a90f276346dd94b1",
+      "content_tree_sha256": "f952dc8b4692fc2228e325dc0ea91842eeb85afb4bbfec44b192c717004d6092",
+      "tier": "extended",
+      "all_steps_passed": false,
+      "steps_not_passed": [
+       "test",
+       "lane_check_tier"
+      ],
+      "tree_clean_before": true,
+      "tree_clean_after": true,
+      "changed_by_validation": [],
+      "validation_run_id": "ci-2429-fdf6918f7309",
+      "tests": {
+       "collected": 3367,
+       "passed": 3328,
+       "failed_count": 37,
+       "error_count": 0,
+       "skipped_count": 2,
+       "failed_or_errored_count": 37,
+       "failed": [
+        "tests.test_external_replication_endgame::test_check_cli_is_offline_green",
+        "tests.test_external_replication_endgame::test_committed_endgame_artifacts_are_deterministic_and_keep_the_exact_negative_state",
+        "tests.test_external_replication_endgame::test_stale_or_overclaiming_committed_artifact_is_rejected",
+        "tests.test_hf_builder_cascade::test_committed_cascade_receipt_is_the_current_fixed_point",
+        "tests.test_hf_offline_proof::test_check_refuses_a_forged_receipt_stale_builders_and_a_dropped_residual",
+        "tests.test_hf_offline_proof::test_committed_receipt_holds_and_its_rows_are_the_ones_this_checkout_gives",
+        "tests.test_owner_decision_execution_dossier::test_committed_report_and_rendering_are_exactly_what_the_script_writes",
+        "tests.test_owner_decision_execution_dossier::test_fixedpoint_rehearsal_is_present_passing_and_byte_current",
+        "tests.test_owner_decision_execution_dossier::test_read_only_check_and_verify_pass_on_the_committed_files",
+        "tests.test_owner_external_evidence_deepening::test_committed_report_and_markdown_are_exactly_what_the_script_writes",
+        "tests.test_owner_external_evidence_deepening::test_read_only_check_and_verify_pass_on_committed_files",
+        "tests.test_owner_operator_evidence_packet::test_committed_packet_and_markdown_are_exactly_what_the_script_writes",
+        "tests.test_owner_operator_evidence_packet::test_read_only_check_and_verify_pass_on_committed_files",
+        "tests.test_paper_preflight::test_figure_5_pdf_has_embedded_truetype_outlines_and_no_type3_font",
+        "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[0]",
+        "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[1]",
+        "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[2]",
+        "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[3]",
+        "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[4]",
+        "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[5]",
+        "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[6]",
+        "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[W14_CLOSING.md]",
+        "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[docs/results/ci/W14_CLOSING.md]",
+        "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/CI/W14_CLOSING.md]",
+        "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/ci.md]",
+        "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/ci_notes/W14_CLOSING.md]",
+        "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/release/W14_CLOSING.md]",
+        "tests.test_revenue_field_decision_deepening::test_no_rebuild_and_no_edit_of_the_report_makes_such_a_record_pass",
+        "tests.test_revenue_field_decision_deepening::test_records_of_later_closing_orders_do_not_move_the_census",
+        "tests.test_revenue_field_decision_deepening::test_the_census_does_not_depend_on_the_order_files_are_listed_or_added",
+        "tests.test_revenue_field_decision_deepening::test_the_census_of_the_report_is_this_trees",
+        "tests.test_revenue_field_decision_deepening::test_the_closing_order_of_wave_13_did_not_move_the_census",
+        "tests.test_revenue_field_decision_deepening::test_the_committed_files_are_the_renderings_and_the_inputs_are_unchanged",
+        "tests.test_revenue_field_execution_deepening::test_the_cascade_report_is_what_the_script_writes_now",
+        "tests.test_thirdparty_w21_readiness::test_check_cli_is_offline_green",
+        "tests.test_thirdparty_w21_readiness::test_wave21_packet_is_deterministic_current_target_readiness_only",
+        "tests.test_w25_ready_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds"
+       ],
+       "errors": [],
+       "skipped": [
+        {
+         "test": "tests.test_h5_wording_qualification::test_negative_control_a_pdf_phrase_that_is_not_in_the_pdf_is_reported",
+         "reason": "pdftotext is not on this machine"
+        },
+        {
+         "test": "tests.test_h5_wording_qualification::test_the_committed_pdf_carries_the_qualification",
+         "reason": "pdftotext is not on this machine: the PDF is not read here; make arxiv-check compares the committed PDF with the source"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "receipt_provenance": {
+    "receipt_count": 2,
+    "tiers": [
+     "extended",
+     "full"
+    ],
+    "content_tree_sha256_values": [
+     "f952dc8b4692fc2228e325dc0ea91842eeb85afb4bbfec44b192c717004d6092"
+    ],
+    "content_tree_sha256_consistent_across_tiers": true,
+    "every_receipt_commit_matches_run_head": true,
+    "every_receipt_stored_copy_matches_zip_member": true,
+    "every_api_artifact_digest_matches_stored_zip": true
+   }
+  },
+  {
+   "run_id": 48176237659,
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/48176237659",
+   "workflow": {
+    "id": 435945060,
+    "name": "repro",
+    "run_number": 454,
+    "run_attempt": 1
+   },
+   "branch": "hillclimb/w27-integrated-malha",
+   "exact_head": "56bc0c2b0ab40c7c53351c6ce105836289689142",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-08T22:25:39Z",
+   "updated_at": "2026-12-08T23:15:31Z",
+   "jobs": [
+    {
+     "job_id": 147866882029,
+     "name": "fresh-clone",
+     "tier": "extended",
+     "status": "completed",
+     "conclusion": "failure",
+     "started_at": "2026-12-08T22:25:42Z",
+     "completed_at": "2026-12-08T23:15:31Z",
+     "html_url": "https://github.com/caiotheodoro/malha/actions/runs/48176237659/job/147866882029"
+    },
+    {
+     "job_id": 147866882761,
+     "name": "fresh-clone-tex",
+     "tier": "full",
+     "status": "completed",
+     "conclusion": "failure",
+     "started_at": "2026-12-08T22:25:42Z",
+     "completed_at": "2026-12-08T23:13:11Z",
+     "html_url": "https://github.com/caiotheodoro/malha/actions/runs/48176237659/job/147866882761"
+    }
+   ],
+   "classification": {
+    "state": "terminal_red",
+    "completed": true,
+    "conclusion": "failure",
+    "red_validation_evidence": true,
+    "green_validation_evidence": false,
+    "both_jobs_successful": false,
+    "both_receipts_all_steps_passed": false,
+    "meaning": "terminal red evidence preserved as red about this exact head"
+   },
+   "artifacts": [
+    {
+     "artifact_id": 16227088333,
+     "artifact_name": "validation-receipt-full-56bc0c2b0ab40c7c53351c6ce105836289689142",
+     "tier": "full",
+     "created_at": "2026-12-08T23:13:09Z",
+     "expires_at": "2027-03-08T22:25:40Z",
+     "size_in_bytes_at_api": 105659,
+     "api_digest": "sha256:2ce09d19afcc11013a2cce1da849cf7700b6708a8aa13dd910b4c401548a3b4c",
+     "zip": {
+      "path": "results/repro/hostedrunids_w27_redgreen_ledger/artifact_zips/48176237659_validation-receipt-full-56bc0c2b0ab40c7c53351c6ce105836289689142.zip",
+      "sha256": "2ce09d19afcc11013a2cce1da849cf7700b6708a8aa13dd910b4c401548a3b4c",
+      "bytes": 105659,
+      "api_digest_matches_stored_bytes": true,
+      "api_size_matches_stored_bytes": true
+     },
+     "validation_receipt": {
+      "path": "results/repro/hostedrunids_w27_redgreen_ledger/receipts/48176237659_full_validation_receipt.json",
+      "sha256": "a88c60392ac198a423a3989309f3a98774bca097de36bd72aea8fcf550b96e23",
+      "bytes": 22000,
+      "zip_member_sha256": "a88c60392ac198a423a3989309f3a98774bca097de36bd72aea8fcf550b96e23",
+      "stored_copy_matches_zip_member": true,
+      "commit": "56bc0c2b0ab40c7c53351c6ce105836289689142",
+      "content_tree_sha256": "8672662231810984dd3e5d8408671df13efdbb4bc474183749636c75501616f0",
+      "tier": "full",
+      "all_steps_passed": false,
+      "steps_not_passed": [
+       "test",
+       "lane_check_tier"
+      ],
+      "tree_clean_before": true,
+      "tree_clean_after": true,
+      "changed_by_validation": [],
+      "validation_run_id": "ci-3871-0992f3c6f4e0",
+      "tests": {
+       "collected": 3367,
+       "passed": 3348,
+       "failed_count": 16,
+       "error_count": 3,
+       "skipped_count": 0,
+       "failed_or_errored_count": 19,
+       "failed": [
+        "tests.test_owner_decision_execution_dossier::test_fixedpoint_rehearsal_is_present_passing_and_byte_current",
+        "tests.test_owner_decision_execution_dossier::test_read_only_check_and_verify_pass_on_the_committed_files",
+        "tests.test_owner_external_evidence_deepening::test_committed_report_and_markdown_are_exactly_what_the_script_writes",
+        "tests.test_owner_external_evidence_deepening::test_read_only_check_and_verify_pass_on_committed_files",
+        "tests.test_owner_fp_endgame_orchestration::test_committed_orchestration_artifacts_are_current_and_machine_valid",
+        "tests.test_owner_fp_endgame_orchestration::test_generated_text_has_no_secret_shape_and_cli_simulations_never_authorize",
+        "tests.test_owner_fp_endgame_orchestration::test_operator_cards_are_placeholder_only_and_export_is_nonpromoting",
+        "tests.test_owner_fp_execution_barrier_harness::test_committed_harness_artifacts_are_current_and_machine_valid",
+        "tests.test_owner_fp_execution_barrier_harness::test_generated_text_has_no_secret_shape_and_action_boundary_is_all_false",
+        "tests.test_owner_fp_hf_endgame::test_check_and_verify_commands_are_read_only_and_current",
+        "tests.test_owner_fp_hf_endgame::test_committed_endgame_artifacts_are_current_and_machine_valid",
+        "tests.test_revenue_field_execution_deepening::test_the_cascade_report_is_what_the_script_writes_now",
+        "tests.test_revenue_field_execution_deepening::test_the_committed_files_are_what_the_script_writes_now",
+        "tests.test_thirdparty_execution_proof::test_check_cli_is_offline_green",
+        "tests.test_thirdparty_execution_proof::test_committed_proof_contract_is_deterministic_and_never_execution_evidence",
+        "tests.test_thirdparty_execution_proof::test_stale_or_overclaiming_committed_artifact_is_rejected"
+       ],
+       "errors": [
+        "tests.test_w24_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds",
+        "tests.test_w25_ready_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds",
+        "tests.test_w26_needsfix_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds"
+       ],
+       "skipped": []
+      }
+     }
+    },
+    {
+     "artifact_id": 16229570028,
+     "artifact_name": "validation-receipt-56bc0c2b0ab40c7c53351c6ce105836289689142",
+     "tier": "extended",
+     "created_at": "2026-12-08T23:15:29Z",
+     "expires_at": "2027-03-08T22:25:40Z",
+     "size_in_bytes_at_api": 109733,
+     "api_digest": "sha256:5dea2f8d51d303f1cfcb004c271714e633c19bdaa3997614c18641bc23a4b831",
+     "zip": {
+      "path": "results/repro/hostedrunids_w27_redgreen_ledger/artifact_zips/48176237659_validation-receipt-56bc0c2b0ab40c7c53351c6ce105836289689142.zip",
+      "sha256": "5dea2f8d51d303f1cfcb004c271714e633c19bdaa3997614c18641bc23a4b831",
+      "bytes": 109733,
+      "api_digest_matches_stored_bytes": true,
+      "api_size_matches_stored_bytes": true
+     },
+     "validation_receipt": {
+      "path": "results/repro/hostedrunids_w27_redgreen_ledger/receipts/48176237659_extended_validation_receipt.json",
+      "sha256": "7cba3b5b0d8055e1508209bf7389c999b464c306e1881f2fdec34e6de04d99c3",
+      "bytes": 22934,
+      "zip_member_sha256": "7cba3b5b0d8055e1508209bf7389c999b464c306e1881f2fdec34e6de04d99c3",
+      "stored_copy_matches_zip_member": true,
+      "commit": "56bc0c2b0ab40c7c53351c6ce105836289689142",
+      "content_tree_sha256": "8672662231810984dd3e5d8408671df13efdbb4bc474183749636c75501616f0",
+      "tier": "extended",
+      "all_steps_passed": false,
+      "steps_not_passed": [
+       "test",
+       "lane_check_tier"
+      ],
+      "tree_clean_before": true,
+      "tree_clean_after": true,
+      "changed_by_validation": [],
+      "validation_run_id": "ci-2385-39ae146684fa",
+      "tests": {
+       "collected": 3367,
+       "passed": 3345,
+       "failed_count": 17,
+       "error_count": 3,
+       "skipped_count": 2,
+       "failed_or_errored_count": 20,
+       "failed": [
+        "tests.test_owner_decision_execution_dossier::test_fixedpoint_rehearsal_is_present_passing_and_byte_current",
+        "tests.test_owner_decision_execution_dossier::test_read_only_check_and_verify_pass_on_the_committed_files",
+        "tests.test_owner_external_evidence_deepening::test_committed_report_and_markdown_are_exactly_what_the_script_writes",
+        "tests.test_owner_external_evidence_deepening::test_read_only_check_and_verify_pass_on_committed_files",
+        "tests.test_owner_fp_endgame_orchestration::test_committed_orchestration_artifacts_are_current_and_machine_valid",
+        "tests.test_owner_fp_endgame_orchestration::test_generated_text_has_no_secret_shape_and_cli_simulations_never_authorize",
+        "tests.test_owner_fp_endgame_orchestration::test_operator_cards_are_placeholder_only_and_export_is_nonpromoting",
+        "tests.test_owner_fp_execution_barrier_harness::test_committed_harness_artifacts_are_current_and_machine_valid",
+        "tests.test_owner_fp_execution_barrier_harness::test_generated_text_has_no_secret_shape_and_action_boundary_is_all_false",
+        "tests.test_owner_fp_hf_endgame::test_check_and_verify_commands_are_read_only_and_current",
+        "tests.test_owner_fp_hf_endgame::test_committed_endgame_artifacts_are_current_and_machine_valid",
+        "tests.test_paper_preflight::test_figure_5_pdf_has_embedded_truetype_outlines_and_no_type3_font",
+        "tests.test_revenue_field_execution_deepening::test_the_cascade_report_is_what_the_script_writes_now",
+        "tests.test_revenue_field_execution_deepening::test_the_committed_files_are_what_the_script_writes_now",
+        "tests.test_thirdparty_execution_proof::test_check_cli_is_offline_green",
+        "tests.test_thirdparty_execution_proof::test_committed_proof_contract_is_deterministic_and_never_execution_evidence",
+        "tests.test_thirdparty_execution_proof::test_stale_or_overclaiming_committed_artifact_is_rejected"
+       ],
+       "errors": [
+        "tests.test_w24_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds",
+        "tests.test_w25_ready_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds",
+        "tests.test_w26_needsfix_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds"
+       ],
+       "skipped": [
+        {
+         "test": "tests.test_h5_wording_qualification::test_negative_control_a_pdf_phrase_that_is_not_in_the_pdf_is_reported",
+         "reason": "pdftotext is not on this machine"
+        },
+        {
+         "test": "tests.test_h5_wording_qualification::test_the_committed_pdf_carries_the_qualification",
+         "reason": "pdftotext is not on this machine: the PDF is not read here; make arxiv-check compares the committed PDF with the source"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "receipt_provenance": {
+    "receipt_count": 2,
+    "tiers": [
+     "extended",
+     "full"
+    ],
+    "content_tree_sha256_values": [
+     "8672662231810984dd3e5d8408671df13efdbb4bc474183749636c75501616f0"
+    ],
+    "content_tree_sha256_consistent_across_tiers": true,
+    "every_receipt_commit_matches_run_head": true,
+    "every_receipt_stored_copy_matches_zip_member": true,
+    "every_api_artifact_digest_matches_stored_zip": true
+   }
+  },
+  {
+   "run_id": 48192175921,
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/48192175921",
+   "workflow": {
+    "id": 435945060,
+    "name": "repro",
+    "run_number": 455,
+    "run_attempt": 1
+   },
+   "branch": "hillclimb/w27-integrated-malha",
+   "exact_head": "758b382ee96fedc8392300fed3824c673b568267",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-09T00:01:30Z",
+   "updated_at": "2026-12-09T01:01:37Z",
+   "jobs": [
+    {
+     "job_id": 147922566992,
+     "name": "fresh-clone-tex",
+     "tier": "full",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-09T00:01:33Z",
+     "completed_at": "2026-12-09T01:01:36Z",
+     "html_url": "https://github.com/caiotheodoro/malha/actions/runs/48192175921/job/147922566992"
+    },
+    {
+     "job_id": 147922567322,
+     "name": "fresh-clone",
+     "tier": "extended",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-09T00:01:33Z",
+     "completed_at": "2026-12-09T00:36:22Z",
+     "html_url": "https://github.com/caiotheodoro/malha/actions/runs/48192175921/job/147922567322"
+    }
+   ],
+   "classification": {
+    "state": "terminal_green_exact_head",
+    "completed": true,
+    "conclusion": "success",
+    "red_validation_evidence": false,
+    "green_validation_evidence": true,
+    "both_jobs_successful": true,
+    "both_receipts_all_steps_passed": true,
+    "meaning": "terminal green exact-head hosted validation evidence"
+   },
+   "artifacts": [
+    {
+     "artifact_id": 16234337606,
+     "artifact_name": "validation-receipt-758b382ee96fedc8392300fed3824c673b568267",
+     "tier": "extended",
+     "created_at": "2026-12-09T00:36:18Z",
+     "expires_at": "2027-03-09T00:01:30Z",
+     "size_in_bytes_at_api": 91529,
+     "api_digest": "sha256:6d0d795f685844770c716bb25adf683d91f2b3ce54cbda72e371cd29f987544d",
+     "zip": {
+      "path": "results/repro/hostedrunids_w27_redgreen_ledger/artifact_zips/48192175921_validation-receipt-758b382ee96fedc8392300fed3824c673b568267.zip",
+      "sha256": "6d0d795f685844770c716bb25adf683d91f2b3ce54cbda72e371cd29f987544d",
+      "bytes": 91529,
+      "api_digest_matches_stored_bytes": true,
+      "api_size_matches_stored_bytes": true
+     },
+     "validation_receipt": {
+      "path": "results/repro/hostedrunids_w27_redgreen_ledger/receipts/48192175921_extended_validation_receipt.json",
+      "sha256": "3565bbc0a825c9daf0871d26027d44112033280b1d891eb20aee06eeb5ec7834",
+      "bytes": 8073,
+      "zip_member_sha256": "3565bbc0a825c9daf0871d26027d44112033280b1d891eb20aee06eeb5ec7834",
+      "stored_copy_matches_zip_member": true,
+      "commit": "758b382ee96fedc8392300fed3824c673b568267",
+      "content_tree_sha256": "a763af285307212c702ee3261eeef9eeaf3bce6ecaeb567a24511090e666f427",
+      "tier": "extended",
+      "all_steps_passed": true,
+      "steps_not_passed": [],
+      "tree_clean_before": true,
+      "tree_clean_after": true,
+      "changed_by_validation": [],
+      "validation_run_id": "ci-2385-cbdf7614980a",
+      "tests": {
+       "collected": 3367,
+       "passed": 3364,
+       "failed_count": 0,
+       "error_count": 0,
+       "skipped_count": 3,
+       "failed_or_errored_count": 0,
+       "failed": [],
+       "errors": [],
+       "skipped": [
+        {
+         "test": "tests.test_h5_wording_qualification::test_negative_control_a_pdf_phrase_that_is_not_in_the_pdf_is_reported",
+         "reason": "pdftotext is not on this machine"
+        },
+        {
+         "test": "tests.test_h5_wording_qualification::test_the_committed_pdf_carries_the_qualification",
+         "reason": "pdftotext is not on this machine: the PDF is not read here; make arxiv-check compares the committed PDF with the source"
+        },
+        {
+         "test": "tests.test_paper_preflight::test_figure_5_pdf_has_embedded_truetype_outlines_and_no_type3_font",
+         "reason": "pdffonts is not on this machine: the figure fonts are not read here; make paper-preflight-check reads them where poppler-utils is installed"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "artifact_id": 16236296597,
+     "artifact_name": "validation-receipt-full-758b382ee96fedc8392300fed3824c673b568267",
+     "tier": "full",
+     "created_at": "2026-12-09T01:01:33Z",
+     "expires_at": "2027-03-09T00:01:30Z",
+     "size_in_bytes_at_api": 93242,
+     "api_digest": "sha256:f5c3c9eb51283c3bcd89cd016a775526703095d396adebaa094ba6adaa780e28",
+     "zip": {
+      "path": "results/repro/hostedrunids_w27_redgreen_ledger/artifact_zips/48192175921_validation-receipt-full-758b382ee96fedc8392300fed3824c673b568267.zip",
+      "sha256": "f5c3c9eb51283c3bcd89cd016a775526703095d396adebaa094ba6adaa780e28",
+      "bytes": 93242,
+      "api_digest_matches_stored_bytes": true,
+      "api_size_matches_stored_bytes": true
+     },
+     "validation_receipt": {
+      "path": "results/repro/hostedrunids_w27_redgreen_ledger/receipts/48192175921_full_validation_receipt.json",
+      "sha256": "d5d877b212b7e10d6d73524c93cf93ffebb7b154c1dc0b314393052ebff4dd72",
+      "bytes": 6970,
+      "zip_member_sha256": "d5d877b212b7e10d6d73524c93cf93ffebb7b154c1dc0b314393052ebff4dd72",
+      "stored_copy_matches_zip_member": true,
+      "commit": "758b382ee96fedc8392300fed3824c673b568267",
+      "content_tree_sha256": "a763af285307212c702ee3261eeef9eeaf3bce6ecaeb567a24511090e666f427",
+      "tier": "full",
+      "all_steps_passed": true,
+      "steps_not_passed": [],
+      "tree_clean_before": true,
+      "tree_clean_after": true,
+      "changed_by_validation": [],
+      "validation_run_id": "ci-4292-17a3d8394c7c",
+      "tests": {
+       "collected": 3367,
+       "passed": 3367,
+       "failed_count": 0,
+       "error_count": 0,
+       "skipped_count": 0,
+       "failed_or_errored_count": 0,
+       "failed": [],
+       "errors": [],
+       "skipped": []
+      }
+     }
+    }
+   ],
+   "receipt_provenance": {
+    "receipt_count": 2,
+    "tiers": [
+     "extended",
+     "full"
+    ],
+    "content_tree_sha256_values": [
+     "a763af285307212c702ee3261eeef9eeaf3bce6ecaeb567a24511090e666f427"
+    ],
+    "content_tree_sha256_consistent_across_tiers": true,
+    "every_receipt_commit_matches_run_head": true,
+    "every_receipt_stored_copy_matches_zip_member": true,
+    "every_api_artifact_digest_matches_stored_zip": true
+   }
+  }
+ ],
+ "successor_cascade": {
+  "branch": "hillclimb/w27-integrated-malha",
+  "chronological_run_order": [
+   48163460750,
+   48176237659,
+   48192175921
+  ],
+  "red_run_ids_preserved_as_red": [
+   48163460750,
+   48176237659
+  ],
+  "green_run_id": 48192175921,
+  "commit_chain": {
+   "48163460750_head": "8b65b8aefdb464fdc5a67b14a90f276346dd94b1",
+   "48176237659_head": "56bc0c2b0ab40c7c53351c6ce105836289689142",
+   "48192175921_head": "758b382ee96fedc8392300fed3824c673b568267",
+   "red1_head_is_ancestor_of_red2_head": true,
+   "red2_head_is_ancestor_of_green_head": true,
+   "red1_subject": "w27 integration: repair cross-lane evidence fixed points",
+   "red2_subject": "w27 integration: preserve interrupted cascade repairs",
+   "green_subject": "w27 integration: refresh preflight, residual binding and dossier rehearsal at the arXiv fixed point"
+  },
+  "interpretation": [
+   "The two failure runs remain red evidence about their exact heads even though a later exact head is green.",
+   "The green run supersedes the red states only as the current exact wave-27 integration-head validation state.",
+   "The green run does not validate any later commit, including the commit that preserves this ledger."
+  ]
+ },
+ "boundaries": {
+  "exact_head_hosted_validation_evidence": true,
+  "red_runs_remain_red_evidence_about_their_exact_heads": true,
+  "green_run_is_exact_head_evidence_only": true,
+  "green_run_validates_this_later_preservation_commit": false,
+  "wave17_closure_evidence": false,
+  "wave26_closure_evidence": false,
+  "wave27_closure_evidence": false,
+  "release_ordering_or_receipt_slot_transfer_evidence": false,
+  "container_reproduction_evidence": false,
+  "third_party_or_independent_operator_evidence": false,
+  "owner_decision_or_adjudication_evidence": false,
+  "publication_upload_or_release_evidence": false
+ }
+}

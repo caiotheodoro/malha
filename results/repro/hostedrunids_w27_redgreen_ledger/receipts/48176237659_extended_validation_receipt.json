@@ -1,0 +1,392 @@
+{
+ "what": "every validation step run separately at one commit; see scripts/ci_validate.py",
+ "decision": "D080",
+ "tier": "extended",
+ "commit": "56bc0c2b0ab40c7c53351c6ce105836289689142",
+ "validation_run_id": "ci-2385-39ae146684fa",
+ "content_tree_sha256": "8672662231810984dd3e5d8408671df13efdbb4bc474183749636c75501616f0",
+ "content_tree_excludes": "results/ci/",
+ "tree_clean_before": true,
+ "tree_clean_after": true,
+ "changed_by_validation": [],
+ "runner": "github-actions",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "cpu_count": 4,
+ "tmpdir": "inherited",
+ "omp_thread_limit": null,
+ "tools": {
+  "uv": "uv 0.13.13 (x86_64-unknown-linux-gnu)",
+  "python": "Python 3.12.3",
+  "tesseract": "tesseract 5.5.5",
+  "pdflatex": null,
+  "tectonic": null
+ },
+ "frozen_base": {
+  "ref": "hillclimb/w26-integrated-malha",
+  "commit": "537ea1fefc3de9433682fb43659dba851e30799f",
+  "role": "previous_integrated_head",
+  "source": "results/provenance/frozen_bases.json",
+  "source_sha256": "e8317c8e59fb1ca4f8c81b74b2036c2ec316a5e08e532533a895f689f9e82922",
+  "chain": [
+   {
+    "ref": "v22-exploratory-snapshot",
+    "wave": null,
+    "commit": "a2895a5a8d86ccd5c31f25150dc505c08bf1b916"
+   },
+   {
+    "ref": "hillclimb/w1-integrated-malha",
+    "wave": 1,
+    "commit": "3b2df2f7225ff9fdfdcab2ee9b226ca0f9f42f3d"
+   },
+   {
+    "ref": "hillclimb/w2-integrated-malha",
+    "wave": 2,
+    "commit": "228bb9ba1f6188eb448eed162196e152d4835141"
+   },
+   {
+    "ref": "hillclimb/w3-integrated-malha",
+    "wave": 3,
+    "commit": "556a5f2300a080e75dabcd0ddef6829dfb1ccc2b"
+   },
+   {
+    "ref": "hillclimb/w4-integrated-malha",
+    "wave": 4,
+    "commit": "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110"
+   },
+   {
+    "ref": "hillclimb/w5-integrated-malha",
+    "wave": 5,
+    "commit": "63b2218015b03542151aa6bbfb99f6e7f34398f3"
+   },
+   {
+    "ref": "hillclimb/w6-integrated-malha",
+    "wave": 6,
+    "commit": "771203d0e14e71ac3329ca29db19bd8dd5f75b2d"
+   },
+   {
+    "ref": "hillclimb/w7-integrated-malha",
+    "wave": 7,
+    "commit": "89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a"
+   },
+   {
+    "ref": "hillclimb/w8-integrated-malha",
+    "wave": 8,
+    "commit": "105bd1d23a34f2f1c70e3432e164fea6f81a737d"
+   },
+   {
+    "ref": "hillclimb/w9-integrated-malha",
+    "wave": 9,
+    "commit": "5cb5770d2aeb0003cd34e9c4257e9428d1a2300d"
+   },
+   {
+    "ref": "hillclimb/w10-integrated-malha",
+    "wave": 10,
+    "commit": "4a2db80b694dd805957937721182a8b0f09c7719"
+   },
+   {
+    "ref": "hillclimb/w11-integrated-malha",
+    "wave": 11,
+    "commit": "bdb6ac6ef2b273ad3c5ab32e63bef57b4aecd80c"
+   },
+   {
+    "ref": "hillclimb/w12-integrated-malha",
+    "wave": 12,
+    "commit": "62cec51bc672fddd502334ccdcef64a147e90898"
+   },
+   {
+    "ref": "hillclimb/w13-integrated-malha",
+    "wave": 13,
+    "commit": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8"
+   },
+   {
+    "ref": "hillclimb/w14-integrated-malha",
+    "wave": 14,
+    "commit": "fb33f4917dcae57e57dde80903ae62dcb063365a"
+   },
+   {
+    "ref": "hillclimb/w15-integrated-malha",
+    "wave": 15,
+    "commit": "00df87dc626cf1664900e883d12614b96ff67a0e"
+   },
+   {
+    "ref": "hillclimb/w16-integrated-malha",
+    "wave": 16,
+    "commit": "b881778410975b6e172cf2c6d17b8ab668ac1cb4"
+   },
+   {
+    "ref": "hillclimb/w17-integrated-malha",
+    "wave": 17,
+    "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495"
+   },
+   {
+    "ref": "hillclimb/w18-integrated-malha",
+    "wave": 18,
+    "commit": "911a404e1a251889a5eb555436d31235933eef99"
+   },
+   {
+    "ref": "hillclimb/w19-integrated-malha",
+    "wave": 19,
+    "commit": "12434422b230c4c2fd244ee0775c91ddc9e9e42e"
+   },
+   {
+    "ref": "hillclimb/w20-integrated-malha",
+    "wave": 20,
+    "commit": "d05f21e5daa9a988e6922c06ee51b2946735e984"
+   },
+   {
+    "ref": "hillclimb/w21-integrated-malha",
+    "wave": 21,
+    "commit": "16671503b1ac61336ab27584fafa1973010d8dcc"
+   },
+   {
+    "ref": "hillclimb/w22-integrated-malha",
+    "wave": 22,
+    "commit": "76a3876505b24e3b76c41c9696735d62ab21eb9f"
+   },
+   {
+    "ref": "hillclimb/w23-integrated-malha",
+    "wave": 23,
+    "commit": "811a912bd6594648034bf5be738e4c2973ff6bb4"
+   },
+   {
+    "ref": "hillclimb/w24-integrated-malha",
+    "wave": 24,
+    "commit": "b19087098e62f84b787a640edf77c242f09b812b"
+   },
+   {
+    "ref": "hillclimb/w25-integrated-malha",
+    "wave": 25,
+    "commit": "888beb69f653aeb1b3b4a30112df14af17df563c"
+   },
+   {
+    "ref": "hillclimb/w26-integrated-malha",
+    "wave": 26,
+    "commit": "537ea1fefc3de9433682fb43659dba851e30799f"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "step": "lint",
+   "command": "make lint",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "test",
+   "command": "uv run pytest --junitxml=results/generated/ci/logs/junit.xml",
+   "status": "failed",
+   "exit_code": 1,
+   "seconds": 1984,
+   "log_tail": [
+    "assert 1 == 0",
+    " +  where 1 = CompletedProcess(args=['<repo>/.venv/bin/python', '<repo>/scripts/thirdp...'', stderr='thirdparty_execution_proof check: stale generated execution-proof file THIRD_PARTY_EXECUTION_PROOF.json\\n').returncode",
+    "FAILED tests/test_thirdparty_execution_proof.py::test_stale_or_overclaiming_committed_artifact_is_rejected - AssertionError: assert ['stale gener...N_PROOF.json'] == []",
+    "  ",
+    "  Left contains one more item: 'stale generated execution-proof file THIRD_PARTY_EXECUTION_PROOF.json'",
+    "  ",
+    "  Full diff: (-: missing in left side, +: extra in left side)",
+    "  - []",
+    "  + [",
+    "  +     'stale generated execution-proof file THIRD_PARTY_EXECUTION_PROOF.json',",
+    "  + ]",
+    "ERROR tests/test_w24_verifier_integration_audit.py::test_committed_audit_is_current_and_every_guard_holds - SystemExit: w24 verifier/integration audit guard failure: thirdparty_proof_cascade_current",
+    "ERROR tests/test_w25_ready_verifier_integration_audit.py::test_committed_audit_is_current_and_every_guard_holds - SystemExit: w25 ready verifier/integration audit guard failure: five_repaired_defects_visible_without_erasing_red, release_container_owner_boundaries_preserved",
+    "ERROR tests/test_w26_needsfix_verifier_integration_audit.py::test_committed_audit_is_current_and_every_guard_holds - SystemExit: w26 needs-fix verifier/integration audit guard failure: container_owner_release_hf_boundaries_preserved",
+    "17 failed, 3345 passed, 2 skipped, 3 errors in 1982.52s (0:33:02)"
+   ],
+   "tests": {
+    "collected": 3367,
+    "passed": 3345,
+    "failed": [
+     "tests.test_owner_decision_execution_dossier::test_fixedpoint_rehearsal_is_present_passing_and_byte_current",
+     "tests.test_owner_decision_execution_dossier::test_read_only_check_and_verify_pass_on_the_committed_files",
+     "tests.test_owner_external_evidence_deepening::test_committed_report_and_markdown_are_exactly_what_the_script_writes",
+     "tests.test_owner_external_evidence_deepening::test_read_only_check_and_verify_pass_on_committed_files",
+     "tests.test_owner_fp_endgame_orchestration::test_committed_orchestration_artifacts_are_current_and_machine_valid",
+     "tests.test_owner_fp_endgame_orchestration::test_generated_text_has_no_secret_shape_and_cli_simulations_never_authorize",
+     "tests.test_owner_fp_endgame_orchestration::test_operator_cards_are_placeholder_only_and_export_is_nonpromoting",
+     "tests.test_owner_fp_execution_barrier_harness::test_committed_harness_artifacts_are_current_and_machine_valid",
+     "tests.test_owner_fp_execution_barrier_harness::test_generated_text_has_no_secret_shape_and_action_boundary_is_all_false",
+     "tests.test_owner_fp_hf_endgame::test_check_and_verify_commands_are_read_only_and_current",
+     "tests.test_owner_fp_hf_endgame::test_committed_endgame_artifacts_are_current_and_machine_valid",
+     "tests.test_paper_preflight::test_figure_5_pdf_has_embedded_truetype_outlines_and_no_type3_font",
+     "tests.test_revenue_field_execution_deepening::test_the_cascade_report_is_what_the_script_writes_now",
+     "tests.test_revenue_field_execution_deepening::test_the_committed_files_are_what_the_script_writes_now",
+     "tests.test_thirdparty_execution_proof::test_check_cli_is_offline_green",
+     "tests.test_thirdparty_execution_proof::test_committed_proof_contract_is_deterministic_and_never_execution_evidence",
+     "tests.test_thirdparty_execution_proof::test_stale_or_overclaiming_committed_artifact_is_rejected"
+    ],
+    "errors": [
+     "tests.test_w24_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds",
+     "tests.test_w25_ready_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds",
+     "tests.test_w26_needsfix_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds"
+    ],
+    "skipped": [
+     {
+      "test": "tests.test_h5_wording_qualification::test_negative_control_a_pdf_phrase_that_is_not_in_the_pdf_is_reported",
+      "reason": "pdftotext is not on this machine"
+     },
+     {
+      "test": "tests.test_h5_wording_qualification::test_the_committed_pdf_carries_the_qualification",
+      "reason": "pdftotext is not on this machine: the PDF is not read here; make arxiv-check compares the committed PDF with the source"
+     }
+    ],
+    "messages": {
+     "tests.test_owner_decision_execution_dossier::test_read_only_check_and_verify_pass_on_the_committed_files": "AssertionError: assert ['results/own...sion-dossier'] == []\n  \n  Left contains one more item: 'results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json is not what the script writes now: run make owner-decision-dossier'\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json is not '\n  +    ",
+     "tests.test_owner_decision_execution_dossier::test_fixedpoint_rehearsal_is_present_passing_and_byte_current": "assert '{\\n \"_schema...n  }\\n }\\n}\\n' == '{\\n \"_schema...n  }\\n }\\n}\\n'\n  \n  Skipping 4355 identical leading characters in diff, use -v to show\n  Skipping 1664 identical trailing characters in diff, use -v to show\n  - s\": 13111282,\n  ?           ^\n  + s\": 13111222,\n  ?           ^\n       \"fi",
+     "tests.test_owner_external_evidence_deepening::test_read_only_check_and_verify_pass_on_committed_files": "AssertionError: assert ['results/own...deepening.py'] == []\n  \n  Left contains one more item: 'results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json is not what the script writes now: run uv run python scripts/owner_external_evidence_deepening.py'\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'results/owner_decision_execution_dossier/EXTE",
+     "tests.test_owner_external_evidence_deepening::test_committed_report_and_markdown_are_exactly_what_the_script_writes": "assert '{\\n \"_note\":....py\"\\n }\\n}\\n' == '{\\n \"_note\":....py\"\\n }\\n}\\n'\n  \n  Skipping 490504 identical leading characters in diff, use -v to show\n  Skipping 21935 identical trailing characters in diff, use -v to show\n  - sha256\": \"5385ebd262cdc7774e0ca8f24bd1cb572388bbb4c94516c9c6a373e76c7e043f\",\n  + sha256\": \"7009d00c393bd8de65f0d0ebdeff0c71c389cabd6fd95716803f0eb7c463ff95\",\n      \"cur",
+     "tests.test_owner_fp_endgame_orchestration::test_committed_orchestration_artifacts_are_current_and_machine_valid": "SystemExit: upstream results/v26_owner_fp_execution_barrier/EXECUTION_BARRIER_HARNESS.json is stale; repair it with scripts/owner_fp_execution_barrier_harness.py, never by hand",
+     "tests.test_owner_fp_endgame_orchestration::test_operator_cards_are_placeholder_only_and_export_is_nonpromoting": "SystemExit: upstream results/v26_owner_fp_execution_barrier/EXECUTION_BARRIER_HARNESS.json is stale; repair it with scripts/owner_fp_execution_barrier_harness.py, never by hand",
+     "tests.test_owner_fp_endgame_orchestration::test_generated_text_has_no_secret_shape_and_cli_simulations_never_authorize": "SystemExit: upstream results/v26_owner_fp_execution_barrier/EXECUTION_BARRIER_HARNESS.json is stale; repair it with scripts/owner_fp_execution_barrier_harness.py, never by hand",
+     "tests.test_owner_fp_execution_barrier_harness::test_committed_harness_artifacts_are_current_and_machine_valid": "assert '{\\n \"artifac...true\\n }\\n}\\n' == '{\\n \"artifac...true\\n }\\n}\\n'\n  \n  Skipping 68478 identical leading characters in diff, use -v to show\n  Skipping 326 identical trailing characters in diff, use -v to show\n  - sha256\": \"7009d00c393bd8de65f0d0ebdeff0c71c389cabd6fd95716803f0eb7c463ff95\"\n  + sha256\": \"5385ebd262cdc7774e0ca8f24bd1cb572388bbb4c94516c9c6a373e76c7e043f\"\n      }\n     },",
+     "tests.test_owner_fp_execution_barrier_harness::test_generated_text_has_no_secret_shape_and_action_boundary_is_all_false": "AssertionError: assert 1 == 0\n +  where 1 = <function main at 0x7f1903518f40>(['check'])\n +    where <function main at 0x7f1903518f40> = harness.main",
+     "tests.test_owner_fp_hf_endgame::test_committed_endgame_artifacts_are_current_and_machine_valid": "assert '{\\n \"artifac...true\\n }\\n}\\n' == '{\\n \"artifac...true\\n }\\n}\\n'\n  \n  Skipping 43874 identical leading characters in diff, use -v to show\n  Skipping 1230 identical trailing characters in diff, use -v to show\n  - bytes\": 10467,\n  ?           ^^^\n  + bytes\": 10301,\n  ?           ^^^\n       \"decision\": \"D268\",\n       \"generated_by\": null,\n       \"path\": \"results/release/hf_builder_cascade.json",
+     "tests.test_owner_fp_hf_endgame::test_check_and_verify_commands_are_read_only_and_current": "AssertionError: assert 1 == 0\n +  where 1 = <function main at 0x7f190377aa20>(['check'])\n +    where <function main at 0x7f190377aa20> = endgame.main",
+     "tests.test_paper_preflight::test_figure_5_pdf_has_embedded_truetype_outlines_and_no_type3_font": "FileNotFoundError: [Errno 2] No such file or directory: 'pdffonts'",
+     "tests.test_revenue_field_execution_deepening::test_the_committed_files_are_what_the_script_writes_now": "AssertionError: assert ['results/rev...t writes now'] == []\n  \n  Left contains 2 more items, first extra item: 'results/revenue_field_execution/execution.json is not what the script writes now'\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'results/revenue_field_execution/execution.json is not what the script '\n  +     'writes now',\n  +     'docs/REVENUE_FIE",
+     "tests.test_revenue_field_execution_deepening::test_the_cascade_report_is_what_the_script_writes_now": "AssertionError: assert ['results/rev...r: execution'] == []\n  \n  Left contains 2 more items, first extra item: 'results/revenue_field_cascade/cascade.json is not what the script writes now'\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'results/revenue_field_cascade/cascade.json is not what the script writes '\n  +     'now',\n  +     'cascade artifacts requir",
+     "tests.test_thirdparty_execution_proof::test_committed_proof_contract_is_deterministic_and_never_execution_evidence": "AssertionError: assert ['stale gener...N_PROOF.json'] == []\n  \n  Left contains one more item: 'stale generated execution-proof file THIRD_PARTY_EXECUTION_PROOF.json'\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'stale generated execution-proof file THIRD_PARTY_EXECUTION_PROOF.json',\n  + ]",
+     "tests.test_thirdparty_execution_proof::test_check_cli_is_offline_green": "AssertionError: thirdparty_execution_proof check: stale generated execution-proof file THIRD_PARTY_EXECUTION_PROOF.json\n  \nassert 1 == 0\n +  where 1 = CompletedProcess(args=['<repo>/.venv/bin/python', '<repo>/scripts/thirdp...'', stderr='thirdparty_execution_proof check: stale generated execution-proof file THIRD_PARTY_EXECUTION_PROOF.json\\n').returncode",
+     "tests.test_thirdparty_execution_proof::test_stale_or_overclaiming_committed_artifact_is_rejected": "AssertionError: assert ['stale gener...N_PROOF.json'] == []\n  \n  Left contains one more item: 'stale generated execution-proof file THIRD_PARTY_EXECUTION_PROOF.json'\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'stale generated execution-proof file THIRD_PARTY_EXECUTION_PROOF.json',\n  + ]",
+     "tests.test_w24_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds": "failed on setup with \"SystemExit: w24 verifier/integration audit guard failure: thirdparty_proof_cascade_current\"",
+     "tests.test_w25_ready_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds": "failed on setup with \"SystemExit: w25 ready verifier/integration audit guard failure: five_repaired_defects_visible_without_erasing_red, release_container_owner_boundaries_preserved\"",
+     "tests.test_w26_needsfix_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds": "failed on setup with \"SystemExit: w26 needs-fix verifier/integration audit guard failure: container_owner_release_hf_boundaries_preserved\""
+    }
+   }
+  },
+  {
+   "step": "privacy_gate",
+   "command": "make privacy-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 28
+  },
+  {
+   "step": "provenance_gate",
+   "command": "make provenance-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 28
+  },
+  {
+   "step": "frozen_gate",
+   "command": "make frozen-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 3
+  },
+  {
+   "step": "repro_v22",
+   "command": "make repro-v22",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 496
+  },
+  {
+   "step": "repro_pool_sample",
+   "command": "make repro-pool",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 25
+  },
+  {
+   "step": "export_check",
+   "command": "make export-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 30
+  },
+  {
+   "step": "realism_check",
+   "command": "make realism-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 251
+  },
+  {
+   "step": "missing_cells_plan_check",
+   "command": "uv run python scripts/v22_missing_cells.py plan --check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "missing_cells_backtest_check",
+   "command": "uv run python scripts/v22_missing_cells_backtest.py --check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "ci_final_head_check",
+   "command": "make ci-final-head-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 1
+  },
+  {
+   "step": "lane_check_tier",
+   "command": "make lane-check-tier",
+   "status": "failed",
+   "exit_code": 2,
+   "seconds": 110,
+   "log_tail": [
+    "lane check tier: FAILED `make owner-fp-endgame-orchestration-check` exit 1, expected 0",
+    "seed521-decision-consequence-check: 0 problem(s)",
+    "lane check tier: ok     `make seed521-decision-consequence-check` exit 0, expected 0",
+    "seed521 execution readiness: 0 problem(s)",
+    "lane check tier: ok     `make seed521-execution-readiness-check` exit 0, expected 0",
+    "w16 adversarial audit: ok (record current, rendering current, hosted evidence consistent, wording correction held)",
+    "lane check tier: ok     `make w16-adversarial-audit-check` exit 0, expected 0",
+    "owner decision dossier: results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json is not what the script writes now: run make owner-decision-dossier",
+    "lane check tier: FAILED `make owner-decision-dossier-check` exit 1, expected 0",
+    "posthoc h5 statistical deepening: committed outputs are current",
+    "lane check tier: ok     `make h5-statistical-check` exit 0, expected 0",
+    "publication evidence package: integrity ok \u2014 GitHub/HF only; no upload, credential or owner decision",
+    "lane check tier: ok     `make publication-evidence-package-check` exit 0, expected 0",
+    "lane check tier: receipt: RED at 56bc0c2b0ab4: 5 of 49 members: thirdparty-execution-proof-check, owner-fp-hf-endgame-check, owner-fp-execution-barrier-check, owner-fp-endgame-orchestration-check, owner-decision-dossier-check",
+    "make: *** [Makefile:939: lane-check-tier] Error 1"
+   ]
+  }
+ ],
+ "failing_tests": [
+  "tests.test_owner_decision_execution_dossier::test_fixedpoint_rehearsal_is_present_passing_and_byte_current",
+  "tests.test_owner_decision_execution_dossier::test_read_only_check_and_verify_pass_on_the_committed_files",
+  "tests.test_owner_external_evidence_deepening::test_committed_report_and_markdown_are_exactly_what_the_script_writes",
+  "tests.test_owner_external_evidence_deepening::test_read_only_check_and_verify_pass_on_committed_files",
+  "tests.test_owner_fp_endgame_orchestration::test_committed_orchestration_artifacts_are_current_and_machine_valid",
+  "tests.test_owner_fp_endgame_orchestration::test_generated_text_has_no_secret_shape_and_cli_simulations_never_authorize",
+  "tests.test_owner_fp_endgame_orchestration::test_operator_cards_are_placeholder_only_and_export_is_nonpromoting",
+  "tests.test_owner_fp_execution_barrier_harness::test_committed_harness_artifacts_are_current_and_machine_valid",
+  "tests.test_owner_fp_execution_barrier_harness::test_generated_text_has_no_secret_shape_and_action_boundary_is_all_false",
+  "tests.test_owner_fp_hf_endgame::test_check_and_verify_commands_are_read_only_and_current",
+  "tests.test_owner_fp_hf_endgame::test_committed_endgame_artifacts_are_current_and_machine_valid",
+  "tests.test_paper_preflight::test_figure_5_pdf_has_embedded_truetype_outlines_and_no_type3_font",
+  "tests.test_revenue_field_execution_deepening::test_the_cascade_report_is_what_the_script_writes_now",
+  "tests.test_revenue_field_execution_deepening::test_the_committed_files_are_what_the_script_writes_now",
+  "tests.test_thirdparty_execution_proof::test_check_cli_is_offline_green",
+  "tests.test_thirdparty_execution_proof::test_committed_proof_contract_is_deterministic_and_never_execution_evidence",
+  "tests.test_thirdparty_execution_proof::test_stale_or_overclaiming_committed_artifact_is_rejected",
+  "tests.test_w24_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds",
+  "tests.test_w25_ready_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds",
+  "tests.test_w26_needsfix_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds"
+ ],
+ "skipped_tests": [
+  {
+   "test": "tests.test_h5_wording_qualification::test_negative_control_a_pdf_phrase_that_is_not_in_the_pdf_is_reported",
+   "reason": "pdftotext is not on this machine"
+  },
+  {
+   "test": "tests.test_h5_wording_qualification::test_the_committed_pdf_carries_the_qualification",
+   "reason": "pdftotext is not on this machine: the PDF is not read here; make arxiv-check compares the committed PDF with the source"
+  }
+ ],
+ "steps_not_passed": [
+  "test",
+  "lane_check_tier"
+ ],
+ "all_steps_passed": false
+}

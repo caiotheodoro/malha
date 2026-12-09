@@ -1,0 +1,435 @@
+{
+ "what": "every validation step run separately at one commit; see scripts/ci_validate.py",
+ "decision": "D080",
+ "tier": "full",
+ "commit": "8b65b8aefdb464fdc5a67b14a90f276346dd94b1",
+ "validation_run_id": "ci-3866-1dff309ada71",
+ "content_tree_sha256": "f952dc8b4692fc2228e325dc0ea91842eeb85afb4bbfec44b192c717004d6092",
+ "content_tree_excludes": "results/ci/",
+ "tree_clean_before": true,
+ "tree_clean_after": true,
+ "changed_by_validation": [],
+ "runner": "github-actions",
+ "platform": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.35",
+ "cpu_count": 4,
+ "tmpdir": "inherited",
+ "omp_thread_limit": null,
+ "tools": {
+  "uv": "uv 0.13.13 (x86_64-unknown-linux-gnu)",
+  "python": "Python 3.12.16",
+  "tesseract": "tesseract 5.5.5",
+  "pdflatex": "pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian)",
+  "tectonic": null
+ },
+ "frozen_base": {
+  "ref": "hillclimb/w26-integrated-malha",
+  "commit": "537ea1fefc3de9433682fb43659dba851e30799f",
+  "role": "previous_integrated_head",
+  "source": "results/provenance/frozen_bases.json",
+  "source_sha256": "e8317c8e59fb1ca4f8c81b74b2036c2ec316a5e08e532533a895f689f9e82922",
+  "chain": [
+   {
+    "ref": "v22-exploratory-snapshot",
+    "wave": null,
+    "commit": "a2895a5a8d86ccd5c31f25150dc505c08bf1b916"
+   },
+   {
+    "ref": "hillclimb/w1-integrated-malha",
+    "wave": 1,
+    "commit": "3b2df2f7225ff9fdfdcab2ee9b226ca0f9f42f3d"
+   },
+   {
+    "ref": "hillclimb/w2-integrated-malha",
+    "wave": 2,
+    "commit": "228bb9ba1f6188eb448eed162196e152d4835141"
+   },
+   {
+    "ref": "hillclimb/w3-integrated-malha",
+    "wave": 3,
+    "commit": "556a5f2300a080e75dabcd0ddef6829dfb1ccc2b"
+   },
+   {
+    "ref": "hillclimb/w4-integrated-malha",
+    "wave": 4,
+    "commit": "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110"
+   },
+   {
+    "ref": "hillclimb/w5-integrated-malha",
+    "wave": 5,
+    "commit": "63b2218015b03542151aa6bbfb99f6e7f34398f3"
+   },
+   {
+    "ref": "hillclimb/w6-integrated-malha",
+    "wave": 6,
+    "commit": "771203d0e14e71ac3329ca29db19bd8dd5f75b2d"
+   },
+   {
+    "ref": "hillclimb/w7-integrated-malha",
+    "wave": 7,
+    "commit": "89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a"
+   },
+   {
+    "ref": "hillclimb/w8-integrated-malha",
+    "wave": 8,
+    "commit": "105bd1d23a34f2f1c70e3432e164fea6f81a737d"
+   },
+   {
+    "ref": "hillclimb/w9-integrated-malha",
+    "wave": 9,
+    "commit": "5cb5770d2aeb0003cd34e9c4257e9428d1a2300d"
+   },
+   {
+    "ref": "hillclimb/w10-integrated-malha",
+    "wave": 10,
+    "commit": "4a2db80b694dd805957937721182a8b0f09c7719"
+   },
+   {
+    "ref": "hillclimb/w11-integrated-malha",
+    "wave": 11,
+    "commit": "bdb6ac6ef2b273ad3c5ab32e63bef57b4aecd80c"
+   },
+   {
+    "ref": "hillclimb/w12-integrated-malha",
+    "wave": 12,
+    "commit": "62cec51bc672fddd502334ccdcef64a147e90898"
+   },
+   {
+    "ref": "hillclimb/w13-integrated-malha",
+    "wave": 13,
+    "commit": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8"
+   },
+   {
+    "ref": "hillclimb/w14-integrated-malha",
+    "wave": 14,
+    "commit": "fb33f4917dcae57e57dde80903ae62dcb063365a"
+   },
+   {
+    "ref": "hillclimb/w15-integrated-malha",
+    "wave": 15,
+    "commit": "00df87dc626cf1664900e883d12614b96ff67a0e"
+   },
+   {
+    "ref": "hillclimb/w16-integrated-malha",
+    "wave": 16,
+    "commit": "b881778410975b6e172cf2c6d17b8ab668ac1cb4"
+   },
+   {
+    "ref": "hillclimb/w17-integrated-malha",
+    "wave": 17,
+    "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495"
+   },
+   {
+    "ref": "hillclimb/w18-integrated-malha",
+    "wave": 18,
+    "commit": "911a404e1a251889a5eb555436d31235933eef99"
+   },
+   {
+    "ref": "hillclimb/w19-integrated-malha",
+    "wave": 19,
+    "commit": "12434422b230c4c2fd244ee0775c91ddc9e9e42e"
+   },
+   {
+    "ref": "hillclimb/w20-integrated-malha",
+    "wave": 20,
+    "commit": "d05f21e5daa9a988e6922c06ee51b2946735e984"
+   },
+   {
+    "ref": "hillclimb/w21-integrated-malha",
+    "wave": 21,
+    "commit": "16671503b1ac61336ab27584fafa1973010d8dcc"
+   },
+   {
+    "ref": "hillclimb/w22-integrated-malha",
+    "wave": 22,
+    "commit": "76a3876505b24e3b76c41c9696735d62ab21eb9f"
+   },
+   {
+    "ref": "hillclimb/w23-integrated-malha",
+    "wave": 23,
+    "commit": "811a912bd6594648034bf5be738e4c2973ff6bb4"
+   },
+   {
+    "ref": "hillclimb/w24-integrated-malha",
+    "wave": 24,
+    "commit": "b19087098e62f84b787a640edf77c242f09b812b"
+   },
+   {
+    "ref": "hillclimb/w25-integrated-malha",
+    "wave": 25,
+    "commit": "888beb69f653aeb1b3b4a30112df14af17df563c"
+   },
+   {
+    "ref": "hillclimb/w26-integrated-malha",
+    "wave": 26,
+    "commit": "537ea1fefc3de9433682fb43659dba851e30799f"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "step": "lint",
+   "command": "make lint",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "test",
+   "command": "uv run pytest --junitxml=results/generated/ci/logs/junit.xml",
+   "status": "failed",
+   "exit_code": 1,
+   "seconds": 1116,
+   "log_tail": [
+    "            'owning_d338_entry_present': True,",
+    "            'shared_path_count_discrepancy_reading': \"the verifier says 14 shared non-decision paths; this audit's stated \"",
+    "            'net-diff method recomputes 13, so the exact count/method is a '",
+    "            'reporting blemish while the overlap qualification itself remains '",
+    "            'corroborated',",
+    "            'shared_path_count_discrepancy_visible': True,",
+    "            'verifier_names_cutoff_stale_report_handling': True,",
+    "            'verifier_names_job_aware_misclassification': True,",
+    "            'verifier_numbered_item_count': 13,",
+    "        },",
+    "        'what': 'hostile audit of wave-25 ready integration/verifier evidence, '",
+    "        'terminal-green cutoff handling, overlap, boundaries and job-aware run '",
+    "        'classification',",
+    "    }",
+    "36 failed, 3331 passed in 1115.11s (0:18:35)"
+   ],
+   "tests": {
+    "collected": 3367,
+    "passed": 3331,
+    "failed": [
+     "tests.test_external_replication_endgame::test_check_cli_is_offline_green",
+     "tests.test_external_replication_endgame::test_committed_endgame_artifacts_are_deterministic_and_keep_the_exact_negative_state",
+     "tests.test_external_replication_endgame::test_stale_or_overclaiming_committed_artifact_is_rejected",
+     "tests.test_hf_builder_cascade::test_committed_cascade_receipt_is_the_current_fixed_point",
+     "tests.test_hf_offline_proof::test_check_refuses_a_forged_receipt_stale_builders_and_a_dropped_residual",
+     "tests.test_hf_offline_proof::test_committed_receipt_holds_and_its_rows_are_the_ones_this_checkout_gives",
+     "tests.test_owner_decision_execution_dossier::test_committed_report_and_rendering_are_exactly_what_the_script_writes",
+     "tests.test_owner_decision_execution_dossier::test_fixedpoint_rehearsal_is_present_passing_and_byte_current",
+     "tests.test_owner_decision_execution_dossier::test_read_only_check_and_verify_pass_on_the_committed_files",
+     "tests.test_owner_external_evidence_deepening::test_committed_report_and_markdown_are_exactly_what_the_script_writes",
+     "tests.test_owner_external_evidence_deepening::test_read_only_check_and_verify_pass_on_committed_files",
+     "tests.test_owner_operator_evidence_packet::test_committed_packet_and_markdown_are_exactly_what_the_script_writes",
+     "tests.test_owner_operator_evidence_packet::test_read_only_check_and_verify_pass_on_committed_files",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[0]",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[1]",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[2]",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[3]",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[4]",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[5]",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[6]",
+     "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[W14_CLOSING.md]",
+     "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[docs/results/ci/W14_CLOSING.md]",
+     "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/CI/W14_CLOSING.md]",
+     "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/ci.md]",
+     "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/ci_notes/W14_CLOSING.md]",
+     "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/release/W14_CLOSING.md]",
+     "tests.test_revenue_field_decision_deepening::test_no_rebuild_and_no_edit_of_the_report_makes_such_a_record_pass",
+     "tests.test_revenue_field_decision_deepening::test_records_of_later_closing_orders_do_not_move_the_census",
+     "tests.test_revenue_field_decision_deepening::test_the_census_does_not_depend_on_the_order_files_are_listed_or_added",
+     "tests.test_revenue_field_decision_deepening::test_the_census_of_the_report_is_this_trees",
+     "tests.test_revenue_field_decision_deepening::test_the_closing_order_of_wave_13_did_not_move_the_census",
+     "tests.test_revenue_field_decision_deepening::test_the_committed_files_are_the_renderings_and_the_inputs_are_unchanged",
+     "tests.test_revenue_field_execution_deepening::test_the_cascade_report_is_what_the_script_writes_now",
+     "tests.test_thirdparty_w21_readiness::test_check_cli_is_offline_green",
+     "tests.test_thirdparty_w21_readiness::test_wave21_packet_is_deterministic_current_target_readiness_only",
+     "tests.test_w25_ready_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds"
+    ],
+    "errors": [],
+    "skipped": [],
+    "messages": {
+     "tests.test_external_replication_endgame::test_committed_endgame_artifacts_are_deterministic_and_keep_the_exact_negative_state": "AssertionError: assert ['stale gener...ENDGAME.json'] == []\n  \n  Left contains one more item: 'stale generated endgame file EXTERNAL_REPLICATION_ENDGAME.json'\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'stale generated endgame file EXTERNAL_REPLICATION_ENDGAME.json',\n  + ]",
+     "tests.test_external_replication_endgame::test_check_cli_is_offline_green": "AssertionError: external_replication_endgame check: stale generated endgame file EXTERNAL_REPLICATION_ENDGAME.json\n  \nassert 1 == 0\n +  where 1 = CompletedProcess(args=['<repo>/.venv/bin/python', '<repo>/scripts/extern...dout='', stderr='external_replication_endgame check: stale generated endgame file EXTERNAL_REPLICATION_ENDGAME.json\\n').returncode",
+     "tests.test_external_replication_endgame::test_stale_or_overclaiming_committed_artifact_is_rejected": "AssertionError: assert ['stale gener...ENDGAME.json'] == []\n  \n  Left contains one more item: 'stale generated endgame file EXTERNAL_REPLICATION_ENDGAME.json'\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'stale generated endgame file EXTERNAL_REPLICATION_ENDGAME.json',\n  + ]",
+     "tests.test_hf_builder_cascade::test_committed_cascade_receipt_is_the_current_fixed_point": "AssertionError: assert ['the final s...t scan gives'] == []\n  \n  Left contains 2 more items, first extra item: 'the final scan is stale: builders, proof artifacts, this cascade script or their checks moved'\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'the final scan is stale: builders, proof artifacts, this cascade script '\n  +     'or their checks moved',",
+     "tests.test_hf_offline_proof::test_committed_receipt_holds_and_its_rows_are_the_ones_this_checkout_gives": "assert ['builder scr...fline-proof`'] == []\n  \n  Left contains one more item: \"builder scripts changed since the measurement: ['scripts/release_ordering.py']; rerun `make hf-offline-proof`\"\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'builder scripts changed since the measurement: '\n  +     \"['scripts/release_ordering.py']; rerun `make hf-offline-proof`\",\n",
+     "tests.test_hf_offline_proof::test_check_refuses_a_forged_receipt_stale_builders_and_a_dropped_residual": "AssertionError: assert 'builder scri...ffline-proof`' == ''\n  \n  + builder scripts changed since the measurement: ['scripts/release_ordering.py']; rerun `make hf-offline-proof`",
+     "tests.test_owner_decision_execution_dossier::test_read_only_check_and_verify_pass_on_the_committed_files": "AssertionError: assert ['results/own...sion-dossier'] == []\n  \n  Left contains 2 more items, first extra item: 'results/owner_decision_execution_dossier/DOSSIER.json is not what the script writes now: run make owner-decision-dossier'\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'results/owner_decision_execution_dossier/DOSSIER.json is not what the '\n  +    ",
+     "tests.test_owner_decision_execution_dossier::test_committed_report_and_rendering_are_exactly_what_the_script_writes": "assert '{\\n \"_note\":...ify\"\\n }\\n}\\n' == '{\\n \"_note\":...ify\"\\n }\\n}\\n'\n  \n  Skipping 4655 identical leading characters in diff, use -v to show\n  Skipping 121841 identical trailing characters in diff, use -v to show\n  - kefile\": \"f53c53f6b26dae4916ea1c499f096afa9706ed8c5f0cc05abea835bd2b89df6a\",\n  + kefile\": \"1b5bb0f9e15a5a1456f5f3bfeee5827c7c69d030690764a8b36d0c3728d77ebc\",\n      \"docs/HF_UPLOAD_",
+     "tests.test_owner_decision_execution_dossier::test_fixedpoint_rehearsal_is_present_passing_and_byte_current": "assert '{\\n \"_schema...n  }\\n }\\n}\\n' == '{\\n \"_schema...n  }\\n }\\n}\\n'\n  \n  Skipping 164 identical leading characters in diff, use -v to show\n  Skipping 1663 identical trailing characters in diff, use -v to show\n  - sha256\": \"662f89c465eb31a2a4b2015ff8f2efaad5d9105bde64fa610d588284a1571c82\",\n  -   \"after_stable_control_sha256\": \"44d6dec98e5a7679c4303a730732d5762806627b8cf040eb8c046b2c5e81bb1f\",\n[",
+     "tests.test_owner_external_evidence_deepening::test_read_only_check_and_verify_pass_on_committed_files": "AssertionError: assert ['results/own...sion-dossier'] == []\n  \n  Left contains 2 more items, first extra item: 'results/owner_decision_execution_dossier/DOSSIER.json is stale: run make owner-decision-dossier before trusting the operator packet'\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'results/owner_decision_execution_dossier/DOSSIER.json is stale: run ",
+     "tests.test_owner_external_evidence_deepening::test_committed_report_and_markdown_are_exactly_what_the_script_writes": "assert '{\\n \"_note\":....py\"\\n }\\n}\\n' == '{\\n \"_note\":....py\"\\n }\\n}\\n'\n  \n  Skipping 490504 identical leading characters in diff, use -v to show\n  Skipping 21935 identical trailing characters in diff, use -v to show\n  - sha256\": \"3cd5af093768c26d51c12910efda99fcac175e7a90c20a364a44c4e28fe9bf1d\",\n  + sha256\": \"7009d00c393bd8de65f0d0ebdeff0c71c389cabd6fd95716803f0eb7c463ff95\",\n      \"cur",
+     "tests.test_owner_operator_evidence_packet::test_read_only_check_and_verify_pass_on_committed_files": "AssertionError: assert ['results/own...sion-dossier'] == []\n  \n  Left contains 2 more items, first extra item: 'results/owner_decision_execution_dossier/DOSSIER.json is stale: run make owner-decision-dossier before trusting the operator packet'\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'results/owner_decision_execution_dossier/DOSSIER.json is stale: run ",
+     "tests.test_owner_operator_evidence_packet::test_committed_packet_and_markdown_are_exactly_what_the_script_writes": "assert '{\\n \"_note\":....py\"\\n }\\n}\\n' == '{\\n \"_note\":....py\"\\n }\\n}\\n'\n  \n  Skipping 24922 identical leading characters in diff, use -v to show\n  Skipping 144972 identical trailing characters in diff, use -v to show\n  - sha256\": \"6a720def38d9c3c073815353600e9278d8dee76b9edc406d1e496ecd9aad35d4\",\n  + sha256\": \"74f5a5622c22adb2416b717d992b582ebf9e66a1791730d1b2295955ce3cc87a\",\n[+3254 more lines; fu",
+     "tests.test_revenue_field_decision_deepening::test_the_committed_files_are_the_renderings_and_the_inputs_are_unchanged": "assert ['the census ...on this tree'] == []\n  \n  Left contains 2 more items, first extra item: \"the census of results/revenue_field_deepening/deepening.json is not this tree's (rebuild: make revenue-field-deepening): prose.prose_files_read: 643 in the report, 644 on this tree\"\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'the census of results/revenue_field",
+     "tests.test_revenue_field_decision_deepening::test_the_census_of_the_report_is_this_trees": "assert ['the census ...on this tree'] == []\n  \n  Left contains 2 more items, first extra item: \"the census of results/revenue_field_deepening/deepening.json is not this tree's (rebuild: make revenue-field-deepening): prose.prose_files_read: 643 in the report, 644 on this tree\"\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'the census of results/revenue_field",
+     "tests.test_revenue_field_decision_deepening::test_the_closing_order_of_wave_13_did_not_move_the_census": "AssertionError: assert {'suffixes': ...s', ...}, ...} == {'suffixes': ...s', ...}, ...}\n  \n  Omitting 8 identical items, use -vv to show\n  Differing items:\n  {'prose_files_read': 644} != {'prose_files_read': 643}\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    {\n        'suffixes': [\n            '.md',\n            '.tex',\n            '.txt',\n            '.cff',\n        ],\n  - ",
+     "tests.test_revenue_field_decision_deepening::test_records_of_later_closing_orders_do_not_move_the_census": "AssertionError: assert {'suffixes': ...s', ...}, ...} == {'suffixes': ...s', ...}, ...}\n  \n  Omitting 8 identical items, use -vv to show\n  Differing items:\n  {'prose_files_read': 644} != {'prose_files_read': 643}\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    {\n        'suffixes': [\n            '.md',\n            '.tex',\n            '.txt',\n            '.cff',\n        ],\n  - ",
+     "tests.test_revenue_field_decision_deepening::test_the_census_does_not_depend_on_the_order_files_are_listed_or_added": "AssertionError: assert 645 == (643 + 1)\n +  where 1 = len({'docs/W14_A_LANE_DOCUMENT.md': '# a record\\n\\nNothing here is about the two figures.\\n'})",
+     "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/ci.md]": "assert 645 == (643 + 1)",
+     "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/ci_notes/W14_CLOSING.md]": "assert 645 == (643 + 1)",
+     "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[docs/results/ci/W14_CLOSING.md]": "assert 645 == (643 + 1)",
+     "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/CI/W14_CLOSING.md]": "assert 645 == (643 + 1)",
+     "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/release/W14_CLOSING.md]": "assert 645 == (643 + 1)",
+     "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[W14_CLOSING.md]": "assert 645 == (643 + 1)",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[0]": "AssertionError: assert {'suffixes': ...s', ...}, ...} == {'suffixes': ...s', ...}, ...}\n  \n  Omitting 8 identical items, use -vv to show\n  Differing items:\n  {'prose_files_read': 644} != {'prose_files_read': 643}\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    {\n        'suffixes': [\n            '.md',\n            '.tex',\n            '.txt',\n            '.cff',\n        ],\n  - ",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[1]": "AssertionError: assert {'suffixes': ...s', ...}, ...} == {'suffixes': ...s', ...}, ...}\n  \n  Omitting 8 identical items, use -vv to show\n  Differing items:\n  {'prose_files_read': 644} != {'prose_files_read': 643}\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    {\n        'suffixes': [\n            '.md',\n            '.tex',\n            '.txt',\n            '.cff',\n        ],\n  - ",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[2]": "AssertionError: assert {'suffixes': ...s', ...}, ...} == {'suffixes': ...s', ...}, ...}\n  \n  Omitting 8 identical items, use -vv to show\n  Differing items:\n  {'prose_files_read': 644} != {'prose_files_read': 643}\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    {\n        'suffixes': [\n            '.md',\n            '.tex',\n            '.txt',\n            '.cff',\n        ],\n  - ",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[3]": "AssertionError: assert {'suffixes': ...s', ...}, ...} == {'suffixes': ...s', ...}, ...}\n  \n  Omitting 8 identical items, use -vv to show\n  Differing items:\n  {'prose_files_read': 644} != {'prose_files_read': 643}\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    {\n        'suffixes': [\n            '.md',\n            '.tex',\n            '.txt',\n            '.cff',\n        ],\n  - ",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[4]": "AssertionError: assert {'suffixes': ...s', ...}, ...} == {'suffixes': ...s', ...}, ...}\n  \n  Omitting 8 identical items, use -vv to show\n  Differing items:\n  {'prose_files_read': 644} != {'prose_files_read': 643}\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    {\n        'suffixes': [\n            '.md',\n            '.tex',\n            '.txt',\n            '.cff',\n        ],\n  - ",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[5]": "AssertionError: assert {'suffixes': ...s', ...}, ...} == {'suffixes': ...s', ...}, ...}\n  \n  Omitting 8 identical items, use -vv to show\n  Differing items:\n  {'prose_files_read': 644} != {'prose_files_read': 643}\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    {\n        'suffixes': [\n            '.md',\n            '.tex',\n            '.txt',\n            '.cff',\n        ],\n  - ",
+     "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[6]": "AssertionError: assert {'suffixes': ...s', ...}, ...} == {'suffixes': ...s', ...}, ...}\n  \n  Omitting 8 identical items, use -vv to show\n  Differing items:\n  {'prose_files_read': 644} != {'prose_files_read': 643}\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    {\n        'suffixes': [\n            '.md',\n            '.tex',\n            '.txt',\n            '.cff',\n        ],\n  - ",
+     "tests.test_revenue_field_decision_deepening::test_no_rebuild_and_no_edit_of_the_report_makes_such_a_record_pass": "assert ['results/ci/...on this tree'] == ['results/ci/...es not count']\n  \n  Left contains 2 more items, first extra item: \"the census of results/revenue_field_deepening/deepening.json is not this tree's (rebuild: make revenue-field-deepening): prose.prose_files_read: 643 in the report, 644 on this tree\"\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    [\n        'results/ci/W14",
+     "tests.test_revenue_field_execution_deepening::test_the_cascade_report_is_what_the_script_writes_now": "AssertionError: assert ['results/rev...g, execution'] == []\n  \n  Left contains 2 more items, first extra item: 'results/revenue_field_cascade/cascade.json is not what the script writes now'\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'results/revenue_field_cascade/cascade.json is not what the script writes '\n  +     'now',\n  +     'cascade artifacts requir",
+     "tests.test_thirdparty_w21_readiness::test_wave21_packet_is_deterministic_current_target_readiness_only": "AssertionError: assert ['stale gener...ADINESS.json'] == []\n  \n  Left contains one more item: 'stale generated wave-21 readiness file THIRD_PARTY_REPLICATION_READINESS.json'\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'stale generated wave-21 readiness file '\n  +     'THIRD_PARTY_REPLICATION_READINESS.json',\n  + ]",
+     "tests.test_thirdparty_w21_readiness::test_check_cli_is_offline_green": "AssertionError: thirdparty_w21_readiness check: stale generated wave-21 readiness file THIRD_PARTY_REPLICATION_READINESS.json\n  \nassert 1 == 0\n +  where 1 = CompletedProcess(args=['<repo>/.venv/bin/python', '<repo>/scripts/thirdp...derr='thirdparty_w21_readiness check: stale generated wave-21 readiness file THIRD_PARTY_REPLICATION_READINESS.json\\n').returncode",
+     "tests.test_w25_ready_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds": "assert {'accepted_la...: 'D346', ...} == {'accepted_la...: 'D346', ...}\n  \n  Omitting 16 identical items, use -vv to show\n  Differing items:\n[+871 more lines; full report in element text]"
+    }
+   }
+  },
+  {
+   "step": "privacy_gate",
+   "command": "make privacy-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 19
+  },
+  {
+   "step": "provenance_gate",
+   "command": "make provenance-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 15
+  },
+  {
+   "step": "frozen_gate",
+   "command": "make frozen-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 2
+  },
+  {
+   "step": "repro_v22",
+   "command": "make repro-v22",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 298
+  },
+  {
+   "step": "repro_pool_sample",
+   "command": "make repro-pool",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 18
+  },
+  {
+   "step": "export_check",
+   "command": "make export-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 20
+  },
+  {
+   "step": "realism_check",
+   "command": "make realism-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 160
+  },
+  {
+   "step": "missing_cells_plan_check",
+   "command": "uv run python scripts/v22_missing_cells.py plan --check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "missing_cells_backtest_check",
+   "command": "uv run python scripts/v22_missing_cells_backtest.py --check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "ci_final_head_check",
+   "command": "make ci-final-head-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "lane_check_tier",
+   "command": "make lane-check-tier",
+   "status": "failed",
+   "exit_code": 2,
+   "seconds": 63,
+   "log_tail": [
+    "seed521-decision-consequence-check: 0 problem(s)",
+    "lane check tier: ok     `make seed521-decision-consequence-check` exit 0, expected 0",
+    "seed521 execution readiness: 0 problem(s)",
+    "lane check tier: ok     `make seed521-execution-readiness-check` exit 0, expected 0",
+    "w16 adversarial audit: ok (record current, rendering current, hosted evidence consistent, wording correction held)",
+    "lane check tier: ok     `make w16-adversarial-audit-check` exit 0, expected 0",
+    "owner decision dossier: results/owner_decision_execution_dossier/DOSSIER.json is not what the script writes now: run make owner-decision-dossier",
+    "owner decision dossier: results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json is not what the script writes now: run make owner-decision-dossier",
+    "lane check tier: FAILED `make owner-decision-dossier-check` exit 1, expected 0",
+    "posthoc h5 statistical deepening: committed outputs are current",
+    "lane check tier: ok     `make h5-statistical-check` exit 0, expected 0",
+    "publication evidence package: integrity ok \u2014 GitHub/HF only; no upload, credential or owner decision",
+    "lane check tier: ok     `make publication-evidence-package-check` exit 0, expected 0",
+    "lane check tier: receipt: RED at 8b65b8aefdb4: 3 of 49 members: thirdparty-w21-readiness-check, external-replication-endgame-check, owner-decision-dossier-check",
+    "make: *** [Makefile:939: lane-check-tier] Error 1"
+   ]
+  },
+  {
+   "step": "arxiv_check",
+   "command": "make arxiv-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 9
+  },
+  {
+   "step": "paper_preflight_check",
+   "command": "make paper-preflight-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 3
+  }
+ ],
+ "failing_tests": [
+  "tests.test_external_replication_endgame::test_check_cli_is_offline_green",
+  "tests.test_external_replication_endgame::test_committed_endgame_artifacts_are_deterministic_and_keep_the_exact_negative_state",
+  "tests.test_external_replication_endgame::test_stale_or_overclaiming_committed_artifact_is_rejected",
+  "tests.test_hf_builder_cascade::test_committed_cascade_receipt_is_the_current_fixed_point",
+  "tests.test_hf_offline_proof::test_check_refuses_a_forged_receipt_stale_builders_and_a_dropped_residual",
+  "tests.test_hf_offline_proof::test_committed_receipt_holds_and_its_rows_are_the_ones_this_checkout_gives",
+  "tests.test_owner_decision_execution_dossier::test_committed_report_and_rendering_are_exactly_what_the_script_writes",
+  "tests.test_owner_decision_execution_dossier::test_fixedpoint_rehearsal_is_present_passing_and_byte_current",
+  "tests.test_owner_decision_execution_dossier::test_read_only_check_and_verify_pass_on_the_committed_files",
+  "tests.test_owner_external_evidence_deepening::test_committed_report_and_markdown_are_exactly_what_the_script_writes",
+  "tests.test_owner_external_evidence_deepening::test_read_only_check_and_verify_pass_on_committed_files",
+  "tests.test_owner_operator_evidence_packet::test_committed_packet_and_markdown_are_exactly_what_the_script_writes",
+  "tests.test_owner_operator_evidence_packet::test_read_only_check_and_verify_pass_on_committed_files",
+  "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[0]",
+  "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[1]",
+  "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[2]",
+  "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[3]",
+  "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[4]",
+  "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[5]",
+  "tests.test_revenue_field_decision_deepening::test_a_closing_record_that_names_the_revenue_fails_and_is_listed[6]",
+  "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[W14_CLOSING.md]",
+  "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[docs/results/ci/W14_CLOSING.md]",
+  "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/CI/W14_CLOSING.md]",
+  "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/ci.md]",
+  "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/ci_notes/W14_CLOSING.md]",
+  "tests.test_revenue_field_decision_deepening::test_a_path_that_only_looks_like_the_slot_is_counted[results/release/W14_CLOSING.md]",
+  "tests.test_revenue_field_decision_deepening::test_no_rebuild_and_no_edit_of_the_report_makes_such_a_record_pass",
+  "tests.test_revenue_field_decision_deepening::test_records_of_later_closing_orders_do_not_move_the_census",
+  "tests.test_revenue_field_decision_deepening::test_the_census_does_not_depend_on_the_order_files_are_listed_or_added",
+  "tests.test_revenue_field_decision_deepening::test_the_census_of_the_report_is_this_trees",
+  "tests.test_revenue_field_decision_deepening::test_the_closing_order_of_wave_13_did_not_move_the_census",
+  "tests.test_revenue_field_decision_deepening::test_the_committed_files_are_the_renderings_and_the_inputs_are_unchanged",
+  "tests.test_revenue_field_execution_deepening::test_the_cascade_report_is_what_the_script_writes_now",
+  "tests.test_thirdparty_w21_readiness::test_check_cli_is_offline_green",
+  "tests.test_thirdparty_w21_readiness::test_wave21_packet_is_deterministic_current_target_readiness_only",
+  "tests.test_w25_ready_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds"
+ ],
+ "skipped_tests": [],
+ "steps_not_passed": [
+  "test",
+  "lane_check_tier"
+ ],
+ "all_steps_passed": false
+}

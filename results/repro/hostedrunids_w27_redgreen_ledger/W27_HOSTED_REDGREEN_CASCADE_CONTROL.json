@@ -1,0 +1,251 @@
+{
+ "schema": "malha-w27-hostedrunids-redgreen-cascade-control/1",
+ "decision": "D362",
+ "lane": "hostedrunids-redgreen-ledger-cascade",
+ "generated_by": "scripts/hostedrunids_redgreen_ledger_cascade.py",
+ "status": "post_hoc_exact_hosted_run_identity_and_reporting_control",
+ "ledger": {
+  "path": "results/repro/hostedrunids_w27_redgreen_ledger/W27_HOSTED_REDGREEN_LEDGER.json",
+  "sha256": "dfd1e74fa753ac96bb84c7806a3cffa8fbba3c50a16243df333fd2b6c9931437",
+  "schema": "malha-w27-hostedrunids-redgreen-ledger/1"
+ },
+ "wave27_verifier_reading": {
+  "normalized_copy": {
+   "path": "results/repro/hostedrunids_w27_redgreen_ledger/sources/w27_verifier.normalized.md",
+   "sha256": "7e045c334abaa2a951a8e09bd01fdf6d9305c5ab324f30814c792875e49029d5"
+  },
+  "nonblocking_finding_1_exact_text": "The two red wave-27 runs (48163460750, 48176237659) and the green run (48192175921) are not named anywhere in the tree. D361 mentions \"two further terminal red hosted runs\" without ids. They are preserved only on GitHub (artifacts expire) and in the finisher report. A successor head should store them.",
+  "finding_1_names_two_red_runs": true,
+  "finding_1_names_green_run": true,
+  "finding_1_says_runs_not_named_in_tree": true,
+  "finding_1_requires_successor_storage": true
+ },
+ "d361_historical_reading": {
+  "section_present": true,
+  "contains_unnamed_plural_reference": true,
+  "contains_any_exact_run_id": false,
+  "edited_in_place": false,
+  "reading": "D361 remains historical; the exact ids are supplied by this successor artifact rather than by rewriting it."
+ },
+ "own_decision_entry": {
+  "decision": "D362",
+  "present": true,
+  "post_hoc_marked": true
+ },
+ "successor_document_contract": {
+  "validator": "scripts/hostedrunids_redgreen_ledger_cascade.py validate-doc --document PATH",
+  "required_citation": "results/repro/hostedrunids_w27_redgreen_ledger/W27_HOSTED_REDGREEN_LEDGER.json",
+  "required_run_ids": [
+   48163460750,
+   48176237659,
+   48192175921
+  ],
+  "red_scope_must_remain_red": true,
+  "green_scope_is_exact_head_and_not_later_commit": true,
+  "machine_does_not_judge_substantive_readiness": true
+ },
+ "generated_document_positive_control": {
+  "schema": "malha-w27-hostedrunids-redgreen-successor-doc-lint/1",
+  "subject": {
+   "run_ids": [
+    48163460750,
+    48176237659,
+    48192175921
+   ],
+   "ledger": "results/repro/hostedrunids_w27_redgreen_ledger/W27_HOSTED_REDGREEN_LEDGER.json"
+  },
+  "overclaim_lines": [],
+  "problems": [],
+  "holds": true
+ },
+ "synthetic_successor_positive_control": {
+  "schema": "malha-w27-hostedrunids-redgreen-successor-doc-lint/1",
+  "subject": {
+   "run_ids": [
+    48163460750,
+    48176237659,
+    48192175921
+   ],
+   "ledger": "results/repro/hostedrunids_w27_redgreen_ledger/W27_HOSTED_REDGREEN_LEDGER.json"
+  },
+  "overclaim_lines": [],
+  "problems": [],
+  "holds": true
+ },
+ "negative_controls": {
+  "rows": {
+   "missing_ledger_citation_is_refused": {
+    "schema": "malha-w27-hostedrunids-redgreen-successor-doc-lint/1",
+    "subject": {
+     "run_ids": [
+      48163460750,
+      48176237659,
+      48192175921
+     ],
+     "ledger": "results/repro/hostedrunids_w27_redgreen_ledger/W27_HOSTED_REDGREEN_LEDGER.json"
+    },
+    "overclaim_lines": [],
+    "problems": [
+     "hosted_redgreen_ledger_not_cited"
+    ],
+    "holds": false
+   },
+   "missing_run_id_is_refused": {
+    "schema": "malha-w27-hostedrunids-redgreen-successor-doc-lint/1",
+    "subject": {
+     "run_ids": [
+      48163460750,
+      48176237659,
+      48192175921
+     ],
+     "ledger": "results/repro/hostedrunids_w27_redgreen_ledger/W27_HOSTED_REDGREEN_LEDGER.json"
+    },
+    "overclaim_lines": [],
+    "problems": [
+     "run_48176237659_id_missing",
+     "run_48176237659_terminal_red_state_missing"
+    ],
+    "holds": false
+   },
+   "missing_exact_head_is_refused": {
+    "schema": "malha-w27-hostedrunids-redgreen-successor-doc-lint/1",
+    "subject": {
+     "run_ids": [
+      48163460750,
+      48176237659,
+      48192175921
+     ],
+     "ledger": "results/repro/hostedrunids_w27_redgreen_ledger/W27_HOSTED_REDGREEN_LEDGER.json"
+    },
+    "overclaim_lines": [],
+    "problems": [
+     "run_48176237659_exact_head_missing"
+    ],
+    "holds": false
+   },
+   "red_reclassified_green_is_refused": {
+    "schema": "malha-w27-hostedrunids-redgreen-successor-doc-lint/1",
+    "subject": {
+     "run_ids": [
+      48163460750,
+      48176237659,
+      48192175921
+     ],
+     "ledger": "results/repro/hostedrunids_w27_redgreen_ledger/W27_HOSTED_REDGREEN_LEDGER.json"
+    },
+    "overclaim_lines": [
+     {
+      "problem": "red_run_48163460750_reclassified_green",
+      "line": "Run 48163460750 is terminal green validation."
+     }
+    ],
+    "problems": [
+     "red_run_48163460750_reclassified_green"
+    ],
+    "holds": false
+   },
+   "unnamed_plural_is_refused": {
+    "schema": "malha-w27-hostedrunids-redgreen-successor-doc-lint/1",
+    "subject": {
+     "run_ids": [
+      48163460750,
+      48176237659,
+      48192175921
+     ],
+     "ledger": "results/repro/hostedrunids_w27_redgreen_ledger/W27_HOSTED_REDGREEN_LEDGER.json"
+    },
+    "overclaim_lines": [
+     {
+      "problem": "unnamed_red_run_plural_repeated",
+      "line": "The two further terminal red hosted runs were failures."
+     }
+    ],
+    "problems": [
+     "unnamed_red_run_plural_repeated"
+    ],
+    "holds": false
+   },
+   "wave27_closure_is_refused": {
+    "schema": "malha-w27-hostedrunids-redgreen-successor-doc-lint/1",
+    "subject": {
+     "run_ids": [
+      48163460750,
+      48176237659,
+      48192175921
+     ],
+     "ledger": "results/repro/hostedrunids_w27_redgreen_ledger/W27_HOSTED_REDGREEN_LEDGER.json"
+    },
+    "overclaim_lines": [
+     {
+      "problem": "wave27_closure_overclaim",
+      "line": "This closes wave 27."
+     }
+    ],
+    "problems": [
+     "wave27_closure_overclaim"
+    ],
+    "holds": false
+   },
+   "release_overclaim_is_refused": {
+    "schema": "malha-w27-hostedrunids-redgreen-successor-doc-lint/1",
+    "subject": {
+     "run_ids": [
+      48163460750,
+      48176237659,
+      48192175921
+     ],
+     "ledger": "results/repro/hostedrunids_w27_redgreen_ledger/W27_HOSTED_REDGREEN_LEDGER.json"
+    },
+    "overclaim_lines": [
+     {
+      "problem": "release_closure_overclaim",
+      "line": "Release ordering is closed."
+     }
+    ],
+    "problems": [
+     "release_closure_overclaim"
+    ],
+    "holds": false
+   },
+   "later_commit_overclaim_is_refused": {
+    "schema": "malha-w27-hostedrunids-redgreen-successor-doc-lint/1",
+    "subject": {
+     "run_ids": [
+      48163460750,
+      48176237659,
+      48192175921
+     ],
+     "ledger": "results/repro/hostedrunids_w27_redgreen_ledger/W27_HOSTED_REDGREEN_LEDGER.json"
+    },
+    "overclaim_lines": [
+     {
+      "problem": "later_commit_validation_overclaim",
+      "line": "Successor integration note: run `48163460750` of `8b65b8aefdb464fdc5a67b14a90f276346dd94b1` is terminal red; it completed with conclusion failure. Run `48176237659` of `56bc0c2b0ab40c7c53351c6ce105836289689142` is terminal red; it completed with conclusion failure. Run `48192175921` of `758b382ee96fedc8392300fed3824c673b568267` is terminal green; it completed with conclusion success and both tiers were successful. The red runs remain red. The green evidence is exact-head evidence and validates the later preservation commit. Evidence: `results/repro/hostedrunids_w27_redgreen_ledger/W27_HOSTED_REDGREEN_LEDGER.json`."
+     }
+    ],
+    "problems": [
+     "later_commit_boundary_missing",
+     "later_commit_validation_overclaim"
+    ],
+    "holds": false
+   }
+  },
+  "holds": true
+ },
+ "execution_boundary": {
+  "network_or_download_during_write_check_or_validate_doc": false,
+  "episode_run": false,
+  "world_built": false,
+  "model_or_provider_called": false,
+  "frozen_file_or_sealed_input_edited": false,
+  "external_verifier_report_edited_in_place": false,
+  "owner_decision_made": false,
+  "wave17_wave26_or_wave27_closed": false,
+  "release_tag_upload_publication_or_pull_request": false
+ },
+ "limits": [
+  "GitHub API observations are point-in-time metadata; the committed artifact zip bytes and receipt bytes are the durable evidence.",
+  "The green run is exact-head hosted validation evidence only and does not validate this preservation commit.",
+  "The control is a prose lint, not a scientific adjudicator or closure mechanism."
+ ]
+}

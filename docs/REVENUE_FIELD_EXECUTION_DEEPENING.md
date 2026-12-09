@@ -104,20 +104,20 @@ Rows whose loss moves on the other field: in pool(s) ['v22'], arm(s) ['file_as_i
 Generated, not executed. The artifact rebuild order (an artifact is never rebuilt before an artifact it pins): 15 artifacts.
 
 1. `docs/REVENUE_FIELD_DECISION_DEEPENING.md`
-2. `results/v22/posthoc_art12/art12_reading.json`
-3. `results/v22/posthoc_revenue_base/revenue_base.json`
-4. `results/v22/posthoc_tax_base/tax_base_sensitivity.json`
-5. `results/v22_revenue_field/revenue_field.json`
-6. `results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json`
-7. `migration/revenue_field_draft/DECISION_PACKAGE.json`
-8. `release/hf-v2.2/MANIFEST.json`
-9. `results/v3x_seed521/ADOPTION_LINEAGE.json`
-10. `migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json`
-11. `release/hf-v2.2/SHA256SUMS`
-12. `results/revenue_field_deepening/deepening.json`
-13. `results/owner_decision_execution_dossier/DOSSIER.json`
-14. `results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json`
-15. `results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json`
+2. `results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json`
+3. `results/v22/posthoc_art12/art12_reading.json`
+4. `results/v22/posthoc_revenue_base/revenue_base.json`
+5. `results/v22/posthoc_tax_base/tax_base_sensitivity.json`
+6. `results/v22_revenue_field/revenue_field.json`
+7. `results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json`
+8. `migration/revenue_field_draft/DECISION_PACKAGE.json`
+9. `release/hf-v2.2/MANIFEST.json`
+10. `results/v3x_seed521/ADOPTION_LINEAGE.json`
+11. `migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json`
+12. `release/hf-v2.2/SHA256SUMS`
+13. `results/revenue_field_deepening/deepening.json`
+14. `results/owner_decision_execution_dossier/DOSSIER.json`
+15. `results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json`
 
 ### Option B — both fields, named; every default as it is (21 steps)
 
@@ -127,20 +127,20 @@ Generated, not executed. The artifact rebuild order (an artifact is never rebuil
 4. *apply_patch*: git apply migration/revenue_field_draft/contracts_option_B.patch
 5. *gate_test*: copy migration/revenue_field_draft/test_revenue_entry_points.py to tests/ and state what happens to test_defaults_agree under this option
 6. *rebuild_artifact*: rebuild docs/REVENUE_FIELD_DECISION_DEEPENING.md (make revenue-field-deepening)
-7. *rebuild_artifact*: rebuild results/v22/posthoc_art12/art12_reading.json (no make target names it: rebuilt by the script that writes it)
-8. *rebuild_artifact*: rebuild results/v22/posthoc_revenue_base/revenue_base.json (make revenue-base)
-9. *rebuild_artifact*: rebuild results/v22/posthoc_tax_base/tax_base_sensitivity.json (no make target names it: rebuilt by the script that writes it)
-10. *rebuild_artifact*: rebuild results/v22_revenue_field/revenue_field.json (make revenue-field)
-11. *rebuild_artifact*: rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-decision-consequence or make seed521-execution-readiness or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)
-12. *rebuild_artifact*: rebuild migration/revenue_field_draft/DECISION_PACKAGE.json (make revenue-field-owner)
-13. *rebuild_artifact*: rebuild release/hf-v2.2/MANIFEST.json (no make target names it: rebuilt by the script that writes it)
-14. *rebuild_artifact*: rebuild results/v3x_seed521/ADOPTION_LINEAGE.json (make seed521-lineage)
-15. *rebuild_artifact*: rebuild migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json (make revenue-field-deepening)
-16. *rebuild_artifact*: rebuild release/hf-v2.2/SHA256SUMS (no make target names it: rebuilt by the script that writes it)
-17. *rebuild_artifact*: rebuild results/revenue_field_deepening/deepening.json (make revenue-field-deepening)
-18. *rebuild_artifact*: rebuild results/owner_decision_execution_dossier/DOSSIER.json (no make target names it: rebuilt by the script that writes it)
-19. *rebuild_artifact*: rebuild results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json (no make target names it: rebuilt by the script that writes it)
-20. *rebuild_artifact*: rebuild results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json (no make target names it: rebuilt by the script that writes it)
+7. *rebuild_artifact*: rebuild results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json (no make target names it: rebuilt by the script that writes it)
+8. *rebuild_artifact*: rebuild results/v22/posthoc_art12/art12_reading.json (no make target names it: rebuilt by the script that writes it)
+9. *rebuild_artifact*: rebuild results/v22/posthoc_revenue_base/revenue_base.json (make revenue-base)
+10. *rebuild_artifact*: rebuild results/v22/posthoc_tax_base/tax_base_sensitivity.json (no make target names it: rebuilt by the script that writes it)
+11. *rebuild_artifact*: rebuild results/v22_revenue_field/revenue_field.json (make revenue-field)
+12. *rebuild_artifact*: rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-decision-consequence or make seed521-execution-readiness or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)
+13. *rebuild_artifact*: rebuild migration/revenue_field_draft/DECISION_PACKAGE.json (make revenue-field-owner)
+14. *rebuild_artifact*: rebuild release/hf-v2.2/MANIFEST.json (no make target names it: rebuilt by the script that writes it)
+15. *rebuild_artifact*: rebuild results/v3x_seed521/ADOPTION_LINEAGE.json (make seed521-lineage)
+16. *rebuild_artifact*: rebuild migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json (make revenue-field-deepening)
+17. *rebuild_artifact*: rebuild release/hf-v2.2/SHA256SUMS (no make target names it: rebuilt by the script that writes it)
+18. *rebuild_artifact*: rebuild results/revenue_field_deepening/deepening.json (make revenue-field-deepening)
+19. *rebuild_artifact*: rebuild results/owner_decision_execution_dossier/DOSSIER.json (no make target names it: rebuilt by the script that writes it)
+20. *rebuild_artifact*: rebuild results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json (no make target names it: rebuilt by the script that writes it)
 21. *replace_no_adoption_package*: the D197 package refuses every tree on which a draft file is applied: it is replaced by a new package in the same entry, not edited
 
 ### Option C — the post-injection field prices everywhere (22 steps)
@@ -152,20 +152,20 @@ Generated, not executed. The artifact rebuild order (an artifact is never rebuil
 5. *apply_patch*: git apply migration/revenue_field_draft/contracts_option_C.patch
 6. *gate_test*: copy migration/revenue_field_draft/test_revenue_entry_points.py to tests/ and state what happens to test_defaults_agree under this option
 7. *rebuild_artifact*: rebuild docs/REVENUE_FIELD_DECISION_DEEPENING.md (make revenue-field-deepening)
-8. *rebuild_artifact*: rebuild results/v22/posthoc_art12/art12_reading.json (no make target names it: rebuilt by the script that writes it)
-9. *rebuild_artifact*: rebuild results/v22/posthoc_revenue_base/revenue_base.json (make revenue-base)
-10. *rebuild_artifact*: rebuild results/v22/posthoc_tax_base/tax_base_sensitivity.json (no make target names it: rebuilt by the script that writes it)
-11. *rebuild_artifact*: rebuild results/v22_revenue_field/revenue_field.json (make revenue-field)
-12. *rebuild_artifact*: rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-decision-consequence or make seed521-execution-readiness or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)
-13. *rebuild_artifact*: rebuild migration/revenue_field_draft/DECISION_PACKAGE.json (make revenue-field-owner)
-14. *rebuild_artifact*: rebuild release/hf-v2.2/MANIFEST.json (no make target names it: rebuilt by the script that writes it)
-15. *rebuild_artifact*: rebuild results/v3x_seed521/ADOPTION_LINEAGE.json (make seed521-lineage)
-16. *rebuild_artifact*: rebuild migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json (make revenue-field-deepening)
-17. *rebuild_artifact*: rebuild release/hf-v2.2/SHA256SUMS (no make target names it: rebuilt by the script that writes it)
-18. *rebuild_artifact*: rebuild results/revenue_field_deepening/deepening.json (make revenue-field-deepening)
-19. *rebuild_artifact*: rebuild results/owner_decision_execution_dossier/DOSSIER.json (no make target names it: rebuilt by the script that writes it)
-20. *rebuild_artifact*: rebuild results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json (no make target names it: rebuilt by the script that writes it)
-21. *rebuild_artifact*: rebuild results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json (no make target names it: rebuilt by the script that writes it)
+8. *rebuild_artifact*: rebuild results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json (no make target names it: rebuilt by the script that writes it)
+9. *rebuild_artifact*: rebuild results/v22/posthoc_art12/art12_reading.json (no make target names it: rebuilt by the script that writes it)
+10. *rebuild_artifact*: rebuild results/v22/posthoc_revenue_base/revenue_base.json (make revenue-base)
+11. *rebuild_artifact*: rebuild results/v22/posthoc_tax_base/tax_base_sensitivity.json (no make target names it: rebuilt by the script that writes it)
+12. *rebuild_artifact*: rebuild results/v22_revenue_field/revenue_field.json (make revenue-field)
+13. *rebuild_artifact*: rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-decision-consequence or make seed521-execution-readiness or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)
+14. *rebuild_artifact*: rebuild migration/revenue_field_draft/DECISION_PACKAGE.json (make revenue-field-owner)
+15. *rebuild_artifact*: rebuild release/hf-v2.2/MANIFEST.json (no make target names it: rebuilt by the script that writes it)
+16. *rebuild_artifact*: rebuild results/v3x_seed521/ADOPTION_LINEAGE.json (make seed521-lineage)
+17. *rebuild_artifact*: rebuild migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json (make revenue-field-deepening)
+18. *rebuild_artifact*: rebuild release/hf-v2.2/SHA256SUMS (no make target names it: rebuilt by the script that writes it)
+19. *rebuild_artifact*: rebuild results/revenue_field_deepening/deepening.json (make revenue-field-deepening)
+20. *rebuild_artifact*: rebuild results/owner_decision_execution_dossier/DOSSIER.json (no make target names it: rebuilt by the script that writes it)
+21. *rebuild_artifact*: rebuild results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json (no make target names it: rebuilt by the script that writes it)
 22. *replace_no_adoption_package*: the D197 package refuses every tree on which a draft file is applied: it is replaced by a new package in the same entry, not edited
 
 ### Option W — the pre-injection field prices everywhere (22 steps)
@@ -177,20 +177,20 @@ Generated, not executed. The artifact rebuild order (an artifact is never rebuil
 5. *apply_patch*: git apply migration/revenue_field_draft/contracts_option_W.patch
 6. *gate_test*: copy migration/revenue_field_draft/test_revenue_entry_points.py to tests/ and state what happens to test_defaults_agree under this option
 7. *rebuild_artifact*: rebuild docs/REVENUE_FIELD_DECISION_DEEPENING.md (make revenue-field-deepening)
-8. *rebuild_artifact*: rebuild results/v22/posthoc_art12/art12_reading.json (no make target names it: rebuilt by the script that writes it)
-9. *rebuild_artifact*: rebuild results/v22/posthoc_revenue_base/revenue_base.json (make revenue-base)
-10. *rebuild_artifact*: rebuild results/v22/posthoc_tax_base/tax_base_sensitivity.json (no make target names it: rebuilt by the script that writes it)
-11. *rebuild_artifact*: rebuild results/v22_revenue_field/revenue_field.json (make revenue-field)
-12. *rebuild_artifact*: rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-decision-consequence or make seed521-execution-readiness or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)
-13. *rebuild_artifact*: rebuild migration/revenue_field_draft/DECISION_PACKAGE.json (make revenue-field-owner)
-14. *rebuild_artifact*: rebuild release/hf-v2.2/MANIFEST.json (no make target names it: rebuilt by the script that writes it)
-15. *rebuild_artifact*: rebuild results/v3x_seed521/ADOPTION_LINEAGE.json (make seed521-lineage)
-16. *rebuild_artifact*: rebuild migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json (make revenue-field-deepening)
-17. *rebuild_artifact*: rebuild release/hf-v2.2/SHA256SUMS (no make target names it: rebuilt by the script that writes it)
-18. *rebuild_artifact*: rebuild results/revenue_field_deepening/deepening.json (make revenue-field-deepening)
-19. *rebuild_artifact*: rebuild results/owner_decision_execution_dossier/DOSSIER.json (no make target names it: rebuilt by the script that writes it)
-20. *rebuild_artifact*: rebuild results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json (no make target names it: rebuilt by the script that writes it)
-21. *rebuild_artifact*: rebuild results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json (no make target names it: rebuilt by the script that writes it)
+8. *rebuild_artifact*: rebuild results/owner_decision_execution_dossier/EXTERNAL_EVIDENCE_DEEPENING.json (no make target names it: rebuilt by the script that writes it)
+9. *rebuild_artifact*: rebuild results/v22/posthoc_art12/art12_reading.json (no make target names it: rebuilt by the script that writes it)
+10. *rebuild_artifact*: rebuild results/v22/posthoc_revenue_base/revenue_base.json (make revenue-base)
+11. *rebuild_artifact*: rebuild results/v22/posthoc_tax_base/tax_base_sensitivity.json (no make target names it: rebuilt by the script that writes it)
+12. *rebuild_artifact*: rebuild results/v22_revenue_field/revenue_field.json (make revenue-field)
+13. *rebuild_artifact*: rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-decision-consequence or make seed521-execution-readiness or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)
+14. *rebuild_artifact*: rebuild migration/revenue_field_draft/DECISION_PACKAGE.json (make revenue-field-owner)
+15. *rebuild_artifact*: rebuild release/hf-v2.2/MANIFEST.json (no make target names it: rebuilt by the script that writes it)
+16. *rebuild_artifact*: rebuild results/v3x_seed521/ADOPTION_LINEAGE.json (make seed521-lineage)
+17. *rebuild_artifact*: rebuild migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json (make revenue-field-deepening)
+18. *rebuild_artifact*: rebuild release/hf-v2.2/SHA256SUMS (no make target names it: rebuilt by the script that writes it)
+19. *rebuild_artifact*: rebuild results/revenue_field_deepening/deepening.json (make revenue-field-deepening)
+20. *rebuild_artifact*: rebuild results/owner_decision_execution_dossier/DOSSIER.json (no make target names it: rebuilt by the script that writes it)
+21. *rebuild_artifact*: rebuild results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json (no make target names it: rebuilt by the script that writes it)
 22. *replace_no_adoption_package*: the D197 package refuses every tree on which a draft file is applied: it is replaced by a new package in the same entry, not edited
 
 Option K has no transcript: it is the state of the tree and nothing is applied or rebuilt.

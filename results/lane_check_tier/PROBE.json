@@ -1,15 +1,21 @@
 {
-  "commit": "3d970e3da3744defea5e7ab1e080488552372b75",
+  "commit": "a7066b25c494e364eba3c0190b08c62b2af612f7",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
     "The exit code is recorded as it was on this machine; for a row outside a tier it is not this record's subject.",
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
-  "paths_changed_outside_this_lane_s_files": [],
+  "paths_changed_outside_this_lane_s_files": [
+    "results/d369_follower_fixedpoint/",
+    "results/v28_owner_fp_externaldecision_preconditions/EXTERNALDECISION_PRECONDITIONS.json",
+    "scripts/d369_follower_fixedpoint.py",
+    "tests/test_d369_follower_fixedpoint.py"
+  ],
   "rows_probed_at": {
     "ci-receipt-closure-check": "481fa7eb808fa5810dc1afb2750f6920b854c115",
     "closure-endgame-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+    "d369-follower-fixedpoint-check": "a7066b25c494e364eba3c0190b08c62b2af612f7",
     "external-replication-endgame-check": "267ef8bf52b6506b6458dafceaddbcff1b84356f",
     "final-head-export-tracking-check": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
     "final-head-local-check": "888beb69f653aeb1b3b4a30112df14af17df563c",
@@ -2014,6 +2020,19 @@
         "scripts/hosted_container_exactw27_full_execution.py": "407748ec5dd2e15aea529ed27e8276802443305c"
       },
       "target": "hosted-container-exactw27-full-execution-check"
+    },
+    {
+      "commands": [
+        "scripts/d369_follower_fixedpoint.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/d369_follower_fixedpoint.py": "1c348a9852aefc146e5a1a62a05a8565ea05d13f"
+      },
+      "target": "d369-follower-fixedpoint-check"
     }
   ],
   "what": "each check target's recipe run as `python <program> <args>` under an audit hook that lists the files under results/ci/ opened by that process and by every Python process it started (the hook of D167, scripts/slot_guard.py); not a validation run"

@@ -28505,3 +28505,53 @@ closes no wave and no debt, and a run of the runner is not validation.
 `scripts/lane_check_tier.py` and the run record, and regenerate the lane check
 tier renderings. Reversal changes no follower byte the owning programs would
 not write themselves, and restores the hand-driven sequence as the only route.
+
+## D372 — wave-29 lane `releaseordering-wave16-receipts-endgame` — POST HOC: a machine-generated operator packet lays out the lawful repair choices for release ordering STALE/OPEN with wave-16 receipts in the active slot, with what each writes, may claim and does not do; it chooses nothing (2026-12-09)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no sealed
+result input. Nothing under `results/ci/`, `results/v2/` or `results/v22/` is
+changed. No agent episode was run or rescored, no provider was called, no hosted
+workflow was started, no owner decision was made, and nothing was tagged, uploaded,
+released, submitted or opened as a pull request. No registered point, interval,
+decision or scientific status changes. This entry does not close release ordering,
+wave 17 or any other wave, and it transfers no receipt slot.
+
+- **Verifier finding continued without closure.** The wave-28 verifier left
+  release ordering STALE/OPEN with the three top-level receipt slots holding
+  wave-16 archive bytes. That state is unchanged by this lane and stays visible.
+- **What is added.** `scripts/w29_releaseordering_wave16_receipts_endgame.py`
+  writes `results/release_ordering_endgame/W29_WAVE16_RECEIPTS_PACKET.json` and
+  its rendering `W29_WAVE16_RECEIPTS_PACKET.md`. The packet is machine-generated
+  and carries no hand-typed value: the pinned state is recomputed from the git
+  objects of the pinned wave-28 integrated head (the commit the indexes name,
+  whether the source moved, and the slot machine's own row per receipt); the
+  ordered repair sequence with its non-effects is D370's `LAYERS`,
+  `STEP_EFFECTS` and `STEP_NON_EFFECTS`; the choices are the D354 model's
+  `lawful_integration_moves`; and the wave-17 blocker is the committed D285 and
+  D355 artifacts. Every value is in the packet, not in this entry.
+- **What the packet makes explicit.** The last step of the D370 sequence writes
+  the active slot, so the packet binds it to the D354 move that governs slot
+  transfer and carries that move's status and preconditions; the moves the model
+  marks blocked, not lawful or forbidden are listed as not available, so that
+  their absence cannot be read as permission.
+- **Controls.** `--check` compares the committed packet byte for byte with a
+  rebuild and holds it to negative controls (a boundary flag set, a dropped or
+  rewritten non-effect, a reordered sequence, an unavailable move offered, a
+  dropped forbidden claim, a worker push of the wave-17 branch allowed, slot
+  bytes attributed to another wave). `tests/test_w29_releaseordering_wave16_receipts_endgame.py`
+  runs them. In a clone without the pinned commit the byte comparison is said to
+  be impossible and only the controls are applied to the committed packet.
+- **Limits.** The pinned state is of the pinned commit; the live verdict at any
+  head is `make release-order`. The wave-17 remote ref in the packet is the
+  pinned D285/D355 observation, not a live reading. The check is not a member of
+  an aggregate gate or of a receipt tier, and no make target is added. Only the
+  lane's focused test and `--check` were run; nothing here is a validation run
+  of a head.
+- **No decision.** Which choice to take, if any, is an owner/integration
+  decision and is not made, recommended or implied here.
+
+Reversal clause: delete this entry, the script, its test and
+`results/release_ordering_endgame/`. Reversal changes no receipt, index, layer
+file or verdict, does not close or validate any wave, and performs no release,
+tag, upload, publication or pull-request action.

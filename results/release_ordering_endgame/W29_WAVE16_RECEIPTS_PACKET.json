@@ -1,0 +1,385 @@
+{
+ "boundary": {
+  "chooses_among_the_choices": false,
+  "closes_a_wave": false,
+  "closes_release_ordering": false,
+  "makes_owner_or_release_decision": false,
+  "pushes_a_branch": false,
+  "runs_validation": false,
+  "starts_or_fetches_a_hosted_run": false,
+  "tags_uploads_or_publishes": false,
+  "writes_or_transfers_a_receipt": false
+ },
+ "choices": [
+  {
+   "available_now": true,
+   "claim_forbidden": "closure of the release head or of any wave",
+   "claim_permitted": "the CI layer is open; exact-head evidence, if any, is evidence only",
+   "id": "leave_ci_layer_open_and_report_it",
+   "runs": [
+    "make release-order"
+   ],
+   "status": "lawful_now",
+   "why": "an open layer is a truthful fixed point when its preconditions are absent",
+   "writes": []
+  },
+  {
+   "available_now": true,
+   "claim_forbidden": "CI receipt currency or closure before the CI layer itself holds",
+   "claim_permitted": "the named layer is current after its owning check passes",
+   "id": "integrate_source_and_restart_release_order",
+   "runs": [
+    "make release-refresh",
+    "make paper-preflight",
+    "make hf-cross-gzip",
+    "make hf-offline-proof"
+   ],
+   "status": "lawful_when_source_moves",
+   "why": "source movement makes the ordering stale and restarts the D107 order at the index",
+   "writes": [
+    "source commits",
+    "release/",
+    "paper/arxiv/PREFLIGHT.json",
+    "docs/PAPER_PREFLIGHT.md",
+    "results/release/hf_cross_gzip.json",
+    "docs/HF_CROSS_GZIP.md",
+    "results/release/hf_offline_proof.json",
+    "docs/HF_OFFLINE_PROOF.md"
+   ]
+  },
+  {
+   "available_now": true,
+   "claim_forbidden": "release-order closure, wave closure, currency of the active receipt slot, or wave-17 tail evidence unless the row is of the wave-17 closing commit and tree in that owning fixed-point context",
+   "claim_permitted": "the exact head was or was not validated in the stored row",
+   "closure_effect": "none",
+   "does_not_write": [
+    "results/ci/validation_receipt.json",
+    "results/ci/github_actions_receipt.json",
+    "results/ci/github_actions_full_receipt.json",
+    "results/ci/github_observation.json",
+    "results/ci/fresh_clone_run.json",
+    "results/ci/RELEASE_CLOSURE.json"
+   ],
+   "evidence_scope": "the exact commit and tree named by each row; nothing broader",
+   "id": "collect_exact_head_validation_without_slot_transfer",
+   "runs": [
+    "make final-head-tests-run",
+    "make final-head-tests-observe",
+    "make final-head-export OUT=<file>",
+    "make final-head-export-store BUNDLE=<file>"
+   ],
+   "slot_transfer_required": false,
+   "status": "lawful_evidence_advancement",
+   "why": "final-head evidence can advance while the one slot remains owned by the open wave, and its scope is exact rather than transferable",
+   "writes": [
+    "<git dir>/final-head-tests/<commit>.jsonl (local rows, untracked)",
+    "<git dir>/final-head-export/ (exported bundles, untracked)",
+    "results/ci/final_head_local/<commit>/<bundle-hash>.json (only through final-head-export-store)"
+   ]
+  },
+  {
+   "available_now": false,
+   "blocked_by": "wave17_branch_at_fixedpoint_candidate",
+   "branch": "hillclimb/w17-integrated-malha",
+   "claim_forbidden": "wave-21 closure or validation of another integration head",
+   "claim_permitted": "wave-17 fixed-point progress after the admission gate holds",
+   "id": "resume_wave17_fixedpoint_closure",
+   "runs": [
+    "make closure-fixedpoint-run CLOSURE_WAVE=w17 CLOSURE_SESSION=<session>"
+   ],
+   "status": "blocked_now",
+   "why": "the pinned D285 artifact blocks resume before the first candidate push",
+   "writes": [
+    "results/ci/walks/w17.jsonl",
+    "results/ci/W17_CLOSING.md",
+    "results/ci/W17_CLOSING_OUTCOME.md",
+    "results/ci/validation_receipt.json",
+    "results/ci/github_actions_receipt.json",
+    "results/ci/github_actions_full_receipt.json",
+    "results/ci/github_observation.json",
+    "results/ci/fresh_clone_run.json"
+   ]
+  },
+  {
+   "available_now": false,
+   "claim_forbidden": "copying archived bytes forward, hand-editing a content hash, deleting the archive, or treating the probe's preservation/admission reading as the owning fixed-point step",
+   "claim_permitted": "the bytes now in the slot are the output of the open wave's current run",
+   "id": "transfer_active_slot",
+   "preconditions_all": [
+    "slot_overwrite_guard",
+    "wave17_fixedpoint_admission",
+    "owning fixed-point slot step"
+   ],
+   "probe_can_authorize": false,
+   "slot_overwrite_guard_any_of": [
+    "historical_slot_bytes_preserved",
+    "current_run_slot_bytes"
+   ],
+   "status": "not_lawful_now",
+   "why": "preservation and admission are necessary but not sufficient; only the owning wave's admitted fixed-point slot step may transfer the slot, and a live probe cannot see or authorize that execution context",
+   "writes": [
+    "results/ci/validation_receipt.json",
+    "results/ci/github_actions_receipt.json",
+    "results/ci/github_actions_full_receipt.json",
+    "results/ci/github_observation.json",
+    "results/ci/fresh_clone_run.json"
+   ]
+  },
+  {
+   "available_now": false,
+   "blocked_by": "wave17_fixedpoint_execution incomplete",
+   "claim_forbidden": "closure or validation of a later wave by the act of archiving wave 17",
+   "claim_permitted": "wave-17 historical evidence is archived",
+   "id": "archive_wave17_and_hand_over_slot",
+   "runs": [
+    "uv run python results/ci/slot_transition.py archive --wave w17"
+   ],
+   "status": "blocked_now",
+   "why": "only after this hand-over can a later wave lawfully own the one slot",
+   "writes": [
+    "results/ci/w17/",
+    "results/ci/slot_transition/TRANSITION.json"
+   ]
+  },
+  {
+   "available_now": false,
+   "claim_forbidden": "wave-21 closure",
+   "claim_permitted": "nothing",
+   "id": "claim_wave21_wave_closure",
+   "missing": [
+    "a closing_record.py registry entry for w21",
+    "wave21 slot ownership after earlier waves are archived",
+    "green current wave21 slot receipts",
+    "W21_CLOSING.md and W21_CLOSING_OUTCOME.md",
+    "a passing wave21 fixed-point check"
+   ],
+   "status": "forbidden_in_this_tree",
+   "why": "none of the artifacts that could constitute that claim exists, and no other evidence substitutes for them",
+   "writes": []
+  }
+ ],
+ "decision": "D372",
+ "inputs": {
+  "results/ci/release_ci_openlayer/MODEL.json": "89495b29eb2cf535d225fb263514a5b059ed35263871289557c9665e68ec9666",
+  "results/closure_posthoc/w17_candidate_push_endgame.json": "26b67f048db3d8b99b8a3a59f427d069a264699c5c04193a1b67d3271ae6e943",
+  "results/closure_posthoc/w17_execution_resume_admission.json": "586ad80a02583ba10efeb276c32f0fe258c1e74776cfcca041884e589742f07f"
+ },
+ "live_verdict_command": "make release-order",
+ "non_claims": [
+  "the pinned state is of the pinned commit; the live verdict is `make release-order` at HEAD",
+  "the wave-17 remote ref is the pinned D285/D355 observation, not a live reading",
+  "no choice is recommended, taken or decided here; an unavailable choice is listed so that its absence is not read as permission",
+  "green validation of the pinned head or of any other head credits no slot, closes no ordering and closes no wave"
+ ],
+ "pinned_state": {
+  "commit_present": true,
+  "index_source_commit": {
+   "release/hf-v2.2": "ff47424db0b703f8fad47f864426ba9cdaf36010",
+   "release/v22-exploratory": "ff47424db0b703f8fad47f864426ba9cdaf36010"
+  },
+  "pin": {
+   "branch": "hillclimb/w28-integrated-malha",
+   "head": "a7066b25c494e364eba3c0190b08c62b2af612f7"
+  },
+  "problems": [],
+  "slot_reading": {
+   "all_are_stored_archive_byte_copies": true,
+   "none_is_red_or_incomplete": true,
+   "run_commits": [
+    "0d78a2977afaf09c48485dce5662f7580710f746"
+   ],
+   "status_counts": {
+    "stale_moved_archived_receipt": 3
+   },
+   "stored_waves": [
+    "w16"
+   ]
+  },
+  "slot_rows": [
+   {
+    "action": "do not cite, copy, delete or rewrite these bytes as evidence of the open wave; leave the stale/moved row visible, and replace the slot only by running that wave's receipt commands at its current pushed-head entry",
+    "all_steps_passed": true,
+    "base_content_tree_sha256": "626c015288739f2ed86ece3d19dd8f56c565712fc6ed1f94e3624b302162f377",
+    "bytes_are_the_prior_wave_archive_copy": true,
+    "codes": [
+     "byte_identical_to_stored_receipt",
+     "run_before_last_archive",
+     "stale_content"
+    ],
+    "last_archive": "w16",
+    "missing_last_archive_files": 6,
+    "path": "results/ci/validation_receipt.json",
+    "present": true,
+    "problem_count": 3,
+    "provenance_status": "moved_archived_receipt",
+    "receipt_content_tree_sha256": "c5f4bb236b8f26323ce8d7419e407d50761a3527367671113de53cb5bf15001d",
+    "red_or_incomplete": false,
+    "run_before_last_archive": true,
+    "run_commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+    "schema": "malha-slot-receipt-status/1",
+    "sha256": "b03ae6c3a5152861c0d8246cec56c03e2c51c2222715b424398ab608169eb404",
+    "stale_content": true,
+    "status": "stale_moved_archived_receipt",
+    "stored_sources": [
+     "results/ci/w16/validation_receipt.json"
+    ],
+    "stored_waves": [
+     "w16"
+    ],
+    "tier": "full"
+   },
+   {
+    "action": "do not cite, copy, delete or rewrite these bytes as evidence of the open wave; leave the stale/moved row visible, and replace the slot only by running that wave's receipt commands at its current pushed-head entry",
+    "all_steps_passed": true,
+    "base_content_tree_sha256": "626c015288739f2ed86ece3d19dd8f56c565712fc6ed1f94e3624b302162f377",
+    "bytes_are_the_prior_wave_archive_copy": true,
+    "codes": [
+     "byte_identical_to_stored_receipt",
+     "run_before_last_archive",
+     "stale_content"
+    ],
+    "last_archive": "w16",
+    "missing_last_archive_files": 6,
+    "path": "results/ci/github_actions_receipt.json",
+    "present": true,
+    "problem_count": 3,
+    "provenance_status": "moved_archived_receipt",
+    "receipt_content_tree_sha256": "c5f4bb236b8f26323ce8d7419e407d50761a3527367671113de53cb5bf15001d",
+    "red_or_incomplete": false,
+    "run_before_last_archive": true,
+    "run_commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+    "schema": "malha-slot-receipt-status/1",
+    "sha256": "cca8567ba0c0b1a0d65d1c2a18e5f759b3b2b6c9385c2c39dcbbf750c9f3ac52",
+    "stale_content": true,
+    "status": "stale_moved_archived_receipt",
+    "stored_sources": [
+     "results/ci/w16/github_actions_receipt.json"
+    ],
+    "stored_waves": [
+     "w16"
+    ],
+    "tier": "extended"
+   },
+   {
+    "action": "do not cite, copy, delete or rewrite these bytes as evidence of the open wave; leave the stale/moved row visible, and replace the slot only by running that wave's receipt commands at its current pushed-head entry",
+    "all_steps_passed": true,
+    "base_content_tree_sha256": "626c015288739f2ed86ece3d19dd8f56c565712fc6ed1f94e3624b302162f377",
+    "bytes_are_the_prior_wave_archive_copy": true,
+    "codes": [
+     "byte_identical_to_stored_receipt",
+     "run_before_last_archive",
+     "stale_content"
+    ],
+    "last_archive": "w16",
+    "missing_last_archive_files": 6,
+    "path": "results/ci/github_actions_full_receipt.json",
+    "present": true,
+    "problem_count": 3,
+    "provenance_status": "moved_archived_receipt",
+    "receipt_content_tree_sha256": "c5f4bb236b8f26323ce8d7419e407d50761a3527367671113de53cb5bf15001d",
+    "red_or_incomplete": false,
+    "run_before_last_archive": true,
+    "run_commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+    "schema": "malha-slot-receipt-status/1",
+    "sha256": "43147cd01fefd7764b91765c9ed5ffc6754f2b43c453bf97da236ad117eb7214",
+    "stale_content": true,
+    "status": "stale_moved_archived_receipt",
+    "stored_sources": [
+     "results/ci/w16/github_actions_full_receipt.json"
+    ],
+    "stored_waves": [
+     "w16"
+    ],
+    "tier": "full"
+   }
+  ],
+  "source_moved_since_index": true,
+  "verdict_basis": "source_movement"
+ },
+ "repair_sequence": [
+  {
+   "command": "make release-refresh",
+   "does_not": "it does not repair a later layer, write or transfer a CI receipt, close the ordering, tag, upload or make a release or wave claim",
+   "effect": "rebuilds both committed indexes from HEAD and re-plans them against the remotes",
+   "layer": "index",
+   "order": 1
+  },
+  {
+   "command": "make paper-preflight",
+   "does_not": "it does not refresh the index, write or transfer a CI receipt, close the ordering or make a release or wave claim",
+   "effect": "re-renders the paper preflight so it quotes the source commit",
+   "layer": "preflight",
+   "order": 2
+  },
+  {
+   "command": "make hf-cross-gzip",
+   "does_not": "it does not refresh the index or the preflight, write or transfer a CI receipt, close the ordering or make a release or wave claim",
+   "effect": "measures the cross-gzip receipt again from the source commit",
+   "layer": "cross_gzip",
+   "order": 3
+  },
+  {
+   "command": "make hf-offline-proof",
+   "does_not": "it does not refresh an earlier layer, write or transfer a CI receipt, close the ordering or make a release or wave claim",
+   "effect": "measures the offline proof's package section again from the source commit",
+   "layer": "offline_proof",
+   "order": 4
+  },
+  {
+   "command": "make ci-receipt CI_TIER=full && make ci-fetch",
+   "does_not": "green validation evidence — hosted or local, of this head or of any other — never transfers stored or archived bytes into the slot and never credits it; only the fresh open-wave run's own receipts, written at this tree, repair this layer, and repairing it does not by itself close the ordering or make a release or wave claim",
+   "effect": "runs the validation at this tree and writes the run's own receipts into the slot",
+   "layer": "ci",
+   "order": 5
+  }
+ ],
+ "repair_sequence_slot_dependency": {
+  "command": "make ci-receipt CI_TIER=full && make ci-fetch",
+  "governed_by_move": "transfer_active_slot",
+  "layer": "ci",
+  "move_status": "not_lawful_now",
+  "open_wave": "w17",
+  "open_wave_branch": "hillclimb/w17-integrated-malha",
+  "preconditions_all": [
+   "slot_overwrite_guard",
+   "wave17_fixedpoint_admission",
+   "owning fixed-point slot step"
+  ],
+  "replacement_rule": "the active slot may change only through the owning runbook/fixed-point step when closure_runbook.slot_problems permits every replaced file: its bytes are archived, or they already belong to the closing run being continued",
+  "writes_slot_files": [
+   "results/ci/validation_receipt.json",
+   "results/ci/github_actions_receipt.json",
+   "results/ci/github_actions_full_receipt.json"
+  ]
+ },
+ "schema": "malha-w29-releaseordering-wave16-receipts-endgame/1",
+ "wave17_blocker": {
+  "admission_verdict": "blocked_before_first_candidate_push",
+  "blocking_command_not_run": "git push origin HEAD:refs/heads/hillclimb/w17-integrated-malha",
+  "candidate_push_if_performed": {
+   "commits_added_to_tip_view": 121,
+   "fast_forward_from_red_open_head": true,
+   "files_whose_tip_bytes_change": 157,
+   "ledger_rows_at_candidate": 11,
+   "ledger_rows_at_red_open_head": 6,
+   "merge_commits_added_to_tip_view": 18,
+   "moves_ref_from": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+   "moves_ref_to": "5afbd59db9a6447e36a65735417397c73a844b92",
+   "receipts_closed_rows_at_candidate": 0
+  },
+  "first_unheld_precondition": "wave17_branch_at_fixedpoint_candidate",
+  "integration_executable_next_step": "manual_review_then_merge_ff_only_inspect_plan_and_push_candidate_once",
+  "observed_sha_pinned_not_live": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+  "ordered_lawful_gate": [
+   "the wave-17 branch must first advertise exactly the fixed-point candidate or a certified fixed-point descendant",
+   "only then may the same fixed point resume receipt production and receipt closure",
+   "exact-head validation is owed at the later tail step, before the tail push",
+   "hosted observation and closure-verify are owed only after that exact tail is pushed"
+  ],
+  "ref": "refs/heads/hillclimb/w17-integrated-malha",
+  "required_sha_for_fixedpoint_resume": "5afbd59db9a6447e36a65735417397c73a844b92",
+  "resume_now": false,
+  "worker_checkout_head_command_lawful": false,
+  "worker_executable_next_step": "none_evidence_only"
+ }
+}

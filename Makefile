@@ -12,6 +12,7 @@
         hosted-container-push-execution-check hosted-container-exactw24-full-execution-check \
         hosted-container-exactw25-full-execution-check \
         hosted-container-exactw26-full-execution-check \
+        hosted-container-exactw27-full-execution-check \
         hosted-validation-w25-trigger-red-evidence-check \
         hosted-container-dispatch-intake-observe hosted-container-dispatch-intake hosted-container-dispatch-intake-check \
         thirdparty-w21-readiness thirdparty-w21-readiness-check \
@@ -268,6 +269,9 @@ hosted-container-exactw25-full-execution-check:  ## D342: the preserved GitHub-h
 
 hosted-container-exactw26-full-execution-check:  ## D356: the preserved GitHub-hosted exact wave-26 full-pool container receipt is bound to completed successful Actions observations; never third-party, independent-operator, arbitrary-machine or later-commit evidence; offline
 	uv run python scripts/hosted_container_exactw26_full_execution.py check
+
+hosted-container-exactw27-full-execution-check:  ## D362: the preserved GitHub-hosted exact wave-27 full-pool container receipt is bound to completed successful Actions observations; never third-party, independent-operator, arbitrary-machine or later-commit evidence; offline
+	uv run python scripts/hosted_container_exactw27_full_execution.py check
 
 hosted-validation-w25-trigger-red-evidence-check:  ## D336: the byte-stored ordinary repro run of the wave-25 trigger commit is red validation evidence only; never green, container, wave-24 or later-commit evidence; offline
 	uv run python scripts/hosted_validation_w25_trigger_red_evidence.py check

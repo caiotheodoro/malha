@@ -215,11 +215,22 @@ def build_report() -> dict:
         if row["outcome"] == "reproduced_full" and row["runner_kind"] == "github-actions"
         and row["inputs_current_at_reference"]
     ]
+    hosted_full_historical_files = [
+        row["file"].removeprefix("results/repro/pool_env/")
+        for row in rows
+        if row["outcome"] == "reproduced_full" and row["runner_kind"] == "github-actions"
+        and not row["inputs_current_at_reference"]
+    ]
     hosted_full_reading = (
         "The tracked GitHub-hosted full-pool rows (" + ", ".join(hosted_full_files) + ") are exact full-pool evidence only at their own commits and current-input evidence at this reference; they are not exact wave-17 execution, third-party evidence, independent-operator evidence or arbitrary-machine evidence."
         if hosted_full_files else
         "No tracked GitHub-hosted full-pool row is current-input evidence at this reference."
     )
+    if hosted_full_historical_files:
+        hosted_full_reading += (
+            " The tracked GitHub-hosted full-pool rows (" + ", ".join(hosted_full_historical_files) +
+            ") are not current-input evidence at this reference because pool input paths differ; they remain exact full-pool evidence only at their own commits."
+        )
     statuses = {
         "local_sample_container_at_reference": (
             "current_input_evidence_not_exact" if current_sample and not exact_sample else

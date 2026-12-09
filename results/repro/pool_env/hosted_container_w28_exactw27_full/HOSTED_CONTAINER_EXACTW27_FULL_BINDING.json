@@ -1,0 +1,130 @@
+{
+ "schema": "malha.hosted_container_exactw27_full_execution/1",
+ "decision": "D362",
+ "lane": "HEAVY_ALLOWED-container-exactw27-fullpool-reproduction",
+ "what": "offline binding of one preserved GitHub-hosted exact-wave-27 full-pool container receipt to the read-only Actions run observations that corroborate it",
+ "generator": {
+  "path": "scripts/hosted_container_exactw27_full_execution.py",
+  "sha256": "10602c3ab43f4d606b6b6a22a91c0a793689f4e7258ef9fd52c3e1afbf02636a"
+ },
+ "execution_reference": {
+  "label": "wave-28 worker push trigger reproducing the exact wave-27 integrated head",
+  "reproduction_commit": "758b382ee96fedc8392300fed3824c673b568267",
+  "reproduction_tree": "9d638488d40e527f538f3b2656ddd580d6b25b35",
+  "wave27_integrated_head": "758b382ee96fedc8392300fed3824c673b568267",
+  "actions_trigger_commit": "a579cd62754a8822393e273002431deb34394b92",
+  "trigger_descends_from_reproduction_commit": true,
+  "branch": "hillclimb/w28/malha-HEAVY_ALLOWED-container-exactw27-fullpool-reproduction",
+  "workflow_path": ".github/workflows/repro-pool-container-w28-exactw27-full.yml",
+  "workflow_sha256_at_trigger_commit": "6ca8be7d77d535711b3e5941bb469748d3f00d39bba62770603a3844dbf754f2",
+  "harness_path": "scripts/repro_pool_container.py",
+  "harness_sha256_at_reproduction_commit": "94029e65890d0c4af78ae5fe3328c8f725076d7dd6e516daf10e3f294393e55d"
+ },
+ "actions_observation": {
+  "run_observation_path": "results/repro/pool_env/hosted_container_w28_exactw27_full/RUN_OBSERVATION.json",
+  "run_observation_sha256": "c951d8403b473c4ffba96b8d0d74931a8a6693556a0e39792f7455acaf282d38",
+  "job_observation_path": "results/repro/pool_env/hosted_container_w28_exactw27_full/JOB_OBSERVATION.json",
+  "job_observation_sha256": "ec7a6fa971c51f668b4e7a599fe41417cd66e32a7245478a6fd7b54a8f156a14",
+  "run_id": 48219549373,
+  "run_attempt": 1,
+  "event": "push",
+  "status": "completed",
+  "conclusion": "success",
+  "head_branch": "hillclimb/w28/malha-HEAVY_ALLOWED-container-exactw27-fullpool-reproduction",
+  "head_sha": "a579cd62754a8822393e273002431deb34394b92",
+  "workflow_name": "repro-pool-container-w28-exactw27-full",
+  "workflow_path": ".github/workflows/repro-pool-container-w28-exactw27-full.yml",
+  "html_url": "https://github.com/caiotheodoro/malha/actions/runs/48219549373",
+  "created_at": "2026-12-09T03:15:55Z",
+  "updated_at": "2026-12-09T03:40:30Z",
+  "job_name": "hosted-container-exactw27-full",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-09T03:15:58Z",
+  "job_completed_at": "2026-12-09T03:40:30Z",
+  "artifact_observation_path": "results/repro/pool_env/hosted_container_w28_exactw27_full/ARTIFACT_OBSERVATION.json",
+  "artifact_observation_sha256": "39afca30c91aaa84eb1ee465911acf1227cb07ed585a345dd01aa6ccd75a0297",
+  "artifact_id": 16246017001,
+  "artifact_digest": "sha256:99d2d1d79c2cdd3a3267f53e2b6f0f469de2a84a20886431556c0266a5622dda",
+  "artifact_size_in_bytes": 8426,
+  "artifact_expired": false
+ },
+ "artifact_intake": {
+  "artifact_name": "w28-exactw27-container-full-receipt-758b382ee96fedc8392300fed3824c673b568267-48219549373",
+  "uploaded_receipt_name": "hosted_container_receipt.json",
+  "preserved_receipt_path": "results/repro/pool_env/container_receipt_w27_hosted_full.json",
+  "preserved_receipt_sha256": "8e20fc0827670c1928583f6df3a1820f41d350f1e8e3528eb335b582ff95caa6",
+  "receipt_recorded_utc": "2026-12-09T03:40:25Z"
+ },
+ "receipt_facts": {
+  "outcome": "reproduced_full",
+  "pool_scope": "full",
+  "runner_kind": "github-actions",
+  "github_run_id": "48219549373",
+  "github_sha": "a579cd62754a8822393e273002431deb34394b92",
+  "github_ref": "refs/heads/hillclimb/w28/malha-HEAVY_ALLOWED-container-exactw27-fullpool-reproduction",
+  "github_workflow": "repro-pool-container-w28-exactw27-full",
+  "network": "none",
+  "cpus": 2,
+  "workers": 1,
+  "image_id": "sha256:488d8d2f77df85cfce428c5e0e6987094ff256dd3dada48c7da87eba51a5ad85",
+  "exact_inspected_image_reference": true,
+  "harness_script_sha256": "94029e65890d0c4af78ae5fe3328c8f725076d7dd6e516daf10e3f294393e55d",
+  "worlds_regenerated": 270,
+  "worlds_matching": 270,
+  "covers_all_selected_slices_in_full": true
+ },
+ "wave22_full_pool_receipt_boundary": {
+  "path": "results/repro/pool_env/container_receipt_w22_operator_full.json",
+  "sha256": "6e1f7bba452434ce727fb95ec51ecdabc6362b7861f66ded253087453a7647f9",
+  "git_commit": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
+  "outcome": "reproduced_full",
+  "pool_scope": "full",
+  "runner_kind": "local",
+  "github_metadata": null,
+  "network": "none",
+  "cpus": 2,
+  "workers": 2,
+  "self_reported_one_machine_local_evidence": true,
+  "upgraded_or_reexecuted_by_this_wave27_receipt": false
+ },
+ "portability_reading": {
+  "input_changes_from_wave26_integrated_head": [
+   "scripts/install_tesseract5.sh",
+   "tools/repro-pool.Dockerfile"
+  ],
+  "wave26_input_current_when_empty_list": false,
+  "input_changes_from_reproduction_commit_to_trigger_commit": [],
+  "trigger_input_current_when_empty_list": true,
+  "exact_wave26_integrated_head_execution": false,
+  "exact_wave27_integrated_head_execution": true
+ },
+ "classification": "github_api_observed_github_hosted_exact_wave27_full_container_reproduction_tracked",
+ "counts_as": {
+  "github_hosted_container_execution": true,
+  "exact_wave27_integrated_head_full_pool_container_reproduction": true,
+  "full_pool_reproduction": true,
+  "one_machine_other_than_the_prior_shared_vm_execution": true,
+  "third_party_execution": false,
+  "independent_operator_execution": false,
+  "arbitrary_machine_execution": false,
+  "exact_wave26_integrated_head_execution": false,
+  "evidence_for_later_commits": false,
+  "whole_repository_validation": false
+ },
+ "evidence_boundary": {
+  "github_hosted_is_not_third_party": true,
+  "api_observation_is_not_independent_attestation": true,
+  "one_success_is_not_evidence_for_other_commits_or_machines": true,
+  "one_github_machine_is_not_arbitrary_machine_evidence": true,
+  "full_pool_reproduction_is_not_whole_repository_validation": true,
+  "trigger_commit_is_not_the_reproduction_commit": true
+ },
+ "reading": [
+  "This is GitHub-hosted full-pool container execution evidence for the exact wave-27 integrated head named by the receipt, corroborated by read-only Actions API observations.",
+  "The workflow was triggered by a later wave-28 worker commit; the container image and regenerated worlds are bound to the exact wave-27 reproduction commit checked out by the workflow.",
+  "The run is one GitHub-hosted machine and one image. It is not third-party, independent-operator or arbitrary-machine evidence and does not extend to later commits or other machines.",
+  "Full-pool reproduction means the selected pool worlds regenerated to the committed hashes; it is not a claim that the wave-27 head passes the whole repository validation suite.",
+  "When input_changes_from_wave26_integrated_head is empty, the measurement is wave26-input-current but remains not exact wave-26-head execution.",
+  "The older wave-22 full-pool receipt remains self-reported one-machine local evidence; this hosted wave-27 row does not upgrade, reexecute or replace it."
+ ]
+}

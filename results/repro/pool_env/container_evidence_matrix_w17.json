@@ -378,6 +378,37 @@
     "other_machines",
     "third_party_execution"
    ]
+  },
+  {
+   "file": "results/repro/pool_env/container_receipt_w27_hosted_full.json",
+   "receipt_sha256": "8e20fc0827670c1928583f6df3a1820f41d350f1e8e3528eb335b582ff95caa6",
+   "receipt_problems": [],
+   "git_commit": "758b382ee96fedc8392300fed3824c673b568267",
+   "harness_version": 3,
+   "outcome": "reproduced_full",
+   "requested_scope": "full",
+   "effective_scope": "full",
+   "runner_kind": "github-actions",
+   "worlds_regenerated": 270,
+   "worlds_matching": 270,
+   "exact_inspected_image_reference": true,
+   "counts_as_full_pool_reproduction": true,
+   "reference_relation": "inputs_changed_since_receipt",
+   "exact_reference_commit": false,
+   "inputs_current_at_reference": false,
+   "input_changes_at_reference": [
+    "scripts/install_tesseract5.sh",
+    "tools/repro-pool.Dockerfile"
+   ],
+   "evidence_class": "historical_full_hosted_container",
+   "may_be_cited_as": [
+    "historical_full_hosted_container"
+   ],
+   "never_evidence_for": [
+    "commits_later_than_the_receipt",
+    "other_machines",
+    "third_party_execution"
+   ]
   }
  ],
  "claims": {
@@ -403,7 +434,7 @@
   "Same inputs means none of input_paths differs between the receipt commit and the reference; it does not mean the container was built or run at the reference commit.",
   "Exact reference evidence requires the receipt's git_commit to equal the reference commit; a current-input receipt of an earlier commit is not exact evidence.",
   "Exact and current-input full-pool aggregates are runner-specific; an any-runner aggregate never reattributes hosted execution as local or local execution as hosted.",
-  "Hosted and third-party fields here describe container evidence in the tracked container receipts. They do not judge Actions API corroboration, which the D321, D336, D342 and D356 bindings handle separately.",
+  "Hosted and third-party fields here describe container evidence in the tracked container receipts. They do not judge Actions API corroboration, which the D321, D336, D342, D356 and D362 bindings handle separately.",
   "The matrix does not judge non-container pool reports or hosted validation receipts; its full-pool absence is specifically the absence of full-pool container evidence."
  ]
 }

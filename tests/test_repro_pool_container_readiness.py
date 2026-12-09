@@ -81,6 +81,12 @@ def test_evidence_and_procedure_are_separate_and_no_sample_becomes_full_pool():
     assert w26_full["evidence_class"] == "current_input_full_hosted_container"
     assert w26_full["counts_as_full_pool_reproduction"] is True
     assert "third_party_execution" in w26_full["never_evidence_for"]
+    w27_full = rows["container_receipt_w27_hosted_full.json"]
+    assert w27_full["runner_kind"] == "github-actions"
+    assert w27_full["reference_relation"] == "inputs_changed_since_receipt"
+    assert w27_full["evidence_class"] == "historical_full_hosted_container"
+    assert w27_full["counts_as_full_pool_reproduction"] is True
+    assert "third_party_execution" in w27_full["never_evidence_for"]
 
     st = report["status"]
     assert st["local_sample_container_at_reference"] == "current_input_evidence_not_exact"

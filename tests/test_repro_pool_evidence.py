@@ -257,6 +257,37 @@ def test_the_wave26_reference_matrix_makes_the_wave26_hosted_full_row_exact_and_
     assert "third_party_execution" in claims["tracked_container_evidence_absent_at_reference"]
 
 
+def test_the_wave27_reference_matrix_makes_the_wave27_hosted_full_row_exact_and_the_wave26_row_historical():
+    path = ROOT / "results" / "repro" / "pool_env" / "container_evidence_matrix_w27.json"
+    assert V.check_matrix(path) == []
+    m = json.loads(path.read_text())
+    assert m["reference"]["commit"] == "758b382ee96fedc8392300fed3824c673b568267"
+    rows = {r["file"]: r for r in m["rows"]}
+    row = rows["results/repro/pool_env/container_receipt_w27_hosted_full.json"]
+    assert row["reference_relation"] == "exact_reference_commit"
+    assert row["exact_reference_commit"] is True
+    assert row["inputs_current_at_reference"] is True
+    assert row["runner_kind"] == "github-actions"
+    assert row["effective_scope"] == "full"
+    assert row["evidence_class"] == "exact_reference_full_hosted_container"
+    assert row["counts_as_full_pool_reproduction"] is True
+    assert "third_party_execution" in row["never_evidence_for"]
+    assert "other_machines" in row["never_evidence_for"]
+    prior = rows["results/repro/pool_env/container_receipt_w26_hosted_full.json"]
+    assert prior["reference_relation"] == "inputs_changed_since_receipt"
+    assert prior["exact_reference_commit"] is False
+    assert prior["input_changes_at_reference"] == [
+        "scripts/install_tesseract5.sh", "tools/repro-pool.Dockerfile"]
+    assert prior["evidence_class"] == "historical_full_hosted_container"
+    claims = m["claims"]
+    assert claims["exact_reference_full_pool_local_container_reproduction"] is False
+    assert claims["exact_reference_full_pool_hosted_container_reproduction"] is True
+    assert claims["exact_reference_full_pool_container_reproduction_any_runner"] is True
+    assert claims["current_input_full_pool_hosted_container_reproduction_at_reference"] is True
+    assert "full_pool_container_reproduction" not in claims["tracked_container_evidence_absent_at_reference"]
+    assert "third_party_execution" in claims["tracked_container_evidence_absent_at_reference"]
+
+
 def test_a_hosted_reproduction_row_is_not_local_or_third_party_and_is_aggregated():
     m = copy.deepcopy(_matrix())
     row = _rows(m)["results/repro/pool_env/container_receipt_w17.json"]

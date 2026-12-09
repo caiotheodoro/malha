@@ -4,7 +4,7 @@
  "wave": "w27",
  "generator": {
   "path": "results/ci/w27_exacthead_receipts_cascade/exacthead_receipts_cascade.py",
-  "sha256": "04c68da3b9bc17885b8c356f618a489db78f2de8dc314467b2c6e7faacc066fa"
+  "sha256": "8c93c0e80926ae725906cc0ac060848ec60a57835dff4cb60df89bab07fc5da0"
  },
  "exact_green_subject": {
   "commit": "758b382ee96fedc8392300fed3824c673b568267",
@@ -19,7 +19,8 @@
   "step_2": "the hosted repro workflow ran at that exact pushed commit and both jobs completed successfully",
   "step_3": "the strict exact-closure fetch ran while local HEAD still equalled the validated commit; it verified one run, both artifact names, both zip digests, both green receipt payloads and the exact content hash before transactionally replacing stale/moved slot bytes",
   "step_4": "this preservation commit is restricted to results/ci/, the only path excluded from the receipt content hash",
-  "step_5": "no validation claim is transferred to the preservation commit; any later source-moving head requires its own exact hosted validation before new slot evidence is fetched"
+  "step_5": "no validation claim is transferred to the preservation commit; any later source-moving head requires its own exact hosted validation before new slot evidence is fetched",
+  "step_6": "a later hosted run of the preservation commit is distinct evidence at that commit, never a retroactive validation of it by run 48192175921; the cascade does not chase an infinite regress of receipt-preservation commits"
  },
  "cascade_state": {
   "changed_paths_since_green_subject": [

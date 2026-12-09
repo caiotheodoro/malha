@@ -1,0 +1,373 @@
+{
+ "what": "every validation step run separately at one commit; see scripts/ci_validate.py",
+ "decision": "D080",
+ "tier": "extended",
+ "commit": "5ec5903a0e0e9a4f50dba89c75b3824e258fe389",
+ "validation_run_id": "ci-2392-6eff57dffa08",
+ "content_tree_sha256": "a763af285307212c702ee3261eeef9eeaf3bce6ecaeb567a24511090e666f427",
+ "content_tree_excludes": "results/ci/",
+ "tree_clean_before": true,
+ "tree_clean_after": true,
+ "changed_by_validation": [],
+ "runner": "github-actions",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "cpu_count": 4,
+ "tmpdir": "inherited",
+ "omp_thread_limit": null,
+ "tools": {
+  "uv": "uv 0.13.13 (x86_64-unknown-linux-gnu)",
+  "python": "Python 3.12.3",
+  "tesseract": "tesseract 5.5.5",
+  "pdflatex": null,
+  "tectonic": null
+ },
+ "frozen_base": {
+  "ref": "hillclimb/w26-integrated-malha",
+  "commit": "537ea1fefc3de9433682fb43659dba851e30799f",
+  "role": "previous_integrated_head",
+  "source": "results/provenance/frozen_bases.json",
+  "source_sha256": "e8317c8e59fb1ca4f8c81b74b2036c2ec316a5e08e532533a895f689f9e82922",
+  "chain": [
+   {
+    "ref": "v22-exploratory-snapshot",
+    "wave": null,
+    "commit": "a2895a5a8d86ccd5c31f25150dc505c08bf1b916"
+   },
+   {
+    "ref": "hillclimb/w1-integrated-malha",
+    "wave": 1,
+    "commit": "3b2df2f7225ff9fdfdcab2ee9b226ca0f9f42f3d"
+   },
+   {
+    "ref": "hillclimb/w2-integrated-malha",
+    "wave": 2,
+    "commit": "228bb9ba1f6188eb448eed162196e152d4835141"
+   },
+   {
+    "ref": "hillclimb/w3-integrated-malha",
+    "wave": 3,
+    "commit": "556a5f2300a080e75dabcd0ddef6829dfb1ccc2b"
+   },
+   {
+    "ref": "hillclimb/w4-integrated-malha",
+    "wave": 4,
+    "commit": "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110"
+   },
+   {
+    "ref": "hillclimb/w5-integrated-malha",
+    "wave": 5,
+    "commit": "63b2218015b03542151aa6bbfb99f6e7f34398f3"
+   },
+   {
+    "ref": "hillclimb/w6-integrated-malha",
+    "wave": 6,
+    "commit": "771203d0e14e71ac3329ca29db19bd8dd5f75b2d"
+   },
+   {
+    "ref": "hillclimb/w7-integrated-malha",
+    "wave": 7,
+    "commit": "89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a"
+   },
+   {
+    "ref": "hillclimb/w8-integrated-malha",
+    "wave": 8,
+    "commit": "105bd1d23a34f2f1c70e3432e164fea6f81a737d"
+   },
+   {
+    "ref": "hillclimb/w9-integrated-malha",
+    "wave": 9,
+    "commit": "5cb5770d2aeb0003cd34e9c4257e9428d1a2300d"
+   },
+   {
+    "ref": "hillclimb/w10-integrated-malha",
+    "wave": 10,
+    "commit": "4a2db80b694dd805957937721182a8b0f09c7719"
+   },
+   {
+    "ref": "hillclimb/w11-integrated-malha",
+    "wave": 11,
+    "commit": "bdb6ac6ef2b273ad3c5ab32e63bef57b4aecd80c"
+   },
+   {
+    "ref": "hillclimb/w12-integrated-malha",
+    "wave": 12,
+    "commit": "62cec51bc672fddd502334ccdcef64a147e90898"
+   },
+   {
+    "ref": "hillclimb/w13-integrated-malha",
+    "wave": 13,
+    "commit": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8"
+   },
+   {
+    "ref": "hillclimb/w14-integrated-malha",
+    "wave": 14,
+    "commit": "fb33f4917dcae57e57dde80903ae62dcb063365a"
+   },
+   {
+    "ref": "hillclimb/w15-integrated-malha",
+    "wave": 15,
+    "commit": "00df87dc626cf1664900e883d12614b96ff67a0e"
+   },
+   {
+    "ref": "hillclimb/w16-integrated-malha",
+    "wave": 16,
+    "commit": "b881778410975b6e172cf2c6d17b8ab668ac1cb4"
+   },
+   {
+    "ref": "hillclimb/w17-integrated-malha",
+    "wave": 17,
+    "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495"
+   },
+   {
+    "ref": "hillclimb/w18-integrated-malha",
+    "wave": 18,
+    "commit": "911a404e1a251889a5eb555436d31235933eef99"
+   },
+   {
+    "ref": "hillclimb/w19-integrated-malha",
+    "wave": 19,
+    "commit": "12434422b230c4c2fd244ee0775c91ddc9e9e42e"
+   },
+   {
+    "ref": "hillclimb/w20-integrated-malha",
+    "wave": 20,
+    "commit": "d05f21e5daa9a988e6922c06ee51b2946735e984"
+   },
+   {
+    "ref": "hillclimb/w21-integrated-malha",
+    "wave": 21,
+    "commit": "16671503b1ac61336ab27584fafa1973010d8dcc"
+   },
+   {
+    "ref": "hillclimb/w22-integrated-malha",
+    "wave": 22,
+    "commit": "76a3876505b24e3b76c41c9696735d62ab21eb9f"
+   },
+   {
+    "ref": "hillclimb/w23-integrated-malha",
+    "wave": 23,
+    "commit": "811a912bd6594648034bf5be738e4c2973ff6bb4"
+   },
+   {
+    "ref": "hillclimb/w24-integrated-malha",
+    "wave": 24,
+    "commit": "b19087098e62f84b787a640edf77c242f09b812b"
+   },
+   {
+    "ref": "hillclimb/w25-integrated-malha",
+    "wave": 25,
+    "commit": "888beb69f653aeb1b3b4a30112df14af17df563c"
+   },
+   {
+    "ref": "hillclimb/w26-integrated-malha",
+    "wave": 26,
+    "commit": "537ea1fefc3de9433682fb43659dba851e30799f"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "step": "lint",
+   "command": "make lint",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "test",
+   "command": "uv run pytest --junitxml=results/generated/ci/logs/junit.xml",
+   "status": "failed",
+   "exit_code": 1,
+   "seconds": 1822,
+   "log_tail": [
+    "                'eight_node_repair_manifest_valid_and_green': True,",
+    "                'original_command_defect_remains_explicitly_unrepairable_in_place': True,",
+    "                'terminal_red_tier_decomposition_machine_visible': True,",
+    "            },",
+    "            'verifier_correctly_identifies_generated_cascade_staleness': True,",
+    "            'verifier_correctly_marks_needs_fix_not_reject': True,",
+    "            'verifier_correctly_requires_terminal_red_successor_wording': True,",
+    "            'verifier_eight_artifact_count_decomposition_visible': True,",
+    "        },",
+    "        'what': 'hostile audit of wave-26 needs-fix integration/verifier evidence, '",
+    "        'terminal-red tier classification, generated-audit repair, '",
+    "        'command-manifest failure, overlap and open boundaries',",
+    "    }",
+    "ERROR tests/test_w25_ready_verifier_integration_audit.py::test_committed_audit_is_current_and_every_guard_holds - SystemExit: w25 ready verifier/integration audit guard failure: release_container_owner_boundaries_preserved",
+    "10 failed, 3353 passed, 3 skipped, 1 error in 1820.80s (0:30:20)"
+   ],
+   "tests": {
+    "collected": 3367,
+    "passed": 3353,
+    "failed": [
+     "tests.test_frozen_base::test_committed_record_against_this_clone",
+     "tests.test_release_ci_openlayer_model::test_probe_is_machine_readable_and_separates_live_state_from_committed_model",
+     "tests.test_revenue_field_decision_deepening::test_no_rebuild_and_no_edit_of_the_report_makes_such_a_record_pass",
+     "tests.test_revenue_field_decision_deepening::test_programs_under_the_slot_are_still_read",
+     "tests.test_revenue_field_decision_deepening::test_records_of_later_closing_orders_do_not_move_the_census",
+     "tests.test_revenue_field_decision_deepening::test_the_census_of_the_report_is_this_trees",
+     "tests.test_revenue_field_decision_deepening::test_the_committed_files_are_the_renderings_and_the_inputs_are_unchanged",
+     "tests.test_revenue_field_execution_deepening::test_the_cascade_report_is_what_the_script_writes_now",
+     "tests.test_slot_transition::test_negative_control_wave_16_bytes_substituted_in_the_wave_17_slot_are_machine_typed",
+     "tests.test_w26_needsfix_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds"
+    ],
+    "errors": [
+     "tests.test_w25_ready_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds"
+    ],
+    "skipped": [
+     {
+      "test": "tests.test_h5_wording_qualification::test_negative_control_a_pdf_phrase_that_is_not_in_the_pdf_is_reported",
+      "reason": "pdftotext is not on this machine"
+     },
+     {
+      "test": "tests.test_h5_wording_qualification::test_the_committed_pdf_carries_the_qualification",
+      "reason": "pdftotext is not on this machine: the PDF is not read here; make arxiv-check compares the committed PDF with the source"
+     },
+     {
+      "test": "tests.test_paper_preflight::test_figure_5_pdf_has_embedded_truetype_outlines_and_no_type3_font",
+      "reason": "pdffonts is not on this machine: the figure fonts are not read here; make paper-preflight-check reads them where poppler-utils is installed"
+     }
+    ],
+    "messages": {
+     "tests.test_frozen_base::test_committed_record_against_this_clone": "assert ['STALE: refs...--ref <ref>`'] == []\n  \n  Left contains one more item: \"STALE: refs/remotes/origin/hillclimb/w27-integrated-malha (758b382ee96f) is an integrated head of wave 27 in HEAD's history and the record ends at wave 26; run `scripts/frozen_base.py advance --ref <ref>`\"\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'STALE: refs/remotes/origin/h",
+     "tests.test_release_ci_openlayer_model::test_probe_is_machine_readable_and_separates_live_state_from_committed_model": "assert False\n +  where False = all(<generator object test_probe_is_machine_readable_and_separates_live_state_from_committed_model.<locals>.<genexpr> at 0x7f1b4873ce10>)",
+     "tests.test_revenue_field_decision_deepening::test_the_committed_files_are_the_renderings_and_the_inputs_are_unchanged": "assert ['the census ...on this tree'] == []\n  \n  Left contains one more item: \"the census of results/revenue_field_deepening/deepening.json is not this tree's (rebuild: make revenue-field-deepening): readers.python_files_read: 522 in the report, 523 on this tree\"\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'the census of results/revenue_field_deepening/dee",
+     "tests.test_revenue_field_decision_deepening::test_the_census_of_the_report_is_this_trees": "assert ['the census ...on this tree'] == []\n  \n  Left contains one more item: \"the census of results/revenue_field_deepening/deepening.json is not this tree's (rebuild: make revenue-field-deepening): readers.python_files_read: 522 in the report, 523 on this tree\"\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'the census of results/revenue_field_deepening/dee",
+     "tests.test_revenue_field_decision_deepening::test_programs_under_the_slot_are_still_read": "AssertionError: assert 522 == 523\n +  where 523 = len(['data/spec/src/ecd_registros.py', 'data/spec/src/efd_contrib_registros.py', 'docs/article/fig14.py', 'docs/article/fig2.py', 'docs/article/fig3.py', 'docs/article/fig4fix.py', ...])",
+     "tests.test_revenue_field_decision_deepening::test_records_of_later_closing_orders_do_not_move_the_census": "assert ['the census ...on this tree'] == []\n  \n  Left contains one more item: \"the census of results/revenue_field_deepening/deepening.json is not this tree's (rebuild: make revenue-field-deepening): readers.python_files_read: 522 in the report, 523 on this tree\"\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'the census of results/revenue_field_deepening/dee",
+     "tests.test_revenue_field_decision_deepening::test_no_rebuild_and_no_edit_of_the_report_makes_such_a_record_pass": "assert ['results/ci/...on this tree'] == ['results/ci/...es not count']\n  \n  Left contains one more item: \"the census of results/revenue_field_deepening/deepening.json is not this tree's (rebuild: make revenue-field-deepening): readers.python_files_read: 522 in the report, 523 on this tree\"\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    [\n        'results/ci/W14_CLOSING.md:3 ",
+     "tests.test_revenue_field_execution_deepening::test_the_cascade_report_is_what_the_script_writes_now": "AssertionError: assert ['results/rev...g, execution'] == []\n  \n  Left contains 2 more items, first extra item: 'results/revenue_field_cascade/cascade.json is not what the script writes now'\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'results/revenue_field_cascade/cascade.json is not what the script writes '\n  +     'now',\n  +     'cascade artifacts requir",
+     "tests.test_slot_transition::test_negative_control_wave_16_bytes_substituted_in_the_wave_17_slot_are_machine_typed": "AssertionError: assert ['stale_moved...en_candidate'] == ['stale_moved...ived_receipt']\n  \n  At index 1 diff: 'current_green_candidate' != 'stale_moved_archived_receipt'\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    [\n        'stale_moved_archived_receipt',\n  -     'stale_moved_archived_receipt',\n  -     'stale_moved_archived_receipt',\n  +     'current_green_candidate',\n  + ",
+     "tests.test_w25_ready_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds": "failed on setup with \"SystemExit: w25 ready verifier/integration audit guard failure: release_container_owner_boundaries_preserved\"",
+     "tests.test_w26_needsfix_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds": "assert {'accepted_la...: 'D359', ...} == {'accepted_la...: 'D359', ...}\n  \n  Omitting 16 identical items, use -vv to show\n  Differing items:\n[+1431 more lines; full report in element text]"
+    }
+   }
+  },
+  {
+   "step": "privacy_gate",
+   "command": "make privacy-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 28
+  },
+  {
+   "step": "provenance_gate",
+   "command": "make provenance-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 24
+  },
+  {
+   "step": "frozen_gate",
+   "command": "make frozen-gate",
+   "status": "failed",
+   "exit_code": 2,
+   "seconds": 0,
+   "log_tail": [
+    "identical to hillclimb/w15-integrated-malha (00df87dc626c)",
+    "identical to hillclimb/w16-integrated-malha (b88177841097)",
+    "identical to hillclimb/w17-integrated-malha (f1caac4fde59)",
+    "identical to hillclimb/w18-integrated-malha (911a404e1a25)",
+    "identical to hillclimb/w19-integrated-malha (12434422b230)",
+    "identical to hillclimb/w20-integrated-malha (d05f21e5daa9)",
+    "identical to hillclimb/w21-integrated-malha (16671503b1ac)",
+    "identical to hillclimb/w22-integrated-malha (76a3876505b2)",
+    "identical to hillclimb/w23-integrated-malha (811a912bd659)",
+    "identical to hillclimb/w24-integrated-malha (b19087098e62)",
+    "identical to hillclimb/w25-integrated-malha (888beb69f653)",
+    "identical to hillclimb/w26-integrated-malha (537ea1fefc3d)",
+    "STALE: refs/remotes/origin/hillclimb/w27-integrated-malha (758b382ee96f) is an integrated head of wave 27 in HEAD's history and the record ends at wave 26; run `scripts/frozen_base.py advance --ref <ref>`",
+    "frozen gate: FAIL (previous integrated head hillclimb/w26-integrated-malha at 537ea1fefc3d; 27 bases from results/provenance/frozen_bases.json; 14 paths, sealed inputs included; 27 integrated-head refs in this clone checked for a later head)",
+    "make: *** [Makefile:653: frozen-gate] Error 1"
+   ]
+  },
+  {
+   "step": "repro_v22",
+   "command": "make repro-v22",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 495
+  },
+  {
+   "step": "repro_pool_sample",
+   "command": "make repro-pool",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 25
+  },
+  {
+   "step": "export_check",
+   "command": "make export-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 30
+  },
+  {
+   "step": "realism_check",
+   "command": "make realism-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 239
+  },
+  {
+   "step": "missing_cells_plan_check",
+   "command": "uv run python scripts/v22_missing_cells.py plan --check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "missing_cells_backtest_check",
+   "command": "uv run python scripts/v22_missing_cells_backtest.py --check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "ci_final_head_check",
+   "command": "make ci-final-head-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 1
+  },
+  {
+   "step": "lane_check_tier",
+   "command": "make lane-check-tier",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 103
+  }
+ ],
+ "failing_tests": [
+  "tests.test_frozen_base::test_committed_record_against_this_clone",
+  "tests.test_release_ci_openlayer_model::test_probe_is_machine_readable_and_separates_live_state_from_committed_model",
+  "tests.test_revenue_field_decision_deepening::test_no_rebuild_and_no_edit_of_the_report_makes_such_a_record_pass",
+  "tests.test_revenue_field_decision_deepening::test_programs_under_the_slot_are_still_read",
+  "tests.test_revenue_field_decision_deepening::test_records_of_later_closing_orders_do_not_move_the_census",
+  "tests.test_revenue_field_decision_deepening::test_the_census_of_the_report_is_this_trees",
+  "tests.test_revenue_field_decision_deepening::test_the_committed_files_are_the_renderings_and_the_inputs_are_unchanged",
+  "tests.test_revenue_field_execution_deepening::test_the_cascade_report_is_what_the_script_writes_now",
+  "tests.test_slot_transition::test_negative_control_wave_16_bytes_substituted_in_the_wave_17_slot_are_machine_typed",
+  "tests.test_w26_needsfix_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds",
+  "tests.test_w25_ready_verifier_integration_audit::test_committed_audit_is_current_and_every_guard_holds"
+ ],
+ "skipped_tests": [
+  {
+   "test": "tests.test_h5_wording_qualification::test_negative_control_a_pdf_phrase_that_is_not_in_the_pdf_is_reported",
+   "reason": "pdftotext is not on this machine"
+  },
+  {
+   "test": "tests.test_h5_wording_qualification::test_the_committed_pdf_carries_the_qualification",
+   "reason": "pdftotext is not on this machine: the PDF is not read here; make arxiv-check compares the committed PDF with the source"
+  },
+  {
+   "test": "tests.test_paper_preflight::test_figure_5_pdf_has_embedded_truetype_outlines_and_no_type3_font",
+   "reason": "pdffonts is not on this machine: the figure fonts are not read here; make paper-preflight-check reads them where poppler-utils is installed"
+  }
+ ],
+ "steps_not_passed": [
+  "test",
+  "frozen_gate"
+ ],
+ "all_steps_passed": false
+}

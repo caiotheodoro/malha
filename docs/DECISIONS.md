@@ -28192,3 +28192,67 @@ fact of the hosted runs, does not make a red or cancelled run green, does not
 make a cancelled run red, does not extend the green run beyond its exact head,
 does not close or validate any wave, and performs no release, tag, upload,
 publication or pull-request action.
+
+## D372 — wave-29 worker lane `workerbranch-redcancelled-evidence-cascade` — POST HOC: the wave-28 worker-branch `repro` rows that D371 only named are harvested and ledgered as nine completed-red worker tips and eight cancelled incomplete runs, kept apart from integrated-head evidence (2026-12-09)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v2/` or `results/v22/` is changed.
+No agent episode was run or rescored, no provider or model was called, no owner
+decision, human adjudication, attestation, tag, upload, publication, arXiv
+submission or pull request was made, and no registered point, interval,
+decision or scientific status changes. This entry does not close wave 17, wave
+26, wave 27, wave 28, wave 29, release ordering, container reproduction debt,
+third-party or independent-operator replication debt, owner evidence debt or
+false-positive adjudication debt.
+
+- **Finding addressed.** Wave-28 verifier nonblocking finding 8: nine of the
+  ten wave-28 worker tips have a `repro` run that concluded failure, eight
+  earlier worker-branch runs were cancelled, and no worker head is validated.
+  D371 names run ids and conclusions only and states that no worker receipt was
+  harvested or classified. This entry stores that evidence; it does not edit
+  D371 or any earlier ledger.
+- **One immutable harvest.** `scripts/w28_worker_redcancelled_evidence.py collect`
+  read the GitHub Actions control plane once for the ten `hillclimb/w28/*`
+  branches, over all workflows, and wrote
+  `results/repro/w28_worker_redcancelled_evidence/W28_WORKER_ACTIONS_OBSERVATION.json`.
+  For `repro` runs it stored run, job, step and artifact metadata and only the
+  digest-verified `validation_receipt.json` bytes of each receipt artifact. Raw
+  zips and job logs are not committed; key-shaped or e-mail-shaped bytes are
+  refused. The observation is never refreshed in place.
+- **Classification.** The counts are those of the generated ledger
+  `results/repro/w28_worker_redcancelled_evidence/WORKER_REDCANCELLED_LEDGER.json`
+  and its rendering `docs/W28_WORKER_REDCANCELLED_EVIDENCE.md`; they are not
+  transcribed here beyond the split the verifier already stated and the harvest
+  confirms: nine completed-failure runs, each at its worker branch tip, and
+  eight cancelled runs, none at a tip. A completed failure is red evidence
+  about that worker commit. A cancelled run is incomplete, neither red nor
+  green; why it was cancelled is not an API fact and is not asserted, only
+  whether a later `repro` run exists on the branch. The container lane's tip
+  carries a skip-CI marker and has no `repro` run. One red run has a cancelled
+  sibling job whose uploaded receipt is kept and marked incomplete at job
+  level. Failure-cause labels are lexical groups over failing-test names, not
+  root-cause adjudication.
+- **Worker head versus integrated head.** Every ledgered row names a commit on
+  a worker branch. No worker run head equals the wave-28 integrated head
+  `a7066b25c494e364eba3c0190b08c62b2af612f7` or any head of the integrated
+  branch's own runs, which the ledger lists as a boundary only and does not
+  harvest or classify. Worker rows neither validate nor invalidate the
+  integrated head; integrated-head rows neither validate nor erase worker rows.
+  The container workflow run on the container worker branch is listed so that
+  no run is hidden; it is D368 evidence, not a `repro` validation of a worker
+  head, and is not reclassified here.
+- **Validation boundary.** `scripts/w28_worker_redcancelled_evidence.py check`
+  rebuilds the ledger, document and README offline and re-hashes the stored
+  receipts. It is focused evidence only; no broad validation of this commit was
+  run by the lane and no green claim is made for it.
+
+Reversal clause: delete this entry and remove
+`scripts/w28_worker_redcancelled_evidence.py`, its focused test,
+`docs/W28_WORKER_REDCANCELLED_EVIDENCE.md` and
+`results/repro/w28_worker_redcancelled_evidence/`. Reversal does not erase or
+rewrite the historical fact of GitHub-hosted worker runs, artifacts or
+conclusions; does not make any cancelled or failed run green; does not close or
+validate any wave; does not execute reproduction or an experiment; does not
+adjudicate a false positive or make an owner decision; and performs no release,
+tag, upload, publication or pull-request action.

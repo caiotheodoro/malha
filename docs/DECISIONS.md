@@ -897,3 +897,17 @@ relies on the public artifact bundle only for the frozen registration text, not 
 retroactive proof of tag timing. Reversal clause: if the development repository or a
 signed immutable registration archive becomes public, the provenance statement may be
 strengthened, but the lightweight-tag history must not be rewritten.
+
+## D053 — drop the 4.69 GB GRPO adapter blob from history so main can be pushed (2026-12-09)
+
+GitHub blocks files over 100 MiB, and `training/mlx_adapter_grpo/adapters.safetensors`
+(4,685,457,542 bytes, git blob `d2de8f3c`) sat in the 53 commits after `9a4f9f38`, so
+local main could not be pushed. `git filter-repo --invert-paths` removed only that path.
+Commits whose trees did not change kept their SHAs: `prereg-v1`, `prereg-v2`,
+`v2.1-corrected-artifacts` and `9a4f9f38` are unchanged, and the push is a fast-forward.
+The 61 rewritten commits are listed old → new in `docs/commit-map-d053.txt`;
+the graded commit `67ca16e` is now `95a111b`, and the local tag `paper-v2.1` moved from
+`23cb82c` to `12523db`. The weights' sha256 is recorded in `training/WEIGHTS.sha256`, and
+the path is now gitignored. Reversal clause: if the full checkpoint is ever needed, it is
+restored from the local backup and published to a model store with this sha256, never
+re-added to git.

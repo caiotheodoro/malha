@@ -1,0 +1,469 @@
+{
+ "schema": "malha.repro_pool_container_evidence/1",
+ "what": "tracked container receipts classified against one reference commit; scope, input currency and exactness are separate claims",
+ "reference": {
+  "label": "wave-27 integrated head",
+  "commit": "758b382ee96fedc8392300fed3824c673b568267",
+  "tree": "9d638488d40e527f538f3b2656ddd580d6b25b35"
+ },
+ "input_paths": [
+  "src",
+  "taxonomy.json",
+  "results/v22/design",
+  "results/v22/pool",
+  "scripts/verify_pool_repro.py",
+  "scripts/generate_v22_pool.py",
+  "scripts/repro_pool_env.py",
+  "tools/repro-pool.Dockerfile",
+  "tools/tesseract5-linux-64.lock",
+  "uv.lock",
+  "scripts/install_tesseract5.sh",
+  "scripts/bootstrap.sh"
+ ],
+ "rows": [
+  {
+   "file": "results/repro/pool_env/container_receipt.json",
+   "receipt_sha256": "a260899c467d27beb78b41fa2b8552e37ff2320234e1379496bd4cffcef05b6c",
+   "receipt_problems": [],
+   "git_commit": "d2c73825504477566154bb4124b94f6a791a2f7b",
+   "harness_version": 1,
+   "outcome": "reproduced_sample",
+   "requested_scope": "sample",
+   "effective_scope": "sample",
+   "runner_kind": "local",
+   "worlds_regenerated": 12,
+   "worlds_matching": 12,
+   "exact_inspected_image_reference": false,
+   "counts_as_full_pool_reproduction": false,
+   "reference_relation": "inputs_changed_since_receipt",
+   "exact_reference_commit": false,
+   "inputs_current_at_reference": false,
+   "input_changes_at_reference": [
+    "scripts/install_tesseract5.sh",
+    "scripts/repro_pool_env.py",
+    "tools/repro-pool.Dockerfile"
+   ],
+   "evidence_class": "historical_sample_local_container",
+   "may_be_cited_as": [
+    "historical_sample_local_container"
+   ],
+   "never_evidence_for": [
+    "full_pool_reproduction",
+    "commits_later_than_the_receipt",
+    "other_machines",
+    "hosted_execution",
+    "third_party_execution"
+   ]
+  },
+  {
+   "file": "results/repro/pool_env/container_receipt_w15.json",
+   "receipt_sha256": "55bdd2a21b06e9a13f21861e8e4ce59c1b24ea720a02c60231356c4de5d3ce34",
+   "receipt_problems": [],
+   "git_commit": "7806e4b85436c05cfe4b53bbd0f4565a19921fd1",
+   "harness_version": 2,
+   "outcome": "reproduced_sample",
+   "requested_scope": "sample",
+   "effective_scope": "sample",
+   "runner_kind": "local",
+   "worlds_regenerated": 12,
+   "worlds_matching": 12,
+   "exact_inspected_image_reference": true,
+   "counts_as_full_pool_reproduction": false,
+   "reference_relation": "inputs_changed_since_receipt",
+   "exact_reference_commit": false,
+   "inputs_current_at_reference": false,
+   "input_changes_at_reference": [
+    "scripts/install_tesseract5.sh",
+    "scripts/repro_pool_env.py",
+    "tools/repro-pool.Dockerfile"
+   ],
+   "evidence_class": "historical_sample_local_container",
+   "may_be_cited_as": [
+    "historical_sample_local_container"
+   ],
+   "never_evidence_for": [
+    "full_pool_reproduction",
+    "commits_later_than_the_receipt",
+    "other_machines",
+    "hosted_execution",
+    "third_party_execution"
+   ]
+  },
+  {
+   "file": "results/repro/pool_env/container_receipt_w16.json",
+   "receipt_sha256": "f9ae6343d154194eeac448a97c70a0bab8c866342b861bd0b93b960a510f2425",
+   "receipt_problems": [],
+   "git_commit": "00df87dc626cf1664900e883d12614b96ff67a0e",
+   "harness_version": 2,
+   "outcome": "reproduced_sample",
+   "requested_scope": "sample",
+   "effective_scope": "sample",
+   "runner_kind": "local",
+   "worlds_regenerated": 12,
+   "worlds_matching": 12,
+   "exact_inspected_image_reference": true,
+   "counts_as_full_pool_reproduction": false,
+   "reference_relation": "inputs_changed_since_receipt",
+   "exact_reference_commit": false,
+   "inputs_current_at_reference": false,
+   "input_changes_at_reference": [
+    "scripts/install_tesseract5.sh",
+    "tools/repro-pool.Dockerfile"
+   ],
+   "evidence_class": "historical_sample_local_container",
+   "may_be_cited_as": [
+    "historical_sample_local_container"
+   ],
+   "never_evidence_for": [
+    "full_pool_reproduction",
+    "commits_later_than_the_receipt",
+    "other_machines",
+    "hosted_execution",
+    "third_party_execution"
+   ]
+  },
+  {
+   "file": "results/repro/pool_env/container_receipt_w17.json",
+   "receipt_sha256": "2bc5cb864c6a17fa27d36a6842a28a7a96966bfafc6e345863633572cd8e535d",
+   "receipt_problems": [],
+   "git_commit": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+   "harness_version": 2,
+   "outcome": "reproduced_sample",
+   "requested_scope": "sample",
+   "effective_scope": "sample",
+   "runner_kind": "local",
+   "worlds_regenerated": 12,
+   "worlds_matching": 12,
+   "exact_inspected_image_reference": true,
+   "counts_as_full_pool_reproduction": false,
+   "reference_relation": "inputs_changed_since_receipt",
+   "exact_reference_commit": false,
+   "inputs_current_at_reference": false,
+   "input_changes_at_reference": [
+    "scripts/install_tesseract5.sh",
+    "tools/repro-pool.Dockerfile"
+   ],
+   "evidence_class": "historical_sample_local_container",
+   "may_be_cited_as": [
+    "historical_sample_local_container"
+   ],
+   "never_evidence_for": [
+    "full_pool_reproduction",
+    "commits_later_than_the_receipt",
+    "other_machines",
+    "hosted_execution",
+    "third_party_execution"
+   ]
+  },
+  {
+   "file": "results/repro/pool_env/container_receipt_w18_operator_sample.json",
+   "receipt_sha256": "3d686534cb0ac1156cf7ae87134b77f925be8373959aa53f02cb2e351a7ff229",
+   "receipt_problems": [],
+   "git_commit": "911a404e1a251889a5eb555436d31235933eef99",
+   "harness_version": 3,
+   "outcome": "reproduced_sample",
+   "requested_scope": "sample",
+   "effective_scope": "sample",
+   "runner_kind": "local",
+   "worlds_regenerated": 12,
+   "worlds_matching": 12,
+   "exact_inspected_image_reference": true,
+   "counts_as_full_pool_reproduction": false,
+   "reference_relation": "inputs_changed_since_receipt",
+   "exact_reference_commit": false,
+   "inputs_current_at_reference": false,
+   "input_changes_at_reference": [
+    "scripts/install_tesseract5.sh",
+    "tools/repro-pool.Dockerfile"
+   ],
+   "evidence_class": "historical_sample_local_container",
+   "may_be_cited_as": [
+    "historical_sample_local_container"
+   ],
+   "never_evidence_for": [
+    "full_pool_reproduction",
+    "commits_later_than_the_receipt",
+    "other_machines",
+    "hosted_execution",
+    "third_party_execution"
+   ]
+  },
+  {
+   "file": "results/repro/pool_env/container_receipt_w20_operator_sample.json",
+   "receipt_sha256": "f3ca676733cbbc65f02e6389fd3f2ee1db6ed3fb61c6fc8cd751c8a5914ddbaf",
+   "receipt_problems": [],
+   "git_commit": "d05f21e5daa9a988e6922c06ee51b2946735e984",
+   "harness_version": 3,
+   "outcome": "reproduced_sample",
+   "requested_scope": "sample",
+   "effective_scope": "sample",
+   "runner_kind": "local",
+   "worlds_regenerated": 12,
+   "worlds_matching": 12,
+   "exact_inspected_image_reference": true,
+   "counts_as_full_pool_reproduction": false,
+   "reference_relation": "inputs_changed_since_receipt",
+   "exact_reference_commit": false,
+   "inputs_current_at_reference": false,
+   "input_changes_at_reference": [
+    "scripts/install_tesseract5.sh",
+    "tools/repro-pool.Dockerfile"
+   ],
+   "evidence_class": "historical_sample_local_container",
+   "may_be_cited_as": [
+    "historical_sample_local_container"
+   ],
+   "never_evidence_for": [
+    "full_pool_reproduction",
+    "commits_later_than_the_receipt",
+    "other_machines",
+    "hosted_execution",
+    "third_party_execution"
+   ]
+  },
+  {
+   "file": "results/repro/pool_env/container_receipt_w21_operator_sample.json",
+   "receipt_sha256": "68a04fa6c623eec38dea616496b6d9c79b0fcd1f03a3eb1c8746a75fe88e5a0a",
+   "receipt_problems": [],
+   "git_commit": "16671503b1ac61336ab27584fafa1973010d8dcc",
+   "harness_version": 3,
+   "outcome": "reproduced_sample",
+   "requested_scope": "sample",
+   "effective_scope": "sample",
+   "runner_kind": "local",
+   "worlds_regenerated": 12,
+   "worlds_matching": 12,
+   "exact_inspected_image_reference": true,
+   "counts_as_full_pool_reproduction": false,
+   "reference_relation": "inputs_changed_since_receipt",
+   "exact_reference_commit": false,
+   "inputs_current_at_reference": false,
+   "input_changes_at_reference": [
+    "scripts/install_tesseract5.sh",
+    "tools/repro-pool.Dockerfile"
+   ],
+   "evidence_class": "historical_sample_local_container",
+   "may_be_cited_as": [
+    "historical_sample_local_container"
+   ],
+   "never_evidence_for": [
+    "full_pool_reproduction",
+    "commits_later_than_the_receipt",
+    "other_machines",
+    "hosted_execution",
+    "third_party_execution"
+   ]
+  },
+  {
+   "file": "results/repro/pool_env/container_receipt_w22_operator_full.json",
+   "receipt_sha256": "6e1f7bba452434ce727fb95ec51ecdabc6362b7861f66ded253087453a7647f9",
+   "receipt_problems": [],
+   "git_commit": "76a3876505b24e3b76c41c9696735d62ab21eb9f",
+   "harness_version": 3,
+   "outcome": "reproduced_full",
+   "requested_scope": "full",
+   "effective_scope": "full",
+   "runner_kind": "local",
+   "worlds_regenerated": 270,
+   "worlds_matching": 270,
+   "exact_inspected_image_reference": true,
+   "counts_as_full_pool_reproduction": true,
+   "reference_relation": "inputs_changed_since_receipt",
+   "exact_reference_commit": false,
+   "inputs_current_at_reference": false,
+   "input_changes_at_reference": [
+    "scripts/install_tesseract5.sh",
+    "tools/repro-pool.Dockerfile"
+   ],
+   "evidence_class": "historical_full_local_container",
+   "may_be_cited_as": [
+    "historical_full_local_container"
+   ],
+   "never_evidence_for": [
+    "commits_later_than_the_receipt",
+    "other_machines",
+    "hosted_execution",
+    "third_party_execution"
+   ]
+  },
+  {
+   "file": "results/repro/pool_env/container_receipt_w24_hosted_full.json",
+   "receipt_sha256": "99641dded061caf72cd2bb7fadcd82efbbb505268c2cf8e2d3dfbbfd86460269",
+   "receipt_problems": [],
+   "git_commit": "b19087098e62f84b787a640edf77c242f09b812b",
+   "harness_version": 3,
+   "outcome": "reproduced_full",
+   "requested_scope": "full",
+   "effective_scope": "full",
+   "runner_kind": "github-actions",
+   "worlds_regenerated": 270,
+   "worlds_matching": 270,
+   "exact_inspected_image_reference": true,
+   "counts_as_full_pool_reproduction": true,
+   "reference_relation": "inputs_changed_since_receipt",
+   "exact_reference_commit": false,
+   "inputs_current_at_reference": false,
+   "input_changes_at_reference": [
+    "scripts/install_tesseract5.sh",
+    "tools/repro-pool.Dockerfile"
+   ],
+   "evidence_class": "historical_full_hosted_container",
+   "may_be_cited_as": [
+    "historical_full_hosted_container"
+   ],
+   "never_evidence_for": [
+    "commits_later_than_the_receipt",
+    "other_machines",
+    "third_party_execution"
+   ]
+  },
+  {
+   "file": "results/repro/pool_env/container_receipt_w24_hosted_sample.json",
+   "receipt_sha256": "d083ff518cf3c5beb2c27850cba9100a2fcf50bf84e9164749e47f7f4fab8b88",
+   "receipt_problems": [],
+   "git_commit": "03420b25780b4d8e1c7c7872c921b2c87be75e55",
+   "harness_version": 3,
+   "outcome": "reproduced_sample",
+   "requested_scope": "sample",
+   "effective_scope": "sample",
+   "runner_kind": "github-actions",
+   "worlds_regenerated": 12,
+   "worlds_matching": 12,
+   "exact_inspected_image_reference": true,
+   "counts_as_full_pool_reproduction": false,
+   "reference_relation": "inputs_changed_since_receipt",
+   "exact_reference_commit": false,
+   "inputs_current_at_reference": false,
+   "input_changes_at_reference": [
+    "scripts/install_tesseract5.sh",
+    "tools/repro-pool.Dockerfile"
+   ],
+   "evidence_class": "historical_sample_hosted_container",
+   "may_be_cited_as": [
+    "historical_sample_hosted_container"
+   ],
+   "never_evidence_for": [
+    "full_pool_reproduction",
+    "commits_later_than_the_receipt",
+    "other_machines",
+    "third_party_execution"
+   ]
+  },
+  {
+   "file": "results/repro/pool_env/container_receipt_w25_hosted_full.json",
+   "receipt_sha256": "2068580fd4b0a2663d48963afb5b189abb264ce8fd587ccd5b993fd9a3b7be88",
+   "receipt_problems": [],
+   "git_commit": "888beb69f653aeb1b3b4a30112df14af17df563c",
+   "harness_version": 3,
+   "outcome": "reproduced_full",
+   "requested_scope": "full",
+   "effective_scope": "full",
+   "runner_kind": "github-actions",
+   "worlds_regenerated": 270,
+   "worlds_matching": 270,
+   "exact_inspected_image_reference": true,
+   "counts_as_full_pool_reproduction": true,
+   "reference_relation": "inputs_changed_since_receipt",
+   "exact_reference_commit": false,
+   "inputs_current_at_reference": false,
+   "input_changes_at_reference": [
+    "scripts/install_tesseract5.sh",
+    "tools/repro-pool.Dockerfile"
+   ],
+   "evidence_class": "historical_full_hosted_container",
+   "may_be_cited_as": [
+    "historical_full_hosted_container"
+   ],
+   "never_evidence_for": [
+    "commits_later_than_the_receipt",
+    "other_machines",
+    "third_party_execution"
+   ]
+  },
+  {
+   "file": "results/repro/pool_env/container_receipt_w26_hosted_full.json",
+   "receipt_sha256": "3af913927242ea2b8206a8a4517c4cd5a3e8b409d3ca491e638a41784761ccaf",
+   "receipt_problems": [],
+   "git_commit": "537ea1fefc3de9433682fb43659dba851e30799f",
+   "harness_version": 3,
+   "outcome": "reproduced_full",
+   "requested_scope": "full",
+   "effective_scope": "full",
+   "runner_kind": "github-actions",
+   "worlds_regenerated": 270,
+   "worlds_matching": 270,
+   "exact_inspected_image_reference": true,
+   "counts_as_full_pool_reproduction": true,
+   "reference_relation": "inputs_changed_since_receipt",
+   "exact_reference_commit": false,
+   "inputs_current_at_reference": false,
+   "input_changes_at_reference": [
+    "scripts/install_tesseract5.sh",
+    "tools/repro-pool.Dockerfile"
+   ],
+   "evidence_class": "historical_full_hosted_container",
+   "may_be_cited_as": [
+    "historical_full_hosted_container"
+   ],
+   "never_evidence_for": [
+    "commits_later_than_the_receipt",
+    "other_machines",
+    "third_party_execution"
+   ]
+  },
+  {
+   "file": "results/repro/pool_env/container_receipt_w27_hosted_full.json",
+   "receipt_sha256": "8e20fc0827670c1928583f6df3a1820f41d350f1e8e3528eb335b582ff95caa6",
+   "receipt_problems": [],
+   "git_commit": "758b382ee96fedc8392300fed3824c673b568267",
+   "harness_version": 3,
+   "outcome": "reproduced_full",
+   "requested_scope": "full",
+   "effective_scope": "full",
+   "runner_kind": "github-actions",
+   "worlds_regenerated": 270,
+   "worlds_matching": 270,
+   "exact_inspected_image_reference": true,
+   "counts_as_full_pool_reproduction": true,
+   "reference_relation": "exact_reference_commit",
+   "exact_reference_commit": true,
+   "inputs_current_at_reference": true,
+   "input_changes_at_reference": [],
+   "evidence_class": "exact_reference_full_hosted_container",
+   "may_be_cited_as": [
+    "exact_reference_full_hosted_container",
+    "current_input_full_hosted_container"
+   ],
+   "never_evidence_for": [
+    "commits_later_than_the_receipt",
+    "other_machines",
+    "third_party_execution"
+   ]
+  }
+ ],
+ "claims": {
+  "exact_reference_sample_local_container_reproduction": false,
+  "exact_reference_sample_hosted_container_reproduction": false,
+  "exact_reference_full_pool_local_container_reproduction": false,
+  "exact_reference_full_pool_hosted_container_reproduction": true,
+  "exact_reference_full_pool_container_reproduction_any_runner": true,
+  "current_input_full_pool_local_container_reproduction_at_reference": false,
+  "current_input_full_pool_hosted_container_reproduction_at_reference": true,
+  "current_input_full_pool_container_reproduction_at_reference_any_runner": true,
+  "any_tracked_full_pool_container_reproduction": true,
+  "hosted_container_reproduction_in_tracked_container_receipts": true,
+  "third_party_container_reproduction_in_tracked_container_receipts": false,
+  "sample_rows_counted_as_full_pool": 0,
+  "tracked_container_evidence_absent_at_reference": [
+   "third_party_execution"
+  ]
+ },
+ "reading": [
+  "A sample row is never full-pool reproduction, however many sampled worlds match.",
+  "Same inputs means none of input_paths differs between the receipt commit and the reference; it does not mean the container was built or run at the reference commit.",
+  "Exact reference evidence requires the receipt's git_commit to equal the reference commit; a current-input receipt of an earlier commit is not exact evidence.",
+  "Exact and current-input full-pool aggregates are runner-specific; an any-runner aggregate never reattributes hosted execution as local or local execution as hosted.",
+  "Hosted and third-party fields here describe container evidence in the tracked container receipts. They do not judge Actions API corroboration, which the D321, D336, D342, D356 and D362 bindings handle separately.",
+  "The matrix does not judge non-container pool reports or hosted validation receipts; its full-pool absence is specifically the absence of full-pool container evidence."
+ ]
+}

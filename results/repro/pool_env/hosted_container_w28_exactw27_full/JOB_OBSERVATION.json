@@ -1,0 +1,144 @@
+{
+ "schema": "malha.hosted_container_exactw27_full_api_observation/1",
+ "what": "one pinned read-only GitHub Actions API observation used as intake corroboration",
+ "observed_at_utc": "2026-12-09T03:40:51Z",
+ "endpoint": "repos/caiotheodoro/malha/actions/runs/48219549373/jobs",
+ "method": "GET",
+ "response_sha256": "83a6858023583839a2a28583346af625f22c5414a2f896f5a43df84b5bd956cf",
+ "response_json_redaction": "e-mail addresses in response_json are redacted; response_sha256 is the unredacted raw API response hash",
+ "response_json": {
+  "total_count": 1,
+  "jobs": [
+   {
+    "id": 148015899057,
+    "run_id": 48219549373,
+    "workflow_name": "repro-pool-container-w28-exactw27-full",
+    "head_branch": "hillclimb/w28/malha-HEAVY_ALLOWED-container-exactw27-fullpool-reproduction",
+    "run_url": "https://api.github.com/repos/caiotheodoro/malha/actions/runs/48219549373",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOV5YYZs8AAAAidm9hsQ",
+    "head_sha": "a579cd62754a8822393e273002431deb34394b92",
+    "url": "https://api.github.com/repos/caiotheodoro/malha/actions/jobs/148015899057",
+    "html_url": "https://github.com/caiotheodoro/malha/actions/runs/48219549373/job/148015899057",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-09T03:15:55Z",
+    "started_at": "2026-12-09T03:15:58Z",
+    "completed_at": "2026-12-09T03:40:30Z",
+    "name": "hosted-container-exactw27-full",
+    "steps": [
+     {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-09T03:15:59Z",
+      "completed_at": "2026-12-09T03:16:01Z"
+     },
+     {
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-09T03:16:01Z",
+      "completed_at": "2026-12-09T03:16:28Z"
+     },
+     {
+      "name": "Run actions/setup-python@v5",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-09T03:16:28Z",
+      "completed_at": "2026-12-09T03:16:28Z"
+     },
+     {
+      "name": "Validate the exact execution boundary",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-09T03:16:28Z",
+      "completed_at": "2026-12-09T03:16:29Z"
+     },
+     {
+      "name": "Build the exact wave-27 image",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-09T03:16:29Z",
+      "completed_at": "2026-12-09T03:17:01Z"
+     },
+     {
+      "name": "Run the full pool in the exact inspected image",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-09T03:17:01Z",
+      "completed_at": "2026-12-09T03:40:25Z"
+     },
+     {
+      "name": "Validate the receipt shape",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-12-09T03:40:25Z",
+      "completed_at": "2026-12-09T03:40:25Z"
+     },
+     {
+      "name": "Enforce the hosted exact-full outcome",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8,
+      "started_at": "2026-12-09T03:40:25Z",
+      "completed_at": "2026-12-09T03:40:25Z"
+     },
+     {
+      "name": "Upload the hosted exact-full container receipt",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-09T03:40:25Z",
+      "completed_at": "2026-12-09T03:40:27Z"
+     },
+     {
+      "name": "Post Run actions/setup-python@v5",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 17,
+      "started_at": "2026-12-09T03:40:27Z",
+      "completed_at": "2026-12-09T03:40:27Z"
+     },
+     {
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 18,
+      "started_at": "2026-12-09T03:40:27Z",
+      "completed_at": "2026-12-09T03:40:27Z"
+     },
+     {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 19,
+      "started_at": "2026-12-09T03:40:27Z",
+      "completed_at": "2026-12-09T03:40:27Z"
+     }
+    ],
+    "check_run_url": "https://api.github.com/repos/caiotheodoro/malha/check-runs/148015899057",
+    "labels": [
+     "ubuntu-24.04"
+    ],
+    "runner_id": 1000008375,
+    "runner_name": "GitHub Actions 1000008375",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+   }
+  ]
+ },
+ "observer_boundary": {
+  "workflow_dispatched": false,
+  "remote_written": false,
+  "artifact_downloaded_by_this_call": false,
+  "mutable_remote_point_in_time": true
+ }
+}

@@ -45,6 +45,7 @@ Reference: `f1caac4fde598019c4f8f1ccfe5b17b289c3f495` (wave-17 integrated head).
 | `container_receipt_w24_hosted_sample.json` | `03420b25780b` | `reproduced_sample` | `sample` | `same_inputs_as_reference` | `current_input_sample_hosted_container` |
 | `container_receipt_w25_hosted_full.json` | `888beb69f653` | `reproduced_full` | `full` | `same_inputs_as_reference` | `current_input_full_hosted_container` |
 | `container_receipt_w26_hosted_full.json` | `537ea1fefc3d` | `reproduced_full` | `full` | `same_inputs_as_reference` | `current_input_full_hosted_container` |
+| `container_receipt_w27_hosted_full.json` | `758b382ee96f` | `reproduced_full` | `full` | `inputs_changed_since_receipt` | `historical_full_hosted_container` |
 
 ## Pool size the full scope names
 
@@ -72,4 +73,4 @@ a pull request or publish anything. This manual workflow itself remains unexecut
 - No exact-reference full-pool container execution exists at the wave-17 reference; a tracked full-pool receipt of another commit is not exact wave-17 evidence, and sample rows never count as full-pool reproduction.
 - A GitHub-hosted run is never third-party confirmation by itself; receipt preservation and Actions API corroboration are separate evidence questions.
 - A tracked wave-24 GitHub-hosted sample row is separate exact-commit hosted evidence at its own later commit and current-input evidence at this reference; it is not exact wave-17 execution or third-party evidence.
-- The tracked GitHub-hosted full-pool rows (container_receipt_w24_hosted_full.json, container_receipt_w25_hosted_full.json, container_receipt_w26_hosted_full.json) are exact full-pool evidence only at their own commits and current-input evidence at this reference; they are not exact wave-17 execution, third-party evidence, independent-operator evidence or arbitrary-machine evidence.
+- The tracked GitHub-hosted full-pool rows (container_receipt_w24_hosted_full.json, container_receipt_w25_hosted_full.json, container_receipt_w26_hosted_full.json) are exact full-pool evidence only at their own commits and current-input evidence at this reference; they are not exact wave-17 execution, third-party evidence, independent-operator evidence or arbitrary-machine evidence. The tracked GitHub-hosted full-pool rows (container_receipt_w27_hosted_full.json) are not current-input evidence at this reference because pool input paths differ; they remain exact full-pool evidence only at their own commits.

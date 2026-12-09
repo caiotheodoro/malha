@@ -75,8 +75,8 @@
   },
   "w22_matrix": {
    "path": "results/repro/pool_env/container_evidence_matrix_w22.json",
-   "sha256": "681adfe8948f16e471a46e7f01f0b3d239d53c678358194d9353a6027f53729e",
-   "bytes": 14941,
+   "sha256": "226085394175bb0de19d1558c2e12d3382c37cf7bca2f4de242c249fbf75c364",
+   "bytes": 16001,
    "schema": "malha.repro_pool_container_evidence/1",
    "decision": null,
    "pin_meaning": "byte pin of the upstream artifact as read by this deterministic endgame binder"
@@ -99,8 +99,8 @@
   },
   "w24_matrix": {
    "path": "results/repro/pool_env/container_evidence_matrix_w24.json",
-   "sha256": "0332d628f1d6c0e2872342bf8ed38bfdd8478825a3e4eb823a3ad3fcc207372d",
-   "bytes": 14942,
+   "sha256": "18d0551510784e885b19fe276a1ea121980c2b4ce5a3fa2f486414db1adbb416",
+   "bytes": 16002,
    "schema": "malha.repro_pool_container_evidence/1",
    "decision": null,
    "pin_meaning": "byte pin of the upstream artifact as read by this deterministic endgame binder"
@@ -123,8 +123,8 @@
   },
   "w25_matrix": {
    "path": "results/repro/pool_env/container_evidence_matrix_w25.json",
-   "sha256": "7157d71464626e222589715b26dc6f37912f0fb208ce42c51214993a33644649",
-   "bytes": 14942,
+   "sha256": "7383d5840b08b111432e8696b53cda96b67e972d64d55aa0e28c32bb68e96213",
+   "bytes": 16002,
    "schema": "malha.repro_pool_container_evidence/1",
    "decision": null,
    "pin_meaning": "byte pin of the upstream artifact as read by this deterministic endgame binder"
@@ -132,7 +132,7 @@
  },
  "tracked_container_inventory": {
   "inventory_rule": "paths selected by git ls-files under results/repro/pool_env/container_receipt*.json in this tree",
-  "receipt_file_count": 12,
+  "receipt_file_count": 13,
   "rows": [
    {
     "path": "results/repro/pool_env/container_receipt.json",
@@ -277,6 +277,18 @@
     "network": "none",
     "worlds_regenerated": 270,
     "worlds_matching": 270
+   },
+   {
+    "path": "results/repro/pool_env/container_receipt_w27_hosted_full.json",
+    "readable": true,
+    "sha256": "8e20fc0827670c1928583f6df3a1820f41d350f1e8e3528eb335b582ff95caa6",
+    "git_commit": "758b382ee96fedc8392300fed3824c673b568267",
+    "pool_scope": "full",
+    "outcome": "reproduced_full",
+    "runner_kind": "github-actions",
+    "network": "none",
+    "worlds_regenerated": 270,
+    "worlds_matching": 270
    }
   ],
   "rows_at_exact_wave25_integrated_head": [
@@ -294,7 +306,7 @@
   },
   "inventory": {
    "inventory_rule": "paths selected by git ls-files under results/repro/pool_env/container_receipt*.json in this tree",
-   "receipt_file_count": 12,
+   "receipt_file_count": 13,
    "rows": [
     {
      "path": "results/repro/pool_env/container_receipt.json",
@@ -433,6 +445,18 @@
      "readable": true,
      "sha256": "3af913927242ea2b8206a8a4517c4cd5a3e8b409d3ca491e638a41784761ccaf",
      "git_commit": "537ea1fefc3de9433682fb43659dba851e30799f",
+     "pool_scope": "full",
+     "outcome": "reproduced_full",
+     "runner_kind": "github-actions",
+     "network": "none",
+     "worlds_regenerated": 270,
+     "worlds_matching": 270
+    },
+    {
+     "path": "results/repro/pool_env/container_receipt_w27_hosted_full.json",
+     "readable": true,
+     "sha256": "8e20fc0827670c1928583f6df3a1820f41d350f1e8e3528eb335b582ff95caa6",
+     "git_commit": "758b382ee96fedc8392300fed3824c673b568267",
      "pool_scope": "full",
      "outcome": "reproduced_full",
      "runner_kind": "github-actions",
@@ -670,7 +694,7 @@
  },
  "index_file": {
   "path": "EXTERNAL_REPLICATION_ENDGAME.json",
-  "bytes": 28554,
+  "bytes": 29430,
   "hash_policy": "not self-hashed; artifact_problems byte-compares the exact deterministic rendering"
  }
 }

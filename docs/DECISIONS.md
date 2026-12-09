@@ -27760,3 +27760,71 @@ or green evidence as evidence, erase the pre-existing exact wave-26 hosted
 container receipt, close or validate any wave, execute reproduction or an
 experiment, adjudicate a false positive, make an owner decision, or perform a
 release, tag, upload, publication or pull-request action.
+
+## D369 — wave-28 owner/FP adjudication external-decision endgame — POST HOC: machine-visible precondition packets bind owner hash inputs, blind-review instruments, wave-17, release/publication and arXiv residual boundaries without supplying any owner or human input (2026-12-09)
+
+Post-freeze worker entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no sealed
+result input. Nothing under `results/v2/` or `results/v22/` is changed. No agent
+episode was run or rescored, no provider or model was called, no owner decision,
+human adjudication, label, attestation, external-evidence capture, tag, upload,
+publication, arXiv submission, network action or pull request was made, and no
+registered point, interval, decision or scientific status changes. This entry
+does not close wave 17, release ordering, owner evidence debt, false-positive
+adjudication debt, replication debt, publication debt or arXiv debt.
+
+- **What was added.** `scripts/owner_fp_externaldecision_preconditions.py` now
+  generates `results/v28_owner_fp_externaldecision_preconditions/EXTERNALDECISION_PRECONDITIONS.json`,
+  `docs/OWNER_FP_EXTERNALDECISION_PRECONDITIONS.md`, a README and a
+  verification-only shell. The generated bundle byte-pins the already committed
+  owner barrier and endgame orchestration, owner external-evidence deepening,
+  blind workflow, packet access/custody/cascade contracts, wave-17 candidate-push
+  blocker, publication evidence package and wave-26 exact-final-head/arXiv
+  residual artifact. A pin records which bytes were read; it is not re-execution,
+  current-state evidence or authorization.
+- **Executable owner packets.** Each owner option and admission gate now has a
+  null-filled hash-only JSON manifest template and an evaluator. The manifest
+  schema admits identifiers, nulls and lowercase SHA-256 strings only; decision
+  text, evidence bytes, labels, adjudications, attestation text, credentials and
+  tokens are outside it. Empty, malformed, unexpected or content-carrying
+  manifests are refused. A synthetically filled manifest can be shape-complete,
+  but the evaluator still returns no execution authorization, no evidence-reliance
+  authorization, no writes and no proved semantic fact. The packets make explicit
+  which owner surfaces have a committed decision-file path and which HF/arXiv
+  owner-action surfaces have no dedicated decision file in the upstream packet.
+- **Blind adjudication instruments.** The generated index separates
+  machine-checkable shape (stage names, actor/operation classes, conditional W08
+  routing, access roles and custody-event hash-chain shape) from human or external
+  facts the machine does not prove (reading, independence, judgment, receipt,
+  authorship and evidence content). It creates no review input and starts no
+  review.
+- **External decision preconditions and consequences.** A machine-readable
+  matrix binds the pinned wave-17 machine-visible blocker, the conjunctive
+  publication DAG gates for Hugging Face and GitHub, the HF ancestor-source lag
+  as wave-26 scoped design evidence, arXiv owner-input absence, the prereg-v3 tag
+  push boundary and the human-FP adjudication route. A cascade matrix omits every
+  refresh obligation once and requires refusal; even complete synthetic refresh
+  hashes compute no scientific consequence and write nothing. A dependency graph
+  makes the precondition structure visible and is validated acyclic, but it is
+  not an execution plan.
+- **Negative controls and focused validation.** Ten synthetic in-memory
+  mutations targeting owner-choice, wave-closure, exact-head-publication,
+  human-fact, cascade-science, graph-cycle, content-channel and non-action
+  overclaims are required to be rejected. Focused validation for this lane was
+  `uv run --no-sync python scripts/owner_fp_externaldecision_preconditions.py
+  --check`, `uv run --no-sync python
+  scripts/owner_fp_externaldecision_preconditions.py verify`, and `uv run
+  --no-sync python -m pytest -q
+  tests/test_owner_fp_externaldecision_preconditions.py`; all passed in this
+  worker checkout. This is focused evidence only, not broad validation of the
+  worker head.
+
+Reversal clause: delete this entry and remove
+`scripts/owner_fp_externaldecision_preconditions.py`,
+`tests/test_owner_fp_externaldecision_preconditions.py`,
+`docs/OWNER_FP_EXTERNALDECISION_PRECONDITIONS.md` and
+`results/v28_owner_fp_externaldecision_preconditions/`. Reversal restores the
+wave-27 integrated precondition surface. It does not erase or rewrite stored
+evidence as evidence, close or validate any wave, execute reproduction or an
+experiment, adjudicate a false positive, make an owner decision, or perform a
+release, tag, upload, publication, arXiv submission or pull-request action.

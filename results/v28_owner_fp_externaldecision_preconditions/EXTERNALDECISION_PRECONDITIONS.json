@@ -1292,7 +1292,7 @@
    "path": "results/release/w26_exactfinalhead_arxiv_residual.json",
    "pin_meaning": "byte pin of a committed generated input; pinning is not re-execution, current-state evidence or authorization",
    "schema": "malha-w26-exactfinalhead-arxiv-residual/1",
-   "sha256": "7a75ddcae317fa6b0d01972df4b3c1804a9acac3615b987db908dbbeeda4c8ff"
+   "sha256": "789da977ebe4ba58757086651775dd18b3f7842ee479cfa0f06d159bbac77e8b"
   },
   "wave17_candidate_push_endgame": {
    "bytes": 56902,

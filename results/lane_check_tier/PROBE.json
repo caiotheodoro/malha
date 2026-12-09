@@ -1,5 +1,5 @@
 {
-  "commit": "b5bcbfe60db4f3a4610d003ad4b6023730a2e488",
+  "commit": "2c4025077215ff2ee7cbb16fa7ad6556d32145de",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -7,13 +7,14 @@
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
   "paths_changed_outside_this_lane_s_files": [
-    "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
+    "docs/PAPER_PREFLIGHT.md",
+    "paper/arxiv/MANIFEST.json",
+    "paper/arxiv/PREFLIGHT.json",
+    "paper/malha.pdf",
+    "paper/malha_v22_draft.pdf",
+    "results/d369_follower_fixedpoint/FIXEDPOINT.json",
     "results/release/w26_exactfinalhead_arxiv_residual.json",
-    "results/release/w27_exactfinalhead_preflight_ancestorlag.json",
-    "results/revenue_field_deepening/deepening.json",
-    "results/revenue_field_execution/execution.json",
-    "results/v28_owner_fp_externaldecision_preconditions/EXTERNALDECISION_PRECONDITIONS.json",
-    "scripts/tesseract_environment_probe.py"
+    "results/v28_owner_fp_externaldecision_preconditions/EXTERNALDECISION_PRECONDITIONS.json"
   ],
   "schema": "malha-lane-check-tier-probe/1",
   "targets": [
@@ -2033,7 +2034,7 @@
       "commands": [
         "scripts/w19_ready_verifier_audit.py check"
       ],
-      "exit_code": 1,
+      "exit_code": 0,
       "opened_by_kind": {},
       "opened_under_results_ci": [],
       "opens_results_ci": false,

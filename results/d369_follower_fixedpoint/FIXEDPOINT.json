@@ -123,6 +123,37 @@
   {
    "command": [
     "python",
+    "scripts/w26_exactfinalhead_arxiv_residual.py",
+    "build"
+   ],
+   "declared_outputs_changed": [
+    "results/release/w26_exactfinalhead_arxiv_residual.json"
+   ],
+   "exit_code": 0,
+   "output_bytes_committed": false,
+   "phase": "regeneration",
+   "round": 1,
+   "stage": "w26_exactfinalhead_arxiv_residual",
+   "undeclared_paths_changed": []
+  },
+  {
+   "command": [
+    "python",
+    "scripts/owner_fp_externaldecision_preconditions.py"
+   ],
+   "declared_outputs_changed": [
+    "results/v28_owner_fp_externaldecision_preconditions/EXTERNALDECISION_PRECONDITIONS.json"
+   ],
+   "exit_code": 0,
+   "output_bytes_committed": false,
+   "phase": "regeneration",
+   "round": 1,
+   "stage": "owner_fp_externaldecision_preconditions",
+   "undeclared_paths_changed": []
+  },
+  {
+   "command": [
+    "python",
     "scripts/owner_decision_execution_dossier.py"
    ],
    "declared_outputs_changed": [],
@@ -370,8 +401,30 @@
     "w26_exactfinalhead_arxiv_residual",
     "owner_fp_externaldecision_preconditions"
    ],
-   "rebuilt_stages": [],
+   "rebuilt_stages": [
+    "w26_exactfinalhead_arxiv_residual",
+    "owner_fp_externaldecision_preconditions"
+   ],
    "round": 1,
+   "stale_stages": [
+    "w26_exactfinalhead_arxiv_residual",
+    "owner_fp_externaldecision_preconditions"
+   ]
+  },
+  {
+   "derived_order": [
+    "owner_decision_execution_dossier",
+    "owner_operator_evidence_packet",
+    "owner_external_evidence_deepening",
+    "release_exact_finalhead_alignment",
+    "owner_fp_hf_endgame",
+    "owner_fp_execution_barrier",
+    "owner_fp_endgame_orchestration",
+    "w26_exactfinalhead_arxiv_residual",
+    "owner_fp_externaldecision_preconditions"
+   ],
+   "rebuilt_stages": [],
+   "round": 2,
    "stale_stages": []
   }
  ],

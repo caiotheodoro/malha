@@ -1,0 +1,238 @@
+{
+ "authoritative_wave27_nonblocking_finding_2": {
+  "exact_text": "The finisher report fails the repo's own control: `focused_command_manifest.py validate` exits 1 with `numbered_nonblocking_findings_missing_from_mapping` (prior findings 1\u201310 unmapped). It makes no focused-pytest claim, so the wave-26 defect itself is not repeated.",
+  "sha256": "8c2847c996043832377aaeaa7babd052cd7e6d049fa5b7a10f8cff67f01a18d1"
+ },
+ "decision": "D362",
+ "execution_boundary": {
+  "episode_run": false,
+  "external_wave26_verifier_edited_in_place": false,
+  "external_wave27_reports_edited_in_place": false,
+  "frozen_file_or_sealed_input_edited": false,
+  "missing_historical_focused_invocation_invented": false,
+  "model_or_provider_called": false,
+  "owner_decision_made": false,
+  "underlying_wave26_findings_closed_or_revalidated": false,
+  "world_built": false
+ },
+ "generated_by": "scripts/w27_findings110_mapping_repair.py",
+ "guards": {
+  "report": [
+   {
+    "holds": true,
+    "id": "wave27_nonblocking_finding_2_is_pinned",
+    "what": "the artifact is anchored in the independent verifier's exact nonblocking finding"
+   },
+   {
+    "holds": true,
+    "id": "wave27_finisher_failure_is_preserved_exactly",
+    "what": "the historical report remains red for the accurate durable problem class"
+   },
+   {
+    "holds": true,
+    "id": "prior_wave26_findings_1_through_10_are_the_missing_set",
+    "what": "the unmapped set is exactly the verifier-named prior findings 1 through 10"
+   },
+   {
+    "holds": true,
+    "id": "wave26_focused_command_defect_is_not_repeated_or_invented",
+    "what": "the wave-27 report has no focused-pytest claim, and this control invents no invocation"
+   },
+   {
+    "holds": true,
+    "id": "traceability_only_mapping_table_is_complete_and_conformant",
+    "what": "exact excerpts for all ten prior findings pass the unchanged durable validator"
+   },
+   {
+    "holds": true,
+    "id": "dropping_one_template_row_is_still_refused",
+    "what": "the repair does not weaken the missing-finding control"
+   },
+   {
+    "holds": true,
+    "id": "unresolved_template_placeholders_are_refused",
+    "what": "copying the authoring skeleton without replacing TODO dispositions cannot pass as a finished report"
+   },
+   {
+    "holds": true,
+    "id": "durable_mapping_template_generator_exists",
+    "what": "successor reports have a machine path that copies exact excerpts rather than hand-aligning rows"
+   },
+   {
+    "holds": true,
+    "id": "normalized_sources_have_no_email_or_machine_home_shapes",
+    "what": "committed evidence copies do not reintroduce privacy shapes"
+   },
+   {
+    "holds": true,
+    "id": "semantic_and_noninvention_boundaries_are_explicit",
+    "what": "the artifact does not disguise traceability repair as scientific adjudication"
+   }
+  ],
+  "route": "a failed guard requires regeneration by the owning program"
+ },
+ "inputs": {
+  "durable_validator_program": {
+   "normalization": "not applicable",
+   "path": "scripts/focused_command_manifest.py",
+   "sha256": "6f7d8e4d506eeb566b64a99a7483a7db5326c2dfaf18121c739ef259031a294d"
+  },
+  "wave26_verifier_normalized_copy_existing_evidence": {
+   "normalization": "existing normalized evidence copy committed for the wave-26 focused-command control",
+   "path": "results/focused_command_manifest/sources/w26_verifier.normalized.md",
+   "sha256": "b07380e918f4d6443c33a4228778ea8d2a823a4c32e4266ca8a39eff76cc3b7f"
+  },
+  "wave27_finisher_report_normalized_copy": {
+   "normalization": "machine home path prefixes are replaced by `$HOME` and e-mail-shaped strings by `[email-redacted]`",
+   "path": "results/focused_command_manifest/sources/w27_integration.normalized.md",
+   "sha256": "b6ebdfd9cdd965db80876045141ccd6091d09e6d3a1dd13afb8bf8e64a4c970f"
+  },
+  "wave27_verifier_normalized_copy": {
+   "normalization": "machine home path prefixes are replaced by `$HOME` and e-mail-shaped strings by `[email-redacted]`",
+   "path": "results/focused_command_manifest/sources/w27_verifier.normalized.md",
+   "sha256": "7e045c334abaa2a951a8e09bd01fdf6d9305c5ab324f30814c792875e49029d5"
+  }
+ },
+ "lane": "focusedmanifest-findings110-traceability-repair",
+ "limits": [
+  "the wave-27 finisher and verifier reports are external evidence and are not edited in place",
+  "the normalized copies are reporting evidence inputs, not validation receipts",
+  "the conformant mapping table is traceability repair only and assigns no scientific disposition",
+  "the control validates machine traceability, not whether a future report's disposition is adequate",
+  "no historical pytest invocation is reconstructed because the wave-27 finisher report makes no focused-pytest claim"
+ ],
+ "machine_reading": {
+  "exact_pytest_command_count_in_finisher_report": 0,
+  "expected_wave26_nonblocking_findings": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "focused_pytest_claim_present_in_finisher_report": false,
+  "historical_focused_invocation_available": false,
+  "historical_focused_invocation_reconstructed": false,
+  "machine_manifest_reference_count_in_finisher_report": 0,
+  "mapping_row_count_in_finisher_report": 0,
+  "retrospective_mapping_row_numbers": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "retrospective_mapping_table_sha256": "d45b49a331f94b0fb5d18759e16b84b839ec5df8c1447babf5daafed41af871a"
+ },
+ "privacy_shape_scan": {
+  "wave27_finisher_report_normalized_copy": {
+   "email_shape_count": 0,
+   "machine_home_path_count": 0
+  },
+  "wave27_verifier_normalized_copy": {
+   "email_shape_count": 0,
+   "machine_home_path_count": 0
+  }
+ },
+ "schema": "malha-w27-findings110-mapping-repair/1",
+ "status": "historical_mapping_failure_preserved_successor_control_implemented",
+ "successor_report_control": {
+  "mapping_template_recipe": "uv run python scripts/focused_command_manifest.py mapping-template --verifier-report PRIOR_VERIFIER.md --output MAPPING.md",
+  "negative_control_row1_removed": {
+   "holds": false,
+   "missing_finding_numbers": [
+    1
+   ],
+   "validator_problems": [
+    "numbered_nonblocking_findings_missing_from_mapping"
+   ]
+  },
+  "negative_control_unresolved_template_placeholders": {
+   "holds": false,
+   "rows_with_template_placeholder": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "validator_problems": [
+    "numbered_finding_mapping_contains_template_placeholder"
+   ]
+  },
+  "noninvention_rule": "when a historical focused invocation was not preserved, later machinery must mark it unavailable rather than reconstructing selectors from inclination or outcome",
+  "positive_control": {
+   "holds": true,
+   "meaning": "the traceability-only table is mechanically conformant; it does not close or revalidate the underlying findings",
+   "validator_problems": []
+  },
+  "required_shape": "every prior verifier numbered nonblocking finding must be mapped exactly once, with an exact source excerpt and no unknown or duplicate row; focused pytest claims remain subject to the separate exact-command-or-manifest rule",
+  "semantic_boundary": "the mapping template supplies exact excerpts and completeness only; a report writer must replace disposition wording with evidence-backed text, and a person still judges whether a disposition is adequate",
+  "validation_recipe": "uv run python scripts/focused_command_manifest.py validate --integration-report INTEGRATION.md --verifier-report PRIOR_VERIFIER.md",
+  "wave27_traceability_only_mapping_table": "## Wave verifier numbered nonblocking findings\n\n| # | exact source excerpt | status | reading |\n|---:|---|---|---|\n| 1 | Release ordering remains STALE/OPEN because the CI receipt layer does not hold; exact-head green validation, if later obtained, would not by itself transfer slots or close a wave. | Unmapped in the wave-27 finisher report. | Traceability is preserved here; the underlying finding is neither closed nor revalidated. |\n| 2 | Wave 17 remains open and blocked before the first manually reviewed candidate push. | Unmapped in the wave-27 finisher report. | Traceability is preserved here; the underlying finding is neither closed nor revalidated. |\n| 3 | Container reproduction debt remains substantial despite real progress: no third-party execution, independent-operator evidence, arbitrary-machine evidence, exact wave-23 container evidence or exact wave-26 container evidence exists. | Unmapped in the wave-27 finisher report. | Traceability is preserved here; the underlying finding is neither closed nor revalidated. |\n| 4 | The wave-22 full-pool container receipt remains self-reported one-machine local evidence. | Unmapped in the wave-27 finisher report. | Traceability is preserved here; the underlying finding is neither closed nor revalidated. |\n| 5 | Owner decisions, attestations, external evidence slots and human false-positive adjudication remain open; no label or decision exists. | Unmapped in the wave-27 finisher report. | Traceability is preserved here; the underlying finding is neither closed nor revalidated. |\n| 6 | Release/HF artifacts intentionally name ancestor source `ff47424db0b703f8fad47f864426ba9cdaf36010`; they are not exact-final-head publication evidence. | Unmapped in the wave-27 finisher report. | Traceability is preserved here; the underlying finding is neither closed nor revalidated. |\n| 7 | The ten accepted checkpoints overlap evidence-engineering/post-hoc work; they are not ten independent scientific measurements. | Unmapped in the wave-27 finisher report. | Traceability is preserved here; the underlying finding is neither closed nor revalidated. |\n| 8 | Historical generated whitespace blemishes remain intentionally preserved byte shape; the wave-26 diff itself is whitespace-clean. | Unmapped in the wave-27 finisher report. | Traceability is preserved here; the underlying finding is neither closed nor revalidated. |\n| 9 | arXiv preflight still reports ten non-gating observations, including generated unused macros, ancestor-source release-index lag and hyphen/minus typography in generated tables. | Unmapped in the wave-27 finisher report. | Traceability is preserved here; the underlying finding is neither closed nor revalidated. |\n| 10 | The integration report was accurate at its cutoff, but any successor document must now describe run `48109241008` as terminal red, not pending. | Unmapped in the wave-27 finisher report. | Traceability is preserved here; the underlying finding is neither closed nor revalidated. |\n"
+ },
+ "wave27_finisher_validation_against_wave26_verifier": {
+  "duplicate_finding_numbers": [],
+  "exact_pytest_commands": [],
+  "exact_pytest_commands_without_test_selection": [],
+  "expected_finding_numbers": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "focused_pytest_evidence_is_claimed": false,
+  "holds": false,
+  "low_overlap_finding_numbers": [],
+  "machine_generated_manifest_references": [],
+  "machine_generated_manifest_validation": [],
+  "malformed_finding_numbers": [],
+  "mapped_finding_numbers": [],
+  "missing_finding_numbers": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "overlap_rows": [],
+  "overlap_threshold": 0.15,
+  "problems": [
+   "numbered_nonblocking_findings_missing_from_mapping"
+  ],
+  "rows_with_template_placeholder": [],
+  "rows_without_exact_source_excerpt": [],
+  "unknown_finding_numbers": []
+ },
+ "what": "machine control for the wave-27 missing numbered-findings mapping: the failure is preserved exactly, a conformant exact-excerpt mapping table is generated without claiming scientific disposition, and the durable validator grows a mapping-template authoring command for successor reports",
+ "worker_focused_execution_manifest_reference": {
+  "path": "results/focused_command_manifest/W28_WORKER_FOCUSED_RUN.json",
+  "relationship": "standalone direct-execution evidence validated by the owning test file; not embedded here because a byte-fixed control artifact must not hash the manifest produced by running that same test file"
+ }
+}

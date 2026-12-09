@@ -27295,3 +27295,67 @@ log. Reversal restores the extended-tier failure on a runner without
 poppler-utils; it does not erase or rewrite the historical fact of any hosted
 run, does not close or validate any wave, and performs no release, tag, upload,
 publication or pull-request action.
+
+## D362 — wave-28 lane `focusedmanifest-findings110-traceability-repair` — POST HOC: the wave-27 missing numbered-finding mapping is preserved as a failure, exact-excerpt mapping templates become machine-generated, and no historical focused invocation is invented (2026-12-09)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no sealed
+result input. Nothing under `results/v2/` or `results/v22/` is changed. No agent
+episode was run or rescored, no provider or model was called, no owner decision,
+human adjudication, attestation, external-evidence capture, tag, upload,
+publication, arXiv submission or pull request was made, and no registered point,
+interval, decision or scientific status changes. This entry does not close wave
+17, wave 26, wave 27, release ordering, container reproduction debt, third-party
+or independent-operator replication debt, owner evidence debt or false-positive
+adjudication debt.
+
+- **Verified defect kept visible.** The independent wave-27 verifier's second
+  nonblocking finding states that the wave-27 finisher report fails
+  `focused_command_manifest.py validate` with
+  `numbered_nonblocking_findings_missing_from_mapping` because prior findings 1-10
+  are unmapped, and that the report makes no focused-pytest claim. Privacy-normalized
+  copies of the wave-27 finisher and verifier reports are committed under
+  `results/focused_command_manifest/sources/`. The external reports are evidence
+  inputs and are not edited in place.
+- **Machine control.** `scripts/w27_findings110_mapping_repair.py` writes
+  `results/focused_command_manifest/W27_FINDINGS110_MAPPING_REPAIR.json` and
+  `docs/W27_FINDINGS110_MAPPING_REPAIR.md`. The artifact reruns the durable validator
+  against the normalized wave-27 finisher report and existing normalized wave-26
+  verifier copy, preserving the exact failure class and the missing set 1-10. It
+  also holds a negative control showing that removing one generated mapping row is
+  still refused. This does not weaken the numbered-finding control.
+- **Durable report-authoring repair.** `scripts/focused_command_manifest.py` gains
+  a `mapping-template` subcommand. It parses a prior verifier report and emits one
+  row for every numbered nonblocking finding, copying a pipe-safe exact source
+  excerpt mechanically. The template deliberately uses TODO disposition wording;
+  a successor report must replace it with evidence-backed dispositions. The durable
+  validator refuses unresolved TODO placeholders rather than mistaking the skeleton
+  for a finished report. Mechanical completeness is not semantic adequacy, and a
+  person still judges whether a disposition is adequate.
+- **Wave-27 traceability-only table.** The generated artifact includes a conformant
+  table mapping all ten wave-26 nonblocking findings exactly once. Its status says
+  only that the wave-27 finisher report left each finding unmapped; it neither
+  closes nor revalidates any underlying finding. This repairs traceability discipline
+  for successor reports, not the historical finisher report retroactively.
+- **Focused-command noninvention.** Because the wave-27 finisher report makes no
+  focused-pytest claim, there is no missing historical focused invocation to repair
+  here. The control does not invent one, and none is reconstructed. The separate
+  exact-command-or-manifest rule for future focused pytest claims is unchanged.
+- **Validation boundary.** Lane validation is focused worker-phase evidence only:
+  the lane's owning test file is run directly and recorded in a hash-only manifest.
+  This entry makes no broad-validation, green-head, container, reproduction,
+  release or publication claim.
+
+Reversal clause: delete this entry; revert
+`scripts/w27_findings110_mapping_repair.py`,
+`tests/test_w27_findings110_mapping_repair.py`,
+`results/focused_command_manifest/W27_FINDINGS110_MAPPING_REPAIR.json`,
+`results/focused_command_manifest/W28_WORKER_FOCUSED_RUN.json`,
+`results/focused_command_manifest/sources/w27_integration.normalized.md`,
+`results/focused_command_manifest/sources/w27_verifier.normalized.md`,
+`docs/W27_FINDINGS110_MAPPING_REPAIR.md`, and the `mapping-template` addition to
+`scripts/focused_command_manifest.py`. Reversal restores the absent machine template
+and this lane's generated evidence but does not erase or rewrite the external
+wave-27 reports, does not close or validate any wave, does not adjudicate a false
+positive or make an owner decision, and performs no release, tag, upload,
+publication or pull-request action.

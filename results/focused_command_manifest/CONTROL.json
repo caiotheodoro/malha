@@ -12,13 +12,15 @@
    "low_overlap_is_refused_when_no_exact_source_excerpt_anchors_the_row": true,
    "overlap_threshold": 0.15,
    "rule": "every prior verifier numbered nonblocking finding must appear exactly once, with no unknown row numbers",
-   "token_overlap_is_a_mechanical_tripwire_not_semantic_adjudication": true
+   "token_overlap_is_a_mechanical_tripwire_not_semantic_adjudication": true,
+   "unresolved_todo_template_placeholders_are_refused": true
   }
  },
  "control_self_test": {
   "complete_mapping_with_exact_multiline_command_passes": true,
   "count_only_focused_pytest_is_refused": true,
-  "low_overlap_mapping_is_refused": true
+  "low_overlap_mapping_is_refused": true,
+  "unresolved_mapping_template_placeholders_are_refused": true
  },
  "decision": "D332",
  "execution_boundary": {
@@ -506,6 +508,7 @@
    "numbered_finding_mapping_lacks_exact_source_excerpt",
    "numbered_finding_mapping_overlap_below_threshold"
   ],
+  "rows_with_template_placeholder": [],
   "rows_without_exact_source_excerpt": [
    1,
    2,

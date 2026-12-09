@@ -74,7 +74,7 @@
   "durable_validator_program": {
    "normalization": "not applicable",
    "path": "scripts/focused_command_manifest.py",
-   "sha256": "44d16182285d3e9d35ae9137ca4b06a49761842a75e96ce0c224b43626ee5c70"
+   "sha256": "6f7d8e4d506eeb566b64a99a7483a7db5326c2dfaf18121c739ef259031a294d"
   },
   "wave25_verifier_normalized_copy_existing_evidence": {
    "normalization": "existing normalized evidence copy committed for the terminal-green cascade",
@@ -517,6 +517,7 @@
   "problems": [
    "focused_pytest_evidence_lacks_exact_commands_or_manifest"
   ],
+  "rows_with_template_placeholder": [],
   "rows_without_exact_source_excerpt": [],
   "unknown_finding_numbers": []
  },

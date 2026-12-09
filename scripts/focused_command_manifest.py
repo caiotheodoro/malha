@@ -9,6 +9,8 @@
         --label LABEL -- python -m pytest -q tests/test_x.py
     uv run python scripts/focused_command_manifest.py snippet --manifest MANIFEST.json \
         --output FOCUSED_EVIDENCE.md
+    uv run python scripts/focused_command_manifest.py mapping-template \
+        --verifier-report VERIFIER.md --output MAPPING.md
 
 The wave-24 verifier found that the wave-24 integration report's numbered mapping was
 misaligned with the wave-23 verifier's findings. The same reporting surface showed why
@@ -628,6 +630,7 @@ def validate_integration_report(integration_text: str, verifier_text: str, *, ma
 
     overlap_rows = []
     rows_without_excerpt = []
+    rows_with_template_placeholder = []
     low_overlap = []
     for row in rows:
         number = row["number"]
@@ -641,6 +644,8 @@ def validate_integration_report(integration_text: str, verifier_text: str, *, ma
             excerpt_ok = len(excerpt) >= 32 and len(excerpt.split()) >= 5 and excerpt in source
         if not excerpt_ok and number in expected:
             rows_without_excerpt.append(number)
+        if any(re.search(r"\bTODO\b", cell, re.IGNORECASE) for cell in row["cells"][1:]):
+            rows_with_template_placeholder.append(number)
         if number in expected and ov["score"] < OVERLAP_THRESHOLD and not excerpt_ok:
             low_overlap.append(number)
         overlap_rows.append({"number": number, **ov, "exact_source_excerpt_present": excerpt_ok})
@@ -693,6 +698,8 @@ def validate_integration_report(integration_text: str, verifier_text: str, *, ma
         problems.append("malformed_numbered_nonblocking_finding_rows")
     if rows_without_excerpt:
         problems.append("numbered_finding_mapping_lacks_exact_source_excerpt")
+    if rows_with_template_placeholder:
+        problems.append("numbered_finding_mapping_contains_template_placeholder")
     if low_overlap:
         problems.append("numbered_finding_mapping_overlap_below_threshold")
     if claims_focused and not commands_with_selection and not valid_refs:
@@ -710,6 +717,7 @@ def validate_integration_report(integration_text: str, verifier_text: str, *, ma
         "duplicate_finding_numbers": duplicate,
         "malformed_finding_numbers": malformed,
         "rows_without_exact_source_excerpt": rows_without_excerpt,
+        "rows_with_template_placeholder": rows_with_template_placeholder,
         "overlap_threshold": OVERLAP_THRESHOLD,
         "overlap_rows": overlap_rows,
         "low_overlap_finding_numbers": low_overlap,
@@ -774,6 +782,71 @@ def synthetic_mapping_good() -> str:
     )
 
 
+def exact_source_excerpt(finding: str) -> str:
+    """Choose a markdown-table-safe exact excerpt from one numbered finding.
+
+    The validator's mapping surface is a pipe-separated markdown table, so a literal pipe
+    cannot be represented inside an exact excerpt without changing the bytes being quoted.
+    Prefer the whole finding; if it contains a pipe, choose the first pipe-free segment
+    that still satisfies the validator's minimum shape. A finding that cannot supply such
+    an excerpt is a hard authoring failure rather than an invitation to paraphrase it.
+    """
+    source = whitespace_normalized(finding)
+    candidates = [source] if "|" not in source else [part.strip() for part in source.split("|")]
+    for candidate in (part for part in candidates if part):
+        if len(candidate) >= 32 and len(candidate.split()) >= 5:
+            return candidate
+    raise ValueError("numbered finding has no pipe-free exact excerpt of at least 32 characters and 5 words")
+
+
+def mapping_template_markdown(
+    verifier_text: str,
+    *,
+    status: str,
+    reading: str,
+    heading: str = "## Wave verifier numbered nonblocking findings",
+) -> str:
+    """Machine-generate a complete numbered-finding mapping skeleton.
+
+    The generator copies only exact source excerpts from the prior verifier report. It does
+    not infer, close or revalidate any finding; the caller chooses the status and reading
+    wording and remains responsible for evidence-backed dispositions in a real report.
+    """
+    findings = parse_numbered_findings(verifier_text)
+    if not findings:
+        raise ValueError("verifier report has no numbered nonblocking findings")
+    lines = [
+        heading,
+        "",
+        "| # | exact source excerpt | status | reading |",
+        "|---:|---|---|---|",
+    ]
+    for number in sorted(findings):
+        excerpt = exact_source_excerpt(findings[number])
+        lines.append(f"| {number} | {excerpt} | {status} | {reading} |")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def mapping_template_cli(verifier: Path, output: Path | None) -> int:
+    try:
+        text = mapping_template_markdown(
+            read(verifier),
+            status="TODO — replace with an evidence-backed disposition",
+            reading="TODO — state what this report did or did not do; do not close the finding without evidence",
+        )
+    except ValueError as exc:
+        print(f"focused-command mapping template: {exc}")
+        return 2
+    if output is None:
+        print(text, end="")
+    else:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(text)
+        print(f"wrote {output}")
+    return 0
+
+
 def control_self_test() -> dict:
     good = validate_integration_report(synthetic_mapping_good(), synthetic_verifier(), manifest_base=ROOT)
     count_only = synthetic_mapping_good().split("```bash", 1)[0] + "\nFocused tests consisted of: 2 passed.\n"
@@ -783,12 +856,20 @@ def control_self_test() -> dict:
         "Lane aggregation remains incomplete across the check target table | unrelated state | unrelated reading",
     )
     misaligned_result = validate_integration_report(misaligned, synthetic_verifier(), manifest_base=ROOT)
+    unresolved_template = mapping_template_markdown(
+        synthetic_verifier(),
+        status="TODO — replace with an evidence-backed disposition",
+        reading="TODO — state what this report did or did not do; do not close the finding without evidence",
+    )
+    template_result = validate_integration_report(unresolved_template, synthetic_verifier(), manifest_base=ROOT)
     return {
         "complete_mapping_with_exact_multiline_command_passes": good["holds"] is True,
         "count_only_focused_pytest_is_refused":
             "focused_pytest_evidence_lacks_exact_commands_or_manifest" in count_result["problems"],
         "low_overlap_mapping_is_refused":
             "numbered_finding_mapping_overlap_below_threshold" in misaligned_result["problems"],
+        "unresolved_mapping_template_placeholders_are_refused":
+            "numbered_finding_mapping_contains_template_placeholder" in template_result["problems"],
     }
 
 
@@ -857,6 +938,7 @@ def build() -> dict:
                 "each_row_must_carry_an_exact_source_excerpt_of_at_least_32_characters_and_5_words": True,
                 "token_overlap_is_a_mechanical_tripwire_not_semantic_adjudication": True,
                 "low_overlap_is_refused_when_no_exact_source_excerpt_anchors_the_row": True,
+                "unresolved_todo_template_placeholders_are_refused": True,
                 "overlap_threshold": OVERLAP_THRESHOLD,
             },
         },
@@ -1006,7 +1088,8 @@ def addendum_md(h: dict) -> str:
         "- `record` execution manifests preserve exit, timing and stdout/stderr hashes without copying output text;",
         "- every prior verifier numbered nonblocking finding must appear exactly once and no unknown row number may appear;",
         "- each mapping row must carry an exact source excerpt of at least 32 characters and five words from the finding it maps;",
-        "- token overlap remains visible as a mechanical misalignment tripwire and is refused when no exact source excerpt anchors the row; a person still judges the adequacy of each disposition.",
+        "- token overlap remains visible as a mechanical misalignment tripwire and is refused when no exact source excerpt anchors the row; a person still judges the adequacy of each disposition;",
+        "- unresolved TODO template placeholders in mapping dispositions are refused rather than mistaken for evidence-backed text.",
         "",
         "## 4. Boundary",
         "",
@@ -1056,6 +1139,9 @@ def main(argv: list[str] | None = None) -> int:
     snip.add_argument("--manifest", type=Path, required=True)
     snip.add_argument("--output", type=Path)
     snip.add_argument("--reference", help="repository-relative manifest reference to print in the snippet")
+    template = sub.add_parser("mapping-template", help="write a complete exact-excerpt numbered-finding mapping skeleton")
+    template.add_argument("--verifier-report", type=Path, required=True)
+    template.add_argument("--output", type=Path)
     ap.add_argument("--check", action="store_true", help="write nothing; fail if a committed output differs")
     args = ap.parse_args(argv)
     if args.command == "validate":
@@ -1066,6 +1152,8 @@ def main(argv: list[str] | None = None) -> int:
         return record_cli(args.output, args.label, args.pytest_argv)
     if args.command == "snippet":
         return snippet_cli(args.manifest, args.output, args.reference)
+    if args.command == "mapping-template":
+        return mapping_template_cli(args.verifier_report, args.output)
     outs = outputs()
     if args.check:
         stale = [rel(path) for path, text in outs.items() if not path.exists() or path.read_text() != text]

@@ -146,6 +146,11 @@ PROOF_DOWNSTREAM = (
     # receipt or owner authorization.
     "results/release/w26_exactfinalhead_arxiv_residual.json",
     "docs/W26_EXACTFINALHEAD_ARXIV_RESIDUAL.md",
+    # D362: the wave-27 exact-final-head/preflight ancestor-lag binding is
+    # release-derived downstream evidence of the same kind. It is not a source
+    # input, closure layer, validation receipt or owner authorization.
+    "results/release/w27_exactfinalhead_preflight_ancestorlag.json",
+    "docs/W27_EXACTFINALHEAD_PREFLIGHT_ANCESTORLAG.md",
 )
 # These files are release-derived evidence, not a D107 layer and not source. They
 # are regenerated after the proof layer and before the CI receipts; their own byte

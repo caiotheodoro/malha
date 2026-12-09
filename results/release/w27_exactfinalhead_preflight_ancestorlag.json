@@ -1,0 +1,219 @@
+{
+ "arxiv_preflight_residual": {
+  "bytes": 31776,
+  "fail_count": 0,
+  "hyphen_minus_observation": {
+   "check": "typography: negative numbers set with a hyphen instead of a minus sign, by page (all inside generated tables; the prose macros use a minus)",
+   "classification": "real_cosmetic_defect_unrepaired",
+   "current_status_in_triage": "note",
+   "defect": "yes_cosmetic_not_scientific",
+   "detail_summary": {
+    "hyphen": 304,
+    "minus": 681,
+    "pages_with_hyphen_digits": [
+     "14",
+     "47",
+     "48",
+     "49",
+     "55",
+     "57"
+    ]
+   },
+   "status": "note"
+  },
+  "link_annotation_measurement": {
+   "check": "PDF link annotations: object-stream-aware scan finds hyperlinks (pdfTeX would warn of a missing destination, and the log has no warning)",
+   "classification": "machine_measurement_repaired",
+   "current_status_in_triage": "pass",
+   "defect": "yes_machine_measurement_defect_repaired",
+   "detail_summary": {
+    "compressed_objects_scanned": 881,
+    "link_annotations": 249,
+    "object_stream_errors": [],
+    "object_streams_seen": 9
+   },
+   "status": "pass"
+  },
+  "observation_count": 9,
+  "observations": [
+   "arXiv abstract field: the paper's own abstract, approximate length from extracted PDF text, against 1920 characters (it does not fit; the exact copy-ready field is checked statically)",
+   "generated macros defined and not used by the source (they print nothing; the arXiv package omits them)",
+   "tables read by the source with no copy under results/ and no generator header (legacy files not covered by a derivation)",
+   "files under paper/tables and paper/figures the source does not read (not in the arXiv package)",
+   "PDF bookmarks: subsections",
+   "paper/malha_v22_draft.pdf is byte-identical to paper/malha.pdf (the wrapper compiles the same source)",
+   "release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper)",
+   "log: underfull boxes (loose lines; the source is \\sloppy)",
+   "typography: negative numbers set with a hyphen instead of a minus sign, by page (all inside generated tables; the prose macros use a minus)"
+  ],
+  "pass_count": 57,
+  "path": "paper/arxiv/PREFLIGHT.json",
+  "release_index_observation": {
+   "check": "release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper)",
+   "classification": "intentional_evidence_boundary",
+   "current_status_in_triage": "note",
+   "defect": "no_current_package_defect",
+   "detail_summary": {
+    "indexes": [
+     "release/hf-v2.2",
+     "release/v22-exploratory"
+    ],
+    "nonempty_diffs": {
+     "release/hf-v2.2": true,
+     "release/v22-exploratory": true
+    },
+    "source_commits": [
+     "ff47424db0b703f8fad47f864426ba9cdaf36010"
+    ]
+   },
+   "status": "note"
+  },
+  "sha256": "b1e1a62b89625c8c0543a942606f1de69696cf1ff4f9c076fcc69c06853af647",
+  "unused_macro_observation": {
+   "check": "generated macros defined and not used by the source (they print nothing; the arXiv package omits them)",
+   "classification": "intentional_generated_bytes",
+   "current_status_in_triage": "note",
+   "defect": "no",
+   "detail_summary": {
+    "defined": 526,
+    "files": [
+     "tables/prereg_v3_anchor_macros.tex",
+     "tables/prereg_v3_proof_macros.tex",
+     "tables/provenance_macros.tex",
+     "tables/v22_art12_macros.tex",
+     "tables/v22_h5_depth_macros.tex",
+     "tables/v22_positional_macros.tex",
+     "tables/v22_posthoc_macros.tex",
+     "tables/v22_prose_macros.tex",
+     "tables/v22_revenue_base_macros.tex",
+     "tables/v22_tax_base_macros.tex"
+    ],
+    "unused": 161
+   },
+   "status": "note"
+  }
+ },
+ "claim_boundary": {
+  "evidence_validates_this_later_worker_commit": false,
+  "owner_action_authorized": false,
+  "release_hf_artifacts_are_exact_wave27_finalhead_publication_evidence": false,
+  "release_hf_artifacts_still_name_ancestor_source": true,
+  "release_order_or_any_wave_closed": false,
+  "upload_tag_publication_or_arxiv_action_occurred": false,
+  "wave27_exact_head_has_terminal_green_validation_evidence": true,
+  "wave27_exact_head_has_terminal_red_validation_evidence": false
+ },
+ "decision": "D362",
+ "generated_artifact": true,
+ "generated_by": "scripts/w27_exactfinalhead_preflight_ancestorlag.py",
+ "lane": "hfexacthead-preflight-ancestorlag-endgame",
+ "network_and_credential_boundary": {
+  "credential_embedded": false,
+  "credential_read_by_this_generator": false,
+  "hosted_evidence_was_read_only_intake_by_its_owning_script": true,
+  "network_contacted_by_this_generator": false,
+  "remote_written": false
+ },
+ "post_hoc": true,
+ "repair_ledger": {
+  "exacthead_preflight_provenance_repairs_bound_here": 1,
+  "intentionally_not_rewritten": [
+   "complete generated macro families in the paper tree, because the arXiv package already omits unused definitions by output-invariant pruning",
+   "the ancestor-source release-index state, because the fixed-point design and the negative wave-27 alignment measurement make it a publication-evidence boundary rather than a current-package defect",
+   "hyphen-for-minus bytes in generated numeric tables, because the paper/table byte-copy relation to frozen result trees is a provenance control and this lane makes no post-hoc table regeneration authorization beyond machine/provenance repair"
+  ],
+  "not_repairs": [
+   "no release or HF artifact was rebuilt",
+   "no upload, tag, publication, arXiv submission, pull request or owner decision occurred",
+   "no red validation result was converted into green evidence or hidden"
+  ],
+  "repaired_real_machine_or_provenance_defects": [
+   "the terminal green run id, artifact digests and both validation receipt byte files of the exact wave-27 head are now committed intake evidence rather than existing only in expiring GitHub artifact storage"
+  ],
+  "still_visible_real_cosmetic_defect": "hyphen/minus typography in generated numeric tables remains visible and non-scientific; it is not hidden or reclassified as repaired"
+ },
+ "schema": "malha-w27-exactfinalhead-preflight-ancestorlag/1",
+ "wave27_exact_finalhead_release_alignment": {
+  "alignment_state": "not_aligned_as_measured_here",
+  "artifact_source_commit": "ff47424db0b703f8fad47f864426ba9cdaf36010",
+  "changed_path_count": 363,
+  "changed_path_count_by_release_order_class": {
+   "ci": 40,
+   "cross_gzip": 2,
+   "downstream_evidence": 10,
+   "index": 12,
+   "offline_proof": 4,
+   "preflight": 2,
+   "source": 293
+  },
+  "claim_statuses": {
+   "a_hypothetical_exact_final_head_rebuild_would_have_the_same_bytes": "contradicted",
+   "alignment_evidence_closes_the_release_order": "contradicted",
+   "alignment_evidence_validates_the_exact_final_head": "not_measured_here",
+   "ancestor_source_label_is_a_defect_by_itself": "not_measured_here",
+   "owner_action_or_upload_is_authorized": "contradicted",
+   "packaged_input_tree_is_byte_identical_at_source_and_final_head": "contradicted",
+   "release_artifacts_are_exact_final_head_publication_evidence": "contradicted",
+   "release_input_is_d107_source_aligned_with_the_exact_final_head": "contradicted"
+  },
+  "commit_count_from_source_to_exact_final_head": 133,
+  "d107_source_digest_equal": false,
+  "exact_final_head": "758b382ee96fedc8392300fed3824c673b568267",
+  "exact_final_head_publication_evidence": false,
+  "exact_final_head_tree": "9d638488d40e527f538f3b2656ddd580d6b25b35",
+  "github_and_hf_indexes_name_same_source": true,
+  "hypothetical_exact_head_rebuild_byte_equality": false,
+  "indexes_read_from_exact_final_head_git_object": true,
+  "packaged_tree_digest_equal": false,
+  "source_is_ancestor": true,
+  "source_movement_count": 293
+ },
+ "wave27_terminal_green_validation": {
+  "bytes": 4286,
+  "counts_as": {
+   "completed_hosted_validation_run_evidence_at_exact_final_head": true,
+   "container_reproduction_evidence": false,
+   "evidence_for_any_other_commit": false,
+   "exact_final_head_publication_evidence_for_release_artifacts": false,
+   "green_validation_evidence": true,
+   "independent_or_third_party_execution": false,
+   "red_validation_evidence": false,
+   "release_order_closure": false,
+   "upload_tag_publication_or_owner_decision": false
+  },
+  "decision": "D362",
+  "failing_tests": [],
+  "jobs_not_succeeded": [],
+  "path": "results/repro/hosted_validation_w27_exactfinalhead_green/EXACTFINALHEAD_GREEN_VALIDATION_BINDING.json",
+  "run": {
+   "branch": "hillclimb/w27-integrated-malha",
+   "commit": "758b382ee96fedc8392300fed3824c673b568267",
+   "conclusion": "success",
+   "id": 48192175921,
+   "workflow_file": ".github/workflows/repro.yml"
+  },
+  "schema": "malha-hosted-validation-w27-exactfinalhead-green/1",
+  "sha256": "1a0a1c96aad03400482f2925e574120062884529d06cc63743e3c82b91f74e64",
+  "steps_not_passed": [],
+  "tests_verdict": "green",
+  "tiers": [
+   {
+    "receipt_sha256": "3565bbc0a825c9daf0871d26027d44112033280b1d891eb20aee06eeb5ec7834",
+    "receipt_stored": true,
+    "tests_failed_count": 0,
+    "tests_green": true,
+    "tests_passed": 3364,
+    "tier": "extended"
+   },
+   {
+    "receipt_sha256": "d5d877b212b7e10d6d73524c93cf93ffebb7b154c1dc0b314393052ebff4dd72",
+    "receipt_stored": true,
+    "tests_failed_count": 0,
+    "tests_green": true,
+    "tests_passed": 3367,
+    "tier": "full"
+   }
+  ],
+  "verdict": "green"
+ }
+}

@@ -1,0 +1,293 @@
+{
+ "authoritative_wave28_disposition_of_wave27_finding_2": {
+  "label": "2. Finisher report unmapped to prior findings",
+  "state": "Control repaired (D366), but **the wave-28 finisher report again fails `focused_command_manifest.py validate`** with `numbered_nonblocking_findings_missing_from_mapping` (1\u20138)."
+ },
+ "authoritative_wave28_nonblocking_finding_3": {
+  "exact_text": "The finisher report fails the repo's own traceability control (prior findings 1\u20138 unmapped).",
+  "sha256": "b96751bd88170db2b840e32dcf01072095b07335adaf87c909e5bddbf0e791fb"
+ },
+ "decision": "D372",
+ "execution_boundary": {
+  "durable_validator_edited_or_weakened": false,
+  "episode_run": false,
+  "external_reports_edited_in_place": false,
+  "frozen_file_or_sealed_input_edited": false,
+  "model_or_provider_called": false,
+  "owner_decision_made": false,
+  "underlying_wave27_findings_closed_or_revalidated_by_this_lane": false,
+  "verifier_dispositions_re_observed_by_this_lane": false,
+  "wave28_finisher_report_made_retroactively_conformant": false,
+  "world_built": false
+ },
+ "generated_by": "scripts/w28_findings18_mapping_repair.py",
+ "guards": {
+  "report": [
+   {
+    "holds": true,
+    "id": "wave28_nonblocking_finding_3_is_pinned",
+    "what": "the artifact is anchored in the independent verifier's exact nonblocking finding"
+   },
+   {
+    "holds": true,
+    "id": "verifier_names_the_exact_problem_class_and_range",
+    "what": "the durable problem class and the missing set come from the verifier, not from this lane"
+   },
+   {
+    "holds": true,
+    "id": "wave27_findings_are_exactly_1_through_8",
+    "what": "the mapped set is the set the verifier named"
+   },
+   {
+    "holds": true,
+    "id": "finisher_report_failure_is_preserved_or_declared_unavailable",
+    "what": "the historical report is either re-read red for exactly this class or not re-read at all; never invented"
+   },
+   {
+    "holds": true,
+    "id": "every_wave27_finding_has_one_verifier_disposition",
+    "what": "no disposition is authored here; each is a row of the verifier's table"
+   },
+   {
+    "holds": true,
+    "id": "mapping_passes_the_unmodified_durable_validator",
+    "what": "complete, exact-excerpt, placeholder-free mapping of findings 1-8"
+   },
+   {
+    "holds": true,
+    "id": "dropping_one_row_is_still_refused",
+    "what": "the pass is not obtained by weakening the missing-finding control"
+   },
+   {
+    "holds": true,
+    "id": "successor_skeleton_covers_wave28_findings_and_is_refused_unfilled",
+    "what": "the wave-29 finisher has a complete skeleton that cannot pass as a finished report"
+   },
+   {
+    "holds": true,
+    "id": "committed_text_has_no_email_or_machine_home_shapes",
+    "what": "committed evidence copies do not reintroduce privacy shapes"
+   },
+   {
+    "holds": true,
+    "id": "boundaries_are_explicit",
+    "what": "traceability repair is not disguised as validation, closure or a rewritten report"
+   }
+  ],
+  "route": "a failed guard requires regeneration by the owning program"
+ },
+ "inputs": {
+  "durable_validator_program": {
+   "normalization": "not applicable",
+   "path": "scripts/focused_command_manifest.py",
+   "sha256": "6f7d8e4d506eeb566b64a99a7483a7db5326c2dfaf18121c739ef259031a294d"
+  },
+  "wave27_verifier_normalized_copy_existing_evidence": {
+   "normalization": "existing normalized evidence copy committed for D366",
+   "path": "results/focused_command_manifest/sources/w27_verifier.normalized.md",
+   "sha256": "7e045c334abaa2a951a8e09bd01fdf6d9305c5ab324f30814c792875e49029d5"
+  },
+  "wave28_verifier_normalized_copy": {
+   "normalization": "machine home path prefixes are replaced by `$HOME` and e-mail-shaped strings by `[email-redacted]`",
+   "path": "results/focused_command_manifest/sources/w28_verifier.normalized.md",
+   "sha256": "b26abe906eaad8b1afab586c4d91dfe2ed5e26416f24fca448f21bdc6c24318d"
+  }
+ },
+ "lane": "focusedmanifest-findings18-mapping-repair",
+ "limits": [
+  "the wave-28 finisher report is external and stays nonconformant as written; this is not a retroactive repair of it",
+  "when no normalized finisher copy is committed, its failure is known here only from the verifier's words",
+  "dispositions are the wave-28 verifier's, copied mechanically; this lane re-observed none of them",
+  "the control validates machine traceability, not whether a disposition is adequate",
+  "no wave, finding, release layer, reproduction debt or owner decision is closed"
+ ],
+ "privacy_shape_scan": {
+  "wave27_findings_mapping_table": {
+   "email_shape_count": 0,
+   "machine_home_path_count": 0
+  },
+  "wave28_verifier_normalized_copy": {
+   "email_shape_count": 0,
+   "machine_home_path_count": 0
+  }
+ },
+ "schema": "malha-w28-findings18-mapping-repair/1",
+ "status": "wave27_findings_1_8_mapped_with_verifier_quoted_dispositions_historical_report_not_repaired",
+ "successor_wave29_report_control": {
+  "authoring_skeleton": "## Wave verifier numbered nonblocking findings\n\n| # | exact source excerpt | status | reading |\n|---:|---|---|---|\n| 1 | The finisher report says no hosted run exists for the final head. Run 48270023031 was triggered by that push and is green on both tiers. | TODO \u2014 replace with an evidence-backed disposition | TODO \u2014 state what this report did or did not do; do not close the finding without evidence |\n| 2 | The finisher report omits two completed red hosted runs (48255326583, 48244666374) and two cancelled ones on earlier heads of this branch. None of the five integration-branch runs is stored in the tree; artifacts expire. A successor head should ledger them. | TODO \u2014 replace with an evidence-backed disposition | TODO \u2014 state what this report did or did not do; do not close the finding without evidence |\n| 3 | The finisher report fails the repo's own traceability control (prior findings 1\u20138 unmapped). | TODO \u2014 replace with an evidence-backed disposition | TODO \u2014 state what this report did or did not do; do not close the finding without evidence |\n| 4 | One test is brittle to a temp dir under a home path, which `ci_validate.py --tmpdir` makes easy to hit. | TODO \u2014 replace with an evidence-backed disposition | TODO \u2014 state what this report did or did not do; do not close the finding without evidence |\n| 5 | The finisher validated with apt Tesseract 4.1.1, not the pinned 5.5.5. Hosted and my runs used 5.5.5 and are green, so the result does not depend on it. | TODO \u2014 replace with an evidence-backed disposition | TODO \u2014 state what this report did or did not do; do not close the finding without evidence |\n| 6 | No make target encodes the converging follower-regeneration order (the finisher's own item 5). | TODO \u2014 replace with an evidence-backed disposition | TODO \u2014 state what this report did or did not do; do not close the finding without evidence |\n| 7 | Unredacted e-mail values remain in history at `a3af9f7b6`; mixed author identity persists. | TODO \u2014 replace with an evidence-backed disposition | TODO \u2014 state what this report did or did not do; do not close the finding without evidence |\n| 8 | Nine of the ten wave-28 worker tips have a `repro` run that concluded failure (the D368 tip carries a skip-CI marker and has none); eight earlier worker-branch runs were cancelled. No worker head is validated; only the integrated head is. | TODO \u2014 replace with an evidence-backed disposition | TODO \u2014 state what this report did or did not do; do not close the finding without evidence |\n| 9 | Release ordering STALE/OPEN; wave-16 receipts in the active slots; no container, third-party or independent-operator reproduction of this head; wave 17, owner decisions, FP adjudication, HF upload, publication and arXiv all open. | TODO \u2014 replace with an evidence-backed disposition | TODO \u2014 state what this report did or did not do; do not close the finding without evidence |\n",
+  "authoring_skeleton_sha256": "430f57be6d5d08c0c7d80c57a418ed4e58edf98730222fd5f5419b17a8dd5066",
+  "expected_wave28_nonblocking_findings": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "lint_recipe": "uv run python scripts/w28_findings18_mapping_repair.py --check-report WAVE29_FINISHER_REPORT.md",
+  "prior_verifier": "results/focused_command_manifest/sources/w28_verifier.normalized.md",
+  "semantic_boundary": "the skeleton supplies exact excerpts and completeness only; the finisher must replace every TODO with an evidence-backed disposition, and a person still judges whether a disposition is adequate",
+  "skeleton_is_refused_until_filled": {
+   "expected_finding_numbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "holds": false,
+   "mapped_finding_numbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "missing_finding_numbers": [],
+   "rows_with_template_placeholder": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "rows_without_exact_source_excerpt": [],
+   "validator_problems": [
+    "numbered_finding_mapping_contains_template_placeholder"
+   ]
+  }
+ },
+ "wave27_findings_mapping": {
+  "expected_wave27_nonblocking_findings": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "mapping_table": "## Wave verifier numbered nonblocking findings\n\n| # | exact source excerpt | status | reading |\n|---:|---|---|---|\n| 1 | The two red wave-27 runs (48163460750, 48176237659) and the green run (48192175921) are not named anywhere in the tree. D361 mentions \"two further terminal red hosted runs\" without ids. They are preserved only on GitHub (artifacts expire) and in the finisher report. A successor head should store them. | Independent wave-28 verifier state: Repaired (D364 ledger). | Quoted from the wave-28 verifier's disposition table row \"1. Hosted run ids not stored\"; this lane re-observed nothing and closes nothing. |\n| 2 | The finisher report fails the repo's own control: `focused_command_manifest.py validate` exits 1 with `numbered_nonblocking_findings_missing_from_mapping` (prior findings 1\u201310 unmapped). It makes no focused-pytest claim, so the wave-26 defect itself is not repeated. | Independent wave-28 verifier state: Control repaired (D366), but **the wave-28 finisher report again fails `focused_command_manifest.py validate`** with `numbered_nonblocking_findings_missing_from_mapping` (1\u20138). | Quoted from the wave-28 verifier's disposition table row \"2. Finisher report unmapped to prior findings\"; this lane re-observed nothing and closes nothing. |\n| 3 | I have no single-pass all-green local run; both of mine carry one environmental failure. Two tests are brittle to checkout shape: one to group-writable file modes, one to missing remote branches (it fails instead of skipping). | Independent wave-28 verifier state: Repaired (D363/D371). | Quoted from the wave-28 verifier's disposition table row \"3. Two checkout-shape brittle tests\"; this lane re-observed nothing and closes nothing. |\n| 4 | All ten `hillclimb/w27/*` worker-branch `repro` runs concluded failure. The finisher report does not mention them. I observed conclusions only. | Independent wave-28 verifier state: Repaired for wave 27 (D365); wave-28 worker rows named in D371. | Quoted from the wave-28 verifier's disposition table row \"4. Worker `repro` failures unmentioned\"; this lane re-observed nothing and closes nothing. |\n| 5 | The finisher's 3 commits use author email `[email-redacted]`; the other 28 use the noreply address. | Independent wave-28 verifier state: Persists: 19 integrator commits use the gmail address, the last 2 the bot noreply address. | Quoted from the wave-28 verifier's disposition table row \"5. Mixed author e-mail\"; this lane re-observed nothing and closes nothing. |\n| 6 | `release_ordering.py status` still exits 1 (STALE/OPEN). Green validation transfers no slot. | Independent wave-28 verifier state: Unchanged, open. | Quoted from the wave-28 verifier's disposition table row \"6\u20138. Release ordering, reproduction, owner/publication boundaries\"; this lane re-observed nothing and closes nothing. |\n| 7 | No container, third-party or independent-operator reproduction of the wave-27 head exists. | Independent wave-28 verifier state: Unchanged, open. | Quoted from the wave-28 verifier's disposition table row \"6\u20138. Release ordering, reproduction, owner/publication boundaries\"; this lane re-observed nothing and closes nothing. |\n| 8 | Wave 17, owner decisions, human FP adjudication, HF/release ancestor-source lag, publication and arXiv remain open. Preflight: 57 pass, 0 fail, 9 non-gating observations. | Independent wave-28 verifier state: Unchanged, open. | Quoted from the wave-28 verifier's disposition table row \"6\u20138. Release ordering, reproduction, owner/publication boundaries\"; this lane re-observed nothing and closes nothing. |\n",
+  "mapping_table_sha256": "237f5110bca5906a52d47f6c3951ba4131d5222aed0a6b15cac1d2267161c87c",
+  "negative_control_row1_removed": {
+   "expected_finding_numbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "holds": false,
+   "mapped_finding_numbers": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "missing_finding_numbers": [
+    1
+   ],
+   "rows_with_template_placeholder": [],
+   "rows_without_exact_source_excerpt": [],
+   "validator_problems": [
+    "numbered_nonblocking_findings_missing_from_mapping"
+   ]
+  },
+  "positive_control": {
+   "expected_finding_numbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "holds": true,
+   "mapped_finding_numbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "missing_finding_numbers": [],
+   "rows_with_template_placeholder": [],
+   "rows_without_exact_source_excerpt": [],
+   "validator_problems": []
+  },
+  "verifier_disposition_rows": {
+   "1": {
+    "label": "1. Hosted run ids not stored",
+    "state": "Repaired (D364 ledger)."
+   },
+   "2": {
+    "label": "2. Finisher report unmapped to prior findings",
+    "state": "Control repaired (D366), but **the wave-28 finisher report again fails `focused_command_manifest.py validate`** with `numbered_nonblocking_findings_missing_from_mapping` (1\u20138)."
+   },
+   "3": {
+    "label": "3. Two checkout-shape brittle tests",
+    "state": "Repaired (D363/D371)."
+   },
+   "4": {
+    "label": "4. Worker `repro` failures unmentioned",
+    "state": "Repaired for wave 27 (D365); wave-28 worker rows named in D371."
+   },
+   "5": {
+    "label": "5. Mixed author e-mail",
+    "state": "Persists: 19 integrator commits use the gmail address, the last 2 the bot noreply address."
+   },
+   "6": {
+    "label": "6\u20138. Release ordering, reproduction, owner/publication boundaries",
+    "state": "Unchanged, open."
+   },
+   "7": {
+    "label": "6\u20138. Release ordering, reproduction, owner/publication boundaries",
+    "state": "Unchanged, open."
+   },
+   "8": {
+    "label": "6\u20138. Release ordering, reproduction, owner/publication boundaries",
+    "state": "Unchanged, open."
+   }
+  },
+  "why_it_passes": "each wave-27 finding is mapped exactly once, with an exact source excerpt and a status that is the wave-28 verifier's own recorded disposition; no placeholder, no paraphrase and no disposition authored by this lane"
+ },
+ "wave28_finisher_report": {
+  "failure_evidence": "the independent wave-28 verifier's exact words only",
+  "normalized_copy_committed": false,
+  "path_reserved_for_a_normalized_copy": "results/focused_command_manifest/sources/w28_integration.normalized.md",
+  "reconstructed_or_invented": false,
+  "validator_rerun_on_finisher_report": false
+ },
+ "what": "machine control for the wave-28 missing numbered-findings mapping: the verifier's finding is pinned, the wave-27 findings 1-8 are mapped exactly once with exact source excerpts and the wave-28 verifier's own recorded dispositions, and the successor wave-29 report gets a pre-generated skeleton plus a one-command lint",
+ "worker_focused_execution_manifest_reference": {
+  "path": "results/focused_command_manifest/W29_WORKER_FOCUSED_RUN.json",
+  "relationship": "standalone direct-execution evidence validated by the owning test file; not hashed here because it is produced by running that same test file"
+ }
+}

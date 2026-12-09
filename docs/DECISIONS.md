@@ -28256,3 +28256,69 @@ conclusions; does not make any cancelled or failed run green; does not close or
 validate any wave; does not execute reproduction or an experiment; does not
 adjudicate a false positive or make an owner decision; and performs no release,
 tag, upload, publication or pull-request action.
+
+## D372 — wave-29 lane `focusedmanifest-findings18-mapping-repair` — POST HOC: the wave-27 verifier findings 1-8 are mapped exactly once with the independent wave-28 verifier's own recorded dispositions, the wave-28 finisher report is not made retroactively conformant, and the wave-29 finisher gets a pre-generated skeleton and a one-command lint (2026-12-09)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no sealed
+result input. Nothing under `results/v2/` or `results/v22/` is changed. No agent
+episode was run or rescored, no provider or model was called, no owner decision,
+human adjudication, attestation, external-evidence capture, tag, upload,
+publication, arXiv submission or pull request was made, and no registered point,
+interval, decision or scientific status changes. This entry does not close wave
+17, wave 27, wave 28, release ordering, container reproduction debt, third-party
+or independent-operator replication debt, owner evidence debt or false-positive
+adjudication debt. No finding is retired or renumbered.
+
+- **Verified defect kept visible.** The independent wave-28 verifier's third
+  nonblocking finding states that the wave-28 finisher report fails the repo's own
+  traceability control because prior findings 1–8 are unmapped; its disposition of
+  wave-27 finding 2 names the class
+  `numbered_nonblocking_findings_missing_from_mapping`. A privacy-normalized copy
+  of the wave-28 verifier report is committed at
+  `results/focused_command_manifest/sources/w28_verifier.normalized.md`. The same
+  defect was recorded one wave earlier (D366), so the D366 template generator alone
+  did not prevent a repeat.
+- **Finisher report not re-read.** This lane was not given the wave-28 finisher
+  report and commits no copy of it. The validator was therefore not re-run on that
+  report here; its failure is carried by the verifier's exact words only, and
+  nothing about the report is reconstructed. If a normalized copy is later placed
+  at `results/focused_command_manifest/sources/w28_integration.normalized.md`, the
+  owning program re-reads it and its guard requires exactly this failure class and
+  the missing set 1-8.
+- **Mapping that passes for a stated reason.**
+  `scripts/w28_findings18_mapping_repair.py` writes
+  `results/focused_command_manifest/W28_FINDINGS18_MAPPING_REPAIR.json` and
+  `docs/W28_FINDINGS18_MAPPING_REPAIR.md`. The table maps each wave-27 verifier
+  finding 1-8 exactly once, with an exact source excerpt and, as its status, the
+  row the wave-28 verifier wrote for that finding in its own disposition table
+  (the `6–8` row is applied to each of 6, 7 and 8). The table passes the durable
+  validator; removing any one row, duplicating a row or adding an unknown row is
+  still refused. A disposition table that does not cover the prior findings
+  exactly is a hard authoring failure. This lane authored no disposition and
+  re-observed none: the statuses are the verifier's reading at the wave-28 head.
+- **Validator unchanged.** `scripts/focused_command_manifest.py` is not edited, so
+  no control is weakened and no existing control artifact is regenerated.
+- **Successor report.** The artifact carries a complete skeleton for the wave-28
+  verifier's findings 1-9, which the validator refuses until every TODO is
+  replaced, and `--check-report REPORT.md` lints a wave-29 finisher report against
+  the committed wave-28 verifier copy. Mechanical completeness is not semantic
+  adequacy; whether the wave-29 report actually carries the mapping is an
+  integration-stage duty this lane cannot discharge.
+- **Validation boundary.** Lane validation is focused worker-phase evidence only:
+  the lane's owning test file is run directly and recorded in a hash-only manifest,
+  `results/focused_command_manifest/W29_WORKER_FOCUSED_RUN.json`. This entry makes
+  no broad-validation, green-head, container, reproduction, release or publication
+  claim.
+
+Reversal clause: delete this entry; revert
+`scripts/w28_findings18_mapping_repair.py`,
+`tests/test_w28_findings18_mapping_repair.py`,
+`results/focused_command_manifest/W28_FINDINGS18_MAPPING_REPAIR.json`,
+`results/focused_command_manifest/W29_WORKER_FOCUSED_RUN.json`,
+`results/focused_command_manifest/sources/w28_verifier.normalized.md` and
+`docs/W28_FINDINGS18_MAPPING_REPAIR.md`. Reversal restores the unmapped state of
+the wave-27 findings and removes the wave-29 skeleton and lint, but does not erase
+or rewrite the external wave-27 or wave-28 reports, does not close or validate any
+wave, does not adjudicate a false positive or make an owner decision, and performs
+no release, tag, upload, publication or pull-request action.

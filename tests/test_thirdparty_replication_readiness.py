@@ -13,6 +13,8 @@ import json
 import subprocess
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -130,13 +132,15 @@ def _write_json(path: Path, obj: dict) -> None:
 
 
 def make_valid_attestation(tmp_path: Path):
+    # The attested argv is operator-supplied text and is privacy-scanned, so it names the
+    # receipt relative to the command's working directory, never by the machine's absolute path.
     run = tmp_path / "capture"
     receipt_obj = {"git_commit": T.W19_INTEGRATED_HEAD, "outcome": "reproduced_sample"}
     receipt_text = json.dumps(receipt_obj)
     code = ("import pathlib,sys; pathlib.Path(sys.argv[1]).write_text(sys.argv[2]); "
             "print('synthetic receipt written')")
-    rc = CAP.run_capture(run, ["python3", "-c", code,
-                               str(run / "container_receipt.json"), receipt_text], 0.05)
+    argv = ["python3", "-c", code, f"{run.name}/container_receipt.json", receipt_text]
+    rc = CAP.run_capture(run, argv, 0.05, cwd=tmp_path)
     assert rc == 0
     env = valid_environment()
     env_path = tmp_path / "operator-environment.json"
@@ -153,7 +157,6 @@ def make_valid_attestation(tmp_path: Path):
         row(env_path, "operator-environment.json"),
         row(receipt_path, "container_receipt.json"),
     ]
-    argv = ["python3", "-c", code, str(run / "container_receipt.json"), receipt_text]
     att = {
         "schema": T.SCHEMA_ATTEST,
         "attestation_version": 1,
@@ -186,8 +189,24 @@ def make_valid_attestation(tmp_path: Path):
     return att, env_path, receipt_path, run
 
 
-def test_valid_attestation_intake_is_schema_valid_but_never_evidence(tmp_path):
+HOME_SEGMENT = "/" + "home" + "/"
+
+
+def _intake_root(tmp_path: Path, location: str) -> Path:
+    """Where the operator files live: the temp dir as given, or a home-shaped path under it."""
+    if location == "default_tmp":
+        return tmp_path
+    root = tmp_path / "home" / "operator" / "replication"
+    root.mkdir(parents=True)
+    assert HOME_SEGMENT in str(root)
+    return root
+
+
+@pytest.mark.parametrize("location", ["default_tmp", "home_tmp"])
+def test_valid_attestation_intake_is_schema_valid_but_never_evidence(tmp_path, location):
+    tmp_path = _intake_root(tmp_path, location)
     att, env_path, receipt_path, run = make_valid_attestation(tmp_path)
+    assert not any(str(tmp_path) in s for s in T.strings_deep(att))
     bad = T.attestation_problems(att, environment_path=env_path, receipt_path=receipt_path,
                                  capture_dir=run)
     assert bad == []
@@ -218,6 +237,30 @@ def test_valid_attestation_intake_is_schema_valid_but_never_evidence(tmp_path):
         "tracked_repository_evidence": False,
         "full_pool_evidence_when_scope_is_sample": False,
     }
+
+
+@pytest.mark.parametrize("location", ["default_tmp", "home_tmp"])
+def test_absolute_home_path_in_attested_argv_is_rejected_wherever_the_files_live(tmp_path, location):
+    tmp_path = _intake_root(tmp_path, location)
+    att, env_path, receipt_path, run = make_valid_attestation(tmp_path)
+    leaked = copy.deepcopy(att)
+    leaked["execution"]["commands"][0]["argv"][3] = (
+        HOME_SEGMENT + "operator/replication/capture/container_receipt.json")
+    bad = T.attestation_problems(leaked, environment_path=env_path, receipt_path=receipt_path,
+                                 capture_dir=run)
+    assert "a field contains an absolute home path" in bad
+    assert T.attestation_classification(leaked, bad) == "schema_invalid_attestation_not_evidence"
+
+    att_path = tmp_path / "operator-attestation.json"
+    _write_json(att_path, leaked)
+    r = subprocess.run([
+        "python3", str(ROOT / "scripts" / "thirdparty_replication_readiness.py"),
+        "validate-attestation", "--file", str(att_path), "--environment", str(env_path),
+        "--receipt", str(receipt_path), "--capture-dir", str(run),
+        "--out", str(tmp_path / "intake-report.json"),
+    ], cwd=ROOT, capture_output=True, text=True, check=False)
+    assert r.returncode != 0
+    assert "schema_invalid_attestation_not_evidence" in r.stdout + r.stderr
 
 
 def test_attestation_mutation_controls_reject_scope_interruption_privacy_or_hash_substitution(tmp_path):

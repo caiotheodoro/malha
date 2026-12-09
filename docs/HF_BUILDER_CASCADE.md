@@ -13,13 +13,13 @@ Fixed point reached: **yes**. Manual hash edits: 0.
 | node | upstream artifact dependencies | initially dirty because | regeneration command |
 |---|---|---|---|
 | `cross_gzip` | none | not dirty | `python scripts/hf_cross_gzip.py measure --jobs 1` |
-| `offline_proof` | `cross_gzip` | a pinned builder changed | `python scripts/hf_offline_proof.py measure --jobs 2` |
+| `offline_proof` | `cross_gzip` | not dirty | `python scripts/hf_offline_proof.py measure --jobs 2` |
 
 ## Actions
 
 | pass | node | command | exit |
 |---|---|---|---|
-| 1 | `offline_proof` | `python scripts/hf_offline_proof.py measure --jobs 2` | 0 |
+| — | none | the scan was already at the fixed point | — |
 
 ## Boundary
 

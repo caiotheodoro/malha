@@ -6,7 +6,7 @@
  "status": "post_hoc_exact_hosted_run_identity_and_reporting_control",
  "ledger": {
   "path": "results/repro/hostedruns_w28_integration_ledger/W28_INTEGRATION_HOSTED_RUN_LEDGER.json",
-  "sha256": "91d363da1e608be1e57185f59ac3debdf0e12bfe21f55200002eadea51ec7deb",
+  "sha256": "f1773674002898090f93515c38addd56b78decbd6eb67cf187c8a3f5c30966f3",
   "schema": "malha-w28-integration-hosted-run-ledger/1"
  },
  "wave28_verifier_reading": {

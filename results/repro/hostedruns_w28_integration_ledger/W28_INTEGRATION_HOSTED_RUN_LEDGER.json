@@ -5,7 +5,7 @@
  "what": "offline exact identity, class, artifact-digest and receipt-digest ledger for the five wave-28 integration-branch hosted repro runs",
  "generator": {
   "path": "scripts/hostedruns_w28_integration_ledger.py",
-  "sha256": "919db7db470fbb804bbe17d5eddf47fd865b68d78bff8cfcbaf0b21210f401a2"
+  "sha256": "87bfac3ccf8bbc108df9b890333c38a64efcdcd6418d1c3bc6f574ac911c7228"
  },
  "branch": "hillclimb/w28-integrated-malha",
  "sources": {

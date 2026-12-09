@@ -6,7 +6,7 @@
  "what": "offline classification of the harvested wave-28 worker-branch repro runs: completed failure is red evidence about that worker commit, cancelled is incomplete and neither red nor green; no row is integrated-head evidence",
  "observation": {
   "path": "results/repro/w28_worker_redcancelled_evidence/W28_WORKER_ACTIONS_OBSERVATION.json",
-  "sha256": "318c4febf7c3fdca84889603df421aec3292855457bfcc92b7a39a1375ea7a29",
+  "sha256": "9513fd87f78d7453553b35bc4417772326ae808b3453406b2e7a2e6f3f3e4131",
   "observed_at_utc": "2026-12-09T11:41:59Z"
  },
  "summary": {

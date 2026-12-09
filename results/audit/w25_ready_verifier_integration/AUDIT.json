@@ -446,9 +446,9 @@
   "scientific_boundary": "these are evidence-engineering defect repairs and exact hosted validation facts, not new scientific measurements",
   "thirdparty_execution_proof": {
    "artifact_problems": [],
-   "committed_readiness_sha256": "ec8369e7a4831bd9b222380b3039e3d13b8b8f6cd5b5a3e4a61a22b6b3906de2",
+   "committed_readiness_sha256": "126c3a4c6e9b9a1f1b99091b21457952a31378dc55ba05651663113f69add9fa",
    "hash_binding_current": true,
-   "recomputed_readiness_sha256": "ec8369e7a4831bd9b222380b3039e3d13b8b8f6cd5b5a3e4a61a22b6b3906de2"
+   "recomputed_readiness_sha256": "126c3a4c6e9b9a1f1b99091b21457952a31378dc55ba05651663113f69add9fa"
   },
   "wave24_red_evidence": {
    "archived_red_evidence_current": true,

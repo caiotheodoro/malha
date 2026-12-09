@@ -161,7 +161,7 @@ Question: whether an outside operator is asked to reproduce, at which commit and
 |---|---|
 | options upstream records | none; upstream records no owner option set for this surface; none is invented here |
 | upstream negative state | `exact_negative_state_current_no_external_replication_evidence_tracked` (as of `888beb69f653aeb1b3b4a30112df14af17df563c`) |
-| container receipts tracked, by runner kind | 13: github-actions 5, local 8 |
+| container receipts tracked, by runner kind | 14: github-actions 5, local 9 |
 | rows with runner kind `third_party`, `independent_operator` | 0 |
 | rows claiming other machines / later commits | 0 / 0 |
 | null fields an outside party fills: packet / attestation | 53 / 22 |
@@ -192,6 +192,7 @@ Question: whether an outside operator is asked to reproduce, at which commit and
 | `results/repro/pool_env/container_receipt_w25_hosted_full.json` | `888beb69f653` | full | github-actions | reproduced_full | `2068580fd4b0a2663d48963afb5b189abb264ce8fd587ccd5b993fd9a3b7be88` |
 | `results/repro/pool_env/container_receipt_w26_hosted_full.json` | `537ea1fefc3d` | full | github-actions | reproduced_full | `3af913927242ea2b8206a8a4517c4cd5a3e8b409d3ca491e638a41784761ccaf` |
 | `results/repro/pool_env/container_receipt_w27_hosted_full.json` | `758b382ee96f` | full | github-actions | reproduced_full | `8e20fc0827670c1928583f6df3a1820f41d350f1e8e3528eb335b582ff95caa6` |
+| `results/repro/pool_env/container_receipt_w28_local_full.json` | `a7066b25c494` | full | local | reproduced_full | `877c57fdb66ea35dcd86a9b8d085c36aca4b09f68a97e88890cd8eabaddadf24` |
 
 Rollback (external packets to roll back now: 0). A red, mismatched, refused or interrupted capture is kept, never replaced. Prohibited custody actions:
 
@@ -222,7 +223,7 @@ Primary evidence:
 | `independent_operator_execution` | an outside party | exact_state="absent"; upstream_as_of_commit="888beb69f653aeb1b3b4a30112df14af17df563c" |
 | `arbitrary_machine_execution` | an outside party | exact_state="absent"; upstream_as_of_commit="888beb69f653aeb1b3b4a30112df14af17df563c" |
 | `wave23_exact_head_container_execution` | an outside party | exact_state="absent"; upstream_as_of_commit="888beb69f653aeb1b3b4a30112df14af17df563c" |
-| `no_external_runner_receipt_tracked` | an outside party | receipts_tracked=13; rows_with_external_runner_kind=0 |
+| `no_external_runner_receipt_tracked` | an outside party | receipts_tracked=14; rows_with_external_runner_kind=0 |
 | `no_receipt_claims_other_machines_or_later_commits` | a reproduction of the commit in question | rows_claiming_later_commits=0; rows_claiming_other_machines=0 |
 
 ## Independence

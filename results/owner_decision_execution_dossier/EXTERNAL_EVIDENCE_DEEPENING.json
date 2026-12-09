@@ -2331,6 +2331,7 @@
       "second_order_files": [
        "docs/PUBLICATION_EVIDENCE_PACKAGE.md",
        "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
+       "docs/W29_OWNER_DECISION_PACKETS.md",
        "release/hf-v2.2/UPLOAD_PLAN.json",
        "release/hf-v2.2/UPLOAD_PLAN.md",
        "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json",
@@ -2340,6 +2341,7 @@
        "results/v25_owner_fp_hf_endgame/ENDGAME_BINDER.json",
        "results/v26_owner_fp_execution_barrier/EXECUTION_BARRIER_HARNESS.json",
        "results/v28_owner_fp_externaldecision_preconditions/EXTERNALDECISION_PRECONDITIONS.json",
+       "results/v29_owner_decision_packets/DECISION_PACKETS.json",
        "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
        "results/v3x_seed521/OWNER_PACKAGE.json",
        "results/v3x_seed521/OWNER_REHEARSAL.json",
@@ -2890,6 +2892,7 @@
       "second_order_files": [
        "docs/PUBLICATION_EVIDENCE_PACKAGE.md",
        "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
+       "docs/W29_OWNER_DECISION_PACKETS.md",
        "release/hf-v2.2/UPLOAD_PLAN.json",
        "release/hf-v2.2/UPLOAD_PLAN.md",
        "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json",
@@ -2899,6 +2902,7 @@
        "results/v25_owner_fp_hf_endgame/ENDGAME_BINDER.json",
        "results/v26_owner_fp_execution_barrier/EXECUTION_BARRIER_HARNESS.json",
        "results/v28_owner_fp_externaldecision_preconditions/EXTERNALDECISION_PRECONDITIONS.json",
+       "results/v29_owner_decision_packets/DECISION_PACKETS.json",
        "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
        "results/v3x_seed521/OWNER_PACKAGE.json",
        "results/v3x_seed521/OWNER_REHEARSAL.json",
@@ -3456,6 +3460,7 @@
       "second_order_files": [
        "docs/PUBLICATION_EVIDENCE_PACKAGE.md",
        "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
+       "docs/W29_OWNER_DECISION_PACKETS.md",
        "release/hf-v2.2/UPLOAD_PLAN.json",
        "release/hf-v2.2/UPLOAD_PLAN.md",
        "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json",
@@ -3465,6 +3470,7 @@
        "results/v25_owner_fp_hf_endgame/ENDGAME_BINDER.json",
        "results/v26_owner_fp_execution_barrier/EXECUTION_BARRIER_HARNESS.json",
        "results/v28_owner_fp_externaldecision_preconditions/EXTERNALDECISION_PRECONDITIONS.json",
+       "results/v29_owner_decision_packets/DECISION_PACKETS.json",
        "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
        "results/v3x_seed521/OWNER_PACKAGE.json",
        "results/v3x_seed521/OWNER_REHEARSAL.json",
@@ -4019,6 +4025,7 @@
       "second_order_files": [
        "docs/PUBLICATION_EVIDENCE_PACKAGE.md",
        "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
+       "docs/W29_OWNER_DECISION_PACKETS.md",
        "release/hf-v2.2/UPLOAD_PLAN.json",
        "release/hf-v2.2/UPLOAD_PLAN.md",
        "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json",
@@ -4028,6 +4035,7 @@
        "results/v25_owner_fp_hf_endgame/ENDGAME_BINDER.json",
        "results/v26_owner_fp_execution_barrier/EXECUTION_BARRIER_HARNESS.json",
        "results/v28_owner_fp_externaldecision_preconditions/EXTERNALDECISION_PRECONDITIONS.json",
+       "results/v29_owner_decision_packets/DECISION_PACKETS.json",
        "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
        "results/v3x_seed521/OWNER_PACKAGE.json",
        "results/v3x_seed521/OWNER_REHEARSAL.json",
@@ -12007,7 +12015,7 @@
  ],
  "generated_by": "scripts/owner_external_evidence_deepening.py",
  "input_packet": {
-  "canonical_sha256": "0d4e21cb7ca8bc7eb4c95135f9389c60a4d8e7cf72512574fabf721b1d69cad0",
+  "canonical_sha256": "4a083710535d0a050b967a5296a27e9fa49671ba66560ce6f7a2a7fad4294782",
   "currency_rule": "the committed operator packet must byte-equal the packet rebuilt from the current dossier before this deepening is accepted",
   "generated_by": "scripts/owner_operator_evidence_packet.py",
   "path": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",

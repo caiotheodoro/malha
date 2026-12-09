@@ -874,7 +874,7 @@
     "container_receipts_in_this_tree": {
      "by_runner_kind": {
       "github-actions": 5,
-      "local": 8
+      "local": 9
      },
      "commits_named": [
       "00df87dc626cf1664900e883d12614b96ff67a0e",
@@ -886,12 +886,13 @@
       "7806e4b85436c05cfe4b53bbd0f4565a19921fd1",
       "888beb69f653aeb1b3b4a30112df14af17df563c",
       "911a404e1a251889a5eb555436d31235933eef99",
+      "a7066b25c494e364eba3c0190b08c62b2af612f7",
       "b19087098e62f84b787a640edf77c242f09b812b",
       "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
       "d05f21e5daa9a988e6922c06ee51b2946735e984",
       "d2c73825504477566154bb4124b94f6a791a2f7b"
      ],
-     "count": 13,
+     "count": 14,
      "external_runner_kinds_counted": [
       "third_party",
       "independent_operator"
@@ -1039,6 +1040,17 @@
        "pool_scope": "full",
        "runner_kind": "github-actions",
        "sha256": "8e20fc0827670c1928583f6df3a1820f41d350f1e8e3528eb335b582ff95caa6"
+      },
+      {
+       "bytes": 8530,
+       "extends_to_later_commits": false,
+       "extends_to_other_machines": false,
+       "git_commit": "a7066b25c494e364eba3c0190b08c62b2af612f7",
+       "outcome": "reproduced_full",
+       "path": "results/repro/pool_env/container_receipt_w28_local_full.json",
+       "pool_scope": "full",
+       "runner_kind": "local",
+       "sha256": "877c57fdb66ea35dcd86a9b8d085c36aca4b09f68a97e88890cd8eabaddadf24"
       }
      ],
      "rows_claiming_later_commits": [],
@@ -1144,7 +1156,7 @@
     {
      "id": "no_external_runner_receipt_tracked",
      "machine_basis": {
-      "receipts_tracked": 13,
+      "receipts_tracked": 14,
       "rows_with_external_runner_kind": 0
      },
      "state": "open",

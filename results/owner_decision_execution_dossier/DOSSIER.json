@@ -113,7 +113,7 @@
   "results/provenance/prereg_v3_execution_pack.json": "a3da54bb0610caf4d9ec7f03ca21f06489111becca90ad9152842893dcd01099",
   "results/provenance/prereg_v3_owner_execution_packet.json": "14ad8e69b0c56fdaf576fdb4295950a4e062f8cd187a7c946f2f2a46bc386d06",
   "results/revenue_field_cascade/cascade.json": "4e3a9c5fc6679aa85c9f1a3b573aa9e9165a3b6028be01112020ebe67ef1a497",
-  "results/revenue_field_execution/execution.json": "74d77dc735e76f3f546305cded974d5047be8e15c603aa911f2e83041c3d2951",
+  "results/revenue_field_execution/execution.json": "4d7b5bc3ee5abccd098706d06623ed2f460dad467cdd7d9bbfe969fec335214b",
   "results/v22/fp_audit/execution/OWNER_DECISION.template.json": "d155d18c649528d6b92f54f96e6acfdf8d4b040c7a70193ad7f7433832143012",
   "results/v22/h5_decomposition.json": "c650e75bbb0ee2c78c2d1e11efd9981dbfbe3c46c621b194b48d65c5a909c3c0",
   "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json": "5f2a2a970c9667f4b0b365cfdb1aae7d752ed4e54443921a4bdbd8f08e900aa9",
@@ -2311,6 +2311,7 @@
      "second_order_files": [
       "docs/PUBLICATION_EVIDENCE_PACKAGE.md",
       "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
+      "docs/W29_OWNER_DECISION_PACKETS.md",
       "release/hf-v2.2/UPLOAD_PLAN.json",
       "release/hf-v2.2/UPLOAD_PLAN.md",
       "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json",
@@ -2320,6 +2321,7 @@
       "results/v25_owner_fp_hf_endgame/ENDGAME_BINDER.json",
       "results/v26_owner_fp_execution_barrier/EXECUTION_BARRIER_HARNESS.json",
       "results/v28_owner_fp_externaldecision_preconditions/EXTERNALDECISION_PRECONDITIONS.json",
+      "results/v29_owner_decision_packets/DECISION_PACKETS.json",
       "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
       "results/v3x_seed521/OWNER_PACKAGE.json",
       "results/v3x_seed521/OWNER_REHEARSAL.json",
@@ -2570,22 +2572,22 @@
    ],
    "exact_artifacts": [
     {
-     "bytes": 41950,
+     "bytes": 42224,
      "exists": true,
      "expected": "present",
      "path": "results/revenue_field_execution/execution.json",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "execution consequences and transcripts of the revenue-field choice",
-     "sha256": "74d77dc735e76f3f546305cded974d5047be8e15c603aa911f2e83041c3d2951"
+     "sha256": "4d7b5bc3ee5abccd098706d06623ed2f460dad467cdd7d9bbfe969fec335214b"
     },
     {
-     "bytes": 22102,
+     "bytes": 22360,
      "exists": true,
      "expected": "present",
      "path": "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "human rendering of execution consequences",
-     "sha256": "1181642ec4aadb4853c3daee362c598d03097c625b162b4849861b283a762dbe"
+     "sha256": "717ec8fd26746e21a064bbaed4bc8885001452777dd54d5c8a594afb4ac09fd3"
     },
     {
      "bytes": 27108,
@@ -2639,7 +2641,7 @@
      "path": "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "decision deepening",
-     "sha256": "81ec31a617d1b891fafdd25daa778f3125a7d8b50c8b092d1791c7e87e99ce7b"
+     "sha256": "b0ced25c4ddfaa4f7137e50a602a4f8fe8a3a74315210527bfbb1db6e50724e6"
     },
     {
      "bytes": 32034,

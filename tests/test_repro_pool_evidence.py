@@ -288,6 +288,34 @@ def test_the_wave27_reference_matrix_makes_the_wave27_hosted_full_row_exact_and_
     assert "third_party_execution" in claims["tracked_container_evidence_absent_at_reference"]
 
 
+def test_the_wave28_reference_matrix_makes_the_wave28_local_full_row_exact_and_never_hosted_or_third_party():
+    path = ROOT / "results" / "repro" / "pool_env" / "container_evidence_matrix_w28.json"
+    assert V.check_matrix(path) == []
+    m = json.loads(path.read_text())
+    assert m["reference"]["commit"] == "a7066b25c494e364eba3c0190b08c62b2af612f7"
+    rows = {r["file"]: r for r in m["rows"]}
+    row = rows["results/repro/pool_env/container_receipt_w28_local_full.json"]
+    assert row["reference_relation"] == "exact_reference_commit"
+    assert row["exact_reference_commit"] is True
+    assert row["runner_kind"] == "local"
+    assert row["effective_scope"] == "full"
+    assert row["evidence_class"] == "exact_reference_full_local_container"
+    assert row["counts_as_full_pool_reproduction"] is True
+    assert row["exact_inspected_image_reference"] is True
+    assert row["receipt_problems"] == []
+    for never in ("hosted_execution", "third_party_execution", "other_machines",
+                  "commits_later_than_the_receipt"):
+        assert never in row["never_evidence_for"]
+    prior = rows["results/repro/pool_env/container_receipt_w27_hosted_full.json"]
+    assert prior["exact_reference_commit"] is False
+    assert prior["evidence_class"] != "exact_reference_full_hosted_container"
+    claims = m["claims"]
+    assert claims["exact_reference_full_pool_local_container_reproduction"] is True
+    assert claims["exact_reference_full_pool_hosted_container_reproduction"] is False
+    assert claims["third_party_container_reproduction_in_tracked_container_receipts"] is False
+    assert "third_party_execution" in claims["tracked_container_evidence_absent_at_reference"]
+
+
 def test_a_hosted_reproduction_row_is_not_local_or_third_party_and_is_aggregated():
     m = copy.deepcopy(_matrix())
     row = _rows(m)["results/repro/pool_env/container_receipt_w17.json"]

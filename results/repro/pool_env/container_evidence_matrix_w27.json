@@ -439,6 +439,35 @@
     "other_machines",
     "third_party_execution"
    ]
+  },
+  {
+   "file": "results/repro/pool_env/container_receipt_w28_local_full.json",
+   "receipt_sha256": "877c57fdb66ea35dcd86a9b8d085c36aca4b09f68a97e88890cd8eabaddadf24",
+   "receipt_problems": [],
+   "git_commit": "a7066b25c494e364eba3c0190b08c62b2af612f7",
+   "harness_version": 3,
+   "outcome": "reproduced_full",
+   "requested_scope": "full",
+   "effective_scope": "full",
+   "runner_kind": "local",
+   "worlds_regenerated": 270,
+   "worlds_matching": 270,
+   "exact_inspected_image_reference": true,
+   "counts_as_full_pool_reproduction": true,
+   "reference_relation": "same_inputs_as_reference",
+   "exact_reference_commit": false,
+   "inputs_current_at_reference": true,
+   "input_changes_at_reference": [],
+   "evidence_class": "current_input_full_local_container",
+   "may_be_cited_as": [
+    "current_input_full_local_container"
+   ],
+   "never_evidence_for": [
+    "commits_later_than_the_receipt",
+    "other_machines",
+    "hosted_execution",
+    "third_party_execution"
+   ]
   }
  ],
  "claims": {
@@ -447,7 +476,7 @@
   "exact_reference_full_pool_local_container_reproduction": false,
   "exact_reference_full_pool_hosted_container_reproduction": true,
   "exact_reference_full_pool_container_reproduction_any_runner": true,
-  "current_input_full_pool_local_container_reproduction_at_reference": false,
+  "current_input_full_pool_local_container_reproduction_at_reference": true,
   "current_input_full_pool_hosted_container_reproduction_at_reference": true,
   "current_input_full_pool_container_reproduction_at_reference_any_runner": true,
   "any_tracked_full_pool_container_reproduction": true,

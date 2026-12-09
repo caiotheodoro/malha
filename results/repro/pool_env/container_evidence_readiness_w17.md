@@ -46,6 +46,7 @@ Reference: `f1caac4fde598019c4f8f1ccfe5b17b289c3f495` (wave-17 integrated head).
 | `container_receipt_w25_hosted_full.json` | `888beb69f653` | `reproduced_full` | `full` | `same_inputs_as_reference` | `current_input_full_hosted_container` |
 | `container_receipt_w26_hosted_full.json` | `537ea1fefc3d` | `reproduced_full` | `full` | `same_inputs_as_reference` | `current_input_full_hosted_container` |
 | `container_receipt_w27_hosted_full.json` | `758b382ee96f` | `reproduced_full` | `full` | `inputs_changed_since_receipt` | `historical_full_hosted_container` |
+| `container_receipt_w28_local_full.json` | `a7066b25c494` | `reproduced_full` | `full` | `inputs_changed_since_receipt` | `historical_full_local_container` |
 
 ## Pool size the full scope names
 

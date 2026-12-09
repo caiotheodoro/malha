@@ -1089,6 +1089,8 @@ def _own_path(rel: str) -> bool:
                        "results/repro/pool_env/container_evidence_matrix_w25.json",
                        "results/repro/pool_env/container_evidence_matrix_w26.json",
                        "results/repro/pool_env/container_evidence_matrix_w27.json",
+                       "results/repro/pool_env/container_evidence_matrix_w28.json",
+                       "results/repro/pool_env/container_receipt_w28_local_full.json",
                        "results/repro/pool_env/container_receipt_w21_operator_sample.json",
                        "results/repro/pool_env/container_receipt_w22_operator_full.json",
                        "results/repro/pool_env/container_evidence_readiness_w17.json",

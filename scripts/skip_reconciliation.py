@@ -229,6 +229,11 @@ SITES = (
      "history_absent"),
     ("tests/test_w17_adversarial_audit.py", "pytestmark", "the audited head is not in this clone",
      "history_absent"),
+    # wave-28 lane checkoutshape-brittle-tests-repair: the rebuild of the wave-25 audit
+    # reads historical commits, their ancestry and the wave-25 remote-tracking ref; the
+    # rest of that test module still runs when a partial clone does not fetch them
+    ("tests/test_w25_ready_verifier_integration_audit.py", "rebuilt",
+     "the wave-25 audit history or remote branch ref is not in this clone: *", "history_absent"),
     ("tests/test_v3x_migration_check.py", "test_pinned_tests_file_is_for_the_committed_patches",
      "migration/gen3_draft/PINNED_TESTS.json not built", "artifact_not_committed"),
     ("tests/test_v3x_seed521_postanchor.py", "art",

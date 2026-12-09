@@ -28090,7 +28090,10 @@ false-positive adjudication debt.
   count or digest in the generated document is typed by hand.
 - **Redaction.** In the stored API observations every JSON field named `email`
   holds a redaction marker; the ledger checks that and no other field was
-  changed. The artifact zips are unmodified.
+  changed. In the stored copy of the verifier report the one occurrence of the
+  verifier machine's operator home path is replaced by the marker `/home/<user>`,
+  as the privacy gate requires; no other byte of the report was changed. The
+  artifact zips are unmodified.
 - **What is not asserted.** The stored observations give timestamps and ancestry
   of consecutive runs, not the reason a run was cancelled; the verifier's
   attribution to a later push stays the verifier's. The green evidence is

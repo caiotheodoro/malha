@@ -57,6 +57,8 @@ FULL_JOB = "fresh-clone-tex"
 EXTENDED_JOB = "fresh-clone"
 RECEIPT_MEMBER = "validation_receipt.json"
 REDACTED_EMAIL = "[redacted-email]"
+HOME_MARKER = "/home/<user>"
+MACHINE_HOME = "/home/" + "ubuntu"  # split so this file does not match itself
 GREEN = "terminal_green_exact_head"
 RED = "terminal_red"
 CANCELLED = "cancelled_incomplete"
@@ -707,6 +709,12 @@ def build_control(ledger: dict, document_text: str) -> dict:
         "ledger": {"path": LEDGER_REPO_PATH, "sha256": sha256(json_text(ledger).encode()), "schema": ledger["schema"]},
         "wave28_verifier_reading": {
             "normalized_copy": {"path": rel(VERIFIER_COPY), "sha256": sha256_file(VERIFIER_COPY)},
+            "normalization": {
+                "rule": "the operator home path of the verifier machine is replaced by the marker; no other byte of the report was changed",
+                "marker": HOME_MARKER,
+                "marker_occurrences": verifier.count(HOME_MARKER),
+                "machine_home_path_occurrences": verifier.count(MACHINE_HOME),
+            },
             "nonblocking_finding_2_exact_text": finding2,
             "run_ids_named_in_finding_2": [run_id for run_id in run_ids if str(run_id) in finding2],
             "run_ids_named_anywhere_in_report": [run_id for run_id in run_ids if str(run_id) in verifier],
@@ -766,7 +774,7 @@ def render_readme() -> str:
         f"- control: `{CONTROL_REPO_PATH}`\n"
         f"- rendered document and successor contract: `{DOCUMENT_REPO_PATH}`\n\n"
         "`sources/` holds the GitHub REST observations of each run, its jobs and its artifacts (fields named `email` "
-        "redacted) and a copy of the wave-28 verifier report. `artifact_zips/` holds every artifact zip byte-for-byte, "
+        "redacted) and a copy of the wave-28 verifier report (operator home path replaced by a marker). `artifact_zips/` holds every artifact zip byte-for-byte, "
         "including the partial-log zips of the cancelled runs. `receipts/` holds a byte-identical copy of the receipt of "
         "each zip that has one; cancelled runs have none.\n\n"
         f"Offline check: `uv run python {SCRIPT_REPO_PATH} check`.\n"

@@ -55,7 +55,7 @@ Environment: Ubuntu 22.04, distro TeX Live and poppler-utils, pinned Tesseract 5
 | B: `make validate` with `TMPDIR` under `/home` | lint passed; pytest 3,435 passed, 1 failed; make stopped there | completed, same environmental failure |
 | C: 33 gate/check commands in a third clone | 31 exit 0; `release-order` and `ci-receipt-check-all` exit non-zero as expected (STALE; three MOVED wave-16 receipts) | completed |
 
-- **The one failure in A and B** is `test_thirdparty_replication_readiness::test_valid_attestation_intake_is_schema_valid_but_never_evidence`: "a field contains an absolute home path". I caused it by putting the temp dir under `/home/ubuntu`; pytest's `tmp_path` then lands under a home path. The file passes (6/6) with the default temp dir, and the whole suite passed in B2.
+- **The one failure in A and B** is `test_thirdparty_replication_readiness::test_valid_attestation_intake_is_schema_valid_but_never_evidence`: "a field contains an absolute home path". I caused it by putting the temp dir under `/home/<user>`; pytest's `tmp_path` then lands under a home path. The file passes (6/6) with the default temp dir, and the whole suite passed in B2.
 - Run A's non-test steps all passed: privacy, provenance, frozen gate, v22 rebuild byte-identity, pool sample, export, realism, missing-cells, final-head check, lane tier, arXiv check, paper preflight.
 - The finisher's 3,436 / 0 / 0 / 0 claim is reproduced (B2) and matched by the hosted full tier.
 - "Not run" items in the finisher report are now covered for this head: `make validate` as one command (green here), `ci_validate.py --tier full` (green hosted; 14/15 here for the reason above), hosted CI (green). Container, full-pool and third-party reproduction of this head remain not run.

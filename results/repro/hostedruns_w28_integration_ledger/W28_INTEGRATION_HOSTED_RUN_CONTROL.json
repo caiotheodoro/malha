@@ -6,13 +6,19 @@
  "status": "post_hoc_exact_hosted_run_identity_and_reporting_control",
  "ledger": {
   "path": "results/repro/hostedruns_w28_integration_ledger/W28_INTEGRATION_HOSTED_RUN_LEDGER.json",
-  "sha256": "a07fa1eedd1345a9a3af7c3bd0fa13b5794609b318407b7491f00ad0a2e76380",
+  "sha256": "91d363da1e608be1e57185f59ac3debdf0e12bfe21f55200002eadea51ec7deb",
   "schema": "malha-w28-integration-hosted-run-ledger/1"
  },
  "wave28_verifier_reading": {
   "normalized_copy": {
    "path": "results/repro/hostedruns_w28_integration_ledger/sources/w28_verifier.normalized.md",
-   "sha256": "a019344d39b8efb5d174dfa784292479d582ce353144c240715a7e632274e593"
+   "sha256": "5e30eb30ff4bc00a63cd156c09b10718672587e6be83d536f5cefbb6bd25ee99"
+  },
+  "normalization": {
+   "rule": "the operator home path of the verifier machine is replaced by the marker; no other byte of the report was changed",
+   "marker": "/home/<user>",
+   "marker_occurrences": 1,
+   "machine_home_path_occurrences": 0
   },
   "nonblocking_finding_2_exact_text": "The finisher report omits two completed red hosted runs (48255326583, 48244666374) and two cancelled ones on earlier heads of this branch. None of the five integration-branch runs is stored in the tree; artifacts expire. A successor head should ledger them.",
   "run_ids_named_in_finding_2": [

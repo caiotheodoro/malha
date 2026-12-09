@@ -210,6 +210,8 @@ def test_verifier_finding_and_decision_entry_are_machine_visible(control):
     assert "two cancelled" in finding
     assert "artifacts expire" in finding
     assert verifier["finding_2_asks_successor_to_ledger"] is True
+    assert verifier["normalization"]["marker_occurrences"] == 1
+    assert verifier["normalization"]["machine_home_path_occurrences"] == 0
     assert sorted(verifier["run_ids_named_anywhere_in_report"]) == sorted(ASSIGNED)
     assert control["earlier_decisions_reading"]["run_ids_named_in_decisions_before_this_entry"] == []
     assert control["own_decision_entry"] == {

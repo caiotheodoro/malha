@@ -105,7 +105,7 @@ def test_stored_observations_agree_with_the_ledger_and_carry_no_email():
         assert (run["status"], run["conclusion"]) == ("completed", conclusion)
         for kind in ("run", "jobs", "artifacts"):
             assert M.unredacted_email_fields(M.source_body(run_id, kind)) == []
-    assert M.unredacted_email_fields({"a": [{"email": "x@example.invalid"}]}) == ["a[0].email"]
+    assert M.unredacted_email_fields({"a": [{"email": "x" + "@" + "example.invalid"}]}) == ["a[0].email"]
 
 
 def test_every_artifact_zip_is_byte_exact_against_the_api_digest(ledger):

@@ -1,0 +1,348 @@
+{
+ "what": "every validation step run separately at one commit; see scripts/ci_validate.py",
+ "decision": "D080",
+ "tier": "full",
+ "commit": "a26e8dc88f857ede96c22d889052fbcaf244204b",
+ "validation_run_id": "ci-3916-f19a834a9125",
+ "content_tree_sha256": "2476b0db0c2c18a9752883d7121c496831d6262d82466a7750fe40e3298a3ed8",
+ "content_tree_excludes": "results/ci/",
+ "tree_clean_before": true,
+ "tree_clean_after": true,
+ "changed_by_validation": [],
+ "runner": "github-actions",
+ "platform": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.35",
+ "cpu_count": 4,
+ "tmpdir": "inherited",
+ "omp_thread_limit": null,
+ "tools": {
+  "uv": "uv 0.13.13 (x86_64-unknown-linux-gnu)",
+  "python": "Python 3.12.16",
+  "tesseract": "tesseract 5.5.5",
+  "pdflatex": "pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian)",
+  "tectonic": null
+ },
+ "frozen_base": {
+  "ref": "hillclimb/w26-integrated-malha",
+  "commit": "537ea1fefc3de9433682fb43659dba851e30799f",
+  "role": "previous_integrated_head",
+  "source": "results/provenance/frozen_bases.json",
+  "source_sha256": "e8317c8e59fb1ca4f8c81b74b2036c2ec316a5e08e532533a895f689f9e82922",
+  "chain": [
+   {
+    "ref": "v22-exploratory-snapshot",
+    "wave": null,
+    "commit": "a2895a5a8d86ccd5c31f25150dc505c08bf1b916"
+   },
+   {
+    "ref": "hillclimb/w1-integrated-malha",
+    "wave": 1,
+    "commit": "3b2df2f7225ff9fdfdcab2ee9b226ca0f9f42f3d"
+   },
+   {
+    "ref": "hillclimb/w2-integrated-malha",
+    "wave": 2,
+    "commit": "228bb9ba1f6188eb448eed162196e152d4835141"
+   },
+   {
+    "ref": "hillclimb/w3-integrated-malha",
+    "wave": 3,
+    "commit": "556a5f2300a080e75dabcd0ddef6829dfb1ccc2b"
+   },
+   {
+    "ref": "hillclimb/w4-integrated-malha",
+    "wave": 4,
+    "commit": "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110"
+   },
+   {
+    "ref": "hillclimb/w5-integrated-malha",
+    "wave": 5,
+    "commit": "63b2218015b03542151aa6bbfb99f6e7f34398f3"
+   },
+   {
+    "ref": "hillclimb/w6-integrated-malha",
+    "wave": 6,
+    "commit": "771203d0e14e71ac3329ca29db19bd8dd5f75b2d"
+   },
+   {
+    "ref": "hillclimb/w7-integrated-malha",
+    "wave": 7,
+    "commit": "89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a"
+   },
+   {
+    "ref": "hillclimb/w8-integrated-malha",
+    "wave": 8,
+    "commit": "105bd1d23a34f2f1c70e3432e164fea6f81a737d"
+   },
+   {
+    "ref": "hillclimb/w9-integrated-malha",
+    "wave": 9,
+    "commit": "5cb5770d2aeb0003cd34e9c4257e9428d1a2300d"
+   },
+   {
+    "ref": "hillclimb/w10-integrated-malha",
+    "wave": 10,
+    "commit": "4a2db80b694dd805957937721182a8b0f09c7719"
+   },
+   {
+    "ref": "hillclimb/w11-integrated-malha",
+    "wave": 11,
+    "commit": "bdb6ac6ef2b273ad3c5ab32e63bef57b4aecd80c"
+   },
+   {
+    "ref": "hillclimb/w12-integrated-malha",
+    "wave": 12,
+    "commit": "62cec51bc672fddd502334ccdcef64a147e90898"
+   },
+   {
+    "ref": "hillclimb/w13-integrated-malha",
+    "wave": 13,
+    "commit": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8"
+   },
+   {
+    "ref": "hillclimb/w14-integrated-malha",
+    "wave": 14,
+    "commit": "fb33f4917dcae57e57dde80903ae62dcb063365a"
+   },
+   {
+    "ref": "hillclimb/w15-integrated-malha",
+    "wave": 15,
+    "commit": "00df87dc626cf1664900e883d12614b96ff67a0e"
+   },
+   {
+    "ref": "hillclimb/w16-integrated-malha",
+    "wave": 16,
+    "commit": "b881778410975b6e172cf2c6d17b8ab668ac1cb4"
+   },
+   {
+    "ref": "hillclimb/w17-integrated-malha",
+    "wave": 17,
+    "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495"
+   },
+   {
+    "ref": "hillclimb/w18-integrated-malha",
+    "wave": 18,
+    "commit": "911a404e1a251889a5eb555436d31235933eef99"
+   },
+   {
+    "ref": "hillclimb/w19-integrated-malha",
+    "wave": 19,
+    "commit": "12434422b230c4c2fd244ee0775c91ddc9e9e42e"
+   },
+   {
+    "ref": "hillclimb/w20-integrated-malha",
+    "wave": 20,
+    "commit": "d05f21e5daa9a988e6922c06ee51b2946735e984"
+   },
+   {
+    "ref": "hillclimb/w21-integrated-malha",
+    "wave": 21,
+    "commit": "16671503b1ac61336ab27584fafa1973010d8dcc"
+   },
+   {
+    "ref": "hillclimb/w22-integrated-malha",
+    "wave": 22,
+    "commit": "76a3876505b24e3b76c41c9696735d62ab21eb9f"
+   },
+   {
+    "ref": "hillclimb/w23-integrated-malha",
+    "wave": 23,
+    "commit": "811a912bd6594648034bf5be738e4c2973ff6bb4"
+   },
+   {
+    "ref": "hillclimb/w24-integrated-malha",
+    "wave": 24,
+    "commit": "b19087098e62f84b787a640edf77c242f09b812b"
+   },
+   {
+    "ref": "hillclimb/w25-integrated-malha",
+    "wave": 25,
+    "commit": "888beb69f653aeb1b3b4a30112df14af17df563c"
+   },
+   {
+    "ref": "hillclimb/w26-integrated-malha",
+    "wave": 26,
+    "commit": "537ea1fefc3de9433682fb43659dba851e30799f"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "step": "lint",
+   "command": "make lint",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "test",
+   "command": "uv run pytest --junitxml=results/generated/ci/logs/junit.xml",
+   "status": "failed",
+   "exit_code": 1,
+   "seconds": 1272,
+   "log_tail": [
+    "          \"pinning\": \"byte_pinned_stable_input_or_upstream_artifact\",",
+    "          \"role\": \"decision analysis\",",
+    "          \"sha256\": \"548da6f3778e4fafe62c4d4e2b13a2a07a2a5625e22a553e0d3bb5be28e30597\"",
+    "         },",
+    "         {",
+    "          \"bytes\": 32674,",
+    "          \"exists\": true,",
+    "          \"expected\": \"present\",",
+    "          \"path\": \"docs/REVENUE_FIELD_DECISION_DEEPENING.md\",",
+    "          \"pinning\": \"byte_pinned_stable_input_or_upstream_artifact\",",
+    "          \"role\": \"decision deepening\",",
+    "  -       \"sha256\": \"d4bcbef4db1de2cfdd932654c223af6b48ead1c6ddd23b43705a191fb0a137c3\"",
+    "  +       \"sha256\": \"936cfa1fc4bd59eec9e475922ade27614b1a960bb8861f52d1c05c99fe5e8eb1\"",
+    "         },",
+    "7 failed, 3289 passed in 1271.16s (0:21:11)"
+   ],
+   "tests": {
+    "collected": 3296,
+    "passed": 3289,
+    "failed": [
+     "tests.test_owner_decision_execution_dossier::test_committed_report_and_rendering_are_exactly_what_the_script_writes",
+     "tests.test_owner_decision_execution_dossier::test_fixedpoint_rehearsal_is_present_passing_and_byte_current",
+     "tests.test_owner_decision_execution_dossier::test_read_only_check_and_verify_pass_on_the_committed_files",
+     "tests.test_owner_external_evidence_deepening::test_committed_report_and_markdown_are_exactly_what_the_script_writes",
+     "tests.test_owner_external_evidence_deepening::test_read_only_check_and_verify_pass_on_committed_files",
+     "tests.test_owner_operator_evidence_packet::test_committed_packet_and_markdown_are_exactly_what_the_script_writes",
+     "tests.test_owner_operator_evidence_packet::test_read_only_check_and_verify_pass_on_committed_files"
+    ],
+    "errors": [],
+    "skipped": [],
+    "messages": {
+     "tests.test_owner_decision_execution_dossier::test_read_only_check_and_verify_pass_on_the_committed_files": "AssertionError: assert ['results/own...sion-dossier'] == []\n  \n  Left contains 2 more items, first extra item: 'results/owner_decision_execution_dossier/DOSSIER.json is not what the script writes now: run make owner-decision-dossier'\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'results/owner_decision_execution_dossier/DOSSIER.json is not what the '\n  +    ",
+     "tests.test_owner_decision_execution_dossier::test_committed_report_and_rendering_are_exactly_what_the_script_writes": "assert '{\\n \"_note\":...ify\"\\n }\\n}\\n' == '{\\n \"_note\":...ify\"\\n }\\n}\\n'\n  \n  Skipping 5719 identical leading characters in diff, use -v to show\n  Skipping 121841 identical trailing characters in diff, use -v to show\n  - n.json\": \"02d50513ee64e6d79a11bdcb56e1141b552aa0c0e1e42bec35aabc7e68cb6b86\",\n  + n.json\": \"a76442c2610798a5ecd7f2d2afa9f050c6184a0894bbb483df249a9ceec8b41a\",\n[+2528 more lines; ful",
+     "tests.test_owner_decision_execution_dossier::test_fixedpoint_rehearsal_is_present_passing_and_byte_current": "assert '{\\n \"_schema...n  }\\n }\\n}\\n' == '{\\n \"_schema...n  }\\n }\\n}\\n'\n  \n  Skipping 164 identical leading characters in diff, use -v to show\n  Skipping 5482 identical trailing characters in diff, use -v to show\n  - sha256\": \"509ac884f57dfb3d4a7eeab32aef7504bfb4eca29c3157a16be484fee447ba67\",\n  -   \"after_stable_control_sha256\": \"cfa75fe4bd7c02e070eaf28d10906710847fff15ced8cb9a3407682d1d552996\",\n[",
+     "tests.test_owner_external_evidence_deepening::test_read_only_check_and_verify_pass_on_committed_files": "AssertionError: assert ['results/own...sion-dossier'] == []\n  \n  Left contains 2 more items, first extra item: 'results/owner_decision_execution_dossier/DOSSIER.json is stale: run make owner-decision-dossier before trusting the operator packet'\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'results/owner_decision_execution_dossier/DOSSIER.json is stale: run ",
+     "tests.test_owner_external_evidence_deepening::test_committed_report_and_markdown_are_exactly_what_the_script_writes": "assert '{\\n \"_note\":....py\"\\n }\\n}\\n' == '{\\n \"_note\":....py\"\\n }\\n}\\n'\n  \n  Skipping 490504 identical leading characters in diff, use -v to show\n  Skipping 21935 identical trailing characters in diff, use -v to show\n  - sha256\": \"d055d5ad2b421949a9d43a200d014b3ed4278420cdea705743df8dcc53faa93f\",\n  + sha256\": \"7009d00c393bd8de65f0d0ebdeff0c71c389cabd6fd95716803f0eb7c463ff95\",\n      \"cur",
+     "tests.test_owner_operator_evidence_packet::test_read_only_check_and_verify_pass_on_committed_files": "AssertionError: assert ['results/own...sion-dossier'] == []\n  \n  Left contains 2 more items, first extra item: 'results/owner_decision_execution_dossier/DOSSIER.json is stale: run make owner-decision-dossier before trusting the operator packet'\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'results/owner_decision_execution_dossier/DOSSIER.json is stale: run ",
+     "tests.test_owner_operator_evidence_packet::test_committed_packet_and_markdown_are_exactly_what_the_script_writes": "assert '{\\n \"_note\":....py\"\\n }\\n}\\n' == '{\\n \"_note\":....py\"\\n }\\n}\\n'\n  \n  Skipping 24922 identical leading characters in diff, use -v to show\n  Skipping 144972 identical trailing characters in diff, use -v to show\n  - sha256\": \"faf6ee24ef2d25a93a7a1b829cdb91a9330dd57714274638cb92274b982a06c0\",\n  + sha256\": \"74f5a5622c22adb2416b717d992b582ebf9e66a1791730d1b2295955ce3cc87a\",\n[+3250 more lines; fu"
+    }
+   }
+  },
+  {
+   "step": "privacy_gate",
+   "command": "make privacy-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 19
+  },
+  {
+   "step": "provenance_gate",
+   "command": "make provenance-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 16
+  },
+  {
+   "step": "frozen_gate",
+   "command": "make frozen-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 2
+  },
+  {
+   "step": "repro_v22",
+   "command": "make repro-v22",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 322
+  },
+  {
+   "step": "repro_pool_sample",
+   "command": "make repro-pool",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 20
+  },
+  {
+   "step": "export_check",
+   "command": "make export-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 22
+  },
+  {
+   "step": "realism_check",
+   "command": "make realism-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 183
+  },
+  {
+   "step": "missing_cells_plan_check",
+   "command": "uv run python scripts/v22_missing_cells.py plan --check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "missing_cells_backtest_check",
+   "command": "uv run python scripts/v22_missing_cells_backtest.py --check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "ci_final_head_check",
+   "command": "make ci-final-head-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 1
+  },
+  {
+   "step": "lane_check_tier",
+   "command": "make lane-check-tier",
+   "status": "failed",
+   "exit_code": 2,
+   "seconds": 67,
+   "log_tail": [
+    "seed521-decision-consequence-check: 0 problem(s)",
+    "lane check tier: ok     `make seed521-decision-consequence-check` exit 0, expected 0",
+    "seed521 execution readiness: 0 problem(s)",
+    "lane check tier: ok     `make seed521-execution-readiness-check` exit 0, expected 0",
+    "w16 adversarial audit: ok (record current, rendering current, hosted evidence consistent, wording correction held)",
+    "lane check tier: ok     `make w16-adversarial-audit-check` exit 0, expected 0",
+    "owner decision dossier: results/owner_decision_execution_dossier/DOSSIER.json is not what the script writes now: run make owner-decision-dossier",
+    "owner decision dossier: results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json is not what the script writes now: run make owner-decision-dossier",
+    "lane check tier: FAILED `make owner-decision-dossier-check` exit 1, expected 0",
+    "posthoc h5 statistical deepening: committed outputs are current",
+    "lane check tier: ok     `make h5-statistical-check` exit 0, expected 0",
+    "publication evidence package: integrity ok \u2014 GitHub/HF only; no upload, credential or owner decision",
+    "lane check tier: ok     `make publication-evidence-package-check` exit 0, expected 0",
+    "lane check tier: receipt: RED at a26e8dc88f85: 1 of 47 members: owner-decision-dossier-check",
+    "make: *** [Makefile:935: lane-check-tier] Error 1"
+   ]
+  },
+  {
+   "step": "arxiv_check",
+   "command": "make arxiv-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 10
+  },
+  {
+   "step": "paper_preflight_check",
+   "command": "make paper-preflight-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 3
+  }
+ ],
+ "failing_tests": [
+  "tests.test_owner_decision_execution_dossier::test_committed_report_and_rendering_are_exactly_what_the_script_writes",
+  "tests.test_owner_decision_execution_dossier::test_fixedpoint_rehearsal_is_present_passing_and_byte_current",
+  "tests.test_owner_decision_execution_dossier::test_read_only_check_and_verify_pass_on_the_committed_files",
+  "tests.test_owner_external_evidence_deepening::test_committed_report_and_markdown_are_exactly_what_the_script_writes",
+  "tests.test_owner_external_evidence_deepening::test_read_only_check_and_verify_pass_on_committed_files",
+  "tests.test_owner_operator_evidence_packet::test_committed_packet_and_markdown_are_exactly_what_the_script_writes",
+  "tests.test_owner_operator_evidence_packet::test_read_only_check_and_verify_pass_on_committed_files"
+ ],
+ "skipped_tests": [],
+ "steps_not_passed": [
+  "test",
+  "lane_check_tier"
+ ],
+ "all_steps_passed": false
+}

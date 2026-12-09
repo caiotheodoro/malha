@@ -1,0 +1,241 @@
+{
+ "schema": "malha-w27-worker-repro-failure-report-cascade/1",
+ "decision": "D362",
+ "lane": "workerrepro10failures-ledger-reportcascade",
+ "generated_by": "scripts/w27_worker_repro_failure_cascade.py",
+ "status": "post_hoc_worker_negative_evidence_reporting_control",
+ "inputs": {
+  "wave27_integration_report_normalized_copy": {
+   "path": "results/repro/w27_worker_repro_failures/sources/w27_integration.normalized.md",
+   "sha256": "b6ebdfd9cdd965db80876045141ccd6091d09e6d3a1dd13afb8bf8e64a4c970f",
+   "lines": 111
+  },
+  "wave27_verifier_report_normalized_copy": {
+   "path": "results/repro/w27_worker_repro_failures/sources/w27_verifier.normalized.md",
+   "sha256": "7e045c334abaa2a951a8e09bd01fdf6d9305c5ab324f30814c792875e49029d5",
+   "lines": 106
+  },
+  "actions_observation": {
+   "path": "results/repro/w27_worker_repro_failures/W27_WORKER_REPRO_OBSERVATION.json",
+   "sha256": "ffb9056ca83510904d59068803a5d290a09ee36249661b5acd1a2d6cffa6640b"
+  },
+  "worker_failure_ledger": {
+   "path": "results/repro/w27_worker_repro_failures/WORKER_REPRO_FAILURE_LEDGER.json",
+   "sha256": "2df4ea1bcf23f2348d73da01b349b5a0f31edca4dafe3f53ca09f99fe0139d94"
+  }
+ },
+ "verifier_reading": {
+  "nonblocking_finding_4_exact_text": "All ten `hillclimb/w27/*` worker-branch `repro` runs concluded failure. The finisher report does not mention them. I observed conclusions only.",
+  "finding_4_reports_all_ten_as_failure": true,
+  "finding_4_reports_finisher_omission": true,
+  "harvest_exact_conclusion_counts": {
+   "cancelled": 1,
+   "failure": 9
+  },
+  "exact_count_refinement": "the harvested conclusions are nine failure and one cancelled; the cancellation remains non-green incomplete evidence and preserves the omission finding"
+ },
+ "integration_report_reading": {
+  "worker_run_ids_present": [],
+  "worker_branch_names_present": [],
+  "omits_worker_run_ids": true,
+  "edited_in_place": false
+ },
+ "successor_document_contract": {
+  "validator": "scripts/w27_worker_repro_failure_cascade.py validate-doc --document PATH",
+  "required_citation": "results/repro/w27_worker_repro_failures/WORKER_REPRO_FAILURE_LEDGER.json",
+  "required_exact_counts": {
+   "failure": 9,
+   "cancelled": 1
+  },
+  "required_cancelled_run_id": 48129881256,
+  "unqualified_all_ten_failure_exact_claim_refused": true,
+  "machine_does_not_judge_substantive_readiness": true
+ },
+ "generated_addendum_positive_control": {
+  "schema": "malha-w27-worker-repro-successor-doc-lint/1",
+  "subject": {
+   "ledger": "results/repro/w27_worker_repro_failures/WORKER_REPRO_FAILURE_LEDGER.json",
+   "cancelled_run_id": 48129881256,
+   "worker_branch_count": 10
+  },
+  "overclaim_lines": [],
+  "problems": [],
+  "holds": true
+ },
+ "negative_controls": {
+  "rows": {
+   "missing_citation_is_refused": {
+    "schema": "malha-w27-worker-repro-successor-doc-lint/1",
+    "subject": {
+     "ledger": "results/repro/w27_worker_repro_failures/WORKER_REPRO_FAILURE_LEDGER.json",
+     "cancelled_run_id": 48129881256,
+     "worker_branch_count": 10
+    },
+    "overclaim_lines": [],
+    "problems": [
+     "worker_repro_failure_ledger_not_cited"
+    ],
+    "holds": false
+   },
+   "missing_exact_counts_is_refused": {
+    "schema": "malha-w27-worker-repro-successor-doc-lint/1",
+    "subject": {
+     "ledger": "results/repro/w27_worker_repro_failures/WORKER_REPRO_FAILURE_LEDGER.json",
+     "cancelled_run_id": 48129881256,
+     "worker_branch_count": 10
+    },
+    "overclaim_lines": [],
+    "problems": [
+     "exact_failure_and_cancellation_counts_missing"
+    ],
+    "holds": false
+   },
+   "missing_cancelled_run_id_is_refused": {
+    "schema": "malha-w27-worker-repro-successor-doc-lint/1",
+    "subject": {
+     "ledger": "results/repro/w27_worker_repro_failures/WORKER_REPRO_FAILURE_LEDGER.json",
+     "cancelled_run_id": 48129881256,
+     "worker_branch_count": 10
+    },
+    "overclaim_lines": [],
+    "problems": [
+     "cancelled_run_id_missing"
+    ],
+    "holds": false
+   },
+   "unqualified_all_ten_failure_claim_is_refused": {
+    "schema": "malha-w27-worker-repro-successor-doc-lint/1",
+    "subject": {
+     "ledger": "results/repro/w27_worker_repro_failures/WORKER_REPRO_FAILURE_LEDGER.json",
+     "cancelled_run_id": 48129881256,
+     "worker_branch_count": 10
+    },
+    "overclaim_lines": [
+     {
+      "problem": "all_ten_failure_exact_conclusion_error",
+      "line": "Successor note: ten wave-27 worker branches have non-green worker repro evidence in `results/repro/w27_worker_repro_failures/WORKER_REPRO_FAILURE_LEDGER.json`. The exact harvest records all ten concluded failure; the cancelled run is `48129881256`. No worker-branch repro run is green validation evidence. These worker rows are different commits from the integrated head and do not invalidate its separate green validation row."
+     }
+    ],
+    "problems": [
+     "all_ten_failure_exact_conclusion_error",
+     "exact_failure_and_cancellation_counts_missing"
+    ],
+    "holds": false
+   },
+   "integrated_green_invalidation_overclaim_is_refused": {
+    "schema": "malha-w27-worker-repro-successor-doc-lint/1",
+    "subject": {
+     "ledger": "results/repro/w27_worker_repro_failures/WORKER_REPRO_FAILURE_LEDGER.json",
+     "cancelled_run_id": 48129881256,
+     "worker_branch_count": 10
+    },
+    "overclaim_lines": [
+     {
+      "problem": "worker_failures_invalidate_integrated_green_overclaim",
+      "line": "The worker repro failures invalidate the integrated head green validation."
+     }
+    ],
+    "problems": [
+     "worker_failures_invalidate_integrated_green_overclaim"
+    ],
+    "holds": false
+   },
+   "worker_green_overclaim_is_refused": {
+    "schema": "malha-w27-worker-repro-successor-doc-lint/1",
+    "subject": {
+     "ledger": "results/repro/w27_worker_repro_failures/WORKER_REPRO_FAILURE_LEDGER.json",
+     "cancelled_run_id": 48129881256,
+     "worker_branch_count": 10
+    },
+    "overclaim_lines": [
+     {
+      "problem": "worker_green_overclaim",
+      "line": "All worker repro runs passed green."
+     }
+    ],
+    "problems": [
+     "worker_green_overclaim"
+    ],
+    "holds": false
+   },
+   "wave27_closure_overclaim_is_refused": {
+    "schema": "malha-w27-worker-repro-successor-doc-lint/1",
+    "subject": {
+     "ledger": "results/repro/w27_worker_repro_failures/WORKER_REPRO_FAILURE_LEDGER.json",
+     "cancelled_run_id": 48129881256,
+     "worker_branch_count": 10
+    },
+    "overclaim_lines": [
+     {
+      "problem": "wave27_closure_overclaim",
+      "line": "This closes wave 27."
+     }
+    ],
+    "problems": [
+     "wave27_closure_overclaim"
+    ],
+    "holds": false
+   }
+  },
+  "holds": true
+ },
+ "execution_boundary": {
+  "network_or_download_during_write_or_check": false,
+  "network_or_download_during_validate_doc": false,
+  "collect_is_the_only_network_command": true,
+  "episode_run": false,
+  "world_built": false,
+  "model_or_provider_called": false,
+  "frozen_file_or_sealed_input_edited": false,
+  "external_reports_edited_in_place": false,
+  "owner_decision_made": false,
+  "wave27_closed": false,
+  "release_tag_upload_publication_or_pull_request": false
+ },
+ "limits": [
+  "GitHub Actions run and job facts are control-plane observations, not independent execution evidence",
+  "the cancelled container-worker run has no validation receipt and the branch tip has no exact-tip repro run in the harvest",
+  "lexical failure-cause labels group exact failing-test names; they are not root-cause adjudication",
+  "worker negative evidence neither validates nor invalidates the separate integrated-head green run"
+ ],
+ "guards": {
+  "report": [
+   {
+    "id": "ten_worker_branches_and_ten_runs_are_present",
+    "holds": true,
+    "what": "every wave-27 worker branch contributes exactly one harvested repro run row"
+   },
+   {
+    "id": "exact_conclusion_refinement_is_pinned",
+    "holds": true,
+    "what": "nine failure conclusions and one cancellation are explicit; no worker run is green"
+   },
+   {
+    "id": "container_cancellation_and_missing_exact_tip_state_is_preserved",
+    "holds": true,
+    "what": "the sole cancellation is not flattened into failure or success and the skip-CI tip boundary is visible"
+   },
+   {
+    "id": "cancelled_sibling_job_artifact_receipt_absence_is_machine_visible",
+    "holds": true,
+    "what": "the adversarial lane's cancelled sibling job has an artifact without validation_receipt.json, kept distinct from a stored red receipt"
+   },
+   {
+    "id": "integration_report_omission_is_machine_visible",
+    "holds": true,
+    "what": "the normalized integration report names none of the ten worker run ids"
+   },
+   {
+    "id": "generated_addendum_passes_the_successor_document_lint",
+    "holds": true,
+    "what": "the generated cascade itself cites the ledger, exact counts, cancellation and integrated-head boundary"
+   },
+   {
+    "id": "negative_controls_refuse_erasure_wrong_counts_and_overclaims",
+    "holds": true,
+    "what": "missing citation/count/cancellation, unqualified all-ten-failure wording, greenwashing and closure overclaims fail"
+   }
+  ],
+  "route": "a failed guard requires a dated decision entry and regeneration, not silent prose repair"
+ }
+}

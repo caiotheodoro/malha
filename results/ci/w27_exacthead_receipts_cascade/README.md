@@ -15,6 +15,8 @@ No `docs/DECISIONS.md` entry is added inside this preservation commit: that file
 
 Machine state at generation/check time: `outside_results_ci_since_green_subject` is `[]` and `preservation_commit_restricted_to_results_ci` is `True`.
 
+Local-slot boundary: `results/ci/validation_receipt.json` remains prior local evidence at commit `0d78a2977afaf09c48485dce5662f7580710f746` with content hash `c5f4bb236b8f26323ce8d7419e407d50761a3527367671113de53cb5bf15001d`; `content_matches_green_subject` is `False` and `byte_identical_to_wave16_archive` is `True`. It was not overwritten because copying a hosted artifact into the local slot is fabrication; only a real fresh local full-tier validation at a lawful closure entry may write it. Consequently the D175 final-head tier refuses the mixed-commit slot set instead of pretending a focused suite is sufficient.
+
 ## Exact green subject
 
 - commit: `758b382ee96fedc8392300fed3824c673b568267`

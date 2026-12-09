@@ -4,7 +4,7 @@
  "wave": "w27",
  "generator": {
   "path": "results/ci/w27_exacthead_receipts_cascade/exacthead_receipts_cascade.py",
-  "sha256": "8c93c0e80926ae725906cc0ac060848ec60a57835dff4cb60df89bab07fc5da0"
+  "sha256": "de9f8def127647854b8eabb00e87d712e8e4badc86cb8e3c14741fb64f27aeee"
  },
  "exact_green_subject": {
   "commit": "758b382ee96fedc8392300fed3824c673b568267",
@@ -69,6 +69,21 @@
     "sha256": "d5d877b212b7e10d6d73524c93cf93ffebb7b154c1dc0b314393052ebff4dd72"
    }
   ]
+ },
+ "local_receipt_boundary": {
+  "path": "results/ci/validation_receipt.json",
+  "present": true,
+  "sha256": "b03ae6c3a5152861c0d8246cec56c03e2c51c2222715b424398ab608169eb404",
+  "commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+  "tier": "full",
+  "runner": "local",
+  "content_tree_sha256": "c5f4bb236b8f26323ce8d7419e407d50761a3527367671113de53cb5bf15001d",
+  "all_steps_passed": true,
+  "content_matches_green_subject": false,
+  "byte_identical_to_wave16_archive": true,
+  "hosted_artifact_copied_here": false,
+  "boundary": "stale/moved prior-wave local evidence remains visible; only a real fresh local full-tier validation at a lawful closure entry may replace it",
+  "consequence": "the three top-level slots do not name one commit, so the D175 final-head tier refuses instead of pretending a focused suite is sufficient"
  },
  "runs": [
   {

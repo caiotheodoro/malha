@@ -27,7 +27,7 @@ uv run python scripts/focused_command_manifest.py validate \
   --integration-report INTEGRATION.md --verifier-report PRIOR_VERIFIER.md
 ```
 
-A traceability-only wave-27 table is included below. It passes the unchanged validator because it maps every prior finding exactly once with exact excerpts. Its status wording says only that the finisher report left the finding unmapped; it neither closes nor revalidates the underlying finding. The JSON negative control removes row 1 and is still refused.
+A traceability-only wave-27 table is included below. It passes the strengthened validator because it maps every prior finding exactly once with exact excerpts. Its status wording says only that the finisher report left the finding unmapped; it neither closes nor revalidates the underlying finding. The JSON negative control removes row 1 and is still refused.
 
 ## Wave verifier numbered nonblocking findings
 

@@ -275,7 +275,7 @@ def guard_report(h: dict) -> list[dict]:
             positive["holds"] is True
             and positive["validator_problems"] == []
             and reading["retrospective_mapping_row_numbers"] == list(range(1, 11)),
-            "exact excerpts for all ten prior findings pass the unchanged durable validator",
+            "exact excerpts for all ten prior findings pass the strengthened durable validator",
         ),
         (
             "dropping_one_template_row_is_still_refused",
@@ -364,7 +364,7 @@ def doc_md(h: dict) -> str:
         "  --integration-report INTEGRATION.md --verifier-report PRIOR_VERIFIER.md",
         "```",
         "",
-        ("A traceability-only wave-27 table is included below. It passes the unchanged validator because "
+        ("A traceability-only wave-27 table is included below. It passes the strengthened validator because "
          "it maps every prior finding exactly once with exact excerpts. Its status wording says only that "
          "the finisher report left the finding unmapped; it neither closes nor revalidates the underlying "
          "finding. The JSON negative control removes row 1 and is still refused."),

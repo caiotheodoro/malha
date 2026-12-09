@@ -41,7 +41,7 @@
    {
     "holds": true,
     "id": "traceability_only_mapping_table_is_complete_and_conformant",
-    "what": "exact excerpts for all ten prior findings pass the unchanged durable validator"
+    "what": "exact excerpts for all ten prior findings pass the strengthened durable validator"
    },
    {
     "holds": true,

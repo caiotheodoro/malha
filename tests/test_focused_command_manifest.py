@@ -221,6 +221,7 @@ def test_every_guard_holds_and_self_tests_are_real(committed, rebuilt):
         "complete_mapping_with_exact_multiline_command_passes": True,
         "count_only_focused_pytest_is_refused": True,
         "low_overlap_mapping_is_refused": True,
+        "unresolved_mapping_template_placeholders_are_refused": True,
     }
     assert rebuilt == committed
 

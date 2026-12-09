@@ -57,7 +57,8 @@ This machine table agrees with the independent wave-24 verifier's misalignment a
 - `record` execution manifests preserve exit, timing and stdout/stderr hashes without copying output text;
 - every prior verifier numbered nonblocking finding must appear exactly once and no unknown row number may appear;
 - each mapping row must carry an exact source excerpt of at least 32 characters and five words from the finding it maps;
-- token overlap remains visible as a mechanical misalignment tripwire and is refused when no exact source excerpt anchors the row; a person still judges the adequacy of each disposition.
+- token overlap remains visible as a mechanical misalignment tripwire and is refused when no exact source excerpt anchors the row; a person still judges the adequacy of each disposition;
+- unresolved TODO template placeholders in mapping dispositions are refused rather than mistaken for evidence-backed text.
 
 ## 4. Boundary
 

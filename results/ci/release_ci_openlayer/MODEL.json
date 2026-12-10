@@ -998,7 +998,25 @@
    "results/release/w26_exactfinalhead_arxiv_residual.json",
    "docs/W26_EXACTFINALHEAD_ARXIV_RESIDUAL.md",
    "results/release/w27_exactfinalhead_preflight_ancestorlag.json",
-   "docs/W27_EXACTFINALHEAD_PREFLIGHT_ANCESTORLAG.md"
+   "docs/W27_EXACTFINALHEAD_PREFLIGHT_ANCESTORLAG.md",
+   "results/v29_owner_decision_packets/DECISION_PACKETS.json",
+   "results/v29_owner_decision_packets/README.md",
+   "docs/W29_OWNER_DECISION_PACKETS.md",
+   "results/d369_follower_fixedpoint/FIXEDPOINT.json",
+   "results/v25_owner_fp_hf_endgame/ENDGAME_BINDER.json",
+   "results/v25_owner_fp_hf_endgame/README.md",
+   "docs/OWNER_FP_HF_ENDGAME.md",
+   "results/v26_owner_fp_execution_barrier/EXECUTION_BARRIER_HARNESS.json",
+   "results/v26_owner_fp_execution_barrier/README.md",
+   "docs/OWNER_FP_EXECUTION_BARRIER_HARNESS.md",
+   "results/v27_owner_fp_endgame_orchestration/ENDGAME_ORCHESTRATION.json",
+   "results/v27_owner_fp_endgame_orchestration/OPERATOR_PACKET_CHECKS.sh",
+   "results/v27_owner_fp_endgame_orchestration/README.md",
+   "docs/OWNER_FP_ENDGAME_ORCHESTRATION.md",
+   "results/v28_owner_fp_externaldecision_preconditions/EXTERNALDECISION_PRECONDITIONS.json",
+   "results/v28_owner_fp_externaldecision_preconditions/OPERATOR_PRECONDITION_CHECKS.sh",
+   "results/v28_owner_fp_externaldecision_preconditions/README.md",
+   "docs/OWNER_FP_EXTERNALDECISION_PRECONDITIONS.md"
   ],
   "downstream_evidence_semantics": "not source and not a D107 layer; regenerate after the proof layer and before CI receipts because the receipt content hash covers it",
   "layers": [
@@ -1070,7 +1088,7 @@
   "scripts/ci_validate.py": "33e4fcc17b4241544a5f93f0ea044dddf19d775f975c12f85d6620b84b7ef213",
   "scripts/release_ci_exacthead_green_binding.py": "0116909a8f097855f919669c1326b0ef3f5496f3c12e9fcd4ffb0f0f9faff720",
   "scripts/release_ci_exacthead_red_binding.py": "2aed76cd78300c3361fb897ead0147d9f710220e56ef0a7664c23ddbbaf0bcca",
-  "scripts/release_ordering.py": "c749aabe5bdefc210137f87d85ac6e62caad15256434bc6d3c712ec51ecbbdf5"
+  "scripts/release_ordering.py": "bad7479180a65dd29452621d3033af1a15c0ae622b93c6b7c3471b8169cdb237"
  },
  "terminal_green_exact_head_evidence": {
   "active_slot_credit_effect": "none",

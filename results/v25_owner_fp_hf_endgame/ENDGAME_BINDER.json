@@ -1066,7 +1066,7 @@
    "path": "results/release/hf_builder_cascade.json",
    "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
    "schema": "malha-hf-builder-cascade/1",
-   "sha256": "ffeed9ca9645b7a303fbc880535922fb5caefc01cc04335c04a143f33e6d3af2"
+   "sha256": "67f473981d4db90ed87a62151eba49ad2cb823a1a195e5b31b7c9c5b8bbac662"
   },
   "owner_decision_execution_dossier": {
    "bytes": 233838,
@@ -1102,7 +1102,7 @@
    "path": "results/release/exact_finalhead_alignment.json",
    "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
    "schema": "malha-release-exact-finalhead-alignment/2",
-   "sha256": "fc309b08747feaefa8973d6dd492a187755945d78b4fb026faff95934f7b66f4"
+   "sha256": "741ae009e86b571ecc495194c82621137e4ab182526e54e8009a369548270f1d"
   },
   "release_publication_evidence_package": {
    "bytes": 62818,
@@ -1111,7 +1111,7 @@
    "path": "results/release/publication_evidence_package.json",
    "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
    "schema": "malha-publication-evidence-package/1",
-   "sha256": "04cac5da2ba6509b0cac077cf78add397334d20ff9edaf0c19d8edaea4d95619"
+   "sha256": "8f06afa21e2340cc2c4113ebe5b0d57fcebafc9bf8d19c595a6224f0180cc2a4"
   }
  },
  "verification": {

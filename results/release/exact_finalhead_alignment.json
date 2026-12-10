@@ -366,7 +366,7 @@
  "semantic_inputs_sha256": {
   "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
   "scripts/release_exact_finalhead_alignment.py": "a870187a4883cd20aec8ad0ef4ba6f256fe1df67ed930c97250fa0bb87eb6f09",
-  "scripts/release_ordering.py": "f747581c831e6779f34ebaa4b83659dd4f2f8a3b1f52cab53fae7e7d9f698142"
+  "scripts/release_ordering.py": "bad7479180a65dd29452621d3033af1a15c0ae622b93c6b7c3471b8169cdb237"
  },
  "wave24_exact_finalhead_cascade": {
   "artifact_source_reading": {

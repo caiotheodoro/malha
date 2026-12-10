@@ -1067,7 +1067,7 @@
     },
     {
      "commands": [
-      "uv run python scripts/build_release.py build --ref 292626bbfedea6aee38e175a76e32bbef5f2ed42 --out dist/release",
+      "uv run python scripts/build_release.py build --ref 2cd3656239922d4ff157317325f857eadf284ff4 --out dist/release",
       "uv run python scripts/build_release.py verify --dir dist/release --index release/v22-exploratory"
      ],
      "current_or_future_fact_not_captured_here": true,
@@ -1229,7 +1229,7 @@
    "path": "results/v27_owner_fp_endgame_orchestration/ENDGAME_ORCHESTRATION.json",
    "pin_meaning": "byte pin of a committed generated input; pinning is not re-execution, current-state evidence or authorization",
    "schema": "malha-w27-owner-fp-endgame-orchestration/1",
-   "sha256": "1f71df66dc276250153a99c22b10ddb37eebade0690a670a72136c4b87c22c99"
+   "sha256": "0a274979d92d064ea7d68573d7ea649d1bfb1b8fbdfb3693a128029f2b05ed00"
   },
   "execution_barrier": {
    "bytes": 68887,
@@ -1238,7 +1238,7 @@
    "path": "results/v26_owner_fp_execution_barrier/EXECUTION_BARRIER_HARNESS.json",
    "pin_meaning": "byte pin of a committed generated input; pinning is not re-execution, current-state evidence or authorization",
    "schema": "malha-w26-owner-fp-execution-barrier-harness/1",
-   "sha256": "dc9f16da026fa22c1e73f581618e05ad3fc6e524e61e92a86023378d488fc57b"
+   "sha256": "bc41956c9c28f372040af1396549329b96c6b9b4526f724589d6789965ef0736"
   },
   "humanpacket_access": {
    "bytes": 2382,
@@ -1283,7 +1283,7 @@
    "path": "results/release/publication_evidence_package.json",
    "pin_meaning": "byte pin of a committed generated input; pinning is not re-execution, current-state evidence or authorization",
    "schema": "malha-publication-evidence-package/1",
-   "sha256": "04cac5da2ba6509b0cac077cf78add397334d20ff9edaf0c19d8edaea4d95619"
+   "sha256": "8f06afa21e2340cc2c4113ebe5b0d57fcebafc9bf8d19c595a6224f0180cc2a4"
   },
   "w26_exactfinalhead_arxiv_residual": {
    "bytes": 10202,
@@ -1292,7 +1292,7 @@
    "path": "results/release/w26_exactfinalhead_arxiv_residual.json",
    "pin_meaning": "byte pin of a committed generated input; pinning is not re-execution, current-state evidence or authorization",
    "schema": "malha-w26-exactfinalhead-arxiv-residual/1",
-   "sha256": "7a1d2cf3c58dffcbcb90b3428ea23e9b38fce6ccdecf885914d7ab6239963479"
+   "sha256": "28b3e8c03c5605894bf56df66b2b0be86eddd382234350120a475b3c6cea6973"
   },
   "wave17_candidate_push_endgame": {
    "bytes": 56902,

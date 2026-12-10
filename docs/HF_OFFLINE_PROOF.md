@@ -7,8 +7,8 @@ here can upload, and the hub in the attack rows is a model, not the hub.
 
 ## 1. The package
 
-Source commit `1dfc33b5fb2442949364ceb709ac704f42ab05b0` (the commit `release/hf-v2.2` named when this was measured). Files in the folder: 442.
-Commit-invariant digest: `a96f20efe92d296e90ba11e218d2e8a477f70ac9db78eb8113bdc1ad3eaae9cc`.
+Source commit `2cd3656239922d4ff157317325f857eadf284ff4` (the commit `release/hf-v2.2` named when this was measured). Files in the folder: 442.
+Commit-invariant digest: `42de29dd0323747f46552fd6103fc04596c32bf73fbdb0117d4310e56e838e8e`.
 
 Independent audit: none of these checks calls `verify` of the builder.
 
@@ -23,10 +23,10 @@ Independent audit: none of these checks calls `verify` of the builder.
 | the gzip program accepts every archive | yes | {"n_archives": 7} |
 | gzip headers carry no time and no file name | yes |  |
 | bundle members are sorted by path, each path is in one bundle, all under one prefix | yes | {"n_bundles": 6, "n_members": 8289} |
-| bundle members have one mtime and no owner | yes | {"member_mtime": [1796878647]} |
+| bundle members have one mtime and no owner | yes | {"member_mtime": [1796884439]} |
 | FILES.sha256 is the sha256 of every regular bundle member | yes | {"n_lines": 8287} |
 | every loose copy equals the bundle member of the same path | yes | {"n_loose": 426} |
-| the bundles hold the tree of the source commit, blob for blob and mode for mode | yes | {"commit": "1dfc33b5fb2442949364ceb709ac704f42ab05b0", "excluded_prefix": "release/", "n_tracked": 8289} |
+| the bundles hold the tree of the source commit, blob for blob and mode for mode | yes | {"commit": "2cd3656239922d4ff157317325f857eadf284ff4", "excluded_prefix": "release/", "n_tracked": 8289} |
 | the member mtime is the committer time and the manifest names the commit's tree | yes |  |
 | every loose copy is the git blob of its path at the source commit | yes | {"n_loose": 426} |
 | snapshot members that are tracked paths equal the commit's blobs | yes | {"members_that_are_not_tracked_paths": ["malha-v2.2-slim/RELEASE_MANIFEST.json"], "n_members": 4156} |
@@ -45,7 +45,7 @@ the environment and the committed `REMOTE_STATE.json` served page by page by the
 | exit | [0] |
 | remote paths listed, over tree pages | 5114, 6 |
 | listing equals the committed observation | true |
-| plan fields equal to the committed plan | effect, local, manifest_sha256, sha256sums_sha256, source_commit, target |
+| plan fields equal to the committed plan | blockers, effect, local, manifest_sha256, remote_state, sha256sums_sha256, source_commit, target |
 | planned commands equal the committed plan's | true |
 | requests | {"hosts": ["huggingface.co"], "methods": ["GET"], "n": 8, "with_authorization": 0, "with_body": 0} |
 | sockets opened by the process | 0 |

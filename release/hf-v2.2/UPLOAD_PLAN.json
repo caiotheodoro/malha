@@ -1,7 +1,5 @@
 {
- "blockers": [
-  "source commit 1dfc33b5fb24 is not reachable from any branch or tag of https://github.com/caiotheodoro/malha.git that this clone holds; push it first, the card links to it"
- ],
+ "blockers": [],
  "cli_check": {
   "all_accepted": true,
   "checked": true,
@@ -51,11 +49,13 @@
   "remote_paths_left_untouched": 5113
  },
  "github": {
-  "n_branches": 323,
+  "n_branches": 324,
   "observed": true,
   "refs_not_in_this_clone": [],
   "source_commit": "1dfc33b5fb2442949364ceb709ac704f42ab05b0",
-  "source_commit_reachable_from": [],
+  "source_commit_reachable_from": [
+   "refs/heads/repair/w29-malha-cascade"
+  ],
   "tags": [
    "paper-v2.1",
    "prereg-v1",
@@ -83,7 +83,7 @@
   },
   "n_files": 5114,
   "observed": true,
-  "observed_at": "2026-12-10T05:06:51Z",
+  "observed_at": "2026-12-10T05:15:02Z",
   "private": false,
   "repo_id": "caiotheodoro/malha-benchmark",
   "repo_type": "dataset",
@@ -104,7 +104,7 @@
   }
  },
  "remote_observed": true,
- "remote_state": "blocked",
+ "remote_state": "not_started",
  "run_from": "the built folder (the directory that holds MANIFEST.json)",
  "schema": "malha-hf-upload-plan/2",
  "sha256sums_sha256": "1eb50475ec7f87ddf0ba8a5c1f5456a030c110c822412b516fc67122d44ab855",

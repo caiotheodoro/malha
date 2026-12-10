@@ -789,8 +789,8 @@
   {
    "id": "agent/v22/noisy_scan/agent_v2_ledger+deepseek",
    "kind": "agent",
-   "missing": 11,
-   "ok": 19,
+   "missing": 0,
+   "ok": 30,
    "planned": 30,
    "shards": [
     {
@@ -802,60 +802,15 @@
       "sha256": "2b83cbad6086715e6148c6d2f8fad7fa0ddaceb5c0a26484e68f4f4068b01b9b"
      },
      "lane_prefix_intact": true,
-     "ok_units": 19,
-     "pending": [
-      [
-       639,
-       0
-      ],
-      [
-       641,
-       0
-      ],
-      [
-       643,
-       0
-      ],
-      [
-       645,
-       0
-      ],
-      [
-       647,
-       0
-      ],
-      [
-       649,
-       0
-      ],
-      [
-       651,
-       0
-      ],
-      [
-       653,
-       0
-      ],
-      [
-       655,
-       0
-      ],
-      [
-       657,
-       0
-      ],
-      [
-       659,
-       0
-      ]
-     ],
-     "post_hoc_error_rows": 3,
+     "ok_units": 30,
+     "pending": [],
+     "post_hoc_error_rows": 4,
      "post_hoc_file": {
-      "bytes": 61985,
+      "bytes": 95568,
       "exists": true,
       "path": "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl",
-      "rows": 28,
-      "sha256": "5f2e07fea41960b927a06b4fb12eac2b627064c5c1b033aa1733e2395f3b8af9"
+      "rows": 40,
+      "sha256": "159a18b4201a734307d0e55afb19ef687dddf568f57e38a2cab057430e31c29a"
      },
      "post_hoc_ok_row_sha256": [
       "3a6bb79062a9f9bbedae635c5fb7c8773daf38cd73a50236dac143c6c07194e0",
@@ -869,51 +824,30 @@
       "e51073d4f7af2486b8b5c02e06ccd30c8cf49a143f93b37b0a46b9e3b731c84e",
       "1dd0df1a0365556eda29372afe60a622ac9dce618da1c5ea9b186dd2873a66c2",
       "3841145a620642ba65338975ef8ce46f097671d44c30fbb81cbd76c19066b345",
-      "1941395e5c90f4662d5c6e685f9da2db551681aa0423a741be523d1c1b5bba84"
+      "1941395e5c90f4662d5c6e685f9da2db551681aa0423a741be523d1c1b5bba84",
+      "8e65f5d3810ea91c8ce8c67700b4e3de9d86c7e1aca41ad2025b25b11cb0e6f3",
+      "986c10ab45d6cc76d7e9f92d52fcaaf570ac663092ccfb85fb6dae8b988061f0",
+      "9f05b1a3bde8bb7adf397c2f5dfb278119f3c4ef425693ded844c778ac7d5fef",
+      "8d1a1091eda574b66054dbd777e9430a8bc40662568d1b4bbe955165f610f1f0",
+      "db4bcc6793caa0f8a39f37b904c072d1892d81603f178a437d5484ae86289126",
+      "0df6b499f82b68a5bb93a9a246b6fc6bf56015bad02e4720255c892baffcb5f6",
+      "437a4b5d2bb1e06e474429a0115895c0fe8b01599d82cf81eab3286b07b72eea",
+      "3a245b84e5603035a241264d8916c649ca4d7baa79f069bd0be0a185da863a1f",
+      "a733400b9d22cd9274edd40b70124c0995e31b230b0c44f64e7158e6929fa475",
+      "7fc3615a9fe3cda48f14fe9a730deb7af61cd3158495b0e07037000c78ce0938",
+      "fa0615a6c71384853538ceb36361770b419515f5e175cae2524fa0ec25924239"
      ],
-     "runner_argv": [
-      "scripts/run_v2_ablation.py",
-      "api",
-      "--pool-root",
-      "results/v22/pool/confirmatory",
-      "--pool-label",
-      "v22",
-      "--seeds",
-      "601-660",
-      "--shard",
-      "0/2",
-      "--noises",
-      "noisy_scan",
-      "--out",
-      "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl",
-      "--traj-dir",
-      "results/v22/frontier_traj/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02",
-      "--workers",
-      "2",
-      "--expect-gen-version",
-      "2.2",
-      "--expect-ocr-backend",
-      "tesseract",
-      "--family",
-      "deepseek",
-      "--variants",
-      "agent_v2_ledger",
-      "--episodes",
-      "1",
-      "--all-noises",
-      "--quota-breaker",
-      "2"
-     ],
+     "runner_argv": null,
      "shard": "0/2"
     }
    ],
-   "status": "ready"
+   "status": "complete"
   },
   {
    "id": "agent/v22/noisy_scan/agent_v2_sql+deepseek",
    "kind": "agent",
-   "missing": 30,
-   "ok": 0,
+   "missing": 23,
+   "ok": 7,
    "planned": 30,
    "shards": [
     {
@@ -922,36 +856,8 @@
       "path": "results/v22/frontier_shards/v22/noisy_scan/agent_v2_sql+deepseek/shard-00-of-02.jsonl"
      },
      "lane_prefix_intact": null,
-     "ok_units": 0,
+     "ok_units": 7,
      "pending": [
-      [
-       601,
-       0
-      ],
-      [
-       603,
-       0
-      ],
-      [
-       605,
-       0
-      ],
-      [
-       607,
-       0
-      ],
-      [
-       609,
-       0
-      ],
-      [
-       611,
-       0
-      ],
-      [
-       613,
-       0
-      ],
       [
        615,
        0
@@ -1045,12 +951,23 @@
        0
       ]
      ],
-     "post_hoc_error_rows": 0,
+     "post_hoc_error_rows": 3,
      "post_hoc_file": {
-      "exists": false,
-      "path": "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_sql+deepseek/shard-00-of-02.jsonl"
+      "bytes": 21911,
+      "exists": true,
+      "path": "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_sql+deepseek/shard-00-of-02.jsonl",
+      "rows": 10,
+      "sha256": "c9bac71ade0669e4032793d6de4a7cb11c616db03a146b3ba669e2dcf170d79f"
      },
-     "post_hoc_ok_row_sha256": [],
+     "post_hoc_ok_row_sha256": [
+      "151595ab51a6d1ba2b9ba1388d44f5410eb18b2c553a3eea1ba05733dd68f746",
+      "7137ae41fcafbf0913293291d63e6a90c4d7f4b1b3590842de2155cbcf7e6569",
+      "834e7ba87de0e0403a17caf16dc35cbd8be5c1262b3c49a6fdd07dd37d014003",
+      "2e812261ca6028c197b3734e5e9f8f6615aa172dfced59623989afd3c33108f9",
+      "587a4ec10143048b821d5d5afb73f6a119b54151f48dd9f0ab9cd06a51c1a251",
+      "7bcc228469163219146cfbf492b282e3368504d6efe4e0b3f16c16c2d845a295",
+      "a01f291d880eded43b835bf3f5afea8590d872f832f7ee7567459d21375219b4"
+     ],
      "runner_argv": [
       "scripts/run_v2_ablation.py",
       "api",
@@ -1092,25 +1009,25 @@
  ],
  "generated_by": "scripts/v22_missing_cells_controller.py manifest",
  "journal": {
-  "bytes": 35320,
+  "bytes": 43319,
   "exists": true,
-  "last_row_ts_utc": "2026-12-02T04:29:55Z",
+  "last_row_ts_utc": "2026-12-10T02:50:06Z",
   "path": "results/v22/missing_cells/run_journal.jsonl",
-  "rows": 101,
-  "runs": 9,
-  "sha256": "f57b0811fb4418e4bf2b88193148e7fbb1ce4fcc12928ab121c7849e5d65fce3",
+  "rows": 118,
+  "runs": 11,
+  "sha256": "64b641fa000a4cf443fb5c1bf963eb1b12327fff73dcadeae0ff20a7bc076db8",
   "unfinished_runs": []
  },
- "resume_command": "WINDOW_WAIT_MAX_MIN=<minutes> bash scripts/v22_missing_cells_cloud.sh --cells agent/v22/noisy_scan/agent_v2_ledger+deepseek,agent/v22/noisy_scan/agent_v2_sql+deepseek --max-tokens <TOKENS> --canary",
+ "resume_command": "WINDOW_WAIT_MAX_MIN=<minutes> bash scripts/v22_missing_cells_cloud.sh --cells agent/v22/noisy_scan/agent_v2_sql+deepseek --max-tokens <TOKENS> --canary",
  "schema": "malha.v22.missing_cells.resume_manifest/1",
  "what": "What a resume of the open v2.2 cells starts from, as the committed files stand. Counts and digests only; no estimate, no loss, no contrast. docs/DECISIONS.md D138.",
  "window": {
   "binding": {
-   "reset_earliest_utc": "2026-12-06T23:59:00Z",
-   "reset_latest_utc": "2026-12-07T00:01:00Z",
-   "source": "results/v22/missing_cells/run_journal.jsonl",
-   "ts_utc": "2026-12-02T04:29:55Z",
-   "window": "weekly"
+   "reset_earliest_utc": "2026-12-23T10:50:06Z",
+   "reset_latest_utc": "2026-12-23T12:49:59Z",
+   "source": "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_sql+deepseek/shard-00-of-02.jsonl",
+   "ts_utc": "2026-12-10T02:50:06Z",
+   "window": "monthly"
   },
   "note": "the provider's statement at a past moment; `window --probe` is the only measurement",
   "state": "closed_as_of_last_statement"

@@ -205,15 +205,15 @@
    "shards": [
     {
      "holds": true,
-     "journal_launches": 6,
-     "journal_ok": 12,
-     "journal_rows": 15,
-     "journal_tokens": 3245292,
+     "journal_launches": 11,
+     "journal_ok": 23,
+     "journal_rows": 27,
+     "journal_tokens": 6256764,
      "lane_prefix_intact": true,
      "ok_rows_without_tokens": 0,
-     "post_hoc_ok": 12,
-     "post_hoc_rows": 15,
-     "post_hoc_tokens": 3245292,
+     "post_hoc_ok": 23,
+     "post_hoc_rows": 27,
+     "post_hoc_tokens": 6256764,
      "rows_outside_a_journalled_run": 0,
      "rows_without_timestamp": 0,
      "shard": "0/2",
@@ -228,15 +228,15 @@
    "shards": [
     {
      "holds": true,
-     "journal_launches": 1,
-     "journal_ok": 0,
-     "journal_rows": 0,
-     "journal_tokens": 0,
+     "journal_launches": 5,
+     "journal_ok": 7,
+     "journal_rows": 10,
+     "journal_tokens": 1852214,
      "lane_prefix_intact": null,
      "ok_rows_without_tokens": 0,
-     "post_hoc_ok": 0,
-     "post_hoc_rows": 0,
-     "post_hoc_tokens": 0,
+     "post_hoc_ok": 7,
+     "post_hoc_rows": 10,
+     "post_hoc_tokens": 1852214,
      "rows_outside_a_journalled_run": 0,
      "rows_without_timestamp": 0,
      "shard": "0/2",
@@ -250,9 +250,9 @@
  "holds": true,
  "journal": {
   "holds": true,
-  "rows": 101,
+  "rows": 118,
   "rows_out_of_time_order_within_a_run": 0,
-  "runs": 9,
+  "runs": 11,
   "runs_over_a_cap": [],
   "runs_without_end_row": [],
   "spend_rows_not_the_running_sum": 0
@@ -264,8 +264,8 @@
  ],
  "schema": "malha.v22.missing_cells.measurement_audit/1",
  "totals": {
-  "post_hoc_agent_ok_rows": 102,
-  "post_hoc_agent_rows": 105,
+  "post_hoc_agent_ok_rows": 120,
+  "post_hoc_agent_rows": 127,
   "post_hoc_ok_usage_rows": 696,
   "post_hoc_usage_rows": 697,
   "units_checked": 13,
@@ -274,9 +274,9 @@
  "what": "Every post hoc row of the missing-cells resume against the run journal. Counts only; no loss, no contrast. docs/DECISIONS.md D138.",
  "window_evidence": {
   "conflicting_statements": 0,
-  "episodes": 2,
+  "episodes": 3,
   "note": "reported, not gated: a request already in flight when a window closes can be answered after the first refusal",
   "post_hoc_ok_rows_stamped_inside_a_stated_closed_interval": 0,
-  "statements": 61
+  "statements": 63
  }
 }

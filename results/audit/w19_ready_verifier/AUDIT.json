@@ -1234,7 +1234,7 @@
    "results/v22"
   ],
   "last_decision_at_audited_head": "D269",
-  "last_decision_in_this_tree": "D385",
+  "last_decision_in_this_tree": "D386",
   "no_registered_result_moved_in_wave19": true,
   "registered_analysis_files": {
    "results/v2/analysis.json": {

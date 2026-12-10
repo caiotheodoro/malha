@@ -183,6 +183,15 @@ def test_release_derived_evidence_is_visible_but_is_not_source_movement(closed, 
     assert "Release-derived evidence is not a D107 layer" in ro.render_record(rec)
 
 
+def test_every_d369_follower_output_is_release_derived_downstream_evidence():
+    import d369_follower_fixedpoint as d369
+
+    stage_outputs = {path for stage in d369.STAGES.values() for path in stage["outputs"]}
+    missing = stage_outputs - set(ro.PROOF_DOWNSTREAM)
+    assert missing == set()
+    assert "results/d369_follower_fixedpoint/FIXEDPOINT.json" in ro.PROOF_DOWNSTREAM
+
+
 def test_an_index_rebuilt_from_a_later_commit_is_not_covered_by_the_older_receipts(closed):
     repo, _src = closed
     write(repo, "docs/x.md", "source, edited\n")

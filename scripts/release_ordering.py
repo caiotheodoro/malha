@@ -151,6 +151,24 @@ PROOF_DOWNSTREAM = (
     # input, closure layer, validation receipt or owner authorization.
     "results/release/w27_exactfinalhead_preflight_ancestorlag.json",
     "docs/W27_EXACTFINALHEAD_PREFLIGHT_ANCESTORLAG.md",
+    # D385: the D369 follower chain is downstream evidence of the proof layer.
+    # Its byte-pinned followers cannot be source inputs: they can be current only
+    # after the proof they pin exists. They remain inside the CI content hash.
+    "results/d369_follower_fixedpoint/FIXEDPOINT.json",
+    "results/v25_owner_fp_hf_endgame/ENDGAME_BINDER.json",
+    "results/v25_owner_fp_hf_endgame/README.md",
+    "docs/OWNER_FP_HF_ENDGAME.md",
+    "results/v26_owner_fp_execution_barrier/EXECUTION_BARRIER_HARNESS.json",
+    "results/v26_owner_fp_execution_barrier/README.md",
+    "docs/OWNER_FP_EXECUTION_BARRIER_HARNESS.md",
+    "results/v27_owner_fp_endgame_orchestration/ENDGAME_ORCHESTRATION.json",
+    "results/v27_owner_fp_endgame_orchestration/OPERATOR_PACKET_CHECKS.sh",
+    "results/v27_owner_fp_endgame_orchestration/README.md",
+    "docs/OWNER_FP_ENDGAME_ORCHESTRATION.md",
+    "results/v28_owner_fp_externaldecision_preconditions/EXTERNALDECISION_PRECONDITIONS.json",
+    "results/v28_owner_fp_externaldecision_preconditions/OPERATOR_PRECONDITION_CHECKS.sh",
+    "results/v28_owner_fp_externaldecision_preconditions/README.md",
+    "docs/OWNER_FP_EXTERNALDECISION_PRECONDITIONS.md",
 )
 # These files are release-derived evidence, not a D107 layer and not source. They
 # are regenerated after the proof layer and before the CI receipts; their own byte

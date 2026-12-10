@@ -28866,3 +28866,49 @@ index was refreshed, the generated fixed-point runs or the focused test result;
 does not close or validate a wave; does not execute reproduction or an experiment;
 does not make an owner decision; and does not perform a release, tag, upload,
 publication or pull-request action.
+
+## D385 — wave-29 release-order repair — POST HOC: the D369 follower chain is release-derived downstream evidence, not source input (2026-12-10)
+
+Post-freeze integration-repair entry. No frozen file is edited: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`
+and no sealed result input. No agent episode was run or rescored, no provider or
+model was called, no owner decision, human adjudication, attestation,
+external-evidence capture, tag, upload, publication, arXiv submission or pull
+request was made, and no registered point, interval, decision or scientific
+status changes. This entry does not close wave 17, wave 28, wave 29, release
+ordering, reproduction debt, third-party or independent-operator replication
+debt, owner evidence debt or false-positive adjudication debt.
+
+- **Defect.** The D369 follower chain was already defined as generated evidence
+  regenerated after the proof layer, but its outputs were absent from
+  `PROOF_DOWNSTREAM`. The release-order source digest therefore treated their
+  necessary post-proof regeneration as new source movement. Because those
+  followers byte-pin proof artifacts, requiring them to be current before the
+  source commit while also regenerating them after the proof layer makes the
+  D107 order circular.
+- **Repair.** The exact declared outputs of the D369 follower stages, plus the
+  fixed-point record `results/d369_follower_fixedpoint/FIXEDPOINT.json`, are now
+  named in `PROOF_DOWNSTREAM`. This does not remove them from the CI content
+  hash, does not credit a CI receipt, does not make their byte checks pass and
+  does not hide their regeneration: `make release-order` still reports them as
+  downstream-evidence movement and reopens the CI layer when they change after
+  receipts exist.
+- **Control.** `tests/test_release_ordering.py` now requires every output
+  declared in `scripts/d369_follower_fixedpoint.py` to be named as
+  release-derived downstream evidence. Before this entry was appended, that new
+  control and the existing downstream-evidence semantic test passed: 2 tests,
+  0 failures. That is focused evidence only, not validation of this tree.
+- **Validation boundary.** Appending this entry and changing
+  `scripts/release_ordering.py` are source movement. The release index, paper
+  preflight, cross-gzip receipt, offline proof, downstream fixed point and exact
+  validation must all be refreshed in the lawful order before any green claim.
+  Release ordering remains open; owner decisions, external reproduction,
+  publication and all human/external evidence remain open.
+
+Reversal clause: delete this entry, remove the D369 follower outputs added to
+`PROOF_DOWNSTREAM`, and remove the release-order test that couples the two
+registries. Reversal does not erase or rewrite the red CI receipt of
+`24561d6a02aec2cad647d7411fdedb3006c60cb0`, prior generated fixed-point runs or
+focused test results; does not close or validate a wave; does not execute
+reproduction or an experiment; does not make an owner decision; and does not
+perform a release, tag, upload, publication or pull-request action.

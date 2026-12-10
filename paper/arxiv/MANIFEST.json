@@ -53,7 +53,7 @@
       },
       "tables/provenance_macros.tex": {
         "bytes": 1441,
-        "sha256": "262623f4c63ea804e44b63193c381c1ac7fc990c6926229f25156b61ebfaa546"
+        "sha256": "0e2a01674360f5005ecaf1014b61d70f9d27bda752340657633a5b570846b46b"
       },
       "tables/provenance_tags.tex": {
         "bytes": 670,
@@ -245,8 +245,8 @@
       }
     },
     "main": "malha.tex",
-    "tarball_bytes": 281482,
-    "tarball_sha256": "27fe458b9590847f27a38421a7495d63e417f5cbbcdd75224d2eccd00506c186",
+    "tarball_bytes": 281481,
+    "tarball_sha256": "5287471dc7bf2396de74ce7f6b228effff19eced0e125e40975316b82b413dd4",
     "transformations": {
       "generated_macro_pruning": {
         "defined": 526,
@@ -275,8 +275,8 @@
             "defined": 11,
             "pruned": 1,
             "retained": 10,
-            "sha256_after": "262623f4c63ea804e44b63193c381c1ac7fc990c6926229f25156b61ebfaa546",
-            "sha256_before": "9fdd492ee8ae34469e32b93db3e6888cf83bc4164dbf464aed8354b82e03d274"
+            "sha256_after": "0e2a01674360f5005ecaf1014b61d70f9d27bda752340657633a5b570846b46b",
+            "sha256_before": "34ee21e9280460a7fe103d72df2f97d874aff24a123b45146e7742f5a669f8a3"
           },
           "tables/v22_art12_macros.tex": {
             "bytes_after": 756,
@@ -353,7 +353,7 @@
   "schema": 1,
   "verification": {
     "bbl_reproduced_by_bibtex": true,
-    "committed_pdf_sha256": "6673774ec698b15ccf99205ea7ee2fdcb0004a53bb1cc9e603e603cb4d3f1eef",
+    "committed_pdf_sha256": "1b7679ad228ed81da50b42b057267e11763cf0ef37d7e3934dd39e72c9281c9a",
     "committed_pdf_text_equal": true,
     "deterministic_rebuild": true,
     "engines": {

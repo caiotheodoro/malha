@@ -86,10 +86,10 @@ Question: whether each target is published at all, under which GitHub tag, by wh
 | `release/hf-v2.2/UPLOAD_RECEIPT.json` on disk | false |
 | credential present when the plan was written | false |
 | HF target | `caiotheodoro/malha-benchmark` (dataset), new tag `v2.2-exploratory` |
-| release source commit | `ff47424db0b703f8fad47f864426ba9cdaf36010` |
-| HF manifest sha256 | `c21478533fbbea3dd8c7efd8970a6f0a1d190af9c67e912a89b930f9dedb8804` |
-| HF commit-invariant sha256 | `0721b60c682794538a0922ddc77fb2685deac47b9f5b949fd1878bc82d4fbd15` |
-| GitHub assets, aggregate sha256 | 11, `8980572b85ff34560fac71ef5ffbcbf0a07ea59d0ef4eb8032dc78684f9f43d5` |
+| release source commit | `6f2aa60a3ccc7e952114afb36013a83fbd36ae29` |
+| HF manifest sha256 | `5b26f98def9d57dc00c8de83fdaafa8138dafd9e4fb57c1ee2bb53f6f5f5427e` |
+| HF commit-invariant sha256 | `d0e8c51339f6764dd63ee8e489e791dfba421da6264d03157021469b661fb364` |
+| GitHub assets, aggregate sha256 | 11, `86eb80e63913b1418a3b2f4f0f6459c5de833116271d3fdd48464b5f35885142` |
 | committed indexes equal the package record | true |
 | receipt slots byte-equal `results/ci/w16/` | true; commit named `0d78a2977afaf09c48485dce5662f7580710f746` |
 | release verdict | not copied; `make release-order` is the authority |
@@ -132,18 +132,18 @@ Primary evidence:
 
 | path | sha256 | bytes |
 |---|---|---:|
-| `release/hf-v2.2/BUILDINFO.json` | `7d43381f9b14206cc830c497647a8fadc970fb95537fe61f557a329b5a8f1ea9` | 1380 |
-| `release/hf-v2.2/MANIFEST.json` | `c21478533fbbea3dd8c7efd8970a6f0a1d190af9c67e912a89b930f9dedb8804` | 147053 |
-| `release/hf-v2.2/README.md` | `14951ca15ed8247f4faacdff89798c3d479dedb92766037b08377f0f9f4da7ca` | 10563 |
-| `release/hf-v2.2/REMOTE_STATE.json` | `0a86a6b61d382dcd1803357a7a34269ed319dbf3b5045e45f47892ffacd83b31` | 223593 |
-| `release/hf-v2.2/SHA256SUMS` | `5ebb0a910a7623238aaee1a396a46c5693b9cfa02c3f04cb2a7f386236af4488` | 53778 |
-| `release/hf-v2.2/UPLOAD_PLAN.json` | `e89b682c215e2bfa460c17a0fe125c05d221921056b39fe97a9bb5c468a8ec51` | 5230 |
-| `release/hf-v2.2/UPLOAD_PLAN.md` | `60c3cdd8399bd79684aa02a44a1d58053b637c74d17814ad3671bca75fd04d94` | 4630 |
-| `release/hf-v2.2/VERSIONS.json` | `d0aa795666a705ceb7b5d397d00edc3d1a23c22b992a3b46523353237c13beb1` | 777 |
-| `release/v22-exploratory/BUILDINFO.json` | `7d43381f9b14206cc830c497647a8fadc970fb95537fe61f557a329b5a8f1ea9` | 1380 |
-| `release/v22-exploratory/README.md` | `618d15ae7e1a8e6a0dcb7840884a6f2e29b51613e49a372ffca7d9b7df8dea74` | 6769 |
-| `release/v22-exploratory/RELEASE.json` | `265315914c7163c2d5b7dcb88ae48d762be82eaedb9fa00d6911a333aa53a137` | 6162 |
-| `release/v22-exploratory/SHA256SUMS` | `e2b51d7f3c38380591094e1845daac3e596268dca32d597cc21c680a96cd8fb5` | 1057 |
+| `release/hf-v2.2/BUILDINFO.json` | `4fff6253be701414a979caf12bcf716c1e5d0528c8039cd8c73eebc12090ecf8` | 1380 |
+| `release/hf-v2.2/MANIFEST.json` | `5b26f98def9d57dc00c8de83fdaafa8138dafd9e4fb57c1ee2bb53f6f5f5427e` | 147053 |
+| `release/hf-v2.2/README.md` | `787ecb0456cd6732cf9135fa3c18324d699e27ec5f7df3ced4e285d856456ddd` | 10563 |
+| `release/hf-v2.2/REMOTE_STATE.json` | `4ae8355fe74352863e54c507238e4ab4686ea6799a5776c072b871b42cda99e2` | 223593 |
+| `release/hf-v2.2/SHA256SUMS` | `11935063d2d9207fe2e77fa38888e8385d2905178cf5146d2d046d64a6537d89` | 53778 |
+| `release/hf-v2.2/UPLOAD_PLAN.json` | `ef22a0c26a50c1fb37a670c4d19bbce0e8fe4758eb7e12df24ed06a6d5fb9874` | 5247 |
+| `release/hf-v2.2/UPLOAD_PLAN.md` | `4414b5475c0eb647f6b35a15b32914a9d97792788b0804f1d7b668fdf8a71c81` | 4644 |
+| `release/hf-v2.2/VERSIONS.json` | `be9e01c0ae0c3a10d648792976d92ab6809f3d7f8305bff79e33bda1adaa0641` | 777 |
+| `release/v22-exploratory/BUILDINFO.json` | `4fff6253be701414a979caf12bcf716c1e5d0528c8039cd8c73eebc12090ecf8` | 1380 |
+| `release/v22-exploratory/README.md` | `e3adcc17508dc67e143876d92bff8e568f51049ee9cf3d1456423dcf6357302a` | 6770 |
+| `release/v22-exploratory/RELEASE.json` | `a3c4a4abd36ce9bfd3ba10b8ba7766074437b78790c2f92abd50cb3dc29d6b21` | 6164 |
+| `release/v22-exploratory/SHA256SUMS` | `b093b61bdac7c8c0a124459df3e7adf6f13cf7fde848ec347448ab9bfad88cc0` | 1057 |
 
 | open item | waits on | machine basis |
 |---|---|---|

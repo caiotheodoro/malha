@@ -1,6 +1,6 @@
 {
  "arxiv_preflight_residual": {
-  "bytes": 31776,
+  "bytes": 31198,
   "fail_count": 0,
   "hyphen_minus_observation": {
    "check": "typography: negative numbers set with a hyphen instead of a minus sign, by page (all inside generated tables; the prose macros use a minus)",
@@ -59,16 +59,16 @@
      "release/v22-exploratory"
     ],
     "nonempty_diffs": {
-     "release/hf-v2.2": true,
-     "release/v22-exploratory": true
+     "release/hf-v2.2": false,
+     "release/v22-exploratory": false
     },
     "source_commits": [
-     "ff47424db0b703f8fad47f864426ba9cdaf36010"
+     "6f2aa60a3ccc7e952114afb36013a83fbd36ae29"
     ]
    },
    "status": "note"
   },
-  "sha256": "6821979ba447795fcf464e53881d452f0c5caeee537e500e4f6a052b17e469b4",
+  "sha256": "852e95edc3a25125fd34bc15b371145055fd21af6b17d4d37bc67dfecaa4e619",
   "unused_macro_observation": {
    "check": "generated macros defined and not used by the source (they print nothing; the arXiv package omits them)",
    "classification": "intentional_generated_bytes",

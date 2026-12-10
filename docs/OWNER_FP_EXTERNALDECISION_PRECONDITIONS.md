@@ -67,7 +67,7 @@ The cascade matrix omits every obligation once. A missing obligation is refused;
 | `humanpacket_custody` | D323 | 1932 |
 | `owner_external_evidence_deepening` | D288 | 513374 |
 | `publication_evidence_package` | D277 | 62818 |
-| `w26_exactfinalhead_arxiv_residual` | D358 | 10199 |
+| `w26_exactfinalhead_arxiv_residual` | D358 | 10201 |
 | `wave17_candidate_push_endgame` | D355 | 56902 |
 
 Pins prove only which committed bytes this generated artifact read. They are not re-execution, current-state evidence or authorization.

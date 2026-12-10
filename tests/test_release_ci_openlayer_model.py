@@ -527,10 +527,10 @@ def test_probe_is_machine_readable_and_separates_live_state_from_committed_model
     assert live["open_wave"] == "w17"
     freshness = live["freshness_advancement"]
     assert freshness["release_order_verdict"] == live["release_ordering"]["verdict"]
-    assert freshness["state"] == "stale_source_restart_at_index"
-    assert freshness["advancement_blocker"] == {"kind": "source_freshness", "layer": "index"}
+    assert freshness["state"] == "open_at_ci"
+    assert freshness["advancement_blocker"] == {"kind": "layer", "layer": "ci"}
     assert freshness["ci_layer_open"] is True
-    assert freshness["ci_layer_reading_when_source_stale"] == "diagnostic_only_not_next_closure_step"
+    assert freshness["ci_layer_reading_when_source_stale"] == "not_applicable"
     assert freshness["exact_head_parallel_advancement"]["writes_or_credits_slot_receipts"] is False
     assert live["evaluation"]["freshness_advancement"] == freshness
     assert len(live["slot_files"]) == len(mod.SLOT_FILES)
@@ -599,9 +599,10 @@ def test_probe_is_machine_readable_and_separates_live_state_from_committed_model
     assert actions["collect_exact_head_validation_without_slot_transfer"]["advances_exact_head_evidence"] is True
     assert actions["collect_exact_head_validation_without_slot_transfer"]["advances_release_order_freshness"] is False
     assert actions["collect_exact_head_validation_without_slot_transfer"]["advances_slot_receipt_credit"] is False
-    assert actions["integrate_source_and_restart_release_order"]["lawful"] is True
+    assert actions["integrate_source_and_restart_release_order"]["lawful"] is False
+    assert actions["integrate_source_and_restart_release_order"]["why"] == "no source movement is currently visible"
     assert actions["integrate_source_and_restart_release_order"]["restart_layer"] == "index"
-    assert actions["leave_ci_layer_open_and_report_it"]["diagnostic_only_when_source_stale"] is True
+    assert actions["leave_ci_layer_open_and_report_it"]["diagnostic_only_when_source_stale"] is False
     assert actions["transfer_slot_for_a_later_wave"]["lawful"] is False
     assert actions["claim_wave21_wave_closure"]["lawful"] is False
     assert "copying archived receipt bytes forward as current evidence" in evaluation["forbidden_regardless"]

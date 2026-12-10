@@ -1067,7 +1067,7 @@
     },
     {
      "commands": [
-      "uv run python scripts/build_release.py build --ref ff47424db0b703f8fad47f864426ba9cdaf36010 --out dist/release",
+      "uv run python scripts/build_release.py build --ref 6f2aa60a3ccc7e952114afb36013a83fbd36ae29 --out dist/release",
       "uv run python scripts/build_release.py verify --dir dist/release --index release/v22-exploratory"
      ],
      "current_or_future_fact_not_captured_here": true,
@@ -1229,7 +1229,7 @@
    "path": "results/v27_owner_fp_endgame_orchestration/ENDGAME_ORCHESTRATION.json",
    "pin_meaning": "byte pin of a committed generated input; pinning is not re-execution, current-state evidence or authorization",
    "schema": "malha-w27-owner-fp-endgame-orchestration/1",
-   "sha256": "ebfdd3fec14a9f4442819458542dd6cd9661460f0d7da8acf16ea17a0996d423"
+   "sha256": "02eea661529f9ee707bcc4af58dcf1d9ec05680dfd30b3b8bcc076d4817ed73d"
   },
   "execution_barrier": {
    "bytes": 68887,
@@ -1238,7 +1238,7 @@
    "path": "results/v26_owner_fp_execution_barrier/EXECUTION_BARRIER_HARNESS.json",
    "pin_meaning": "byte pin of a committed generated input; pinning is not re-execution, current-state evidence or authorization",
    "schema": "malha-w26-owner-fp-execution-barrier-harness/1",
-   "sha256": "149cc34f26ba7b845487a3b9c6b8e275bfc2764f605d4d84405afe456e97f0ef"
+   "sha256": "558491bb34ebe613f7ec1d2ef5a794f410abae52b2030bb1bc305b04147bc83f"
   },
   "humanpacket_access": {
    "bytes": 2382,
@@ -1283,16 +1283,16 @@
    "path": "results/release/publication_evidence_package.json",
    "pin_meaning": "byte pin of a committed generated input; pinning is not re-execution, current-state evidence or authorization",
    "schema": "malha-publication-evidence-package/1",
-   "sha256": "ad2723c3898e1fbfb9d351a61e903834d15d380d610044c2839c258fe277ac32"
+   "sha256": "670e5897b3c457363d52190f29cdf42b56f73388e2519bd650b86b39f49b5b9c"
   },
   "w26_exactfinalhead_arxiv_residual": {
-   "bytes": 10199,
+   "bytes": 10201,
    "decision": "D358",
    "expected_decision": "D358",
    "path": "results/release/w26_exactfinalhead_arxiv_residual.json",
    "pin_meaning": "byte pin of a committed generated input; pinning is not re-execution, current-state evidence or authorization",
    "schema": "malha-w26-exactfinalhead-arxiv-residual/1",
-   "sha256": "f31d84d5a681b130ace6c3b7291ad11f332180ef4493d9990aa90a87c23e85c3"
+   "sha256": "6e1cba6eeb30b4d86f45455b55afe9fbca5e6be91246062d72c0cbae2643307d"
   },
   "wave17_candidate_push_endgame": {
    "bytes": 56902,

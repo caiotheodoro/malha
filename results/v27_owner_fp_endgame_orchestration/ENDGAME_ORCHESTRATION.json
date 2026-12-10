@@ -4378,7 +4378,7 @@
   "path": "results/v26_owner_fp_execution_barrier/EXECUTION_BARRIER_HARNESS.json",
   "pin_meaning": "byte pin of the committed D344 barrier artifact orchestrated here",
   "schema": "malha-w26-owner-fp-execution-barrier-harness/1",
-  "sha256": "149cc34f26ba7b845487a3b9c6b8e275bfc2764f605d4d84405afe456e97f0ef"
+  "sha256": "558491bb34ebe613f7ec1d2ef5a794f410abae52b2030bb1bc305b04147bc83f"
  },
  "verification": {
   "builder_is_deterministic_for_fixed_committed_inputs": true,

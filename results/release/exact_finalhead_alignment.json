@@ -346,8 +346,8 @@
    "76a3876505b24e3b76c41c9696735d62ab21eb9f"
   ],
   "d107_source_digest": {
-   "at_artifact_source": "cf637a44be1eb1f21b5f60f096ed93d30848d64fb8d5212ed1a6cfaefe40b5ff",
-   "at_exact_final_head": "cf637a44be1eb1f21b5f60f096ed93d30848d64fb8d5212ed1a6cfaefe40b5ff",
+   "at_artifact_source": "bcca1406575b95ce7b3fca8cc5074a1c8ab486168530b7e309067a7a1a9a23e0",
+   "at_exact_final_head": "bcca1406575b95ce7b3fca8cc5074a1c8ab486168530b7e309067a7a1a9a23e0",
    "definition": "scripts/release_ordering.py source_digest: git object identities outside every D107 layer and downstream evidence",
    "equal": true
   },
@@ -366,7 +366,7 @@
  "semantic_inputs_sha256": {
   "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
   "scripts/release_exact_finalhead_alignment.py": "a870187a4883cd20aec8ad0ef4ba6f256fe1df67ed930c97250fa0bb87eb6f09",
-  "scripts/release_ordering.py": "bad7479180a65dd29452621d3033af1a15c0ae622b93c6b7c3471b8169cdb237"
+  "scripts/release_ordering.py": "222b567360334f1a9b4b16f432c79342cbce173ccb5dd7e9f1da7a3e3c498421"
  },
  "wave24_exact_finalhead_cascade": {
   "artifact_source_reading": {
@@ -1194,8 +1194,8 @@
     "811a912bd6594648034bf5be738e4c2973ff6bb4"
    ],
    "d107_source_digest": {
-    "at_artifact_source": "9b8bf5b84e37c3680dc5c030b8f2f828d24e00e23ce49816398a1f5e88533160",
-    "at_exact_final_head": "9b8bf5b84e37c3680dc5c030b8f2f828d24e00e23ce49816398a1f5e88533160",
+    "at_artifact_source": "b609e388625f9f3acd9159cfcf37f289115d8c26f8dcdb21e4b17957550273a2",
+    "at_exact_final_head": "b609e388625f9f3acd9159cfcf37f289115d8c26f8dcdb21e4b17957550273a2",
     "definition": "scripts/release_ordering.py source_digest: git object identities outside every D107 layer and downstream evidence",
     "equal": true
    },
@@ -1587,20 +1587,20 @@
    {
     "bundle_if_packaged": "results-v1",
     "git_status": "M",
-    "is_source_movement_under_d107": true,
+    "is_source_movement_under_d107": false,
     "packaged_by_build_release": true,
     "path": "results/audit/w19_ready_verifier/AUDIT.json",
-    "release_order_class": "source",
+    "release_order_class": "downstream_evidence",
     "slim_rule": null,
     "slim_snapshot_input_before_dangling_link_adjustment": true
    },
    {
     "bundle_if_packaged": "results-v1",
     "git_status": "M",
-    "is_source_movement_under_d107": true,
+    "is_source_movement_under_d107": false,
     "packaged_by_build_release": true,
     "path": "results/audit/w19_ready_verifier/AUDIT.md",
-    "release_order_class": "source",
+    "release_order_class": "downstream_evidence",
     "slim_rule": null,
     "slim_snapshot_input_before_dangling_link_adjustment": true
    },
@@ -3785,7 +3785,8 @@
      "changed_path_count": 12,
      "changed_path_count_by_release_order_class": {
       "ci": 9,
-      "source": 3
+      "downstream_evidence": 1,
+      "source": 2
      },
      "changed_paths": [
       {
@@ -3801,10 +3802,10 @@
       {
        "bundle_if_packaged": "results-v1",
        "git_status": "M",
-       "is_source_movement_under_d107": true,
+       "is_source_movement_under_d107": false,
        "packaged_by_build_release": true,
        "path": "results/audit/w19_ready_verifier/AUDIT.json",
-       "release_order_class": "source",
+       "release_order_class": "downstream_evidence",
        "slim_rule": null,
        "slim_snapshot_input_before_dangling_link_adjustment": true
       },
@@ -4298,7 +4299,8 @@
      "changed_path_count": 28,
      "changed_path_count_by_release_order_class": {
       "ci": 9,
-      "source": 19
+      "downstream_evidence": 1,
+      "source": 18
      },
      "changed_paths": [
       {
@@ -4334,10 +4336,10 @@
       {
        "bundle_if_packaged": "results-v1",
        "git_status": "M",
-       "is_source_movement_under_d107": true,
+       "is_source_movement_under_d107": false,
        "packaged_by_build_release": true,
        "path": "results/audit/w19_ready_verifier/AUDIT.json",
-       "release_order_class": "source",
+       "release_order_class": "downstream_evidence",
        "slim_rule": null,
        "slim_snapshot_input_before_dangling_link_adjustment": true
       },
@@ -5125,7 +5127,8 @@
     {
      "changed_path_count": 40,
      "changed_path_count_by_release_order_class": {
-      "source": 40
+      "downstream_evidence": 1,
+      "source": 39
      },
      "changed_paths": [
       {
@@ -5171,10 +5174,10 @@
       {
        "bundle_if_packaged": "results-v1",
        "git_status": "M",
-       "is_source_movement_under_d107": true,
+       "is_source_movement_under_d107": false,
        "packaged_by_build_release": true,
        "path": "results/audit/w19_ready_verifier/AUDIT.json",
-       "release_order_class": "source",
+       "release_order_class": "downstream_evidence",
        "slim_rule": null,
        "slim_snapshot_input_before_dangling_link_adjustment": true
       },
@@ -5682,8 +5685,8 @@
      "changed_path_count": 63,
      "changed_path_count_by_release_order_class": {
       "ci": 3,
-      "downstream_evidence": 6,
-      "source": 54
+      "downstream_evidence": 7,
+      "source": 53
      },
      "changed_paths": [
       {
@@ -5769,10 +5772,10 @@
       {
        "bundle_if_packaged": "results-v1",
        "git_status": "M",
-       "is_source_movement_under_d107": true,
+       "is_source_movement_under_d107": false,
        "packaged_by_build_release": true,
        "path": "results/audit/w19_ready_verifier/AUDIT.json",
-       "release_order_class": "source",
+       "release_order_class": "downstream_evidence",
        "slim_rule": null,
        "slim_snapshot_input_before_dangling_link_adjustment": true
       },
@@ -7462,7 +7465,8 @@
     {
      "changed_path_count": 45,
      "changed_path_count_by_release_order_class": {
-      "source": 45
+      "downstream_evidence": 2,
+      "source": 43
      },
      "changed_paths": [
       {
@@ -7508,20 +7512,20 @@
       {
        "bundle_if_packaged": "results-v1",
        "git_status": "M",
-       "is_source_movement_under_d107": true,
+       "is_source_movement_under_d107": false,
        "packaged_by_build_release": true,
        "path": "results/audit/w19_ready_verifier/AUDIT.json",
-       "release_order_class": "source",
+       "release_order_class": "downstream_evidence",
        "slim_rule": null,
        "slim_snapshot_input_before_dangling_link_adjustment": true
       },
       {
        "bundle_if_packaged": "results-v1",
        "git_status": "M",
-       "is_source_movement_under_d107": true,
+       "is_source_movement_under_d107": false,
        "packaged_by_build_release": true,
        "path": "results/audit/w19_ready_verifier/AUDIT.md",
-       "release_order_class": "source",
+       "release_order_class": "downstream_evidence",
        "slim_rule": null,
        "slim_snapshot_input_before_dangling_link_adjustment": true
       },
@@ -8055,8 +8059,8 @@
      "changed_path_count": 34,
      "changed_path_count_by_release_order_class": {
       "ci": 3,
-      "downstream_evidence": 3,
-      "source": 28
+      "downstream_evidence": 4,
+      "source": 27
      },
      "changed_paths": [
       {
@@ -8122,10 +8126,10 @@
       {
        "bundle_if_packaged": "results-v1",
        "git_status": "M",
-       "is_source_movement_under_d107": true,
+       "is_source_movement_under_d107": false,
        "packaged_by_build_release": true,
        "path": "results/audit/w19_ready_verifier/AUDIT.json",
-       "release_order_class": "source",
+       "release_order_class": "downstream_evidence",
        "slim_rule": null,
        "slim_snapshot_input_before_dangling_link_adjustment": true
       },
@@ -8412,8 +8416,8 @@
     {
      "changed_path_count": 16,
      "changed_path_count_by_release_order_class": {
-      "downstream_evidence": 5,
-      "source": 11
+      "downstream_evidence": 6,
+      "source": 10
      },
      "changed_paths": [
       {
@@ -8449,10 +8453,10 @@
       {
        "bundle_if_packaged": "results-v1",
        "git_status": "M",
-       "is_source_movement_under_d107": true,
+       "is_source_movement_under_d107": false,
        "packaged_by_build_release": true,
        "path": "results/audit/w19_ready_verifier/AUDIT.json",
-       "release_order_class": "source",
+       "release_order_class": "downstream_evidence",
        "slim_rule": null,
        "slim_snapshot_input_before_dangling_link_adjustment": true
       },
@@ -8863,11 +8867,11 @@
    "changed_path_count_by_release_order_class": {
     "ci": 21,
     "cross_gzip": 2,
-    "downstream_evidence": 11,
+    "downstream_evidence": 13,
     "index": 12,
     "offline_proof": 4,
     "preflight": 2,
-    "source": 140
+    "source": 138
    },
    "changed_release_index_path_count": 12,
    "commit_count_from_source_to_exact_final_head": 58,
@@ -8937,8 +8941,8 @@
     "888beb69f653aeb1b3b4a30112df14af17df563c"
    ],
    "d107_source_digest": {
-    "at_artifact_source": "9b8bf5b84e37c3680dc5c030b8f2f828d24e00e23ce49816398a1f5e88533160",
-    "at_exact_final_head": "03ce2d060b846c6c408ff1f27fc9ad178d31bdc0faeddf739809f0c798bfff07",
+    "at_artifact_source": "b609e388625f9f3acd9159cfcf37f289115d8c26f8dcdb21e4b17957550273a2",
+    "at_exact_final_head": "f427ea2408646ad7db3dabf3cb8a87abe4f5ba911435ed22eab6810dc9da3c7f",
     "definition": "scripts/release_ordering.py source_digest: git object identities outside every D107 layer and downstream evidence",
     "equal": false
    },
@@ -8968,8 +8972,6 @@
     "paper/malha.pdf",
     "paper/malha_v22_draft.pdf",
     "paper/tables/provenance_macros.tex",
-    "results/audit/w19_ready_verifier/AUDIT.json",
-    "results/audit/w19_ready_verifier/AUDIT.md",
     "results/audit/w23_verifier_integration/AUDIT.json",
     "results/audit/w23_verifier_integration/AUDIT.md",
     "results/audit/w24_verifier_integration/AUDIT.json",

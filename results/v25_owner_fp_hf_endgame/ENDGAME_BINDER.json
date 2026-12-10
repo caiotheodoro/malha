@@ -1066,7 +1066,7 @@
    "path": "results/release/hf_builder_cascade.json",
    "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
    "schema": "malha-hf-builder-cascade/1",
-   "sha256": "67f473981d4db90ed87a62151eba49ad2cb823a1a195e5b31b7c9c5b8bbac662"
+   "sha256": "cd61f9926500112a0f1a30d541108d929794485ddd235ade2432b233ce63607f"
   },
   "owner_decision_execution_dossier": {
    "bytes": 233838,
@@ -1096,13 +1096,13 @@
    "sha256": "06d5de2abfd460d7170e1168fb859e92cf1671c38fa37d4c08a8f8dd5327c2b0"
   },
   "release_exact_finalhead_alignment": {
-   "bytes": 334953,
+   "bytes": 335121,
    "decision": "D308",
    "generated_by": "scripts/release_exact_finalhead_alignment.py",
    "path": "results/release/exact_finalhead_alignment.json",
    "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
    "schema": "malha-release-exact-finalhead-alignment/2",
-   "sha256": "741ae009e86b571ecc495194c82621137e4ab182526e54e8009a369548270f1d"
+   "sha256": "9c99e66132e341d3260ca8b33db800d28b136e6efa30fbc31d2a89fe8e922e2f"
   },
   "release_publication_evidence_package": {
    "bytes": 62818,
@@ -1111,7 +1111,7 @@
    "path": "results/release/publication_evidence_package.json",
    "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
    "schema": "malha-publication-evidence-package/1",
-   "sha256": "8f06afa21e2340cc2c4113ebe5b0d57fcebafc9bf8d19c595a6224f0180cc2a4"
+   "sha256": "ec1df10c4cc9d1c02f9c41484e58acfabad1ac070a023d5c16a64980a25d7c8d"
   }
  },
  "verification": {

@@ -366,7 +366,7 @@
  "semantic_inputs_sha256": {
   "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
   "scripts/release_exact_finalhead_alignment.py": "a870187a4883cd20aec8ad0ef4ba6f256fe1df67ed930c97250fa0bb87eb6f09",
-  "scripts/release_ordering.py": "c749aabe5bdefc210137f87d85ac6e62caad15256434bc6d3c712ec51ecbbdf5"
+  "scripts/release_ordering.py": "f747581c831e6779f34ebaa4b83659dd4f2f8a3b1f52cab53fae7e7d9f698142"
  },
  "wave24_exact_finalhead_cascade": {
   "artifact_source_reading": {
@@ -1327,10 +1327,10 @@
    {
     "bundle_if_packaged": "source",
     "git_status": "A",
-    "is_source_movement_under_d107": true,
+    "is_source_movement_under_d107": false,
     "packaged_by_build_release": true,
     "path": "docs/OWNER_FP_HF_ENDGAME.md",
-    "release_order_class": "source",
+    "release_order_class": "downstream_evidence",
     "slim_rule": null,
     "slim_snapshot_input_before_dangling_link_adjustment": true
    },
@@ -2647,20 +2647,20 @@
    {
     "bundle_if_packaged": "results-v1",
     "git_status": "A",
-    "is_source_movement_under_d107": true,
+    "is_source_movement_under_d107": false,
     "packaged_by_build_release": true,
     "path": "results/v25_owner_fp_hf_endgame/ENDGAME_BINDER.json",
-    "release_order_class": "source",
+    "release_order_class": "downstream_evidence",
     "slim_rule": null,
     "slim_snapshot_input_before_dangling_link_adjustment": true
    },
    {
     "bundle_if_packaged": "results-v1",
     "git_status": "A",
-    "is_source_movement_under_d107": true,
+    "is_source_movement_under_d107": false,
     "packaged_by_build_release": true,
     "path": "results/v25_owner_fp_hf_endgame/README.md",
-    "release_order_class": "source",
+    "release_order_class": "downstream_evidence",
     "slim_rule": null,
     "slim_snapshot_input_before_dangling_link_adjustment": true
    },
@@ -7028,8 +7028,8 @@
     {
      "changed_path_count": 16,
      "changed_path_count_by_release_order_class": {
-      "downstream_evidence": 4,
-      "source": 12
+      "downstream_evidence": 7,
+      "source": 9
      },
      "changed_paths": [
       {
@@ -7065,10 +7065,10 @@
       {
        "bundle_if_packaged": "source",
        "git_status": "A",
-       "is_source_movement_under_d107": true,
+       "is_source_movement_under_d107": false,
        "packaged_by_build_release": true,
        "path": "docs/OWNER_FP_HF_ENDGAME.md",
-       "release_order_class": "source",
+       "release_order_class": "downstream_evidence",
        "slim_rule": null,
        "slim_snapshot_input_before_dangling_link_adjustment": true
       },
@@ -7145,20 +7145,20 @@
       {
        "bundle_if_packaged": "results-v1",
        "git_status": "A",
-       "is_source_movement_under_d107": true,
+       "is_source_movement_under_d107": false,
        "packaged_by_build_release": true,
        "path": "results/v25_owner_fp_hf_endgame/ENDGAME_BINDER.json",
-       "release_order_class": "source",
+       "release_order_class": "downstream_evidence",
        "slim_rule": null,
        "slim_snapshot_input_before_dangling_link_adjustment": true
       },
       {
        "bundle_if_packaged": "results-v1",
        "git_status": "A",
-       "is_source_movement_under_d107": true,
+       "is_source_movement_under_d107": false,
        "packaged_by_build_release": true,
        "path": "results/v25_owner_fp_hf_endgame/README.md",
-       "release_order_class": "source",
+       "release_order_class": "downstream_evidence",
        "slim_rule": null,
        "slim_snapshot_input_before_dangling_link_adjustment": true
       },
@@ -8055,7 +8055,8 @@
      "changed_path_count": 34,
      "changed_path_count_by_release_order_class": {
       "ci": 3,
-      "source": 31
+      "downstream_evidence": 3,
+      "source": 28
      },
      "changed_paths": [
       {
@@ -8091,10 +8092,10 @@
       {
        "bundle_if_packaged": "source",
        "git_status": "M",
-       "is_source_movement_under_d107": true,
+       "is_source_movement_under_d107": false,
        "packaged_by_build_release": true,
        "path": "docs/OWNER_FP_HF_ENDGAME.md",
-       "release_order_class": "source",
+       "release_order_class": "downstream_evidence",
        "slim_rule": null,
        "slim_snapshot_input_before_dangling_link_adjustment": true
       },
@@ -8261,20 +8262,20 @@
       {
        "bundle_if_packaged": "results-v1",
        "git_status": "M",
-       "is_source_movement_under_d107": true,
+       "is_source_movement_under_d107": false,
        "packaged_by_build_release": true,
        "path": "results/v25_owner_fp_hf_endgame/ENDGAME_BINDER.json",
-       "release_order_class": "source",
+       "release_order_class": "downstream_evidence",
        "slim_rule": null,
        "slim_snapshot_input_before_dangling_link_adjustment": true
       },
       {
        "bundle_if_packaged": "results-v1",
        "git_status": "M",
-       "is_source_movement_under_d107": true,
+       "is_source_movement_under_d107": false,
        "packaged_by_build_release": true,
        "path": "results/v25_owner_fp_hf_endgame/README.md",
-       "release_order_class": "source",
+       "release_order_class": "downstream_evidence",
        "slim_rule": null,
        "slim_snapshot_input_before_dangling_link_adjustment": true
       },
@@ -8411,8 +8412,8 @@
     {
      "changed_path_count": 16,
      "changed_path_count_by_release_order_class": {
-      "downstream_evidence": 4,
-      "source": 12
+      "downstream_evidence": 5,
+      "source": 11
      },
      "changed_paths": [
       {
@@ -8568,10 +8569,10 @@
       {
        "bundle_if_packaged": "results-v1",
        "git_status": "M",
-       "is_source_movement_under_d107": true,
+       "is_source_movement_under_d107": false,
        "packaged_by_build_release": true,
        "path": "results/v25_owner_fp_hf_endgame/ENDGAME_BINDER.json",
-       "release_order_class": "source",
+       "release_order_class": "downstream_evidence",
        "slim_rule": null,
        "slim_snapshot_input_before_dangling_link_adjustment": true
       }
@@ -8862,11 +8863,11 @@
    "changed_path_count_by_release_order_class": {
     "ci": 21,
     "cross_gzip": 2,
-    "downstream_evidence": 8,
+    "downstream_evidence": 11,
     "index": 12,
     "offline_proof": 4,
     "preflight": 2,
-    "source": 143
+    "source": 140
    },
    "changed_release_index_path_count": 12,
    "commit_count_from_source_to_exact_final_head": 58,
@@ -8937,7 +8938,7 @@
    ],
    "d107_source_digest": {
     "at_artifact_source": "9b8bf5b84e37c3680dc5c030b8f2f828d24e00e23ce49816398a1f5e88533160",
-    "at_exact_final_head": "8c25798c7dae2a54046c413aa6a8645e9476ead35b01534ca9c9d25646e6f5ee",
+    "at_exact_final_head": "03ce2d060b846c6c408ff1f27fc9ad178d31bdc0faeddf739809f0c798bfff07",
     "definition": "scripts/release_ordering.py source_digest: git object identities outside every D107 layer and downstream evidence",
     "equal": false
    },
@@ -8957,7 +8958,6 @@
     "docs/CI-COVERAGE.md",
     "docs/DECISIONS.md",
     "docs/LANE_CHECK_TIER.md",
-    "docs/OWNER_FP_HF_ENDGAME.md",
     "docs/REPRO_POOL_RUNBOOK.md",
     "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
     "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
@@ -9044,8 +9044,6 @@
     "results/v24_fp_adjudication_humanpacket_ops/README.md",
     "results/v24_fp_adjudication_humanpacket_ops/REHEARSAL_CONTROLS.json",
     "results/v24_fp_adjudication_humanpacket_ops/REHEARSAL_CONTROLS.md",
-    "results/v25_owner_fp_hf_endgame/ENDGAME_BINDER.json",
-    "results/v25_owner_fp_hf_endgame/README.md",
     "scripts/focused_command_manifest.py",
     "scripts/fp_adjudication_humanpacket_ops.py",
     "scripts/hosted_container_dispatch_intake.py",

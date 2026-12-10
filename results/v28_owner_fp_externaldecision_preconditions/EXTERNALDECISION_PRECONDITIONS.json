@@ -1229,7 +1229,7 @@
    "path": "results/v27_owner_fp_endgame_orchestration/ENDGAME_ORCHESTRATION.json",
    "pin_meaning": "byte pin of a committed generated input; pinning is not re-execution, current-state evidence or authorization",
    "schema": "malha-w27-owner-fp-endgame-orchestration/1",
-   "sha256": "1ae87c853496389be4485a20d497c5dfbc6015d650a34fd2c6d94584def7dfa2"
+   "sha256": "1f71df66dc276250153a99c22b10ddb37eebade0690a670a72136c4b87c22c99"
   },
   "execution_barrier": {
    "bytes": 68887,
@@ -1238,7 +1238,7 @@
    "path": "results/v26_owner_fp_execution_barrier/EXECUTION_BARRIER_HARNESS.json",
    "pin_meaning": "byte pin of a committed generated input; pinning is not re-execution, current-state evidence or authorization",
    "schema": "malha-w26-owner-fp-execution-barrier-harness/1",
-   "sha256": "1309b8523fa9ed5cc7472dc275eae8fda55c77c13678dcea8b8ffcc3351d8f35"
+   "sha256": "dc9f16da026fa22c1e73f581618e05ad3fc6e524e61e92a86023378d488fc57b"
   },
   "humanpacket_access": {
    "bytes": 2382,
@@ -1286,13 +1286,13 @@
    "sha256": "04cac5da2ba6509b0cac077cf78add397334d20ff9edaf0c19d8edaea4d95619"
   },
   "w26_exactfinalhead_arxiv_residual": {
-   "bytes": 10201,
+   "bytes": 10202,
    "decision": "D358",
    "expected_decision": "D358",
    "path": "results/release/w26_exactfinalhead_arxiv_residual.json",
    "pin_meaning": "byte pin of a committed generated input; pinning is not re-execution, current-state evidence or authorization",
    "schema": "malha-w26-exactfinalhead-arxiv-residual/1",
-   "sha256": "d5d63ca07ad7873c0d3cbe4cd32af47df45e77aca3473456334a29c5e14d6f09"
+   "sha256": "7a1d2cf3c58dffcbcb90b3428ea23e9b38fce6ccdecf885914d7ab6239963479"
   },
   "wave17_candidate_push_endgame": {
    "bytes": 56902,

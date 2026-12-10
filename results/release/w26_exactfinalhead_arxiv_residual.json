@@ -63,12 +63,12 @@
      "release/v22-exploratory": false
     },
     "source_commits": [
-     "292626bbfedea6aee38e175a76e32bbef5f2ed42"
+     "1dfc33b5fb2442949364ceb709ac704f42ab05b0"
     ]
    },
    "status": "note"
   },
-  "sha256": "42e99efdd86d96495ebb21ead4097b62c9c1b258f7b377e189a07166dc9f6ce2",
+  "sha256": "90ffda6663140534b28156e874b1e055a742292075e1eee77c53942334412d1c",
   "unused_macro_observation": {
    "check": "generated macros defined and not used by the source (they print nothing; the arXiv package omits them)",
    "classification": "intentional_generated_bytes",
@@ -140,11 +140,11 @@
   "changed_path_count_by_release_order_class": {
    "ci": 32,
    "cross_gzip": 2,
-   "downstream_evidence": 8,
+   "downstream_evidence": 14,
    "index": 12,
    "offline_proof": 4,
    "preflight": 2,
-   "source": 218
+   "source": 212
   },
   "claim_statuses": {
    "a_hypothetical_exact_final_head_rebuild_would_have_the_same_bytes": "contradicted",
@@ -166,7 +166,7 @@
   "indexes_read_from_exact_final_head_git_object": true,
   "packaged_tree_digest_equal": false,
   "source_is_ancestor": true,
-  "source_movement_count": 218
+  "source_movement_count": 212
  },
  "wave26_terminal_red_validation": {
   "bytes": 5409,

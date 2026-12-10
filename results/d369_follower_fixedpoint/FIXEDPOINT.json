@@ -123,6 +123,38 @@
   {
    "command": [
     "python",
+    "scripts/owner_decision_execution_dossier.py"
+   ],
+   "declared_outputs_changed": [
+    "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json"
+   ],
+   "exit_code": 0,
+   "output_bytes_committed": false,
+   "phase": "regeneration",
+   "round": 1,
+   "stage": "owner_decision_execution_dossier",
+   "undeclared_paths_changed": []
+  },
+  {
+   "command": [
+    "python",
+    "scripts/release_exact_finalhead_alignment.py",
+    "build"
+   ],
+   "declared_outputs_changed": [
+    "docs/EXACT_FINALHEAD_ALIGNMENT.md",
+    "results/release/exact_finalhead_alignment.json"
+   ],
+   "exit_code": 0,
+   "output_bytes_committed": false,
+   "phase": "regeneration",
+   "round": 1,
+   "stage": "release_exact_finalhead_alignment",
+   "undeclared_paths_changed": []
+  },
+  {
+   "command": [
+    "python",
     "scripts/owner_fp_hf_endgame.py"
    ],
    "declared_outputs_changed": [
@@ -172,6 +204,7 @@
     "build"
    ],
    "declared_outputs_changed": [
+    "docs/W26_EXACTFINALHEAD_ARXIV_RESIDUAL.md",
     "results/release/w26_exactfinalhead_arxiv_residual.json"
    ],
    "exit_code": 0,
@@ -187,6 +220,7 @@
     "scripts/owner_fp_externaldecision_preconditions.py"
    ],
    "declared_outputs_changed": [
+    "docs/OWNER_FP_EXTERNALDECISION_PRECONDITIONS.md",
     "results/v28_owner_fp_externaldecision_preconditions/EXTERNALDECISION_PRECONDITIONS.json"
    ],
    "exit_code": 0,
@@ -447,6 +481,8 @@
     "owner_fp_externaldecision_preconditions"
    ],
    "rebuilt_stages": [
+    "owner_decision_execution_dossier",
+    "release_exact_finalhead_alignment",
     "owner_fp_hf_endgame",
     "owner_fp_execution_barrier",
     "owner_fp_endgame_orchestration",
@@ -455,6 +491,8 @@
    ],
    "round": 1,
    "stale_stages": [
+    "owner_decision_execution_dossier",
+    "release_exact_finalhead_alignment",
     "owner_fp_hf_endgame",
     "owner_fp_execution_barrier",
     "owner_fp_endgame_orchestration",

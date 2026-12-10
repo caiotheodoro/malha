@@ -795,26 +795,24 @@
   },
   {
    "arm": "agent_v2_ledger+deepseek",
-   "complete": false,
-   "direct_commands": [
-    "uv run python scripts/run_v2_ablation.py api --pool-root results/v22/pool/confirmatory --pool-label v22 --seeds 601-660 --shard 0/2 --noises noisy_scan --out results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl --traj-dir results/v22/frontier_traj/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02 --workers 2 --expect-gen-version 2.2 --expect-ocr-backend tesseract --family deepseek --variants agent_v2_ledger --episodes 1 --all-noises --quota-breaker 2"
-   ],
+   "complete": true,
+   "direct_commands": [],
    "episodes_per_world": 1,
    "estimate": {
-    "episodes": 11,
+    "episodes": 0,
     "list_price_usd_mean": null,
     "list_price_usd_worst": null,
-    "provider_windows_upper_estimate": 1,
-    "tokens_mean": 2993128,
-    "tokens_worst": 4447652,
+    "provider_windows_upper_estimate": 0,
+    "tokens_mean": 0,
+    "tokens_worst": 0,
     "unpriced_reason": "family `deepseek` has no entry in scripts/build_v2_tables.py::TOKEN_PRICES; rows carry cost_usd null"
    },
    "guarded_command": "uv run python scripts/v22_missing_cells.py run --cells agent/v22/noisy_scan/agent_v2_ledger+deepseek --max-tokens <TOKENS>",
    "id": "agent/v22/noisy_scan/agent_v2_ledger+deepseek",
    "kind": "agent",
-   "missing": 11,
+   "missing": 0,
    "noise": "noisy_scan",
-   "ok": 19,
+   "ok": 30,
    "planned": 30,
    "pool": "v22",
    "prerequisites": {
@@ -851,11 +849,12 @@
    "shards": [
     {
      "error_rows_by_kind": {
+      "fatal": 1,
       "quota": 9
      },
      "file": "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl",
-     "never_started": 8,
-     "ok": 19,
+     "never_started": 0,
+     "ok": 30,
      "ok_after_error": [
       [
        615,
@@ -880,9 +879,7 @@
       [
        625,
        0
-      ]
-     ],
-     "pending": [
+      ],
       [
        639,
        0
@@ -894,55 +891,11 @@
       [
        643,
        0
-      ],
-      [
-       645,
-       0
-      ],
-      [
-       647,
-       0
-      ],
-      [
-       649,
-       0
-      ],
-      [
-       651,
-       0
-      ],
-      [
-       653,
-       0
-      ],
-      [
-       655,
-       0
-      ],
-      [
-       657,
-       0
-      ],
-      [
-       659,
-       0
       ]
      ],
+     "pending": [],
      "pending_after_non_provider_error": [],
-     "pending_after_provider_error": [
-      [
-       639,
-       0
-      ],
-      [
-       641,
-       0
-      ],
-      [
-       643,
-       0
-      ]
-     ],
+     "pending_after_provider_error": [],
      "planned": 30,
      "shard": "0/2"
     }
@@ -956,20 +909,20 @@
    ],
    "episodes_per_world": 1,
    "estimate": {
-    "episodes": 30,
+    "episodes": 23,
     "list_price_usd_mean": null,
     "list_price_usd_worst": null,
     "provider_windows_upper_estimate": 1,
-    "tokens_mean": 8163077,
-    "tokens_worst": 12129960,
+    "tokens_mean": 6258359,
+    "tokens_worst": 9299636,
     "unpriced_reason": "family `deepseek` has no entry in scripts/build_v2_tables.py::TOKEN_PRICES; rows carry cost_usd null"
    },
    "guarded_command": "uv run python scripts/v22_missing_cells.py run --cells agent/v22/noisy_scan/agent_v2_sql+deepseek --max-tokens <TOKENS>",
    "id": "agent/v22/noisy_scan/agent_v2_sql+deepseek",
    "kind": "agent",
-   "missing": 30,
+   "missing": 23,
    "noise": "noisy_scan",
-   "ok": 0,
+   "ok": 7,
    "planned": 30,
    "pool": "v22",
    "prerequisites": {
@@ -1005,40 +958,20 @@
    "role": "non-registered frontier lane (frontier_shards/SPEC.md); never started",
    "shards": [
     {
-     "error_rows_by_kind": {},
+     "error_rows_by_kind": {
+      "fatal": 1,
+      "quota": 2
+     },
      "file": "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_sql+deepseek/shard-00-of-02.jsonl",
-     "never_started": 30,
-     "ok": 0,
-     "ok_after_error": [],
-     "pending": [
+     "never_started": 21,
+     "ok": 7,
+     "ok_after_error": [
       [
        601,
        0
-      ],
-      [
-       603,
-       0
-      ],
-      [
-       605,
-       0
-      ],
-      [
-       607,
-       0
-      ],
-      [
-       609,
-       0
-      ],
-      [
-       611,
-       0
-      ],
-      [
-       613,
-       0
-      ],
+      ]
+     ],
+     "pending": [
       [
        615,
        0
@@ -1133,7 +1066,16 @@
       ]
      ],
      "pending_after_non_provider_error": [],
-     "pending_after_provider_error": [],
+     "pending_after_provider_error": [
+      [
+       615,
+       0
+      ],
+      [
+       617,
+       0
+      ]
+     ],
      "planned": 30,
      "shard": "0/2"
     }
@@ -1184,20 +1126,25 @@
  "provider_window_state": {
   "binding": {
    "conflicting_statements": 0,
-   "first_ts_utc": "2026-12-01T06:57:24Z",
-   "last_ts_utc": "2026-12-02T04:29:55Z",
+   "first_ts_utc": "2026-12-10T02:49:59Z",
+   "last_ts_utc": "2026-12-10T02:50:06Z",
    "live": true,
-   "reset_earliest_utc": "2026-12-06T23:59:00Z",
-   "reset_latest_utc": "2026-12-07T00:01:00Z",
-   "source": "results/v22/missing_cells/run_journal.jsonl",
-   "statements": 8,
-   "window": "weekly"
+   "reset_earliest_utc": "2026-12-23T10:50:06Z",
+   "reset_latest_utc": "2026-12-23T12:49:59Z",
+   "source": "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_sql+deepseek/shard-00-of-02.jsonl",
+   "statements": 2,
+   "window": "monthly"
   },
   "by_window": {
    "5-hour": {
     "first_ts_utc": "2026-11-30T07:32:16Z",
     "last_ts_utc": "2026-11-30T07:37:45Z",
     "statements": 53
+   },
+   "monthly": {
+    "first_ts_utc": "2026-12-10T02:49:59Z",
+    "last_ts_utc": "2026-12-10T02:50:06Z",
+    "statements": 2
    },
    "weekly": {
     "first_ts_utc": "2026-12-01T06:57:24Z",
@@ -1221,47 +1168,57 @@
     "conflicting_statements": 0,
     "first_ts_utc": "2026-12-01T06:57:24Z",
     "last_ts_utc": "2026-12-02T04:29:55Z",
-    "live": true,
+    "live": false,
     "reset_earliest_utc": "2026-12-06T23:59:00Z",
     "reset_latest_utc": "2026-12-07T00:01:00Z",
     "source": "results/v22/missing_cells/run_journal.jsonl",
     "statements": 8,
     "window": "weekly"
+   },
+   {
+    "conflicting_statements": 0,
+    "first_ts_utc": "2026-12-10T02:49:59Z",
+    "last_ts_utc": "2026-12-10T02:50:06Z",
+    "live": true,
+    "reset_earliest_utc": "2026-12-23T10:50:06Z",
+    "reset_latest_utc": "2026-12-23T12:49:59Z",
+    "source": "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_sql+deepseek/shard-00-of-02.jsonl",
+    "statements": 2,
+    "window": "monthly"
    }
   ],
   "last_statement": {
-   "reset_earliest_utc": "2026-12-06T23:59:00Z",
-   "reset_latest_utc": "2026-12-07T00:01:00Z",
-   "resets_in": "4d 19h",
-   "resets_in_from": "retry_after_header",
-   "resets_in_s": 415805,
-   "resolution_s": 60,
-   "source": "results/v22/missing_cells/run_journal.jsonl",
-   "ts_utc": "2026-12-02T04:29:55Z",
-   "window": "weekly"
+   "reset_earliest_utc": "2026-12-23T10:50:06Z",
+   "reset_latest_utc": "2026-12-23T12:50:06Z",
+   "resets_in": "13d 9h",
+   "resets_in_s": 1155600,
+   "resolution_s": 3600,
+   "source": "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_sql+deepseek/shard-00-of-02.jsonl",
+   "ts_utc": "2026-12-10T02:50:06Z",
+   "window": "monthly"
   },
-  "last_success_ts_utc": "2026-12-01T06:57:16Z",
+  "last_success_ts_utc": "2026-12-10T02:49:19Z",
   "probe_statements_by_retry_after": {
    "absent": 3,
    "agrees": 2
   },
   "quota_rows_without_a_reset_statement": 4,
   "state": "closed_as_of_last_statement",
-  "statements": 61
+  "statements": 63
  },
  "resume_schedule": {
   "advice": "wait_then_probe",
-  "command": "WINDOW_WAIT_MAX_MIN=<minutes> bash scripts/v22_missing_cells_cloud.sh --cells agent/v22/noisy_scan/agent_v2_ledger+deepseek,agent/v22/noisy_scan/agent_v2_sql+deepseek --max-tokens <TOKENS> --canary",
+  "command": "WINDOW_WAIT_MAX_MIN=<minutes> bash scripts/v22_missing_cells_cloud.sh --cells agent/v22/noisy_scan/agent_v2_sql+deepseek --max-tokens <TOKENS> --canary",
   "limits": [
    "the interval is the provider's statement at a past moment; the allowance can be changed on the account, and a probe is the only measurement",
    "the order is the order of the ledger; nothing here ranks cells by value"
   ],
   "not_before": {
-   "earliest_utc": "2026-12-06T23:59:00Z",
-   "latest_utc": "2026-12-07T00:01:00Z",
-   "source": "results/v22/missing_cells/run_journal.jsonl",
-   "stated_at_utc": "2026-12-02T04:29:55Z",
-   "window": "weekly"
+   "earliest_utc": "2026-12-23T10:50:06Z",
+   "latest_utc": "2026-12-23T12:49:59Z",
+   "source": "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_sql+deepseek/shard-00-of-02.jsonl",
+   "stated_at_utc": "2026-12-10T02:50:06Z",
+   "window": "monthly"
   },
   "queue": [
    {
@@ -1272,27 +1229,15 @@
     "status": "blocked_pool_not_reproducible_by_prepare"
    },
    {
-    "cell": "agent/v22/noisy_scan/agent_v2_ledger+deepseek",
-    "kind": "agent",
-    "last_stop": {
-     "ended_utc": "2026-12-01T06:57:31Z",
-     "exit": 75,
-     "outcome": "quota",
-     "run_id": "20261201T062807Z-27016e23"
-    },
-    "missing": 11,
-    "status": "ready"
-   },
-   {
     "cell": "agent/v22/noisy_scan/agent_v2_sql+deepseek",
     "kind": "agent",
     "last_stop": {
-     "ended_utc": "2026-12-01T03:07:46Z",
-     "exit": 4,
-     "outcome": "failed:-15",
-     "run_id": "20261201T025218Z-67fc9036"
+     "ended_utc": "2026-12-10T02:50:06Z",
+     "exit": 75,
+     "outcome": "quota",
+     "run_id": "20261210T015616Z-646a4676"
     },
-    "missing": 30,
+    "missing": 23,
     "status": "ready"
    }
   ],
@@ -1301,16 +1246,15 @@
  "schema": "malha-v22-missing-cells-1",
  "totals": {
   "cells_without_list_price": [
-   "agent/v22/noisy_scan/agent_v2_ledger+deepseek",
    "agent/v22/noisy_scan/agent_v2_sql+deepseek"
   ],
   "list_price_usd_mean_priced_cells": 4.0398,
   "list_price_usd_worst_priced_cells": 7.4893,
-  "missing_agent_episodes": 131,
+  "missing_agent_episodes": 113,
   "missing_vlm_requests": 0,
-  "open_cells": 3,
+  "open_cells": 2,
   "provider_windows_upper_estimate": 2,
-  "tokens_mean_estimate": 34970115
+  "tokens_mean_estimate": 30072269
  },
  "transcript_provenance": {
   "agent_cells": [
@@ -1343,20 +1287,31 @@
    },
    {
     "cell": "agent/v22/noisy_scan/agent_v2_ledger+deepseek",
-    "digest": 0,
+    "digest": 11,
     "no_record": 12,
-    "ok_rows": 12,
+    "ok_rows": 23,
     "provider_error_rows": 3,
     "recorded_absent": 0,
     "refusals_by_class": {
      "usage_window": 3
     }
+   },
+   {
+    "cell": "agent/v22/noisy_scan/agent_v2_sql+deepseek",
+    "digest": 7,
+    "no_record": 0,
+    "ok_rows": 7,
+    "provider_error_rows": 2,
+    "recorded_absent": 0,
+    "refusals_by_class": {
+     "usage_window": 2
+    }
    }
   ],
   "totals": {
-   "agent_ok_rows": 102,
+   "agent_ok_rows": 120,
    "agent_rows_recorded_absent": 0,
-   "agent_rows_with_trajectory_digest": 0,
+   "agent_rows_with_trajectory_digest": 18,
    "agent_rows_without_record": 102,
    "vlm_ok_usage_rows": 696,
    "vlm_rows_with_matching_committed_transcript": 696

@@ -28817,3 +28817,69 @@ or the fact that the slot guard is lexical and conservative; does not close or
 validate a wave; does not execute reproduction or an experiment; does not make
 an owner decision; and does not perform a release, tag, upload, publication or
 pull-request action.
+
+## D384 — frontier-measurement resume — POST HOC: ledger+deepseek completed outside the sealed inputs, SQL+deepseek remains incomplete on a provider monthly window, and no registered reading changes (2026-12-10)
+
+Post-freeze measurement entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`. No sealed
+result input is edited and no file under `results/v22/glm_agent_shards`,
+`results/v22/frontier_shards` or `results/v22/vlm_ocr_shards` is written. No
+registered point, interval, decision or status changes, and no table, macro or
+sentence of the paper or the README cites the new rows. Numbers are not repeated
+here; they are in the generated files named below. Nothing here is a registered
+reading.
+
+- **What was drawn, with the credential already present in the environment**
+  (never printed or written). After `scripts/v22_missing_cells.py window` probes
+  returned HTTP 200 for `opencode-go/deepseek-v4-pro`, the budget-guarded resume
+  `20261210T015616Z-646a4676` ran under `results/v22/missing_cells/measured/` as
+  D081 requires. It completed the eleven previously open worlds of
+  `agent/v22/noisy_scan/agent_v2_ledger+deepseek`, so that exploratory cell is
+  now complete at 30 of 30 planned worlds. It then measured seven successful
+  worlds of `agent/v22/noisy_scan/agent_v2_sql+deepseek` before the provider
+  returned a monthly usage-window refusal; that cell remains incomplete at 7 of
+  30 planned worlds, with 23 still open. The journal, per-run caps, token counts,
+  exact timestamps, quota rows and exit 75 are in
+  `results/v22/missing_cells/run_journal.jsonl`; the controller outputs are
+  `results/v22/missing_cells/RESUME_MANIFEST.json`,
+  `results/v22/missing_cells/MEASUREMENT_AUDIT.json` and
+  `docs/V22_MISSING_CELLS_CONTROLLER.md`.
+- **Retried worlds and failed rows are not hidden.** A first launch immediately
+  before the successful resume wrote one non-provider fatal row for ledger world
+  639 and one for SQL world 601 because the measuring environment did not expose
+  the pinned Tesseract binary to the runner. Both worlds were retried once in the
+  later launch with that environment repaired and then wrote successful rows. The
+  fatal rows remain in the shard files and are counted as error rows by the
+  generated report; they are not treated as episodes. The SQL cell also carries
+  two monthly-quota refusal rows from the terminal batch. No successful row was
+  overwritten or deleted.
+- **Measurement result boundary.** `scripts/build_v22_frontier_posthoc.py` was
+  rerun unchanged in mechanism: it executes the lane's own
+  `results/v22/frontier_shards/analyze.py` with only its input location redirected
+  and its write/print statements removed. The regenerated
+  `results/v22/missing_cells/FRONTIER_POSTHOC.json` and
+  `docs/V22_MISSING_CELLS_FRONTIER.md` now mark the ledger+deepseek cell complete
+  and the SQL+deepseek cell incomplete. Under the lane `SPEC.md`, the F1 and F2
+  paired contrasts now have enough paired worlds for their post hoc mechanical
+  readings, while the ledger-versus-SQL contrast and the H2 probe remain
+  incomplete and draw no reading. The directions, intervals, limits and exact
+  counts are only in those generated files. They remain post hoc and exploratory
+  under `prereg-v3` section 7.
+- **Cost and quota boundary.** The successful resume spent 4,863,686 provider
+  tokens and zero recorded USD before stopping on the monthly window. That spend
+  is a measurement cost, not evidence of effect. The provider's stated monthly
+  reset was more than thirteen days in the future when the run stopped, so the
+  SQL cell was not retried in a loop and no flash model was substituted.
+- **Validation boundary.** `scripts/v22_missing_cells_controller.py all --check`,
+  `scripts/v22_missing_cells.py journal --check` and
+  `scripts/build_v22_frontier_posthoc.py --check` pass on the generated outputs.
+  Those checks show controller/journal/report consistency only. No broad
+  validation of the repository is claimed here, and the incomplete SQL cell must
+  not be read as evidence about the ledger-versus-SQL contrast.
+
+Reversal clause: delete this entry and the generated post hoc report refresh as a
+series, while preserving the measurement rows and journal as historical evidence.
+Reversal does not erase or rewrite the episodes, fatal rows, quota rows, provider
+spend, timestamps or trajectory digests; does not change any registered point,
+interval, decision or status; does not complete the SQL cell; and does not perform
+any release, tag, upload, publication or pull-request action.

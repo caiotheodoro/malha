@@ -1,8 +1,15 @@
 {
  "H2v2_probe": {
-  "gate_fp_per_episode_sql": null,
-  "gate_met": false,
-  "reading": "not run / incomplete"
+  "fp_ledger": 7,
+  "fp_reduction": 0.0,
+  "fp_sql": 7,
+  "gate_fp_per_episode_sql": 1.0,
+  "gate_met": true,
+  "n_paired": 7,
+  "reading": "incomplete: fewer than 27 paired worlds; no reading",
+  "recall_drop": 0.1818,
+  "recall_ledger": 0.6364,
+  "recall_sql": 0.8182
  },
  "analysis_program": {
   "dropped": "the statements that write analysis.json and print",
@@ -31,13 +38,39 @@
    "worlds_with_fp": 21
   },
   "agent_v2_ledger+deepseek": {
-   "completion_tokens": 360388,
-   "fn": 14,
-   "fp": 23,
-   "fp_per_episode": 1.2105,
-   "mean_neutral_loss": "3752.06",
-   "mean_tool_calls": 25.53,
+   "completion_tokens": 560957,
+   "fn": 28,
+   "fp": 40,
+   "fp_per_episode": 1.3333,
+   "mean_neutral_loss": "9485.64",
+   "mean_tool_calls": 25.57,
+   "missing_seeds": [],
+   "n_worlds": 30,
+   "prompt_tokens": 7600525,
+   "recall_pooled": 0.5333,
+   "tp": 32,
+   "worlds_with_fp": 21
+  },
+  "agent_v2_sql+deepseek": {
+   "completion_tokens": 167035,
+   "fn": 2,
+   "fp": 7,
+   "fp_per_episode": 1.0,
+   "mean_neutral_loss": "916.34",
+   "mean_tool_calls": 25.43,
    "missing_seeds": [
+    615,
+    617,
+    619,
+    621,
+    623,
+    625,
+    627,
+    629,
+    631,
+    633,
+    635,
+    637,
     639,
     641,
     643,
@@ -50,14 +83,11 @@
     657,
     659
    ],
-   "n_worlds": 19,
-   "prompt_tokens": 4789622,
-   "recall_pooled": 0.6316,
-   "tp": 24,
-   "worlds_with_fp": 12
-  },
-  "agent_v2_sql+deepseek": {
-   "n_worlds": 0
+   "n_worlds": 7,
+   "prompt_tokens": 1685179,
+   "recall_pooled": 0.8182,
+   "tp": 9,
+   "worlds_with_fp": 5
   },
   "malha_rules": {
    "completion_tokens": 0,
@@ -90,72 +120,97 @@
  },
  "completeness": {
   "agent_v2_ledger+deepseek": {
-   "complete": false,
-   "ok": 19,
+   "complete": true,
+   "ok": 30,
    "planned": 30
   },
   "agent_v2_sql+deepseek": {
    "complete": false,
-   "ok": 0,
+   "ok": 7,
    "planned": 30
   }
  },
  "contrasts": {
   "F1_book4_minus_ledger_deepseek": {
    "ci95": [
-    -4922.46,
-    -591.63
+    -8978.07,
+    -1399.55
    ],
-   "complete": false,
-   "mean_diff": -2419.96,
-   "n_paired": 19,
-   "reading": "incomplete: fewer than 27 paired worlds; no reading",
+   "complete": true,
+   "mean_diff": -4415.42,
+   "n_paired": 30,
+   "reading": "negative, interval excludes 0",
    "worlds_a_gt_b": 2,
-   "worlds_a_lt_b": 15
+   "worlds_a_lt_b": 25
   },
   "F2_glmflash_fixed_minus_ledger_deepseek": {
    "ci95": [
-    -4680.23,
-    -353.64
+    -3587.59,
+    -379.57
    ],
-   "complete": false,
-   "mean_diff": -2136.69,
-   "n_paired": 19,
-   "reading": "incomplete: fewer than 27 paired worlds; no reading",
-   "worlds_a_gt_b": 3,
-   "worlds_a_lt_b": 13
+   "complete": true,
+   "mean_diff": -1785.32,
+   "n_paired": 30,
+   "reading": "negative, interval excludes 0",
+   "worlds_a_gt_b": 8,
+   "worlds_a_lt_b": 16
   },
   "H2v2_sql_minus_ledger_fp": {
-   "n_paired": 0,
-   "reading": "no paired world"
+   "ci95": [
+    -1.0,
+    1.0
+   ],
+   "complete": false,
+   "mean_diff": 0.0,
+   "n_paired": 7,
+   "reading": "incomplete: fewer than 27 paired worlds; no reading",
+   "worlds_a_gt_b": 3,
+   "worlds_a_lt_b": 2
   },
   "H2v2_sql_minus_ledger_loss": {
-   "n_paired": 0,
-   "reading": "no paired world"
+   "ci95": [
+    -514.25,
+    225.44
+   ],
+   "complete": false,
+   "mean_diff": -114.27,
+   "n_paired": 7,
+   "reading": "incomplete: fewer than 27 paired worlds; no reading",
+   "worlds_a_gt_b": 3,
+   "worlds_a_lt_b": 3
   },
   "context_malha_rules_minus_ledger_deepseek": {
    "ci95": [
-    43.94,
-    7956.79
+    633.14,
+    6874.87
    ],
-   "complete": false,
-   "mean_diff": 3779.33,
-   "n_paired": 19,
-   "reading": "incomplete: fewer than 27 paired worlds; no reading",
-   "worlds_a_gt_b": 9,
-   "worlds_a_lt_b": 8
+   "complete": true,
+   "mean_diff": 3414.73,
+   "n_paired": 30,
+   "reading": "positive, interval excludes 0",
+   "worlds_a_gt_b": 12,
+   "worlds_a_lt_b": 15
   }
  },
  "error_rows": {
   "agent_v2_ledger+deepseek": {
+   "fatal": 1,
    "quota": 9
+  },
+  "agent_v2_sql+deepseek": {
+   "fatal": 1,
+   "quota": 2
   }
  },
  "generated_by": "scripts/build_v22_frontier_posthoc.py",
  "inputs": [
   {
    "path": "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl",
-   "sha256": "5f2e07fea41960b927a06b4fb12eac2b627064c5c1b033aa1733e2395f3b8af9"
+   "sha256": "159a18b4201a734307d0e55afb19ef687dddf568f57e38a2cab057430e31c29a"
+  },
+  {
+   "path": "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_sql+deepseek/shard-00-of-02.jsonl",
+   "sha256": "c9bac71ade0669e4032793d6de4a7cb11c616db03a146b3ba669e2dcf170d79f"
   },
   {
    "path": "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl",

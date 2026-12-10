@@ -14,10 +14,10 @@ Every registered cell (H1 to H5) is complete; nothing on this page changes a reg
 | `agent/v22_subtle/noisy_scan/agent_v2_vlm+glm-flash` | 30 / 30 episodes | 0 | none | 0 | $0.00 / $0.00 | 0 | `agent/v22/noisy_scan/agent_v2_vlm+glm-flash` (n=60; same arm and noise on the regenerated pool, not the subtle slice) |
 | `agent/v22_subtle/noisy_scan/agent_v2_vlm_book4+glm-flash` | 30 / 30 episodes | 0 | none | 0 | $0.00 / $0.00 | 0 | `agent/v22/noisy_scan/agent_v2_vlm_book4+glm-flash` (n=60; same arm and noise on the regenerated pool, not the subtle slice) |
 | `agent/legacy_v2/noisy_scan/agent_v2_vlm_book4+glm-flash` | 0 / 90 episodes | 90 | none | 23,813,910 | $4.04 / $7.49 | 2 | `agent/v22/noisy_scan/agent_v2_vlm_book4+glm-flash` (n=60; same arm and noise on the regenerated pool (gen 2.2), k=1 there) |
-| `agent/v22/noisy_scan/agent_v2_ledger+deepseek` | 19 / 30 episodes | 11 | 9 quota | 2,993,128 | no list price / no list price | 1 | `agent/v22/noisy_scan/agent_v2_ledger+deepseek` (n=7; the cell's own successful rows (the first worlds in seed order)) |
-| `agent/v22/noisy_scan/agent_v2_sql+deepseek` | 0 / 30 episodes | 30 | none | 8,163,077 | no list price / no list price | 1 | `agent/v22/noisy_scan/agent_v2_ledger+deepseek` (n=7; a different variant (ledger) of the same model; weak reference) |
+| `agent/v22/noisy_scan/agent_v2_ledger+deepseek` | 30 / 30 episodes | 0 | 1 fatal, 9 quota | 0 | no list price / no list price | 0 | `agent/v22/noisy_scan/agent_v2_ledger+deepseek` (n=7; the cell's own successful rows (the first worlds in seed order)) |
+| `agent/v22/noisy_scan/agent_v2_sql+deepseek` | 7 / 30 episodes | 23 | 1 fatal, 2 quota | 6,258,359 | no list price / no list price | 1 | `agent/v22/noisy_scan/agent_v2_ledger+deepseek` (n=7; a different variant (ledger) of the same model; weak reference) |
 
-Open cells: 3. Missing: 131 agent episodes and 0 transcript requests. Estimated list price of the priced cells: $4.04 at the reference mean, $7.49 if every unit cost the reference maximum. Cells without a list price: `agent/v22/noisy_scan/agent_v2_ledger+deepseek`, `agent/v22/noisy_scan/agent_v2_sql+deepseek` (token estimate only). Prices are `TOKEN_PRICES` in `scripts/build_v2_tables.py`; the key used so far is a subscription allowance, so list price is a comparison figure, not an invoice.
+Open cells: 2. Missing: 113 agent episodes and 0 transcript requests. Estimated list price of the priced cells: $4.04 at the reference mean, $7.49 if every unit cost the reference maximum. Cells without a list price: `agent/v22/noisy_scan/agent_v2_sql+deepseek` (token estimate only). Prices are `TOKEN_PRICES` in `scripts/build_v2_tables.py`; the key used so far is a subscription allowance, so list price is a comparison figure, not an invoice.
 
 ## Provider usage window
 
@@ -30,7 +30,7 @@ The committed agent rows hold 57 quota error rows between 2026-11-30T07:15:27Z a
 
 ### What the provider last said
 
-The provider names the window it closes. Committed quota rows and probe rows carry 61 such statements (`5-hour`: 53 between 2026-11-30T07:32:16Z and 2026-11-30T07:37:45Z; `weekly`: 8 between 2026-12-01T06:57:24Z and 2026-12-02T04:29:55Z). The last one, at 2026-12-02T04:29:55Z in `results/v22/missing_cells/run_journal.jsonl`, named the `weekly` window and said it resets in 4d 19h: between 2026-12-06T23:59:00Z and 2026-12-07T00:01:00Z, the `retry-after` header of the same response in seconds, which lies inside the interval the message states, give or take 60 s for the unmeasured delay before the journal timestamp. No successful row or probe is committed after it, so the window is closed as far as the tree knows. This is the provider's statement at that moment, not a measurement of the window now: the allowance can be changed on the account. `scripts/v22_missing_cells.py window` compares the statement with the clock (exit 75 before the earliest reset) and `window --probe` asks the provider with one 1-token request per model.
+The provider names the window it closes. Committed quota rows and probe rows carry 63 such statements (`5-hour`: 53 between 2026-11-30T07:32:16Z and 2026-11-30T07:37:45Z; `monthly`: 2 between 2026-12-10T02:49:59Z and 2026-12-10T02:50:06Z; `weekly`: 8 between 2026-12-01T06:57:24Z and 2026-12-02T04:29:55Z). The last one, at 2026-12-10T02:50:06Z in `results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_sql+deepseek/shard-00-of-02.jsonl`, named the `monthly` window and said it resets in 13d 9h: between 2026-12-23T10:50:06Z and 2026-12-23T12:50:06Z, the stated duration give or take its smallest unit, because whether the message rounds is not observable. No successful row or probe is committed after it, so the window is closed as far as the tree knows. This is the provider's statement at that moment, not a measurement of the window now: the allowance can be changed on the account. `scripts/v22_missing_cells.py window` compares the statement with the clock (exit 75 before the earliest reset) and `window --probe` asks the provider with one 1-token request per model.
 
 ### Do the statements agree with each other
 
@@ -39,22 +39,22 @@ Each statement puts the reset in an interval: its time plus the stated duration,
 | window | statements | conflicting | first | last | reset between | live |
 |---|---|---|---|---|---|---|
 | `5-hour` | 53 | 0 | 2026-11-30T07:32:16Z | 2026-11-30T07:37:45Z | 2026-11-30T10:58:20Z and 2026-11-30T10:59:22Z | no |
-| `weekly` | 8 | 0 | 2026-12-01T06:57:24Z | 2026-12-02T04:29:55Z | 2026-12-06T23:59:00Z and 2026-12-07T00:01:00Z | yes |
+| `weekly` | 8 | 0 | 2026-12-01T06:57:24Z | 2026-12-02T04:29:55Z | 2026-12-06T23:59:00Z and 2026-12-07T00:01:00Z | no |
+| `monthly` | 2 | 0 | 2026-12-10T02:49:59Z | 2026-12-10T02:50:06Z | 2026-12-23T10:50:06Z and 2026-12-23T12:49:59Z | yes |
 
-The statement that binds a launch is the live episode with the latest reset: the `weekly` window, 2026-12-06T23:59:00Z to 2026-12-07T00:01:00Z. A later statement about a shorter window does not replace it. While it says the window is closed, `scripts/v22_missing_cells.py run` sends nothing and writes nothing (exit 75); `--ignore-window-statement` asks anyway, and an answered `window --probe` supersedes the statement. Agreement between statements shows that the provider counted down to one instant while it was asked. It does not show that the instant will hold: the allowance can be changed on the account.
+The statement that binds a launch is the live episode with the latest reset: the `monthly` window, 2026-12-23T10:50:06Z to 2026-12-23T12:49:59Z. A later statement about a shorter window does not replace it. While it says the window is closed, `scripts/v22_missing_cells.py run` sends nothing and writes nothing (exit 75); `--ignore-window-statement` asks anyway, and an answered `window --probe` supersedes the statement. Agreement between statements shows that the provider counted down to one instant while it was asked. It does not show that the instant will hold: the allowance can be changed on the account.
 
 ### When and how to resume
 
-The last statement puts the reset of the `weekly` window between 2026-12-06T23:59:00Z and 2026-12-07T00:01:00Z. With `WINDOW_WAIT_MAX_MIN=<minutes>` the wrapper sends no request while that statement says the window is closed for longer than the given minutes (exit 75), and otherwise waits until the later bound and then asks once. Without it the wrapper asks at once, as before.
+The last statement puts the reset of the `monthly` window between 2026-12-23T10:50:06Z and 2026-12-23T12:49:59Z. With `WINDOW_WAIT_MAX_MIN=<minutes>` the wrapper sends no request while that statement says the window is closed for longer than the given minutes (exit 75), and otherwise waits until the later bound and then asks once. Without it the wrapper asks at once, as before.
 
 | open cell | missing | status | last stop in the journal |
 |---|---|---|---|
 | `agent/legacy_v2/noisy_scan/agent_v2_vlm_book4+glm-flash` | 90 | blocked pool not reproducible by prepare | never launched by the guard |
-| `agent/v22/noisy_scan/agent_v2_ledger+deepseek` | 11 | ready | `quota` (exit 75, 2026-12-01T06:57:31Z) |
-| `agent/v22/noisy_scan/agent_v2_sql+deepseek` | 30 | ready | `failed:-15` (exit 4, 2026-12-01T03:07:46Z) |
+| `agent/v22/noisy_scan/agent_v2_sql+deepseek` | 23 | ready | `quota` (exit 75, 2026-12-10T02:50:06Z) |
 
 ```bash
-WINDOW_WAIT_MAX_MIN=<minutes> bash scripts/v22_missing_cells_cloud.sh --cells agent/v22/noisy_scan/agent_v2_ledger+deepseek,agent/v22/noisy_scan/agent_v2_sql+deepseek --max-tokens <TOKENS> --canary
+WINDOW_WAIT_MAX_MIN=<minutes> bash scripts/v22_missing_cells_cloud.sh --cells agent/v22/noisy_scan/agent_v2_sql+deepseek --max-tokens <TOKENS> --canary
 ```
 
 - The interval is the provider's statement at a past moment; the allowance can be changed on the account, and a probe is the only measurement.
@@ -62,14 +62,15 @@ WINDOW_WAIT_MAX_MIN=<minutes> bash scripts/v22_missing_cells_cloud.sh --cells ag
 
 ## Raw material behind the post hoc rows
 
-Trajectories of agent episodes are not committed (D054). Since D118 the guard writes the SHA-256 of each trajectory next to the shard. Of the 102 successful agent rows drawn post hoc, 0 have such a digest, 0 are recorded as having had no trajectory file, and 102 have no record at all, because they were drawn before the digest existed and their trajectories are not on the shared machine (D118). VLM transcripts are committed: of the 696 successful post hoc requests, 696 have a committed transcript with the same image hash. `scripts/v22_missing_cells.py provenance --verify-local` compares the trajectory files on a machine with the committed digests.
+Trajectories of agent episodes are not committed (D054). Since D118 the guard writes the SHA-256 of each trajectory next to the shard. Of the 120 successful agent rows drawn post hoc, 18 have such a digest, 0 are recorded as having had no trajectory file, and 102 have no record at all, because they were drawn before the digest existed and their trajectories are not on the shared machine (D118). VLM transcripts are committed: of the 696 successful post hoc requests, 696 have a committed transcript with the same image hash. `scripts/v22_missing_cells.py provenance --verify-local` compares the trajectory files on a machine with the committed digests.
 
 | cell | ok rows | digest | recorded absent | no record | provider error rows by class |
 |---|---|---|---|---|---|
 | `agent/v22_subtle/noisy_scan/agent_v2_fixed+glm-flash` | 30 | 0 | 0 | 30 | - |
 | `agent/v22_subtle/noisy_scan/agent_v2_vlm+glm-flash` | 30 | 0 | 0 | 30 | - |
 | `agent/v22_subtle/noisy_scan/agent_v2_vlm_book4+glm-flash` | 30 | 0 | 0 | 30 | - |
-| `agent/v22/noisy_scan/agent_v2_ledger+deepseek` | 12 | 0 | 0 | 12 | usage_window: 3 |
+| `agent/v22/noisy_scan/agent_v2_ledger+deepseek` | 23 | 11 | 0 | 12 | usage_window: 3 |
+| `agent/v22/noisy_scan/agent_v2_sql+deepseek` | 7 | 7 | 0 | 0 | usage_window: 2 |
 
 | transcript cell | ok requests | transcript matches | differs | absent | error rows by class |
 |---|---|---|---|---|---|
@@ -144,26 +145,13 @@ uv run python scripts/run_v2_ablation.py api --pool-root results/v2/pool --pool-
 uv run python scripts/run_v2_ablation.py api --pool-root results/v2/pool --pool-label legacy_v2 --seeds 501-530 --shard 2/3 --noises noisy_scan --out results/v22/missing_cells/measured/glm_agent_shards/legacy_v2/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-02-of-03.jsonl --traj-dir results/v22/traj/legacy_v2/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-02-of-03 --workers 2 --family glm-flash --variants agent_v2_vlm_book4 --episodes 3 --all-noises --quota-breaker 2
 ```
 
-### `agent/v22/noisy_scan/agent_v2_ledger+deepseek`
-
-Non-registered frontier lane (frontier_shards/SPEC.md); incomplete below its own rule, no reading drawn.
-
-- shard 0/2: 19 / 30 done, 11 pending (8 never started, 3 after a provider error, 0 after a non-provider error)
-
-```bash
-# pool, if results/v22/pool/confirmatory/noisy_scan is absent:
-#   uv run python scripts/generate_v22_pool.py generate --slice confirmatory --noise noisy_scan --workers 8
-# budget-guarded (recommended):
-uv run python scripts/v22_missing_cells.py run --cells agent/v22/noisy_scan/agent_v2_ledger+deepseek --max-tokens <TOKENS>
-# the same work without the budget guard:
-uv run python scripts/run_v2_ablation.py api --pool-root results/v22/pool/confirmatory --pool-label v22 --seeds 601-660 --shard 0/2 --noises noisy_scan --out results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl --traj-dir results/v22/frontier_traj/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02 --workers 2 --expect-gen-version 2.2 --expect-ocr-backend tesseract --family deepseek --variants agent_v2_ledger --episodes 1 --all-noises --quota-breaker 2
-```
+### `agent/v22/noisy_scan/agent_v2_ledger+deepseek`: complete
 
 ### `agent/v22/noisy_scan/agent_v2_sql+deepseek`
 
 Non-registered frontier lane (frontier_shards/SPEC.md); never started.
 
-- shard 0/2: 0 / 30 done, 30 pending (30 never started, 0 after a provider error, 0 after a non-provider error)
+- shard 0/2: 7 / 30 done, 23 pending (21 never started, 2 after a provider error, 0 after a non-provider error)
 
 ```bash
 # pool, if results/v22/pool/confirmatory/noisy_scan is absent:

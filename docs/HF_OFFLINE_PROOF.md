@@ -7,8 +7,8 @@ here can upload, and the hub in the attack rows is a model, not the hub.
 
 ## 1. The package
 
-Source commit `6f2aa60a3ccc7e952114afb36013a83fbd36ae29` (the commit `release/hf-v2.2` named when this was measured). Files in the folder: 442.
-Commit-invariant digest: `d0e8c51339f6764dd63ee8e489e791dfba421da6264d03157021469b661fb364`.
+Source commit `292626bbfedea6aee38e175a76e32bbef5f2ed42` (the commit `release/hf-v2.2` named when this was measured). Files in the folder: 442.
+Commit-invariant digest: `ffcb4d871332dbe1c41d47667c352756d0e6497520f7f981287de0ae854567d3`.
 
 Independent audit: none of these checks calls `verify` of the builder.
 
@@ -23,10 +23,10 @@ Independent audit: none of these checks calls `verify` of the builder.
 | the gzip program accepts every archive | yes | {"n_archives": 7} |
 | gzip headers carry no time and no file name | yes |  |
 | bundle members are sorted by path, each path is in one bundle, all under one prefix | yes | {"n_bundles": 6, "n_members": 8289} |
-| bundle members have one mtime and no owner | yes | {"member_mtime": [1796849994]} |
+| bundle members have one mtime and no owner | yes | {"member_mtime": [1796877175]} |
 | FILES.sha256 is the sha256 of every regular bundle member | yes | {"n_lines": 8287} |
 | every loose copy equals the bundle member of the same path | yes | {"n_loose": 426} |
-| the bundles hold the tree of the source commit, blob for blob and mode for mode | yes | {"commit": "6f2aa60a3ccc7e952114afb36013a83fbd36ae29", "excluded_prefix": "release/", "n_tracked": 8289} |
+| the bundles hold the tree of the source commit, blob for blob and mode for mode | yes | {"commit": "292626bbfedea6aee38e175a76e32bbef5f2ed42", "excluded_prefix": "release/", "n_tracked": 8289} |
 | the member mtime is the committer time and the manifest names the commit's tree | yes |  |
 | every loose copy is the git blob of its path at the source commit | yes | {"n_loose": 426} |
 | snapshot members that are tracked paths equal the commit's blobs | yes | {"members_that_are_not_tracked_paths": ["malha-v2.2-slim/RELEASE_MANIFEST.json"], "n_members": 4156} |

@@ -151,6 +151,13 @@ PROOF_DOWNSTREAM = (
     # input, closure layer, validation receipt or owner authorization.
     "results/release/w27_exactfinalhead_preflight_ancestorlag.json",
     "docs/W27_EXACTFINALHEAD_PREFLIGHT_ANCESTORLAG.md",
+    # D386: the wave-29 owner decision packets byte-pin the release index and
+    # publication package they keep undecided. They are downstream evidence of
+    # the proof layer, not source input, a closure layer, a validation receipt
+    # or owner authorization.
+    "results/v29_owner_decision_packets/DECISION_PACKETS.json",
+    "results/v29_owner_decision_packets/README.md",
+    "docs/W29_OWNER_DECISION_PACKETS.md",
     # D385: the D369 follower chain is downstream evidence of the proof layer.
     # Its byte-pinned followers cannot be source inputs: they can be current only
     # after the proof they pin exists. They remain inside the CI content hash.

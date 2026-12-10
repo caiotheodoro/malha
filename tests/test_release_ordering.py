@@ -192,6 +192,13 @@ def test_every_d369_follower_output_is_release_derived_downstream_evidence():
     assert "results/d369_follower_fixedpoint/FIXEDPOINT.json" in ro.PROOF_DOWNSTREAM
 
 
+def test_every_w29_owner_packet_output_is_release_derived_downstream_evidence():
+    import w29_owner_decision_packets as packets
+
+    outputs = {packets.REPORT_REL, packets.DOC_REL, packets.README_REL}
+    assert outputs - set(ro.PROOF_DOWNSTREAM) == set()
+
+
 def test_an_index_rebuilt_from_a_later_commit_is_not_covered_by_the_older_receipts(closed):
     repo, _src = closed
     write(repo, "docs/x.md", "source, edited\n")

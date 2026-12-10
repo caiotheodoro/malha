@@ -28912,3 +28912,61 @@ registries. Reversal does not erase or rewrite the red CI receipt of
 focused test results; does not close or validate a wave; does not execute
 reproduction or an experiment; does not make an owner decision; and does not
 perform a release, tag, upload, publication or pull-request action.
+
+## D386 — wave-29 release-derived cascade repair — POST HOC: exact red validation is recorded and the wave-29 owner packets are release-derived downstream evidence (2026-12-10)
+
+Post-freeze integration-repair entry. No frozen file is edited: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`
+and no sealed result input. No agent episode was run or rescored, no provider or
+model was called, no owner decision, human adjudication, attestation,
+external-evidence capture, tag, upload, publication, arXiv submission or pull
+request was made, and no registered point, interval, decision or scientific
+status changes. This entry does not close wave 17, wave 28, wave 29, release
+ordering, reproduction debt, third-party or independent-operator replication
+debt, owner evidence debt or false-positive adjudication debt.
+
+- **Completed red facts.** Hosted run `48478409529` of
+  `c6e379fc077cf7cfe0d0d5708bd11a3833b9864e` completed with both fresh-clone
+  jobs failed. Its test surface failed ten tests: four in
+  `tests/test_publication_evidence_package.py`, one committed-model test in
+  `tests/test_release_ci_openlayer_model.py`, two in
+  `tests/test_revenue_field_execution_deepening.py`, one in
+  `tests/test_w27_exactfinalhead_preflight_ancestorlag.py`, and two in
+  `tests/test_w29_owner_decision_packets.py`. A local full-tier validation of the
+  same commit also completed red: 3,540 passed and 16 failed. In addition to the
+  hosted surface it failed local frozen-base advancement, two reproduction-pool
+  container scratch tests, two third-party execution-proof scratch tests and the
+  live open-layer probe test; those additional local facts are not hidden and are
+  not recolored as hosted facts. The local receipt bytes are preserved outside
+  the active receipt slot rather than used to credit the slot.
+- **Root cause and classification repair.** After D385, the release index,
+  paper preflight, cross-gzip receipt and offline proof were refreshed, but the
+  downstream generated followers that byte-pin those artifacts were not all
+  regenerated. The wave-29 owner decision packets are such followers: they pin
+  the release index and publication package they keep undecided. Their outputs
+  were missing from `PROOF_DOWNSTREAM`, so the release-order model undercounted
+  necessary post-proof movement. They are now classified as release-derived
+  downstream evidence. This does not make them source input, a closure layer,
+  a validation receipt, owner authorization or a release claim.
+- **Repair boundary.** Only owning programs may regenerate the stale artifacts:
+  the revenue-field cascade fixed-point runner, the publication evidence package
+  builder, the wave-27 residual builder, the wave-29 owner-packet builder and
+  the release-CI open-layer model writer. No generated hash is edited by hand,
+  no red receipt is overwritten or moved into a slot, no gate is weakened and no
+  scientific input is changed.
+- **Validation stance.** Before this entry was appended, the new release-order
+  registry control was written but the downstream cascade was intentionally not
+  yet regenerated. This entry therefore claims no validation of the pre-entry
+  tree, this repair commit or any descendant. The downstream cascade must be
+  regenerated after this entry, focused byte-current tests must pass, and exact
+  full validation of the final repair head remains owed before release ordering
+  can advance beyond its present open CI layer.
+
+Reversal clause: delete this entry, remove the wave-29 owner-packet outputs from
+`PROOF_DOWNSTREAM`, and remove the release-order test that couples that registry
+to the packet builder. Reversal does not erase or rewrite hosted run
+`48478409529`, the completed local red validation of
+`c6e379fc077cf7cfe0d0d5708bd11a3833b9864e`, prior generated fixed-point runs or
+focused test results; does not close or validate a wave; does not execute
+reproduction or an experiment; does not make an owner decision; and does not
+perform a release, tag, upload, publication or pull-request action.

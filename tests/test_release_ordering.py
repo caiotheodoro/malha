@@ -199,6 +199,19 @@ def test_every_w29_owner_packet_output_is_release_derived_downstream_evidence():
     assert outputs - set(ro.PROOF_DOWNSTREAM) == set()
 
 
+def test_release_dependent_audit_outputs_are_release_derived_downstream_evidence():
+    import w19_ready_verifier_audit as w19
+    import w29_releaseordering_wave16_receipts_endgame as w29
+
+    outputs = {
+        w19.RECORD,
+        w19.DOC,
+        str(w29.PACKET.relative_to(w29.ROOT)),
+        str(w29.NOTE.relative_to(w29.ROOT)),
+    }
+    assert outputs - set(ro.PROOF_DOWNSTREAM) == set()
+
+
 def test_an_index_rebuilt_from_a_later_commit_is_not_covered_by_the_older_receipts(closed):
     repo, _src = closed
     write(repo, "docs/x.md", "source, edited\n")

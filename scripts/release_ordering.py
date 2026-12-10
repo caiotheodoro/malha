@@ -176,6 +176,14 @@ PROOF_DOWNSTREAM = (
     "results/v28_owner_fp_externaldecision_preconditions/OPERATOR_PRECONDITION_CHECKS.sh",
     "results/v28_owner_fp_externaldecision_preconditions/README.md",
     "docs/OWNER_FP_EXTERNALDECISION_PRECONDITIONS.md",
+    # D387: the wave-19 audit and the wave-29 release-ordering endgame packet
+    # byte-pin or read the release index, proof layer, open-layer model or closure
+    # artifacts they audit. They are downstream evidence of those artifacts, not
+    # source input, a closure layer, a validation receipt or owner authorization.
+    "results/audit/w19_ready_verifier/AUDIT.json",
+    "results/audit/w19_ready_verifier/AUDIT.md",
+    "results/release_ordering_endgame/W29_WAVE16_RECEIPTS_PACKET.json",
+    "results/release_ordering_endgame/W29_WAVE16_RECEIPTS_PACKET.md",
 )
 # These files are release-derived evidence, not a D107 layer and not source. They
 # are regenerated after the proof layer and before the CI receipts; their own byte

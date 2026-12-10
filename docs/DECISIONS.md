@@ -28970,3 +28970,60 @@ to the packet builder. Reversal does not erase or rewrite hosted run
 focused test results; does not close or validate a wave; does not execute
 reproduction or an experiment; does not make an owner decision; and does not
 perform a release, tag, upload, publication or pull-request action.
+
+## D387 — wave-29 release-order circularity repair — POST HOC: release-dependent audit/endgame outputs are downstream evidence (2026-12-10)
+
+Post-freeze integration-repair entry. No frozen file is edited: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`
+and no sealed result input. No agent episode was run or rescored, no provider or
+model was called, no owner decision, human adjudication, attestation,
+external-evidence capture, tag, upload, publication, arXiv submission or pull
+request was made, and no registered point, interval, decision or scientific
+status changes. This entry does not close wave 17, wave 28, wave 29, release
+ordering, reproduction debt, third-party or independent-operator replication
+debt, owner evidence debt or false-positive adjudication debt.
+
+- **Completed red facts.** Hosted run `48506154228` of
+  `fd620e64d49ffbb1a2593dd81e853520572f71d3` is red evidence: its fresh-clone
+  job completed failure, while the extended fresh-clone job was still running
+  when this entry was written. The failed test was
+  `tests.test_release_ci_openlayer_model::test_probe_is_machine_readable_and_separates_live_state_from_committed_model`.
+  The same failure was reproduced locally in focus. The probe state was
+  `stale_source_restart_at_index`, not `open_at_ci`; the two paths it counted as
+  source movement were `results/audit/w19_ready_verifier/AUDIT.json` and
+  `results/release_ordering_endgame/W29_WAVE16_RECEIPTS_PACKET.json`. A separate
+  local full validation of the same head completed its pytest step red with the
+  same named failure before the later reproduction step was interrupted; because
+  the whole validation did not complete, it is not a validation receipt, but the
+  completed red pytest-step evidence is preserved outside the tree and is not
+  hidden or recolored.
+- **Root cause and classification repair.** The wave-19 audit reads or byte-pins
+  the release index, upload plan, builder cascade and offline proof it audits.
+  The wave-29 release-ordering endgame packet reads the open-layer model,
+  closure artifacts and the ordered release repair sequence. Their generated
+  outputs therefore cannot be release-source inputs: regenerating them after the
+  artifacts they audit would otherwise make the D107 order circular. They are
+  now classified as release-derived downstream evidence. This does not make
+  them a closure layer, a validation receipt, owner authorization or a release
+  claim, and it does not hide their movement from the CI content hash.
+- **Control.** `tests/test_release_ordering.py` now requires the outputs of
+  `scripts/w19_ready_verifier_audit.py` and
+  `scripts/w29_releaseordering_wave16_receipts_endgame.py` to be named in
+  `PROOF_DOWNSTREAM`. Before this entry was appended, that new control and the
+  two existing downstream-registry controls passed: 3 tests, 0 failures. That
+  is focused evidence only, not validation of this tree.
+- **Validation boundary.** Appending this entry and changing
+  `scripts/release_ordering.py` are source movement. The release index, paper
+  preflight, cross-gzip receipt, offline proof, downstream fixed point and exact
+  validation must all be refreshed in the lawful order before any green claim.
+  Release ordering remains open; owner decisions, external reproduction,
+  publication and all human/external evidence remain open.
+
+Reversal clause: delete this entry, remove the wave-19 audit and wave-29
+release-ordering endgame outputs added to `PROOF_DOWNSTREAM`, and remove the
+release-order test that couples the registry to those owning scripts. Reversal
+does not erase or rewrite hosted run `48506154228`, the focused local
+reproduction of its open-layer failure, the interrupted local validation or
+prior generated fixed-point runs; does not close or validate a wave; does not
+execute reproduction or an experiment; does not make an owner decision; and does
+not perform a release, tag, upload, publication or pull-request action.

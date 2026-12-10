@@ -28818,7 +28818,7 @@ validate a wave; does not execute reproduction or an experiment; does not make
 an owner decision; and does not perform a release, tag, upload, publication or
 pull-request action.
 
-## D385 — wave-29 integration repair continuation — POST HOC: the generated cascade is returned to its owning fixed points and release freshness now reads open-at-CI, with exact validation still owed (2026-12-10)
+## D384 — wave-29 integration repair continuation — POST HOC: the generated cascade is returned to its owning fixed points and release freshness now reads open-at-CI, with exact validation still owed (2026-12-10)
 
 Post-freeze integration-repair entry. No frozen file is edited: nothing under
 `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`

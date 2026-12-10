@@ -1066,7 +1066,7 @@
    "path": "results/release/hf_builder_cascade.json",
    "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
    "schema": "malha-hf-builder-cascade/1",
-   "sha256": "4d9873a84ab8ae2015af1ab4529374c03e91cb2a91838a5b1985a8df5ecbf34c"
+   "sha256": "5104096da1b563d67d4bc14e5f9ac86ba460c234479af81f8d28007a76775c1c"
   },
   "owner_decision_execution_dossier": {
    "bytes": 233838,
@@ -1111,7 +1111,7 @@
    "path": "results/release/publication_evidence_package.json",
    "pin_meaning": "byte pin of the committed upstream generated artifact read by this binder",
    "schema": "malha-publication-evidence-package/1",
-   "sha256": "670e5897b3c457363d52190f29cdf42b56f73388e2519bd650b86b39f49b5b9c"
+   "sha256": "04cac5da2ba6509b0cac077cf78add397334d20ff9edaf0c19d8edaea4d95619"
   }
  },
  "verification": {

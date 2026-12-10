@@ -953,11 +953,11 @@
      ],
      "post_hoc_error_rows": 3,
      "post_hoc_file": {
-      "bytes": 21911,
+      "bytes": 21875,
       "exists": true,
       "path": "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_sql+deepseek/shard-00-of-02.jsonl",
       "rows": 10,
-      "sha256": "c9bac71ade0669e4032793d6de4a7cb11c616db03a146b3ba669e2dcf170d79f"
+      "sha256": "c93e9e716237ea290c18eb9d13a9d37b45809c32412c65803e5876b7726c53db"
      },
      "post_hoc_ok_row_sha256": [
       "151595ab51a6d1ba2b9ba1388d44f5410eb18b2c553a3eea1ba05733dd68f746",

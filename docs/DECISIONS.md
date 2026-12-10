@@ -28883,3 +28883,56 @@ Reversal does not erase or rewrite the episodes, fatal rows, quota rows, provide
 spend, timestamps or trajectory digests; does not change any registered point,
 interval, decision or status; does not complete the SQL cell; and does not perform
 any release, tag, upload, publication or pull-request action.
+
+## D385 — frontier error-mode decomposition — POST HOC: class-level failure surfaces are machine-readable without changing any registered reading (2026-12-10)
+
+Post-freeze analysis entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`. No sealed
+result input is edited and no measurement row is added, removed or reordered.
+Before this entry was written, the established D055 hygiene scrub redacted two
+provider workspace identifiers inside quota error strings of the post hoc
+SQL+deepseek shard and repinned the dependent digests; the rows, outcomes,
+token counts and timestamps were otherwise unchanged. No model is called, and
+no table, macro or sentence of the paper or the README cites this
+decomposition. Numbers are not repeated here; they are in the generated files
+named below. Nothing here is a registered reading.
+
+- **What is added.** `scripts/build_v22_frontier_error_modes.py` writes
+  `results/v22/missing_cells/FRONTIER_ERROR_MODES.json` and
+  `docs/V22_MISSING_CELLS_FRONTIER_ERROR_MODES.md`. It selects the same
+  one-episode frontier worlds as the post hoc report, applies the repository
+  scorer's non-strict class+anchor partition to the committed rows, and reports
+  recall by injected defect class, false positives by claimed class, fixed
+  false-positive rework loss, and mechanical examples of dominant false-positive
+  classes. The artifact's control requires the recomputed TP/FP/FN partition of
+  every selected row to equal the partition stored in that row; any mismatch is
+  carried as a problem rather than hidden.
+- **Boundary of the result.** The decomposition shows mechanical failure
+  surfaces only. In particular it separates the dominant agent false-positive
+  classes from scan-class recall gaps and deterministic-rule false positives so
+  later refinement lanes can be aimed at measured residuals. A mechanical false
+  positive is not yet an audit verdict: it may still be a true statement about
+  synthetic texture, and the blind human-audit machinery remains the deciding
+  path. The SQL+deepseek cell remains incomplete; its rows are descriptive only
+  and support no ledger-versus-SQL or H2 reading.
+- **Validation boundary.** Before this entry was committed,
+  `uv run pytest -q tests/test_v22_frontier_error_modes.py tests/test_v22_frontier_posthoc.py tests/test_v22_missing_cells.py`
+  passed 45 tests, and Ruff check/format of the new script and test passed.
+  After the hygiene scrub and dependent digest repinning,
+  `scripts/build_v22_frontier_posthoc.py --check`,
+  `scripts/v22_missing_cells_controller.py all --check` and
+  `scripts/scrub_provider_ids.py --check` pass. Those checks show
+  generated-artifact consistency, input hashing, scorer-control consistency,
+  controller/journal consistency, privacy hygiene and lint only. No broad
+  validation of the repository is claimed, no human false-positive audit is
+  created, and no registered point, interval, decision or status changes.
+
+Reversal clause: delete this entry, `scripts/build_v22_frontier_error_modes.py`,
+`tests/test_v22_frontier_error_modes.py`,
+`results/v22/missing_cells/FRONTIER_ERROR_MODES.json` and
+`docs/V22_MISSING_CELLS_FRONTIER_ERROR_MODES.md` as a series. Reversal does not
+erase any measurement row or reverse the D055 privacy redaction, does not
+decide whether any mechanical false positive is a false accusation, does not
+complete the SQL cell, does not change any registered point, interval, decision
+or status, and does not perform any release, tag, upload, publication or
+pull-request action.

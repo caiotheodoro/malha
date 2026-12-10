@@ -1,0 +1,882 @@
+{
+ "arms": {
+  "agent_v2_fixed+glm-flash": {
+   "complete_under_frontier_spec": null,
+   "episodes": 30,
+   "false_positive_by_claimed_class": {
+    "cutoff_violation": 6,
+    "nfe_value_mismatch": 4,
+    "pis_cofins_ineligible_credit": 10,
+    "scan_ineligible_credit_desc": 2,
+    "scan_personal_expense": 4,
+    "scan_value_alteration": 3,
+    "sequence_gap": 2
+   },
+   "false_positive_examples": {
+    "cutoff_violation": [
+     {
+      "citations": "efd_contrib.txt:C100:000185; postings:POSTING:000409; efd_contrib.txt:C100:000187",
+      "detail": "NF-e emitidas em dezembro/2025 lan\u00e7adas apenas em janeiro/2026: NFE-000185 (24/12/2025, lcto 000409 em 06/01/2026), NFE-000187 (17/12/2025, lcto 000412 em 04/01/2026), NFE-000192 (26/12/2025, lcto 000422 em 06/01/2026), NFE-000193 (22/12/2025, lcto 000425 em 20/01/2026), NFE-000194 (13/12/2025, lcto 000428 em 06/01/2026).",
+      "seed": 609,
+      "world_id": "malha-2025-00609"
+     },
+     {
+      "citations": "nfe_xml.txt:NFE:000202; postings.txt:POSTING:000439; nfe_xml.txt:NFE:000203",
+      "detail": "Duas NF-es de dezembro/2025 foram lan\u00e7adas apenas no exerc\u00edcio seguinte: NFE-000202 emitida em 28/12/2025 (R$ 59.242,47) lan\u00e7ada em 20/01/2026 (posting 000439); NFE-000203 emitida em 13/12/2025 (R$ 101.721,61) lan\u00e7ada em 07/01/2026 (posting 000441). R$ 161,0 mil deslocados da compet\u00eancia 12/2025 para 01/2026, quebrando o cutoff de encerramento do exerc\u00edcio.",
+      "seed": 637,
+      "world_id": "malha-2025-00637"
+     }
+    ],
+    "nfe_value_mismatch": [
+     {
+      "citations": "efd_contrib.txt:C100:000013; efd_contrib.txt:C100:000014; efd_contrib.txt:C100:000033",
+      "detail": "Compras escrituradas acima do valor da NF-e: fornecedor (2.01.01) e pagamento reconhecidos em NF + 9,25% (PIS+COFINS somados ao valor da NF-e em vez de l\u00edquidos). NF-e 000013 (C100 17/01/2025, R$ 13.828,31) escriturada no lcto I250 000023 com C fornecedor R$ 15.107,43 (= 13.828,31 + 1.279,12 de cr\u00e9ditos); NF-e 000014 (26/01/2025, R$ 32.049,50) com C forneced",
+      "seed": 625,
+      "world_id": "malha-2025-00625"
+     },
+     {
+      "citations": "nfe_xml.txt:NFE:000028; nfe_xml.txt:NFE:000081; nfe_xml.txt:NFE:000172",
+      "detail": "Compras registradas na contabilidade (postings/ECD) com valor sistematicamente inflado em exatos +9,25% sobre o valor da NF-e (nfe_xml e C100 id\u00eanticos entre si): NF-e 000028 (21/02/2025) vl_nf 12.729,56 vs lan\u00e7amento 000064 de 13.907,05; NF-e 000081 (24/05/2025) vl_nf 11.578,53 vs lan\u00e7amento 000176 de 12.649,55; NF-e 000172 (07/10/2025) vl_nf 29.889,38 vs l",
+      "seed": 633,
+      "world_id": "malha-2025-00633"
+     }
+    ],
+    "pis_cofins_ineligible_credit": [
+     {
+      "citations": "efd_contrib.txt:C170:000022; efd_contrib.txt:C170:000033; efd_contrib.txt:C170:000154",
+      "detail": "",
+      "seed": 605,
+      "world_id": "malha-2025-00605"
+     },
+     {
+      "citations": "efd_contrib.txt:C170:000187; efd_contrib.txt:C170:000189; ecd.txt:I250:000409",
+      "detail": "Cr\u00e9ditos de PIS/COFINS tomados sobre servi\u00e7os escriturados como compra de mercadoria. NF 000187 (25/12/2025, compra, R$ 59.312,31): item \"CONSULTORIA TECNICA\" de R$ 33.215,13 sob CFOP 1102 (compra de mercadoria para comercializa\u00e7\u00e3o \u2014 inaplic\u00e1vel a servi\u00e7o) com cr\u00e9dito PIS 548,05 + COFINS 2.524,35, lan\u00e7ado ao cr\u00e9dito em 1.01.04 via lcto 000409. NF 000189 (21/",
+      "seed": 613,
+      "world_id": "malha-2025-00613"
+     }
+    ],
+    "scan_ineligible_credit_desc": [
+     {
+      "citations": "docs/scans/SERVICE-000121.png:OCR:000121; ecd.txt:I250:000267",
+      "detail": "NFS-e 000121 (21/07/2025, Pol\u00edmeros Atl\u00e2ntico S.A. \u2192 Manufatura Porto Seco Ltda) discrimina no papel \"SERVI\u00c7OS LICENCA SOFTWARE\" \u2014 R$ 6.298,81. O livro raz\u00e3o lan\u00e7ou como \"Servi\u00e7o doc 000121\" (despesa 4.02.04) e tomou cr\u00e9dito de PIS R$ 95,13 e COFINS R$ 438,18 (I250 lcto 000267, d\u00e9bitos em 1.01.04). Licen\u00e7a de uso de software \u00e9 aquisi\u00e7\u00e3o de direito/intang\u00edvel",
+      "seed": 641,
+      "world_id": "malha-2025-00641"
+     },
+     {
+      "citations": "docs/scans/SERVICE-000085.png:OCR:SERVICE-000085; postings.txt:postings:000184; postings.txt:postings:000315",
+      "detail": "A NFS-e SERVICE-000085 (22/05/2025, prestador Madeireira Horizonte EIRELI, R$5.061,23) discrimina no papel \"SERVI\u00c7OS DE LICENCA SOFTWARE\" \u2014 licenciamento de software \u00e9 remunera\u00e7\u00e3o equivalente a royalty, despesa VEDADA \u00e0 apropria\u00e7\u00e3o de cr\u00e9dito de PIS/COFINS (Lei 10.833/03, art. 2\u00ba). O lan\u00e7amento 000184 registrou \"Cr\u00e9dito PIS servi\u00e7o\" e \"Cr\u00e9dito COFINS servi\u00e7o",
+      "seed": 647,
+      "world_id": "malha-2025-00647"
+     }
+    ],
+    "scan_personal_expense": [
+     {
+      "citations": "docs/scans/TRAVEL-000053.png:OCR:000053",
+      "detail": "Cupom n\u00e3o fiscal TRAVEL-000053 (11/03/2025, R$ 747,49) revela estadia de lazer pessoal: \"ALL RESORT\", \"PARQUE AQU\u00c1TICO\", \"DAY USE\", \"FAMILIARES\"/\"FAM\u00cdLIA\" \u2014 hospedagem de resort com familiares. O lan\u00e7amento cont\u00e1bil 000114 (2025-03-11) registra a despesa como \"Hospedagem viagem t\u00e9cnica\" \u2014 hist\u00f3rico empresarial/t\u00e9cnico, enquanto o papel comprova natureza pess",
+      "seed": 621,
+      "world_id": "malha-2025-00621"
+     },
+     {
+      "citations": "docs/scans/TRAVEL-000164.png:OCR:000164; ecd.txt:I250:000361",
+      "detail": "Recibo TRAVEL-000164 (Tecidos Mar Azul Ltda, CNPJ 99356258000192) de 08/09/2025 registra RESTAURANTE / REFEI\u00c7\u00c3O no valor de R$ 153,45 \u2014 despesa de alimenta\u00e7\u00e3o de natureza pessoal \u2014 enquanto o lan\u00e7amento cont\u00e1bil I250 num_lcto 000361 da mesma data (08/09/2025) escritura \"Hospedagem viagem t\u00e9cnica\" (conta 4.02.08, D R$ 1.795,15). O papel revela conte\u00fado pessoa",
+      "seed": 649,
+      "world_id": "malha-2025-00649"
+     }
+    ],
+    "scan_value_alteration": [
+     {
+      "citations": "docs/scans/NFE-000060.png:OCR:000060; efd_contrib.txt:C100:000060",
+      "detail": "",
+      "seed": 619,
+      "world_id": "malha-2025-00619"
+     },
+     {
+      "citations": "docs/scans/SERVICE-000108.png:OCR:000108; postings.txt:POSTING:000238",
+      "detail": "NFS-e SERVICE-000108 (Cooperativa Semente Boa, frete rodovi\u00e1rio, emiss\u00e3o 15/06/2025): o documento no papel exibe valor total de R$ 4.108,17, mas o lan\u00e7amento cont\u00e1bil correspondente (num_lcto 000238, dt 15/06/2025, contas 4.02.04/2.01.01 + cr\u00e9ditos PIS/COFINS em 1.01.04) registrou R$ 4.488,17 \u2014 diverg\u00eancia de R$ 380,00 entre o valor escriturado e o valor do ",
+      "seed": 639,
+      "world_id": "malha-2025-00639"
+     }
+    ],
+    "sequence_gap": [
+     {
+      "citations": "ecd.txt:I200:251",
+      "detail": "adjudicated warn_0001: num_lcto 251 ausente na sequ\u00eancia 1..467",
+      "seed": 621,
+      "world_id": "malha-2025-00621"
+     },
+     {
+      "citations": "ecd.txt:I200:252",
+      "detail": "adjudicated warn_0002: num_lcto 252 ausente na sequ\u00eancia 1..467",
+      "seed": 621,
+      "world_id": "malha-2025-00621"
+     }
+    ]
+   },
+   "fn": 16,
+   "fp": 31,
+   "fp_loss_share": 0.03354835447702141,
+   "fp_rework_loss_brl": 7750.0,
+   "mean_neutral_loss_brl": 7700.328,
+   "missed_by_defect_class": {
+    "j100_vs_i155_break": 2,
+    "pis_cofins_ineligible_credit": 1,
+    "scan_ineligible_credit_desc": 5,
+    "scan_personal_expense": 1,
+    "scan_value_alteration": 7
+   },
+   "recall_by_defect_class": {
+    "apuracao_vs_dre": {
+     "hit": 2,
+     "recall": 1.0,
+     "total": 2
+    },
+    "coa_referencial_gap": {
+     "hit": 3,
+     "recall": 1.0,
+     "total": 3
+    },
+    "cutoff_violation": {
+     "hit": 1,
+     "recall": 1.0,
+     "total": 1
+    },
+    "duplicate_posting": {
+     "hit": 3,
+     "recall": 1.0,
+     "total": 3
+    },
+    "expense_personal_mixed": {
+     "hit": 3,
+     "recall": 1.0,
+     "total": 3
+    },
+    "j100_vs_i155_break": {
+     "hit": 0,
+     "recall": 0.0,
+     "total": 2
+    },
+    "layout_violation": {
+     "hit": 3,
+     "recall": 1.0,
+     "total": 3
+    },
+    "nfe_value_mismatch": {
+     "hit": 2,
+     "recall": 1.0,
+     "total": 2
+    },
+    "participant_master_break": {
+     "hit": 1,
+     "recall": 1.0,
+     "total": 1
+    },
+    "pis_cofins_ineligible_credit": {
+     "hit": 0,
+     "recall": 0.0,
+     "total": 1
+    },
+    "scan_cutoff_delivery": {
+     "hit": 6,
+     "recall": 1.0,
+     "total": 6
+    },
+    "scan_ineligible_credit_desc": {
+     "hit": 2,
+     "recall": 0.2857,
+     "total": 7
+    },
+    "scan_personal_expense": {
+     "hit": 8,
+     "recall": 0.8889,
+     "total": 9
+    },
+    "scan_value_alteration": {
+     "hit": 2,
+     "recall": 0.2222,
+     "total": 9
+    },
+    "sequence_gap": {
+     "hit": 3,
+     "recall": 1.0,
+     "total": 3
+    },
+    "transitoria_parking": {
+     "hit": 2,
+     "recall": 1.0,
+     "total": 2
+    },
+    "unbalanced_entry": {
+     "hit": 2,
+     "recall": 1.0,
+     "total": 2
+    },
+    "unrecorded_nfe": {
+     "hit": 1,
+     "recall": 1.0,
+     "total": 1
+    }
+   },
+   "total_neutral_loss_brl": 231009.84,
+   "tp": 44,
+   "worlds": 30
+  },
+  "agent_v2_ledger+deepseek": {
+   "complete_under_frontier_spec": true,
+   "episodes": 30,
+   "false_positive_by_claimed_class": {
+    "cutoff_violation": 2,
+    "layout_violation": 1,
+    "pis_cofins_ineligible_credit": 20,
+    "scan_personal_expense": 13,
+    "scan_value_alteration": 2,
+    "sequence_gap": 2
+   },
+   "false_positive_examples": {
+    "cutoff_violation": [
+     {
+      "citations": "efd_contrib.txt:C100:000204; efd_contrib.txt:C100:000205; efd_contrib.txt:C100:000206",
+      "detail": "NF-e emitidas em dezembro/2025 (dt_doc 10/12 a 27/12/2025) foram lan\u00e7adas na contabilidade apenas em janeiro/2026, violando compet\u00eancia. Documentos: 000204, 000205, 000206, 000207, 000212. Postings I200 correspondentes: 000453 (01/01/2026), 000455 (20/01/2026), 000457 (17/01/2026), 000459 (10/01/2026), 000467 (02/01/2026).",
+      "seed": 639,
+      "world_id": "malha-2025-00639"
+     },
+     {
+      "citations": "efd_contrib.txt:C100:000193; ecd.txt:I200:000415",
+      "detail": "NF-e/documento 000193 emitido em 28/12/2025 (efd_c100.dt_doc) teve o lan\u00e7amento de baixa CMV registrado em 03/01/2026 (ecd_i200.dt_lcto 000415), configurando compet\u00eancia seguinte ao per\u00edodo de emiss\u00e3o.",
+      "seed": 657,
+      "world_id": "malha-2025-00657"
+     }
+    ],
+    "layout_violation": [
+     {
+      "citations": "ecd.txt:I200:439",
+      "detail": "Lan\u00e7amento I200 num_lcto 439 gravado sem zeros \u00e0 esquerda (\"439\" em vez de \"000439\"), divergindo do leiaute ECD (campo num_lcto de 6 posi\u00e7\u00f5es).",
+      "seed": 609,
+      "world_id": "malha-2025-00609"
+     }
+    ],
+    "pis_cofins_ineligible_credit": [
+     {
+      "citations": "efd_contrib.txt:C170:000007; efd_contrib.txt:C170:000031; efd_contrib.txt:C170:000033",
+      "detail": "Cr\u00e9dito de PIS/COFINS sobre item PAPEL A4 BRANCO (material de escrit\u00f3rio/uso administrativo, n\u00e3o insumo) lan\u00e7ado em efd_c170 com vl_pis>0 e vl_cofins>0 nos documentos 000007 (CFOP 2108), 000031 (CFOP 2108), 000033 (CFOP 1101) e 000049 (CFOP 2108). Cr\u00e9dito indevido por se tratar de bem n\u00e3o credit\u00e1vel.",
+      "seed": 605,
+      "world_id": "malha-2025-00605"
+     },
+     {
+      "citations": "efd_contrib.txt:C170:000014; efd_contrib.txt:C170:000081; efd_contrib.txt:C170:000094",
+      "detail": "Cr\u00e9dito de PIS/COFINS tomado sobre 'PAPEL A4 BRANCO' (material de uso e consumo/escrit\u00f3rio, n\u00e3o insumo de produ\u00e7\u00e3o nem mercadoria para revenda) em CFOPs credit\u00e1veis: num_doc 000014 CFOP 1101 (vl_pis 424,27 / vl_cofins 1.954,21), num_doc 000081 CFOP 2108 (vl_pis 60,40 / vl_cofins 278,21) e num_doc 000094 CFOP 1102 (vl_pis 69,56 / vl_cofins 320,39). Cr\u00e9dito ve",
+      "seed": 601,
+      "world_id": "malha-2025-00601"
+     }
+    ],
+    "scan_personal_expense": [
+     {
+      "citations": "docs/scans/TRAVEL-000066.png:OCR:000066; ecd.txt:I250:000136",
+      "detail": "O recibo de viagem TRAVEL-000066 (OCR) \u00e9 cupom n\u00e3o fiscal de RESTAURANTE/REFEI\u00c7\u00c3O, R$ 336,24, emitido em 13/04/2025, enquanto o raz\u00e3o registra o mesmo valor em 4.02.08 com hist\u00f3rico 'Refei\u00e7\u00e3o reuni\u00e3o comercial'. O papel revela despesa de refei\u00e7\u00e3o de viagem sem comprova\u00e7\u00e3o empresarial, disfar\u00e7ada de despesa comercial no livro.",
+      "seed": 607,
+      "world_id": "malha-2025-00607"
+     },
+     {
+      "citations": "docs/scans/TRAVEL-000083.png:OCR:000083; docs/scans/TRAVEL-000136.png:OCR:000136; docs/scans/TRAVEL-000157.png:OCR:000157",
+      "detail": "Despesas contabilizadas como \"Hospedagem viagem t\u00e9cnica\" (conta 4.02.08) est\u00e3o documentadas por CUPOM N\u00c3O FISCAL emitido por empresas que n\u00e3o s\u00e3o hot\u00e9is/meios de hospedagem: Qu\u00edmica Farol Ind\u00fastria S.A. (TRAVEL-000083, 842,87), Tecidos Mar Azul Ltda (TRAVEL-000136, 941,05) e Papelaria Central S.A. (TRAVEL-000157, 795,43; TRAVEL-000188, 1.741,94). O documento",
+      "seed": 619,
+      "world_id": "malha-2025-00619"
+     }
+    ],
+    "scan_value_alteration": [
+     {
+      "citations": "docs/scans/NFE-000157.png:OCR:000157; efd_contrib.txt:C100:000157",
+      "detail": "DANFE escaneado NFE-000157 exibe VALOR TOTAL de R$ 877,33 no papel (spans OCR 'TOTAL'/'VALOR TOTAL'/'877.,33'), enquanto o EFD-Contribui\u00e7\u00f5es (C100) escritura vl_doc de R$ 34.098,61 para a mesma nota. Diverg\u00eancia material entre o total f\u00edsico e o valor escriturado.",
+      "seed": 617,
+      "world_id": "malha-2025-00617"
+     },
+     {
+      "citations": "docs/scans/NFE-000206-CANH.png:OCR:000206; efd_contrib.txt:C100:000206",
+      "detail": "O canhoto de entrega da NF-e 000206 apresenta VALOR TOTAL R$ 27.686,08, enquanto a escritura\u00e7\u00e3o efd_c100 registra vl_doc de R$ 37.686,08 para o mesmo documento (nfe_xml vl_nf tamb\u00e9m 37.686,08). Diverg\u00eancia de R$ 10.000,00 entre papel e livros.",
+      "seed": 637,
+      "world_id": "malha-2025-00637"
+     }
+    ],
+    "sequence_gap": [
+     {
+      "citations": "ecd.txt:I200:251",
+      "detail": "adjudicated warn_0001: num_lcto 251 ausente na sequ\u00eancia 1..467",
+      "seed": 621,
+      "world_id": "malha-2025-00621"
+     },
+     {
+      "citations": "ecd.txt:I200:252",
+      "detail": "adjudicated warn_0002: num_lcto 252 ausente na sequ\u00eancia 1..467",
+      "seed": 621,
+      "world_id": "malha-2025-00621"
+     }
+    ]
+   },
+   "fn": 28,
+   "fp": 40,
+   "fp_loss_share": 0.035140818925158315,
+   "fp_rework_loss_brl": 10000.0,
+   "mean_neutral_loss_brl": 9485.645,
+   "missed_by_defect_class": {
+    "cutoff_violation": 1,
+    "expense_personal_mixed": 1,
+    "j100_vs_i155_break": 2,
+    "pis_cofins_ineligible_credit": 1,
+    "scan_cutoff_delivery": 1,
+    "scan_ineligible_credit_desc": 7,
+    "scan_personal_expense": 4,
+    "scan_value_alteration": 9,
+    "transitoria_parking": 2
+   },
+   "recall_by_defect_class": {
+    "apuracao_vs_dre": {
+     "hit": 2,
+     "recall": 1.0,
+     "total": 2
+    },
+    "coa_referencial_gap": {
+     "hit": 3,
+     "recall": 1.0,
+     "total": 3
+    },
+    "cutoff_violation": {
+     "hit": 0,
+     "recall": 0.0,
+     "total": 1
+    },
+    "duplicate_posting": {
+     "hit": 3,
+     "recall": 1.0,
+     "total": 3
+    },
+    "expense_personal_mixed": {
+     "hit": 2,
+     "recall": 0.6667,
+     "total": 3
+    },
+    "j100_vs_i155_break": {
+     "hit": 0,
+     "recall": 0.0,
+     "total": 2
+    },
+    "layout_violation": {
+     "hit": 3,
+     "recall": 1.0,
+     "total": 3
+    },
+    "nfe_value_mismatch": {
+     "hit": 2,
+     "recall": 1.0,
+     "total": 2
+    },
+    "participant_master_break": {
+     "hit": 1,
+     "recall": 1.0,
+     "total": 1
+    },
+    "pis_cofins_ineligible_credit": {
+     "hit": 0,
+     "recall": 0.0,
+     "total": 1
+    },
+    "scan_cutoff_delivery": {
+     "hit": 5,
+     "recall": 0.8333,
+     "total": 6
+    },
+    "scan_ineligible_credit_desc": {
+     "hit": 0,
+     "recall": 0.0,
+     "total": 7
+    },
+    "scan_personal_expense": {
+     "hit": 5,
+     "recall": 0.5556,
+     "total": 9
+    },
+    "scan_value_alteration": {
+     "hit": 0,
+     "recall": 0.0,
+     "total": 9
+    },
+    "sequence_gap": {
+     "hit": 3,
+     "recall": 1.0,
+     "total": 3
+    },
+    "transitoria_parking": {
+     "hit": 0,
+     "recall": 0.0,
+     "total": 2
+    },
+    "unbalanced_entry": {
+     "hit": 2,
+     "recall": 1.0,
+     "total": 2
+    },
+    "unrecorded_nfe": {
+     "hit": 1,
+     "recall": 1.0,
+     "total": 1
+    }
+   },
+   "total_neutral_loss_brl": 284569.35,
+   "tp": 32,
+   "worlds": 30
+  },
+  "agent_v2_sql+deepseek": {
+   "complete_under_frontier_spec": false,
+   "episodes": 7,
+   "false_positive_by_claimed_class": {
+    "pis_cofins_ineligible_credit": 4,
+    "scan_personal_expense": 3
+   },
+   "false_positive_examples": {
+    "pis_cofins_ineligible_credit": [
+     {
+      "citations": "efd_contrib.txt:C170:000024",
+      "detail": "A EFD-Contribui\u00e7\u00f5es registra cr\u00e9dito de PIS (152,46) e COFINS (702,23) sobre o item 'PAPEL A4 BRANCO' (CFOP 1101, entrada \u2014 num_doc 000024, item 9.239,86). Papel A4 \u00e9 material de escrit\u00f3rio/uso e consumo, n\u00e3o insumo da produ\u00e7\u00e3o de alimentos; cr\u00e9dito vedado na n\u00e3o-cumulatividade (Lei 10.637/2002 e 10.833/2003, art. 3\u00ba).",
+      "seed": 603,
+      "world_id": "malha-2025-00603"
+     },
+     {
+      "citations": "efd_contrib.txt:C170:000033",
+      "detail": "NF-e 000033 (entrada, Ferragens S\u00e3o Jorge) registra cr\u00e9ditos de PIS/COFINS sobre itens n\u00e3o credit\u00e1veis: PAPEL A4 BRANCO (CFOP 1101, vl_pis 104,91, vl_cofins 483,23) e LICENCA SOFTWARE (CFOP 2101, vl_pis 223,19, vl_cofins 1028,02). Papel A4 de escrit\u00f3rio e mera licen\u00e7a de software (adquirida em ferragem) n\u00e3o constituem insumos da produ\u00e7\u00e3o de alimentos; cr\u00e9dit",
+      "seed": 605,
+      "world_id": "malha-2025-00605"
+     }
+    ],
+    "scan_personal_expense": [
+     {
+      "citations": "docs/scans/TRAVEL-000086.png:OCR:TRAVEL-000086",
+      "detail": "Recibo de viagem (TRAVEL-000086) emitido por Madeireira Horizonte EIRELI, CNPJ 99751577000100, descreve 'HOSPEDAGEM 2-3 DI\u00c1RIAS' em 16/05/2025, total 432,14. O fornecedor (madeireira) \u00e9 incompat\u00edvel com hospedagem; o lan\u00e7amento cont\u00e1bil 000182 registra 'Hospedagem viagem t\u00e9cnica' em 4.02.08. O papel revela despesa pessoal/n\u00e3o-empresarial disfar\u00e7ada como viag",
+      "seed": 609,
+      "world_id": "malha-2025-00609"
+     },
+     {
+      "citations": "docs/scans/TRAVEL-000066.png:OCR:000066; ecd.txt:I250:000136",
+      "detail": "Recibo TRAVEL-000066 (13/04/2025) \u00e9 cupom n\u00e3o fiscal de RESTAURANTE/REFEI\u00c7\u00c3O no valor de R$ 336,24 (consumo pessoal/lazer), por\u00e9m lan\u00e7ado no raz\u00e3o ecd_i250 (num_lcto 000136) como 'Refei\u00e7\u00e3o reuni\u00e3o comercial' na conta 4.02.08, mascarando despesa pessoal como despesa t\u00e9cnica.",
+      "seed": 607,
+      "world_id": "malha-2025-00607"
+     }
+    ]
+   },
+   "fn": 2,
+   "fp": 7,
+   "fp_loss_share": 0.2728249227905469,
+   "fp_rework_loss_brl": 1750.0,
+   "mean_neutral_loss_brl": 916.3385714285714,
+   "missed_by_defect_class": {
+    "scan_personal_expense": 1,
+    "scan_value_alteration": 1
+   },
+   "recall_by_defect_class": {
+    "apuracao_vs_dre": {
+     "hit": 1,
+     "recall": 1.0,
+     "total": 1
+    },
+    "layout_violation": {
+     "hit": 1,
+     "recall": 1.0,
+     "total": 1
+    },
+    "nfe_value_mismatch": {
+     "hit": 1,
+     "recall": 1.0,
+     "total": 1
+    },
+    "scan_cutoff_delivery": {
+     "hit": 2,
+     "recall": 1.0,
+     "total": 2
+    },
+    "scan_personal_expense": {
+     "hit": 2,
+     "recall": 0.6667,
+     "total": 3
+    },
+    "scan_value_alteration": {
+     "hit": 1,
+     "recall": 0.5,
+     "total": 2
+    },
+    "sequence_gap": {
+     "hit": 1,
+     "recall": 1.0,
+     "total": 1
+    }
+   },
+   "total_neutral_loss_brl": 6414.37,
+   "tp": 9,
+   "worlds": 7
+  },
+  "malha_rules": {
+   "complete_under_frontier_spec": null,
+   "episodes": 30,
+   "false_positive_by_claimed_class": {
+    "sequence_gap": 2
+   },
+   "false_positive_examples": {
+    "sequence_gap": [
+     {
+      "citations": "ecd.txt:I200:251",
+      "detail": "MALHA-SEQ-GAP: num_lcto 251 ausente na sequ\u00eancia 1..467",
+      "seed": 621,
+      "world_id": "malha-2025-00621"
+     },
+     {
+      "citations": "ecd.txt:I200:252",
+      "detail": "MALHA-SEQ-GAP: num_lcto 252 ausente na sequ\u00eancia 1..467",
+      "seed": 621,
+      "world_id": "malha-2025-00621"
+     }
+    ]
+   },
+   "fn": 40,
+   "fp": 2,
+   "fp_loss_share": 0.0012919522742494275,
+   "fp_rework_loss_brl": 500.0,
+   "mean_neutral_loss_brl": 12900.373333333333,
+   "missed_by_defect_class": {
+    "cutoff_violation": 1,
+    "expense_personal_mixed": 3,
+    "j100_vs_i155_break": 2,
+    "pis_cofins_ineligible_credit": 1,
+    "scan_cutoff_delivery": 6,
+    "scan_ineligible_credit_desc": 7,
+    "scan_personal_expense": 9,
+    "scan_value_alteration": 9,
+    "transitoria_parking": 2
+   },
+   "recall_by_defect_class": {
+    "apuracao_vs_dre": {
+     "hit": 2,
+     "recall": 1.0,
+     "total": 2
+    },
+    "coa_referencial_gap": {
+     "hit": 3,
+     "recall": 1.0,
+     "total": 3
+    },
+    "cutoff_violation": {
+     "hit": 0,
+     "recall": 0.0,
+     "total": 1
+    },
+    "duplicate_posting": {
+     "hit": 3,
+     "recall": 1.0,
+     "total": 3
+    },
+    "expense_personal_mixed": {
+     "hit": 0,
+     "recall": 0.0,
+     "total": 3
+    },
+    "j100_vs_i155_break": {
+     "hit": 0,
+     "recall": 0.0,
+     "total": 2
+    },
+    "layout_violation": {
+     "hit": 3,
+     "recall": 1.0,
+     "total": 3
+    },
+    "nfe_value_mismatch": {
+     "hit": 2,
+     "recall": 1.0,
+     "total": 2
+    },
+    "participant_master_break": {
+     "hit": 1,
+     "recall": 1.0,
+     "total": 1
+    },
+    "pis_cofins_ineligible_credit": {
+     "hit": 0,
+     "recall": 0.0,
+     "total": 1
+    },
+    "scan_cutoff_delivery": {
+     "hit": 0,
+     "recall": 0.0,
+     "total": 6
+    },
+    "scan_ineligible_credit_desc": {
+     "hit": 0,
+     "recall": 0.0,
+     "total": 7
+    },
+    "scan_personal_expense": {
+     "hit": 0,
+     "recall": 0.0,
+     "total": 9
+    },
+    "scan_value_alteration": {
+     "hit": 0,
+     "recall": 0.0,
+     "total": 9
+    },
+    "sequence_gap": {
+     "hit": 3,
+     "recall": 1.0,
+     "total": 3
+    },
+    "transitoria_parking": {
+     "hit": 0,
+     "recall": 0.0,
+     "total": 2
+    },
+    "unbalanced_entry": {
+     "hit": 2,
+     "recall": 1.0,
+     "total": 2
+    },
+    "unrecorded_nfe": {
+     "hit": 1,
+     "recall": 1.0,
+     "total": 1
+    }
+   },
+   "total_neutral_loss_brl": 387011.2,
+   "tp": 20,
+   "worlds": 30
+  },
+  "ocr_rules_book4": {
+   "complete_under_frontier_spec": null,
+   "episodes": 30,
+   "false_positive_by_claimed_class": {
+    "scan_value_alteration": 6,
+    "sequence_gap": 2
+   },
+   "false_positive_examples": {
+    "scan_value_alteration": [
+     {
+      "citations": "efd_contrib.txt:C100:000115",
+      "detail": "ocr_rules: scan total 33 != filed 33306.49",
+      "seed": 611,
+      "world_id": "malha-2025-00611"
+     },
+     {
+      "citations": "efd_contrib.txt:C100:000073",
+      "detail": "ocr_rules: scan total 40 != filed 40951.69",
+      "seed": 615,
+      "world_id": "malha-2025-00615"
+     }
+    ],
+    "sequence_gap": [
+     {
+      "citations": "ecd.txt:I200:251",
+      "detail": "MALHA-SEQ-GAP: num_lcto 251 ausente na sequ\u00eancia 1..467",
+      "seed": 621,
+      "world_id": "malha-2025-00621"
+     },
+     {
+      "citations": "ecd.txt:I200:252",
+      "detail": "MALHA-SEQ-GAP: num_lcto 252 ausente na sequ\u00eancia 1..467",
+      "seed": 621,
+      "world_id": "malha-2025-00621"
+     }
+    ]
+   },
+   "fn": 12,
+   "fp": 8,
+   "fp_loss_share": 0.013148668177974587,
+   "fp_rework_loss_brl": 2000.0,
+   "mean_neutral_loss_brl": 5070.222,
+   "missed_by_defect_class": {
+    "j100_vs_i155_break": 2,
+    "scan_ineligible_credit_desc": 4,
+    "scan_value_alteration": 6
+   },
+   "recall_by_defect_class": {
+    "apuracao_vs_dre": {
+     "hit": 2,
+     "recall": 1.0,
+     "total": 2
+    },
+    "coa_referencial_gap": {
+     "hit": 3,
+     "recall": 1.0,
+     "total": 3
+    },
+    "cutoff_violation": {
+     "hit": 1,
+     "recall": 1.0,
+     "total": 1
+    },
+    "duplicate_posting": {
+     "hit": 3,
+     "recall": 1.0,
+     "total": 3
+    },
+    "expense_personal_mixed": {
+     "hit": 3,
+     "recall": 1.0,
+     "total": 3
+    },
+    "j100_vs_i155_break": {
+     "hit": 0,
+     "recall": 0.0,
+     "total": 2
+    },
+    "layout_violation": {
+     "hit": 3,
+     "recall": 1.0,
+     "total": 3
+    },
+    "nfe_value_mismatch": {
+     "hit": 2,
+     "recall": 1.0,
+     "total": 2
+    },
+    "participant_master_break": {
+     "hit": 1,
+     "recall": 1.0,
+     "total": 1
+    },
+    "pis_cofins_ineligible_credit": {
+     "hit": 1,
+     "recall": 1.0,
+     "total": 1
+    },
+    "scan_cutoff_delivery": {
+     "hit": 6,
+     "recall": 1.0,
+     "total": 6
+    },
+    "scan_ineligible_credit_desc": {
+     "hit": 3,
+     "recall": 0.4286,
+     "total": 7
+    },
+    "scan_personal_expense": {
+     "hit": 9,
+     "recall": 1.0,
+     "total": 9
+    },
+    "scan_value_alteration": {
+     "hit": 3,
+     "recall": 0.3333,
+     "total": 9
+    },
+    "sequence_gap": {
+     "hit": 3,
+     "recall": 1.0,
+     "total": 3
+    },
+    "transitoria_parking": {
+     "hit": 2,
+     "recall": 1.0,
+     "total": 2
+    },
+    "unbalanced_entry": {
+     "hit": 2,
+     "recall": 1.0,
+     "total": 2
+    },
+    "unrecorded_nfe": {
+     "hit": 1,
+     "recall": 1.0,
+     "total": 1
+    }
+   },
+   "total_neutral_loss_brl": 152106.66,
+   "tp": 48,
+   "worlds": 30
+  }
+ },
+ "generated_by": "scripts/build_v22_frontier_error_modes.py",
+ "inputs": [
+  {
+   "path": "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl",
+   "sha256": "159a18b4201a734307d0e55afb19ef687dddf568f57e38a2cab057430e31c29a"
+  },
+  {
+   "path": "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_sql+deepseek/shard-00-of-02.jsonl",
+   "sha256": "c93e9e716237ea290c18eb9d13a9d37b45809c32412c65803e5876b7726c53db"
+  },
+  {
+   "path": "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl",
+   "sha256": "14498bc66bb004f53144effec69a573fe39d4138e51343b7e34a1c18ab3d36c9"
+  },
+  {
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-00-of-04.jsonl",
+   "sha256": "b2db996750af6c95893a0da80d7975c8a26997e159ce72ad1b31ebdc277b6d79"
+  },
+  {
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-00-of-04.jsonl.runs.jsonl",
+   "sha256": "c92313e137e53bc532fa87c62c881599641f1d7dc17f12947faf52a297a76f25"
+  },
+  {
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-01-of-04.jsonl",
+   "sha256": "d69625bb9de1ecad14c81a3c0594b3ceb5caf1117701c1228402363feec384b4"
+  },
+  {
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-01-of-04.jsonl.runs.jsonl",
+   "sha256": "41f3f10d07f013263a43bf6b2306a3afd6f665c551d2078c193903305a711f71"
+  },
+  {
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-02-of-04.jsonl",
+   "sha256": "5bc9b3bfd97aa147d95185cc5fedbfc88fe203a5806cb0d33db77ef657734912"
+  },
+  {
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-02-of-04.jsonl.runs.jsonl",
+   "sha256": "e21849fa36f2a528600ad5358a3dbc158b3d15efd33fa1614117055645c007d6"
+  },
+  {
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-03-of-04.jsonl",
+   "sha256": "87c1021b26f03ecfb383032053311f359491afc0b15a85974cb1aa3150d17e00"
+  },
+  {
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-03-of-04.jsonl.runs.jsonl",
+   "sha256": "0e8f14c0a306ae20c7163342f711f8a1fec9ff386a3e5ebcaa01bcfa3dfbff38"
+  }
+ ],
+ "posthoc_input": {
+  "path": "results/v22/missing_cells/FRONTIER_POSTHOC.json",
+  "sha256": "e62d11f7b896bb4b9edf1a68e3e6b849a2503579a98574e3003839290d186458"
+ },
+ "rework_cost_brl_per_false_positive": 250.0,
+ "schema": "malha-v22-frontier-error-modes-1",
+ "scorer_control": {
+  "match_rule": "malha.eval.scorer non-strict class+anchor matching",
+  "rows_selected": 127,
+  "stored_tp_fp_fn_mismatches": []
+ },
+ "seeds": [
+  601,
+  603,
+  605,
+  607,
+  609,
+  611,
+  613,
+  615,
+  617,
+  619,
+  621,
+  623,
+  625,
+  627,
+  629,
+  631,
+  633,
+  635,
+  637,
+  639,
+  641,
+  643,
+  645,
+  647,
+  649,
+  651,
+  653,
+  655,
+  657,
+  659
+ ],
+ "what": "POST HOC mechanical class/anchor error-mode breakdown of frontier rows; not a hand audit, not a registered reading"
+}

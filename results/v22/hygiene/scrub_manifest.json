@@ -215,6 +215,36 @@
    "paths_rewritten": 0,
    "what": "provider workspace ids -> wrk_REDACTED; machine paths -> relative; dependent sha256 pins updated",
    "workspace_ids_redacted": 3
+  },
+  {
+   "digest_pins_updated": 2,
+   "files": {
+    "results/v22/missing_cells/FRONTIER_POSTHOC.json": {
+     "digest_pins_updated": 1,
+     "paths_rewritten": 0,
+     "sha256_after": "e62d11f7b896bb4b9edf1a68e3e6b849a2503579a98574e3003839290d186458",
+     "sha256_before": "2ccd5aa9110025c0cd5343bd3a0bccd80ba57252e26c9bee41bb656806f15797",
+     "workspace_ids_redacted": 0
+    },
+    "results/v22/missing_cells/RESUME_MANIFEST.json": {
+     "digest_pins_updated": 1,
+     "paths_rewritten": 0,
+     "sha256_after": "2885ccceb5be88a1682898677e5e0ad6c31c0c010d37d1545d7b173fa084bd45",
+     "sha256_before": "39d3a85862850ea768763c6db0c055b5db603886adf9462e2c0db3bac9dda2fe",
+     "workspace_ids_redacted": 0
+    },
+    "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_sql+deepseek/shard-00-of-02.jsonl": {
+     "digest_pins_updated": 0,
+     "paths_rewritten": 0,
+     "sha256_after": "c93e9e716237ea290c18eb9d13a9d37b45809c32412c65803e5876b7726c53db",
+     "sha256_before": "c9bac71ade0669e4032793d6de4a7cb11c616db03a146b3ba669e2dcf170d79f",
+     "workspace_ids_redacted": 2
+    }
+   },
+   "n_files": 3,
+   "paths_rewritten": 0,
+   "what": "provider workspace ids -> wrk_REDACTED; machine paths -> relative; dependent sha256 pins updated",
+   "workspace_ids_redacted": 2
   }
  ]
 }

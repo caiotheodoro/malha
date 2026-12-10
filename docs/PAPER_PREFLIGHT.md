@@ -93,7 +93,7 @@ becomes a pass/fail check here, and no failure elsewhere is reclassified.
 | pass | arXiv manifest names the committed paper/malha.pdf | `"68b3db49f91e41523a79699e0d932de0d6c62a689ae72daa5a41507fe5b7b769"` |
 | pass | arXiv manifest hashes the present paper/malha.tex | `"08f6d06a5e5404e8e1137297f8c647c5b2377421981a5068743fb9e5847f0bb7"` |
 | note | paper/malha_v22_draft.pdf is byte-identical to paper/malha.pdf (the wrapper compiles the same source) | `true` |
-| note | release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper) | `{"release/hf-v2.2": {"paper_changed_since": ["paper/arxiv/MANIFEST.json", "paper/figures/fig5_v21_noise_crossover.pdf", "paper/figures/fig5_v21_noise_crossover.png", "paper/malha.pdf", "paper/malha_v22_draft.pdf", "paper/tables/provenance_macros.tex"], "source_commit": "ff47424db0b703f8fad47f8644...` |
+| note | release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper) | `{"release/hf-v2.2": {"paper_changed_since": [], "source_commit": "6f2aa60a3ccc7e952114afb36013a83fbd36ae29"}, "release/v22-exploratory": {"paper_changed_since": [], "source_commit": "6f2aa60a3ccc7e952114afb36013a83fbd36ae29"}}` |
 | pass | the committed PDF has the text and page count of a build of this source | `{"pages_built": 61, "pages_committed": 61}` |
 | pass | page count equals the arXiv manifest's | `61` |
 
